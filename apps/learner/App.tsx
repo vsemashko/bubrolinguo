@@ -27,6 +27,8 @@ import { ensureMedia, shellReady } from './src/media';
 import { verifyCanonicalBundle } from './src/hash';
 import { copy } from './src/copy';
 import { AudioControl } from './src/AudioControl';
+import { CoursePath } from './src/CoursePath';
+import Ionicons from '@expo/vector-icons/Ionicons';
 
 type Page = 'course' | 'words' | 'account' | 'session';
 function Button({
@@ -73,38 +75,6 @@ function LanguageOptions({
           <Text style={s.languageText}>{value === 'en' ? 'English' : 'Русский'}</Text>
         </Pressable>
       ))}
-    </View>
-  );
-}
-function TabIcon({ name, selected }: { name: 'course' | 'words' | 'account'; selected: boolean }) {
-  const color = selected ? '#246148' : '#758077';
-  return (
-    <View
-      style={s.tabIcon}
-      accessibilityElementsHidden
-      importantForAccessibility="no-hide-descendants"
-    >
-      {name === 'course' ? (
-        <>
-          <View style={[s.routeLine, { backgroundColor: color }]} />
-          {[2, 10, 18].map((top) => (
-            <View
-              key={top}
-              style={[s.routeDot, { top, backgroundColor: color, left: top === 10 ? 13 : 4 }]}
-            />
-          ))}
-        </>
-      ) : name === 'words' ? (
-        <>
-          <View style={[s.backCard, { borderColor: color }]} />
-          <View style={[s.frontCard, { borderColor: color }]} />
-        </>
-      ) : (
-        <>
-          <View style={[s.personHead, { borderColor: color }]} />
-          <View style={[s.personBody, { borderColor: color }]} />
-        </>
-      )}
     </View>
   );
 }
@@ -470,6 +440,32 @@ export default function App() {
   };
   return (
     <SafeAreaView style={s.root}>
+      {page === 'session' && current ? (
+        <View style={s.focusHeader}>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={current.bundle.kind === 'words' ? t.backToWords : t.backToCourse}
+            onPress={() => nav(current.bundle.kind === 'words' ? 'words' : 'course')}
+            style={s.exitButton}
+          >
+            <Ionicons accessible={false} aria-hidden name="close" size={27} color="#87937e" />
+          </Pressable>
+          <View style={[s.progressTrack, s.focusProgress]}>
+            <View
+              style={[
+                s.progressFill,
+                {
+                  width: `${Math.min(100, (current.cursor / current.bundle.exercises.length) * 100)}%`,
+                },
+              ]}
+            />
+          </View>
+          <Text style={s.focusCount}>
+            {Math.min(current.cursor + 1, current.bundle.exercises.length)}/
+            {current.bundle.exercises.length}
+          </Text>
+        </View>
+      ) : null}
       <KeyboardAvoidingView
         style={s.viewport}
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
@@ -481,10 +477,12 @@ export default function App() {
           keyboardDismissMode="on-drag"
         >
           <View style={s.container}>
-            <View style={s.header}>
-              <Text style={s.brand}>bubrolinguo</Text>
-              <Text style={s.badge}>{t.fixture}</Text>
-            </View>
+            {page !== 'session' ? (
+              <View style={s.header}>
+                <Text style={s.brand}>bubrolinguo</Text>
+                <Text style={s.badge}>{t.fixture}</Text>
+              </View>
+            ) : null}
             {loading ? (
               <Text>{t.loading}</Text>
             ) : !configured ? (
@@ -557,67 +555,51 @@ export default function App() {
             ) : (
               <>
                 {page === 'course' ? (
-                  <>
-                    <Text style={s.heading}>{t.intro}</Text>
-                    <Text style={s.footnote}>{t.unit}</Text>
-                    {current && !current.acknowledgement ? (
-                      <View style={s.resume}>
-                        <Text style={s.label}>
-                          {current.bundle.kind === 'words' ? t.words : t.first}
-                        </Text>
-                        <Button
-                          onPress={() => {
-                            setPage('session');
-                            resetAnswer();
-                          }}
-                        >
-                          {t.resume}
-                        </Button>
-                      </View>
-                    ) : null}
-                    <View style={s.path}>
-                      <View style={s.pathLine} />
-                      <View style={s.lesson}>
-                        <Text style={s.lessonNumber}>{completed ? '✓' : '1'}</Text>
-                        <View style={s.lessonContent}>
-                          <Text style={s.lessonTitle}>{t.first}</Text>
-                          <Text style={s.body}>{t.lessonDetail}</Text>
-                          {!current || current.acknowledgement ? (
-                            <Button disabled={busy} onPress={() => void run(() => start('lesson'))}>
-                              {t.start}
-                            </Button>
-                          ) : null}
-                        </View>
-                      </View>
-                      <View style={[s.lesson, s.planned]}>
-                        <Text style={[s.lessonNumber, s.plannedNumber]}>2</Text>
-                        <View style={s.lessonContent}>
-                          <Text style={s.lessonTitle}>{t.next}</Text>
-                          <Text style={s.body}>{t.planned}</Text>
-                        </View>
-                      </View>
-                      <View style={[s.lesson, s.planned]}>
-                        <Text style={[s.lessonNumber, s.plannedNumber]}>···</Text>
-                        <View style={s.lessonContent}>
-                          <Text style={s.lessonTitle}>A2–B2</Text>
-                          <Text style={s.footnote}>{t.planned}</Text>
-                        </View>
-                      </View>
-                    </View>
-                  </>
+                  <CoursePath
+                    language={lang}
+                    completed={completed}
+                    busy={busy}
+                    pendingKind={
+                      current && !current.acknowledgement ? current.bundle.kind : undefined
+                    }
+                    onLesson={() => void run(() => start('lesson'))}
+                    onResume={() => {
+                      setPage('session');
+                      resetAnswer();
+                    }}
+                  />
                 ) : null}
                 {page === 'words' ? (
                   <>
                     <Text style={s.heading}>{t.wordTitle}</Text>
                     <View style={s.card}>
-                      <Text style={s.lessonTitle}>dom</Text>
+                      <View style={s.practiceHeader}>
+                        <Ionicons
+                          accessible={false}
+                          aria-hidden
+                          name="layers"
+                          size={36}
+                          color="#c1973b"
+                        />
+                        <View style={s.practiceHeading}>
+                          <Text style={s.lessonTitle}>{t.wordPractice}</Text>
+                          <Text style={s.footnote}>{t.wordPacks}</Text>
+                        </View>
+                      </View>
+                      <Text style={s.wordLemma}>dom</Text>
                       <Text style={s.body}>
                         {lang === 'en' ? 'house · home' : 'дом'} ·{' '}
                         {lang === 'en' ? 'noun' : 'существительное'}
                       </Text>
-                      <Text style={s.body}>{t.wordPacks}</Text>
+                      {current && !current.acknowledgement && current.bundle.kind !== 'words' ? (
+                        <Text style={s.footnote}>{t.savedLessonNote}</Text>
+                      ) : null}
                       <Button disabled={busy} onPress={() => void run(() => start('words'))}>
-                        {t.wordFixture}
+                        {current && !current.acknowledgement
+                          ? current.bundle.kind === 'words'
+                            ? t.continue
+                            : t.resumeLesson
+                          : t.wordFixture}
                       </Button>
                     </View>
                   </>
@@ -705,21 +687,7 @@ export default function App() {
                       </View>
                     ) : exercise ? (
                       <View style={s.card}>
-                        <View style={s.progressTrack}>
-                          <View
-                            style={[
-                              s.progressFill,
-                              {
-                                width: `${Math.min(100, (current.cursor / current.bundle.exercises.length) * 100)}%`,
-                              },
-                            ]}
-                          />
-                        </View>
-                        <Text style={s.footnote}>
-                          {Math.min(current.cursor + 1, current.bundle.exercises.length)} /{' '}
-                          {current.bundle.exercises.length}
-                          {current.retryIds.length ? ` · ${t.retry}` : ''}
-                        </Text>
+                        {current.retryIds.length ? <Text style={s.footnote}>{t.retry}</Text> : null}
                         <Text style={s.question}>{exercise.prompt[lang]}</Text>
                         {exercise.type === 'listening' ? (
                           <>
@@ -851,14 +819,11 @@ export default function App() {
           </View>
         </ScrollView>
       </KeyboardAvoidingView>
-      {user && !recovering ? (
+      {user && !recovering && page !== 'session' ? (
         <View style={s.navBar}>
           <View style={s.nav} accessibilityRole="tablist">
             {(['course', 'words', 'account'] as const).map((destination) => {
-              const selected =
-                page === destination ||
-                (page === 'session' &&
-                  destination === (current?.bundle.kind === 'words' ? 'words' : 'course'));
+              const selected = page === destination;
               const label =
                 destination === 'course' ? t.path : destination === 'words' ? t.words : t.settings;
               return (
@@ -869,9 +834,34 @@ export default function App() {
                   accessibilityState={{ selected }}
                   aria-selected={selected}
                   onPress={() => nav(destination)}
-                  style={[s.navItem, selected && s.navSelected]}
+                  style={s.navItem}
                 >
-                  <TabIcon name={destination} selected={selected} />
+                  <View
+                    style={[s.iconWell, selected && s.iconWellSelected]}
+                    aria-hidden
+                    accessibilityElementsHidden
+                    importantForAccessibility="no-hide-descendants"
+                  >
+                    <Ionicons
+                      accessible={false}
+                      aria-hidden
+                      name={
+                        destination === 'course'
+                          ? 'home'
+                          : destination === 'words'
+                            ? 'layers'
+                            : 'person'
+                      }
+                      size={28}
+                      color={
+                        destination === 'course'
+                          ? '#4b915a'
+                          : destination === 'words'
+                            ? '#a77923'
+                            : '#4f83a3'
+                      }
+                    />
+                  </View>
                   <Text style={[s.navText, selected && s.navTextSelected]}>{label}</Text>
                 </Pressable>
               );
@@ -884,6 +874,32 @@ export default function App() {
 }
 const s = StyleSheet.create({
   root: { flex: 1, backgroundColor: '#ffffff' },
+  focusHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    width: '100%',
+    maxWidth: 680,
+    alignSelf: 'center',
+    gap: 12,
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+  },
+  exitButton: { minWidth: 44, minHeight: 44, justifyContent: 'center', alignItems: 'center' },
+  focusProgress: { flex: 1 },
+  focusCount: { color: '#65735f', fontSize: 13, fontWeight: '700', minWidth: 30 },
+  iconWell: {
+    width: 53,
+    height: 41,
+    borderRadius: 13,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 2,
+    borderColor: 'transparent',
+  },
+  iconWellSelected: { backgroundColor: '#edf6e7', borderColor: '#c5deb3' },
+  practiceHeader: { flexDirection: 'row', gap: 14, alignItems: 'center' },
+  practiceHeading: { flex: 1, minWidth: 0, gap: 4 },
+  wordLemma: { fontSize: 25, fontWeight: '700', color: '#35543e' },
   viewport: { flex: 1, minHeight: 0, backgroundColor: '#fafbf8' },
   scroll: { flexGrow: 1 },
   container: {
@@ -947,55 +963,13 @@ const s = StyleSheet.create({
     minWidth: 0,
     minHeight: 58,
     paddingVertical: 7,
-    gap: 5,
+    gap: 3,
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: 12,
   },
-  navSelected: { backgroundColor: '#edf4e9' },
-  navText: { fontWeight: '500', fontSize: 12, color: '#67746a' },
-  navTextSelected: { color: '#246148', fontWeight: '700' },
-  tabIcon: { width: 24, height: 24 },
-  routeLine: {
-    position: 'absolute',
-    width: 2,
-    height: 18,
-    left: 9,
-    top: 3,
-    transform: [{ rotate: '-28deg' }],
-  },
-  routeDot: { position: 'absolute', width: 6, height: 6, borderRadius: 3 },
-  backCard: {
-    position: 'absolute',
-    width: 15,
-    height: 18,
-    left: 3,
-    top: 1,
-    borderWidth: 1.7,
-    borderRadius: 3,
-  },
-  frontCard: {
-    position: 'absolute',
-    width: 15,
-    height: 18,
-    left: 7,
-    top: 5,
-    borderWidth: 1.7,
-    borderRadius: 3,
-    backgroundColor: '#fff',
-  },
-  personHead: { width: 9, height: 9, left: 7.5, top: 1, borderWidth: 1.7, borderRadius: 5 },
-  personBody: {
-    width: 20,
-    height: 10,
-    left: 2,
-    top: 4,
-    borderWidth: 1.7,
-    borderTopLeftRadius: 10,
-    borderTopRightRadius: 10,
-    borderBottomLeftRadius: 3,
-    borderBottomRightRadius: 3,
-  },
+  navText: { fontWeight: '700', fontSize: 11, color: '#65735f', letterSpacing: 0.3 },
+  navTextSelected: { color: '#3a6f48', fontWeight: '800' },
   card: {
     backgroundColor: '#fff',
     borderWidth: 1,
@@ -1046,34 +1020,7 @@ const s = StyleSheet.create({
   },
   secondaryText: { color: '#315b44' },
   disabled: { opacity: 0.45 },
-  path: { position: 'relative', gap: 26, paddingTop: 14, paddingBottom: 4 },
-  pathLine: {
-    position: 'absolute',
-    top: 40,
-    bottom: 30,
-    left: 25,
-    width: 3,
-    backgroundColor: '#dce5d6',
-  },
-  lesson: { flexDirection: 'row', gap: 16, alignItems: 'center', minWidth: 0 },
-  lessonContent: { flex: 1, minWidth: 0, gap: 7 },
-  lessonNumber: {
-    width: 52,
-    height: 52,
-    flexShrink: 0,
-    textAlign: 'center',
-    lineHeight: 52,
-    borderRadius: 26,
-    overflow: 'hidden',
-    fontWeight: '700',
-    fontSize: 20,
-    backgroundColor: '#2e7155',
-    color: '#fff',
-  },
-  lessonTitle: { fontSize: 18, lineHeight: 25, fontWeight: '600', color: '#2d4e3b', flexShrink: 1 },
-  planned: { paddingVertical: 10 },
-  plannedNumber: { backgroundColor: '#e7ece1', color: '#798471' },
-  resume: { padding: 16, borderRadius: 16, backgroundColor: '#eaf2e2', gap: 10 },
+  lessonTitle: { fontSize: 19, lineHeight: 26, fontWeight: '700', color: '#35543e', flexShrink: 1 },
   sessionHeader: { gap: 4 },
   progressTrack: { height: 8, backgroundColor: '#e4e9dd', borderRadius: 8, overflow: 'hidden' },
   progressFill: { height: 8, backgroundColor: '#65a56b' },
