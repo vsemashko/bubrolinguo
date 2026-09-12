@@ -1,0 +1,15 @@
+{
+  "observedAt": "2026-09-12T16:04:03.960236+00:00",
+  "codex": {
+    "usedPercent": 18,
+    "source": "get_usage_limits live weekly"
+  },
+  "ollama": {
+    "usedPercent": 5.45,
+    "used": 16.35,
+    "included": 300,
+    "source": "signed-in Safari usage refreshed",
+    "cloudDispatch": false
+  },
+  "stopAtUsedPercent": 80
+}

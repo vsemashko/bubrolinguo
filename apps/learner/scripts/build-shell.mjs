@@ -1,0 +1,42 @@
+import { readdir, readFile, writeFile } from 'node:fs/promises';
+import { join, relative } from 'node:path';
+import { createHash } from 'node:crypto';
+const root = new URL('../dist/', import.meta.url).pathname;
+async function files(dir) {
+  return (
+    await Promise.all(
+      (await readdir(dir, { withFileTypes: true })).map((d) =>
+        d.isDirectory() ? files(join(dir, d.name)) : [join(dir, d.name)]
+      )
+    )
+  ).flat();
+}
+const paths = (await files(root)).filter((p) => !p.endsWith('.map') && !p.endsWith('/sw.js'));
+const manifest = await Promise.all(
+  paths.map(async (path) => ({
+    url: '/' + relative(root, path),
+    sha256: createHash('sha256')
+      .update(await readFile(path))
+      .digest('hex'),
+  }))
+);
+const version = createHash('sha256').update(JSON.stringify(manifest)).digest('hex').slice(0, 16);
+const script = `const SHELL='bubrolinguo-shell-${version}';const FILES=${JSON.stringify(manifest)};
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+async function valid(response,expected){return !!response && response.ok && hex(await crypto.subtle.digest('SHA-256',await response.clone().arrayBuffer()))===expected;}
+self.addEventListener('install',event=>event.waitUntil((async()=>{const cache=await caches.open(SHELL);for(const file of FILES){const response=await fetch(file.url,{cache:'reload'});if(!await valid(response,file.sha256))throw Error('Incomplete shell download');await cache.put(file.url,response);}await self.skipWaiting();})()));
+self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));
+self.addEventListener('message',event=>{if(event.data==='CHECK_SHELL')event.waitUntil((async()=>{const cache=await caches.open(SHELL);const checks=await Promise.all(FILES.map(async f=>valid(await cache.match(f.url),f.sha256)));event.ports[0]?.postMessage(checks.every(Boolean));})());});
+self.addEventListener('fetch',event=>{const url=new URL(event.request.url);if(event.request.method!=='GET'||url.origin!==self.location.origin||event.request.cache==='no-store')return;if(url.pathname.startsWith('/media/')){event.respondWith((async()=>await(await caches.open('bubrolinguo-active-media-v1')).match(event.request)||fetch(event.request))());return;}if(FILES.some(f=>f.url===url.pathname)||event.request.mode==='navigate'){event.respondWith((async()=>{const cache=await caches.open(SHELL);const key=event.request.mode==='navigate'?'/index.html':url.pathname;return await cache.match(key)||fetch(event.request);})());}});
+`;
+await writeFile(join(root, 'sw.js'), script);
+console.log(
+  JSON.stringify({
+    shellVersion: version,
+    files: manifest.length,
+    bytes: (await Promise.all(paths.map(async (p) => (await readFile(p)).length))).reduce(
+      (a, b) => a + b,
+      0
+    ),
+  })
+);

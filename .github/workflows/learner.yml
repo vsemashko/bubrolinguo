@@ -1,0 +1,26 @@
+name: Learner feasibility
+on:
+  pull_request:
+    paths: ['apps/learner/**', 'packages/learning-domain/**', 'packages/content-contracts/**', 'supabase/**', 'package.json', 'package-lock.json', '.github/workflows/learner.yml']
+  workflow_dispatch:
+jobs:
+  deterministic:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.9.0'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run learner:check
+      - run: npm run test --workspace @bubrolinguo/learner
+      - run: npm run lint --workspace @bubrolinguo/learner
+      - run: npm run learner:export
+        env:
+          EXPO_NO_TELEMETRY: '1'
+      - run: npm rebuild supabase
+      - run: bash supabase/scripts/local.sh start
+      - run: bash supabase/scripts/local.sh test
+      - run: bash supabase/scripts/local.sh lint
+      - run: python3 supabase/scripts/provider-test.py

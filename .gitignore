@@ -48,3 +48,11 @@ lerna-debug.log*
 # Generated files
 *.tsbuildinfo
 .eslintcache
+
+# Isolated Expo learner generated artifacts
+apps/learner/.expo/
+apps/learner/ios/
+apps/learner/android/
+supabase/.temp/
+supabase/.branches/
+apps/learner/.native-build/

@@ -14,7 +14,12 @@
     "lint": "turbo run lint",
     "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md}\"",
     "clean": "turbo run clean && rm -rf node_modules",
-    "prepare": "husky install"
+    "prepare": "husky install",
+    "learner:web": "npm run web --workspace @bubrolinguo/learner",
+    "learner:check": "npm run typecheck --workspace @bubrolinguo/learner && npm run test --workspace @bubrolinguo/learning-domain",
+    "learner:export": "npm run export:web --workspace @bubrolinguo/learner",
+    "learner:backend": "bash supabase/scripts/local.sh start",
+    "learner:bootstrap": "bash apps/learner/scripts/bootstrap.sh"
   },
   "devDependencies": {
     "@types/node": "^20.17.10",
@@ -22,7 +27,8 @@
     "husky": "^9.1.7",
     "prettier": "^3.4.2",
     "turbo": "^2.3.3",
-    "typescript": "^5.7.2"
+    "typescript": "^5.7.2",
+    "supabase": "2.117.0"
   },
   "engines": {
     "node": ">=20.0.0",
@@ -39,5 +45,8 @@
     "duolingo-alternative"
   ],
   "author": "Bubrolinguo Team",
-  "license": "PROPRIETARY"
+  "license": "PROPRIETARY",
+  "overrides": {
+    "expo": "55.0.31"
+  }
 }

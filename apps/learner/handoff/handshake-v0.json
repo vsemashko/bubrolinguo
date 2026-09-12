@@ -1,0 +1,268 @@
+{
+  "contractVersion": "0.1.0",
+  "status": "fixture",
+  "entry": {
+    "wordId": "fixture.pl-dom-noun",
+    "meaningId": "fixture.pl-dom-noun-house",
+    "lemma": "dom",
+    "partOfSpeech": "noun",
+    "meanings": {
+      "en": "house; home",
+      "ru": "дом"
+    },
+    "forms": [
+      {
+        "label": {
+          "en": "genitive singular",
+          "ru": "родительный, ед. ч."
+        },
+        "value": "domu"
+      }
+    ],
+    "example": {
+      "pl": "To jest mój dom.",
+      "en": "This is my house.",
+      "ru": "Это мой дом."
+    },
+    "illustrationMediaId": "fixture.dom.image",
+    "audioMediaId": "fixture.dom.audio",
+    "sourceRefs": [
+      {
+        "source": "engineering fixture",
+        "sourceId": "dom-v1",
+        "url": "",
+        "license": "original engineering text; language review pending"
+      }
+    ],
+    "status": "fixture"
+  },
+  "packs": [
+    {
+      "packId": "fixture.pack.everyday",
+      "title": {
+        "en": "Everyday",
+        "ru": "Каждый день"
+      },
+      "entries": [
+        {
+          "wordId": "fixture.pl-dom-noun",
+          "meaningId": "fixture.pl-dom-noun-house"
+        }
+      ]
+    },
+    {
+      "packId": "fixture.pack.home",
+      "title": {
+        "en": "Home",
+        "ru": "Дом"
+      },
+      "entries": [
+        {
+          "wordId": "fixture.pl-dom-noun",
+          "meaningId": "fixture.pl-dom-noun-house"
+        }
+      ]
+    }
+  ],
+  "exercise": {
+    "exerciseId": "fixture.hello.typed",
+    "type": "typed",
+    "prompt": {
+      "en": "Write “hello” in Polish",
+      "ru": "Напишите «привет» по-польски"
+    },
+    "targetLanguage": "pl",
+    "answer": {
+      "ruleVersion": "pl-normalize-v1",
+      "canonical": "cześć",
+      "accepted": [
+        "cześć"
+      ]
+    },
+    "explanation": {
+      "en": "Cześć is an informal greeting.",
+      "ru": "Cześć — неформальное приветствие."
+    },
+    "mediaIds": [],
+    "status": "fixture"
+  },
+  "mascotEvent": {
+    "eventId": "fixture.reaction.1",
+    "sessionId": "fixture.session.1",
+    "characterRoleId": "guide.beaver",
+    "reaction": "correct",
+    "intensity": "small",
+    "text": {
+      "en": "Nice work!",
+      "ru": "Хорошо!"
+    },
+    "reducedMotion": true
+  },
+  "lesson": {
+    "lessonId": "fixture.lesson.intro.01",
+    "title": {
+      "en": "Greetings — engineering fixture",
+      "ru": "Приветствия — технический пример"
+    },
+    "status": "fixture",
+    "implementationStatus": "implemented",
+    "estimatedMinutes": 2,
+    "exercises": [
+      {
+        "exerciseId": "fixture.hello.typed",
+        "type": "typed",
+        "prompt": {
+          "en": "Write “hello” in Polish",
+          "ru": "Напишите «привет» по-польски"
+        },
+        "targetLanguage": "pl",
+        "answer": {
+          "ruleVersion": "pl-normalize-v1",
+          "canonical": "cześć",
+          "accepted": [
+            "cześć"
+          ]
+        },
+        "explanation": {
+          "en": "Cześć is an informal greeting.",
+          "ru": "Cześć — неформальное приветствие."
+        },
+        "mediaIds": [],
+        "status": "fixture"
+      }
+    ]
+  },
+  "course": {
+    "courseId": "fixture.course.pl.en-ru",
+    "contentVersion": "fixture-2026-09-12.1",
+    "sourceLanguages": [
+      "en",
+      "ru"
+    ],
+    "units": [
+      {
+        "unitId": "fixture.unit.intro",
+        "level": "A1",
+        "title": {
+          "en": "Introductions",
+          "ru": "Знакомство"
+        },
+        "status": "implemented",
+        "lessons": [
+          {
+            "lessonId": "fixture.lesson.intro.01",
+            "title": {
+              "en": "Greetings — engineering fixture",
+              "ru": "Приветствия — технический пример"
+            },
+            "status": "fixture",
+            "implementationStatus": "implemented",
+            "estimatedMinutes": 2,
+            "exercises": [
+              {
+                "exerciseId": "fixture.hello.typed",
+                "type": "typed",
+                "prompt": {
+                  "en": "Write “hello” in Polish",
+                  "ru": "Напишите «привет» по-польски"
+                },
+                "targetLanguage": "pl",
+                "answer": {
+                  "ruleVersion": "pl-normalize-v1",
+                  "canonical": "cześć",
+                  "accepted": [
+                    "cześć"
+                  ]
+                },
+                "explanation": {
+                  "en": "Cześć is an informal greeting.",
+                  "ru": "Cześć — неформальное приветствие."
+                },
+                "mediaIds": [],
+                "status": "fixture"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "media": {
+    "mediaId": "fixture.audio.tone",
+    "contentVersion": "fixture-2026-09-12.1",
+    "kind": "audio",
+    "uri": "media/fixture-tone.wav",
+    "mimeType": "audio/wav",
+    "bytes": 0,
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "alt": {
+      "en": "Synthetic playback test; not Polish pronunciation",
+      "ru": "Проверка звука; не польское произношение"
+    },
+    "license": "original synthetic test tone",
+    "source": "app-skeleton generated deterministic waveform"
+  },
+  "mediaExampleWarning": "Draft shape only. Zero byte/hash placeholder is invalid at runtime; production import must reject it.",
+  "bundle": {
+    "contractVersion": "0.1.0",
+    "bundleId": "fixture.bundle.1",
+    "contentVersion": "fixture-2026-09-12.1",
+    "bundleSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "accountId": "00000000-0000-4000-8000-000000000001",
+    "sessionId": "00000000-0000-4000-8000-000000000002",
+    "kind": "lesson",
+    "lessonId": "fixture.lesson.intro.01",
+    "sourceLanguage": "en",
+    "issuedAt": "2026-09-12T10:00:00Z",
+    "timezone": "Europe/Warsaw",
+    "dayBucketId": "fixture.day.2026-09-12",
+    "newWordReservations": [],
+    "schedulerVersion": "ts-fsrs-5.4.2-bubro-v1",
+    "exercises": [
+      {
+        "exerciseId": "fixture.hello.typed",
+        "type": "typed",
+        "prompt": {
+          "en": "Write “hello” in Polish",
+          "ru": "Напишите «привет» по-польски"
+        },
+        "targetLanguage": "pl",
+        "answer": {
+          "ruleVersion": "pl-normalize-v1",
+          "canonical": "cześć",
+          "accepted": [
+            "cześć"
+          ]
+        },
+        "explanation": {
+          "en": "Cześć is an informal greeting.",
+          "ru": "Cześć — неформальное приветствие."
+        },
+        "mediaIds": [],
+        "status": "fixture"
+      }
+    ],
+    "media": [],
+    "gradingVersion": "pl-normalize-v1"
+  },
+  "completion": {
+    "eventId": "00000000-0000-4000-8000-000000000003",
+    "accountId": "00000000-0000-4000-8000-000000000001",
+    "sessionId": "00000000-0000-4000-8000-000000000002",
+    "bundleId": "fixture.bundle.1",
+    "contentVersion": "fixture-2026-09-12.1",
+    "kind": "completion",
+    "attempts": [
+      {
+        "attemptId": "00000000-0000-4000-8000-000000000004",
+        "exerciseId": "fixture.hello.typed",
+        "sequence": 1,
+        "response": "czesc",
+        "occurredAt": "2026-09-12T10:00:05Z",
+        "hintUsed": false,
+        "revealed": false
+      }
+    ],
+    "completedAt": "2026-09-12T10:00:05Z"
+  }
+}

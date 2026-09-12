@@ -1,0 +1,41 @@
+{
+  "name": "@bubrolinguo/learner",
+  "version": "0.1.0",
+  "private": true,
+  "main": "index.ts",
+  "scripts": {
+    "web": "expo start --web --port 8085",
+    "ios": "expo run:ios",
+    "export:web": "expo export --platform web && node scripts/build-shell.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src App.tsx --ext .ts,.tsx",
+    "test": "node --experimental-strip-types --test tests/*.test.ts"
+  },
+  "dependencies": {
+    "@bubrolinguo/content-contracts": "0.1.0",
+    "@bubrolinguo/learning-domain": "0.1.0",
+    "@expo/metro-runtime": "55.0.12",
+    "@supabase/supabase-js": "2.116.0",
+    "expo": "55.0.31",
+    "expo-asset": "55.0.20",
+    "expo-audio": "55.0.18",
+    "expo-auth-session": "55.0.18",
+    "expo-constants": "55.0.17",
+    "expo-crypto": "55.0.19",
+    "expo-file-system": "55.0.26",
+    "expo-linking": "55.0.17",
+    "expo-secure-store": "55.0.18",
+    "expo-sqlite": "55.0.20",
+    "expo-web-browser": "55.0.20",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "react-native": "0.83.10",
+    "react-native-web": "0.21.2"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.10",
+    "typescript": "5.9.3",
+    "@typescript-eslint/parser": "8.47.0",
+    "@typescript-eslint/eslint-plugin": "8.47.0"
+  }
+}

@@ -1,0 +1,1 @@
+module.exports={root:true,extends:[],parser:'@typescript-eslint/parser',plugins:['@typescript-eslint'],parserOptions:{ecmaVersion:2022,sourceType:'module',ecmaFeatures:{jsx:true}},rules:{'no-eval':'error','no-implied-eval':'error','no-duplicate-imports':'error','@typescript-eslint/no-unused-vars':['error',{argsIgnorePattern:'^_',varsIgnorePattern:'^_'}]}};
