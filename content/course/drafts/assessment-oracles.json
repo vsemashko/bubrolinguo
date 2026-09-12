@@ -1,0 +1,701 @@
+{
+  "format": "course-authoring-oracles/0.1.0-draft",
+  "canonicalContractVersion": null,
+  "scope": "content test vectors only; map A01–A10 and index responses to app canonical IDs",
+  "cases": [
+    {
+      "id": "score-7-prior-1",
+      "priorBoundary": 1,
+      "answers": [
+        {
+          "questionId": "A01",
+          "response": 1,
+          "revealed": false
+        },
+        {
+          "questionId": "A02",
+          "response": 2,
+          "revealed": false
+        },
+        {
+          "questionId": "A03",
+          "response": "Mam na imię Anna.",
+          "revealed": false
+        },
+        {
+          "questionId": "A04",
+          "response": "masz",
+          "revealed": false
+        },
+        {
+          "questionId": "A05",
+          "response": "Dziękuję.",
+          "revealed": false
+        },
+        {
+          "questionId": "A06",
+          "response": 2,
+          "revealed": false
+        },
+        {
+          "questionId": "A07",
+          "response": [
+            0,
+            1,
+            2
+          ],
+          "revealed": false
+        },
+        {
+          "questionId": "A08",
+          "response": "Polski",
+          "revealed": true
+        },
+        {
+          "questionId": "A09",
+          "response": 2,
+          "revealed": true
+        },
+        {
+          "questionId": "A10",
+          "response": "Nazywam się Jan Nowak.",
+          "revealed": true
+        }
+      ],
+      "expected": {
+        "score": 7,
+        "passed": false,
+        "nextAccessibleLesson": 1,
+        "bypassedLessons": [],
+        "completedLessonsGranted": [],
+        "wordRecallCreditsGranted": [],
+        "outlineTopicsUnlocked": [],
+        "items": [
+          {
+            "questionId": "A01",
+            "result": "correct"
+          },
+          {
+            "questionId": "A02",
+            "result": "correct"
+          },
+          {
+            "questionId": "A03",
+            "result": "correct"
+          },
+          {
+            "questionId": "A04",
+            "result": "correct"
+          },
+          {
+            "questionId": "A05",
+            "result": "correct"
+          },
+          {
+            "questionId": "A06",
+            "result": "correct"
+          },
+          {
+            "questionId": "A07",
+            "result": "correct"
+          },
+          {
+            "questionId": "A08",
+            "result": "revealed_no_credit"
+          },
+          {
+            "questionId": "A09",
+            "result": "revealed_no_credit"
+          },
+          {
+            "questionId": "A10",
+            "result": "revealed_no_credit"
+          }
+        ]
+      }
+    },
+    {
+      "id": "score-7-prior-9",
+      "priorBoundary": 9,
+      "answers": [
+        {
+          "questionId": "A01",
+          "response": 1,
+          "revealed": false
+        },
+        {
+          "questionId": "A02",
+          "response": 2,
+          "revealed": false
+        },
+        {
+          "questionId": "A03",
+          "response": "Mam na imię Anna.",
+          "revealed": false
+        },
+        {
+          "questionId": "A04",
+          "response": "masz",
+          "revealed": false
+        },
+        {
+          "questionId": "A05",
+          "response": "Dziękuję.",
+          "revealed": false
+        },
+        {
+          "questionId": "A06",
+          "response": 2,
+          "revealed": false
+        },
+        {
+          "questionId": "A07",
+          "response": [
+            0,
+            1,
+            2
+          ],
+          "revealed": false
+        },
+        {
+          "questionId": "A08",
+          "response": "Polski",
+          "revealed": true
+        },
+        {
+          "questionId": "A09",
+          "response": 2,
+          "revealed": true
+        },
+        {
+          "questionId": "A10",
+          "response": "Nazywam się Jan Nowak.",
+          "revealed": true
+        }
+      ],
+      "expected": {
+        "score": 7,
+        "passed": false,
+        "nextAccessibleLesson": 9,
+        "bypassedLessons": [],
+        "completedLessonsGranted": [],
+        "wordRecallCreditsGranted": [],
+        "outlineTopicsUnlocked": [],
+        "items": [
+          {
+            "questionId": "A01",
+            "result": "correct"
+          },
+          {
+            "questionId": "A02",
+            "result": "correct"
+          },
+          {
+            "questionId": "A03",
+            "result": "correct"
+          },
+          {
+            "questionId": "A04",
+            "result": "correct"
+          },
+          {
+            "questionId": "A05",
+            "result": "correct"
+          },
+          {
+            "questionId": "A06",
+            "result": "correct"
+          },
+          {
+            "questionId": "A07",
+            "result": "correct"
+          },
+          {
+            "questionId": "A08",
+            "result": "revealed_no_credit"
+          },
+          {
+            "questionId": "A09",
+            "result": "revealed_no_credit"
+          },
+          {
+            "questionId": "A10",
+            "result": "revealed_no_credit"
+          }
+        ]
+      }
+    },
+    {
+      "id": "score-8-prior-1",
+      "priorBoundary": 1,
+      "answers": [
+        {
+          "questionId": "A01",
+          "response": 1,
+          "revealed": false
+        },
+        {
+          "questionId": "A02",
+          "response": 2,
+          "revealed": false
+        },
+        {
+          "questionId": "A03",
+          "response": "Mam na imię Anna.",
+          "revealed": false
+        },
+        {
+          "questionId": "A04",
+          "response": "masz",
+          "revealed": false
+        },
+        {
+          "questionId": "A05",
+          "response": "Dziękuję.",
+          "revealed": false
+        },
+        {
+          "questionId": "A06",
+          "response": 2,
+          "revealed": false
+        },
+        {
+          "questionId": "A07",
+          "response": [
+            0,
+            1,
+            2
+          ],
+          "revealed": false
+        },
+        {
+          "questionId": "A08",
+          "response": "Polski",
+          "revealed": false
+        },
+        {
+          "questionId": "A09",
+          "response": 2,
+          "revealed": true
+        },
+        {
+          "questionId": "A10",
+          "response": "Nazywam się Jan Nowak.",
+          "revealed": true
+        }
+      ],
+      "expected": {
+        "score": 8,
+        "passed": true,
+        "nextAccessibleLesson": 7,
+        "bypassedLessons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "completedLessonsGranted": [],
+        "wordRecallCreditsGranted": [],
+        "outlineTopicsUnlocked": [],
+        "items": [
+          {
+            "questionId": "A01",
+            "result": "correct"
+          },
+          {
+            "questionId": "A02",
+            "result": "correct"
+          },
+          {
+            "questionId": "A03",
+            "result": "correct"
+          },
+          {
+            "questionId": "A04",
+            "result": "correct"
+          },
+          {
+            "questionId": "A05",
+            "result": "correct"
+          },
+          {
+            "questionId": "A06",
+            "result": "correct"
+          },
+          {
+            "questionId": "A07",
+            "result": "correct"
+          },
+          {
+            "questionId": "A08",
+            "result": "correct"
+          },
+          {
+            "questionId": "A09",
+            "result": "revealed_no_credit"
+          },
+          {
+            "questionId": "A10",
+            "result": "revealed_no_credit"
+          }
+        ]
+      }
+    },
+    {
+      "id": "score-8-prior-9",
+      "priorBoundary": 9,
+      "answers": [
+        {
+          "questionId": "A01",
+          "response": 1,
+          "revealed": false
+        },
+        {
+          "questionId": "A02",
+          "response": 2,
+          "revealed": false
+        },
+        {
+          "questionId": "A03",
+          "response": "Mam na imię Anna.",
+          "revealed": false
+        },
+        {
+          "questionId": "A04",
+          "response": "masz",
+          "revealed": false
+        },
+        {
+          "questionId": "A05",
+          "response": "Dziękuję.",
+          "revealed": false
+        },
+        {
+          "questionId": "A06",
+          "response": 2,
+          "revealed": false
+        },
+        {
+          "questionId": "A07",
+          "response": [
+            0,
+            1,
+            2
+          ],
+          "revealed": false
+        },
+        {
+          "questionId": "A08",
+          "response": "Polski",
+          "revealed": false
+        },
+        {
+          "questionId": "A09",
+          "response": 2,
+          "revealed": true
+        },
+        {
+          "questionId": "A10",
+          "response": "Nazywam się Jan Nowak.",
+          "revealed": true
+        }
+      ],
+      "expected": {
+        "score": 8,
+        "passed": true,
+        "nextAccessibleLesson": 9,
+        "bypassedLessons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "completedLessonsGranted": [],
+        "wordRecallCreditsGranted": [],
+        "outlineTopicsUnlocked": [],
+        "items": [
+          {
+            "questionId": "A01",
+            "result": "correct"
+          },
+          {
+            "questionId": "A02",
+            "result": "correct"
+          },
+          {
+            "questionId": "A03",
+            "result": "correct"
+          },
+          {
+            "questionId": "A04",
+            "result": "correct"
+          },
+          {
+            "questionId": "A05",
+            "result": "correct"
+          },
+          {
+            "questionId": "A06",
+            "result": "correct"
+          },
+          {
+            "questionId": "A07",
+            "result": "correct"
+          },
+          {
+            "questionId": "A08",
+            "result": "correct"
+          },
+          {
+            "questionId": "A09",
+            "result": "revealed_no_credit"
+          },
+          {
+            "questionId": "A10",
+            "result": "revealed_no_credit"
+          }
+        ]
+      }
+    },
+    {
+      "id": "score-10-prior-1",
+      "priorBoundary": 1,
+      "answers": [
+        {
+          "questionId": "A01",
+          "response": 1,
+          "revealed": false
+        },
+        {
+          "questionId": "A02",
+          "response": 2,
+          "revealed": false
+        },
+        {
+          "questionId": "A03",
+          "response": "Mam na imię Anna.",
+          "revealed": false
+        },
+        {
+          "questionId": "A04",
+          "response": "masz",
+          "revealed": false
+        },
+        {
+          "questionId": "A05",
+          "response": "Dziękuję.",
+          "revealed": false
+        },
+        {
+          "questionId": "A06",
+          "response": 2,
+          "revealed": false
+        },
+        {
+          "questionId": "A07",
+          "response": [
+            0,
+            1,
+            2
+          ],
+          "revealed": false
+        },
+        {
+          "questionId": "A08",
+          "response": "Polski",
+          "revealed": false
+        },
+        {
+          "questionId": "A09",
+          "response": 2,
+          "revealed": false
+        },
+        {
+          "questionId": "A10",
+          "response": "Nazywam się Jan Nowak.",
+          "revealed": false
+        }
+      ],
+      "expected": {
+        "score": 10,
+        "passed": true,
+        "nextAccessibleLesson": 7,
+        "bypassedLessons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "completedLessonsGranted": [],
+        "wordRecallCreditsGranted": [],
+        "outlineTopicsUnlocked": [],
+        "items": [
+          {
+            "questionId": "A01",
+            "result": "correct"
+          },
+          {
+            "questionId": "A02",
+            "result": "correct"
+          },
+          {
+            "questionId": "A03",
+            "result": "correct"
+          },
+          {
+            "questionId": "A04",
+            "result": "correct"
+          },
+          {
+            "questionId": "A05",
+            "result": "correct"
+          },
+          {
+            "questionId": "A06",
+            "result": "correct"
+          },
+          {
+            "questionId": "A07",
+            "result": "correct"
+          },
+          {
+            "questionId": "A08",
+            "result": "correct"
+          },
+          {
+            "questionId": "A09",
+            "result": "correct"
+          },
+          {
+            "questionId": "A10",
+            "result": "correct"
+          }
+        ]
+      }
+    },
+    {
+      "id": "score-10-prior-9",
+      "priorBoundary": 9,
+      "answers": [
+        {
+          "questionId": "A01",
+          "response": 1,
+          "revealed": false
+        },
+        {
+          "questionId": "A02",
+          "response": 2,
+          "revealed": false
+        },
+        {
+          "questionId": "A03",
+          "response": "Mam na imię Anna.",
+          "revealed": false
+        },
+        {
+          "questionId": "A04",
+          "response": "masz",
+          "revealed": false
+        },
+        {
+          "questionId": "A05",
+          "response": "Dziękuję.",
+          "revealed": false
+        },
+        {
+          "questionId": "A06",
+          "response": 2,
+          "revealed": false
+        },
+        {
+          "questionId": "A07",
+          "response": [
+            0,
+            1,
+            2
+          ],
+          "revealed": false
+        },
+        {
+          "questionId": "A08",
+          "response": "Polski",
+          "revealed": false
+        },
+        {
+          "questionId": "A09",
+          "response": 2,
+          "revealed": false
+        },
+        {
+          "questionId": "A10",
+          "response": "Nazywam się Jan Nowak.",
+          "revealed": false
+        }
+      ],
+      "expected": {
+        "score": 10,
+        "passed": true,
+        "nextAccessibleLesson": 9,
+        "bypassedLessons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "completedLessonsGranted": [],
+        "wordRecallCreditsGranted": [],
+        "outlineTopicsUnlocked": [],
+        "items": [
+          {
+            "questionId": "A01",
+            "result": "correct"
+          },
+          {
+            "questionId": "A02",
+            "result": "correct"
+          },
+          {
+            "questionId": "A03",
+            "result": "correct"
+          },
+          {
+            "questionId": "A04",
+            "result": "correct"
+          },
+          {
+            "questionId": "A05",
+            "result": "correct"
+          },
+          {
+            "questionId": "A06",
+            "result": "correct"
+          },
+          {
+            "questionId": "A07",
+            "result": "correct"
+          },
+          {
+            "questionId": "A08",
+            "result": "correct"
+          },
+          {
+            "questionId": "A09",
+            "result": "correct"
+          },
+          {
+            "questionId": "A10",
+            "result": "correct"
+          }
+        ]
+      }
+    }
+  ]
+}

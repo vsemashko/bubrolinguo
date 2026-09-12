@@ -1,0 +1,247 @@
+{
+  "version": "course-media-inventory/0.1.0-draft",
+  "appContractVersion": null,
+  "status": "BLOCKED",
+  "scope": "authoring inventory, not runtime import manifest",
+  "engine": "Piper via Quick TTS browser-local WASM",
+  "voiceObserved": "Gosia - Medium",
+  "modelId": "pl_PL-gosia-medium",
+  "modelCard": "https://huggingface.co/rhasspy/piper-voices/raw/main/pl/pl_PL/gosia/medium/MODEL_CARD",
+  "toolUrl": "https://quick-tts.com/pl/",
+  "modelDatasetLicense": "CC0-1.0",
+  "modelRepositoryLicense": "MIT",
+  "generationCost": "No payment/account or metered API used",
+  "notes": [
+    "UI verified selected Gosia, no fallback observed; upstream model bytes not captured/checksummed.",
+    "Browser WAV export is 44100 Hz; upstream model is 22050 Hz. Auditory/rate fidelity review remains required.",
+    "No audio-capable evaluator was available in this text session. Decoding is not pronunciation acceptance.",
+    "Text was verified before each export; an unrelated clipboard value was detected and cancelled before generation."
+  ],
+  "records": [
+    {
+      "sourceMediaKey": "greeting",
+      "canonicalMediaId": null,
+      "script": "Dzień dobry!",
+      "translation": {
+        "en": "Hello! (polite, daytime)",
+        "ru": "Здравствуйте! (днём)"
+      },
+      "usedByAuthoringItems": [
+        "L01Q05"
+      ],
+      "mimeType": "audio/wav",
+      "path": "media/greeting.wav",
+      "generationStatus": "PASS",
+      "pronunciationReview": "BLOCKED",
+      "humanReview": "BLOCKED",
+      "devicePlayback": "BLOCKED",
+      "acceptedForRelease": false,
+      "sampleRateHz": 44100,
+      "channels": 1,
+      "durationMs": 789,
+      "peakPcm": 16420,
+      "bytes": 69676,
+      "sha256": "4474266bbb93b22564432c59555a94636c82500a16cccb93639a96f3ed6c6a22",
+      "decodeStatus": "PASS"
+    },
+    {
+      "sourceMediaKey": "first-name",
+      "canonicalMediaId": null,
+      "script": "Mam na imię Anna.",
+      "translation": {
+        "en": "My first name is Anna.",
+        "ru": "Меня зовут Анна."
+      },
+      "usedByAuthoringItems": [
+        "L02Q04"
+      ],
+      "mimeType": "audio/wav",
+      "path": "media/first-name.wav",
+      "generationStatus": "PASS",
+      "pronunciationReview": "BLOCKED",
+      "humanReview": "BLOCKED",
+      "devicePlayback": "BLOCKED",
+      "acceptedForRelease": false,
+      "sampleRateHz": 44100,
+      "channels": 1,
+      "durationMs": 1312,
+      "peakPcm": 12838,
+      "bytes": 115756,
+      "sha256": "d32f08215480f6aa2270864fb3a6e87456e1b584dca3e7af051901df4c1e8be6",
+      "decodeStatus": "PASS"
+    },
+    {
+      "sourceMediaKey": "ask-name",
+      "canonicalMediaId": null,
+      "script": "Jak masz na imię?",
+      "translation": {
+        "en": "What is your first name? (informal)",
+        "ru": "Как тебя зовут?"
+      },
+      "usedByAuthoringItems": [
+        "L03Q04"
+      ],
+      "mimeType": "audio/wav",
+      "path": "media/ask-name.wav",
+      "generationStatus": "PASS",
+      "pronunciationReview": "BLOCKED",
+      "humanReview": "BLOCKED",
+      "devicePlayback": "BLOCKED",
+      "acceptedForRelease": false,
+      "sampleRateHz": 44100,
+      "channels": 1,
+      "durationMs": 1335,
+      "peakPcm": 16097,
+      "bytes": 117804,
+      "sha256": "cd23f2d601efab261f3256ead7bd16714394b4ac364432b89788d8e988ca13ed",
+      "decodeStatus": "PASS"
+    },
+    {
+      "sourceMediaKey": "thanks",
+      "canonicalMediaId": null,
+      "script": "Dziękuję bardzo.",
+      "translation": {
+        "en": "Thank you very much.",
+        "ru": "Большое спасибо."
+      },
+      "usedByAuthoringItems": [
+        "L04Q04"
+      ],
+      "mimeType": "audio/wav",
+      "path": null,
+      "generationStatus": "BLOCKED",
+      "pronunciationReview": "BLOCKED",
+      "humanReview": "BLOCKED",
+      "devicePlayback": "BLOCKED",
+      "acceptedForRelease": false,
+      "decodeStatus": "BLOCKED",
+      "reason": "Browser export paused: Mac locked; no substitute/remote link counted as audio."
+    },
+    {
+      "sourceMediaKey": "wellbeing",
+      "canonicalMediaId": null,
+      "script": "Dobrze, dziękuję.",
+      "translation": {
+        "en": "Well, thank you.",
+        "ru": "Хорошо, спасибо."
+      },
+      "usedByAuthoringItems": [
+        "L05Q04"
+      ],
+      "mimeType": "audio/wav",
+      "path": null,
+      "generationStatus": "BLOCKED",
+      "pronunciationReview": "BLOCKED",
+      "humanReview": "BLOCKED",
+      "devicePlayback": "BLOCKED",
+      "acceptedForRelease": false,
+      "decodeStatus": "BLOCKED",
+      "reason": "Browser export paused: Mac locked; no substitute/remote link counted as audio."
+    },
+    {
+      "sourceMediaKey": "origin",
+      "canonicalMediaId": null,
+      "script": "Jestem z Polski.",
+      "translation": {
+        "en": "I am from Poland.",
+        "ru": "Я из Польши."
+      },
+      "usedByAuthoringItems": [
+        "L06Q04"
+      ],
+      "mimeType": "audio/wav",
+      "path": null,
+      "generationStatus": "BLOCKED",
+      "pronunciationReview": "BLOCKED",
+      "humanReview": "BLOCKED",
+      "devicePlayback": "BLOCKED",
+      "acceptedForRelease": false,
+      "decodeStatus": "BLOCKED",
+      "reason": "Browser export paused: Mac locked; no substitute/remote link counted as audio."
+    },
+    {
+      "sourceMediaKey": "repeat",
+      "canonicalMediaId": null,
+      "script": "Proszę powtórzyć.",
+      "translation": {
+        "en": "Please repeat.",
+        "ru": "Повторите, пожалуйста."
+      },
+      "usedByAuthoringItems": [
+        "L07Q04"
+      ],
+      "mimeType": "audio/wav",
+      "path": null,
+      "generationStatus": "BLOCKED",
+      "pronunciationReview": "BLOCKED",
+      "humanReview": "BLOCKED",
+      "devicePlayback": "BLOCKED",
+      "acceptedForRelease": false,
+      "decodeStatus": "BLOCKED",
+      "reason": "Browser export paused: Mac locked; no substitute/remote link counted as audio."
+    },
+    {
+      "sourceMediaKey": "water",
+      "canonicalMediaId": null,
+      "script": "Poproszę wodę.",
+      "translation": {
+        "en": "I'd like water, please.",
+        "ru": "Мне воду, пожалуйста."
+      },
+      "usedByAuthoringItems": [
+        "L08Q04"
+      ],
+      "mimeType": "audio/wav",
+      "path": null,
+      "generationStatus": "BLOCKED",
+      "pronunciationReview": "BLOCKED",
+      "humanReview": "BLOCKED",
+      "devicePlayback": "BLOCKED",
+      "acceptedForRelease": false,
+      "decodeStatus": "BLOCKED",
+      "reason": "Browser export paused: Mac locked; no substitute/remote link counted as audio."
+    },
+    {
+      "sourceMediaKey": "nice-to-meet",
+      "canonicalMediaId": null,
+      "script": "Miło mi.",
+      "translation": {
+        "en": "Nice to meet you.",
+        "ru": "Очень приятно."
+      },
+      "usedByAuthoringItems": [
+        "L09Q02"
+      ],
+      "mimeType": "audio/wav",
+      "path": null,
+      "generationStatus": "BLOCKED",
+      "pronunciationReview": "BLOCKED",
+      "humanReview": "BLOCKED",
+      "devicePlayback": "BLOCKED",
+      "acceptedForRelease": false,
+      "decodeStatus": "BLOCKED",
+      "reason": "Browser export paused: Mac locked; no substitute/remote link counted as audio."
+    },
+    {
+      "sourceMediaKey": "full-name",
+      "canonicalMediaId": null,
+      "script": "Nazywam się Jan Nowak.",
+      "translation": {
+        "en": "My name is Jan Nowak.",
+        "ru": "Меня зовут Ян Новак."
+      },
+      "usedByAuthoringItems": [
+        "A10"
+      ],
+      "mimeType": "audio/wav",
+      "path": null,
+      "generationStatus": "BLOCKED",
+      "pronunciationReview": "BLOCKED",
+      "humanReview": "BLOCKED",
+      "devicePlayback": "BLOCKED",
+      "acceptedForRelease": false,
+      "decodeStatus": "BLOCKED",
+      "reason": "Browser export paused: Mac locked; no substitute/remote link counted as audio."
+    }
+  ]
+}
