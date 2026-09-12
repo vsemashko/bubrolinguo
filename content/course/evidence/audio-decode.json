@@ -1,0 +1,57 @@
+{
+  "observedAt": "2026-09-12T16:37:11.824229+00:00",
+  "scope": "complete decoder traversal only; no auditory acceptance",
+  "status": "PASS",
+  "files": [
+    {
+      "path": "content/course/media/ask-name.wav",
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "path": "content/course/media/first-name.wav",
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "path": "content/course/media/full-name.wav",
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "path": "content/course/media/greeting.wav",
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "path": "content/course/media/nice-to-meet.wav",
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "path": "content/course/media/origin.wav",
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "path": "content/course/media/repeat.wav",
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "path": "content/course/media/thanks.wav",
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "path": "content/course/media/water.wav",
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "path": "content/course/media/wellbeing.wav",
+      "exitCode": 0,
+      "stderr": ""
+    }
+  ]
+}

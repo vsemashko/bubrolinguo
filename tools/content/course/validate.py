@@ -41,6 +41,13 @@ def iter_items():
 
 
 def validate(lessons=LESSONS, assessment=ASSESSMENT, stories=STORIES, translations=TRANSLATIONS):
+    try:
+        return _validate(lessons, assessment, stories, translations)
+    except (KeyError, TypeError, AttributeError, ValueError) as exc:
+        return [f"Malformed authoring data: {type(exc).__name__}: {exc}"]
+
+
+def _validate(lessons, assessment, stories, translations):
     errors = []
     def check(ok, message):
         if not ok:
@@ -80,6 +87,8 @@ def validate(lessons=LESSONS, assessment=ASSESSMENT, stories=STORIES, translatio
             check(3 <= len(pairs) <= 4, f"{location}: matching needs 3–4 pairs")
             check(len({p.get("pl") for p in pairs}) == len(pairs), f"{location}: duplicate left pair")
             for p in pairs:
+                check(isinstance(p.get("pl"), str) and bool(p["pl"].strip()),
+                      f"{location}: needs nonempty Polish matching phrase")
                 localized(p.get("meaning"), f"{location} pair")
             for lang in ("en", "ru"):
                 values = [p.get("meaning", {}).get(lang) for p in pairs]

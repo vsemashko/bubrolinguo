@@ -55,6 +55,25 @@ class AuthoringTests(unittest.TestCase):
         self.assertTrue(any("unknown role" in e for e in errors))
         self.assertTrue(any("missing translation" in e for e in errors))
 
+    def test_empty_or_missing_polish_matching_phrase_is_rejected(self):
+        for value in ("", "   ", None):
+            lessons = copy.deepcopy(LESSONS)
+            lessons[0]["items"][1]["pairs"][0]["pl"] = value
+            self.assertTrue(validate(lessons=lessons))
+        del lessons[0]["items"][1]["pairs"][0]["pl"]
+        self.assertTrue(validate(lessons=lessons))
+
+    def test_malformed_shapes_report_errors_without_crashing(self):
+        for mutate in (lambda q: q.update(options=[None, 1, {}, []]),
+                       lambda q: q.pop("objective"),
+                       lambda q: q.update(kind=[])):
+            lessons = copy.deepcopy(LESSONS)
+            mutate(lessons[0]["items"][0])
+            self.assertTrue(validate(lessons=lessons))
+        lessons = copy.deepcopy(LESSONS)
+        lessons[0]["items"][5]["variants"] = [None]
+        self.assertTrue(validate(lessons=lessons))
+
 
 class AnswerPolicyTests(unittest.TestCase):
     def test_all_canonical_and_authored_variants(self):

@@ -21,10 +21,19 @@ FILES = {"Dzień dobry!": "greeting.wav", "Mam na imię Anna.": "first-name.wav"
 
 
 def inspect(path):
+    if path.stat().st_size > 16 * 1024 * 1024:
+        raise ValueError("recording exceeds bounded lesson-clip size")
     with wave.open(str(path), "rb") as w:
-        frames = w.readframes(w.getnframes())
         if w.getsampwidth() != 2 or w.getnchannels() != 1 or w.getcomptype() != "NONE":
             raise ValueError("expected mono 16-bit PCM")
+        if w.getframerate() not in {22050, 44100, 48000}:
+            raise ValueError("unsupported recording sample rate")
+        expected_bytes = w.getnframes() * w.getsampwidth() * w.getnchannels()
+        if expected_bytes > 16 * 1024 * 1024:
+            raise ValueError("declared recording exceeds bounded lesson-clip size")
+        frames = w.readframes(w.getnframes())
+        if len(frames) != expected_bytes:
+            raise ValueError("truncated WAV: actual PCM differs from declared frame count")
         samples = struct.unpack(f"<{len(frames)//2}h", frames)
         peak = max(abs(s) for s in samples) if samples else 0
         duration = w.getnframes() / w.getframerate()
@@ -51,15 +60,16 @@ def build():
             try:
                 record.update(inspect(path))
                 record["decodeStatus"] = "PASS"
-            except (ValueError, wave.Error) as exc:
+            except (ValueError, wave.Error, EOFError, OSError, struct.error) as exc:
                 record["decodeStatus"] = "FAIL"
                 record["error"] = str(exc)
         else:
             record["decodeStatus"] = "BLOCKED"
-            record["reason"] = "Browser export paused: Mac locked; no substitute/remote link counted as audio."
+            record["reason"] = "Required local recording is missing; no substitute/remote link counted as audio."
         records.append(record)
     return {"version": "course-media-inventory/0.1.0-draft", "appContractVersion": None,
-            "status": "BLOCKED", "scope": "authoring inventory, not runtime import manifest",
+            "status": "FAIL" if any(r["decodeStatus"] == "FAIL" for r in records) else "BLOCKED",
+            "scope": "authoring inventory, not runtime import manifest",
             "engine": "Piper via Quick TTS browser-local WASM",
             "voiceObserved": "Gosia - Medium", "modelId": "pl_PL-gosia-medium",
             "modelCard": "https://huggingface.co/rhasspy/piper-voices/raw/main/pl/pl_PL/gosia/medium/MODEL_CARD",
@@ -84,8 +94,11 @@ def main():
                       "generated": sum(r["generationStatus"] == "PASS" for r in data["records"]),
                       "accepted": sum(r["acceptedForRelease"] for r in data["records"]),
                       "bytes": sum(r.get("bytes", 0) for r in data["records"])}))
-    return int(any(r.get("decodeStatus") == "FAIL" for r in data["records"])
-               or (args.require_complete and not all(r["acceptedForRelease"] for r in data["records"])))
+    if any(r.get("decodeStatus") == "FAIL" for r in data["records"]):
+        return 1
+    if args.require_complete and not all(r["acceptedForRelease"] for r in data["records"]):
+        return 2
+    return 0
 
 
 if __name__ == "__main__":

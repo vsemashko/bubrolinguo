@@ -108,14 +108,19 @@
         "L04Q04"
       ],
       "mimeType": "audio/wav",
-      "path": null,
-      "generationStatus": "BLOCKED",
+      "path": "media/thanks.wav",
+      "generationStatus": "PASS",
       "pronunciationReview": "BLOCKED",
       "humanReview": "BLOCKED",
       "devicePlayback": "BLOCKED",
       "acceptedForRelease": false,
-      "decodeStatus": "BLOCKED",
-      "reason": "Browser export paused: Mac locked; no substitute/remote link counted as audio."
+      "sampleRateHz": 44100,
+      "channels": 1,
+      "durationMs": 1173,
+      "peakPcm": 19650,
+      "bytes": 103468,
+      "sha256": "75072aeba3b1c9d8f9163eef4de93e23dc851445587780622525755591738b57",
+      "decodeStatus": "PASS"
     },
     {
       "sourceMediaKey": "wellbeing",
@@ -129,14 +134,19 @@
         "L05Q04"
       ],
       "mimeType": "audio/wav",
-      "path": null,
-      "generationStatus": "BLOCKED",
+      "path": "media/wellbeing.wav",
+      "generationStatus": "PASS",
       "pronunciationReview": "BLOCKED",
       "humanReview": "BLOCKED",
       "devicePlayback": "BLOCKED",
       "acceptedForRelease": false,
-      "decodeStatus": "BLOCKED",
-      "reason": "Browser export paused: Mac locked; no substitute/remote link counted as audio."
+      "sampleRateHz": 44100,
+      "channels": 1,
+      "durationMs": 1579,
+      "peakPcm": 20584,
+      "bytes": 139308,
+      "sha256": "3929227923f4b177e0beae9b7f03af703335ff6b834e68bc9fb0a30a912ff98c",
+      "decodeStatus": "PASS"
     },
     {
       "sourceMediaKey": "origin",
@@ -150,14 +160,19 @@
         "L06Q04"
       ],
       "mimeType": "audio/wav",
-      "path": null,
-      "generationStatus": "BLOCKED",
+      "path": "media/origin.wav",
+      "generationStatus": "PASS",
       "pronunciationReview": "BLOCKED",
       "humanReview": "BLOCKED",
       "devicePlayback": "BLOCKED",
       "acceptedForRelease": false,
-      "decodeStatus": "BLOCKED",
-      "reason": "Browser export paused: Mac locked; no substitute/remote link counted as audio."
+      "sampleRateHz": 44100,
+      "channels": 1,
+      "durationMs": 1289,
+      "peakPcm": 13260,
+      "bytes": 113708,
+      "sha256": "e9ad0139b2cfad5358fecd17aaa7ed97e9b2da226fffe629a23682fa1085da22",
+      "decodeStatus": "PASS"
     },
     {
       "sourceMediaKey": "repeat",
@@ -171,14 +186,19 @@
         "L07Q04"
       ],
       "mimeType": "audio/wav",
-      "path": null,
-      "generationStatus": "BLOCKED",
+      "path": "media/repeat.wav",
+      "generationStatus": "PASS",
       "pronunciationReview": "BLOCKED",
       "humanReview": "BLOCKED",
       "devicePlayback": "BLOCKED",
       "acceptedForRelease": false,
-      "decodeStatus": "BLOCKED",
-      "reason": "Browser export paused: Mac locked; no substitute/remote link counted as audio."
+      "sampleRateHz": 44100,
+      "channels": 1,
+      "durationMs": 1184,
+      "peakPcm": 12813,
+      "bytes": 104492,
+      "sha256": "83ab7d35e33700251bc3d2c152e3750633ddf143d0653f73acd14b95ac8de278",
+      "decodeStatus": "PASS"
     },
     {
       "sourceMediaKey": "water",
@@ -192,14 +212,19 @@
         "L08Q04"
       ],
       "mimeType": "audio/wav",
-      "path": null,
-      "generationStatus": "BLOCKED",
+      "path": "media/water.wav",
+      "generationStatus": "PASS",
       "pronunciationReview": "BLOCKED",
       "humanReview": "BLOCKED",
       "devicePlayback": "BLOCKED",
       "acceptedForRelease": false,
-      "decodeStatus": "BLOCKED",
-      "reason": "Browser export paused: Mac locked; no substitute/remote link counted as audio."
+      "sampleRateHz": 44100,
+      "channels": 1,
+      "durationMs": 1068,
+      "peakPcm": 11066,
+      "bytes": 94252,
+      "sha256": "3fd9ba4a212002a104cc3d95a7676a0d62bfcb3429b08659701e42dbe1eb7034",
+      "decodeStatus": "PASS"
     },
     {
       "sourceMediaKey": "nice-to-meet",
@@ -213,14 +238,19 @@
         "L09Q02"
       ],
       "mimeType": "audio/wav",
-      "path": null,
-      "generationStatus": "BLOCKED",
+      "path": "media/nice-to-meet.wav",
+      "generationStatus": "PASS",
       "pronunciationReview": "BLOCKED",
       "humanReview": "BLOCKED",
       "devicePlayback": "BLOCKED",
       "acceptedForRelease": false,
-      "decodeStatus": "BLOCKED",
-      "reason": "Browser export paused: Mac locked; no substitute/remote link counted as audio."
+      "sampleRateHz": 44100,
+      "channels": 1,
+      "durationMs": 627,
+      "peakPcm": 12456,
+      "bytes": 55340,
+      "sha256": "283164cc8f044ed08f8646130ffb62c84fcad9bcfbdbd412cac9c4e94d27f6be",
+      "decodeStatus": "PASS"
     },
     {
       "sourceMediaKey": "full-name",
@@ -234,14 +264,19 @@
         "A10"
       ],
       "mimeType": "audio/wav",
-      "path": null,
-      "generationStatus": "BLOCKED",
+      "path": "media/full-name.wav",
+      "generationStatus": "PASS",
       "pronunciationReview": "BLOCKED",
       "humanReview": "BLOCKED",
       "devicePlayback": "BLOCKED",
       "acceptedForRelease": false,
-      "decodeStatus": "BLOCKED",
-      "reason": "Browser export paused: Mac locked; no substitute/remote link counted as audio."
+      "sampleRateHz": 44100,
+      "channels": 1,
+      "durationMs": 1695,
+      "peakPcm": 18104,
+      "bytes": 149548,
+      "sha256": "f21e5c42ceabb52dc2789df30af841070c544b2cfc6b332b484fef6c513833b3",
+      "decodeStatus": "PASS"
     }
   ]
 }
