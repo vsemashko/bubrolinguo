@@ -1,0 +1,13 @@
+{
+  "observedAt": "2026-09-12T18:08:00.899513+00:00",
+  "files": [
+    {
+      "path": "apps/learner/App.tsx",
+      "sha256": "70a41baae334119009e1512619e006132d58661c8224ee8501d5616eb32662ef"
+    },
+    {
+      "path": "apps/learner/src/copy.ts",
+      "sha256": "26a89d3ae3082f56cb5e5ac1cc49399346586a77d049f795a5e7d27edbd83c50"
+    }
+  ]
+}

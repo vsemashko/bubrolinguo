@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   SafeAreaView,
+  KeyboardAvoidingView,
   ScrollView,
   View,
   Text,
@@ -48,6 +49,63 @@ function Button({
     >
       <Text style={[s.buttonText, secondary && s.secondaryText]}>{children}</Text>
     </Pressable>
+  );
+}
+function LanguageOptions({
+  language,
+  onChange,
+}: {
+  language: SourceLanguage;
+  onChange: (language: SourceLanguage) => void;
+}) {
+  return (
+    <View style={s.languages}>
+      {(['en', 'ru'] as const).map((value) => (
+        <Pressable
+          key={value}
+          accessibilityRole="radio"
+          accessibilityLabel={value === 'en' ? 'English' : 'Русский'}
+          accessibilityState={{ checked: language === value }}
+          aria-checked={language === value}
+          onPress={() => onChange(value)}
+          style={[s.language, language === value && s.languageActive]}
+        >
+          <Text style={s.languageText}>{value === 'en' ? 'English' : 'Русский'}</Text>
+        </Pressable>
+      ))}
+    </View>
+  );
+}
+function TabIcon({ name, selected }: { name: 'course' | 'words' | 'account'; selected: boolean }) {
+  const color = selected ? '#246148' : '#758077';
+  return (
+    <View
+      style={s.tabIcon}
+      accessibilityElementsHidden
+      importantForAccessibility="no-hide-descendants"
+    >
+      {name === 'course' ? (
+        <>
+          <View style={[s.routeLine, { backgroundColor: color }]} />
+          {[2, 10, 18].map((top) => (
+            <View
+              key={top}
+              style={[s.routeDot, { top, backgroundColor: color, left: top === 10 ? 13 : 4 }]}
+            />
+          ))}
+        </>
+      ) : name === 'words' ? (
+        <>
+          <View style={[s.backCard, { borderColor: color }]} />
+          <View style={[s.frontCard, { borderColor: color }]} />
+        </>
+      ) : (
+        <>
+          <View style={[s.personHead, { borderColor: color }]} />
+          <View style={[s.personBody, { borderColor: color }]} />
+        </>
+      )}
+    </View>
   );
 }
 const message = (e: unknown) => (e instanceof Error ? e.message : String(e));
@@ -412,526 +470,628 @@ export default function App() {
   };
   return (
     <SafeAreaView style={s.root}>
-      <ScrollView contentContainerStyle={s.scroll} keyboardShouldPersistTaps="handled">
-        <View style={s.container}>
-          <View style={s.header}>
-            <View>
-              <Text style={s.brand}>
-                bubrolinguo<Text style={{ color: '#c17a28' }}> ●</Text>
-              </Text>
-              <Text style={s.tag}>{t.tag}</Text>
+      <KeyboardAvoidingView
+        style={s.viewport}
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      >
+        <ScrollView
+          style={s.viewport}
+          contentContainerStyle={s.scroll}
+          keyboardShouldPersistTaps="handled"
+          keyboardDismissMode="on-drag"
+        >
+          <View style={s.container}>
+            <View style={s.header}>
+              <Text style={s.brand}>bubrolinguo</Text>
+              <Text style={s.badge}>{t.fixture}</Text>
             </View>
-            <View style={s.languages}>
-              {(['en', 'ru'] as SourceLanguage[]).map((l) => (
-                <Pressable
-                  key={l}
-                  accessibilityRole="button"
-                  accessibilityLabel={l === 'en' ? 'English' : 'Русский'}
-                  accessibilityState={{ selected: lang === l }}
-                  onPress={() => {
-                    setLang(l);
+            {loading ? (
+              <Text>{t.loading}</Text>
+            ) : !configured ? (
+              <View style={s.card}>
+                <Text style={s.heading}>{t.intro}</Text>
+                <Text style={s.body}>{t.config}</Text>
+              </View>
+            ) : !user || recovering ? (
+              <View style={s.auth}>
+                <Text style={s.heading}>{recovering ? t.updatePassword : t.signIn}</Text>
+                <LanguageOptions
+                  language={lang}
+                  onChange={(language) => {
+                    setLang(language);
                     setNotice('');
                   }}
-                  style={[s.language, lang === l && s.languageActive]}
+                />
+                {!recovering ? (
+                  <>
+                    <Text style={s.label}>{t.email}</Text>
+                    <TextInput
+                      accessibilityLabel={t.email}
+                      autoCapitalize="none"
+                      autoComplete="email"
+                      keyboardType="email-address"
+                      value={email}
+                      onChangeText={setEmail}
+                      style={s.input}
+                    />
+                  </>
+                ) : null}
+                <Text style={s.label}>{t.password}</Text>
+                <TextInput
+                  accessibilityLabel={t.password}
+                  secureTextEntry
+                  autoCapitalize="none"
+                  autoComplete={recovering ? 'new-password' : 'current-password'}
+                  value={password}
+                  onChangeText={setPassword}
+                  style={s.input}
+                />
+                <Button
+                  disabled={busy}
+                  onPress={() => void run(() => auth(recovering ? 'update' : 'login'))}
                 >
-                  <Text style={s.languageText}>{l.toUpperCase()}</Text>
-                </Pressable>
-              ))}
-            </View>
-          </View>
-          <Text style={s.badge}>{t.fixture}</Text>
-          {loading ? (
-            <Text>{t.loading}</Text>
-          ) : !configured ? (
-            <View style={s.card}>
-              <Text style={s.heading}>{t.intro}</Text>
-              <Text style={s.body}>{t.config}</Text>
-            </View>
-          ) : !user || recovering ? (
-            <View style={s.auth}>
-              <Text style={s.heading}>{recovering ? t.updatePassword : t.signIn}</Text>
-              {!recovering ? (
-                <>
-                  <Text style={s.label}>{t.email}</Text>
-                  <TextInput
-                    accessibilityLabel={t.email}
-                    autoCapitalize="none"
-                    autoComplete="email"
-                    keyboardType="email-address"
-                    value={email}
-                    onChangeText={setEmail}
-                    style={s.input}
-                  />
-                </>
-              ) : null}
-              <Text style={s.label}>{t.password}</Text>
-              <TextInput
-                accessibilityLabel={t.password}
-                secureTextEntry
-                autoCapitalize="none"
-                autoComplete={recovering ? 'new-password' : 'current-password'}
-                value={password}
-                onChangeText={setPassword}
-                style={s.input}
-              />
-              <Button
-                disabled={busy}
-                onPress={() => void run(() => auth(recovering ? 'update' : 'login'))}
-              >
-                {recovering ? t.updatePassword : t.signIn}
-              </Button>
-              {!recovering ? (
-                <>
-                  <Button secondary disabled={busy} onPress={() => void run(() => auth('signup'))}>
-                    {t.signUp}
-                  </Button>
-                  <Button secondary disabled={busy} onPress={() => void run(signInGoogle)}>
-                    {t.google}
-                  </Button>
-                  <Button
-                    secondary
-                    disabled={busy || !email}
-                    onPress={() => void run(() => auth('recovery'))}
-                  >
-                    {t.recovery}
-                  </Button>
-                </>
-              ) : null}
-            </View>
-          ) : (
-            <>
-              <View style={s.nav}>
-                {(['course', 'words', 'account'] as Page[]).map((p) => (
-                  <Pressable
-                    key={p}
-                    accessibilityRole="button"
-                    accessibilityState={{ selected: page === p }}
-                    onPress={() => nav(p)}
-                    style={[s.navItem, page === p && s.navSelected]}
-                  >
-                    <Text style={s.navText}>
-                      {p === 'course' ? t.path : p === 'words' ? t.words : t.settings}
-                    </Text>
-                  </Pressable>
-                ))}
+                  {recovering ? t.updatePassword : t.signIn}
+                </Button>
+                {!recovering ? (
+                  <>
+                    <Button
+                      secondary
+                      disabled={busy}
+                      onPress={() => void run(() => auth('signup'))}
+                    >
+                      {t.signUp}
+                    </Button>
+                    <Button secondary disabled={busy} onPress={() => void run(signInGoogle)}>
+                      {t.google}
+                    </Button>
+                    <Button
+                      secondary
+                      disabled={busy || !email}
+                      onPress={() => void run(() => auth('recovery'))}
+                    >
+                      {t.recovery}
+                    </Button>
+                  </>
+                ) : null}
               </View>
-              {page === 'course' ? (
-                <>
-                  <Text style={s.heading}>{t.intro}</Text>
-                  <Text style={s.body}>{t.sub}</Text>
-                  {current && !current.acknowledgement ? (
-                    <View style={s.resume}>
-                      <Text style={s.label}>
-                        {t.saved} · {current.completion ? t.waiting : t.resume}
-                      </Text>
-                      <Button
-                        onPress={() => {
-                          setPage('session');
-                          resetAnswer();
-                        }}
-                      >
-                        {t.resume}
-                      </Button>
-                    </View>
-                  ) : null}
-                  <View style={s.path}>
-                    <View style={s.pathLine} />
-                    <View style={s.lesson}>
-                      <Text style={s.lessonNumber}>{completed ? '✓' : '1'}</Text>
-                      <View style={{ flex: 1 }}>
-                        <Text style={s.lessonTitle}>{t.first}</Text>
-                        <Text style={s.body}>
-                          {lang === 'en'
-                            ? '3 fixture exercises · typed, choice, audio'
-                            : '3 тестовых задания · ввод, выбор, звук'}
+            ) : (
+              <>
+                {page === 'course' ? (
+                  <>
+                    <Text style={s.heading}>{t.intro}</Text>
+                    <Text style={s.footnote}>{t.unit}</Text>
+                    {current && !current.acknowledgement ? (
+                      <View style={s.resume}>
+                        <Text style={s.label}>
+                          {current.bundle.kind === 'words' ? t.words : t.first}
                         </Text>
-                        <Button disabled={busy} onPress={() => void run(() => start('lesson'))}>
-                          {t.start}
+                        <Button
+                          onPress={() => {
+                            setPage('session');
+                            resetAnswer();
+                          }}
+                        >
+                          {t.resume}
                         </Button>
                       </View>
-                    </View>
-                    <View style={[s.lesson, s.planned]}>
-                      <Text style={[s.lessonNumber, s.plannedNumber]}>2</Text>
-                      <View style={{ flex: 1 }}>
-                        <Text style={s.lessonTitle}>{t.next}</Text>
-                        <Text style={s.body}>{t.planned}</Text>
+                    ) : null}
+                    <View style={s.path}>
+                      <View style={s.pathLine} />
+                      <View style={s.lesson}>
+                        <Text style={s.lessonNumber}>{completed ? '✓' : '1'}</Text>
+                        <View style={s.lessonContent}>
+                          <Text style={s.lessonTitle}>{t.first}</Text>
+                          <Text style={s.body}>{t.lessonDetail}</Text>
+                          {!current || current.acknowledgement ? (
+                            <Button disabled={busy} onPress={() => void run(() => start('lesson'))}>
+                              {t.start}
+                            </Button>
+                          ) : null}
+                        </View>
+                      </View>
+                      <View style={[s.lesson, s.planned]}>
+                        <Text style={[s.lessonNumber, s.plannedNumber]}>2</Text>
+                        <View style={s.lessonContent}>
+                          <Text style={s.lessonTitle}>{t.next}</Text>
+                          <Text style={s.body}>{t.planned}</Text>
+                        </View>
+                      </View>
+                      <View style={[s.lesson, s.planned]}>
+                        <Text style={[s.lessonNumber, s.plannedNumber]}>···</Text>
+                        <View style={s.lessonContent}>
+                          <Text style={s.lessonTitle}>A2–B2</Text>
+                          <Text style={s.footnote}>{t.planned}</Text>
+                        </View>
                       </View>
                     </View>
-                    {['A2', 'B1', 'B2'].map((level) => (
-                      <View key={level} style={[s.lesson, s.planned]}>
-                        <Text style={[s.lessonNumber, s.plannedNumber]}>{level}</Text>
-                        <Text style={s.body}>{t.planned}</Text>
-                      </View>
-                    ))}
-                  </View>
-                  <Text style={s.footnote}>{t.contentGate}</Text>
-                </>
-              ) : null}
-              {page === 'words' ? (
-                <>
-                  <Text style={s.heading}>{t.wordTitle}</Text>
-                  <Text style={s.body}>{t.wordSub}</Text>
-                  <View style={s.card}>
-                    <Text style={s.lessonTitle}>dom</Text>
-                    <Text style={s.body}>
-                      {lang === 'en' ? 'house · home' : 'дом'} ·{' '}
-                      {lang === 'en' ? 'noun' : 'существительное'}
-                    </Text>
-                    <Text style={s.body}>
-                      {lang === 'en'
-                        ? 'Example of overlapping packs: Everyday + Home.'
-                        : 'Пример пересечения наборов: Каждый день + Дом.'}
-                    </Text>
-                    <Text style={s.footnote}>{t.fixture}</Text>
-                    <Button disabled={busy} onPress={() => void run(() => start('words'))}>
-                      {t.wordFixture}
-                    </Button>
-                  </View>
-                  <Text style={s.footnote}>{t.contentGate}</Text>
-                </>
-              ) : null}
-              {page === 'account' ? (
-                <View style={s.card}>
-                  <Text style={s.heading}>{t.settings}</Text>
-                  <Text style={s.body}>{user.email}</Text>
-                  <Text style={s.label}>{t.timezone}</Text>
-                  <Text style={s.body}>{timezone}</Text>
-                  <Text style={s.label}>{t.newWords}</Text>
-                  <TextInput
-                    style={s.input}
-                    accessibilityLabel={t.newWords}
-                    keyboardType="number-pad"
-                    value={newWords}
-                    onChangeText={setNewWords}
-                  />
-                  <Text style={s.footnote}>
-                    {lang === 'en'
-                      ? 'Stored preference; this fixture does not allocate new words.'
-                      : 'Настройка сохраняется; тестовое занятие не распределяет новые слова.'}
-                  </Text>
-                  <Button
-                    disabled={busy}
-                    onPress={() =>
-                      void run(async () => {
-                        const n = Number(newWords);
-                        if (!Number.isInteger(n) || n < 0 || n > 50) throw new Error('0–50');
-                        const { error } = await supabase!.rpc('update_preferences', {
-                          p_source_language: lang,
-                          p_new_words_per_day: n,
-                          p_timezone: timezone,
-                        });
-                        if (error) throw error;
-                        setNotice(t.savedSettings);
-                      })
-                    }
-                  >
-                    {lang === 'en' ? 'Save preferences' : 'Сохранить настройки'}
-                  </Button>
-                  <Button secondary disabled={busy} onPress={() => void run(signOut)}>
-                    {t.signOut}
-                  </Button>
-                </View>
-              ) : null}
-              {page === 'session' && current ? (
-                <>
-                  <View style={s.sessionHeader}>
-                    <Text style={s.lessonTitle}>{t.session}</Text>
-                    <Text style={s.footnote}>
-                      {current.acknowledgement
-                        ? t.synced
-                        : current.completion
-                          ? t.waiting
-                          : current.offlineReady
-                            ? t.offline
-                            : t.onlineOnly}
-                    </Text>
-                  </View>
-                  {current.completion ? (
+                  </>
+                ) : null}
+                {page === 'words' ? (
+                  <>
+                    <Text style={s.heading}>{t.wordTitle}</Text>
                     <View style={s.card}>
-                      <Text style={s.heading}>{t.done}</Text>
+                      <Text style={s.lessonTitle}>dom</Text>
                       <Text style={s.body}>
-                        {current.acknowledgement ? t.synced : `${t.saved} · ${t.waiting}`}
+                        {lang === 'en' ? 'house · home' : 'дом'} ·{' '}
+                        {lang === 'en' ? 'noun' : 'существительное'}
                       </Text>
-                      <Text style={s.footnote}>{t.fixture}</Text>
-                      {!current.acknowledgement ? (
-                        <Button disabled={busy} onPress={() => void run(sync)}>
-                          {t.sync}
-                        </Button>
-                      ) : null}
-                      <Button secondary onPress={() => nav('course')}>
-                        {t.back}
+                      <Text style={s.body}>{t.wordPacks}</Text>
+                      <Button disabled={busy} onPress={() => void run(() => start('words'))}>
+                        {t.wordFixture}
                       </Button>
                     </View>
-                  ) : exercise ? (
-                    <View style={s.card}>
-                      <View style={s.progressTrack}>
-                        <View
-                          style={[
-                            s.progressFill,
-                            {
-                              width: `${Math.min(100, (current.cursor / current.bundle.exercises.length) * 100)}%`,
-                            },
-                          ]}
-                        />
-                      </View>
-                      <Text style={s.footnote}>
-                        {Math.min(current.cursor + 1, current.bundle.exercises.length)} /{' '}
-                        {current.bundle.exercises.length}
-                        {current.retryIds.length ? ` · ${t.retry}` : ''}
-                      </Text>
-                      <Text style={s.question}>{exercise.prompt[lang]}</Text>
-                      {exercise.type === 'listening' ? (
-                        <>
-                          <AudioControl
-                            key={exercise.exerciseId}
-                            uri={current.mediaUris[exercise.mediaIds[0]]}
-                            label={t.play}
-                            onPlayed={onPlayed}
-                          />
-                          {played ? <Text style={s.footnote}>{t.played}</Text> : null}
-                        </>
-                      ) : null}
-                      {exercise.type === 'choice' || exercise.responseMode === 'choice' ? (
-                        <View style={s.options}>
-                          {exercise.options?.map((o) => (
-                            <Pressable
-                              key={o.id}
-                              disabled={Boolean(feedback)}
-                              accessibilityRole="radio"
-                              accessibilityState={{ checked: answer === o.id }}
-                              onPress={() => setAnswer(o.id)}
-                              style={[s.option, answer === o.id && s.optionSelected]}
-                            >
-                              <Text style={s.optionText}>{o.text}</Text>
-                            </Pressable>
-                          ))}
-                        </View>
-                      ) : (
-                        <TextInput
-                          accessibilityLabel={t.answer}
-                          maxLength={1000}
-                          editable={!feedback}
-                          style={s.input}
-                          value={answer}
-                          onChangeText={setAnswer}
-                          autoCapitalize="none"
-                          autoCorrect={false}
-                          onSubmitEditing={() => {
-                            if (!busy && answer && !feedback) void run(submit);
-                          }}
-                        />
-                      )}
-                      {feedback ? (
-                        <View style={[s.feedback, !feedback.correct && s.incorrect]}>
-                          <Text style={s.lessonTitle}>
-                            {feedback.correct
-                              ? feedback.spellingFeedback
-                                ? t.spelling
-                                : t.correct
-                              : t.retry}
-                          </Text>
-                          {!feedback.correct || feedback.spellingFeedback ? (
-                            <Text style={s.body}>{feedback.canonical}</Text>
-                          ) : null}
-                          <Button secondary onPress={() => setExplanation(!explanation)}>
-                            {t.explain}
-                          </Button>
-                          {explanation ? (
-                            <Text style={s.body}>{exercise.explanation[lang]}</Text>
-                          ) : null}
-                          <Button disabled={busy} onPress={() => void run(next)}>
-                            {t.continue}
-                          </Button>
-                        </View>
-                      ) : (
-                        <Button
-                          disabled={busy || !answer || (exercise.type === 'listening' && !played)}
-                          onPress={() => void run(submit)}
-                        >
-                          {t.check}
-                        </Button>
-                      )}
-                    </View>
-                  ) : null}
-                  <View style={s.utility}>
+                  </>
+                ) : null}
+                {page === 'account' ? (
+                  <View style={s.card}>
+                    <Text style={s.heading}>{t.settings}</Text>
+                    <Text style={s.body}>{user.email}</Text>
+                    <Text style={s.label}>{t.language}</Text>
+                    <LanguageOptions
+                      language={lang}
+                      onChange={(language) => {
+                        setLang(language);
+                        setNotice('');
+                      }}
+                    />
+                    <Text style={s.label}>{t.timezone}</Text>
+                    <Text style={s.body}>{timezone}</Text>
+                    <Text style={s.label}>{t.newWords}</Text>
+                    <TextInput
+                      style={s.input}
+                      accessibilityLabel={t.newWords}
+                      keyboardType="number-pad"
+                      value={newWords}
+                      onChangeText={setNewWords}
+                    />
+                    <Text style={s.footnote}>{t.preferenceNote}</Text>
                     <Button
-                      secondary
                       disabled={busy}
                       onPress={() =>
                         void run(async () => {
-                          if (user) await reload(user.id);
-                          resetAnswer();
+                          const n = Number(newWords);
+                          if (!Number.isInteger(n) || n < 0 || n > 50) throw new Error('0–50');
+                          const { error } = await supabase!.rpc('update_preferences', {
+                            p_source_language: lang,
+                            p_new_words_per_day: n,
+                            p_timezone: timezone,
+                          });
+                          if (error) throw error;
+                          setNotice(t.savedSettings);
                         })
                       }
                     >
-                      {t.refresh}
+                      {t.savePreferences}
                     </Button>
-                    <Button
-                      secondary
-                      disabled={busy}
-                      onPress={() =>
-                        void run(async () => {
-                          const state = sessionRef.current;
-                          if (!state) return;
-                          const mediaUris = await ensureMedia(state.value.bundle.media, true);
-                          const ready = await shellReady();
-                          await persist({ ...state.value, mediaUris, offlineReady: ready });
-                          setNotice(ready ? t.offline : t.onlineOnly);
-                        })
-                      }
-                    >
-                      {t.repair}
+                    <Button secondary disabled={busy} onPress={() => void run(signOut)}>
+                      {t.signOut}
                     </Button>
+                    <Text style={s.footnote}>{t.contentGate}</Text>
                   </View>
-                </>
-              ) : null}
-            </>
-          )}
-          {busy ? (
-            <Text accessibilityLiveRegion="polite" style={s.footnote}>
-              {t.loading}
-            </Text>
-          ) : null}
-          {notice ? (
-            <Text accessibilityLiveRegion="polite" style={s.notice}>
-              {notice}
-            </Text>
-          ) : null}
-          {error ? (
-            <View style={s.error}>
-              <Text accessibilityRole="alert" style={s.errorText}>
-                {error}
+                ) : null}
+                {page === 'session' && current ? (
+                  <>
+                    <View style={s.sessionHeader}>
+                      <Text style={s.heading}>
+                        {current.bundle.kind === 'words' ? t.words : t.first}
+                      </Text>
+                      <Text style={s.footnote}>
+                        {current.acknowledgement
+                          ? t.synced
+                          : current.completion
+                            ? t.waiting
+                            : current.offlineReady
+                              ? t.offline
+                              : t.onlineOnly}
+                      </Text>
+                    </View>
+                    {current.completion ? (
+                      <View style={s.card}>
+                        <Text style={s.heading}>{t.done}</Text>
+                        <Text style={s.body}>
+                          {current.acknowledgement ? t.synced : `${t.saved} · ${t.waiting}`}
+                        </Text>
+                        {!current.acknowledgement ? (
+                          <Button disabled={busy} onPress={() => void run(sync)}>
+                            {t.sync}
+                          </Button>
+                        ) : null}
+                        <Button
+                          secondary
+                          onPress={() => nav(current.bundle.kind === 'words' ? 'words' : 'course')}
+                        >
+                          {t.back}
+                        </Button>
+                      </View>
+                    ) : exercise ? (
+                      <View style={s.card}>
+                        <View style={s.progressTrack}>
+                          <View
+                            style={[
+                              s.progressFill,
+                              {
+                                width: `${Math.min(100, (current.cursor / current.bundle.exercises.length) * 100)}%`,
+                              },
+                            ]}
+                          />
+                        </View>
+                        <Text style={s.footnote}>
+                          {Math.min(current.cursor + 1, current.bundle.exercises.length)} /{' '}
+                          {current.bundle.exercises.length}
+                          {current.retryIds.length ? ` · ${t.retry}` : ''}
+                        </Text>
+                        <Text style={s.question}>{exercise.prompt[lang]}</Text>
+                        {exercise.type === 'listening' ? (
+                          <>
+                            <AudioControl
+                              key={exercise.exerciseId}
+                              uri={current.mediaUris[exercise.mediaIds[0]]}
+                              label={t.play}
+                              onPlayed={onPlayed}
+                            />
+                            {played ? <Text style={s.footnote}>{t.played}</Text> : null}
+                          </>
+                        ) : null}
+                        {exercise.type === 'choice' || exercise.responseMode === 'choice' ? (
+                          <View style={s.options}>
+                            {exercise.options?.map((o) => (
+                              <Pressable
+                                key={o.id}
+                                disabled={Boolean(feedback)}
+                                accessibilityRole="radio"
+                                accessibilityState={{ checked: answer === o.id }}
+                                aria-checked={answer === o.id}
+                                onPress={() => setAnswer(o.id)}
+                                style={[s.option, answer === o.id && s.optionSelected]}
+                              >
+                                <Text style={s.optionText}>{o.text}</Text>
+                              </Pressable>
+                            ))}
+                          </View>
+                        ) : (
+                          <TextInput
+                            accessibilityLabel={t.answer}
+                            maxLength={1000}
+                            editable={!feedback}
+                            style={s.input}
+                            value={answer}
+                            onChangeText={setAnswer}
+                            autoCapitalize="none"
+                            autoCorrect={false}
+                            onSubmitEditing={() => {
+                              if (!busy && answer && !feedback) void run(submit);
+                            }}
+                          />
+                        )}
+                        {feedback ? (
+                          <View style={[s.feedback, !feedback.correct && s.incorrect]}>
+                            <Text style={s.lessonTitle}>
+                              {feedback.correct
+                                ? feedback.spellingFeedback
+                                  ? t.spelling
+                                  : t.correct
+                                : t.retry}
+                            </Text>
+                            {!feedback.correct || feedback.spellingFeedback ? (
+                              <Text style={s.body}>{feedback.canonical}</Text>
+                            ) : null}
+                            <Button secondary onPress={() => setExplanation(!explanation)}>
+                              {t.explain}
+                            </Button>
+                            {explanation ? (
+                              <Text style={s.body}>{exercise.explanation[lang]}</Text>
+                            ) : null}
+                            <Button disabled={busy} onPress={() => void run(next)}>
+                              {t.continue}
+                            </Button>
+                          </View>
+                        ) : (
+                          <Button
+                            disabled={busy || !answer || (exercise.type === 'listening' && !played)}
+                            onPress={() => void run(submit)}
+                          >
+                            {t.check}
+                          </Button>
+                        )}
+                      </View>
+                    ) : null}
+                    {(!current.offlineReady || error) && !current.acknowledgement ? (
+                      <View style={s.utility}>
+                        <Button
+                          secondary
+                          disabled={busy}
+                          onPress={() =>
+                            void run(async () => {
+                              if (user) await reload(user.id);
+                              resetAnswer();
+                            })
+                          }
+                        >
+                          {t.refresh}
+                        </Button>
+                        <Button
+                          secondary
+                          disabled={busy}
+                          onPress={() =>
+                            void run(async () => {
+                              const state = sessionRef.current;
+                              if (!state) return;
+                              const mediaUris = await ensureMedia(state.value.bundle.media, true);
+                              const ready = await shellReady();
+                              await persist({ ...state.value, mediaUris, offlineReady: ready });
+                              setNotice(ready ? t.offline : t.onlineOnly);
+                            })
+                          }
+                        >
+                          {t.repair}
+                        </Button>
+                      </View>
+                    ) : null}
+                  </>
+                ) : null}
+              </>
+            )}
+            {busy ? (
+              <Text accessibilityLiveRegion="polite" style={s.footnote}>
+                {t.loading}
               </Text>
-            </View>
-          ) : null}
+            ) : null}
+            {notice ? (
+              <Text accessibilityLiveRegion="polite" style={s.notice}>
+                {notice}
+              </Text>
+            ) : null}
+            {error ? (
+              <View style={s.error}>
+                <Text accessibilityRole="alert" style={s.errorText}>
+                  {error}
+                </Text>
+              </View>
+            ) : null}
+          </View>
+        </ScrollView>
+      </KeyboardAvoidingView>
+      {user && !recovering ? (
+        <View style={s.navBar}>
+          <View style={s.nav} accessibilityRole="tablist">
+            {(['course', 'words', 'account'] as const).map((destination) => {
+              const selected =
+                page === destination ||
+                (page === 'session' &&
+                  destination === (current?.bundle.kind === 'words' ? 'words' : 'course'));
+              const label =
+                destination === 'course' ? t.path : destination === 'words' ? t.words : t.settings;
+              return (
+                <Pressable
+                  key={destination}
+                  accessibilityRole="tab"
+                  accessibilityLabel={label}
+                  accessibilityState={{ selected }}
+                  aria-selected={selected}
+                  onPress={() => nav(destination)}
+                  style={[s.navItem, selected && s.navSelected]}
+                >
+                  <TabIcon name={destination} selected={selected} />
+                  <Text style={[s.navText, selected && s.navTextSelected]}>{label}</Text>
+                </Pressable>
+              );
+            })}
+          </View>
         </View>
-      </ScrollView>
+      ) : null}
     </SafeAreaView>
   );
 }
 const s = StyleSheet.create({
-  root: { flex: 1, backgroundColor: '#faf8f2' },
+  root: { flex: 1, backgroundColor: '#ffffff' },
+  viewport: { flex: 1, minHeight: 0, backgroundColor: '#fafbf8' },
   scroll: { flexGrow: 1 },
   container: {
     width: '100%',
-    maxWidth: 760,
+    maxWidth: 680,
     alignSelf: 'center',
-    padding: 24,
-    paddingBottom: 64,
-    gap: 18,
+    padding: 20,
+    paddingBottom: 28,
+    gap: 14,
   },
   header: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    gap: 10,
-    flexWrap: 'wrap',
+    gap: 12,
+    marginBottom: 10,
   },
-  brand: { fontSize: 28, fontWeight: '800', letterSpacing: -1, color: '#18493e' },
-  tag: { fontSize: 12, color: '#52655d', marginTop: 4 },
-  languages: { flexDirection: 'row', gap: 4 },
-  language: { padding: 10, borderRadius: 10 },
-  languageActive: { backgroundColor: '#e0eadd' },
-  languageText: { color: '#18493e', fontWeight: '700' },
+  brand: { fontSize: 22, fontWeight: '800', letterSpacing: -0.7, color: '#214f3e', flexShrink: 1 },
   badge: {
-    fontSize: 12,
-    color: '#785921',
-    backgroundColor: '#f3e8cb',
-    padding: 10,
-    borderRadius: 8,
-    alignSelf: 'flex-start',
+    fontSize: 11,
+    fontWeight: '600',
+    color: '#746748',
+    backgroundColor: '#f2eedf',
+    paddingHorizontal: 9,
+    paddingVertical: 5,
+    borderRadius: 6,
   },
-  heading: { fontSize: 32, lineHeight: 40, fontWeight: '800', color: '#183f35' },
-  body: { fontSize: 16, lineHeight: 25, color: '#46594f' },
-  footnote: { fontSize: 13, lineHeight: 20, color: '#59675d' },
-  nav: { flexDirection: 'row', borderBottomWidth: 1, borderColor: '#d4dcd0', gap: 6 },
-  navItem: { flex: 1, paddingVertical: 16, alignItems: 'center' },
-  navSelected: { borderBottomWidth: 4, borderColor: '#2e7155' },
-  navText: { fontWeight: '700', fontSize: 16, color: '#18493e' },
+  languages: { flexDirection: 'row', gap: 10, flexWrap: 'wrap' },
+  language: {
+    minHeight: 44,
+    paddingHorizontal: 18,
+    paddingVertical: 12,
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: '#d9e1d6',
+  },
+  languageActive: { backgroundColor: '#e8f1e8', borderColor: '#387552' },
+  languageText: { color: '#214f3e', fontWeight: '600', fontSize: 15 },
+  heading: {
+    fontSize: 26,
+    lineHeight: 33,
+    fontWeight: '700',
+    letterSpacing: -0.4,
+    color: '#203f32',
+    flexShrink: 1,
+  },
+  body: { fontSize: 15, lineHeight: 23, color: '#526357', flexShrink: 1 },
+  footnote: { fontSize: 13, lineHeight: 20, color: '#667267', flexShrink: 1 },
+  navBar: {
+    borderTopWidth: 1,
+    borderColor: '#e1e6dd',
+    backgroundColor: '#fff',
+    flexShrink: 0,
+    paddingHorizontal: 16,
+    paddingTop: 6,
+    paddingBottom: Platform.OS === 'web' ? 12 : 4,
+  },
+  nav: { flexDirection: 'row', width: '100%', maxWidth: 640, alignSelf: 'center', gap: 8 },
+  navItem: {
+    flex: 1,
+    minWidth: 0,
+    minHeight: 58,
+    paddingVertical: 7,
+    gap: 5,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 12,
+  },
+  navSelected: { backgroundColor: '#edf4e9' },
+  navText: { fontWeight: '500', fontSize: 12, color: '#67746a' },
+  navTextSelected: { color: '#246148', fontWeight: '700' },
+  tabIcon: { width: 24, height: 24 },
+  routeLine: {
+    position: 'absolute',
+    width: 2,
+    height: 18,
+    left: 9,
+    top: 3,
+    transform: [{ rotate: '-28deg' }],
+  },
+  routeDot: { position: 'absolute', width: 6, height: 6, borderRadius: 3 },
+  backCard: {
+    position: 'absolute',
+    width: 15,
+    height: 18,
+    left: 3,
+    top: 1,
+    borderWidth: 1.7,
+    borderRadius: 3,
+  },
+  frontCard: {
+    position: 'absolute',
+    width: 15,
+    height: 18,
+    left: 7,
+    top: 5,
+    borderWidth: 1.7,
+    borderRadius: 3,
+    backgroundColor: '#fff',
+  },
+  personHead: { width: 9, height: 9, left: 7.5, top: 1, borderWidth: 1.7, borderRadius: 5 },
+  personBody: {
+    width: 20,
+    height: 10,
+    left: 2,
+    top: 4,
+    borderWidth: 1.7,
+    borderTopLeftRadius: 10,
+    borderTopRightRadius: 10,
+    borderBottomLeftRadius: 3,
+    borderBottomRightRadius: 3,
+  },
   card: {
     backgroundColor: '#fff',
     borderWidth: 1,
-    borderColor: '#d8dfd2',
-    borderRadius: 24,
-    padding: 24,
-    gap: 18,
+    borderColor: '#dce4d7',
+    borderRadius: 18,
+    padding: 18,
+    gap: 16,
+    minWidth: 0,
   },
-  auth: { maxWidth: 480, width: '100%', alignSelf: 'center', gap: 14, paddingVertical: 24 },
-  label: { fontSize: 15, fontWeight: '700', color: '#294e3d' },
+  auth: { maxWidth: 440, width: '100%', alignSelf: 'center', gap: 14, paddingVertical: 12 },
+  label: { fontSize: 14, fontWeight: '600', color: '#294e3d' },
   input: {
     backgroundColor: '#fff',
-    borderWidth: 2,
-    borderColor: '#aab9aa',
-    padding: 16,
-    borderRadius: 12,
-    fontSize: 19,
-    minHeight: 56,
+    borderWidth: 1.5,
+    borderColor: '#acbdaa',
+    padding: 14,
+    borderRadius: 10,
+    fontSize: 17,
+    minHeight: 50,
     color: '#173d32',
+    minWidth: 0,
   },
   button: {
     backgroundColor: '#2e7155',
-    borderRadius: 14,
-    paddingHorizontal: 20,
-    paddingVertical: 16,
-    minHeight: 54,
+    borderRadius: 12,
+    paddingHorizontal: 16,
+    paddingVertical: 14,
+    minHeight: 50,
     alignItems: 'center',
-    borderBottomWidth: 4,
+    justifyContent: 'center',
+    borderBottomWidth: 3,
     borderBottomColor: '#20533d',
   },
-  buttonText: { color: '#fff', fontSize: 16, fontWeight: '700', textAlign: 'center' },
-  secondary: {
-    backgroundColor: '#f6f8f2',
-    borderWidth: 1,
-    borderColor: '#bdcbbb',
-    borderBottomWidth: 2,
-    borderBottomColor: '#bdcbbb',
+  buttonText: {
+    color: '#fff',
+    fontSize: 16,
+    lineHeight: 22,
+    fontWeight: '600',
+    textAlign: 'center',
+    flexShrink: 1,
   },
-  secondaryText: { color: '#22513d' },
+  secondary: {
+    backgroundColor: '#fff',
+    borderWidth: 1,
+    borderColor: '#c9d5c3',
+    borderBottomWidth: 1,
+    borderBottomColor: '#c9d5c3',
+  },
+  secondaryText: { color: '#315b44' },
   disabled: { opacity: 0.45 },
-  path: { position: 'relative', gap: 28, paddingVertical: 10 },
+  path: { position: 'relative', gap: 26, paddingTop: 14, paddingBottom: 4 },
   pathLine: {
     position: 'absolute',
     top: 40,
-    bottom: 50,
-    left: 32,
-    width: 4,
-    backgroundColor: '#d8dfd2',
+    bottom: 30,
+    left: 25,
+    width: 3,
+    backgroundColor: '#dce5d6',
   },
-  lesson: { flexDirection: 'row', gap: 22, alignItems: 'center' },
+  lesson: { flexDirection: 'row', gap: 16, alignItems: 'center', minWidth: 0 },
+  lessonContent: { flex: 1, minWidth: 0, gap: 7 },
   lessonNumber: {
-    width: 64,
-    height: 64,
+    width: 52,
+    height: 52,
+    flexShrink: 0,
     textAlign: 'center',
-    lineHeight: 64,
-    borderRadius: 32,
+    lineHeight: 52,
+    borderRadius: 26,
     overflow: 'hidden',
-    fontWeight: '800',
-    fontSize: 24,
+    fontWeight: '700',
+    fontSize: 20,
     backgroundColor: '#2e7155',
     color: '#fff',
   },
-  lessonTitle: { fontSize: 20, fontWeight: '700', color: '#214a39', marginBottom: 6 },
-  planned: { paddingVertical: 12 },
-  plannedNumber: { backgroundColor: '#e3e6dc', color: '#6c7869' },
-  resume: { padding: 20, borderRadius: 20, backgroundColor: '#e7efdf', gap: 12 },
+  lessonTitle: { fontSize: 18, lineHeight: 25, fontWeight: '600', color: '#2d4e3b', flexShrink: 1 },
+  planned: { paddingVertical: 10 },
+  plannedNumber: { backgroundColor: '#e7ece1', color: '#798471' },
+  resume: { padding: 16, borderRadius: 16, backgroundColor: '#eaf2e2', gap: 10 },
   sessionHeader: { gap: 4 },
-  progressTrack: { height: 10, backgroundColor: '#e4e9dd', borderRadius: 8, overflow: 'hidden' },
-  progressFill: { height: 10, backgroundColor: '#65a56b' },
-  question: { fontSize: 24, lineHeight: 32, fontWeight: '700', color: '#243f33' },
-  options: { gap: 12 },
-  option: { borderWidth: 2, borderColor: '#c7d1c1', padding: 18, borderRadius: 14 },
+  progressTrack: { height: 8, backgroundColor: '#e4e9dd', borderRadius: 8, overflow: 'hidden' },
+  progressFill: { height: 8, backgroundColor: '#65a56b' },
+  question: { fontSize: 21, lineHeight: 29, fontWeight: '600', color: '#243f33', flexShrink: 1 },
+  options: { gap: 10 },
+  option: { borderWidth: 1.5, borderColor: '#c7d1c1', padding: 16, borderRadius: 12 },
   optionSelected: { borderColor: '#2e7155', backgroundColor: '#eef5e8' },
-  optionText: { fontSize: 20, color: '#234b39' },
-  feedback: { padding: 20, backgroundColor: '#e7f2df', borderRadius: 18, gap: 12 },
+  optionText: { fontSize: 18, lineHeight: 25, color: '#234b39', flexShrink: 1 },
+  feedback: { padding: 16, backgroundColor: '#e7f2df', borderRadius: 14, gap: 12 },
   incorrect: { backgroundColor: '#fff0d8' },
   utility: { gap: 10 },
-  notice: { fontSize: 15, color: '#235538', padding: 12 },
+  notice: { fontSize: 14, lineHeight: 21, color: '#235538', padding: 10 },
   error: {
-    padding: 16,
+    padding: 14,
     backgroundColor: '#fff0df',
     borderWidth: 1,
     borderColor: '#bd8e62',
-    borderRadius: 12,
+    borderRadius: 10,
   },
-  errorText: { color: '#783d1e', fontSize: 15, lineHeight: 23 },
+  errorText: { color: '#783d1e', fontSize: 14, lineHeight: 21 },
 });
