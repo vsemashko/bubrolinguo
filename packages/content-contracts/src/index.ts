@@ -50,8 +50,9 @@ export interface Bundle {
   accountId: string;
   sessionId: string;
   contentVersion: string;
-  kind: 'lesson' | 'words' | 'assessment';
+  kind: 'lesson' | 'words' | 'assessment' | 'practice';
   lessonId?: string;
+  practiceSources?: { exerciseId: string; mistakeId: string }[];
   sourceLanguage: SourceLanguage;
   issuedAt: string;
   timezone: string;
@@ -116,7 +117,7 @@ export function validateBundle(value: unknown): asserts value is Bundle {
     !nonempty(b.contentVersion) ||
     b.gradingVersion !== 'pl-normalize-v1' ||
     !['en', 'ru'].includes(b.sourceLanguage) ||
-    !['lesson', 'words', 'assessment'].includes(b.kind) ||
+    !['lesson', 'words', 'assessment', 'practice'].includes(b.kind) ||
     !nonempty(b.timezone) ||
     !nonempty(b.dayBucketId) ||
     !nonempty(b.schedulerVersion) ||
@@ -131,6 +132,17 @@ export function validateBundle(value: unknown): asserts value is Bundle {
     !Array.isArray(b.media)
   )
     throw new Error('Empty or oversized session');
+  if (
+    b.kind === 'practice' &&
+    (!Array.isArray(b.practiceSources) ||
+      b.practiceSources.length !== b.exercises.length ||
+      new Set(b.practiceSources.map((s) => s.exerciseId)).size !== b.exercises.length ||
+      new Set(b.practiceSources.map((s) => s.mistakeId)).size !== b.exercises.length ||
+      b.practiceSources.some(
+        (s) => !nonempty(s.mistakeId) || !b.exercises.some((e) => e.exerciseId === s.exerciseId)
+      ))
+  )
+    throw new Error('Invalid practice source mapping');
   try {
     new Intl.DateTimeFormat('en', { timeZone: b.timezone }).format();
   } catch {

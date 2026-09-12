@@ -29,30 +29,13 @@ import { copy } from './src/copy';
 import { AudioControl } from './src/AudioControl';
 import { CoursePath } from './src/CoursePath';
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { Button } from './src/Button';
+import { PracticeOverview, type PracticeMistake } from './src/PracticeOverview';
+import { slotForKind, type SessionSlot } from './src/session-slots';
 
-type Page = 'course' | 'words' | 'account' | 'session';
-function Button({
-  children,
-  onPress,
-  disabled = false,
-  secondary = false,
-}: {
-  children: React.ReactNode;
-  onPress: () => void;
-  disabled?: boolean;
-  secondary?: boolean;
-}) {
-  return (
-    <Pressable
-      accessibilityRole="button"
-      disabled={disabled}
-      onPress={onPress}
-      style={[s.button, secondary && s.secondary, disabled && s.disabled]}
-    >
-      <Text style={[s.buttonText, secondary && s.secondaryText]}>{children}</Text>
-    </Pressable>
-  );
-}
+type MainPage = 'course' | 'words' | 'practice';
+type Page = MainPage | 'account' | 'session';
+type SessionMap = Record<SessionSlot, StoredSession | null>;
 function LanguageOptions({
   language,
   onChange,
@@ -86,7 +69,6 @@ export default function App() {
     [loading, setLoading] = useState(true),
     [busy, setBusy] = useState(false);
   const [page, setPage] = useState<Page>('course'),
-    [stored, setStored] = useState<StoredSession | null>(null),
     [notice, setNotice] = useState(''),
     [error, setError] = useState('');
   const [email, setEmail] = useState(''),
@@ -99,13 +81,32 @@ export default function App() {
   const [newWords, setNewWords] = useState('10'),
     [timezone, setTimezone] = useState(Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'),
     [completed, setCompleted] = useState(false);
+  const [sessions, setSessions] = useState<SessionMap>({ learning: null, practice: null });
+  const [activeSlot, setActiveSlot] = useState<SessionSlot>('learning');
+  const [mainPage, setMainPage] = useState<MainPage>('course');
+  const [mistakes, setMistakes] = useState<PracticeMistake[] | null>(null);
+  const [practiceLoading, setPracticeLoading] = useState(false);
+  const [practiceError, setPracticeError] = useState('');
+  const stored = sessions[activeSlot];
   const identity = useRef<string | null>(null);
   const generation = useRef(0);
   const operation = useRef(false);
-  const sessionRef = useRef<StoredSession | null>(null);
-  const assignStored = (v: StoredSession | null) => {
-    sessionRef.current = v;
-    setStored(v);
+  const practiceRequest = useRef(0);
+  const navigationRevision = useRef(0);
+  const sessionRefs = useRef<SessionMap>({ learning: null, practice: null });
+  const assignStored = (value: StoredSession | null, slot: SessionSlot) => {
+    sessionRefs.current = { ...sessionRefs.current, [slot]: value };
+    setSessions(sessionRefs.current);
+  };
+  const clearSessions = () => {
+    sessionRefs.current = { learning: null, practice: null };
+    setSessions(sessionRefs.current);
+    setActiveSlot('learning');
+    setMainPage('course');
+    setMistakes(null);
+    setPracticeError('');
+    setPracticeLoading(false);
+    practiceRequest.current++;
   };
   const current = stored?.value;
   const exercise =
@@ -119,23 +120,84 @@ export default function App() {
     setExplanation(false);
     setPlayed(false);
   };
-  const reload = useCallback(async (id: string) => {
+  const reload = useCallback(async (id: string, slot: SessionSlot) => {
     const version = generation.current;
-    const saved = await readSession(id);
-    if (identity.current !== id || generation.current !== version) return;
-    assignStored(saved);
+    const revisionBefore = sessionRefs.current[slot]?.revision;
+    const saved = await readSession(id, slot);
+    if (
+      identity.current !== id ||
+      generation.current !== version ||
+      sessionRefs.current[slot]?.revision !== revisionBefore
+    )
+      return;
+    if (saved) {
+      validateBundle(saved.value.bundle);
+      if (saved.value.bundle.accountId !== id || slotForKind(saved.value.bundle.kind) !== slot)
+        throw new Error('Saved session account or slot mismatch');
+    }
+    assignStored(saved, slot);
     if (saved && !saved.value.acknowledgement) {
       try {
         const mediaUris = await ensureMedia(saved.value.bundle.media, false);
         const ready = await shellReady();
-        if (identity.current === id && generation.current === version)
-          assignStored({ ...saved, value: { ...saved.value, mediaUris, offlineReady: ready } });
+        if (
+          identity.current === id &&
+          generation.current === version &&
+          sessionRefs.current[slot]?.revision === saved.revision
+        )
+          assignStored(
+            { ...saved, value: { ...saved.value, mediaUris, offlineReady: ready } },
+            slot
+          );
       } catch (e) {
-        if (identity.current === id && generation.current === version) {
-          assignStored({ ...saved, value: { ...saved.value, offlineReady: false } });
+        if (
+          identity.current === id &&
+          generation.current === version &&
+          sessionRefs.current[slot]?.revision === saved.revision
+        ) {
+          assignStored({ ...saved, value: { ...saved.value, offlineReady: false } }, slot);
           setError(message(e));
         }
       }
+    }
+  }, []);
+  const loadMistakes = useCallback(async () => {
+    const id = identity.current;
+    const version = generation.current;
+    if (!id || !supabase) return;
+    const request = ++practiceRequest.current;
+    setPracticeLoading(true);
+    setPracticeError('');
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 10000);
+    try {
+      const { data, error } = await supabase
+        .rpc('list_practice_mistakes')
+        .abortSignal(controller.signal);
+      if (
+        identity.current !== id ||
+        generation.current !== version ||
+        practiceRequest.current !== request
+      )
+        return;
+      if (error) throw error;
+      if (!Array.isArray(data)) throw new Error('Unexpected mistake list');
+      setMistakes(data);
+    } catch (e) {
+      if (
+        identity.current === id &&
+        generation.current === version &&
+        practiceRequest.current === request
+      )
+        setPracticeError(message(e));
+    } finally {
+      clearTimeout(timeout);
+      if (
+        identity.current === id &&
+        generation.current === version &&
+        practiceRequest.current === request
+      )
+        setPracticeLoading(false);
     }
   }, []);
   const changeUser = useCallback(
@@ -143,7 +205,7 @@ export default function App() {
       if (identity.current !== u?.id) {
         generation.current++;
         identity.current = u?.id ?? null;
-        assignStored(null);
+        clearSessions();
         setPage('course');
         resetAnswer();
         setCompleted(false);
@@ -153,7 +215,10 @@ export default function App() {
       }
       setUser(u);
       if (u) {
-        void reload(u.id).catch((e) => setError(message(e)));
+        void Promise.all([reload(u.id, 'learning'), reload(u.id, 'practice')]).catch((e) => {
+          if (identity.current === u.id) setError(message(e));
+        });
+        void loadMistakes();
         setTimeout(() => {
           void (async () => {
             const id = u.id;
@@ -171,7 +236,7 @@ export default function App() {
       }
       setLoading(false);
     },
-    [reload]
+    [reload, loadMistakes]
   );
   useEffect(() => {
     if (!supabase) {
@@ -228,46 +293,67 @@ export default function App() {
       setBusy(false);
     }
   }
-  async function persist(value: ActiveSession) {
+  async function persist(value: ActiveSession, expectedRevision: number) {
     const id = identity.current;
+    const version = generation.current;
     if (!id || id !== value.bundle.accountId) throw new Error(t.needsAuth);
-    const before = sessionRef.current;
-    const saved = await saveSession(id, value, before?.revision ?? 0);
-    if (identity.current === id) assignStored(saved);
+    const slot = slotForKind(value.bundle.kind);
+    const saved = await saveSession(id, value, expectedRevision, slot);
+    if (identity.current === id && generation.current === version) assignStored(saved, slot);
     return saved;
   }
   async function sync() {
-    const state = sessionRef.current;
     const id = identity.current;
-    if (!supabase || !state?.value.completion || state.value.acknowledgement || !id) return;
-    const token = await supabase.auth.getSession();
-    if (
-      token.data.session?.user.id !== id ||
-      state.value.bundle.accountId !== id ||
-      identity.current !== id
-    )
-      throw new Error(t.needsAuth);
     const version = generation.current;
-    const { data, error } = await supabase.rpc('complete_session', {
-      p_event: state.value.completion,
-    });
-    if (error) throw new Error(error.code === 'PGRST301' ? t.needsAuth : error.message);
-    if (identity.current !== id || generation.current !== version) return;
-    if (
-      data?.eventId !== state.value.completion.eventId ||
-      data?.sessionId !== state.value.bundle.sessionId
-    )
-      throw new Error('Unexpected sync acknowledgement');
-    await persist({
-      ...state.value,
-      acknowledgement: { eventId: data.eventId, sessionId: data.sessionId },
-    });
-    setNotice(t.synced);
-    if (state.value.bundle.kind === 'lesson') setCompleted(true);
+    if (!supabase || !id) return;
+    let failure: Error | null = null;
+    for (const slot of ['learning', 'practice'] as const) {
+      const state = sessionRefs.current[slot];
+      if (!state?.value.completion || state.value.acknowledgement) continue;
+      try {
+        const token = await supabase.auth.getSession();
+        if (
+          token.data.session?.user.id !== id ||
+          state.value.bundle.accountId !== id ||
+          identity.current !== id ||
+          generation.current !== version
+        )
+          throw new Error(t.needsAuth);
+        const { data, error } = await supabase.rpc('complete_session', {
+          p_event: state.value.completion,
+        });
+        if (error) throw new Error(error.code === 'PGRST301' ? t.needsAuth : error.message);
+        if (identity.current !== id || generation.current !== version) return;
+        if (
+          data?.eventId !== state.value.completion.eventId ||
+          data?.sessionId !== state.value.bundle.sessionId
+        )
+          throw new Error('Unexpected sync acknowledgement');
+        await persist(
+          {
+            ...state.value,
+            acknowledgement: { eventId: data.eventId, sessionId: data.sessionId },
+          },
+          state.revision
+        );
+        if (identity.current !== id || generation.current !== version) return;
+        setNotice(t.synced);
+        if (state.value.bundle.kind === 'lesson') setCompleted(true);
+      } catch (e) {
+        if (identity.current !== id || generation.current !== version) return;
+        failure ??= new Error(message(e));
+      }
+    }
+    await loadMistakes();
+    if (failure) throw failure;
   }
   useEffect(() => {
     const attemptSync = () => {
-      if (sessionRef.current?.value.completion && !sessionRef.current.value.acknowledgement)
+      if (
+        Object.values(sessionRefs.current).some(
+          (state) => state?.value.completion && !state.value.acknowledgement
+        )
+      )
         void run(sync);
     };
     if (Platform.OS === 'web') {
@@ -281,13 +367,17 @@ export default function App() {
   });
   async function start(kind: 'lesson' | 'words') {
     if (!supabase || !user) return;
-    if (sessionRef.current && !sessionRef.current.value.acknowledgement) {
+    setActiveSlot('learning');
+    if (sessionRefs.current.learning && !sessionRefs.current.learning.value.acknowledgement) {
+      resetAnswer();
       setPage('session');
       return;
     }
     setNotice(t.download);
     const id = user.id;
     const version = generation.current;
+    const destinationRevision = navigationRevision.current;
+    const expectedRevision = sessionRefs.current.learning?.revision ?? 0;
     const { data, error } = await supabase.rpc('begin_session', {
       p_source_language: lang,
       p_timezone: timezone,
@@ -300,20 +390,77 @@ export default function App() {
     const mediaUris = await ensureMedia(b.media, true);
     const ready = await shellReady();
     if (identity.current !== id || generation.current !== version) return;
-    await persist({
-      bundle: b,
-      attempts: [],
-      cursor: 0,
-      retryIds: [],
-      mediaUris,
-      offlineReady: ready,
+    await persist(
+      {
+        bundle: b,
+        attempts: [],
+        cursor: 0,
+        retryIds: [],
+        mediaUris,
+        offlineReady: ready,
+      },
+      expectedRevision
+    );
+    if (identity.current !== id || generation.current !== version) return;
+    if (navigationRevision.current === destinationRevision) {
+      setActiveSlot('learning');
+      setPage('session');
+      resetAnswer();
+    }
+    setNotice('');
+  }
+  async function startPractice() {
+    if (!supabase || !user) return;
+    setActiveSlot('practice');
+    if (sessionRefs.current.practice && !sessionRefs.current.practice.value.acknowledgement) {
+      setPage('session');
+      resetAnswer();
+      return;
+    }
+    const id = user.id;
+    const version = generation.current;
+    const destinationRevision = navigationRevision.current;
+    const expectedRevision = sessionRefs.current.practice?.revision ?? 0;
+    setNotice(t.download);
+    const { data, error } = await supabase.rpc('begin_practice_session', {
+      p_source_language: lang,
+      p_timezone: timezone,
+      p_limit: 10,
     });
-    setPage('session');
-    resetAnswer();
+    if (error) {
+      await loadMistakes();
+      throw error;
+    }
+    const bundle = await verifyCanonicalBundle(data);
+    validateBundle(bundle);
+    if (bundle.accountId !== id || bundle.kind !== 'practice')
+      throw new Error('Practice bundle account mismatch');
+    const mediaUris = await ensureMedia(bundle.media, true);
+    const ready = await shellReady();
+    if (identity.current !== id || generation.current !== version) return;
+    await persist(
+      {
+        bundle,
+        attempts: [],
+        cursor: 0,
+        retryIds: [],
+        mediaUris,
+        offlineReady: ready,
+      },
+      expectedRevision
+    );
+    if (identity.current !== id || generation.current !== version) return;
+    if (navigationRevision.current === destinationRevision) {
+      setActiveSlot('practice');
+      setPage('session');
+      resetAnswer();
+    }
     setNotice('');
   }
   async function submit() {
     if (!current || !exercise) return;
+    const ownerGeneration = generation.current;
+    const destinationRevision = navigationRevision.current;
     if (answer.length > 1000)
       throw new Error(
         lang === 'en'
@@ -331,15 +478,25 @@ export default function App() {
       revealed: false,
       ...(exercise.type === 'listening' ? { playbackConfirmed: played } : {}),
     };
-    await persist({
-      ...current,
-      attempts: [...current.attempts, a],
-      pendingAttemptId: a.attemptId,
-    });
-    setFeedback(result);
+    await persist(
+      {
+        ...current,
+        attempts: [...current.attempts, a],
+        pendingAttemptId: a.attemptId,
+      },
+      stored?.revision ?? 0
+    );
+    if (
+      identity.current === current.bundle.accountId &&
+      generation.current === ownerGeneration &&
+      navigationRevision.current === destinationRevision
+    )
+      setFeedback(result);
   }
   async function next() {
     if (!current || !exercise || !feedback) return;
+    const ownerGeneration = generation.current;
+    const destinationRevision = navigationRevision.current;
     let retries = [...current.retryIds];
     let cursor = current.cursor;
     if (cursor < current.bundle.exercises.length) {
@@ -363,8 +520,10 @@ export default function App() {
         completedAt: new Date().toISOString(),
       };
     }
-    await persist(updated);
-    resetAnswer();
+    await persist(updated, stored?.revision ?? 0);
+    if (identity.current !== current.bundle.accountId || generation.current !== ownerGeneration)
+      return;
+    if (navigationRevision.current === destinationRevision) resetAnswer();
     if (updated.completion) {
       setNotice(t.waiting);
       try {
@@ -416,7 +575,7 @@ export default function App() {
   async function signOut() {
     generation.current++;
     identity.current = null;
-    assignStored(null);
+    clearSessions();
     setUser(null);
     resetAnswer();
     setPage('course');
@@ -433,7 +592,19 @@ export default function App() {
     }
   }, [stored?.value.pendingAttemptId, page]);
   const onPlayed = useCallback(() => setPlayed(true), []);
+  const sessionOrigin: MainPage =
+    current?.bundle.kind === 'practice'
+      ? 'practice'
+      : current?.bundle.kind === 'words'
+        ? 'words'
+        : 'course';
   const nav = (destination: Page) => {
+    navigationRevision.current++;
+    if (destination === 'course' || destination === 'words' || destination === 'practice') {
+      setMainPage(destination);
+      setActiveSlot(destination === 'practice' ? 'practice' : 'learning');
+      if (destination === 'practice') void loadMistakes();
+    }
     setPage(destination);
     setError('');
     setNotice('');
@@ -444,8 +615,14 @@ export default function App() {
         <View style={s.focusHeader}>
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel={current.bundle.kind === 'words' ? t.backToWords : t.backToCourse}
-            onPress={() => nav(current.bundle.kind === 'words' ? 'words' : 'course')}
+            accessibilityLabel={
+              sessionOrigin === 'practice'
+                ? t.backToPractice
+                : sessionOrigin === 'words'
+                  ? t.backToWords
+                  : t.backToCourse
+            }
+            onPress={() => nav(sessionOrigin)}
             style={s.exitButton}
           >
             <Ionicons accessible={false} aria-hidden name="close" size={27} color="#87937e" />
@@ -480,7 +657,27 @@ export default function App() {
             {page !== 'session' ? (
               <View style={s.header}>
                 <Text style={s.brand}>bubrolinguo</Text>
-                <Text style={s.badge}>{t.fixture}</Text>
+                <View style={s.headerActions}>
+                  <Text style={s.badge}>{t.fixture}</Text>
+                  {user && !recovering ? (
+                    <Pressable
+                      accessibilityRole="button"
+                      accessibilityLabel={t.settings}
+                      accessibilityState={{ selected: page === 'account' }}
+                      aria-pressed={page === 'account'}
+                      onPress={() => nav(page === 'account' ? mainPage : 'account')}
+                      style={[s.accountButton, page === 'account' && s.accountButtonSelected]}
+                    >
+                      <Ionicons
+                        accessible={false}
+                        aria-hidden
+                        name="person-circle-outline"
+                        size={30}
+                        color="#547761"
+                      />
+                    </Pressable>
+                  ) : null}
+                </View>
               </View>
             ) : null}
             {loading ? (
@@ -560,7 +757,9 @@ export default function App() {
                     completed={completed}
                     busy={busy}
                     pendingKind={
-                      current && !current.acknowledgement ? current.bundle.kind : undefined
+                      current && !current.acknowledgement && current.bundle.kind !== 'practice'
+                        ? current.bundle.kind
+                        : undefined
                     }
                     onLesson={() => void run(() => start('lesson'))}
                     onResume={() => {
@@ -603,6 +802,23 @@ export default function App() {
                       </Button>
                     </View>
                   </>
+                ) : null}
+                {page === 'practice' ? (
+                  <PracticeOverview
+                    language={lang}
+                    mistakes={mistakes}
+                    loading={practiceLoading}
+                    error={practiceError}
+                    busy={busy}
+                    session={sessions.practice?.value}
+                    onStart={() => void run(startPractice)}
+                    onResume={() => {
+                      setActiveSlot('practice');
+                      setPage('session');
+                      resetAnswer();
+                    }}
+                    onRefresh={() => void loadMistakes()}
+                  />
                 ) : null}
                 {page === 'account' ? (
                   <View style={s.card}>
@@ -655,7 +871,11 @@ export default function App() {
                   <>
                     <View style={s.sessionHeader}>
                       <Text style={s.heading}>
-                        {current.bundle.kind === 'words' ? t.words : t.first}
+                        {current.bundle.kind === 'practice'
+                          ? t.practice
+                          : current.bundle.kind === 'words'
+                            ? t.words
+                            : t.first}
                       </Text>
                       <Text style={s.footnote}>
                         {current.acknowledgement
@@ -678,10 +898,7 @@ export default function App() {
                             {t.sync}
                           </Button>
                         ) : null}
-                        <Button
-                          secondary
-                          onPress={() => nav(current.bundle.kind === 'words' ? 'words' : 'course')}
-                        >
+                        <Button secondary onPress={() => nav(sessionOrigin)}>
                           {t.back}
                         </Button>
                       </View>
@@ -770,7 +987,7 @@ export default function App() {
                           disabled={busy}
                           onPress={() =>
                             void run(async () => {
-                              if (user) await reload(user.id);
+                              if (user) await reload(user.id, activeSlot);
                               resetAnswer();
                             })
                           }
@@ -782,11 +999,14 @@ export default function App() {
                           disabled={busy}
                           onPress={() =>
                             void run(async () => {
-                              const state = sessionRef.current;
+                              const state = sessionRefs.current[activeSlot];
                               if (!state) return;
                               const mediaUris = await ensureMedia(state.value.bundle.media, true);
                               const ready = await shellReady();
-                              await persist({ ...state.value, mediaUris, offlineReady: ready });
+                              await persist(
+                                { ...state.value, mediaUris, offlineReady: ready },
+                                state.revision
+                              );
                               setNotice(ready ? t.offline : t.onlineOnly);
                             })
                           }
@@ -822,10 +1042,10 @@ export default function App() {
       {user && !recovering && page !== 'session' ? (
         <View style={s.navBar}>
           <View style={s.nav} accessibilityRole="tablist">
-            {(['course', 'words', 'account'] as const).map((destination) => {
+            {(['course', 'words', 'practice'] as const).map((destination) => {
               const selected = page === destination;
               const label =
-                destination === 'course' ? t.path : destination === 'words' ? t.words : t.settings;
+                destination === 'course' ? t.path : destination === 'words' ? t.words : t.practice;
               return (
                 <Pressable
                   key={destination}
@@ -850,7 +1070,7 @@ export default function App() {
                           ? 'home'
                           : destination === 'words'
                             ? 'layers'
-                            : 'person'
+                            : 'barbell'
                       }
                       size={28}
                       color={
@@ -874,6 +1094,15 @@ export default function App() {
 }
 const s = StyleSheet.create({
   root: { flex: 1, backgroundColor: '#ffffff' },
+  headerActions: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  accountButton: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  accountButtonSelected: { backgroundColor: '#e8f2e4' },
   focusHeader: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -992,34 +1221,6 @@ const s = StyleSheet.create({
     color: '#173d32',
     minWidth: 0,
   },
-  button: {
-    backgroundColor: '#2e7155',
-    borderRadius: 12,
-    paddingHorizontal: 16,
-    paddingVertical: 14,
-    minHeight: 50,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderBottomWidth: 3,
-    borderBottomColor: '#20533d',
-  },
-  buttonText: {
-    color: '#fff',
-    fontSize: 16,
-    lineHeight: 22,
-    fontWeight: '600',
-    textAlign: 'center',
-    flexShrink: 1,
-  },
-  secondary: {
-    backgroundColor: '#fff',
-    borderWidth: 1,
-    borderColor: '#c9d5c3',
-    borderBottomWidth: 1,
-    borderBottomColor: '#c9d5c3',
-  },
-  secondaryText: { color: '#315b44' },
-  disabled: { opacity: 0.45 },
   lessonTitle: { fontSize: 19, lineHeight: 26, fontWeight: '700', color: '#35543e', flexShrink: 1 },
   sessionHeader: { gap: 4 },
   progressTrack: { height: 8, backgroundColor: '#e4e9dd', borderRadius: 8, overflow: 'hidden' },

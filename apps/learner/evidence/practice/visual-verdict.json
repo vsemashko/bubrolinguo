@@ -1,0 +1,15 @@
+{
+  "score": 94,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "Account is now a top-right shortcut",
+    "Third bottom tab is Practice with real pending/empty states",
+    "Saved Practice is distinct from the unfinished learning session"
+  ],
+  "suggestions": [],
+  "reasoning": "Captured web and Simulator layouts meet the requested navigation change. Native post-restart visual reinspection is a separate blocked check due to Mac lock.",
+  "next_actions": [
+    "Manually unlock Mac for final native restart visual check"
+  ]
+}

@@ -98,3 +98,10 @@ A lockfile-based `npm ci --ignore-scripts` was run successfully; non-destructive
 After **any** `npm ci` or replacement of node_modules, rerun the documented `pod install` before xcodebuild. ExpoSQLite copies its vendored header during CocoaPods evaluation; stale Pods with freshly replaced node_modules otherwise produce missing exsqlite3 symbol errors. The clean-install rerun exposed this and the native preparation step repairs it without touching learner data.
 
 If an incremental build first ran with missing vendored headers, discard only this app's `.native-build` derived-data directory after pod installation so Xcode does not reuse a module compiled against the system SQLite header. Never delete Simulator application data for this repair.
+
+## Practice and Account navigation
+Account is the top-right avatar button. Bottom tabs are Course, Words and Practice. Practice lists actual server-graded mistakes from **completed, synced** lesson/word sessions and issues bounded sessions of up to10 exercises. Empty/loading/error states are separate. A correct Practice completion clears the exact original mistake; it does not award course progress or clear a newer mistake.
+
+The client retains one learning slot (Course/Words) plus a separate Practice slot per account. Legacy learning keys remain unchanged. Both use the existing IndexedDB/SQLite transaction and revision checks; submitted answers and pending feedback survive restart. Both outboxes retry independently. A stale asynchronous response cannot overwrite a newer local revision or redirect after the user navigates elsewhere. This does not enable simultaneous separate Course and Words slots.
+
+Apply migration004 through the existing non-destructive bootstrap/db-push path. `supabase/scripts/local.sh test` now runs all83 SQL checks in the tests directory. Client tests cover14 domain/import/key cases; `node apps/learner/evidence/practice/sync-probe.cjs` adds5 independent simulated control-flow/race cases against the actual App functions. Practice bank history scanning remains a small-pilot implementation; production history/indexing and full content gates are unchanged.

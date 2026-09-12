@@ -51,3 +51,17 @@ test('incomplete listening and unknown correct choice IDs reject', () => {
   c.exercises[1].answer.correctOptionIds = ['not-an-option'];
   assert.throws(() => validateBundle(c));
 });
+
+test('practice bundles require exact unique source mappings for every exercise', () => {
+  const b: any = bundle();
+  b.kind = 'practice';
+  assert.throws(() => validateBundle(b));
+  const sources = b.exercises.map((e: any, i: number) => ({
+    exerciseId: e.exerciseId,
+    mistakeId: 'source-' + i,
+  }));
+  b.practiceSources = sources;
+  validateBundle(b);
+  sources[1].mistakeId = sources[0].mistakeId;
+  assert.throws(() => validateBundle(b));
+});

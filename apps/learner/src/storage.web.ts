@@ -1,3 +1,4 @@
+import { sessionStorageKey, slotForKind, type SessionSlot } from './session-slots';
 import type { ActiveSession } from '@bubrolinguo/content-contracts';
 export type StoredSession = { revision: number; value: ActiveSession };
 let opened: Promise<IDBDatabase> | undefined;
@@ -10,11 +11,14 @@ function db() {
       reject(new Error('Browser storage unavailable. Allow site storage and retry.'));
   }));
 }
-export async function readSession(accountId: string): Promise<StoredSession | null> {
+export async function readSession(
+  accountId: string,
+  slot: SessionSlot = 'learning'
+): Promise<StoredSession | null> {
   const d = await db();
   return new Promise((resolve, reject) => {
     const tx = d.transaction('sessions', 'readonly');
-    const r = tx.objectStore('sessions').get(accountId);
+    const r = tx.objectStore('sessions').get(sessionStorageKey(accountId, slot));
     r.onsuccess = () => resolve(r.result ?? null);
     r.onerror = () => reject(r.error);
   });
@@ -22,14 +26,16 @@ export async function readSession(accountId: string): Promise<StoredSession | nu
 export async function saveSession(
   accountId: string,
   value: ActiveSession,
-  expectedRevision: number
+  expectedRevision: number,
+  slot: SessionSlot = 'learning'
 ): Promise<StoredSession> {
   if (value.bundle.accountId !== accountId) throw new Error('Account mismatch');
+  if (slotForKind(value.bundle.kind) !== slot) throw new Error('Session slot mismatch');
   const d = await db();
   return new Promise((resolve, reject) => {
     const tx = d.transaction('sessions', 'readwrite');
     const store = tx.objectStore('sessions');
-    const r = store.get(accountId);
+    const r = store.get(sessionStorageKey(accountId, slot));
     const result = { revision: expectedRevision + 1, value };
     let conflict = false;
     r.onsuccess = () => {
@@ -38,7 +44,7 @@ export async function saveSession(
         tx.abort();
         return;
       }
-      store.put(result, accountId);
+      store.put(result, sessionStorageKey(accountId, slot));
     };
     tx.oncomplete = () => resolve(result);
     tx.onerror = () =>

@@ -12,7 +12,7 @@ CLI="$ROOT/node_modules/.bin/supabase"
 case "$1" in
 start) "$CLI" start >/dev/null; echo "Isolated local Supabase started (client config is read without printing secret keys)." ;;
 reset) python3 supabase/scripts/generate-seed.py; "$CLI" db reset --local ;;
-test) "$CLI" test db supabase/tests/fixture_e1.sql ;;
+test) "$CLI" test db supabase/tests ;;
 lint) "$CLI" db lint --local --level warning --fail-on warning ;;
 status) "$CLI" status ;;
 *) echo 'Unknown command; remote and legacy targets are forbidden' >&2; exit 1;;

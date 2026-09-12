@@ -8,6 +8,13 @@ supabase.rpc('schema_readiness')
 supabase.rpc('begin_session', {p_source_language:'en', p_timezone:'Europe/Warsaw', p_kind:'lesson'})
 // ActiveSessionBundle (CONTRACTS-v0), only fixture.lesson.01. Immutable server copy.
 // sourceLanguage en|ru, timezone validated IANA, empty newWordReservations.
+supabase.rpc('list_practice_mistakes')
+// [{mistakeId:string, exerciseId:string, contentVersion:string,
+//   sourceSessionId:UUID, lastWrongAt:ISO UTC, exercise:Exercise}]
+supabase.rpc('begin_practice_session', {p_source_language:'en', p_timezone:'Europe/Warsaw', p_limit:10})
+// Canonical ActiveSessionBundle, kind:'practice', lessonId:null,
+// contentVersion:'practice-v1', 1..20 actual previously missed exercises,
+// practiceSources:[{exerciseId:string, mistakeId:string}].
 supabase.rpc('complete_session', {p_event: completionEvent})
 // {eventId,sessionId,bundleId,accountId,receivedAt,score,total:3,
 //   lessonId:'fixture.lesson.01',nextLessonId:'fixture.lesson.02',fixtureOnly:true,
@@ -30,3 +37,7 @@ The second lesson is a planned fixture shell identified in the acknowledgement; 
 `update_preferences({p_source_language:'en'|'ru',p_new_words_per_day:0..50,p_timezone:IANA})` returns the account_settings row. p_timezone defaults UTC and only initializes a previously absent row; existing timezone is preserved. Pass device timezone on initial settings save. Source language and limit are persisted; the limit has no allocator in this fixture. Active bundles retain their pinned language. Direct settings writes forbidden.
 
 Correction retries have no artificial per-session attempt-count ceiling. Every required exercise must appear, every attempt is validated, each response remains limited to 1,000 characters, and the first answer per exercise determines score. All accepted attempts are retained. Infrastructure still has finite request-size and execution-time limits; those ceilings have not been qualified for E1, so this is not an unlimited-payload claim. Chunked upload/reassembly is outside E1. On transport failure, preserve the same immutable outbox event for retry.
+
+Practice uses server-graded wrong attempts from completed `lesson` and `words` sessions only. A wrong answer followed by a correction in the original session remains pending. For each `(contentVersion, exerciseId)`, the most recent wrong attempt is selected by server completion receipt time, attempt array position, session ID, and attempt ID before reviewed tokens are removed; old misses cannot reappear after clearing a newer miss. `mistakeId` is an opaque token identifying the source session and wrong attempt. `lastWrongAt` is the server receipt time, not the client clock. No pending mistakes returns `[]`; beginning practice then errors `22023` with `No pending mistakes`. Limit must be an integer from 1 through 20 (default 10).
+
+Practice bundles copy exercises and media from their immutable source sessions. Exercise IDs are namespaced runtime IDs (`practice.` plus a token digest), so equal original IDs from different content versions remain distinct. `practiceSources` maps these runtime IDs to the exact reviewed source tokens. Media IDs are namespaced and exercise references remapped; original local URIs, bytes, hashes, and source content versions remain pinned. Equal-URI media are deduplicated only when byte length and hash agree; conflicting source URIs reject explicitly. Practice accepts the same completion event and returns the same acknowledgement shape with `kind:'practice'`, null lesson/nextLesson IDs, and no course progress credit. Only the last submitted, server-graded answer for each practice exercise can acknowledge its source token: wrong then correct resolves it; correct then wrong does not. An old practice bundle cannot clear a newer original mistake. Identical completion retries preserve the acknowledgement and create no duplicate review. Review acknowledgements allow account-scoped reads through RLS and deny all direct client writes.

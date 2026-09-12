@@ -1,0 +1,14 @@
+# Mistake practice backend verification
+
+Verified 2026-09-12 against local project `bubrolinguo-learner-7550`.
+
+- Applied only `20260912000400_mistake_practice.sql` with `supabase db push --local`; no reset, seed rewrite, data deletion, or service stop.
+- `supabase test db supabase/tests/fixture_e1.sql supabase/tests/practice.sql supabase/tests/practice_versions.sql`: PASS, 3 files, 83 tests (existing 36 unchanged, practice 35, cross-version 12). Tests run inside rollback transactions.
+- `supabase db lint --local --level warning --fail-on warning`: PASS, no schema errors/warnings.
+- Unchanged `python3 supabase/scripts/provider-test.py`: PASS, all 35 real local Auth/REST checks, including eight concurrent identical completions and conflicting payload races. New run evidence is `practice-provider-result.json`; prior provider evidence retained.
+
+SQL tests verify real server-issued source bundles and server-graded completions, original wrong-then-correct retention, absence of fabricated mistakes, last wrong token selection, exact original exercise content, account-scoped pending queue, canonical practice envelope/hash, one-exercise and requested-limit issuance, duplicate completion idempotency, new mistake reopening, stale practice protection, correct-then-wrong and wrong-then-correct practice behavior, no lesson/word credit from practice, direct review write denial, cross-account session/acknowledgement denial, immutable source media, ID remapping, equal-URI media deduplication, and separate runtime IDs for equal original exercise IDs from different content versions. Cross-version test fixtures alter test server snapshots before completion to model historical releases; no runtime fixture or live learner data is changed by these tests.
+
+Implementation decisions: a mistake token is original session ID plus wrong attempt ID; rank most recent wrong per original content version and exercise before excluding reviewed tokens. Practice acknowledges only the exact pinned source token when its final server-graded attempt is correct. Bundle runtime IDs are namespaced; practiceSources retains source provenance. Media URIs and byte/hash payloads remain pinned; equal URI/hash/byte length is deduplicated, conflicting bytes behind one URI reject explicitly. Practice is separate from course progression and from the future scheduler.
+
+Limits: fixture content remains engineering content, not a reviewed Polish curriculum. The bank includes only completed server-synced lesson/words attempts; unfinished/offline attempts appear after successful completion sync. No new scheduler, allocator, production performance qualification, or client UI/device verification is claimed here. Queue ranking scans the account's completion result history; this local bounded-issuance fixture is not a production-scale indexing design. CLI commands required the authorized sandbox escalation because the native Bun CLI otherwise crashed before connecting.

@@ -1,0 +1,26 @@
+{
+  "mode": "read-only SQLite after native termination/relaunch",
+  "rows": [
+    {
+      "accountFingerprint": "a660be7cfbaa",
+      "slot": "learning",
+      "kind": "lesson",
+      "revision": 19,
+      "answerCount": 0,
+      "hasPendingFeedback": false,
+      "hasCompletion": false,
+      "hasAcknowledgement": false
+    },
+    {
+      "accountFingerprint": "a660be7cfbaa",
+      "slot": "practice",
+      "kind": "practice",
+      "revision": 2,
+      "answerCount": 1,
+      "hasPendingFeedback": true,
+      "hasCompletion": false,
+      "hasAcknowledgement": false
+    }
+  ],
+  "visualRestartCheck": "blocked by locked Mac"
+}
