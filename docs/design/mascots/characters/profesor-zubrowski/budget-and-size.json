@@ -1,0 +1,15 @@
+{
+  "version": "0.2.0-candidate",
+  "observedAt": "2026-09-12T18:51:54.244775+00:00",
+  "codexUsedPercent": 49,
+  "ollamaUsedPercent": 5.45,
+  "ollamaUsage": 16.35,
+  "ollamaIncluded": 300,
+  "thresholdPercent": 80,
+  "runtimePngBytes": 25780420,
+  "atlasBytes": 21734565,
+  "maximumDecodedAtlasBytes": 19353600,
+  "nativeIPhoneAcceptance": "BLOCKED",
+  "purchases": false,
+  "ollamaSourceTransfer": false
+}

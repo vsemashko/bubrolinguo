@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "scope": "sleeve opacity regression",
+  "rejectedApproach": "Translucent SVG elbow mask produced alternating alpha values51/119/188/255 in otherwise solid sleeve areas after rasterization.",
+  "repair": "Removed translucent mask; retained opaque rounded forearm overlap geometry and clean union silhouette.",
+  "verified": {
+    "foreL": {
+      "x": 160,
+      "y": [
+        444,
+        460,
+        476,
+        500
+      ],
+      "alpha": [
+        255,
+        255,
+        255,
+        255
+      ]
+    },
+    "foreR": {
+      "x": 420,
+      "y": [
+        444,
+        460,
+        476,
+        500
+      ],
+      "alpha": [
+        255,
+        255,
+        255,
+        255
+      ]
+    }
+  },
+  "visualRecheck": "PASS: final contact sheet and independent browser recheck confirm absence of sleeve bands"
+}

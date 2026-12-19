@@ -1,0 +1,10 @@
+{
+  "singleAssetQualification": "PASS",
+  "batchEFAssociation": "FAIL",
+  "batchGHAssociation": "PASS",
+  "batchGHSemantics": "7PASS/2REVISE/1FAIL before repairs",
+  "futureBatchOperator": "PAUSED",
+  "replacement": "Root deterministic capture immediately after each image_gen result; source/copy hash assertion; independent semantic review still required",
+  "faultyAssetsPreserved": true,
+  "note": "Single-asset qualification did not establish correct multi-image bookkeeping. Original soup existed and was recovered; this was not a soup-generation failure."
+}

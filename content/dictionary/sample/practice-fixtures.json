@@ -1,0 +1,3295 @@
+{
+  "schemaVersion": "dictionary-practice-proposal-0.1",
+  "contentVersion": "sample-0.1.1",
+  "answerPolicyVersion": "pending-app-contract",
+  "status": "DRAFT_NOT_APP_ACCEPTED",
+  "entrySha256": "3707c8e12404ae6be0a3ebaafa83b6540e46b8875996f37525285bb4fcdcdc5d",
+  "fixtures": [
+    {
+      "meaningId": "pl-dom-noun-house",
+      "sourceLanguage": "en",
+      "dictionaryRecall": {
+        "prompt": "house",
+        "acceptedAnswers": [
+          "dom"
+        ],
+        "targetKind": "dictionary-form"
+      },
+      "letters": {
+        "tiles": [
+          "o",
+          "m",
+          "d"
+        ],
+        "answer": "dom",
+        "spaceIsTile": true,
+        "evidence": "aided-reconstruction"
+      },
+      "recognition": {
+        "prompt": "house",
+        "options": [
+          "pokój",
+          "dom",
+          "szkoła",
+          "sklep"
+        ],
+        "answer": "dom",
+        "evidence": "recognition"
+      },
+      "translationRecall": {
+        "beforeReveal": {
+          "prompt": "house",
+          "actions": [
+            "type",
+            "reveal"
+          ]
+        },
+        "afterReveal": {
+          "answer": "dom",
+          "selfRatings": [
+            "again",
+            "hard",
+            "good",
+            "easy"
+          ]
+        },
+        "evidenceFields": [
+          "exerciseType",
+          "typedAnswer",
+          "hintsUsed",
+          "revealed",
+          "selfRating",
+          "correct",
+          "contentVersion",
+          "answerPolicyVersion",
+          "meaningId",
+          "eventId"
+        ]
+      },
+      "flashcard": {
+        "front": "house",
+        "back": "dom",
+        "evidence": "exposure-unless-rated"
+      }
+    },
+    {
+      "meaningId": "pl-dom-noun-house",
+      "sourceLanguage": "ru",
+      "dictionaryRecall": {
+        "prompt": "дом",
+        "acceptedAnswers": [
+          "dom"
+        ],
+        "targetKind": "dictionary-form"
+      },
+      "letters": {
+        "tiles": [
+          "o",
+          "m",
+          "d"
+        ],
+        "answer": "dom",
+        "spaceIsTile": true,
+        "evidence": "aided-reconstruction"
+      },
+      "recognition": {
+        "prompt": "дом",
+        "options": [
+          "pokój",
+          "dom",
+          "szkoła",
+          "sklep"
+        ],
+        "answer": "dom",
+        "evidence": "recognition"
+      },
+      "translationRecall": {
+        "beforeReveal": {
+          "prompt": "дом",
+          "actions": [
+            "type",
+            "reveal"
+          ]
+        },
+        "afterReveal": {
+          "answer": "dom",
+          "selfRatings": [
+            "again",
+            "hard",
+            "good",
+            "easy"
+          ]
+        },
+        "evidenceFields": [
+          "exerciseType",
+          "typedAnswer",
+          "hintsUsed",
+          "revealed",
+          "selfRating",
+          "correct",
+          "contentVersion",
+          "answerPolicyVersion",
+          "meaningId",
+          "eventId"
+        ]
+      },
+      "flashcard": {
+        "front": "дом",
+        "back": "dom",
+        "evidence": "exposure-unless-rated"
+      }
+    },
+    {
+      "meaningId": "pl-woda-noun-water",
+      "sourceLanguage": "en",
+      "dictionaryRecall": {
+        "prompt": "water",
+        "acceptedAnswers": [
+          "woda"
+        ],
+        "targetKind": "dictionary-form"
+      },
+      "letters": {
+        "tiles": [
+          "o",
+          "d",
+          "a",
+          "w"
+        ],
+        "answer": "woda",
+        "spaceIsTile": true,
+        "evidence": "aided-reconstruction"
+      },
+      "recognition": {
+        "prompt": "water",
+        "options": [
+          "mleko",
+          "sok",
+          "herbata",
+          "woda"
+        ],
+        "answer": "woda",
+        "evidence": "recognition"
+      },
+      "translationRecall": {
+        "beforeReveal": {
+          "prompt": "water",
+          "actions": [
+            "type",
+            "reveal"
+          ]
+        },
+        "afterReveal": {
+          "answer": "woda",
+          "selfRatings": [
+            "again",
+            "hard",
+            "good",
+            "easy"
+          ]
+        },
+        "evidenceFields": [
+          "exerciseType",
+          "typedAnswer",
+          "hintsUsed",
+          "revealed",
+          "selfRating",
+          "correct",
+          "contentVersion",
+          "answerPolicyVersion",
+          "meaningId",
+          "eventId"
+        ]
+      },
+      "flashcard": {
+        "front": "water",
+        "back": "woda",
+        "evidence": "exposure-unless-rated"
+      }
+    },
+    {
+      "meaningId": "pl-woda-noun-water",
+      "sourceLanguage": "ru",
+      "dictionaryRecall": {
+        "prompt": "вода",
+        "acceptedAnswers": [
+          "woda"
+        ],
+        "targetKind": "dictionary-form"
+      },
+      "letters": {
+        "tiles": [
+          "o",
+          "d",
+          "a",
+          "w"
+        ],
+        "answer": "woda",
+        "spaceIsTile": true,
+        "evidence": "aided-reconstruction"
+      },
+      "recognition": {
+        "prompt": "вода",
+        "options": [
+          "mleko",
+          "sok",
+          "herbata",
+          "woda"
+        ],
+        "answer": "woda",
+        "evidence": "recognition"
+      },
+      "translationRecall": {
+        "beforeReveal": {
+          "prompt": "вода",
+          "actions": [
+            "type",
+            "reveal"
+          ]
+        },
+        "afterReveal": {
+          "answer": "woda",
+          "selfRatings": [
+            "again",
+            "hard",
+            "good",
+            "easy"
+          ]
+        },
+        "evidenceFields": [
+          "exerciseType",
+          "typedAnswer",
+          "hintsUsed",
+          "revealed",
+          "selfRating",
+          "correct",
+          "contentVersion",
+          "answerPolicyVersion",
+          "meaningId",
+          "eventId"
+        ]
+      },
+      "flashcard": {
+        "front": "вода",
+        "back": "woda",
+        "evidence": "exposure-unless-rated"
+      }
+    },
+    {
+      "meaningId": "pl-kot-noun-cat",
+      "sourceLanguage": "en",
+      "dictionaryRecall": {
+        "prompt": "cat",
+        "acceptedAnswers": [
+          "kot"
+        ],
+        "targetKind": "dictionary-form"
+      },
+      "letters": {
+        "tiles": [
+          "o",
+          "t",
+          "k"
+        ],
+        "answer": "kot",
+        "spaceIsTile": true,
+        "evidence": "aided-reconstruction"
+      },
+      "recognition": {
+        "prompt": "cat",
+        "options": [
+          "ptak",
+          "kot",
+          "koń",
+          "pies"
+        ],
+        "answer": "kot",
+        "evidence": "recognition"
+      },
+      "translationRecall": {
+        "beforeReveal": {
+          "prompt": "cat",
+          "actions": [
+            "type",
+            "reveal"
+          ]
+        },
+        "afterReveal": {
+          "answer": "kot",
+          "selfRatings": [
+            "again",
+            "hard",
+            "good",
+            "easy"
+          ]
+        },
+        "evidenceFields": [
+          "exerciseType",
+          "typedAnswer",
+          "hintsUsed",
+          "revealed",
+          "selfRating",
+          "correct",
+          "contentVersion",
+          "answerPolicyVersion",
+          "meaningId",
+          "eventId"
+        ]
+      },
+      "flashcard": {
+        "front": "cat",
+        "back": "kot",
+        "evidence": "exposure-unless-rated"
+      }
+    },
+    {
+      "meaningId": "pl-kot-noun-cat",
+      "sourceLanguage": "ru",
+      "dictionaryRecall": {
+        "prompt": "кот; кошка",
+        "acceptedAnswers": [
+          "kot"
+        ],
+        "targetKind": "dictionary-form"
+      },
+      "letters": {
+        "tiles": [
+          "o",
+          "t",
+          "k"
+        ],
+        "answer": "kot",
+        "spaceIsTile": true,
+        "evidence": "aided-reconstruction"
+      },
+      "recognition": {
+        "prompt": "кот; кошка",
+        "options": [
+          "ptak",
+          "kot",
+          "koń",
+          "pies"
+        ],
+        "answer": "kot",
+        "evidence": "recognition"
+      },
+      "translationRecall": {
+        "beforeReveal": {
+          "prompt": "кот; кошка",
+          "actions": [
+            "type",
+            "reveal"
+          ]
+        },
+        "afterReveal": {
+          "answer": "kot",
+          "selfRatings": [
+            "again",
+            "hard",
+            "good",
+            "easy"
+          ]
+        },
+        "evidenceFields": [
+          "exerciseType",
+          "typedAnswer",
+          "hintsUsed",
+          "revealed",
+          "selfRating",
+          "correct",
+          "contentVersion",
+          "answerPolicyVersion",
+          "meaningId",
+          "eventId"
+        ]
+      },
+      "flashcard": {
+        "front": "кот; кошка",
+        "back": "kot",
+        "evidence": "exposure-unless-rated"
+      }
+    },
+    {
+      "meaningId": "pl-pies-noun-dog",
+      "sourceLanguage": "en",
+      "dictionaryRecall": {
+        "prompt": "dog",
+        "acceptedAnswers": [
+          "pies"
+        ],
+        "targetKind": "dictionary-form"
+      },
+      "letters": {
+        "tiles": [
+          "e",
+          "p",
+          "s",
+          "i"
+        ],
+        "answer": "pies",
+        "spaceIsTile": true,
+        "evidence": "aided-reconstruction"
+      },
+      "recognition": {
+        "prompt": "dog",
+        "options": [
+          "koń",
+          "pies",
+          "ptak",
+          "kot"
+        ],
+        "answer": "pies",
+        "evidence": "recognition"
+      },
+      "translationRecall": {
+        "beforeReveal": {
+          "prompt": "dog",
+          "actions": [
+            "type",
+            "reveal"
+          ]
+        },
+        "afterReveal": {
+          "answer": "pies",
+          "selfRatings": [
+            "again",
+            "hard",
+            "good",
+            "easy"
+          ]
+        },
+        "evidenceFields": [
+          "exerciseType",
+          "typedAnswer",
+          "hintsUsed",
+          "revealed",
+          "selfRating",
+          "correct",
+          "contentVersion",
+          "answerPolicyVersion",
+          "meaningId",
+          "eventId"
+        ]
+      },
+      "flashcard": {
+        "front": "dog",
+        "back": "pies",
+        "evidence": "exposure-unless-rated"
+      }
+    },
+    {
+      "meaningId": "pl-pies-noun-dog",
+      "sourceLanguage": "ru",
+      "dictionaryRecall": {
+        "prompt": "собака",
+        "acceptedAnswers": [
+          "pies"
+        ],
+        "targetKind": "dictionary-form"
+      },
+      "letters": {
+        "tiles": [
+          "e",
+          "p",
+          "s",
+          "i"
+        ],
+        "answer": "pies",
+        "spaceIsTile": true,
+        "evidence": "aided-reconstruction"
+      },
+      "recognition": {
+        "prompt": "собака",
+        "options": [
+          "koń",
+          "pies",
+          "ptak",
+          "kot"
+        ],
+        "answer": "pies",
+        "evidence": "recognition"
+      },
+      "translationRecall": {
+        "beforeReveal": {
+          "prompt": "собака",
+          "actions": [
+            "type",
+            "reveal"
+          ]
+        },
+        "afterReveal": {
+          "answer": "pies",
+          "selfRatings": [
+            "again",
+            "hard",
+            "good",
+            "easy"
+          ]
+        },
+        "evidenceFields": [
+          "exerciseType",
+          "typedAnswer",
+          "hintsUsed",
+          "revealed",
+          "selfRating",
+          "correct",
+          "contentVersion",
+          "answerPolicyVersion",
+          "meaningId",
+          "eventId"
+        ]
+      },
+      "flashcard": {
+        "front": "собака",
+        "back": "pies",
+        "evidence": "exposure-unless-rated"
+      }
+    },
+    {
+      "meaningId": "pl-dziecko-noun-child",
+      "sourceLanguage": "en",
+      "dictionaryRecall": {
+        "prompt": "child",
+        "acceptedAnswers": [
+          "dziecko"
+        ],
+        "targetKind": "dictionary-form"
+      },
+      "letters": {
+        "tiles": [
+          "o",
+          "e",
+          "z",
+          "d",
+          "k",
+          "i",
+          "c"
+        ],
+        "answer": "dziecko",
+        "spaceIsTile": true,
+        "evidence": "aided-reconstruction"
+      },
+      "recognition": {
+        "prompt": "child",
+        "options": [
+          "dziecko",
+          "kobieta",
+          "rodzina",
+          "mężczyzna"
+        ],
+        "answer": "dziecko",
+        "evidence": "recognition"
+      },
+      "translationRecall": {
+        "beforeReveal": {
+          "prompt": "child",
+          "actions": [
+            "type",
+            "reveal"
+          ]
+        },
+        "afterReveal": {
+          "answer": "dziecko",
+          "selfRatings": [
+            "again",
+            "hard",
+            "good",
+            "easy"
+          ]
+        },
+        "evidenceFields": [
+          "exerciseType",
+          "typedAnswer",
+          "hintsUsed",
+          "revealed",
+          "selfRating",
+          "correct",
+          "contentVersion",
+          "answerPolicyVersion",
+          "meaningId",
+          "eventId"
+        ]
+      },
+      "flashcard": {
+        "front": "child",
+        "back": "dziecko",
+        "evidence": "exposure-unless-rated"
+      }
+    },
+    {
+      "meaningId": "pl-dziecko-noun-child",
+      "sourceLanguage": "ru",
+      "dictionaryRecall": {
+        "prompt": "ребёнок",
+        "acceptedAnswers": [
+          "dziecko"
+        ],
+        "targetKind": "dictionary-form"
+      },
+      "letters": {
+        "tiles": [
+          "o",
+          "e",
+          "z",
+          "d",
+          "k",
+          "i",
+          "c"
+        ],
+        "answer": "dziecko",
+        "spaceIsTile": true,
+        "evidence": "aided-reconstruction"
+      },
+      "recognition": {
+        "prompt": "ребёнок",
+        "options": [
+          "dziecko",
+          "kobieta",
+          "rodzina",
+          "mężczyzna"
+        ],
+        "answer": "dziecko",
+        "evidence": "recognition"
+      },
+      "translationRecall": {
+        "beforeReveal": {
+          "prompt": "ребёнок",
+          "actions": [
+            "type",
+            "reveal"
+          ]
+        },
+        "afterReveal": {
+          "answer": "dziecko",
+          "selfRatings": [
+            "again",
+            "hard",
+            "good",
+            "easy"
+          ]
+        },
+        "evidenceFields": [
+          "exerciseType",
+          "typedAnswer",
+          "hintsUsed",
+          "revealed",
+          "selfRating",
+          "correct",
+          "contentVersion",
+          "answerPolicyVersion",
+          "meaningId",
+          "eventId"
+        ]
+      },
+      "flashcard": {
+        "front": "ребёнок",
+        "back": "dziecko",
+        "evidence": "exposure-unless-rated"
+      }
+    },
+    {
+      "meaningId": "pl-czlowiek-noun-person",
+      "sourceLanguage": "en",
+      "dictionaryRecall": {
+        "prompt": "person; human being",
+        "acceptedAnswers": [
+          "człowiek"
+        ],
+        "targetKind": "dictionary-form"
+      },
+      "letters": {
+        "tiles": [
+          "i",
+          "k",
+          "e",
+          "w",
+          "c",
+          "ł",
+          "o",
+          "z"
+        ],
+        "answer": "człowiek",
+        "spaceIsTile": true,
+        "evidence": "aided-reconstruction"
+      },
+      "recognition": {
+        "prompt": "person; human being",
+        "options": [
+          "rzecz",
+          "roślina",
+          "zwierzę",
+          "człowiek"
+        ],
+        "answer": "człowiek",
+        "evidence": "recognition"
+      },
+      "translationRecall": {
+        "beforeReveal": {
+          "prompt": "person; human being",
+          "actions": [
+            "type",
+            "reveal"
+          ]
+        },
+        "afterReveal": {
+          "answer": "człowiek",
+          "selfRatings": [
+            "again",
+            "hard",
+            "good",
+            "easy"
+          ]
+        },
+        "evidenceFields": [
+          "exerciseType",
+          "typedAnswer",
+          "hintsUsed",
+          "revealed",
+          "selfRating",
+          "correct",
+          "contentVersion",
+          "answerPolicyVersion",
+          "meaningId",
+          "eventId"
+        ]
+      },
+      "flashcard": {
+        "front": "person; human being",
+        "back": "człowiek",
+        "evidence": "exposure-unless-rated"
+      }
+    },
+    {
+      "meaningId": "pl-czlowiek-noun-person",
+      "sourceLanguage": "ru",
+      "dictionaryRecall": {
+        "prompt": "человек",
+        "acceptedAnswers": [
+          "człowiek"
+        ],
+        "targetKind": "dictionary-form"
+      },
+      "letters": {
+        "tiles": [
+          "i",
+          "k",
+          "e",
+          "w",
+          "c",
+          "ł",
+          "o",
+          "z"
+        ],
+        "answer": "człowiek",
+        "spaceIsTile": true,
+        "evidence": "aided-reconstruction"
+      },
+      "recognition": {
+        "prompt": "человек",
+        "options": [
+          "rzecz",
+          "roślina",
+          "zwierzę",
+          "człowiek"
+        ],
+        "answer": "człowiek",
+        "evidence": "recognition"
+      },
+      "translationRecall": {
+        "beforeReveal": {
+          "prompt": "человек",
+          "actions": [
+            "type",
+            "reveal"
+          ]
+        },
+        "afterReveal": {
+          "answer": "człowiek",
+          "selfRatings": [
+            "again",
+            "hard",
+            "good",
+            "easy"
+          ]
+        },
+        "evidenceFields": [
+          "exerciseType",
+          "typedAnswer",
+          "hintsUsed",
+          "revealed",
+          "selfRating",
+          "correct",
+          "contentVersion",
+          "answerPolicyVersion",
+          "meaningId",
+          "eventId"
+        ]
+      },
+      "flashcard": {
+        "front": "человек",
+        "back": "człowiek",
+        "evidence": "exposure-unless-rated"
+      }
+    },
+    {
+      "meaningId": "pl-dzien-noun-day",
+      "sourceLanguage": "en",
+      "dictionaryRecall": {
+        "prompt": "day",
+        "acceptedAnswers": [
+          "dzień"
+        ],
+        "targetKind": "dictionary-form"
+      },
+      "letters": {
+        "tiles": [
+          "ń",
+          "d",
+          "e",
+          "z",
+          "i"
+        ],
+        "answer": "dzień",
+        "spaceIsTile": true,
+        "evidence": "aided-reconstruction"
+      },
+      "recognition": {
+        "prompt": "day",
+        "options": [
+          "rok",
+          "noc",
+          "dzień",
+          "tydzień"
+        ],
+        "answer": "dzień",
+        "evidence": "recognition"
+      },
+      "translationRecall": {
+        "beforeReveal": {
+          "prompt": "day",
+          "actions": [
+            "type",
+            "reveal"
+          ]
+        },
+        "afterReveal": {
+          "answer": "dzień",
+          "selfRatings": [
+            "again",
+            "hard",
+            "good",
+            "easy"
+          ]
+        },
+        "evidenceFields": [
+          "exerciseType",
+          "typedAnswer",
+          "hintsUsed",
+          "revealed",
+          "selfRating",
+          "correct",
+          "contentVersion",
+          "answerPolicyVersion",
+          "meaningId",
+          "eventId"
+        ]
+      },
+      "flashcard": {
+        "front": "day",
+        "back": "dzień",
+        "evidence": "exposure-unless-rated"
+      }
+    },
+    {
+      "meaningId": "pl-dzien-noun-day",
+      "sourceLanguage": "ru",
+      "dictionaryRecall": {
+        "prompt": "день",
+        "acceptedAnswers": [
+          "dzień"
+        ],
+        "targetKind": "dictionary-form"
+      },
+      "letters": {
+        "tiles": [
+          "ń",
+          "d",
+          "e",
+          "z",
+          "i"
+        ],
+        "answer": "dzień",
+        "spaceIsTile": true,
+        "evidence": "aided-reconstruction"
+      },
+      "recognition": {
+        "prompt": "день",
+        "options": [
+          "rok",
+          "noc",
+          "dzień",
+          "tydzień"
+        ],
+        "answer": "dzień",
+        "evidence": "recognition"
+      },
+      "translationRecall": {
+        "beforeReveal": {
+          "prompt": "день",
+          "actions": [
+            "type",
+            "reveal"
+          ]
+        },
+        "afterReveal": {
+          "answer": "dzień",
+          "selfRatings": [
+            "again",
+            "hard",
+            "good",
+            "easy"
+          ]
+        },
+        "evidenceFields": [
+          "exerciseType",
+          "typedAnswer",
+          "hintsUsed",
+          "revealed",
+          "selfRating",
+          "correct",
+          "contentVersion",
+          "answerPolicyVersion",
+          "meaningId",
+          "eventId"
+        ]
+      },
+      "flashcard": {
+        "front": "день",
+        "back": "dzień",
+        "evidence": "exposure-unless-rated"
+      }
+    },
+    {
+      "meaningId": "pl-reka-noun-hand-arm",
+      "sourceLanguage": "en",
+      "dictionaryRecall": {
+        "prompt": "hand; arm",
+        "acceptedAnswers": [
+          "ręka"
+        ],
+        "targetKind": "dictionary-form"
+      },
+      "letters": {
+        "tiles": [
+          "r",
+          "k",
+          "a",
+          "ę"
+        ],
+        "answer": "ręka",
+        "spaceIsTile": true,
+        "evidence": "aided-reconstruction"
+      },
+      "recognition": {
+        "prompt": "hand; arm",
+        "options": [
+          "ręka",
+          "głowa",
+          "oko",
+          "noga"
+        ],
+        "answer": "ręka",
+        "evidence": "recognition"
+      },
+      "translationRecall": {
+        "beforeReveal": {
+          "prompt": "hand; arm",
+          "actions": [
+            "type",
+            "reveal"
+          ]
+        },
+        "afterReveal": {
+          "answer": "ręka",
+          "selfRatings": [
+            "again",
+            "hard",
+            "good",
+            "easy"
+          ]
+        },
+        "evidenceFields": [
+          "exerciseType",
+          "typedAnswer",
+          "hintsUsed",
+          "revealed",
+          "selfRating",
+          "correct",
+          "contentVersion",
+          "answerPolicyVersion",
+          "meaningId",
+          "eventId"
+        ]
+      },
+      "flashcard": {
+        "front": "hand; arm",
+        "back": "ręka",
+        "evidence": "exposure-unless-rated"
+      }
+    },
+    {
+      "meaningId": "pl-reka-noun-hand-arm",
+      "sourceLanguage": "ru",
+      "dictionaryRecall": {
+        "prompt": "рука",
+        "acceptedAnswers": [
+          "ręka"
+        ],
+        "targetKind": "dictionary-form"
+      },
+      "letters": {
+        "tiles": [
+          "r",
+          "k",
+          "a",
+          "ę"
+        ],
+        "answer": "ręka",
+        "spaceIsTile": true,
+        "evidence": "aided-reconstruction"
+      },
+      "recognition": {
+        "prompt": "рука",
+        "options": [
+          "ręka",
+          "głowa",
+          "oko",
+          "noga"
+        ],
+        "answer": "ręka",
+        "evidence": "recognition"
+      },
+      "translationRecall": {
+        "beforeReveal": {
+          "prompt": "рука",
+          "actions": [
+            "type",
+            "reveal"
+          ]
+        },
+        "afterReveal": {
+          "answer": "ręka",
+          "selfRatings": [
+            "again",
+            "hard",
+            "good",
+            "easy"
+          ]
+        },
+        "evidenceFields": [
+          "exerciseType",
+          "typedAnswer",
+          "hintsUsed",
+          "revealed",
+          "selfRating",
+          "correct",
+          "contentVersion",
+          "answerPolicyVersion",
+          "meaningId",
+          "eventId"
+        ]
+      },
+      "flashcard": {
+        "front": "рука",
+        "back": "ręka",
+        "evidence": "exposure-unless-rated"
+      }
+    },
+    {
+      "meaningId": "pl-isc-verb-go-on-foot",
+      "sourceLanguage": "en",
+      "dictionaryRecall": {
+        "prompt": "to go on foot",
+        "acceptedAnswers": [
+          "iść"
+        ],
+        "targetKind": "dictionary-form"
+      },
+      "letters": {
+        "tiles": [
+          "i",
+          "ć",
+          "ś"
+        ],
+        "answer": "iść",
+        "spaceIsTile": true,
+        "evidence": "aided-reconstruction"
+      },
+      "recognition": {
+        "prompt": "to go on foot",
+        "options": [
+          "iść",
+          "jechać",
+          "stać",
+          "siedzieć"
+        ],
+        "answer": "iść",
+        "evidence": "recognition"
+      },
+      "translationRecall": {
+        "beforeReveal": {
+          "prompt": "to go on foot",
+          "actions": [
+            "type",
+            "reveal"
+          ]
+        },
+        "afterReveal": {
+          "answer": "iść",
+          "selfRatings": [
+            "again",
+            "hard",
+            "good",
+            "easy"
+          ]
+        },
+        "evidenceFields": [
+          "exerciseType",
+          "typedAnswer",
+          "hintsUsed",
+          "revealed",
+          "selfRating",
+          "correct",
+          "contentVersion",
+          "answerPolicyVersion",
+          "meaningId",
+          "eventId"
+        ]
+      },
+      "flashcard": {
+        "front": "to go on foot",
+        "back": "iść",
+        "evidence": "exposure-unless-rated"
+      }
+    },
+    {
+      "meaningId": "pl-isc-verb-go-on-foot",
+      "sourceLanguage": "ru",
+      "dictionaryRecall": {
+        "prompt": "идти",
+        "acceptedAnswers": [
+          "iść"
+        ],
+        "targetKind": "dictionary-form"
+      },
+      "letters": {
+        "tiles": [
+          "i",
+          "ć",
+          "ś"
+        ],
+        "answer": "iść",
+        "spaceIsTile": true,
+        "evidence": "aided-reconstruction"
+      },
+      "recognition": {
+        "prompt": "идти",
+        "options": [
+          "iść",
+          "jechać",
+          "stać",
+          "siedzieć"
+        ],
+        "answer": "iść",
+        "evidence": "recognition"
+      },
+      "translationRecall": {
+        "beforeReveal": {
+          "prompt": "идти",
+          "actions": [
+            "type",
+            "reveal"
+          ]
+        },
+        "afterReveal": {
+          "answer": "iść",
+          "selfRatings": [
+            "again",
+            "hard",
+            "good",
+            "easy"
+          ]
+        },
+        "evidenceFields": [
+          "exerciseType",
+          "typedAnswer",
+          "hintsUsed",
+          "revealed",
+          "selfRating",
+          "correct",
+          "contentVersion",
+          "answerPolicyVersion",
+          "meaningId",
+          "eventId"
+        ]
+      },
+      "flashcard": {
+        "front": "идти",
+        "back": "iść",
+        "evidence": "exposure-unless-rated"
+      }
+    },
+    {
+      "meaningId": "pl-pic-verb-drink",
+      "sourceLanguage": "en",
+      "dictionaryRecall": {
+        "prompt": "to drink",
+        "acceptedAnswers": [
+          "pić"
+        ],
+        "targetKind": "dictionary-form"
+      },
+      "letters": {
+        "tiles": [
+          "i",
+          "p",
+          "ć"
+        ],
+        "answer": "pić",
+        "spaceIsTile": true,
+        "evidence": "aided-reconstruction"
+      },
+      "recognition": {
+        "prompt": "to drink",
+        "options": [
+          "kupować",
+          "gotować",
+          "jeść",
+          "pić"
+        ],
+        "answer": "pić",
+        "evidence": "recognition"
+      },
+      "translationRecall": {
+        "beforeReveal": {
+          "prompt": "to drink",
+          "actions": [
+            "type",
+            "reveal"
+          ]
+        },
+        "afterReveal": {
+          "answer": "pić",
+          "selfRatings": [
+            "again",
+            "hard",
+            "good",
+            "easy"
+          ]
+        },
+        "evidenceFields": [
+          "exerciseType",
+          "typedAnswer",
+          "hintsUsed",
+          "revealed",
+          "selfRating",
+          "correct",
+          "contentVersion",
+          "answerPolicyVersion",
+          "meaningId",
+          "eventId"
+        ]
+      },
+      "flashcard": {
+        "front": "to drink",
+        "back": "pić",
+        "evidence": "exposure-unless-rated"
+      }
+    },
+    {
+      "meaningId": "pl-pic-verb-drink",
+      "sourceLanguage": "ru",
+      "dictionaryRecall": {
+        "prompt": "пить",
+        "acceptedAnswers": [
+          "pić"
+        ],
+        "targetKind": "dictionary-form"
+      },
+      "letters": {
+        "tiles": [
+          "i",
+          "p",
+          "ć"
+        ],
+        "answer": "pić",
+        "spaceIsTile": true,
+        "evidence": "aided-reconstruction"
+      },
+      "recognition": {
+        "prompt": "пить",
+        "options": [
+          "kupować",
+          "gotować",
+          "jeść",
+          "pić"
+        ],
+        "answer": "pić",
+        "evidence": "recognition"
+      },
+      "translationRecall": {
+        "beforeReveal": {
+          "prompt": "пить",
+          "actions": [
+            "type",
+            "reveal"
+          ]
+        },
+        "afterReveal": {
+          "answer": "pić",
+          "selfRatings": [
+            "again",
+            "hard",
+            "good",
+            "easy"
+          ]
+        },
+        "evidenceFields": [
+          "exerciseType",
+          "typedAnswer",
+          "hintsUsed",
+          "revealed",
+          "selfRating",
+          "correct",
+          "contentVersion",
+          "answerPolicyVersion",
+          "meaningId",
+          "eventId"
+        ]
+      },
+      "flashcard": {
+        "front": "пить",
+        "back": "pić",
+        "evidence": "exposure-unless-rated"
+      }
+    },
+    {
+      "meaningId": "pl-miec-verb-have",
+      "sourceLanguage": "en",
+      "dictionaryRecall": {
+        "prompt": "to have",
+        "acceptedAnswers": [
+          "mieć"
+        ],
+        "targetKind": "dictionary-form"
+      },
+      "letters": {
+        "tiles": [
+          "i",
+          "m",
+          "e",
+          "ć"
+        ],
+        "answer": "mieć",
+        "spaceIsTile": true,
+        "evidence": "aided-reconstruction"
+      },
+      "recognition": {
+        "prompt": "to have",
+        "options": [
+          "mieć",
+          "chcieć",
+          "dać",
+          "brać"
+        ],
+        "answer": "mieć",
+        "evidence": "recognition"
+      },
+      "translationRecall": {
+        "beforeReveal": {
+          "prompt": "to have",
+          "actions": [
+            "type",
+            "reveal"
+          ]
+        },
+        "afterReveal": {
+          "answer": "mieć",
+          "selfRatings": [
+            "again",
+            "hard",
+            "good",
+            "easy"
+          ]
+        },
+        "evidenceFields": [
+          "exerciseType",
+          "typedAnswer",
+          "hintsUsed",
+          "revealed",
+          "selfRating",
+          "correct",
+          "contentVersion",
+          "answerPolicyVersion",
+          "meaningId",
+          "eventId"
+        ]
+      },
+      "flashcard": {
+        "front": "to have",
+        "back": "mieć",
+        "evidence": "exposure-unless-rated"
+      }
+    },
+    {
+      "meaningId": "pl-miec-verb-have",
+      "sourceLanguage": "ru",
+      "dictionaryRecall": {
+        "prompt": "иметь",
+        "acceptedAnswers": [
+          "mieć"
+        ],
+        "targetKind": "dictionary-form"
+      },
+      "letters": {
+        "tiles": [
+          "i",
+          "m",
+          "e",
+          "ć"
+        ],
+        "answer": "mieć",
+        "spaceIsTile": true,
+        "evidence": "aided-reconstruction"
+      },
+      "recognition": {
+        "prompt": "иметь",
+        "options": [
+          "mieć",
+          "chcieć",
+          "dać",
+          "brać"
+        ],
+        "answer": "mieć",
+        "evidence": "recognition"
+      },
+      "translationRecall": {
+        "beforeReveal": {
+          "prompt": "иметь",
+          "actions": [
+            "type",
+            "reveal"
+          ]
+        },
+        "afterReveal": {
+          "answer": "mieć",
+          "selfRatings": [
+            "again",
+            "hard",
+            "good",
+            "easy"
+          ]
+        },
+        "evidenceFields": [
+          "exerciseType",
+          "typedAnswer",
+          "hintsUsed",
+          "revealed",
+          "selfRating",
+          "correct",
+          "contentVersion",
+          "answerPolicyVersion",
+          "meaningId",
+          "eventId"
+        ]
+      },
+      "flashcard": {
+        "front": "иметь",
+        "back": "mieć",
+        "evidence": "exposure-unless-rated"
+      }
+    },
+    {
+      "meaningId": "pl-byc-verb-be-location",
+      "sourceLanguage": "en",
+      "dictionaryRecall": {
+        "prompt": "to be",
+        "acceptedAnswers": [
+          "być"
+        ],
+        "targetKind": "dictionary-form"
+      },
+      "letters": {
+        "tiles": [
+          "b",
+          "ć",
+          "y"
+        ],
+        "answer": "być",
+        "spaceIsTile": true,
+        "evidence": "aided-reconstruction"
+      },
+      "recognition": {
+        "prompt": "to be",
+        "options": [
+          "być",
+          "robić",
+          "mieć",
+          "widzieć"
+        ],
+        "answer": "być",
+        "evidence": "recognition"
+      },
+      "translationRecall": {
+        "beforeReveal": {
+          "prompt": "to be",
+          "actions": [
+            "type",
+            "reveal"
+          ]
+        },
+        "afterReveal": {
+          "answer": "być",
+          "selfRatings": [
+            "again",
+            "hard",
+            "good",
+            "easy"
+          ]
+        },
+        "evidenceFields": [
+          "exerciseType",
+          "typedAnswer",
+          "hintsUsed",
+          "revealed",
+          "selfRating",
+          "correct",
+          "contentVersion",
+          "answerPolicyVersion",
+          "meaningId",
+          "eventId"
+        ]
+      },
+      "flashcard": {
+        "front": "to be",
+        "back": "być",
+        "evidence": "exposure-unless-rated"
+      }
+    },
+    {
+      "meaningId": "pl-byc-verb-be-location",
+      "sourceLanguage": "ru",
+      "dictionaryRecall": {
+        "prompt": "быть",
+        "acceptedAnswers": [
+          "być"
+        ],
+        "targetKind": "dictionary-form"
+      },
+      "letters": {
+        "tiles": [
+          "b",
+          "ć",
+          "y"
+        ],
+        "answer": "być",
+        "spaceIsTile": true,
+        "evidence": "aided-reconstruction"
+      },
+      "recognition": {
+        "prompt": "быть",
+        "options": [
+          "być",
+          "robić",
+          "mieć",
+          "widzieć"
+        ],
+        "answer": "być",
+        "evidence": "recognition"
+      },
+      "translationRecall": {
+        "beforeReveal": {
+          "prompt": "быть",
+          "actions": [
+            "type",
+            "reveal"
+          ]
+        },
+        "afterReveal": {
+          "answer": "być",
+          "selfRatings": [
+            "again",
+            "hard",
+            "good",
+            "easy"
+          ]
+        },
+        "evidenceFields": [
+          "exerciseType",
+          "typedAnswer",
+          "hintsUsed",
+          "revealed",
+          "selfRating",
+          "correct",
+          "contentVersion",
+          "answerPolicyVersion",
+          "meaningId",
+          "eventId"
+        ]
+      },
+      "flashcard": {
+        "front": "быть",
+        "back": "być",
+        "evidence": "exposure-unless-rated"
+      }
+    },
+    {
+      "meaningId": "pl-uczyc-sie-verb-learn",
+      "sourceLanguage": "en",
+      "dictionaryRecall": {
+        "prompt": "to learn; to study",
+        "acceptedAnswers": [
+          "uczyć się"
+        ],
+        "targetKind": "dictionary-form"
+      },
+      "letters": {
+        "tiles": [
+          "y",
+          "u",
+          "z",
+          "i",
+          "c",
+          "s",
+          " ",
+          "ę",
+          "ć"
+        ],
+        "answer": "uczyć się",
+        "spaceIsTile": true,
+        "evidence": "aided-reconstruction"
+      },
+      "recognition": {
+        "prompt": "to learn; to study",
+        "options": [
+          "odpoczywać",
+          "uczyć się",
+          "uczyć",
+          "pracować"
+        ],
+        "answer": "uczyć się",
+        "evidence": "recognition"
+      },
+      "translationRecall": {
+        "beforeReveal": {
+          "prompt": "to learn; to study",
+          "actions": [
+            "type",
+            "reveal"
+          ]
+        },
+        "afterReveal": {
+          "answer": "uczyć się",
+          "selfRatings": [
+            "again",
+            "hard",
+            "good",
+            "easy"
+          ]
+        },
+        "evidenceFields": [
+          "exerciseType",
+          "typedAnswer",
+          "hintsUsed",
+          "revealed",
+          "selfRating",
+          "correct",
+          "contentVersion",
+          "answerPolicyVersion",
+          "meaningId",
+          "eventId"
+        ]
+      },
+      "flashcard": {
+        "front": "to learn; to study",
+        "back": "uczyć się",
+        "evidence": "exposure-unless-rated"
+      }
+    },
+    {
+      "meaningId": "pl-uczyc-sie-verb-learn",
+      "sourceLanguage": "ru",
+      "dictionaryRecall": {
+        "prompt": "учиться",
+        "acceptedAnswers": [
+          "uczyć się"
+        ],
+        "targetKind": "dictionary-form"
+      },
+      "letters": {
+        "tiles": [
+          "y",
+          "u",
+          "z",
+          "i",
+          "c",
+          "s",
+          " ",
+          "ę",
+          "ć"
+        ],
+        "answer": "uczyć się",
+        "spaceIsTile": true,
+        "evidence": "aided-reconstruction"
+      },
+      "recognition": {
+        "prompt": "учиться",
+        "options": [
+          "odpoczywać",
+          "uczyć się",
+          "uczyć",
+          "pracować"
+        ],
+        "answer": "uczyć się",
+        "evidence": "recognition"
+      },
+      "translationRecall": {
+        "beforeReveal": {
+          "prompt": "учиться",
+          "actions": [
+            "type",
+            "reveal"
+          ]
+        },
+        "afterReveal": {
+          "answer": "uczyć się",
+          "selfRatings": [
+            "again",
+            "hard",
+            "good",
+            "easy"
+          ]
+        },
+        "evidenceFields": [
+          "exerciseType",
+          "typedAnswer",
+          "hintsUsed",
+          "revealed",
+          "selfRating",
+          "correct",
+          "contentVersion",
+          "answerPolicyVersion",
+          "meaningId",
+          "eventId"
+        ]
+      },
+      "flashcard": {
+        "front": "учиться",
+        "back": "uczyć się",
+        "evidence": "exposure-unless-rated"
+      }
+    },
+    {
+      "meaningId": "pl-dobry-adjective-good-quality",
+      "sourceLanguage": "en",
+      "dictionaryRecall": {
+        "prompt": "good",
+        "acceptedAnswers": [
+          "dobry"
+        ],
+        "targetKind": "dictionary-form"
+      },
+      "letters": {
+        "tiles": [
+          "y",
+          "b",
+          "r",
+          "o",
+          "d"
+        ],
+        "answer": "dobry",
+        "spaceIsTile": true,
+        "evidence": "aided-reconstruction"
+      },
+      "recognition": {
+        "prompt": "good",
+        "options": [
+          "zły",
+          "stary",
+          "nowy",
+          "dobry"
+        ],
+        "answer": "dobry",
+        "evidence": "recognition"
+      },
+      "translationRecall": {
+        "beforeReveal": {
+          "prompt": "good",
+          "actions": [
+            "type",
+            "reveal"
+          ]
+        },
+        "afterReveal": {
+          "answer": "dobry",
+          "selfRatings": [
+            "again",
+            "hard",
+            "good",
+            "easy"
+          ]
+        },
+        "evidenceFields": [
+          "exerciseType",
+          "typedAnswer",
+          "hintsUsed",
+          "revealed",
+          "selfRating",
+          "correct",
+          "contentVersion",
+          "answerPolicyVersion",
+          "meaningId",
+          "eventId"
+        ]
+      },
+      "flashcard": {
+        "front": "good",
+        "back": "dobry",
+        "evidence": "exposure-unless-rated"
+      }
+    },
+    {
+      "meaningId": "pl-dobry-adjective-good-quality",
+      "sourceLanguage": "ru",
+      "dictionaryRecall": {
+        "prompt": "хороший",
+        "acceptedAnswers": [
+          "dobry"
+        ],
+        "targetKind": "dictionary-form"
+      },
+      "letters": {
+        "tiles": [
+          "y",
+          "b",
+          "r",
+          "o",
+          "d"
+        ],
+        "answer": "dobry",
+        "spaceIsTile": true,
+        "evidence": "aided-reconstruction"
+      },
+      "recognition": {
+        "prompt": "хороший",
+        "options": [
+          "zły",
+          "stary",
+          "nowy",
+          "dobry"
+        ],
+        "answer": "dobry",
+        "evidence": "recognition"
+      },
+      "translationRecall": {
+        "beforeReveal": {
+          "prompt": "хороший",
+          "actions": [
+            "type",
+            "reveal"
+          ]
+        },
+        "afterReveal": {
+          "answer": "dobry",
+          "selfRatings": [
+            "again",
+            "hard",
+            "good",
+            "easy"
+          ]
+        },
+        "evidenceFields": [
+          "exerciseType",
+          "typedAnswer",
+          "hintsUsed",
+          "revealed",
+          "selfRating",
+          "correct",
+          "contentVersion",
+          "answerPolicyVersion",
+          "meaningId",
+          "eventId"
+        ]
+      },
+      "flashcard": {
+        "front": "хороший",
+        "back": "dobry",
+        "evidence": "exposure-unless-rated"
+      }
+    },
+    {
+      "meaningId": "pl-maly-adjective-small",
+      "sourceLanguage": "en",
+      "dictionaryRecall": {
+        "prompt": "small",
+        "acceptedAnswers": [
+          "mały"
+        ],
+        "targetKind": "dictionary-form"
+      },
+      "letters": {
+        "tiles": [
+          "y",
+          "ł",
+          "m",
+          "a"
+        ],
+        "answer": "mały",
+        "spaceIsTile": true,
+        "evidence": "aided-reconstruction"
+      },
+      "recognition": {
+        "prompt": "small",
+        "options": [
+          "stary",
+          "nowy",
+          "mały",
+          "duży"
+        ],
+        "answer": "mały",
+        "evidence": "recognition"
+      },
+      "translationRecall": {
+        "beforeReveal": {
+          "prompt": "small",
+          "actions": [
+            "type",
+            "reveal"
+          ]
+        },
+        "afterReveal": {
+          "answer": "mały",
+          "selfRatings": [
+            "again",
+            "hard",
+            "good",
+            "easy"
+          ]
+        },
+        "evidenceFields": [
+          "exerciseType",
+          "typedAnswer",
+          "hintsUsed",
+          "revealed",
+          "selfRating",
+          "correct",
+          "contentVersion",
+          "answerPolicyVersion",
+          "meaningId",
+          "eventId"
+        ]
+      },
+      "flashcard": {
+        "front": "small",
+        "back": "mały",
+        "evidence": "exposure-unless-rated"
+      }
+    },
+    {
+      "meaningId": "pl-maly-adjective-small",
+      "sourceLanguage": "ru",
+      "dictionaryRecall": {
+        "prompt": "маленький",
+        "acceptedAnswers": [
+          "mały"
+        ],
+        "targetKind": "dictionary-form"
+      },
+      "letters": {
+        "tiles": [
+          "y",
+          "ł",
+          "m",
+          "a"
+        ],
+        "answer": "mały",
+        "spaceIsTile": true,
+        "evidence": "aided-reconstruction"
+      },
+      "recognition": {
+        "prompt": "маленький",
+        "options": [
+          "stary",
+          "nowy",
+          "mały",
+          "duży"
+        ],
+        "answer": "mały",
+        "evidence": "recognition"
+      },
+      "translationRecall": {
+        "beforeReveal": {
+          "prompt": "маленький",
+          "actions": [
+            "type",
+            "reveal"
+          ]
+        },
+        "afterReveal": {
+          "answer": "mały",
+          "selfRatings": [
+            "again",
+            "hard",
+            "good",
+            "easy"
+          ]
+        },
+        "evidenceFields": [
+          "exerciseType",
+          "typedAnswer",
+          "hintsUsed",
+          "revealed",
+          "selfRating",
+          "correct",
+          "contentVersion",
+          "answerPolicyVersion",
+          "meaningId",
+          "eventId"
+        ]
+      },
+      "flashcard": {
+        "front": "маленький",
+        "back": "mały",
+        "evidence": "exposure-unless-rated"
+      }
+    },
+    {
+      "meaningId": "pl-dobrze-adverb-well",
+      "sourceLanguage": "en",
+      "dictionaryRecall": {
+        "prompt": "well",
+        "acceptedAnswers": [
+          "dobrze"
+        ],
+        "targetKind": "dictionary-form"
+      },
+      "letters": {
+        "tiles": [
+          "d",
+          "e",
+          "o",
+          "z",
+          "r",
+          "b"
+        ],
+        "answer": "dobrze",
+        "spaceIsTile": true,
+        "evidence": "aided-reconstruction"
+      },
+      "recognition": {
+        "prompt": "well",
+        "options": [
+          "dobrze",
+          "wolno",
+          "źle",
+          "szybko"
+        ],
+        "answer": "dobrze",
+        "evidence": "recognition"
+      },
+      "translationRecall": {
+        "beforeReveal": {
+          "prompt": "well",
+          "actions": [
+            "type",
+            "reveal"
+          ]
+        },
+        "afterReveal": {
+          "answer": "dobrze",
+          "selfRatings": [
+            "again",
+            "hard",
+            "good",
+            "easy"
+          ]
+        },
+        "evidenceFields": [
+          "exerciseType",
+          "typedAnswer",
+          "hintsUsed",
+          "revealed",
+          "selfRating",
+          "correct",
+          "contentVersion",
+          "answerPolicyVersion",
+          "meaningId",
+          "eventId"
+        ]
+      },
+      "flashcard": {
+        "front": "well",
+        "back": "dobrze",
+        "evidence": "exposure-unless-rated"
+      }
+    },
+    {
+      "meaningId": "pl-dobrze-adverb-well",
+      "sourceLanguage": "ru",
+      "dictionaryRecall": {
+        "prompt": "хорошо",
+        "acceptedAnswers": [
+          "dobrze"
+        ],
+        "targetKind": "dictionary-form"
+      },
+      "letters": {
+        "tiles": [
+          "d",
+          "e",
+          "o",
+          "z",
+          "r",
+          "b"
+        ],
+        "answer": "dobrze",
+        "spaceIsTile": true,
+        "evidence": "aided-reconstruction"
+      },
+      "recognition": {
+        "prompt": "хорошо",
+        "options": [
+          "dobrze",
+          "wolno",
+          "źle",
+          "szybko"
+        ],
+        "answer": "dobrze",
+        "evidence": "recognition"
+      },
+      "translationRecall": {
+        "beforeReveal": {
+          "prompt": "хорошо",
+          "actions": [
+            "type",
+            "reveal"
+          ]
+        },
+        "afterReveal": {
+          "answer": "dobrze",
+          "selfRatings": [
+            "again",
+            "hard",
+            "good",
+            "easy"
+          ]
+        },
+        "evidenceFields": [
+          "exerciseType",
+          "typedAnswer",
+          "hintsUsed",
+          "revealed",
+          "selfRating",
+          "correct",
+          "contentVersion",
+          "answerPolicyVersion",
+          "meaningId",
+          "eventId"
+        ]
+      },
+      "flashcard": {
+        "front": "хорошо",
+        "back": "dobrze",
+        "evidence": "exposure-unless-rated"
+      }
+    },
+    {
+      "meaningId": "pl-dzisiaj-adverb-today",
+      "sourceLanguage": "en",
+      "dictionaryRecall": {
+        "prompt": "today",
+        "acceptedAnswers": [
+          "dzisiaj",
+          "dziś"
+        ],
+        "targetKind": "dictionary-form"
+      },
+      "letters": {
+        "tiles": [
+          "a",
+          "d",
+          "z",
+          "j",
+          "i",
+          "s",
+          "i"
+        ],
+        "answer": "dzisiaj",
+        "spaceIsTile": true,
+        "evidence": "aided-reconstruction"
+      },
+      "recognition": {
+        "prompt": "today",
+        "options": [
+          "dzisiaj",
+          "jutro",
+          "wczoraj",
+          "zawsze"
+        ],
+        "answer": "dzisiaj",
+        "evidence": "recognition"
+      },
+      "translationRecall": {
+        "beforeReveal": {
+          "prompt": "today",
+          "actions": [
+            "type",
+            "reveal"
+          ]
+        },
+        "afterReveal": {
+          "answer": "dzisiaj",
+          "selfRatings": [
+            "again",
+            "hard",
+            "good",
+            "easy"
+          ]
+        },
+        "evidenceFields": [
+          "exerciseType",
+          "typedAnswer",
+          "hintsUsed",
+          "revealed",
+          "selfRating",
+          "correct",
+          "contentVersion",
+          "answerPolicyVersion",
+          "meaningId",
+          "eventId"
+        ]
+      },
+      "flashcard": {
+        "front": "today",
+        "back": "dzisiaj",
+        "evidence": "exposure-unless-rated"
+      }
+    },
+    {
+      "meaningId": "pl-dzisiaj-adverb-today",
+      "sourceLanguage": "ru",
+      "dictionaryRecall": {
+        "prompt": "сегодня",
+        "acceptedAnswers": [
+          "dzisiaj",
+          "dziś"
+        ],
+        "targetKind": "dictionary-form"
+      },
+      "letters": {
+        "tiles": [
+          "a",
+          "d",
+          "z",
+          "j",
+          "i",
+          "s",
+          "i"
+        ],
+        "answer": "dzisiaj",
+        "spaceIsTile": true,
+        "evidence": "aided-reconstruction"
+      },
+      "recognition": {
+        "prompt": "сегодня",
+        "options": [
+          "dzisiaj",
+          "jutro",
+          "wczoraj",
+          "zawsze"
+        ],
+        "answer": "dzisiaj",
+        "evidence": "recognition"
+      },
+      "translationRecall": {
+        "beforeReveal": {
+          "prompt": "сегодня",
+          "actions": [
+            "type",
+            "reveal"
+          ]
+        },
+        "afterReveal": {
+          "answer": "dzisiaj",
+          "selfRatings": [
+            "again",
+            "hard",
+            "good",
+            "easy"
+          ]
+        },
+        "evidenceFields": [
+          "exerciseType",
+          "typedAnswer",
+          "hintsUsed",
+          "revealed",
+          "selfRating",
+          "correct",
+          "contentVersion",
+          "answerPolicyVersion",
+          "meaningId",
+          "eventId"
+        ]
+      },
+      "flashcard": {
+        "front": "сегодня",
+        "back": "dzisiaj",
+        "evidence": "exposure-unless-rated"
+      }
+    },
+    {
+      "meaningId": "pl-ja-pronoun-i",
+      "sourceLanguage": "en",
+      "dictionaryRecall": {
+        "prompt": "I",
+        "acceptedAnswers": [
+          "ja"
+        ],
+        "targetKind": "dictionary-form"
+      },
+      "letters": {
+        "tiles": [
+          "a",
+          "j"
+        ],
+        "answer": "ja",
+        "spaceIsTile": true,
+        "evidence": "aided-reconstruction"
+      },
+      "recognition": {
+        "prompt": "I",
+        "options": [
+          "on",
+          "my",
+          "ja",
+          "ty"
+        ],
+        "answer": "ja",
+        "evidence": "recognition"
+      },
+      "translationRecall": {
+        "beforeReveal": {
+          "prompt": "I",
+          "actions": [
+            "type",
+            "reveal"
+          ]
+        },
+        "afterReveal": {
+          "answer": "ja",
+          "selfRatings": [
+            "again",
+            "hard",
+            "good",
+            "easy"
+          ]
+        },
+        "evidenceFields": [
+          "exerciseType",
+          "typedAnswer",
+          "hintsUsed",
+          "revealed",
+          "selfRating",
+          "correct",
+          "contentVersion",
+          "answerPolicyVersion",
+          "meaningId",
+          "eventId"
+        ]
+      },
+      "flashcard": {
+        "front": "I",
+        "back": "ja",
+        "evidence": "exposure-unless-rated"
+      }
+    },
+    {
+      "meaningId": "pl-ja-pronoun-i",
+      "sourceLanguage": "ru",
+      "dictionaryRecall": {
+        "prompt": "я",
+        "acceptedAnswers": [
+          "ja"
+        ],
+        "targetKind": "dictionary-form"
+      },
+      "letters": {
+        "tiles": [
+          "a",
+          "j"
+        ],
+        "answer": "ja",
+        "spaceIsTile": true,
+        "evidence": "aided-reconstruction"
+      },
+      "recognition": {
+        "prompt": "я",
+        "options": [
+          "on",
+          "my",
+          "ja",
+          "ty"
+        ],
+        "answer": "ja",
+        "evidence": "recognition"
+      },
+      "translationRecall": {
+        "beforeReveal": {
+          "prompt": "я",
+          "actions": [
+            "type",
+            "reveal"
+          ]
+        },
+        "afterReveal": {
+          "answer": "ja",
+          "selfRatings": [
+            "again",
+            "hard",
+            "good",
+            "easy"
+          ]
+        },
+        "evidenceFields": [
+          "exerciseType",
+          "typedAnswer",
+          "hintsUsed",
+          "revealed",
+          "selfRating",
+          "correct",
+          "contentVersion",
+          "answerPolicyVersion",
+          "meaningId",
+          "eventId"
+        ]
+      },
+      "flashcard": {
+        "front": "я",
+        "back": "ja",
+        "evidence": "exposure-unless-rated"
+      }
+    },
+    {
+      "meaningId": "pl-jeden-numeral-one",
+      "sourceLanguage": "en",
+      "dictionaryRecall": {
+        "prompt": "one",
+        "acceptedAnswers": [
+          "jeden"
+        ],
+        "targetKind": "dictionary-form"
+      },
+      "letters": {
+        "tiles": [
+          "e",
+          "e",
+          "d",
+          "n",
+          "j"
+        ],
+        "answer": "jeden",
+        "spaceIsTile": true,
+        "evidence": "aided-reconstruction"
+      },
+      "recognition": {
+        "prompt": "one",
+        "options": [
+          "dwa",
+          "cztery",
+          "trzy",
+          "jeden"
+        ],
+        "answer": "jeden",
+        "evidence": "recognition"
+      },
+      "translationRecall": {
+        "beforeReveal": {
+          "prompt": "one",
+          "actions": [
+            "type",
+            "reveal"
+          ]
+        },
+        "afterReveal": {
+          "answer": "jeden",
+          "selfRatings": [
+            "again",
+            "hard",
+            "good",
+            "easy"
+          ]
+        },
+        "evidenceFields": [
+          "exerciseType",
+          "typedAnswer",
+          "hintsUsed",
+          "revealed",
+          "selfRating",
+          "correct",
+          "contentVersion",
+          "answerPolicyVersion",
+          "meaningId",
+          "eventId"
+        ]
+      },
+      "flashcard": {
+        "front": "one",
+        "back": "jeden",
+        "evidence": "exposure-unless-rated"
+      }
+    },
+    {
+      "meaningId": "pl-jeden-numeral-one",
+      "sourceLanguage": "ru",
+      "dictionaryRecall": {
+        "prompt": "один",
+        "acceptedAnswers": [
+          "jeden"
+        ],
+        "targetKind": "dictionary-form"
+      },
+      "letters": {
+        "tiles": [
+          "e",
+          "e",
+          "d",
+          "n",
+          "j"
+        ],
+        "answer": "jeden",
+        "spaceIsTile": true,
+        "evidence": "aided-reconstruction"
+      },
+      "recognition": {
+        "prompt": "один",
+        "options": [
+          "dwa",
+          "cztery",
+          "trzy",
+          "jeden"
+        ],
+        "answer": "jeden",
+        "evidence": "recognition"
+      },
+      "translationRecall": {
+        "beforeReveal": {
+          "prompt": "один",
+          "actions": [
+            "type",
+            "reveal"
+          ]
+        },
+        "afterReveal": {
+          "answer": "jeden",
+          "selfRatings": [
+            "again",
+            "hard",
+            "good",
+            "easy"
+          ]
+        },
+        "evidenceFields": [
+          "exerciseType",
+          "typedAnswer",
+          "hintsUsed",
+          "revealed",
+          "selfRating",
+          "correct",
+          "contentVersion",
+          "answerPolicyVersion",
+          "meaningId",
+          "eventId"
+        ]
+      },
+      "flashcard": {
+        "front": "один",
+        "back": "jeden",
+        "evidence": "exposure-unless-rated"
+      }
+    },
+    {
+      "meaningId": "pl-pod-preposition-under-static",
+      "sourceLanguage": "en",
+      "dictionaryRecall": {
+        "prompt": "under; beneath",
+        "acceptedAnswers": [
+          "pod"
+        ],
+        "targetKind": "dictionary-form"
+      },
+      "letters": {
+        "tiles": [
+          "o",
+          "p",
+          "d"
+        ],
+        "answer": "pod",
+        "spaceIsTile": true,
+        "evidence": "aided-reconstruction"
+      },
+      "recognition": {
+        "prompt": "under; beneath",
+        "options": [
+          "przed",
+          "pod",
+          "za",
+          "nad"
+        ],
+        "answer": "pod",
+        "evidence": "recognition"
+      },
+      "translationRecall": {
+        "beforeReveal": {
+          "prompt": "under; beneath",
+          "actions": [
+            "type",
+            "reveal"
+          ]
+        },
+        "afterReveal": {
+          "answer": "pod",
+          "selfRatings": [
+            "again",
+            "hard",
+            "good",
+            "easy"
+          ]
+        },
+        "evidenceFields": [
+          "exerciseType",
+          "typedAnswer",
+          "hintsUsed",
+          "revealed",
+          "selfRating",
+          "correct",
+          "contentVersion",
+          "answerPolicyVersion",
+          "meaningId",
+          "eventId"
+        ]
+      },
+      "flashcard": {
+        "front": "under; beneath",
+        "back": "pod",
+        "evidence": "exposure-unless-rated"
+      }
+    },
+    {
+      "meaningId": "pl-pod-preposition-under-static",
+      "sourceLanguage": "ru",
+      "dictionaryRecall": {
+        "prompt": "под",
+        "acceptedAnswers": [
+          "pod"
+        ],
+        "targetKind": "dictionary-form"
+      },
+      "letters": {
+        "tiles": [
+          "o",
+          "p",
+          "d"
+        ],
+        "answer": "pod",
+        "spaceIsTile": true,
+        "evidence": "aided-reconstruction"
+      },
+      "recognition": {
+        "prompt": "под",
+        "options": [
+          "przed",
+          "pod",
+          "za",
+          "nad"
+        ],
+        "answer": "pod",
+        "evidence": "recognition"
+      },
+      "translationRecall": {
+        "beforeReveal": {
+          "prompt": "под",
+          "actions": [
+            "type",
+            "reveal"
+          ]
+        },
+        "afterReveal": {
+          "answer": "pod",
+          "selfRatings": [
+            "again",
+            "hard",
+            "good",
+            "easy"
+          ]
+        },
+        "evidenceFields": [
+          "exerciseType",
+          "typedAnswer",
+          "hintsUsed",
+          "revealed",
+          "selfRating",
+          "correct",
+          "contentVersion",
+          "answerPolicyVersion",
+          "meaningId",
+          "eventId"
+        ]
+      },
+      "flashcard": {
+        "front": "под",
+        "back": "pod",
+        "evidence": "exposure-unless-rated"
+      }
+    },
+    {
+      "meaningId": "pl-i-conjunction-and",
+      "sourceLanguage": "en",
+      "dictionaryRecall": {
+        "prompt": "and",
+        "acceptedAnswers": [
+          "i"
+        ],
+        "targetKind": "dictionary-form"
+      },
+      "letters": {
+        "tiles": [
+          "i"
+        ],
+        "answer": "i",
+        "spaceIsTile": true,
+        "evidence": "aided-reconstruction"
+      },
+      "recognition": {
+        "prompt": "and",
+        "options": [
+          "i",
+          "ale",
+          "bo",
+          "albo"
+        ],
+        "answer": "i",
+        "evidence": "recognition"
+      },
+      "translationRecall": {
+        "beforeReveal": {
+          "prompt": "and",
+          "actions": [
+            "type",
+            "reveal"
+          ]
+        },
+        "afterReveal": {
+          "answer": "i",
+          "selfRatings": [
+            "again",
+            "hard",
+            "good",
+            "easy"
+          ]
+        },
+        "evidenceFields": [
+          "exerciseType",
+          "typedAnswer",
+          "hintsUsed",
+          "revealed",
+          "selfRating",
+          "correct",
+          "contentVersion",
+          "answerPolicyVersion",
+          "meaningId",
+          "eventId"
+        ]
+      },
+      "flashcard": {
+        "front": "and",
+        "back": "i",
+        "evidence": "exposure-unless-rated"
+      }
+    },
+    {
+      "meaningId": "pl-i-conjunction-and",
+      "sourceLanguage": "ru",
+      "dictionaryRecall": {
+        "prompt": "и",
+        "acceptedAnswers": [
+          "i"
+        ],
+        "targetKind": "dictionary-form"
+      },
+      "letters": {
+        "tiles": [
+          "i"
+        ],
+        "answer": "i",
+        "spaceIsTile": true,
+        "evidence": "aided-reconstruction"
+      },
+      "recognition": {
+        "prompt": "и",
+        "options": [
+          "i",
+          "ale",
+          "bo",
+          "albo"
+        ],
+        "answer": "i",
+        "evidence": "recognition"
+      },
+      "translationRecall": {
+        "beforeReveal": {
+          "prompt": "и",
+          "actions": [
+            "type",
+            "reveal"
+          ]
+        },
+        "afterReveal": {
+          "answer": "i",
+          "selfRatings": [
+            "again",
+            "hard",
+            "good",
+            "easy"
+          ]
+        },
+        "evidenceFields": [
+          "exerciseType",
+          "typedAnswer",
+          "hintsUsed",
+          "revealed",
+          "selfRating",
+          "correct",
+          "contentVersion",
+          "answerPolicyVersion",
+          "meaningId",
+          "eventId"
+        ]
+      },
+      "flashcard": {
+        "front": "и",
+        "back": "i",
+        "evidence": "exposure-unless-rated"
+      }
+    },
+    {
+      "meaningId": "pl-nie-particle-not",
+      "sourceLanguage": "en",
+      "dictionaryRecall": {
+        "prompt": "not",
+        "acceptedAnswers": [
+          "nie"
+        ],
+        "targetKind": "dictionary-form"
+      },
+      "letters": {
+        "tiles": [
+          "i",
+          "e",
+          "n"
+        ],
+        "answer": "nie",
+        "spaceIsTile": true,
+        "evidence": "aided-reconstruction"
+      },
+      "recognition": {
+        "prompt": "not",
+        "options": [
+          "też",
+          "już",
+          "nie",
+          "tak"
+        ],
+        "answer": "nie",
+        "evidence": "recognition"
+      },
+      "translationRecall": {
+        "beforeReveal": {
+          "prompt": "not",
+          "actions": [
+            "type",
+            "reveal"
+          ]
+        },
+        "afterReveal": {
+          "answer": "nie",
+          "selfRatings": [
+            "again",
+            "hard",
+            "good",
+            "easy"
+          ]
+        },
+        "evidenceFields": [
+          "exerciseType",
+          "typedAnswer",
+          "hintsUsed",
+          "revealed",
+          "selfRating",
+          "correct",
+          "contentVersion",
+          "answerPolicyVersion",
+          "meaningId",
+          "eventId"
+        ]
+      },
+      "flashcard": {
+        "front": "not",
+        "back": "nie",
+        "evidence": "exposure-unless-rated"
+      }
+    },
+    {
+      "meaningId": "pl-nie-particle-not",
+      "sourceLanguage": "ru",
+      "dictionaryRecall": {
+        "prompt": "не",
+        "acceptedAnswers": [
+          "nie"
+        ],
+        "targetKind": "dictionary-form"
+      },
+      "letters": {
+        "tiles": [
+          "i",
+          "e",
+          "n"
+        ],
+        "answer": "nie",
+        "spaceIsTile": true,
+        "evidence": "aided-reconstruction"
+      },
+      "recognition": {
+        "prompt": "не",
+        "options": [
+          "też",
+          "już",
+          "nie",
+          "tak"
+        ],
+        "answer": "nie",
+        "evidence": "recognition"
+      },
+      "translationRecall": {
+        "beforeReveal": {
+          "prompt": "не",
+          "actions": [
+            "type",
+            "reveal"
+          ]
+        },
+        "afterReveal": {
+          "answer": "nie",
+          "selfRatings": [
+            "again",
+            "hard",
+            "good",
+            "easy"
+          ]
+        },
+        "evidenceFields": [
+          "exerciseType",
+          "typedAnswer",
+          "hintsUsed",
+          "revealed",
+          "selfRating",
+          "correct",
+          "contentVersion",
+          "answerPolicyVersion",
+          "meaningId",
+          "eventId"
+        ]
+      },
+      "flashcard": {
+        "front": "не",
+        "back": "nie",
+        "evidence": "exposure-unless-rated"
+      }
+    },
+    {
+      "meaningId": "pl-czesc-interjection-hello-informal",
+      "sourceLanguage": "en",
+      "dictionaryRecall": {
+        "prompt": "hi; hello (informal)",
+        "acceptedAnswers": [
+          "cześć"
+        ],
+        "targetKind": "dictionary-form"
+      },
+      "letters": {
+        "tiles": [
+          "ć",
+          "z",
+          "ś",
+          "c",
+          "e"
+        ],
+        "answer": "cześć",
+        "spaceIsTile": true,
+        "evidence": "aided-reconstruction"
+      },
+      "recognition": {
+        "prompt": "hi; hello (informal)",
+        "options": [
+          "dobranoc",
+          "przepraszam",
+          "cześć",
+          "dziękuję"
+        ],
+        "answer": "cześć",
+        "evidence": "recognition"
+      },
+      "translationRecall": {
+        "beforeReveal": {
+          "prompt": "hi; hello (informal)",
+          "actions": [
+            "type",
+            "reveal"
+          ]
+        },
+        "afterReveal": {
+          "answer": "cześć",
+          "selfRatings": [
+            "again",
+            "hard",
+            "good",
+            "easy"
+          ]
+        },
+        "evidenceFields": [
+          "exerciseType",
+          "typedAnswer",
+          "hintsUsed",
+          "revealed",
+          "selfRating",
+          "correct",
+          "contentVersion",
+          "answerPolicyVersion",
+          "meaningId",
+          "eventId"
+        ]
+      },
+      "flashcard": {
+        "front": "hi; hello (informal)",
+        "back": "cześć",
+        "evidence": "exposure-unless-rated"
+      }
+    },
+    {
+      "meaningId": "pl-czesc-interjection-hello-informal",
+      "sourceLanguage": "ru",
+      "dictionaryRecall": {
+        "prompt": "привет",
+        "acceptedAnswers": [
+          "cześć"
+        ],
+        "targetKind": "dictionary-form"
+      },
+      "letters": {
+        "tiles": [
+          "ć",
+          "z",
+          "ś",
+          "c",
+          "e"
+        ],
+        "answer": "cześć",
+        "spaceIsTile": true,
+        "evidence": "aided-reconstruction"
+      },
+      "recognition": {
+        "prompt": "привет",
+        "options": [
+          "dobranoc",
+          "przepraszam",
+          "cześć",
+          "dziękuję"
+        ],
+        "answer": "cześć",
+        "evidence": "recognition"
+      },
+      "translationRecall": {
+        "beforeReveal": {
+          "prompt": "привет",
+          "actions": [
+            "type",
+            "reveal"
+          ]
+        },
+        "afterReveal": {
+          "answer": "cześć",
+          "selfRatings": [
+            "again",
+            "hard",
+            "good",
+            "easy"
+          ]
+        },
+        "evidenceFields": [
+          "exerciseType",
+          "typedAnswer",
+          "hintsUsed",
+          "revealed",
+          "selfRating",
+          "correct",
+          "contentVersion",
+          "answerPolicyVersion",
+          "meaningId",
+          "eventId"
+        ]
+      },
+      "flashcard": {
+        "front": "привет",
+        "back": "cześć",
+        "evidence": "exposure-unless-rated"
+      }
+    },
+    {
+      "meaningId": "pl-praca-noun-work-activity",
+      "sourceLanguage": "en",
+      "dictionaryRecall": {
+        "prompt": "work",
+        "acceptedAnswers": [
+          "praca"
+        ],
+        "targetKind": "dictionary-form"
+      },
+      "letters": {
+        "tiles": [
+          "a",
+          "a",
+          "p",
+          "r",
+          "c"
+        ],
+        "answer": "praca",
+        "spaceIsTile": true,
+        "evidence": "aided-reconstruction"
+      },
+      "recognition": {
+        "prompt": "work",
+        "options": [
+          "odpoczynek",
+          "praca",
+          "zabawa",
+          "sen"
+        ],
+        "answer": "praca",
+        "evidence": "recognition"
+      },
+      "translationRecall": {
+        "beforeReveal": {
+          "prompt": "work",
+          "actions": [
+            "type",
+            "reveal"
+          ]
+        },
+        "afterReveal": {
+          "answer": "praca",
+          "selfRatings": [
+            "again",
+            "hard",
+            "good",
+            "easy"
+          ]
+        },
+        "evidenceFields": [
+          "exerciseType",
+          "typedAnswer",
+          "hintsUsed",
+          "revealed",
+          "selfRating",
+          "correct",
+          "contentVersion",
+          "answerPolicyVersion",
+          "meaningId",
+          "eventId"
+        ]
+      },
+      "flashcard": {
+        "front": "work",
+        "back": "praca",
+        "evidence": "exposure-unless-rated"
+      }
+    },
+    {
+      "meaningId": "pl-praca-noun-work-activity",
+      "sourceLanguage": "ru",
+      "dictionaryRecall": {
+        "prompt": "работа",
+        "acceptedAnswers": [
+          "praca"
+        ],
+        "targetKind": "dictionary-form"
+      },
+      "letters": {
+        "tiles": [
+          "a",
+          "a",
+          "p",
+          "r",
+          "c"
+        ],
+        "answer": "praca",
+        "spaceIsTile": true,
+        "evidence": "aided-reconstruction"
+      },
+      "recognition": {
+        "prompt": "работа",
+        "options": [
+          "odpoczynek",
+          "praca",
+          "zabawa",
+          "sen"
+        ],
+        "answer": "praca",
+        "evidence": "recognition"
+      },
+      "translationRecall": {
+        "beforeReveal": {
+          "prompt": "работа",
+          "actions": [
+            "type",
+            "reveal"
+          ]
+        },
+        "afterReveal": {
+          "answer": "praca",
+          "selfRatings": [
+            "again",
+            "hard",
+            "good",
+            "easy"
+          ]
+        },
+        "evidenceFields": [
+          "exerciseType",
+          "typedAnswer",
+          "hintsUsed",
+          "revealed",
+          "selfRating",
+          "correct",
+          "contentVersion",
+          "answerPolicyVersion",
+          "meaningId",
+          "eventId"
+        ]
+      },
+      "flashcard": {
+        "front": "работа",
+        "back": "praca",
+        "evidence": "exposure-unless-rated"
+      }
+    }
+  ]
+}

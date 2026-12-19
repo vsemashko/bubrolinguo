@@ -1,0 +1,957 @@
+{
+  "beforeSha256": "a5d6d6a5ead89b86a34f1c5065c2fa85952991b60fcb517b126056dfd55cfbcd",
+  "afterSha256": "6217ef7165aa02d27322610c524d93453d37163b3c7c70ff075e88f4e0e12e94",
+  "review": "language-batch-201-300-r1.json",
+  "changedEntries": [
+    {
+      "selectionNumber": 229,
+      "lemma": "jajko",
+      "before": {
+        "selectionNumber": 229,
+        "lemma": "jajko",
+        "partOfSpeech": "noun",
+        "sense": "egg-food",
+        "meaning": {
+          "en": "egg",
+          "ru": "яйцо"
+        },
+        "forms": [
+          {
+            "label": "gender",
+            "value": "neuter"
+          },
+          {
+            "label": "genitive singular",
+            "value": "jajka"
+          },
+          {
+            "label": "nominative plural",
+            "value": "jajka"
+          }
+        ],
+        "example": {
+          "pl": "Gotuję dwa jajka.",
+          "en": "I am boiling two eggs.",
+          "ru": "Я варю два яйца."
+        },
+        "acceptedAnswers": [
+          "jajko"
+        ],
+        "topic": "food",
+        "illustrationBrief": "Original scene: Two hen eggs next to one halved boiled egg showing its yellow yolk and white. No mascot, readable text, labels, or logos.",
+        "recognitionDistractors": [
+          "cebula",
+          "bułka",
+          "ziemniak"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": []
+      },
+      "after": {
+        "selectionNumber": 229,
+        "lemma": "jajko",
+        "partOfSpeech": "noun",
+        "sense": "egg-food",
+        "meaning": {
+          "en": "egg",
+          "ru": "яйцо"
+        },
+        "forms": [
+          {
+            "label": "gender",
+            "value": "neuter"
+          },
+          {
+            "label": "genitive singular",
+            "value": "jajka"
+          },
+          {
+            "label": "nominative plural",
+            "value": "jajka"
+          }
+        ],
+        "example": {
+          "pl": "Gotuję dwa jajka.",
+          "en": "I am boiling two eggs.",
+          "ru": "Я варю два яйца."
+        },
+        "acceptedAnswers": [
+          "jajko",
+          "jajo"
+        ],
+        "topic": "food",
+        "illustrationBrief": "Original scene: Two hen eggs next to one halved boiled egg showing its yellow yolk and white. No mascot, readable text, labels, or logos.",
+        "recognitionDistractors": [
+          "cebula",
+          "bułka",
+          "ziemniak"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": [],
+        "usageNote": {
+          "en": "Jajko is the usual everyday word for an egg; jajo is also a valid dictionary form.",
+          "ru": "Jajko — обычное повседневное слово для яйца; словарная форма jajo также допустима."
+        }
+      }
+    },
+    {
+      "selectionNumber": 251,
+      "lemma": "jedzenie",
+      "before": {
+        "selectionNumber": 251,
+        "lemma": "jedzenie",
+        "partOfSpeech": "noun",
+        "sense": "food",
+        "meaning": {
+          "en": "food",
+          "ru": "еда"
+        },
+        "forms": [
+          {
+            "label": "gender",
+            "value": "neuter"
+          },
+          {
+            "label": "genitive singular",
+            "value": "jedzenia"
+          },
+          {
+            "label": "nominative plural",
+            "value": "jedzenia"
+          }
+        ],
+        "example": {
+          "pl": "Jedzenie jest na stole.",
+          "en": "The food is on the table.",
+          "ru": "Еда на столе."
+        },
+        "acceptedAnswers": [
+          "jedzenie"
+        ],
+        "topic": "food",
+        "illustrationBrief": "Original scene: A dining table holding bowls of soup, bread and vegetables ready for a meal. No mascot, readable text, labels, or logos.",
+        "recognitionDistractors": [
+          "napój",
+          "talerz",
+          "stół"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": [],
+        "usageNote": {
+          "en": "Here jedzenie means food, not the action of eating. It is normally used as a mass noun in the singular; plural jedzenia is rare.",
+          "ru": "Здесь jedzenie означает еду, а не процесс приёма пищи. Обычно это вещественное существительное в единственном числе; множественное jedzenia редко."
+        },
+        "sources": [
+          "https://wsjp.pl/haslo/podglad/1800/jedzenie/4882410"
+        ]
+      },
+      "after": {
+        "selectionNumber": 251,
+        "lemma": "jedzenie",
+        "partOfSpeech": "noun",
+        "sense": "food",
+        "meaning": {
+          "en": "food",
+          "ru": "еда"
+        },
+        "forms": [
+          {
+            "label": "gender",
+            "value": "neuter"
+          },
+          {
+            "label": "genitive singular",
+            "value": "jedzenia"
+          },
+          {
+            "label": "nominative plural",
+            "value": "jedzenia"
+          }
+        ],
+        "example": {
+          "pl": "Jedzenie jest na stole.",
+          "en": "The food is on the table.",
+          "ru": "Еда на столе."
+        },
+        "acceptedAnswers": [
+          "jedzenie",
+          "pożywienie",
+          "pokarm"
+        ],
+        "topic": "food",
+        "illustrationBrief": "Original scene: A dining table holding bowls of soup, bread and vegetables ready for a meal. No mascot, readable text, labels, or logos.",
+        "recognitionDistractors": [
+          "napój",
+          "talerz",
+          "stół"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": [],
+        "usageNote": {
+          "en": "Here jedzenie means food, not the action of eating. It is normally used as a mass noun in the singular; plural jedzenia is rare. Pożywienie and pokarm are also accepted for this general food sense; they are more formal or biological in tone than everyday jedzenie.",
+          "ru": "Здесь jedzenie означает еду, а не процесс приёма пищи. Обычно это вещественное существительное в единственном числе; множественное jedzenia редко. Для общего значения еды также принимаются pożywienie и pokarm; они звучат более книжно или относятся к питанию живых существ, чем повседневное jedzenie."
+        },
+        "sources": [
+          "https://wsjp.pl/haslo/podglad/1800/jedzenie/4882410"
+        ]
+      }
+    },
+    {
+      "selectionNumber": 254,
+      "lemma": "ciasto",
+      "before": {
+        "selectionNumber": 254,
+        "lemma": "ciasto",
+        "partOfSpeech": "noun",
+        "sense": "cake",
+        "meaning": {
+          "en": "cake",
+          "ru": "пирог; торт"
+        },
+        "forms": [
+          {
+            "label": "gender",
+            "value": "neuter"
+          },
+          {
+            "label": "genitive singular",
+            "value": "ciasta"
+          },
+          {
+            "label": "nominative plural",
+            "value": "ciasta"
+          }
+        ],
+        "example": {
+          "pl": "Piekę ciasto z jabłkami.",
+          "en": "I am baking an apple cake.",
+          "ru": "Я пеку яблочный пирог."
+        },
+        "acceptedAnswers": [
+          "ciasto"
+        ],
+        "topic": "food",
+        "illustrationBrief": "Original scene: A round freshly baked apple cake with one slice removed, showing apple pieces in the crumb. No mascot, readable text, labels, or logos.",
+        "recognitionDistractors": [
+          "chleb",
+          "zupa",
+          "ser"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": [],
+        "usageNote": {
+          "en": "Here ciasto is a baked sweet cake or pie. It can also mean raw dough or batter, a separate sense.",
+          "ru": "Здесь ciasto — сладкая выпечка: пирог или торт. Слово также может означать сырое тесто — это другое значение."
+        }
+      },
+      "after": {
+        "selectionNumber": 254,
+        "lemma": "ciasto",
+        "partOfSpeech": "noun",
+        "sense": "cake",
+        "meaning": {
+          "en": "cake",
+          "ru": "пирог; сладкая выпечка"
+        },
+        "forms": [
+          {
+            "label": "gender",
+            "value": "neuter"
+          },
+          {
+            "label": "genitive singular",
+            "value": "ciasta"
+          },
+          {
+            "label": "nominative plural",
+            "value": "ciasta"
+          }
+        ],
+        "example": {
+          "pl": "Piekę ciasto z jabłkami.",
+          "en": "I am baking an apple cake.",
+          "ru": "Я пеку яблочный пирог."
+        },
+        "acceptedAnswers": [
+          "ciasto"
+        ],
+        "topic": "food",
+        "illustrationBrief": "Original scene: A round freshly baked apple cake with one slice removed, showing apple pieces in the crumb. No mascot, readable text, labels, or logos.",
+        "recognitionDistractors": [
+          "chleb",
+          "zupa",
+          "ser"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": [],
+        "usageNote": {
+          "en": "Here ciasto is a baked sweet cake or pie. It can also mean raw dough or batter, a separate sense. A layered celebration cake is tort. This example is an apple cake.",
+          "ru": "Здесь ciasto — сладкая выпечка: пирог или торт. Слово также может означать сырое тесто — это другое значение. Слоёный праздничный торт — tort. В этом примере речь о яблочном пироге."
+        }
+      }
+    },
+    {
+      "selectionNumber": 261,
+      "lemma": "kraj",
+      "before": {
+        "selectionNumber": 261,
+        "lemma": "kraj",
+        "partOfSpeech": "noun",
+        "sense": "country",
+        "meaning": {
+          "en": "country",
+          "ru": "страна"
+        },
+        "forms": [
+          {
+            "label": "gender",
+            "value": "masculine"
+          },
+          {
+            "label": "genitive singular",
+            "value": "kraju"
+          },
+          {
+            "label": "nominative plural",
+            "value": "kraje"
+          }
+        ],
+        "example": {
+          "pl": "Polska to piękny kraj.",
+          "en": "Poland is a beautiful country.",
+          "ru": "Польша — красивая страна."
+        },
+        "acceptedAnswers": [
+          "kraj"
+        ],
+        "topic": "travel",
+        "illustrationBrief": "Original scene: A simplified map of Europe with the area of Poland filled in a contrasting color and neighboring areas muted. No mascot, readable text, labels, or logos.",
+        "recognitionDistractors": [
+          "miasto",
+          "wieś",
+          "kontynent"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": [
+          "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+        ]
+      },
+      "after": {
+        "selectionNumber": 261,
+        "lemma": "kraj",
+        "partOfSpeech": "noun",
+        "sense": "country",
+        "meaning": {
+          "en": "country",
+          "ru": "страна"
+        },
+        "forms": [
+          {
+            "label": "gender",
+            "value": "masculine"
+          },
+          {
+            "label": "genitive singular",
+            "value": "kraju"
+          },
+          {
+            "label": "nominative plural",
+            "value": "kraje"
+          }
+        ],
+        "example": {
+          "pl": "Polska to piękny kraj.",
+          "en": "Poland is a beautiful country.",
+          "ru": "Польша — красивая страна."
+        },
+        "acceptedAnswers": [
+          "kraj",
+          "państwo"
+        ],
+        "topic": "travel",
+        "illustrationBrief": "Original scene: A simplified map of Europe with the area of Poland filled in a contrasting color and neighboring areas muted. No mascot, readable text, labels, or logos.",
+        "recognitionDistractors": [
+          "miasto",
+          "wieś",
+          "kontynent"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": [
+          "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+        ],
+        "usageNote": {
+          "en": "Państwo is accepted here for a sovereign country. Kraj can refer more broadly to a country or territory in other contexts.",
+          "ru": "Здесь państwo принимается в значении суверенного государства. В других контекстах kraj может обозначать страну или территорию шире."
+        }
+      }
+    },
+    {
+      "selectionNumber": 264,
+      "lemma": "autobus",
+      "before": {
+        "selectionNumber": 264,
+        "lemma": "autobus",
+        "partOfSpeech": "noun",
+        "sense": "bus",
+        "meaning": {
+          "en": "bus",
+          "ru": "автобус"
+        },
+        "forms": [
+          {
+            "label": "gender",
+            "value": "masculine"
+          },
+          {
+            "label": "genitive singular",
+            "value": "autobusu"
+          },
+          {
+            "label": "nominative plural",
+            "value": "autobusy"
+          }
+        ],
+        "example": {
+          "pl": "Jadę autobusem do pracy.",
+          "en": "I take the bus to work.",
+          "ru": "Я езжу на работу на автобусе."
+        },
+        "acceptedAnswers": [
+          "autobus"
+        ],
+        "topic": "travel",
+        "illustrationBrief": "Original scene: A large city bus with several rows of windows and rubber tires stopping beside a pavement. No mascot, readable text, labels, or logos.",
+        "recognitionDistractors": [
+          "tramwaj",
+          "samochód",
+          "samolot"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": []
+      },
+      "after": {
+        "selectionNumber": 264,
+        "lemma": "autobus",
+        "partOfSpeech": "noun",
+        "sense": "bus",
+        "meaning": {
+          "en": "bus",
+          "ru": "автобус"
+        },
+        "forms": [
+          {
+            "label": "gender",
+            "value": "masculine"
+          },
+          {
+            "label": "genitive singular",
+            "value": "autobusu"
+          },
+          {
+            "label": "nominative plural",
+            "value": "autobusy"
+          }
+        ],
+        "example": {
+          "pl": "Jadę autobusem do pracy.",
+          "en": "I am going to work by bus.",
+          "ru": "Я еду на работу на автобусе."
+        },
+        "acceptedAnswers": [
+          "autobus"
+        ],
+        "topic": "travel",
+        "illustrationBrief": "Original scene: A large city bus with several rows of windows and rubber tires stopping beside a pavement. No mascot, readable text, labels, or logos.",
+        "recognitionDistractors": [
+          "tramwaj",
+          "samochód",
+          "samolot"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": []
+      }
+    },
+    {
+      "selectionNumber": 270,
+      "lemma": "dworzec",
+      "before": {
+        "selectionNumber": 270,
+        "lemma": "dworzec",
+        "partOfSpeech": "noun",
+        "sense": "railway-station",
+        "meaning": {
+          "en": "railway station",
+          "ru": "железнодорожный вокзал"
+        },
+        "forms": [
+          {
+            "label": "gender",
+            "value": "masculine"
+          },
+          {
+            "label": "genitive singular",
+            "value": "dworca"
+          },
+          {
+            "label": "nominative plural",
+            "value": "dworce"
+          }
+        ],
+        "example": {
+          "pl": "Czekam na ciebie na dworcu.",
+          "en": "I am waiting for you at the station.",
+          "ru": "Я жду тебя на вокзале."
+        },
+        "acceptedAnswers": [
+          "dworzec"
+        ],
+        "topic": "travel",
+        "illustrationBrief": "Original scene: A railway station entrance opening onto platforms with a passenger train and travelers carrying luggage. No mascot, readable text, labels, or logos.",
+        "recognitionDistractors": [
+          "lotnisko",
+          "hotel",
+          "sklep"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": [],
+        "usageNote": {
+          "en": "The railway-station sense is selected here. Dworzec autobusowy is a bus station. A small roadside stop is przystanek.",
+          "ru": "Здесь выбрано значение железнодорожного вокзала. Dworzec autobusowy — автовокзал. Небольшая остановка у дороги — przystanek."
+        }
+      },
+      "after": {
+        "selectionNumber": 270,
+        "lemma": "dworzec",
+        "partOfSpeech": "noun",
+        "sense": "railway-station",
+        "meaning": {
+          "en": "railway station with passenger buildings and platforms",
+          "ru": "железнодорожный вокзал"
+        },
+        "forms": [
+          {
+            "label": "gender",
+            "value": "masculine"
+          },
+          {
+            "label": "genitive singular",
+            "value": "dworca"
+          },
+          {
+            "label": "nominative plural",
+            "value": "dworce"
+          }
+        ],
+        "example": {
+          "pl": "Czekam na ciebie na dworcu.",
+          "en": "I am waiting for you at the station.",
+          "ru": "Я жду тебя на вокзале."
+        },
+        "acceptedAnswers": [
+          "dworzec"
+        ],
+        "topic": "travel",
+        "illustrationBrief": "Original scene: A railway station entrance opening onto platforms with a passenger train and travelers carrying luggage. No mascot, readable text, labels, or logos.",
+        "recognitionDistractors": [
+          "lotnisko",
+          "hotel",
+          "sklep"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": [],
+        "usageNote": {
+          "en": "The railway-station sense is selected here. Dworzec autobusowy is a bus station. A small roadside stop is przystanek. Dworzec refers to the equipped passenger station or terminal premises; stacja is a broader word for a station.",
+          "ru": "Здесь выбрано значение железнодорожного вокзала. Dworzec autobusowy — автовокзал. Небольшая остановка у дороги — przystanek. Dworzec обозначает оборудованный пассажирский вокзал; stacja — более широкое слово для станции."
+        }
+      }
+    },
+    {
+      "selectionNumber": 274,
+      "lemma": "wakacje",
+      "before": {
+        "selectionNumber": 274,
+        "lemma": "wakacje",
+        "partOfSpeech": "noun",
+        "sense": "summer-holidays",
+        "meaning": {
+          "en": "summer holidays; vacation",
+          "ru": "летние каникулы; отпуск"
+        },
+        "forms": [
+          {
+            "label": "gender",
+            "value": "plural only (non-masculine-personal)"
+          },
+          {
+            "label": "genitive singular",
+            "value": "not applicable: plural-only noun"
+          },
+          {
+            "label": "nominative plural",
+            "value": "wakacje"
+          },
+          {
+            "label": "genitive plural",
+            "value": "wakacji"
+          }
+        ],
+        "example": {
+          "pl": "W wakacje jedziemy nad morze.",
+          "en": "We are going to the seaside for the summer holidays.",
+          "ru": "На летних каникулах мы едем на море."
+        },
+        "acceptedAnswers": [
+          "wakacje"
+        ],
+        "topic": "travel",
+        "illustrationBrief": "Original scene: A family relaxing on a sunny beach with a picnic bag and beach umbrella, away from daily routines. No mascot, readable text, labels, or logos.",
+        "recognitionDistractors": [
+          "lekcja",
+          "egzamin",
+          "praca"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": [
+          "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+        ],
+        "usageNote": {
+          "en": "Plural-only noun; genitive plural wakacji. It often means the summer school break or a holiday trip. An employee’s formally granted leave is urlop, so urlop is not treated as an exact equivalent here.",
+          "ru": "Существительное только множественного числа; родительный падеж — wakacji. Часто означает летние школьные каникулы или поездку на отдых. Официально предоставленный работнику отпуск — urlop, поэтому здесь это не точный эквивалент."
+        }
+      },
+      "after": {
+        "selectionNumber": 274,
+        "lemma": "wakacje",
+        "partOfSpeech": "noun",
+        "sense": "summer-holidays",
+        "meaning": {
+          "en": "summer holidays; vacation",
+          "ru": "летние каникулы; отдых во время каникул"
+        },
+        "forms": [
+          {
+            "label": "gender",
+            "value": "plural only (non-masculine-personal)"
+          },
+          {
+            "label": "genitive singular",
+            "value": "not applicable: plural-only noun"
+          },
+          {
+            "label": "nominative plural",
+            "value": "wakacje"
+          },
+          {
+            "label": "genitive plural",
+            "value": "wakacji"
+          }
+        ],
+        "example": {
+          "pl": "W wakacje jedziemy nad morze.",
+          "en": "We are going to the seaside for the summer holidays.",
+          "ru": "На летних каникулах мы едем на море."
+        },
+        "acceptedAnswers": [
+          "wakacje"
+        ],
+        "topic": "travel",
+        "illustrationBrief": "Original scene: A family relaxing on a sunny beach with a picnic bag and beach umbrella, away from daily routines. No mascot, readable text, labels, or logos.",
+        "recognitionDistractors": [
+          "lekcja",
+          "egzamin",
+          "praca"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": [
+          "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+        ],
+        "usageNote": {
+          "en": "Plural-only noun; genitive plural wakacji. It often means the summer school break or a holiday trip. An employee’s formally granted leave is urlop, so urlop is not treated as an exact equivalent here.",
+          "ru": "Существительное только множественного числа; родительный падеж — wakacji. Часто означает летние школьные каникулы или поездку на отдых. Официально предоставленный работнику отпуск — urlop, поэтому здесь это не точный эквивалент."
+        }
+      }
+    },
+    {
+      "selectionNumber": 288,
+      "lemma": "słowo",
+      "before": {
+        "selectionNumber": 288,
+        "lemma": "słowo",
+        "partOfSpeech": "noun",
+        "sense": "word",
+        "meaning": {
+          "en": "word",
+          "ru": "слово"
+        },
+        "forms": [
+          {
+            "label": "gender",
+            "value": "neuter"
+          },
+          {
+            "label": "genitive singular",
+            "value": "słowa"
+          },
+          {
+            "label": "nominative plural",
+            "value": "słowa"
+          }
+        ],
+        "example": {
+          "pl": "Nie rozumiem tego słowa.",
+          "en": "I do not understand this word.",
+          "ru": "Я не понимаю этого слова."
+        },
+        "acceptedAnswers": [
+          "słowo"
+        ],
+        "topic": "work-study",
+        "illustrationBrief": "Original scene: A learner pointing to one short group of abstract non-letter marks separated by spaces on an open page. No mascot, readable text, labels, or logos.",
+        "recognitionDistractors": [
+          "zdanie",
+          "litera",
+          "książka"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": [
+          "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+        ]
+      },
+      "after": {
+        "selectionNumber": 288,
+        "lemma": "słowo",
+        "partOfSpeech": "noun",
+        "sense": "word",
+        "meaning": {
+          "en": "word",
+          "ru": "слово"
+        },
+        "forms": [
+          {
+            "label": "gender",
+            "value": "neuter"
+          },
+          {
+            "label": "genitive singular",
+            "value": "słowa"
+          },
+          {
+            "label": "nominative plural",
+            "value": "słowa"
+          }
+        ],
+        "example": {
+          "pl": "Nie rozumiem tego słowa.",
+          "en": "I do not understand this word.",
+          "ru": "Я не понимаю этого слова."
+        },
+        "acceptedAnswers": [
+          "słowo",
+          "wyraz"
+        ],
+        "topic": "work-study",
+        "illustrationBrief": "Original scene: A learner pointing to one short group of abstract non-letter marks separated by spaces on an open page. No mascot, readable text, labels, or logos.",
+        "recognitionDistractors": [
+          "zdanie",
+          "litera",
+          "książka"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": [
+          "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+        ],
+        "usageNote": {
+          "en": "Wyraz is also accepted for a word as a unit of language. Other senses of słowo, such as a promise, are separate.",
+          "ru": "Wyraz также принимается для слова как единицы языка. Другие значения słowo, например обещание, рассматриваются отдельно."
+        }
+      }
+    },
+    {
+      "selectionNumber": 293,
+      "lemma": "zeszyt",
+      "before": {
+        "selectionNumber": 293,
+        "lemma": "zeszyt",
+        "partOfSpeech": "noun",
+        "sense": "exercise-book",
+        "meaning": {
+          "en": "notebook; exercise book",
+          "ru": "тетрадь"
+        },
+        "forms": [
+          {
+            "label": "gender",
+            "value": "masculine"
+          },
+          {
+            "label": "genitive singular",
+            "value": "zeszytu"
+          },
+          {
+            "label": "nominative plural",
+            "value": "zeszyty"
+          }
+        ],
+        "example": {
+          "pl": "Piszę w zeszycie.",
+          "en": "I am writing in my notebook.",
+          "ru": "Я пишу в тетради."
+        },
+        "acceptedAnswers": [
+          "zeszyt"
+        ],
+        "topic": "work-study",
+        "illustrationBrief": "Original scene: An open thin school exercise book with ruled blank pages and a simple soft cover beside a pencil. No mascot, readable text, labels, or logos.",
+        "recognitionDistractors": [
+          "książka",
+          "gazeta",
+          "kalendarz"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": []
+      },
+      "after": {
+        "selectionNumber": 293,
+        "lemma": "zeszyt",
+        "partOfSpeech": "noun",
+        "sense": "exercise-book",
+        "meaning": {
+          "en": "school notebook; exercise book",
+          "ru": "тетрадь"
+        },
+        "forms": [
+          {
+            "label": "gender",
+            "value": "masculine"
+          },
+          {
+            "label": "genitive singular",
+            "value": "zeszytu"
+          },
+          {
+            "label": "nominative plural",
+            "value": "zeszyty"
+          }
+        ],
+        "example": {
+          "pl": "Piszę w zeszycie.",
+          "en": "I am writing in my notebook.",
+          "ru": "Я пишу в тетради."
+        },
+        "acceptedAnswers": [
+          "zeszyt"
+        ],
+        "topic": "work-study",
+        "illustrationBrief": "Original scene: An open thin school exercise book with ruled blank pages and a simple soft cover beside a pencil. No mascot, readable text, labels, or logos.",
+        "recognitionDistractors": [
+          "książka",
+          "gazeta",
+          "kalendarz"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": [],
+        "usageNote": {
+          "en": "Here this is a school exercise book (zeszyt); a notebook primarily for personal notes is notatnik.",
+          "ru": "Здесь школьная тетрадь — zeszyt; записная книжка для личных заметок — notatnik."
+        }
+      }
+    },
+    {
+      "selectionNumber": 297,
+      "lemma": "firma",
+      "before": {
+        "selectionNumber": 297,
+        "lemma": "firma",
+        "partOfSpeech": "noun",
+        "sense": "company",
+        "meaning": {
+          "en": "company; business",
+          "ru": "компания; фирма"
+        },
+        "forms": [
+          {
+            "label": "gender",
+            "value": "feminine"
+          },
+          {
+            "label": "genitive singular",
+            "value": "firmy"
+          },
+          {
+            "label": "nominative plural",
+            "value": "firmy"
+          }
+        ],
+        "example": {
+          "pl": "Ta firma zatrudnia dziesięć osób.",
+          "en": "This company employs ten people.",
+          "ru": "В этой компании работают десять человек."
+        },
+        "acceptedAnswers": [
+          "firma"
+        ],
+        "topic": "work-study",
+        "illustrationBrief": "Original scene: Several coworkers meeting around a table in a shared workplace, with shelves of unbranded products behind them. No mascot, readable text, labels, or logos.",
+        "recognitionDistractors": [
+          "szkoła",
+          "rodzina",
+          "drużyna"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": [
+          "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+        ]
+      },
+      "after": {
+        "selectionNumber": 297,
+        "lemma": "firma",
+        "partOfSpeech": "noun",
+        "sense": "company",
+        "meaning": {
+          "en": "company; business",
+          "ru": "компания; фирма"
+        },
+        "forms": [
+          {
+            "label": "gender",
+            "value": "feminine"
+          },
+          {
+            "label": "genitive singular",
+            "value": "firmy"
+          },
+          {
+            "label": "nominative plural",
+            "value": "firmy"
+          }
+        ],
+        "example": {
+          "pl": "Ta firma zatrudnia dziesięć osób.",
+          "en": "This company employs ten people.",
+          "ru": "В этой компании работают десять человек."
+        },
+        "acceptedAnswers": [
+          "firma",
+          "przedsiębiorstwo"
+        ],
+        "topic": "work-study",
+        "illustrationBrief": "Original scene: Several coworkers meeting around a table in a shared workplace, with shelves of unbranded products behind them. No mascot, readable text, labels, or logos.",
+        "recognitionDistractors": [
+          "szkoła",
+          "rodzina",
+          "drużyna"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": [
+          "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+        ],
+        "usageNote": {
+          "en": "Przedsiębiorstwo is also accepted; it is the more formal term for a business entity.",
+          "ru": "Przedsiębiorstwo также принимается; это более официальный термин для предприятия."
+        }
+      }
+    }
+  ],
+  "status": "AWAITING_INDEPENDENT_RETEST",
+  "unchangedEntries": 90
+}

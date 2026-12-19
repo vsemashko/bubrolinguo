@@ -1,0 +1,11 @@
+{
+  "status": "pass",
+  "headAndActingUnchanged": true,
+  "shoeTimingsUnchanged": true,
+  "shoulderRootsBehindClothing": true,
+  "noForegroundRootStroke": true,
+  "cuffsFollowBootOpenings": true,
+  "maxCuffCentreErrorPx": 0.04947805788361244,
+  "overlapPx": 5,
+  "nativeAppAcceptance": "not tested"
+}

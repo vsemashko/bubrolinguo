@@ -1,0 +1,791 @@
+{
+  "candidatePath": "content/dictionary/source/authoring/batch-101-200.json",
+  "candidateSha256": "beb6a8fea817f06ab612719c362b090cef1a11ef00117c9021a8f8af81e94623",
+  "utc": "2026-09-12T17:44:42.464892+00:00",
+  "evaluator": {
+    "id": "codex-native-independent-language-batch-101-200-r1",
+    "task": "/root/language_batch_101_200",
+    "method": "Fresh independent Polish/English/Russian text evaluation of the actual authoring JSON; all entries read, no sampling. Primary dictionary lookup for patrzeć/patrzyć, tata/tato, uczyć się and floor-numbering distinction. No Ollama or subagents used.",
+    "independence": "Product source was read-only. Only this evidence file was written.",
+    "usageAtDispatch": {
+      "codexUsedPercent": 30,
+      "ollamaUsedPercent": 5.45,
+      "verification": "Reported freshly verified by parent at dispatch; not independently re-read in this child."
+    }
+  },
+  "scope": {
+    "selectionNumbers": [
+      101,
+      200
+    ],
+    "entryCount": 100,
+    "verbs": 66,
+    "nouns": 34,
+    "checkedFields": [
+      "partOfSpeech and sense",
+      "EN and RU meanings",
+      "every labeled form",
+      "dictionary-form lemma and each supplied accepted alias",
+      "original Polish example grammar and usage",
+      "EN and RU example fidelity",
+      "semantic and usage cues",
+      "each of three distractors after adding the target to form four choices"
+    ],
+    "formFieldsAssessed": 433,
+    "distractorsAssessed": 300,
+    "fourChoiceSetsAssessed": 100,
+    "verbMorphology": "All 66 entries checked for aspect, imperfective present versus perfective future 1sg/3sg, and masculine/feminine past 3sg.",
+    "nounMorphology": "Gender, genitive singular, nominative plural checked for 33 ordinary nouns; drzwi correctly uses plural-only agreement and genitive plural instead of nonexistent singular forms.",
+    "answerPolicy": "Supplied semantically equivalent dictionary-form aliases are accepted; answering an alias is not proof of recall of the exact target lemma. The provided aliases need not enumerate every possible synonym. All supplied aliases are plausible for their cued senses; no inflected verb forms appear as accepted infinitive aliases.",
+    "choicePolicy": "All 100 sets contain one target plus three distinct non-equivalent distractors for the stated sense. A distractor being another possible real-world role of the same person does not make it a translation synonym.",
+    "exclusions": [
+      "Image generation, visual recognition and image acceptance",
+      "Audio, pronunciation recording and audio acceptance",
+      "Human acceptance or human evaluator certification",
+      "External originality/provenance certification; original Polish examples were assessed linguistically as supplied"
+    ]
+  },
+  "calibration": [
+    {
+      "input": "Mam jeden bilet / I have one ticket",
+      "verdict": "PASS",
+      "correction": null,
+      "reason": "Masculine inanimate accusative bilet matches nominative; jeden agrees correctly."
+    },
+    {
+      "input": "Mam jeden kot / I have one cat",
+      "verdict": "FAIL",
+      "correction": "Mam jednego kota.",
+      "reason": "Masculine animate accusative requires jednego kota."
+    },
+    {
+      "input": "Pije wodę / I drink water",
+      "verdict": "FAIL",
+      "correction": "Piję wodę.",
+      "reason": "Pije is third-person singular: he/she drinks water; first-person singular requires final ę."
+    },
+    {
+      "input": "Dictionary-form target: to go on foot; accepted answer idę",
+      "verdict": "FAIL",
+      "correction": "Use iść as the dictionary-form target.",
+      "reason": "Idę is a valid inflected first-person form meaning I go/am going, but does not satisfy an infinitive dictionary-form prompt. Contextual sentence evaluation and target-lemma recall must remain separate."
+    },
+    {
+      "input": "uczyć się / to learn",
+      "verdict": "PASS",
+      "correction": null,
+      "reason": "The reflexive infinitive means to learn or study. Uczyć without się means to teach in the corresponding instructional sense."
+    }
+  ],
+  "entries": [
+    {
+      "selectionNumber": 101,
+      "lemma": "dawać",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 102,
+      "lemma": "dać",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 103,
+      "lemma": "szukać",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 104,
+      "lemma": "znaleźć",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 105,
+      "lemma": "widzieć",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 106,
+      "lemma": "patrzeć",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 107,
+      "lemma": "słyszeć",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 108,
+      "lemma": "słuchać",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 109,
+      "lemma": "czytać",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 110,
+      "lemma": "pisać",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 111,
+      "lemma": "uczyć się",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 112,
+      "lemma": "uczyć",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 113,
+      "lemma": "pracować",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 114,
+      "lemma": "odpoczywać",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 115,
+      "lemma": "spać",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 116,
+      "lemma": "wstawać",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 117,
+      "lemma": "iść",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 118,
+      "lemma": "chodzić",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 119,
+      "lemma": "jechać",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 120,
+      "lemma": "jeździć",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 121,
+      "lemma": "biec",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 122,
+      "lemma": "biegać",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 123,
+      "lemma": "przyjść",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 124,
+      "lemma": "przyjechać",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 125,
+      "lemma": "wracać",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 126,
+      "lemma": "wrócić",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 127,
+      "lemma": "wychodzić",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 128,
+      "lemma": "wyjść",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 129,
+      "lemma": "wchodzić",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 130,
+      "lemma": "wejść",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 131,
+      "lemma": "siedzieć",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 132,
+      "lemma": "stać",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 133,
+      "lemma": "leżeć",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 134,
+      "lemma": "czekać",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 135,
+      "lemma": "mieszkać",
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "field": "example.ru",
+          "issue": "Without a numbering qualifier, втором этаже ordinarily denotes one level lower than Polish drugim piętrze. Polish parter is the ground level and piętra are counted above it; Russian first floor includes that ground level. This changes the physical location in the example. English second floor is consistent with the British English used throughout this batch.",
+          "suggestedCorrection": "Я живу на третьем этаже этого дома (на втором по польской нумерации). Alternatively keep the Russian numeral but explicitly label it as Polish numbering.",
+          "severity": "medium",
+          "sources": [
+            {
+              "title": "WSJP PAN: piętro, building sense",
+              "url": "https://wsjp.pl/haslo/podglad/3443/pietro/3021891/domu",
+              "evidence": "Defines piętro as each building level above parter."
+            },
+            {
+              "title": "WSJP PAN: parter",
+              "url": "https://wsjp.pl/haslo/podglad/29397/parter/3021827/w-budynku",
+              "evidence": "Defines parter as the lowest above-ground building level."
+            },
+            {
+              "title": "gov.pl Polish–Russian table, parter / первый этаж",
+              "url": "https://www.gov.pl/attachment/55311c98-83b7-4c14-886a-278e09b56af5",
+              "evidence": "Search-indexed primary document table explicitly pairs parter with первый этаж; direct open timed out. The floor offset is an inference from these definitions, not a quoted statement."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "selectionNumber": 136,
+      "lemma": "żyć",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 137,
+      "lemma": "zaczynać",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 138,
+      "lemma": "zacząć",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 139,
+      "lemma": "kończyć",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 140,
+      "lemma": "skończyć",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 141,
+      "lemma": "pomagać",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 142,
+      "lemma": "otwierać",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 143,
+      "lemma": "otworzyć",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 144,
+      "lemma": "zamykać",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 145,
+      "lemma": "zamknąć",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 146,
+      "lemma": "myć",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 147,
+      "lemma": "myć się",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 148,
+      "lemma": "sprzątać",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 149,
+      "lemma": "prać",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 150,
+      "lemma": "nosić",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 151,
+      "lemma": "ubierać się",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 152,
+      "lemma": "spotykać",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 153,
+      "lemma": "spotkać",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 154,
+      "lemma": "dzwonić",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 155,
+      "lemma": "grać",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 156,
+      "lemma": "oglądać",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 157,
+      "lemma": "próbować",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 158,
+      "lemma": "używać",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 159,
+      "lemma": "wybrać",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 160,
+      "lemma": "zmieniać",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 161,
+      "lemma": "zostawić",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 162,
+      "lemma": "prowadzić",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 163,
+      "lemma": "trzymać",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 164,
+      "lemma": "pokazać",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 165,
+      "lemma": "dostawać",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 166,
+      "lemma": "stać się",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 167,
+      "lemma": "człowiek",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 168,
+      "lemma": "osoba",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 169,
+      "lemma": "kobieta",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 170,
+      "lemma": "mężczyzna",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 171,
+      "lemma": "dziecko",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 172,
+      "lemma": "dziewczynka",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 173,
+      "lemma": "chłopiec",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 174,
+      "lemma": "rodzina",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 175,
+      "lemma": "matka",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 176,
+      "lemma": "ojciec",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 177,
+      "lemma": "mama",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 178,
+      "lemma": "tata",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 179,
+      "lemma": "rodzic",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 180,
+      "lemma": "syn",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 181,
+      "lemma": "córka",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 182,
+      "lemma": "brat",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 183,
+      "lemma": "siostra",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 184,
+      "lemma": "babcia",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 185,
+      "lemma": "dziadek",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 186,
+      "lemma": "mąż",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 187,
+      "lemma": "żona",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 188,
+      "lemma": "przyjaciel",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 189,
+      "lemma": "kolega",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 190,
+      "lemma": "sąsiad",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 191,
+      "lemma": "gość",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 192,
+      "lemma": "imię",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 193,
+      "lemma": "nazwisko",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 194,
+      "lemma": "dom",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 195,
+      "lemma": "mieszkanie",
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "field": "example.ru",
+          "issue": "The unqualified третьем этаже does not preserve the physical level described by trzecim piętrze under standard Russian numbering. Polish trzecie piętro is the fourth above-ground level because parter is counted separately.",
+          "suggestedCorrection": "Мы снимаем квартиру на четвёртом этаже (на третьем по польской нумерации). Alternatively explicitly state that the retained third-floor numeral uses Polish numbering.",
+          "severity": "medium",
+          "sources": [
+            {
+              "title": "WSJP PAN: piętro, building sense",
+              "url": "https://wsjp.pl/haslo/podglad/3443/pietro/3021891/domu",
+              "evidence": "Defines piętro as each building level above parter."
+            },
+            {
+              "title": "WSJP PAN: parter",
+              "url": "https://wsjp.pl/haslo/podglad/29397/parter/3021827/w-budynku",
+              "evidence": "Defines parter as the lowest above-ground building level."
+            },
+            {
+              "title": "gov.pl Polish–Russian table, parter / первый этаж",
+              "url": "https://www.gov.pl/attachment/55311c98-83b7-4c14-886a-278e09b56af5",
+              "evidence": "Search-indexed primary document table explicitly pairs parter with первый этаж; direct open timed out. The floor offset is an inference from these definitions, not a quoted statement."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "selectionNumber": 196,
+      "lemma": "pokój",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 197,
+      "lemma": "kuchnia",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 198,
+      "lemma": "łazienka",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 199,
+      "lemma": "sypialnia",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "selectionNumber": 200,
+      "lemma": "drzwi",
+      "verdict": "PASS",
+      "findings": []
+    }
+  ],
+  "verifiedSpecialCases": [
+    {
+      "selectionNumbers": [
+        106
+      ],
+      "conclusion": "patrzeć → patrzał/patrzała and patrzyć → patrzył/patrzyła are valid paradigms; accepted patrzyć is an equivalent infinitive, and the existing note correctly explains the distinction.",
+      "sources": [
+        "https://nck.pl/projekty-kulturalne/projekty/ojczysty-dodaj-do-ulubionych/ciekawostki-jezykowe/patrzec-vs-patrzyc",
+        "https://wsjp.pl/haslo/podglad/16357/patrzec/4750338/cos-z-oczu"
+      ]
+    },
+    {
+      "selectionNumbers": [
+        111,
+        112
+      ],
+      "conclusion": "Reflexive learning versus non-reflexive teaching, genitive subject patterns and listed forms are correct.",
+      "sources": [
+        "https://wsjp.pl/haslo/podglad/16905/uczyc-sie/4762109/wiersza",
+        "https://wsjp.pl/haslo/podglad/32307/uczyc/3864799/mowic"
+      ]
+    },
+    {
+      "selectionNumbers": [
+        176,
+        178
+      ],
+      "conclusion": "tato is a valid nominative word, not solely a vocative; tata has genitive taty and nominative plural tatowie. Existing family aliases are semantically valid while their register differs.",
+      "sources": [
+        "https://wsjp.pl/haslo/podglad/5616/tata",
+        "https://wsjp.pl/haslo/podglad/5617/tato"
+      ]
+    },
+    {
+      "selectionNumbers": [
+        117,
+        118,
+        119,
+        120,
+        121,
+        122
+      ],
+      "conclusion": "Directed and habitual motion senses, non-past and irregular past forms, and PL/EN/RU example translations are consistent. The generic imperfective note is followed by the relevant directed/habitual distinction.",
+      "sources": []
+    }
+  ],
+  "summary": {
+    "assessed": 100,
+    "PASS": 98,
+    "FAIL": 2,
+    "BLOCKED": 0,
+    "findingCount": 2,
+    "severityCounts": {
+      "medium": 2
+    },
+    "allEntriesAssessed": true,
+    "languageAcceptance": "FAIL until the two RU floor-numbering examples are clarified or corrected.",
+    "mediaAcceptance": "NOT_ASSESSED",
+    "humanAcceptance": "NOT_ASSESSED",
+    "sourceModified": false
+  }
+}

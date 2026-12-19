@@ -1,0 +1,115 @@
+{
+  "status": "PASS",
+  "variantCount": 14,
+  "checks": [
+    {
+      "id": "wydra-karolina.correct.01",
+      "uniqueFrames": 15,
+      "minimumPaddingPixels": 28,
+      "staticExactMatch": true,
+      "checksum": "PASS"
+    },
+    {
+      "id": "wydra-karolina.correct.02",
+      "uniqueFrames": 17,
+      "minimumPaddingPixels": 29,
+      "staticExactMatch": true,
+      "checksum": "PASS"
+    },
+    {
+      "id": "wydra-karolina.correct.03",
+      "uniqueFrames": 18,
+      "minimumPaddingPixels": 29,
+      "staticExactMatch": true,
+      "checksum": "PASS"
+    },
+    {
+      "id": "wydra-karolina.try_again.01",
+      "uniqueFrames": 17,
+      "minimumPaddingPixels": 28,
+      "staticExactMatch": true,
+      "checksum": "PASS"
+    },
+    {
+      "id": "wydra-karolina.try_again.02",
+      "uniqueFrames": 20,
+      "minimumPaddingPixels": 28,
+      "staticExactMatch": true,
+      "checksum": "PASS"
+    },
+    {
+      "id": "wydra-karolina.try_again.03",
+      "uniqueFrames": 20,
+      "minimumPaddingPixels": 29,
+      "staticExactMatch": true,
+      "checksum": "PASS"
+    },
+    {
+      "id": "wydra-karolina.lesson_complete.01",
+      "uniqueFrames": 24,
+      "minimumPaddingPixels": 28,
+      "staticExactMatch": true,
+      "checksum": "PASS"
+    },
+    {
+      "id": "wydra-karolina.lesson_complete.02",
+      "uniqueFrames": 29,
+      "minimumPaddingPixels": 28,
+      "staticExactMatch": true,
+      "checksum": "PASS"
+    },
+    {
+      "id": "wydra-karolina.lesson_complete.03",
+      "uniqueFrames": 28,
+      "minimumPaddingPixels": 28,
+      "staticExactMatch": true,
+      "checksum": "PASS"
+    },
+    {
+      "id": "wydra-karolina.idle.01",
+      "uniqueFrames": 15,
+      "minimumPaddingPixels": 28,
+      "staticExactMatch": true,
+      "checksum": "PASS"
+    },
+    {
+      "id": "wydra-karolina.idle.02",
+      "uniqueFrames": 44,
+      "minimumPaddingPixels": 29,
+      "staticExactMatch": true,
+      "checksum": "PASS"
+    },
+    {
+      "id": "wydra-karolina.idle.03",
+      "uniqueFrames": 40,
+      "minimumPaddingPixels": 29,
+      "staticExactMatch": true,
+      "checksum": "PASS"
+    },
+    {
+      "id": "wydra-karolina.welcome.01",
+      "uniqueFrames": 18,
+      "minimumPaddingPixels": 29,
+      "staticExactMatch": true,
+      "checksum": "PASS"
+    },
+    {
+      "id": "wydra-karolina.encourage.01",
+      "uniqueFrames": 22,
+      "minimumPaddingPixels": 29,
+      "staticExactMatch": true,
+      "checksum": "PASS"
+    }
+  ],
+  "controller": [
+    "deduplicate",
+    "latest event interrupts",
+    "instant reduced motion",
+    "offscreen stop",
+    "background stop",
+    "idle 20-second cadence",
+    "missing variant neutral fallback"
+  ],
+  "iphone": "BLOCKED: not tested in Expo/iPhone",
+  "web": "Browser playback observed separately"
+}

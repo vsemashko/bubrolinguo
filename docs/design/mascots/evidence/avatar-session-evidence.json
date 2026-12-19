@@ -1,0 +1,16 @@
+{
+  "observedAt": "2026-09-12T18:09:51.393766+00:00",
+  "codexUsedPercent": 35,
+  "ollamaUsedPercent": 5.45,
+  "ollamaSource": "refreshed signed-in usage UI: 16.35 of 300 USD included usage",
+  "threshold": 80,
+  "builtInImageCalls": 8,
+  "selectedAvatarCount": 7,
+  "newOllamaRequests": 0,
+  "purchasesAndResets": 0,
+  "manifestSha256": "bc2d9f2a2554b49070b379a65dfd4a53febc968491d473a57ddd8789240e3e52",
+  "independentReviewScore": 92,
+  "staticDraftVerdict": "PASS",
+  "finalUserArtApproval": "PENDING",
+  "animationAndNativeIntegration": "BLOCKED: not implemented in avatar draft"
+}

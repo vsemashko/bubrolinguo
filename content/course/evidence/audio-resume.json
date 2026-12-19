@@ -1,0 +1,46 @@
+{
+  "observedAt": "2026-09-12T16:35:46Z",
+  "codexUsedPercent": 23,
+  "ollamaUsedPercent": 5.45,
+  "ollamaSource": "refreshed signed-in Safari settings",
+  "macUnlocked": true,
+  "exports": [
+    {
+      "sourceFile": "quick-tts-2026-09-12T16-32-44.wav",
+      "output": "thanks.wav",
+      "script": "Dziękuję bardzo."
+    },
+    {
+      "sourceFile": "quick-tts-2026-09-12T16-32-55.wav",
+      "output": "wellbeing.wav",
+      "script": "Dobrze, dziękuję."
+    },
+    {
+      "sourceFile": "quick-tts-2026-09-12T16-33-11.wav",
+      "output": "origin.wav",
+      "script": "Jestem z Polski."
+    },
+    {
+      "sourceFile": "quick-tts-2026-09-12T16-33-24.wav",
+      "output": "repeat.wav",
+      "script": "Proszę powtórzyć."
+    },
+    {
+      "sourceFile": "quick-tts-2026-09-12T16-33-35.wav",
+      "output": "water.wav",
+      "script": "Poproszę wodę."
+    },
+    {
+      "sourceFile": "quick-tts-2026-09-12T16-33-48.wav",
+      "output": "nice-to-meet.wav",
+      "script": "Miło mi."
+    },
+    {
+      "sourceFile": "quick-tts-2026-09-12T16-34-07.wav",
+      "output": "full-name.wav",
+      "script": "Nazywam się Jan Nowak."
+    }
+  ],
+  "verification": "Each exact textarea value and Gosia selection verified via native AX before export. WAVs copied from Downloads; hashes in media-inventory.json.",
+  "audioReview": "BLOCKED; no auditory-capable model input in this session"
+}

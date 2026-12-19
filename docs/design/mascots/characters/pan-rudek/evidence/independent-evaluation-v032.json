@@ -1,0 +1,122 @@
+{
+  "schema": "pan-rudek.independent-evaluation.v1",
+  "evaluatedAt": "2026-09-12T19:09:54.232Z",
+  "version": "0.3.2-candidate",
+  "evaluator": "Bounded independent native Codex evaluator; inherited current model",
+  "scope": "Final narrow review of elbows, closed eyelids, lesson_complete.01 readability and browser playback/static/reduced-motion smoke only",
+  "overallStatus": "PASS",
+  "acceptanceScope": "The three previously reported visual issues and the observed browser smoke checks only",
+  "productionAcceptance": false,
+  "userApproval": "PENDING; this QA does not substitute for the user judgement",
+  "visualVerdict": {
+    "score": 91,
+    "verdict": "pass",
+    "category_match": true,
+    "differences": [
+      "The wide pale stripes seen in the interrupted v0.3.1 browser check are gone after reloading v0.3.2.",
+      "Closed eyelids now show fur-like texture and a single closure line instead of the former flatter two-line overlay.",
+      "Applause now alternates visibly separated paws and contact before the torso, distinct from the earlier small outward forearm gesture.",
+      "At the strongest elbow flexion, the sleeve silhouette remains somewhat angular/bulky; this is a small residual cutout-animation limitation at the tested display size."
+    ],
+    "suggestions": [
+      "Optional polish: refine sleeve fold silhouette at maximal flexion without reintroducing semitransparent masks.",
+      "Keep this exact candidate reviewable for final user preference and subsequent native playback validation."
+    ],
+    "reasoning": "The targeted defects have been resolved to a satisfactory local visual QA level. The character remains restrained and recognisable, with a readable celebratory action and no observed stripe/gap regression in the inspected poses."
+  },
+  "components": {
+    "elbows": {
+      "status": "PASS",
+      "score": 90,
+      "evidence": [
+        "Reloaded real browser preview and inspected neutral pose, correct.01 blink frame 11 and lesson_complete.01 frames 21/26.",
+        "Both sleeves remain opaque-looking and free of the previously observed pale bands on light and dark backgrounds.",
+        "Bent elbows maintain coverage without visible transparent gaps."
+      ],
+      "residual": "Some angularity and extra volume at maximal flexion; nonblocking for this bounded pass."
+    },
+    "closedEyelids": {
+      "status": "PASS",
+      "score": 92,
+      "evidence": [
+        "Viewed correct.01 closed-eye frame 11 on the reloaded dark browser stage.",
+        "Textured closed lids blend better with the face; the earlier redundant strong line is absent.",
+        "Expression remains calm, preserving the character identity."
+      ],
+      "limits": [
+        "This check does not establish physical geometric lid simulation or inspect every transition frame."
+      ]
+    },
+    "celebrationReadability": {
+      "status": "PASS",
+      "score": 91,
+      "evidence": [
+        "lesson_complete.01 is visibly titled Ленивые аплодисменты in the current preview.",
+        "Frame 21 shows separated paws; frame 26 shows paw contact in front of the torso.",
+        "This contact/release gesture reads as restrained applause rather than a repeat of the outward-arm reassurance."
+      ],
+      "limits": [
+        "The exact count of all three contacts was not independently frame-counted in this smoke pass."
+      ]
+    },
+    "realBrowserPlayback": {
+      "status": "PASS",
+      "url": "http://127.0.0.1:8793/preview/index.html",
+      "browser": "Chrome via CUA",
+      "evidence": [
+        "Explicitly reloaded the existing preview tab before evaluating v0.3.2.",
+        "Started correct.01 and lesson_complete.01 through the visible Play button.",
+        "Observed lesson_complete.01 advance from frame 1 to final frame 50 and return to neutral.",
+        "Inspected representative contact and release poses by the visible scrubber."
+      ]
+    },
+    "staticReducedMotion": {
+      "status": "PASS",
+      "evidence": [
+        "Enabled reduced motion during a newly started lesson_complete.01 playback; the static applause pose appeared.",
+        "Triggered Play again while reduced motion remained checked; the displayed static pose did not change.",
+        "Read-only DOM inspection confirmed fallbackHidden=false and spriteHidden=true."
+      ]
+    },
+    "fullSetReverification": {
+      "status": "BLOCKED",
+      "reason": "Deliberately outside the requested narrow final pass; no fresh claim that every one of the 667 frames was independently rechecked here.",
+      "priorContext": "Author reports rerun of all frame checks; previous independent v0.3 report covered all 14/667."
+    },
+    "iPhoneExpo": {
+      "status": "BLOCKED",
+      "reason": "No native iPhone/Expo execution performed. Browser evidence is not native acceptance."
+    }
+  },
+  "candidateIdentity": {
+    "manifestVersion": "0.3.2-candidate",
+    "manifestSha256": "70135fc01c2e0e5721efcbd8f236636a5d3c34bfabb0297f356e9d115a7b3f53",
+    "inspectedMedia": [
+      {
+        "id": "pan-rudek.correct.01",
+        "atlasSha256": "923752a3e0d82a762af024c1cc20b04f7eae30c40f0cb90772a728acd233a3fc",
+        "staticSha256": "c0bd0b607376f0dbb9826f18a71d07606699dfc2a23e9e695ed23ac70a8e86c0"
+      },
+      {
+        "id": "pan-rudek.lesson_complete.01",
+        "atlasSha256": "abfd94607985c773fb99c1b632a0303e4197a5cf310b78ad4e4a9949b9d385ed",
+        "staticSha256": "cfe1af70a17ceae4fc305e3666ca4bf140cb4c9bc0c65d4d1662eb25c2b00bf5"
+      }
+    ]
+  },
+  "nextActions": [
+    "Present the candidate for final user preference.",
+    "Perform real iPhone/Expo playback and performance validation before any native acceptance claim."
+  ],
+  "modifications": [
+    "docs/design/mascots/characters/pan-rudek/evidence/independent-evaluation-v032.json"
+  ],
+  "scopeCompliance": {
+    "sourceChanges": false,
+    "cloudCalls": false,
+    "imagegenCalls": false,
+    "ollamaCalls": false,
+    "newAgents": false,
+    "previousReportsChanged": false
+  }
+}

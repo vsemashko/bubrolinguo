@@ -1,0 +1,44 @@
+{
+  "sourceUrl": "https://raw.githubusercontent.com/ipipan/kwjp100-varia/26d82bd8b906dfed1cfcf8f903b1650b56daeabf/freqlists/kwjp100-slowa-orth_lc-all.csv.gz",
+  "sha256": "20f71004b99ba9ebb158e68360aa88c627aa2e0f4ce43e18979187b0a2fa3949",
+  "kind": "case-insensitive-word-form-frequency-not-lemma-or-sense-frequency",
+  "license": "CC-BY-4.0",
+  "header": [
+    "",
+    "freq",
+    "ipm",
+    "ARF",
+    "DP",
+    "DP_norm",
+    "1-DP",
+    "total_freq"
+  ],
+  "matches": [
+    {
+      "rank": 265,
+      "row": [
+        "czasem",
+        "24871.0",
+        "305.85",
+        "12564.8",
+        "0.33058",
+        "0.33062",
+        "0.66942",
+        "24871.0"
+      ]
+    },
+    {
+      "rank": 762,
+      "row": [
+        "czasami",
+        "9322.0",
+        "114.64",
+        "4257.86",
+        "0.46453",
+        "0.46459",
+        "0.53547",
+        "9322.0"
+      ]
+    }
+  ]
+}

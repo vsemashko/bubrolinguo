@@ -1,0 +1,124 @@
+{
+  "schemaVersion": "1.0",
+  "styleVersion": "dictionary-neutral-illustration-0.1",
+  "generationMode": "built-in image_gen",
+  "imageCalls": 5,
+  "status": "PENDING_INDEPENDENT_REVIEW",
+  "generatedAt": "2026-09-12T17:54:02.712781+00:00",
+  "styleReferences": [
+    "content/dictionary/media/illustrations/woda-v1.png",
+    "content/dictionary/media/illustrations/dom-v1.png"
+  ],
+  "entries": [
+    {
+      "lemma": "iść",
+      "selectionNumber": 117,
+      "prompt": "Use case: illustration-story. Create one original square raster dictionary illustration for Polish iść: to go on foot in one direction. A pedestrian shown full body in clear side-view walking stride, one heel down ahead and back foot lifting, relaxed opposed swinging arms, walking along pavement toward a small shop entrance with a plain unlettered awning. Make the walking-on-foot action dominant and readable at 160px; entrance is secondary. Warm offwhite background, restrained educational editorial illustration, soft painted texture, clean silhouettes, muted teal, terracotta and sage, matching attached water/house style references only, not their subjects. Natural human, no mascot. No text, letters, numbers, logos, captions, arrows or collage. One coherent scene, generous margins.",
+      "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096bd-4321-7153-b927-f5c1c69ab834/exec-88ccca90-e74c-4175-ba9e-5b12ac37149f.png",
+      "ownedPath": "content/dictionary/media/illustrations/batch-b/isc-v1.png",
+      "producerInspection": {
+        "reviewer": "batch-b-producer",
+        "originalViewed": true,
+        "thumbnailViewed": true,
+        "thumbnailPath": "content/dictionary/media/illustrations/batch-b/isc-v1-160.png",
+        "thumbnailSize": 160,
+        "notes": "Inspected original and sips 160px thumbnail. Full-body pedestrian in an unmistakable walking stride toward unlettered shop entrance; feet and direction remain readable. Warm editorial family matches references. Background is busier than isolated-object entries, but action stays legible. No visible text or mascot."
+      },
+      "qualityStatus": "PENDING_INDEPENDENT_REVIEW",
+      "SHA256": "e1e72ff59dd38031972383ad2808d8657afc226194148ad029181415fc3960b9",
+      "bytes": 1723130,
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      }
+    },
+    {
+      "lemma": "pić",
+      "selectionNumber": 93,
+      "prompt": "Use case: illustration-story. One original square raster dictionary illustration for Polish pić, to drink liquid. Show a person just home from a walk, waist-up three-quarter profile, actively drinking clear water from a transparent glass: glass rim visibly at lips, glass tilted toward mouth, water visible, hand correctly holding it, elbow raised. Plain backpack rests in the unobtrusive home background, tiny door hint. Drinking action must be dominant and unmistakable at 160px, not holding a cup away from mouth. Attached images are style references only. Warm offwhite background, restrained educational editorial painted illustration, muted teal/terracotta/sage, soft texture and clean shapes. Human proportions, not mascot. No text, numbers, letters, logos, arrows or collage. One coherent scene with margins.",
+      "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096bd-4321-7153-b927-f5c1c69ab834/exec-75fc9b2f-a697-48c9-a301-e862bd62258d.png",
+      "ownedPath": "content/dictionary/media/illustrations/batch-b/pic-v1.png",
+      "producerInspection": {
+        "reviewer": "batch-b-producer",
+        "originalViewed": true,
+        "thumbnailViewed": true,
+        "thumbnailPath": "content/dictionary/media/illustrations/batch-b/pic-v1-160.png",
+        "thumbnailSize": 160,
+        "notes": "Inspected original and sips 160px thumbnail. Transparent tilted glass touches lips with water visible; actual drinking action remains clear at thumbnail size. Natural person at home, backpack secondary. No visible text or mascot."
+      },
+      "qualityStatus": "PENDING_INDEPENDENT_REVIEW",
+      "SHA256": "74500ff98d5698c460e69594cce918c5a0937feb839a8982cbbe63c4cd4539c1",
+      "bytes": 1898459,
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      }
+    },
+    {
+      "lemma": "mały",
+      "selectionNumber": 409,
+      "prompt": "Use case: illustration-story. Create one original square raster dictionary illustration for Polish mały, small in size. Show two otherwise identical teal backpacks of clearly different physical sizes next to each other on the same floor plane: one compact little backpack only one third the height of the ordinary full-size backpack. Same exact design, shape and color so size alone is contrasted. The little backpack fits neatly under a simple ordinary wooden chair; the big backpack stands immediately beside the chair. Both backpacks fully visible; same distance to viewer, no forced perspective. Small one foreground focal clarity with clear space around silhouette. Match attached house reference style only: warm offwhite background, restrained educational editorial painted illustration, subtle texture, sage and terracotta accents. Readable size comparison at160px. No person, mascot, text, numbers, logos, arrows, collage or panels.",
+      "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096bd-4321-7153-b927-f5c1c69ab834/exec-62925b7e-a688-4fe1-9c92-11b250db8592.png",
+      "ownedPath": "content/dictionary/media/illustrations/batch-b/maly-v1.png",
+      "producerInspection": {
+        "reviewer": "batch-b-producer",
+        "originalViewed": true,
+        "thumbnailViewed": true,
+        "thumbnailPath": "content/dictionary/media/illustrations/batch-b/maly-v1-160.png",
+        "thumbnailSize": 160,
+        "notes": "Inspected original and sips 160px thumbnail. Matching teal backpacks differ strongly in size, small backpack under chair; comparison remains legible. Generated small bag is about half the large bag height rather than requested one third; semantic comparison remains obvious. Decorative diamond lash tabs resemble ordinary bag hardware, no wordmark."
+      },
+      "qualityStatus": "PENDING_INDEPENDENT_REVIEW",
+      "SHA256": "1f2defc806f2af95f3ea81306fb6964f62c0766efc827f52f978b7978bfabaf0",
+      "bytes": 1713437,
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      }
+    },
+    {
+      "lemma": "pod",
+      "selectionNumber": 29,
+      "prompt": "Use case: illustration-story. One original square raster dictionary illustration for Polish pod, stationary under-location. An ordinary natural cat asleep curled on the floor directly underneath the center of a simple wooden table. Front three-quarter view, full tabletop clearly above the cat with ample visible air gap, table legs framing the cat on both sides; whole cat clearly inside the table footprint and fully visible, unmistakably UNDER at160px. Table must look like dining table, no tablecloth. No other furniture or competing objects. Match attached house image style only: warm offwhite backdrop, restrained educational editorial painted illustration, soft texture, warm wood and muted sage/terracotta. Cat is ordinary animal, not anthropomorphic mascot. No text, letters, numbers, logos, arrows or collage; generous margins.",
+      "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096bd-4321-7153-b927-f5c1c69ab834/exec-d9899fc6-5be2-4242-baf5-c46c08cd9930.png",
+      "ownedPath": "content/dictionary/media/illustrations/batch-b/pod-v1.png",
+      "producerInspection": {
+        "reviewer": "batch-b-producer",
+        "originalViewed": true,
+        "thumbnailViewed": true,
+        "thumbnailPath": "content/dictionary/media/illustrations/batch-b/pod-v1-160.png",
+        "thumbnailSize": 160,
+        "notes": "Inspected original and sips 160px thumbnail. Sleeping natural cat enclosed by table legs and clearly below tabletop; under-location is unmistakable. Clean space, no labels or mascot."
+      },
+      "qualityStatus": "PENDING_INDEPENDENT_REVIEW",
+      "SHA256": "4e0c2337efd51395fc2a1654c4f2d710a6cb27a33f2a8676bee5af61326f0f22",
+      "bytes": 1444800,
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      }
+    },
+    {
+      "lemma": "chleb",
+      "selectionNumber": 225,
+      "prompt": "Use case: illustration-story. Create one original square raster dictionary illustration for Polish chleb, bread. A crusty oval loaf of bread with exactly two cut slices arranged next to the cut end on a plain wooden bread board. Show unmistakable golden-brown baked crust with a few scoring cuts and soft pale porous crumb in the slices. Simple three-quarter still life filling frame generously with clear margins, readable at160px. Match attached reference illustration family through warm offwhite background, restrained educational editorial painted rendering, gentle texture, soft shadows and natural warm colors. Bread is sole focus; no knife, wheat sprigs, other foods, people or mascot. No text, letters, numbers, labels, logo, watermark or collage.",
+      "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096bd-4321-7153-b927-f5c1c69ab834/exec-77b0ac5e-9b96-4035-bab3-54664fb19046.png",
+      "ownedPath": "content/dictionary/media/illustrations/batch-b/chleb-v1.png",
+      "producerInspection": {
+        "reviewer": "batch-b-producer",
+        "originalViewed": true,
+        "thumbnailViewed": true,
+        "thumbnailPath": "content/dictionary/media/illustrations/batch-b/chleb-v1-160.png",
+        "thumbnailSize": 160,
+        "notes": "Inspected original and sips 160px thumbnail. Recognizable crusty oval bread loaf with two cut slices on board; golden crust and pale crumb readable at thumbnail size. No text, logos or extraneous subjects."
+      },
+      "qualityStatus": "PENDING_INDEPENDENT_REVIEW",
+      "SHA256": "68cd6041749fe0aa9b8304139018df52cd518482173ed677daac3a4d0af73c8b",
+      "bytes": 1874791,
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "score": 92,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "Bociana’s scarf extends outside the circular backdrop; the other six portraits stay within it.",
+    "Bociana’s smaller head makes her expression less readable at 40 px, although her stork silhouette remains clear.",
+    "Szarlotka strongly conveys affection and energy; determination is subtler. Karolina reads cheerful more strongly than cheeky."
+  ],
+  "suggestions": [
+    "For production avatar crops, decide whether to preserve Bociana’s scarf overhang or contain it consistently.",
+    "If stronger personality differentiation is wanted in a later revision, give Szarlotka firmer brows and Karolina a slightly more asymmetric grin."
+  ],
+  "reasoning": "PASS for static first drafts: independent native evaluator inspected all seven actual PNGs and the rendered gallery at large, 64 px, and 40 px sizes. The portraits have coherent illustration style, distinct species cues, fitting expressions, and no obvious malformed features or checkerboard artifacts; this does not certify integration, animation, or final user approval."
+}

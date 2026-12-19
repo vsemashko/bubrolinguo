@@ -1,0 +1,21 @@
+{
+  "observedAt": "2026-09-12T16:57:03.165481+00:00",
+  "platform": "macOS Safari native app via CUA",
+  "url": "http://127.0.0.1:8873/sample/review.html",
+  "steps": [
+    "Opened local review document",
+    "Clicked Play Polish: woda",
+    "Observed Playing",
+    "Observed Playback finished"
+  ],
+  "result": "PASS",
+  "audioManifestSha256": "d3bc5fba60d9d722c4c6a24cbfc76ac85d0e474033bb08d54e3903bde53b4dc2",
+  "scope": "actual desktop Safari playback completion of woda only",
+  "notProven": [
+    "Polish pronunciation/listening quality",
+    "iPhone playback",
+    "all24 browser playback",
+    "audio distribution rights"
+  ],
+  "iabAttempt": "local server was healthy but in-app browser connection timed out; native Safari succeeded"
+}

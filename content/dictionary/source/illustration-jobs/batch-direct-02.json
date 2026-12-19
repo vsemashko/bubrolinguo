@@ -1,0 +1,55 @@
+{
+  "jobs": [
+    {
+      "selectionNumber": 1,
+      "lemma": "ja",
+      "sense": "i-speaker",
+      "meaning": {
+        "en": "I (the speaker)",
+        "ru": "я (говорящий)"
+      },
+      "illustrationBrief": "Original scene: A person points to their own chest while choosing a book. No mascot, readable text, labels, or logos."
+    },
+    {
+      "selectionNumber": 2,
+      "lemma": "ty",
+      "sense": "you-singular",
+      "meaning": {
+        "en": "you (one person, informal)",
+        "ru": "ты (один собеседник)"
+      },
+      "illustrationBrief": "Original scene: A speaker gestures toward one seated listener beside a window. No mascot, readable text, labels, or logos."
+    },
+    {
+      "selectionNumber": 3,
+      "lemma": "on",
+      "sense": "he",
+      "meaning": {
+        "en": "he (masculine singular)",
+        "ru": "он (мужской род, единственное число)"
+      },
+      "illustrationBrief": "Original scene: A speaker gestures toward a man standing outside his house near a park. No mascot, readable text, labels, or logos."
+    },
+    {
+      "selectionNumber": 4,
+      "lemma": "my",
+      "sense": "we",
+      "meaning": {
+        "en": "we (including the speaker)",
+        "ru": "мы (включая говорящего)"
+      },
+      "illustrationBrief": "Original scene: One of three cooks gestures to the whole group, including herself. No mascot, readable text, labels, or logos."
+    },
+    {
+      "selectionNumber": 5,
+      "lemma": "wy",
+      "sense": "you-plural",
+      "meaning": {
+        "en": "you (several people, informal)",
+        "ru": "вы (несколько собеседников)"
+      },
+      "illustrationBrief": "Original scene: A speaker faces two friends holding tickets and gestures toward both. No mascot, readable text, labels, or logos."
+    }
+  ],
+  "remainingBeforeBatch": 452
+}

@@ -1,0 +1,18 @@
+{
+  "lemma": "but",
+  "selectionNumber": 366,
+  "prompt": "Generate a NEW original square Polish dictionary illustration for but, meaning a shoe. Show exactly ONE intact ordinary brown leather lace-up shoe in clear three-quarter side view on a warm off-white background, softly shaded educational editorial illustration. The whole shoe is normal, complete and wearable, with closed leather sides and a continuous sole. No cutaway, damage, split comparison, check marks, crosses, letters, words, numbers, logos or symbols. Only the shoe and a subtle grounding shadow. Clean legible silhouette at160px.",
+  "captureMethod": "explicit result path immediately after image_gen call",
+  "replaces": "but-366.png",
+  "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a09653-de3d-7fa0-b4be-9fa912340f75/exec-17566608-9c11-4132-b3e5-4e5624723351.png",
+  "ownedPath": "content/dictionary/media/illustrations/batch-gh-repaired/but-v2.png",
+  "SHA256": "613d5df13df6ddb549241d6bdbb4fddcd22d72462db9bbd50e426d15c4dfb13f",
+  "bytes": 1925930,
+  "dimensions": {
+    "width": 1254,
+    "height": 1254
+  },
+  "thumbnailPath": "content/dictionary/media/illustrations/batch-gh-repaired/but-v2-160.png",
+  "sourceCopyHashMatch": true,
+  "qualityStatus": "PENDING_INDEPENDENT_REVIEW"
+}

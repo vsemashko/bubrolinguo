@@ -1,0 +1,2112 @@
+{
+  "candidatePath": "/Users/vsemashko/.codex/worktrees/743f/bubrolinguo/content/dictionary/source/authoring/batch-001-100.json",
+  "candidateSha256": "6191dab21df88fd501972da83900046b1f7bfac9d5a3ad3f0791a8f018b9d5db",
+  "UTC": "2026-09-12T17:44:29.112231+00:00",
+  "evaluator": {
+    "identity": "Codex independent Polish/English/Russian text evaluator, language_batch_001_100",
+    "reviewRound": "r1",
+    "method": "Direct individual review of every entry in three bounded reads (1–40, 41–75, 76–100); selective primary dictionary lookup for uncertainty. No Ollama or subagents used.",
+    "humanNativeSpeakerCertification": false
+  },
+  "scope": {
+    "selectionNumbers": {
+      "first": 1,
+      "last": 100,
+      "count": 100
+    },
+    "checkedFields": [
+      "lemma",
+      "partOfSpeech",
+      "sense",
+      "meaning.en",
+      "meaning.ru",
+      "forms labels and values",
+      "example.pl",
+      "example.en",
+      "example.ru",
+      "usageNote.en",
+      "usageNote.ru",
+      "acceptedAnswers",
+      "recognitionDistractors"
+    ],
+    "assessmentRules": "PASS is scoped language-content approval of the chosen sense, not exhaustive coverage of every possible synonym or inflection. Different-lemma equivalents are linguistically valid but do not prove target-lemma recall. Every distractor was inspected for the chosen sense; all entries have exactly three distinct wrong alternatives.",
+    "excluded": [
+      "image generation or image correctness",
+      "audio generation or pronunciation quality",
+      "human acceptance",
+      "runtime mastery/scoring behavior",
+      "unlisted dictionary senses",
+      "exhaustive synonym coverage"
+    ],
+    "sourceReadOnly": true
+  },
+  "calibration": [
+    {
+      "input": "Mam jeden bilet / I have one ticket",
+      "verdict": "PASS",
+      "reason": "Bilet is masculine inanimate; accusative is jeden bilet.",
+      "suggestedCorrection": null
+    },
+    {
+      "input": "Mam jeden kot / I have one cat",
+      "verdict": "FAIL",
+      "reason": "Masculine animate accusative requires jednego kota.",
+      "suggestedCorrection": "Mam jednego kota."
+    },
+    {
+      "input": "Pije wodę / I drink water",
+      "verdict": "FAIL",
+      "reason": "Pije is third-person singular; first-person is piję.",
+      "suggestedCorrection": "Piję wodę."
+    },
+    {
+      "input": "Dictionary prompt to go on foot; accepted idę",
+      "verdict": "FAIL",
+      "reason": "Idę means I am going; dictionary infinitive target is iść. A grammatical conjugated form does not answer an infinitive recall prompt.",
+      "suggestedCorrection": "Use iść as dictionary target; record idę only as present 1st-person singular."
+    },
+    {
+      "input": "uczyć się / to learn",
+      "verdict": "PASS",
+      "reason": "Correct infinitive with obligatory się for learning; uczyć without się means teach in the relevant contrast.",
+      "suggestedCorrection": null
+    }
+  ],
+  "entries": [
+    {
+      "selectionNumber": 1,
+      "lemma": "ja",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Speaker pronoun, mnie/mną and book accusative correct.",
+      "answerEvidence": {
+        "targetLemma": "ja",
+        "acceptedTargetForms": [
+          "ja"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 2,
+      "lemma": "ty",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Informal singular addressee, ciebie/cię/tobą and przy oknie correct.",
+      "answerEvidence": {
+        "targetLemma": "ty",
+        "acceptedTargetForms": [
+          "ty"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 3,
+      "lemma": "on",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Gender/number paradigm and on-only target correctly distinguished.",
+      "answerEvidence": {
+        "targetLemma": "on",
+        "acceptedTargetForms": [
+          "on"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 4,
+      "lemma": "my",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "First-person plural nas/nami and plural verb correct.",
+      "answerEvidence": {
+        "targetLemma": "my",
+        "acceptedTargetForms": [
+          "my"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 5,
+      "lemma": "wy",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Plural informal addressees, was/wami and macie correct.",
+      "answerEvidence": {
+        "targetLemma": "wy",
+        "acceptedTargetForms": [
+          "wy"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 6,
+      "lemma": "kto",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Personal interrogative, masculine agreement and kogo/komu/kim correct.",
+      "answerEvidence": {
+        "targetLemma": "kto",
+        "acceptedTargetForms": [
+          "kto"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 7,
+      "lemma": "co",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Thing interrogative, neuter agreement and czego/czemu/czym correct.",
+      "answerEvidence": {
+        "targetLemma": "co",
+        "acceptedTargetForms": [
+          "co"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 8,
+      "lemma": "ktoś",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Indefinite personal pronoun and waiting example correct.",
+      "answerEvidence": {
+        "targetLemma": "ktoś",
+        "acceptedTargetForms": [
+          "ktoś"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 9,
+      "lemma": "coś",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Indefinite thing pronoun and pod stołem correct.",
+      "answerEvidence": {
+        "targetLemma": "coś",
+        "acceptedTargetForms": [
+          "coś"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 10,
+      "lemma": "nikt",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Negative personal pronoun and required nikt nie negation correct.",
+      "answerEvidence": {
+        "targetLemma": "nikt",
+        "acceptedTargetForms": [
+          "nikt"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 11,
+      "lemma": "nic",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Negative thing pronoun and nic nie ma correct; listed genitive niczego valid.",
+      "answerEvidence": {
+        "targetLemma": "nic",
+        "acceptedTargetForms": [
+          "nic"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 12,
+      "lemma": "każdy",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Distributive singular and restricted plural usage correctly qualified.",
+      "answerEvidence": {
+        "targetLemma": "każdy",
+        "acceptedTargetForms": [
+          "każdy"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 13,
+      "lemma": "ten",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Proximal demonstrative gender paradigm and target ten correct.",
+      "answerEvidence": {
+        "targetLemma": "ten",
+        "acceptedTargetForms": [
+          "ten"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 14,
+      "lemma": "tamten",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Distal demonstrative gender paradigm and roof example correct.",
+      "answerEvidence": {
+        "targetLemma": "tamten",
+        "acceptedTargetForms": [
+          "tamten"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 15,
+      "lemma": "taki",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Taki paradigm and taki sam construction fit kind/similarity sense.",
+      "answerEvidence": {
+        "targetLemma": "taki",
+        "acceptedTargetForms": [
+          "taki"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 16,
+      "lemma": "mój",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Possessive mój paradigm and nominative rower agreement correct.",
+      "answerEvidence": {
+        "targetLemma": "mój",
+        "acceptedTargetForms": [
+          "mój"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 17,
+      "lemma": "twój",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Possessive twój paradigm and telephone example correct.",
+      "answerEvidence": {
+        "targetLemma": "twój",
+        "acceptedTargetForms": [
+          "twój"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 18,
+      "lemma": "nasz",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Possessive nasz paradigm; Russian dog noun legitimately changes gender.",
+      "answerEvidence": {
+        "targetLemma": "nasz",
+        "acceptedTargetForms": [
+          "nasz"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 19,
+      "lemma": "wasz",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Plural-addressee possessive wasz paradigm correct.",
+      "answerEvidence": {
+        "targetLemma": "wasz",
+        "acceptedTargetForms": [
+          "wasz"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 20,
+      "lemma": "swój",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Reflexive possessive ties umbrella to subject Anna; jej contrast valid.",
+      "answerEvidence": {
+        "targetLemma": "swój",
+        "acceptedTargetForms": [
+          "swój"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 21,
+      "lemma": "w",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Location w uses locative torbie; we is same-preposition contextual variant.",
+      "answerEvidence": {
+        "targetLemma": "w",
+        "acceptedTargetForms": [
+          "w"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false,
+        "contextualSameLemmaVariantNotInAcceptedAnswers": "we",
+        "variantAssessment": "Valid contextual allomorph already taught in forms; canonical dictionary target is correct. Treat variant acceptance separately from accepting an inflected verb or a different lemma; do not freely substitute into the example."
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 22,
+      "lemma": "na",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Surface-location na uses locative stole.",
+      "answerEvidence": {
+        "targetLemma": "na",
+        "acceptedTargetForms": [
+          "na"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 23,
+      "lemma": "z",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Companion z takes instrumental siostrą; source z plus genitive distinguished.",
+      "answerEvidence": {
+        "targetLemma": "z",
+        "acceptedTargetForms": [
+          "z"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false,
+        "contextualSameLemmaVariantNotInAcceptedAnswers": "ze",
+        "variantAssessment": "Valid contextual allomorph already taught in forms; canonical dictionary target is correct. Treat variant acceptance separately from accepting an inflected verb or a different lemma; do not freely substitute into the example."
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 24,
+      "lemma": "do",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Destination do takes genitive sklepu; w sklepie location contrast correct.",
+      "answerEvidence": {
+        "targetLemma": "do",
+        "acceptedTargetForms": [
+          "do"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 25,
+      "lemma": "od",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Person-source od takes genitive brata.",
+      "answerEvidence": {
+        "targetLemma": "od",
+        "acceptedTargetForms": [
+          "od"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false,
+        "contextualSameLemmaVariantNotInAcceptedAnswers": "ode",
+        "variantAssessment": "Valid contextual allomorph already taught in forms; canonical dictionary target is correct. Treat variant acceptance separately from accepting an inflected verb or a different lemma; do not freely substitute into the example."
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 26,
+      "lemma": "dla",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Recipient dla takes genitive mamy.",
+      "answerEvidence": {
+        "targetLemma": "dla",
+        "acceptedTargetForms": [
+          "dla"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 27,
+      "lemma": "o",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Topic o takes locative podróży; other case senses qualified.",
+      "answerEvidence": {
+        "targetLemma": "o",
+        "acceptedTargetForms": [
+          "o"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 28,
+      "lemma": "po",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Temporal after-event po takes locative obiedzie.",
+      "answerEvidence": {
+        "targetLemma": "po",
+        "acceptedTargetForms": [
+          "po"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 29,
+      "lemma": "pod",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Static under pod takes instrumental stołem; directional case distinction correct.",
+      "answerEvidence": {
+        "targetLemma": "pod",
+        "acceptedTargetForms": [
+          "pod"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false,
+        "contextualSameLemmaVariantNotInAcceptedAnswers": "pode",
+        "variantAssessment": "Valid contextual allomorph already taught in forms; canonical dictionary target is correct. Treat variant acceptance separately from accepting an inflected verb or a different lemma; do not freely substitute into the example."
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 30,
+      "lemma": "nad",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Static above nad takes instrumental stołem.",
+      "answerEvidence": {
+        "targetLemma": "nad",
+        "acceptedTargetForms": [
+          "nad"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false,
+        "contextualSameLemmaVariantNotInAcceptedAnswers": "nade",
+        "variantAssessment": "Valid contextual allomorph already taught in forms; canonical dictionary target is correct. Treat variant acceptance separately from accepting an inflected verb or a different lemma; do not freely substitute into the example."
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 31,
+      "lemma": "przed",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Static front-of przed takes instrumental domem.",
+      "answerEvidence": {
+        "targetLemma": "przed",
+        "acceptedTargetForms": [
+          "przed"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false,
+        "contextualSameLemmaVariantNotInAcceptedAnswers": "przede",
+        "variantAssessment": "Valid contextual allomorph already taught in forms; canonical dictionary target is correct. Treat variant acceptance separately from accepting an inflected verb or a different lemma; do not freely substitute into the example."
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 32,
+      "lemma": "za",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Static behind za takes instrumental domem, correctly sense-limited.",
+      "answerEvidence": {
+        "targetLemma": "za",
+        "acceptedTargetForms": [
+          "za"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 33,
+      "lemma": "między",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Między oknem a drzwiami uses instrumental and appropriate coordination.",
+      "answerEvidence": {
+        "targetLemma": "między",
+        "acceptedTargetForms": [
+          "między"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 34,
+      "lemma": "przez",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Through-space przez takes accusative tunel; poprzez is a meaning equivalent.",
+      "answerEvidence": {
+        "targetLemma": "przez",
+        "acceptedTargetForms": [
+          "przez"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [
+          "poprzez"
+        ],
+        "targetRecallProvenByDifferentLemma": false,
+        "contextualSameLemmaVariantNotInAcceptedAnswers": "przeze",
+        "variantAssessment": "Valid contextual allomorph already taught in forms; canonical dictionary target is correct. Treat variant acceptance separately from accepting an inflected verb or a different lemma; do not freely substitute into the example."
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 35,
+      "lemma": "bez",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Bez cukru uses genitive; example piję correctly first-person.",
+      "answerEvidence": {
+        "targetLemma": "bez",
+        "acceptedTargetForms": [
+          "bez"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false,
+        "contextualSameLemmaVariantNotInAcceptedAnswers": "beze",
+        "variantAssessment": "Valid contextual allomorph already taught in forms; canonical dictionary target is correct. Treat variant acceptance separately from accepting an inflected verb or a different lemma; do not freely substitute into the example."
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 36,
+      "lemma": "przy",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Przy oknie uses locative; obok/koło are different-lemma spatial equivalents requiring genitive.",
+      "answerEvidence": {
+        "targetLemma": "przy",
+        "acceptedTargetForms": [
+          "przy"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [
+          "obok",
+          "koło"
+        ],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 37,
+      "lemma": "u",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "U siostry uses genitive and home-of sense.",
+      "answerEvidence": {
+        "targetLemma": "u",
+        "acceptedTargetForms": [
+          "u"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 38,
+      "lemma": "obok",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Obok piekarni uses genitive; przy changes government, koło is broader proximity.",
+      "answerEvidence": {
+        "targetLemma": "obok",
+        "acceptedTargetForms": [
+          "obok"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [
+          "przy",
+          "koło"
+        ],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 39,
+      "lemma": "i",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "I coordinates nouns; oraz is a valid alternative connective.",
+      "answerEvidence": {
+        "targetLemma": "i",
+        "acceptedTargetForms": [
+          "i"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [
+          "oraz"
+        ],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 40,
+      "lemma": "a",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Contrastive a and natomiast fit the tea/coffee example.",
+      "answerEvidence": {
+        "targetLemma": "a",
+        "acceptedTargetForms": [
+          "a"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [
+          "natomiast"
+        ],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 41,
+      "lemma": "ale",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Contrastive ale, lecz, jednak fit the cold/sun example.",
+      "answerEvidence": {
+        "targetLemma": "ale",
+        "acceptedTargetForms": [
+          "ale"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [
+          "lecz",
+          "jednak"
+        ],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 42,
+      "lemma": "lub",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Everyday alternatives lub/albo/bądź overlap; no false strict logical distinction.",
+      "answerEvidence": {
+        "targetLemma": "lub",
+        "acceptedTargetForms": [
+          "lub"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [
+          "albo",
+          "bądź"
+        ],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 43,
+      "lemma": "albo",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Albo today/tomorrow alternatives and lub/bądź overlap correctly qualified.",
+      "answerEvidence": {
+        "targetLemma": "albo",
+        "acceptedTargetForms": [
+          "albo"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [
+          "lub",
+          "bądź"
+        ],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 44,
+      "lemma": "bo",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Reason bo with ponieważ/gdyż equivalents; result więc is correctly a distractor.",
+      "answerEvidence": {
+        "targetLemma": "bo",
+        "acceptedTargetForms": [
+          "bo"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [
+          "ponieważ",
+          "gdyż"
+        ],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 45,
+      "lemma": "ponieważ",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Reason ponieważ and missed-bus example correct.",
+      "answerEvidence": {
+        "targetLemma": "ponieważ",
+        "acceptedTargetForms": [
+          "ponieważ"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [
+          "bo",
+          "gdyż"
+        ],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 46,
+      "lemma": "więc",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Result więc and zatem/dlatego/toteż equivalents fit rain/umbrella example.",
+      "answerEvidence": {
+        "targetLemma": "więc",
+        "acceptedTargetForms": [
+          "więc"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [
+          "zatem",
+          "dlatego",
+          "toteż"
+        ],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 47,
+      "lemma": "jeśli",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Conditional jeśli/jeżeli with future Polish and present English condition correct.",
+      "answerEvidence": {
+        "targetLemma": "jeśli",
+        "acceptedTargetForms": [
+          "jeśli"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [
+          "jeżeli"
+        ],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 48,
+      "lemma": "kiedy",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Time-clause kiedy/gdy and returning-home example correct.",
+      "answerEvidence": {
+        "targetLemma": "kiedy",
+        "acceptedTargetForms": [
+          "kiedy"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [
+          "gdy"
+        ],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 49,
+      "lemma": "żeby",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Purpose żeby/aby/by/ażeby and negative infinitive obudzić correct.",
+      "answerEvidence": {
+        "targetLemma": "żeby",
+        "acceptedTargetForms": [
+          "żeby"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [
+          "aby",
+          "by",
+          "ażeby"
+        ],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 50,
+      "lemma": "że",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Statement-clause że/iż; Wiem, że masz czas translations correct.",
+      "answerEvidence": {
+        "targetLemma": "że",
+        "acceptedTargetForms": [
+          "że"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [
+          "iż"
+        ],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 51,
+      "lemma": "czy",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Indirect yes/no czy correctly distinguished from statement że.",
+      "answerEvidence": {
+        "targetLemma": "czy",
+        "acceptedTargetForms": [
+          "czy"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 52,
+      "lemma": "choć",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Concession choć/chociaż/mimo że and cold-weather example correct.",
+      "answerEvidence": {
+        "targetLemma": "choć",
+        "acceptedTargetForms": [
+          "choć"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [
+          "chociaż",
+          "mimo że"
+        ],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 53,
+      "lemma": "nie",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Negation nie correctly changes coffee object to genitive kawy.",
+      "answerEvidence": {
+        "targetLemma": "nie",
+        "acceptedTargetForms": [
+          "nie"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 54,
+      "lemma": "tak",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Affirmative tak and ticket example correct.",
+      "answerEvidence": {
+        "targetLemma": "tak",
+        "acceptedTargetForms": [
+          "tak"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 55,
+      "lemma": "też",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Additive też/także/również and soup example correct.",
+      "answerEvidence": {
+        "targetLemma": "też",
+        "acceptedTargetForms": [
+          "też"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [
+          "także",
+          "również"
+        ],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 56,
+      "lemma": "tylko",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Exclusive tylko/jedynie/wyłącznie and one-key example correct.",
+      "answerEvidence": {
+        "targetLemma": "tylko",
+        "acceptedTargetForms": [
+          "tylko"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [
+          "jedynie",
+          "wyłącznie"
+        ],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 57,
+      "lemma": "nawet",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Unexpected inclusion nawet and brother liking soup correct.",
+      "answerEvidence": {
+        "targetLemma": "nawet",
+        "acceptedTargetForms": [
+          "nawet"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 58,
+      "lemma": "już",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Already już and ready-lunch example correct; distractors differ.",
+      "answerEvidence": {
+        "targetLemma": "już",
+        "acceptedTargetForms": [
+          "już"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 59,
+      "lemma": "jeszcze",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Continuing jeszcze/nadal/wciąż distinguished from other jeszcze senses.",
+      "answerEvidence": {
+        "targetLemma": "jeszcze",
+        "acceptedTargetForms": [
+          "jeszcze"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [
+          "nadal",
+          "wciąż"
+        ],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 60,
+      "lemma": "właśnie",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Current-moment właśnie and akurat fit lunch example; particle analysis defensible.",
+      "answerEvidence": {
+        "targetLemma": "właśnie",
+        "acceptedTargetForms": [
+          "właśnie"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [
+          "akurat"
+        ],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 61,
+      "lemma": "chyba",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Tentative chyba/prawdopodobnie/przypuszczalnie and masculine zostawiłem correct.",
+      "answerEvidence": {
+        "targetLemma": "chyba",
+        "acceptedTargetForms": [
+          "chyba"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [
+          "prawdopodobnie",
+          "przypuszczalnie"
+        ],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 62,
+      "lemma": "może",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Possibility może/być może/możliwe, że; last variant is a clause frame.",
+      "answerEvidence": {
+        "targetLemma": "może",
+        "acceptedTargetForms": [
+          "może"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [
+          "być może",
+          "możliwe, że"
+        ],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 63,
+      "lemma": "cześć",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Informal greeting cześć/hej/witaj; Aniu is correct vocative.",
+      "answerEvidence": {
+        "targetLemma": "cześć",
+        "acceptedTargetForms": [
+          "cześć"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [
+          "hej",
+          "witaj"
+        ],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 64,
+      "lemma": "prosić",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Request prosić, proszę/prosi, and accusative person plus o-accusative object correct.",
+      "answerEvidence": {
+        "targetLemma": "prosić",
+        "acceptedTargetForms": [
+          "prosić"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 65,
+      "lemma": "dziękować",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Thanking dziękować, dziękuję/dziękuje, dative koleżance and za pomoc correct.",
+      "answerEvidence": {
+        "targetLemma": "dziękować",
+        "acceptedTargetForms": [
+          "dziękować"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 66,
+      "lemma": "przepraszać",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Apology przepraszać, przepraszam/przeprasza and za spóźnienie correct.",
+      "answerEvidence": {
+        "targetLemma": "przepraszać",
+        "acceptedTargetForms": [
+          "przepraszać"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 67,
+      "lemma": "być",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Być irregular present/past and Polish/Russian present-copula contrast correct.",
+      "answerEvidence": {
+        "targetLemma": "być",
+        "acceptedTargetForms": [
+          "być"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 68,
+      "lemma": "mieć",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Possession mieć, mam/ma/miał/miała and backpack example correct.",
+      "answerEvidence": {
+        "targetLemma": "mieć",
+        "acceptedTargetForms": [
+          "mieć"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 69,
+      "lemma": "robić",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Imperfective robić and present robię correctly represent ongoing making.",
+      "answerEvidence": {
+        "targetLemma": "robić",
+        "acceptedTargetForms": [
+          "robić"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 70,
+      "lemma": "zrobić",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Perfective zrobić correctly labels zrobię/zrobi future and whole-event meaning.",
+      "answerEvidence": {
+        "targetLemma": "zrobić",
+        "acceptedTargetForms": [
+          "zrobić"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 71,
+      "lemma": "mówić",
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "field": "usageNote.ru",
+          "issue": "The note gives perfective Russian сказать as a gloss of imperfective mówić specifically described as a process or repetition. This blurs the aspect contrast that the paired powiedzieć entry teaches. The core lemma, forms and example are correct.",
+          "suggestedCorrection": "О языке: mówić po polsku. Mówić также обозначает передачу слов или сообщения как процесс или повторение («говорить»); powiedzieć — «сказать».",
+          "severity": "medium",
+          "sources": [
+            "https://wsjp.pl/haslo/podglad/8100/powiedziec/5157825/o-milosci",
+            "https://gramota.ru/poisk?mode=slovari&query=%D0%B3%D0%BE%D0%B2%D0%BE%D1%80%D0%B8%D1%82%D1%8C"
+          ]
+        }
+      ],
+      "reviewObservation": "Mówić forms and po polsku example correct; Russian usage-note aspect gloss needs correction.",
+      "answerEvidence": {
+        "targetLemma": "mówić",
+        "acceptedTargetForms": [
+          "mówić"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 72,
+      "lemma": "powiedzieć",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Perfective powiedzieć powiem/powie correctly future; dative ci correct.",
+      "answerEvidence": {
+        "targetLemma": "powiedzieć",
+        "acceptedTargetForms": [
+          "powiedzieć"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 73,
+      "lemma": "pytać",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Imperfective pytać and person/topic accusatives correct.",
+      "answerEvidence": {
+        "targetLemma": "pytać",
+        "acceptedTargetForms": [
+          "pytać"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 74,
+      "lemma": "zapytać",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Perfective zapytać, future zapytam/zapyta and kierowcę/o przystanek correct.",
+      "answerEvidence": {
+        "targetLemma": "zapytać",
+        "acceptedTargetForms": [
+          "zapytać"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 75,
+      "lemma": "odpowiadać",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Imperfective odpowiadać and na pytanie accusative correct.",
+      "answerEvidence": {
+        "targetLemma": "odpowiadać",
+        "acceptedTargetForms": [
+          "odpowiadać"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 76,
+      "lemma": "odpowiedzieć",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Perfective odpowiedzieć, future odpowiem/odpowie and na wiadomość correct.",
+      "answerEvidence": {
+        "targetLemma": "odpowiedzieć",
+        "acceptedTargetForms": [
+          "odpowiedzieć"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 77,
+      "lemma": "wiedzieć",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Factual wiedzieć, wiem/wie and indirect gdzie clause correct.",
+      "answerEvidence": {
+        "targetLemma": "wiedzieć",
+        "acceptedTargetForms": [
+          "wiedzieć"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 78,
+      "lemma": "znać",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Familiarity znać, znam/zna and tę okolicę accusative correct.",
+      "answerEvidence": {
+        "targetLemma": "znać",
+        "acceptedTargetForms": [
+          "znać"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 79,
+      "lemma": "myśleć",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Myśleć present myślę/myśli and o plus locative spotkaniu correct.",
+      "answerEvidence": {
+        "targetLemma": "myśleć",
+        "acceptedTargetForms": [
+          "myśleć"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 80,
+      "lemma": "rozumieć",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Rozumieć forms rozumiem/rozumie correctly avoid intrusive j.",
+      "answerEvidence": {
+        "targetLemma": "rozumieć",
+        "acceptedTargetForms": [
+          "rozumieć"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 81,
+      "lemma": "pamiętać",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Pamiętać retention sense and accusative adres correct.",
+      "answerEvidence": {
+        "targetLemma": "pamiętać",
+        "acceptedTargetForms": [
+          "pamiętać"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 82,
+      "lemma": "zapomnieć",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Perfective zapomnieć forms and genitive numeru valid; English/Russian past matches first-person example.",
+      "answerEvidence": {
+        "targetLemma": "zapomnieć",
+        "acceptedTargetForms": [
+          "zapomnieć"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 83,
+      "lemma": "chcieć",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Chcieć, chcę/chce/chciał/chciała and following infinitive correct.",
+      "answerEvidence": {
+        "targetLemma": "chcieć",
+        "acceptedTargetForms": [
+          "chcieć"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 84,
+      "lemma": "móc",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Circumstantial móc forms and może verb/particle distinction correct.",
+      "answerEvidence": {
+        "targetLemma": "móc",
+        "acceptedTargetForms": [
+          "móc"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 85,
+      "lemma": "musieć",
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "field": "meaning.ru",
+          "issue": "Быть должным is not an idiomatic infinitive equivalent for the intended necessity modal and can suggest indebtedness. The normal necessity predicate is должен with an infinitive, or нужно/приходится. Forms, Polish example and its translation are correct.",
+          "suggestedCorrection": "должен; нужно; приходиться (необходимость)",
+          "severity": "medium",
+          "sources": [
+            "https://gramota.ru/poisk?mode=all&query=%D0%B4%D0%BE%D0%BB%D0%B6%D0%B5%D0%BD"
+          ]
+        }
+      ],
+      "reviewObservation": "Musieć forms/example and negation contrast correct; Russian dictionary gloss needs idiomatic modal wording.",
+      "answerEvidence": {
+        "targetLemma": "musieć",
+        "acceptedTargetForms": [
+          "musieć"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 86,
+      "lemma": "potrzebować",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Potrzebować takes genitive ciepłej kurtki; forms correct.",
+      "answerEvidence": {
+        "targetLemma": "potrzebować",
+        "acceptedTargetForms": [
+          "potrzebować"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 87,
+      "lemma": "lubić",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Lubić liking sense and Russian любить contextual equivalence correctly qualified.",
+      "answerEvidence": {
+        "targetLemma": "lubić",
+        "acceptedTargetForms": [
+          "lubić"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 88,
+      "lemma": "kochać",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Kochać deep affection and family example valid; Polish moją acceptable with first-person subject.",
+      "answerEvidence": {
+        "targetLemma": "kochać",
+        "acceptedTargetForms": [
+          "kochać"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 89,
+      "lemma": "czuć",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Czuć sensation versus czuć się state distinguished; cool-air English is a natural contextual rendering.",
+      "answerEvidence": {
+        "targetLemma": "czuć",
+        "acceptedTargetForms": [
+          "czuć"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 90,
+      "lemma": "bać się",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Bać się keeps obligatory się in lemma and all forms; burzy genitive correct.",
+      "answerEvidence": {
+        "targetLemma": "bać się",
+        "acceptedTargetForms": [
+          "bać się"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 91,
+      "lemma": "cieszyć się",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Cieszyć się keeps obligatory się; z twojego sukcesu genitive correct.",
+      "answerEvidence": {
+        "targetLemma": "cieszyć się",
+        "acceptedTargetForms": [
+          "cieszyć się"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 92,
+      "lemma": "jeść",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Jeść irregular jem/je/jadł/jadła and accusative zupę correct.",
+      "answerEvidence": {
+        "targetLemma": "jeść",
+        "acceptedTargetForms": [
+          "jeść"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 93,
+      "lemma": "pić",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Pić first-person piję versus third-person pije correctly distinguished.",
+      "answerEvidence": {
+        "targetLemma": "pić",
+        "acceptedTargetForms": [
+          "pić"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 94,
+      "lemma": "gotować",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Gotować cooking/boiling polysemy appropriately qualified; soup example and forms correct.",
+      "answerEvidence": {
+        "targetLemma": "gotować",
+        "acceptedTargetForms": [
+          "gotować"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 95,
+      "lemma": "kupować",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Imperfective kupować habitual bread-buying matches codziennie and translations.",
+      "answerEvidence": {
+        "targetLemma": "kupować",
+        "acceptedTargetForms": [
+          "kupować"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 96,
+      "lemma": "kupić",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Perfective kupić future kupię/kupi and purchase-completion sense correct.",
+      "answerEvidence": {
+        "targetLemma": "kupić",
+        "acceptedTargetForms": [
+          "kupić"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 97,
+      "lemma": "płacić",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Płacić present płacę/płaci; instrumental means kartą and za-accusative note correct.",
+      "answerEvidence": {
+        "targetLemma": "płacić",
+        "acceptedTargetForms": [
+          "płacić"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 98,
+      "lemma": "zapłacić",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Perfective zapłacić future zapłacę/zapłaci and za bilety accusative correct.",
+      "answerEvidence": {
+        "targetLemma": "zapłacić",
+        "acceptedTargetForms": [
+          "zapłacić"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 99,
+      "lemma": "brać",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Imperfective brać irregular biorę/bierze and umbrella example correct.",
+      "answerEvidence": {
+        "targetLemma": "brać",
+        "acceptedTargetForms": [
+          "brać"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    },
+    {
+      "selectionNumber": 100,
+      "lemma": "wziąć",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Perfective wziąć irregular wezmę/weźmie/wziął/wzięła; ze sobą and water accusative correct.",
+      "answerEvidence": {
+        "targetLemma": "wziąć",
+        "acceptedTargetForms": [
+          "wziąć"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      }
+    }
+  ],
+  "primarySourceChecks": [
+    {
+      "url": "https://wsjp.pl/haslo/podglad/24288/w/3981750/w-pudelku",
+      "supports": "Location sense, locative government, and contextual w/we allomorphy."
+    },
+    {
+      "url": "https://wsjp.pl/haslo/podglad/8100/powiedziec/5157825/o-milosci",
+      "supports": "Perfective powiedzieć, future powiem/powie, and aspect partner mówić."
+    },
+    {
+      "url": "https://gramota.ru/poisk?mode=slovari&query=%D0%B3%D0%BE%D0%B2%D0%BE%D1%80%D0%B8%D1%82%D1%8C",
+      "supports": "Russian говорить imperfective versus сказать perfective."
+    },
+    {
+      "url": "https://gramota.ru/poisk?mode=all&query=%D0%B4%D0%BE%D0%BB%D0%B6%D0%B5%D0%BD",
+      "supports": "Modal necessity predicate должен with infinitive."
+    }
+  ],
+  "summary": {
+    "total": 100,
+    "inspected": 100,
+    "PASS": 98,
+    "FAIL": 2,
+    "BLOCKED": 0,
+    "findings": 2,
+    "unresolvedLanguageIssues": 0,
+    "failedSelectionNumbers": [
+      71,
+      85
+    ],
+    "differentLemmaAcceptedAnswerEntries": 23,
+    "certifiesTargetLemmaMastery": false,
+    "certifiesImagesAudioOrHumanAcceptance": false
+  }
+}

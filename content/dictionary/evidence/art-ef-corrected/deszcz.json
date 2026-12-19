@@ -1,0 +1,19 @@
+{
+  "lemma": "deszcz",
+  "selectionNumber": 316,
+  "prompt": "Distinct raindrops running down a window with wet paving outside. Original scene; no text, numerals, logos or mascots.",
+  "promptStatus": "intended job prompt; exact original call association not asserted",
+  "associationMethod": "Original-to-owned exact SHA256; word association reconstructed from independent actual-image audit05 and direct parent soup inspection; awaiting corrected association retest",
+  "priorFaultyManifest": "evidence/art-batch-ef-generation.json",
+  "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096d0-cefa-7572-8c79-0e0fc94fe417/exec-1dc9ed48-f789-4a00-8fcd-6cb827e7dd6a.png",
+  "ownedPath": "content/dictionary/media/illustrations/batch-ef-corrected/deszcz.png",
+  "SHA256": "5b0e24b9e6bde3a3bffc002a4fc5865cee29623e62d83868bb735ff1fb50e126",
+  "bytes": 1807328,
+  "dimensions": {
+    "width": 1254,
+    "height": 1254
+  },
+  "thumbnailPath": "content/dictionary/media/illustrations/batch-ef-corrected/deszcz-160.png",
+  "sourceCopyHashMatch": true,
+  "qualityStatus": "PENDING_INDEPENDENT_REVIEW"
+}

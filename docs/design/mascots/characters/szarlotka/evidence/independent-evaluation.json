@@ -1,0 +1,92 @@
+{
+  "evaluation": "final bounded independent reevaluation",
+  "date": "2026-09-12",
+  "characterId": "szarlotka",
+  "candidateManifestSha256": "7a9dc5cf77528a5b9b2e3555b7605b23c948baa2bc1b718088a266569e354dac",
+  "overall": "PASS",
+  "scope": "PASS applies to the candidate visual/export pack and observed browser behavior, not app release or native acceptance. No user art approval is claimed.",
+  "previousEvaluation": "independent-evaluation.initial.json (84/100, revise)",
+  "visualVerdict": {
+    "score": 92,
+    "verdict": "pass",
+    "category_match": true,
+    "differences": [
+      "Subtle idle variants still share nearly identical silhouettes in their static equivalents; this is acceptable for intentionally gentle idle behavior.",
+      "The cutout motion keeps the torso and facial features largely rigid; it is convincing for short interface reactions but does not offer the elasticity of a fully deformable character rig."
+    ],
+    "suggestions": [
+      "Keep the existing eye outlines and eyelids fixed in future expression refinements.",
+      "If further polish is requested, improve small anticipatory and settling movements without expanding the scope or weakening the calm idle cadence."
+    ],
+    "reasoning": "Both initial blocking visual issues are resolved: raised-paw celebration silhouettes clearly differ from correct reactions, and the closed supportive smile differs from success. The spaniel identity, warm eyes, coral cardigan and confident stance remain coherent at interface sizes."
+  },
+  "PASS": [
+    {
+      "check": "revised celebration distinction",
+      "evidence": "Viewed updated all-static-poses.png and revised-pose-proof.png. Both raised paws, an asymmetric dance pose and a raised single-paw victory gesture now have distinguishable silhouettes. Own fresh Chrome CUA tab: lesson_complete.01 reached animated frame3, completed to neutral, then inspected frame13 showing both paws raised clearly above the prior lowered pose."
+    },
+    {
+      "check": "revised supportive expression",
+      "evidence": "Own CUA playback of try_again.01 reached animated frame5 with the closed calm smile. Reduced-motion try_again.01 showed the same supportive expression. Contact sheet shows this calm expression on try_again, idle and encourage, while correct and celebrations retain the bright smile."
+    },
+    {
+      "check": "identity and small-size readability",
+      "evidence": "Viewed live 64px portrait, 160px body and 256px animation stage. Eye shape, lids, chestnut/white coat, long spaniel ears and coral cardigan remain recognizable. At these sizes the muzzle patch has no visible rectangular edge or checkerboard."
+    },
+    {
+      "check": "reduced-motion equivalence in revised media",
+      "evidence": "Own CUA tab: try_again.01 and lesson_complete.01 switched immediately to their distinct static poses with reduced-motion checked. No animated frame or transition delay was observed."
+    },
+    {
+      "check": "export integrity",
+      "evidence": "Independently recomputed final manifest SHA and all 28 atlas/static export hashes; every export matched. Inspected current verification.json: PASS, 14 variants, 440 frames; all static equivalents and frame bounds pass. The exporter verification was read rather than rerun by this evaluator."
+    },
+    {
+      "check": "editable articulation and expression scope",
+      "evidence": "Read revised rig.mjs. Existing seven independent parts and pivots remain; the calm donor is confined to the internal calm-mouth path carried with the head. The rest of the source character and established eyes are outside that patch. Runtime uses exported atlases/statics, not the full mouth-donor image."
+    }
+  ],
+  "FAIL": [],
+  "BLOCKED": [
+    {
+      "check": "native iPhone acceptance",
+      "reason": "No native app integration or physical/simulator device run was part of this evaluation. Browser playback is not native acceptance."
+    },
+    {
+      "check": "app integration and namespace acceptance",
+      "reason": "Candidate media namespace/role mapping and contract reconciliation remain with the app owner."
+    },
+    {
+      "check": "root lint/typecheck/tests",
+      "reason": "Parent reports root turbo/node_modules unavailable; this bounded evaluator did not rerun root checks."
+    },
+    {
+      "check": "final user art approval",
+      "reason": "This evaluator provides an independent candidate verdict only; user approval has not been obtained."
+    }
+  ],
+  "carriedForwardEvidence": {
+    "source": "independent-evaluation.initial.json",
+    "notRerunInFinalPass": [
+      "Correct playback and one-shot completion",
+      "Latest-event interruption",
+      "Offscreen stop and no catch-up in a 390x600 viewport",
+      "Independent decoded true-alpha check on initial full body and two static assets"
+    ],
+    "qualification": "These were independently exercised in the initial evaluation. Revised export hashes and the current mechanical verification were checked in this final pass. No claim is made that all lifecycle checks were repeated."
+  },
+  "notIndependentlyExercised": [
+    "A full 25-second idle scheduling interval",
+    "Background-tab lifecycle",
+    "Missing-image fallback",
+    "Live playback of all 14 variants",
+    "Native app performance and memory"
+  ],
+  "browserEvidence": {
+    "url": "http://127.0.0.1:8764/preview.html",
+    "browser": "Chrome",
+    "tabId": "2071392917",
+    "note": "Initial in-app browser was unavailable during final reevaluation; created a fresh independent Chrome tab instead. No parent tab was modified."
+  },
+  "nextAction": "Candidate is ready for app-owner integration and native validation, with user art refinement remaining available. No further visual correction is required for the bounded 90-point acceptance threshold."
+}

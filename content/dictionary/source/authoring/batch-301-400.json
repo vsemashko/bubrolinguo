@@ -1,0 +1,4238 @@
+{
+  "status": "DRAFT_SOURCE_AUTHORING_NOT_APP_IMPORT",
+  "selectionVersion": "lexical-selection-0.2",
+  "entries": [
+    {
+      "selectionNumber": 301,
+      "lemma": "komputer",
+      "partOfSpeech": "noun",
+      "sense": "computer",
+      "meaning": {
+        "en": "computer",
+        "ru": "компьютер"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "masculine inanimate"
+        },
+        {
+          "label": "genitive singular",
+          "value": "komputera"
+        },
+        {
+          "label": "nominative plural",
+          "value": "komputery"
+        }
+      ],
+      "example": {
+        "pl": "Mój komputer stoi na biurku.",
+        "en": "My computer is on the desk.",
+        "ru": "Мой компьютер стоит на письменном столе."
+      },
+      "acceptedAnswers": [
+        "komputer"
+      ],
+      "topic": "work-study",
+      "illustrationBrief": "A desktop computer with blank screen, keyboard and mouse on a wooden desk. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "zeszyt",
+        "krzesło",
+        "lampa"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 302,
+      "lemma": "telefon",
+      "partOfSpeech": "noun",
+      "sense": "phone",
+      "meaning": {
+        "en": "phone",
+        "ru": "телефон"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "masculine inanimate"
+        },
+        {
+          "label": "genitive singular",
+          "value": "telefonu"
+        },
+        {
+          "label": "nominative plural",
+          "value": "telefony"
+        }
+      ],
+      "example": {
+        "pl": "Zostawiłam telefon w kuchni.",
+        "en": "I left my phone in the kitchen.",
+        "ru": "Я оставила телефон на кухне."
+      },
+      "acceptedAnswers": [
+        "telefon"
+      ],
+      "topic": "work-study",
+      "illustrationBrief": "A smartphone with a blank screen beside a bowl of oranges on a kitchen counter. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "klucz",
+        "zegar",
+        "portfel"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 303,
+      "lemma": "internet",
+      "partOfSpeech": "noun",
+      "sense": "internet",
+      "meaning": {
+        "en": "internet",
+        "ru": "интернет"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "masculine inanimate"
+        },
+        {
+          "label": "genitive singular",
+          "value": "internetu"
+        },
+        {
+          "label": "nominative plural",
+          "value": "—"
+        }
+      ],
+      "example": {
+        "pl": "W tym pokoju nie ma internetu.",
+        "en": "There is no internet in this room.",
+        "ru": "В этой комнате нет интернета."
+      },
+      "acceptedAnswers": [
+        "internet"
+      ],
+      "topic": "work-study",
+      "illustrationBrief": "A home router linking a laptop and tablet with curved light trails, screens blank. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "prąd",
+        "telewizor",
+        "gaz"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": [],
+      "usageNote": {
+        "en": "Usually singular in this sense; no ordinary plural. Lowercase internet is used here.",
+        "ru": "В этом значении обычно употребляется единственное число; обычного множественного числа нет. Здесь internet пишется со строчной буквы."
+      }
+    },
+    {
+      "selectionNumber": 304,
+      "lemma": "wiadomość",
+      "partOfSpeech": "noun",
+      "sense": "message",
+      "meaning": {
+        "en": "message",
+        "ru": "сообщение"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "feminine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "wiadomości"
+        },
+        {
+          "label": "nominative plural",
+          "value": "wiadomości"
+        }
+      ],
+      "example": {
+        "pl": "Wysłałem krótką wiadomość do siostry.",
+        "en": "I sent a short message to my sister.",
+        "ru": "Я отправил короткое сообщение сестре."
+      },
+      "acceptedAnswers": [
+        "wiadomość"
+      ],
+      "topic": "work-study",
+      "illustrationBrief": "A hand holding a phone with one empty speech bubble on the screen. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "adres",
+        "hasło",
+        "zdjęcie"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 305,
+      "lemma": "list",
+      "partOfSpeech": "noun",
+      "sense": "letter",
+      "meaning": {
+        "en": "letter (written message)",
+        "ru": "письмо"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "masculine inanimate"
+        },
+        {
+          "label": "genitive singular",
+          "value": "listu"
+        },
+        {
+          "label": "nominative plural",
+          "value": "listy"
+        }
+      ],
+      "example": {
+        "pl": "Dostałam list od babci.",
+        "en": "I received a letter from my grandmother.",
+        "ru": "Я получила письмо от бабушки."
+      },
+      "acceptedAnswers": [
+        "list"
+      ],
+      "topic": "work-study",
+      "illustrationBrief": "An opened envelope with a folded blank letter emerging from it on a table. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "gazeta",
+        "książka",
+        "paczka"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 306,
+      "lemma": "zdjęcie",
+      "partOfSpeech": "noun",
+      "sense": "photograph",
+      "meaning": {
+        "en": "photograph",
+        "ru": "фотография"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "neuter"
+        },
+        {
+          "label": "genitive singular",
+          "value": "zdjęcia"
+        },
+        {
+          "label": "nominative plural",
+          "value": "zdjęcia"
+        }
+      ],
+      "example": {
+        "pl": "To zdjęcie z naszych wakacji.",
+        "en": "This is a photo from our holiday.",
+        "ru": "Это фотография из нашего отпуска."
+      },
+      "acceptedAnswers": [
+        "zdjęcie"
+      ],
+      "topic": "work-study",
+      "illustrationBrief": "A printed photograph of a family beside a lake, held by its white border. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "rysunek",
+        "lustro",
+        "mapa"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 307,
+      "lemma": "film",
+      "partOfSpeech": "noun",
+      "sense": "movie",
+      "meaning": {
+        "en": "film; movie",
+        "ru": "фильм"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "masculine inanimate"
+        },
+        {
+          "label": "genitive singular",
+          "value": "filmu"
+        },
+        {
+          "label": "nominative plural",
+          "value": "filmy"
+        }
+      ],
+      "example": {
+        "pl": "Wieczorem obejrzymy film.",
+        "en": "We will watch a film this evening.",
+        "ru": "Вечером мы посмотрим фильм."
+      },
+      "acceptedAnswers": [
+        "film"
+      ],
+      "topic": "work-study",
+      "illustrationBrief": "Two adults on a sofa watching a cinematic landscape on a large television. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "piosenka",
+        "książka",
+        "obraz"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 308,
+      "lemma": "muzyka",
+      "partOfSpeech": "noun",
+      "sense": "music",
+      "meaning": {
+        "en": "music",
+        "ru": "музыка"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "feminine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "muzyki"
+        },
+        {
+          "label": "nominative plural",
+          "value": "—"
+        }
+      ],
+      "example": {
+        "pl": "Lubię słuchać muzyki podczas gotowania.",
+        "en": "I like listening to music while cooking.",
+        "ru": "Я люблю слушать музыку во время готовки."
+      },
+      "acceptedAnswers": [
+        "muzyka"
+      ],
+      "topic": "work-study",
+      "illustrationBrief": "A small group playing violin, guitar and hand drum together in a bright room. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "cisza",
+        "rozmowa",
+        "hałas"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": [],
+      "usageNote": {
+        "en": "Mass noun in this sense; no ordinary plural.",
+        "ru": "В этом значении неисчисляемое существительное; обычного множественного числа нет."
+      }
+    },
+    {
+      "selectionNumber": 309,
+      "lemma": "gra",
+      "partOfSpeech": "noun",
+      "sense": "game",
+      "meaning": {
+        "en": "game",
+        "ru": "игра"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "feminine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "gry"
+        },
+        {
+          "label": "nominative plural",
+          "value": "gry"
+        }
+      ],
+      "example": {
+        "pl": "Ta gra jest dla dwóch osób.",
+        "en": "This game is for two people.",
+        "ru": "Эта игра для двух человек."
+      },
+      "acceptedAnswers": [
+        "gra"
+      ],
+      "topic": "work-study",
+      "illustrationBrief": "Two people moving colored pieces on an unmarked board beside a small die. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "praca",
+        "lekcja",
+        "spacer"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 310,
+      "lemma": "numer",
+      "partOfSpeech": "noun",
+      "sense": "identifying-number",
+      "meaning": {
+        "en": "number (identifying code)",
+        "ru": "номер"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "masculine inanimate"
+        },
+        {
+          "label": "genitive singular",
+          "value": "numeru"
+        },
+        {
+          "label": "nominative plural",
+          "value": "numery"
+        }
+      ],
+      "example": {
+        "pl": "Jaki jest numer twojego telefonu?",
+        "en": "What is your phone number?",
+        "ru": "Какой у тебя номер телефона?"
+      },
+      "acceptedAnswers": [
+        "numer"
+      ],
+      "topic": "work-study",
+      "illustrationBrief": "A hand holding a blank phone contact card beside a phone, empty digit boxes without characters. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "imię",
+        "adres",
+        "hasło"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 311,
+      "lemma": "strona",
+      "partOfSpeech": "noun",
+      "sense": "page",
+      "meaning": {
+        "en": "page",
+        "ru": "страница"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "feminine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "strony"
+        },
+        {
+          "label": "nominative plural",
+          "value": "strony"
+        }
+      ],
+      "example": {
+        "pl": "Na następnej stronie jest mapa.",
+        "en": "There is a map on the next page.",
+        "ru": "На следующей странице есть карта."
+      },
+      "acceptedAnswers": [
+        "strona"
+      ],
+      "topic": "work-study",
+      "illustrationBrief": "A hand turning a blank page of an open book with an unlabeled map beneath. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "okładka",
+        "rozdział",
+        "zdanie"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": [],
+      "usageNote": {
+        "en": "Here a page of a book or document, rather than a side or website.",
+        "ru": "Здесь страница книги или документа, а не сторона или веб-сайт."
+      }
+    },
+    {
+      "selectionNumber": 312,
+      "lemma": "słońce",
+      "partOfSpeech": "noun",
+      "sense": "sun",
+      "meaning": {
+        "en": "sun",
+        "ru": "солнце"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "neuter"
+        },
+        {
+          "label": "genitive singular",
+          "value": "słońca"
+        },
+        {
+          "label": "nominative plural",
+          "value": "słońca"
+        }
+      ],
+      "example": {
+        "pl": "Słońce świeci nad jeziorem.",
+        "en": "The sun is shining over the lake.",
+        "ru": "Солнце светит над озером."
+      },
+      "acceptedAnswers": [
+        "słońce"
+      ],
+      "topic": "nature",
+      "illustrationBrief": "A bright yellow sun over a blue lake reflected as a golden path on water. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "księżyc",
+        "chmura",
+        "deszcz"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": [],
+      "usageNote": {
+        "en": "Usually singular for the sun seen from Earth; the plural can refer to stars like the sun.",
+        "ru": "Для солнца, видимого с Земли, обычно используется единственное число; множественное может обозначать похожие на Солнце звёзды."
+      }
+    },
+    {
+      "selectionNumber": 313,
+      "lemma": "księżyc",
+      "partOfSpeech": "noun",
+      "sense": "moon",
+      "meaning": {
+        "en": "moon",
+        "ru": "луна"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "masculine inanimate"
+        },
+        {
+          "label": "genitive singular",
+          "value": "księżyca"
+        },
+        {
+          "label": "nominative plural",
+          "value": "księżyce"
+        }
+      ],
+      "example": {
+        "pl": "Dziś księżyc jest bardzo jasny.",
+        "en": "The moon is very bright today.",
+        "ru": "Сегодня луна очень яркая."
+      },
+      "acceptedAnswers": [
+        "księżyc"
+      ],
+      "topic": "nature",
+      "illustrationBrief": "A bright full moon with craters above dark roof silhouettes. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "słońce",
+        "planeta",
+        "chmura"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 314,
+      "lemma": "niebo",
+      "partOfSpeech": "noun",
+      "sense": "sky",
+      "meaning": {
+        "en": "sky",
+        "ru": "небо"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "neuter"
+        },
+        {
+          "label": "genitive singular",
+          "value": "nieba"
+        },
+        {
+          "label": "nominative plural",
+          "value": "nieba"
+        }
+      ],
+      "example": {
+        "pl": "Niebo jest dziś bezchmurne.",
+        "en": "The sky is cloudless today.",
+        "ru": "Сегодня небо безоблачное."
+      },
+      "acceptedAnswers": [
+        "niebo"
+      ],
+      "topic": "nature",
+      "illustrationBrief": "Expansive clear blue sky filling most of the scene above a thin green horizon. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "morze",
+        "ziemia",
+        "las"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": [],
+      "usageNote": {
+        "en": "Normally singular for the visible sky; plural nieba is uncommon in this everyday sense.",
+        "ru": "В значении видимого неба обычно используется единственное число; множественное nieba в этом бытовом значении редко."
+      }
+    },
+    {
+      "selectionNumber": 315,
+      "lemma": "chmura",
+      "partOfSpeech": "noun",
+      "sense": "cloud",
+      "meaning": {
+        "en": "cloud",
+        "ru": "облако"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "feminine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "chmury"
+        },
+        {
+          "label": "nominative plural",
+          "value": "chmury"
+        }
+      ],
+      "example": {
+        "pl": "Nad domem wisi ciemna chmura.",
+        "en": "A dark cloud hangs over the house.",
+        "ru": "Над домом нависло тёмное облако."
+      },
+      "acceptedAnswers": [
+        "chmura"
+      ],
+      "topic": "nature",
+      "illustrationBrief": "One large dark rain cloud directly over a small red-roofed house. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "mgła",
+        "śnieg",
+        "wiatr"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 316,
+      "lemma": "deszcz",
+      "partOfSpeech": "noun",
+      "sense": "rain",
+      "meaning": {
+        "en": "rain",
+        "ru": "дождь"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "masculine inanimate"
+        },
+        {
+          "label": "genitive singular",
+          "value": "deszczu"
+        },
+        {
+          "label": "nominative plural",
+          "value": "deszcze"
+        }
+      ],
+      "example": {
+        "pl": "Deszcz stuka w okno.",
+        "en": "The rain is tapping on the window.",
+        "ru": "Дождь стучит в окно."
+      },
+      "acceptedAnswers": [
+        "deszcz"
+      ],
+      "topic": "nature",
+      "illustrationBrief": "Distinct raindrops running down a window with wet paving outside. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "śnieg",
+        "wiatr",
+        "słońce"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": [],
+      "usageNote": {
+        "en": "Usually singular for rain as weather; deszcze can describe repeated or prolonged rains.",
+        "ru": "Обычно единственное число для дождя как погодного явления; deszcze может обозначать повторяющиеся или длительные дожди."
+      }
+    },
+    {
+      "selectionNumber": 317,
+      "lemma": "śnieg",
+      "partOfSpeech": "noun",
+      "sense": "snow",
+      "meaning": {
+        "en": "snow",
+        "ru": "снег"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "masculine inanimate"
+        },
+        {
+          "label": "genitive singular",
+          "value": "śniegu"
+        },
+        {
+          "label": "nominative plural",
+          "value": "śniegi"
+        }
+      ],
+      "example": {
+        "pl": "Na dachu leży śnieg.",
+        "en": "There is snow on the roof.",
+        "ru": "На крыше лежит снег."
+      },
+      "acceptedAnswers": [
+        "śnieg"
+      ],
+      "topic": "nature",
+      "illustrationBrief": "Thick fresh white snow covering a sloped roof and wooden fence. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "deszcz",
+        "lód",
+        "piasek"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": [],
+      "usageNote": {
+        "en": "Usually singular as a substance; śniegi can describe snowfalls or expanses of snow.",
+        "ru": "Как вещество обычно единственное число; śniegi может обозначать снегопады или снежные пространства."
+      }
+    },
+    {
+      "selectionNumber": 318,
+      "lemma": "wiatr",
+      "partOfSpeech": "noun",
+      "sense": "wind",
+      "meaning": {
+        "en": "wind",
+        "ru": "ветер"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "masculine inanimate"
+        },
+        {
+          "label": "genitive singular",
+          "value": "wiatru"
+        },
+        {
+          "label": "nominative plural",
+          "value": "wiatry"
+        }
+      ],
+      "example": {
+        "pl": "Silny wiatr porusza gałęziami.",
+        "en": "A strong wind is moving the branches.",
+        "ru": "Сильный ветер раскачивает ветки."
+      },
+      "acceptedAnswers": [
+        "wiatr"
+      ],
+      "topic": "nature",
+      "illustrationBrief": "A tree bending in wind, leaves blowing sideways and a walker's scarf streaming behind. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "deszcz",
+        "mróz",
+        "chmura"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 319,
+      "lemma": "pogoda",
+      "partOfSpeech": "noun",
+      "sense": "weather",
+      "meaning": {
+        "en": "weather",
+        "ru": "погода"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "feminine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "pogody"
+        },
+        {
+          "label": "nominative plural",
+          "value": "—"
+        }
+      ],
+      "example": {
+        "pl": "Jutro będzie ładna pogoda.",
+        "en": "The weather will be nice tomorrow.",
+        "ru": "Завтра будет хорошая погода."
+      },
+      "acceptedAnswers": [
+        "pogoda"
+      ],
+      "topic": "nature",
+      "illustrationBrief": "A landscape beneath partly sunny skies with a distant rain shower showing changing weather. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "pora",
+        "temperatura",
+        "klimat"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": [],
+      "usageNote": {
+        "en": "Normally singular in the everyday weather sense; no ordinary plural is taught here.",
+        "ru": "В бытовом значении погоды обычно единственное число; обычное множественное здесь не приводится."
+      }
+    },
+    {
+      "selectionNumber": 320,
+      "lemma": "powietrze",
+      "partOfSpeech": "noun",
+      "sense": "air",
+      "meaning": {
+        "en": "air",
+        "ru": "воздух"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "neuter"
+        },
+        {
+          "label": "genitive singular",
+          "value": "powietrza"
+        },
+        {
+          "label": "nominative plural",
+          "value": "—"
+        }
+      ],
+      "example": {
+        "pl": "Otwórz okno i wpuść świeże powietrze.",
+        "en": "Open the window and let in some fresh air.",
+        "ru": "Открой окно и впусти свежий воздух."
+      },
+      "acceptedAnswers": [
+        "powietrze"
+      ],
+      "topic": "nature",
+      "illustrationBrief": "An open window with a light curtain billowing inward beside a person taking a calm breath. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "woda",
+        "ogień",
+        "ziemia"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": [],
+      "usageNote": {
+        "en": "Mass noun; no ordinary plural in this sense.",
+        "ru": "Неисчисляемое существительное; в этом значении обычного множественного числа нет."
+      }
+    },
+    {
+      "selectionNumber": 321,
+      "lemma": "ziemia",
+      "partOfSpeech": "noun",
+      "sense": "soil",
+      "meaning": {
+        "en": "soil; earth",
+        "ru": "земля; почва"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "feminine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "ziemi"
+        },
+        {
+          "label": "nominative plural",
+          "value": "—"
+        }
+      ],
+      "example": {
+        "pl": "Wsyp ziemię do doniczki.",
+        "en": "Put some soil into the flowerpot.",
+        "ru": "Насыпь землю в цветочный горшок."
+      },
+      "acceptedAnswers": [
+        "ziemia"
+      ],
+      "topic": "nature",
+      "illustrationBrief": "Hands pouring dark loose soil from a small scoop into a terracotta flowerpot. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "kamień",
+        "piasek",
+        "woda"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": [],
+      "usageNote": {
+        "en": "Here soil for plants, a mass sense without an ordinary plural. The planet is written Ziemia.",
+        "ru": "Здесь земля для растений, неисчисляемое значение без обычного множественного числа. Планета пишется Ziemia."
+      }
+    },
+    {
+      "selectionNumber": 322,
+      "lemma": "ogień",
+      "partOfSpeech": "noun",
+      "sense": "fire",
+      "meaning": {
+        "en": "fire",
+        "ru": "огонь"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "masculine inanimate"
+        },
+        {
+          "label": "genitive singular",
+          "value": "ognia"
+        },
+        {
+          "label": "nominative plural",
+          "value": "ognie"
+        }
+      ],
+      "example": {
+        "pl": "W kominku pali się ogień.",
+        "en": "A fire is burning in the fireplace.",
+        "ru": "В камине горит огонь."
+      },
+      "acceptedAnswers": [
+        "ogień"
+      ],
+      "topic": "nature",
+      "illustrationBrief": "Orange flames curling around logs inside a stone fireplace. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "dym",
+        "popiół",
+        "woda"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 323,
+      "lemma": "rzeka",
+      "partOfSpeech": "noun",
+      "sense": "river",
+      "meaning": {
+        "en": "river",
+        "ru": "река"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "feminine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "rzeki"
+        },
+        {
+          "label": "nominative plural",
+          "value": "rzeki"
+        }
+      ],
+      "example": {
+        "pl": "Rzeka płynie przez nasze miasto.",
+        "en": "The river flows through our town.",
+        "ru": "Река течёт через наш город."
+      },
+      "acceptedAnswers": [
+        "rzeka"
+      ],
+      "topic": "nature",
+      "illustrationBrief": "A winding river passing through a small town under a stone bridge. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "jezioro",
+        "morze",
+        "staw"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 324,
+      "lemma": "jezioro",
+      "partOfSpeech": "noun",
+      "sense": "lake",
+      "meaning": {
+        "en": "lake",
+        "ru": "озеро"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "neuter"
+        },
+        {
+          "label": "genitive singular",
+          "value": "jeziora"
+        },
+        {
+          "label": "nominative plural",
+          "value": "jeziora"
+        }
+      ],
+      "example": {
+        "pl": "Pływamy w jeziorze każdego lata.",
+        "en": "We swim in the lake every summer.",
+        "ru": "Каждое лето мы купаемся в озере."
+      },
+      "acceptedAnswers": [
+        "jezioro"
+      ],
+      "topic": "nature",
+      "illustrationBrief": "A still oval lake enclosed by wooded shores with a swimmer near a jetty. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "rzeka",
+        "morze",
+        "basen"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 325,
+      "lemma": "morze",
+      "partOfSpeech": "noun",
+      "sense": "sea",
+      "meaning": {
+        "en": "sea",
+        "ru": "море"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "neuter"
+        },
+        {
+          "label": "genitive singular",
+          "value": "morza"
+        },
+        {
+          "label": "nominative plural",
+          "value": "morza"
+        }
+      ],
+      "example": {
+        "pl": "Latem jedziemy nad morze.",
+        "en": "We are going to the seaside in summer.",
+        "ru": "Летом мы едем на море."
+      },
+      "acceptedAnswers": [
+        "morze"
+      ],
+      "topic": "nature",
+      "illustrationBrief": "Wide sea waves rolling onto sand with an open horizon in the distance. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "jezioro",
+        "rzeka",
+        "las"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 326,
+      "lemma": "góra",
+      "partOfSpeech": "noun",
+      "sense": "mountain",
+      "meaning": {
+        "en": "mountain",
+        "ru": "гора"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "feminine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "góry"
+        },
+        {
+          "label": "nominative plural",
+          "value": "góry"
+        }
+      ],
+      "example": {
+        "pl": "Ta góra ma skalisty szczyt.",
+        "en": "This mountain has a rocky summit.",
+        "ru": "У этой горы скалистая вершина."
+      },
+      "acceptedAnswers": [
+        "góra"
+      ],
+      "topic": "nature",
+      "illustrationBrief": "A single tall mountain with rugged summit above foothills and a winding trail. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "dolina",
+        "równina",
+        "jezioro"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 327,
+      "lemma": "las",
+      "partOfSpeech": "noun",
+      "sense": "forest",
+      "meaning": {
+        "en": "forest",
+        "ru": "лес"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "masculine inanimate"
+        },
+        {
+          "label": "genitive singular",
+          "value": "lasu"
+        },
+        {
+          "label": "nominative plural",
+          "value": "lasy"
+        }
+      ],
+      "example": {
+        "pl": "Za wsią rośnie gęsty las.",
+        "en": "A dense forest grows beyond the village.",
+        "ru": "За деревней растёт густой лес."
+      },
+      "acceptedAnswers": [
+        "las"
+      ],
+      "topic": "nature",
+      "illustrationBrief": "Dense tall trees surrounding a narrow earthy path with dappled light. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "park",
+        "łąka",
+        "ogród"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 328,
+      "lemma": "drzewo",
+      "partOfSpeech": "noun",
+      "sense": "tree",
+      "meaning": {
+        "en": "tree",
+        "ru": "дерево"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "neuter"
+        },
+        {
+          "label": "genitive singular",
+          "value": "drzewa"
+        },
+        {
+          "label": "nominative plural",
+          "value": "drzewa"
+        }
+      ],
+      "example": {
+        "pl": "Przed domem rośnie stare drzewo.",
+        "en": "An old tree grows in front of the house.",
+        "ru": "Перед домом растёт старое дерево."
+      },
+      "acceptedAnswers": [
+        "drzewo"
+      ],
+      "topic": "nature",
+      "illustrationBrief": "One mature tree with thick trunk, spreading branches and a green crown on a lawn. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "krzew",
+        "kwiat",
+        "trawa"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 329,
+      "lemma": "kwiat",
+      "partOfSpeech": "noun",
+      "sense": "flower",
+      "meaning": {
+        "en": "flower",
+        "ru": "цветок"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "masculine inanimate"
+        },
+        {
+          "label": "genitive singular",
+          "value": "kwiatu"
+        },
+        {
+          "label": "nominative plural",
+          "value": "kwiaty"
+        }
+      ],
+      "example": {
+        "pl": "Ten kwiat pięknie pachnie.",
+        "en": "This flower smells lovely.",
+        "ru": "Этот цветок прекрасно пахнет."
+      },
+      "acceptedAnswers": [
+        "kwiat"
+      ],
+      "topic": "nature",
+      "illustrationBrief": "One pink flower with layered petals, stem and two green leaves in close view. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "liść",
+        "drzewo",
+        "owoc"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 330,
+      "lemma": "trawa",
+      "partOfSpeech": "noun",
+      "sense": "grass",
+      "meaning": {
+        "en": "grass",
+        "ru": "трава"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "feminine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "trawy"
+        },
+        {
+          "label": "nominative plural",
+          "value": "trawy"
+        }
+      ],
+      "example": {
+        "pl": "Po deszczu trawa jest mokra.",
+        "en": "The grass is wet after the rain.",
+        "ru": "После дождя трава мокрая."
+      },
+      "acceptedAnswers": [
+        "trawa"
+      ],
+      "topic": "nature",
+      "illustrationBrief": "Fresh green grass blades with water droplets in a close view of a lawn. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "mech",
+        "liść",
+        "kwiat"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": [],
+      "usageNote": {
+        "en": "Usually singular for grass as ground cover; trawy can name kinds of grass.",
+        "ru": "Для травяного покрова обычно единственное число; trawy может обозначать виды трав."
+      }
+    },
+    {
+      "selectionNumber": 331,
+      "lemma": "zwierzę",
+      "partOfSpeech": "noun",
+      "sense": "animal",
+      "meaning": {
+        "en": "animal",
+        "ru": "животное"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "neuter"
+        },
+        {
+          "label": "genitive singular",
+          "value": "zwierzęcia"
+        },
+        {
+          "label": "nominative plural",
+          "value": "zwierzęta"
+        }
+      ],
+      "example": {
+        "pl": "To zwierzę żyje w lesie.",
+        "en": "This animal lives in the forest.",
+        "ru": "Это животное живёт в лесу."
+      },
+      "acceptedAnswers": [
+        "zwierzę"
+      ],
+      "topic": "nature",
+      "illustrationBrief": "A deer beside a rabbit in a forest clearing with both whole bodies visible. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "roślina",
+        "kamień",
+        "grzyb"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 332,
+      "lemma": "pies",
+      "partOfSpeech": "noun",
+      "sense": "dog",
+      "meaning": {
+        "en": "dog",
+        "ru": "собака"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "masculine animate"
+        },
+        {
+          "label": "genitive singular",
+          "value": "psa"
+        },
+        {
+          "label": "nominative plural",
+          "value": "psy"
+        }
+      ],
+      "example": {
+        "pl": "Nasz pies śpi przy drzwiach.",
+        "en": "Our dog is sleeping by the door.",
+        "ru": "Наша собака спит у двери."
+      },
+      "acceptedAnswers": [
+        "pies"
+      ],
+      "topic": "nature",
+      "illustrationBrief": "A brown pet dog with floppy ears sleeping on a round mat by a doorway. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "kot",
+        "koń",
+        "lis"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 333,
+      "lemma": "kot",
+      "partOfSpeech": "noun",
+      "sense": "cat",
+      "meaning": {
+        "en": "cat",
+        "ru": "кот; кошка"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "masculine animate"
+        },
+        {
+          "label": "genitive singular",
+          "value": "kota"
+        },
+        {
+          "label": "nominative plural",
+          "value": "koty"
+        }
+      ],
+      "example": {
+        "pl": "Kot siedzi na parapecie.",
+        "en": "The cat is sitting on the windowsill.",
+        "ru": "Кошка сидит на подоконнике."
+      },
+      "acceptedAnswers": [
+        "kot"
+      ],
+      "topic": "nature",
+      "illustrationBrief": "A striped domestic cat on a sunny windowsill with tail curled around its paws. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "pies",
+        "królik",
+        "tygrys"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 334,
+      "lemma": "ptak",
+      "partOfSpeech": "noun",
+      "sense": "bird",
+      "meaning": {
+        "en": "bird",
+        "ru": "птица"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "masculine animate"
+        },
+        {
+          "label": "genitive singular",
+          "value": "ptaka"
+        },
+        {
+          "label": "nominative plural",
+          "value": "ptaki"
+        }
+      ],
+      "example": {
+        "pl": "Mały ptak usiadł na gałęzi.",
+        "en": "A small bird landed on a branch.",
+        "ru": "Маленькая птица села на ветку."
+      },
+      "acceptedAnswers": [
+        "ptak"
+      ],
+      "topic": "nature",
+      "illustrationBrief": "A small feathered bird perched on a branch, beak and wings clearly visible. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "motyl",
+        "nietoperz",
+        "ryba"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 335,
+      "lemma": "koń",
+      "partOfSpeech": "noun",
+      "sense": "horse",
+      "meaning": {
+        "en": "horse",
+        "ru": "лошадь"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "masculine animate"
+        },
+        {
+          "label": "genitive singular",
+          "value": "konia"
+        },
+        {
+          "label": "nominative plural",
+          "value": "konie"
+        }
+      ],
+      "example": {
+        "pl": "Koń spokojnie je trawę.",
+        "en": "The horse is calmly eating grass.",
+        "ru": "Лошадь спокойно ест траву."
+      },
+      "acceptedAnswers": [
+        "koń"
+      ],
+      "topic": "nature",
+      "illustrationBrief": "A chestnut horse grazing in a fenced pasture with mane and long legs fully visible. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "osioł",
+        "krowa",
+        "pies"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 336,
+      "lemma": "ogród",
+      "partOfSpeech": "noun",
+      "sense": "garden",
+      "meaning": {
+        "en": "garden",
+        "ru": "сад"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "masculine inanimate"
+        },
+        {
+          "label": "genitive singular",
+          "value": "ogrodu"
+        },
+        {
+          "label": "nominative plural",
+          "value": "ogrody"
+        }
+      ],
+      "example": {
+        "pl": "W naszym ogrodzie rosną róże.",
+        "en": "Roses grow in our garden.",
+        "ru": "В нашем саду растут розы."
+      },
+      "acceptedAnswers": [
+        "ogród"
+      ],
+      "topic": "nature",
+      "illustrationBrief": "An enclosed garden behind a house with rose beds, a path and watering can. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "las",
+        "park",
+        "pole"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 337,
+      "lemma": "głowa",
+      "partOfSpeech": "noun",
+      "sense": "head",
+      "meaning": {
+        "en": "head",
+        "ru": "голова"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "feminine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "głowy"
+        },
+        {
+          "label": "nominative plural",
+          "value": "głowy"
+        }
+      ],
+      "example": {
+        "pl": "Załóż kask na głowę.",
+        "en": "Put a helmet on your head.",
+        "ru": "Надень шлем на голову."
+      },
+      "acceptedAnswers": [
+        "głowa"
+      ],
+      "topic": "body-health",
+      "illustrationBrief": "A person lifting a bicycle helmet onto their head, framing the whole head and neck. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "szyja",
+        "ramię",
+        "kolano"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 338,
+      "lemma": "twarz",
+      "partOfSpeech": "noun",
+      "sense": "face",
+      "meaning": {
+        "en": "face",
+        "ru": "лицо"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "feminine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "twarzy"
+        },
+        {
+          "label": "nominative plural",
+          "value": "twarze"
+        }
+      ],
+      "example": {
+        "pl": "Umyj twarz zimną wodą.",
+        "en": "Wash your face with cold water.",
+        "ru": "Умой лицо холодной водой."
+      },
+      "acceptedAnswers": [
+        "twarz"
+      ],
+      "topic": "body-health",
+      "illustrationBrief": "A frontal human face gently splashed with water over a bathroom sink. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "włosy",
+        "szyja",
+        "plecy"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 339,
+      "lemma": "oko",
+      "partOfSpeech": "noun",
+      "sense": "eye",
+      "meaning": {
+        "en": "eye",
+        "ru": "глаз"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "neuter"
+        },
+        {
+          "label": "genitive singular",
+          "value": "oka"
+        },
+        {
+          "label": "nominative plural",
+          "value": "oczy"
+        }
+      ],
+      "example": {
+        "pl": "Coś mi wpadło do oka.",
+        "en": "Something got into my eye.",
+        "ru": "Мне что-то попало в глаз."
+      },
+      "acceptedAnswers": [
+        "oko"
+      ],
+      "topic": "body-health",
+      "illustrationBrief": "One human eye with brown iris, white sclera and eyelashes in close view. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "ucho",
+        "nos",
+        "usta"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": [],
+      "usageNote": {
+        "en": "For the body part the plural is oczy; oka belongs to other senses, such as mesh openings.",
+        "ru": "Для части тела множественное число — oczy; oka используется в других значениях, например для ячеек сетки."
+      }
+    },
+    {
+      "selectionNumber": 340,
+      "lemma": "ucho",
+      "partOfSpeech": "noun",
+      "sense": "ear",
+      "meaning": {
+        "en": "ear",
+        "ru": "ухо"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "neuter"
+        },
+        {
+          "label": "genitive singular",
+          "value": "ucha"
+        },
+        {
+          "label": "nominative plural",
+          "value": "uszy"
+        }
+      ],
+      "example": {
+        "pl": "Szepnęła mi coś do ucha.",
+        "en": "She whispered something in my ear.",
+        "ru": "Она что-то прошептала мне на ухо."
+      },
+      "acceptedAnswers": [
+        "ucho"
+      ],
+      "topic": "body-health",
+      "illustrationBrief": "A human ear in close side view with outer ear contours clearly visible. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "oko",
+        "nos",
+        "ząb"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": [],
+      "usageNote": {
+        "en": "For the body part the plural is uszy.",
+        "ru": "Для части тела множественное число — uszy."
+      }
+    },
+    {
+      "selectionNumber": 341,
+      "lemma": "nos",
+      "partOfSpeech": "noun",
+      "sense": "nose",
+      "meaning": {
+        "en": "nose",
+        "ru": "нос"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "masculine inanimate"
+        },
+        {
+          "label": "genitive singular",
+          "value": "nosa"
+        },
+        {
+          "label": "nominative plural",
+          "value": "nosy"
+        }
+      ],
+      "example": {
+        "pl": "Mam zimny nos.",
+        "en": "My nose is cold.",
+        "ru": "У меня холодный нос."
+      },
+      "acceptedAnswers": [
+        "nos"
+      ],
+      "topic": "body-health",
+      "illustrationBrief": "Close side view of a person's nose, rosy from cold, against a winter background. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "ucho",
+        "usta",
+        "broda"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 342,
+      "lemma": "usta",
+      "partOfSpeech": "noun",
+      "sense": "mouth",
+      "meaning": {
+        "en": "mouth",
+        "ru": "рот"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "non-masculine-personal plural"
+        },
+        {
+          "label": "genitive singular",
+          "value": "—"
+        },
+        {
+          "label": "nominative plural",
+          "value": "usta"
+        },
+        {
+          "label": "genitive plural",
+          "value": "ust"
+        }
+      ],
+      "example": {
+        "pl": "Otwórz usta, proszę.",
+        "en": "Open your mouth, please.",
+        "ru": "Открой рот, пожалуйста."
+      },
+      "acceptedAnswers": [
+        "usta"
+      ],
+      "topic": "body-health",
+      "illustrationBrief": "A gently open human mouth in close view showing lips and a few teeth. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "nos",
+        "oko",
+        "ucho"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": [],
+      "usageNote": {
+        "en": "Plural-only; genitive plural ust. Here the mouth as a whole; the word can also refer to lips.",
+        "ru": "Только множественное число; родительный множественного ust. Здесь рот в целом; слово также может обозначать губы."
+      }
+    },
+    {
+      "selectionNumber": 343,
+      "lemma": "ząb",
+      "partOfSpeech": "noun",
+      "sense": "tooth",
+      "meaning": {
+        "en": "tooth",
+        "ru": "зуб"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "masculine inanimate"
+        },
+        {
+          "label": "genitive singular",
+          "value": "zęba"
+        },
+        {
+          "label": "nominative plural",
+          "value": "zęby"
+        }
+      ],
+      "example": {
+        "pl": "Boli mnie jeden ząb.",
+        "en": "One of my teeth hurts.",
+        "ru": "У меня болит один зуб."
+      },
+      "acceptedAnswers": [
+        "ząb"
+      ],
+      "topic": "body-health",
+      "illustrationBrief": "A single human molar with crown and roots against a plain background. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "język",
+        "kość",
+        "paznokieć"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 344,
+      "lemma": "włos",
+      "partOfSpeech": "noun",
+      "sense": "single-hair",
+      "meaning": {
+        "en": "a hair; strand of hair",
+        "ru": "волос; волосок"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "masculine inanimate"
+        },
+        {
+          "label": "genitive singular",
+          "value": "włosa"
+        },
+        {
+          "label": "nominative plural",
+          "value": "włosy"
+        },
+        {
+          "label": "genitive plural",
+          "value": "włosów"
+        }
+      ],
+      "example": {
+        "pl": "Na swetrze leży długi włos.",
+        "en": "There is a long hair on the sweater.",
+        "ru": "На свитере лежит длинный волос."
+      },
+      "acceptedAnswers": [
+        "włos"
+      ],
+      "topic": "body-health",
+      "illustrationBrief": "One long curved strand of hair visible on the contrasting fabric of a pale sweater. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "nitka",
+        "igła",
+        "pióro"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": [],
+      "usageNote": {
+        "en": "One individual hair. Hair collectively, especially on the head, is normally plural włosy; genitive plural włosów.",
+        "ru": "Один отдельный волос. Волосы в совокупности, особенно на голове, обычно обозначаются множественным włosy; родительный множественного włosów."
+      }
+    },
+    {
+      "selectionNumber": 345,
+      "lemma": "ręka",
+      "partOfSpeech": "noun",
+      "sense": "arm",
+      "meaning": {
+        "en": "arm",
+        "ru": "рука"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "feminine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "ręki"
+        },
+        {
+          "label": "nominative plural",
+          "value": "ręce"
+        }
+      ],
+      "example": {
+        "pl": "Podnieś prawą rękę.",
+        "en": "Raise your right arm.",
+        "ru": "Подними правую руку."
+      },
+      "acceptedAnswers": [
+        "ręka"
+      ],
+      "topic": "body-health",
+      "illustrationBrief": "A person raising one whole arm from shoulder to fingertips, arm highlighted in warm color. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "noga",
+        "szyja",
+        "plecy"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": [],
+      "usageNote": {
+        "en": "Here the arm as a whole. Ręka can also mean hand; dłoń specifically denotes the hand or palm.",
+        "ru": "Здесь рука в целом. Ręka также может обозначать кисть; dłoń уточняет кисть или ладонь."
+      }
+    },
+    {
+      "selectionNumber": 346,
+      "lemma": "dłoń",
+      "partOfSpeech": "noun",
+      "sense": "hand",
+      "meaning": {
+        "en": "hand (palm and fingers)",
+        "ru": "кисть руки; ладонь"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "feminine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "dłoni"
+        },
+        {
+          "label": "nominative plural",
+          "value": "dłonie"
+        }
+      ],
+      "example": {
+        "pl": "Połóż monetę na otwartej dłoni.",
+        "en": "Put the coin on your open hand.",
+        "ru": "Положи монету на открытую ладонь."
+      },
+      "acceptedAnswers": [
+        "dłoń"
+      ],
+      "topic": "body-health",
+      "illustrationBrief": "An open hand seen from the palm side with a plain coin resting in its center. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "stopa",
+        "łokieć",
+        "kolano"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": [],
+      "usageNote": {
+        "en": "Refers to the hand or palm, not the whole arm.",
+        "ru": "Обозначает кисть или ладонь, а не всю руку."
+      }
+    },
+    {
+      "selectionNumber": 347,
+      "lemma": "palec",
+      "partOfSpeech": "noun",
+      "sense": "finger",
+      "meaning": {
+        "en": "finger",
+        "ru": "палец руки"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "masculine inanimate"
+        },
+        {
+          "label": "genitive singular",
+          "value": "palca"
+        },
+        {
+          "label": "nominative plural",
+          "value": "palce"
+        }
+      ],
+      "example": {
+        "pl": "Skaleczyłem palec podczas krojenia chleba.",
+        "en": "I cut my finger while slicing bread.",
+        "ru": "Я порезал палец, когда нарезал хлеб."
+      },
+      "acceptedAnswers": [
+        "palec"
+      ],
+      "topic": "body-health",
+      "illustrationBrief": "A hand with an index finger extended and a small clean plaster around it. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "łokieć",
+        "nadgarstek",
+        "paznokieć"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": [],
+      "usageNote": {
+        "en": "Here a finger; a toe is palec u nogi.",
+        "ru": "Здесь палец руки; палец ноги — palec u nogi."
+      }
+    },
+    {
+      "selectionNumber": 348,
+      "lemma": "noga",
+      "partOfSpeech": "noun",
+      "sense": "leg",
+      "meaning": {
+        "en": "leg",
+        "ru": "нога"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "feminine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "nogi"
+        },
+        {
+          "label": "nominative plural",
+          "value": "nogi"
+        }
+      ],
+      "example": {
+        "pl": "Po biegu boli mnie lewa noga.",
+        "en": "My left leg hurts after the run.",
+        "ru": "После пробежки у меня болит левая нога."
+      },
+      "acceptedAnswers": [
+        "noga"
+      ],
+      "topic": "body-health",
+      "illustrationBrief": "A runner on a bench holding an extended leg, whole leg visible. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "ręka",
+        "plecy",
+        "szyja"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 349,
+      "lemma": "stopa",
+      "partOfSpeech": "noun",
+      "sense": "foot",
+      "meaning": {
+        "en": "foot",
+        "ru": "ступня; стопа"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "feminine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "stopy"
+        },
+        {
+          "label": "nominative plural",
+          "value": "stopy"
+        }
+      ],
+      "example": {
+        "pl": "Mam piasek na stopie.",
+        "en": "I have sand on my foot.",
+        "ru": "У меня песок на ступне."
+      },
+      "acceptedAnswers": [
+        "stopa"
+      ],
+      "topic": "body-health",
+      "illustrationBrief": "A bare human foot on sand, toes, arch and heel clearly visible. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "dłoń",
+        "kolano",
+        "łokieć"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 350,
+      "lemma": "serce",
+      "partOfSpeech": "noun",
+      "sense": "heart-organ",
+      "meaning": {
+        "en": "heart",
+        "ru": "сердце"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "neuter"
+        },
+        {
+          "label": "genitive singular",
+          "value": "serca"
+        },
+        {
+          "label": "nominative plural",
+          "value": "serca"
+        }
+      ],
+      "example": {
+        "pl": "Po biegu serce bije mi szybko.",
+        "en": "My heart beats fast after a run.",
+        "ru": "После пробежки у меня быстро бьётся сердце."
+      },
+      "acceptedAnswers": [
+        "serce"
+      ],
+      "topic": "body-health",
+      "illustrationBrief": "A simple anatomical heart in warm red inside a translucent upper torso without labels. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "płuco",
+        "żołądek",
+        "mózg"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 351,
+      "lemma": "plecy",
+      "partOfSpeech": "noun",
+      "sense": "back-body",
+      "meaning": {
+        "en": "back (body part)",
+        "ru": "спина"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "non-masculine-personal plural"
+        },
+        {
+          "label": "genitive singular",
+          "value": "—"
+        },
+        {
+          "label": "nominative plural",
+          "value": "plecy"
+        },
+        {
+          "label": "genitive plural",
+          "value": "pleców"
+        }
+      ],
+      "example": {
+        "pl": "Po pracy bolą mnie plecy.",
+        "en": "My back hurts after work.",
+        "ru": "После работы у меня болит спина."
+      },
+      "acceptedAnswers": [
+        "plecy"
+      ],
+      "topic": "body-health",
+      "illustrationBrief": "Rear view of a seated adult stretching their back, shoulders to waist visible. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "brzuch",
+        "klatka piersiowa",
+        "twarz"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": [],
+      "usageNote": {
+        "en": "Plural-only; genitive plural pleców. Uses plural agreement in Polish.",
+        "ru": "Только множественное число; родительный множественного pleców. В польском требует согласования во множественном числе."
+      }
+    },
+    {
+      "selectionNumber": 352,
+      "lemma": "brzuch",
+      "partOfSpeech": "noun",
+      "sense": "belly",
+      "meaning": {
+        "en": "belly; abdomen",
+        "ru": "живот"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "masculine inanimate"
+        },
+        {
+          "label": "genitive singular",
+          "value": "brzucha"
+        },
+        {
+          "label": "nominative plural",
+          "value": "brzuchy"
+        }
+      ],
+      "example": {
+        "pl": "Po obiedzie boli mnie brzuch.",
+        "en": "My belly hurts after lunch.",
+        "ru": "После обеда у меня болит живот."
+      },
+      "acceptedAnswers": [
+        "brzuch"
+      ],
+      "topic": "body-health",
+      "illustrationBrief": "A person resting a hand on the front of their abdomen, framed from chest to hips. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "plecy",
+        "szyja",
+        "głowa"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 353,
+      "lemma": "ciało",
+      "partOfSpeech": "noun",
+      "sense": "body",
+      "meaning": {
+        "en": "body",
+        "ru": "тело"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "neuter"
+        },
+        {
+          "label": "genitive singular",
+          "value": "ciała"
+        },
+        {
+          "label": "nominative plural",
+          "value": "ciała"
+        }
+      ],
+      "example": {
+        "pl": "Po pływaniu całe ciało jest zmęczone.",
+        "en": "The whole body is tired after swimming.",
+        "ru": "После плавания всё тело устало."
+      },
+      "acceptedAnswers": [
+        "ciało"
+      ],
+      "topic": "body-health",
+      "illustrationBrief": "A full human figure stretching beside a swimming pool, head, torso and limbs all visible. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "ubranie",
+        "twarz",
+        "skóra"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 354,
+      "lemma": "zdrowie",
+      "partOfSpeech": "noun",
+      "sense": "health",
+      "meaning": {
+        "en": "health",
+        "ru": "здоровье"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "neuter"
+        },
+        {
+          "label": "genitive singular",
+          "value": "zdrowia"
+        },
+        {
+          "label": "nominative plural",
+          "value": "—"
+        }
+      ],
+      "example": {
+        "pl": "Sen jest ważny dla zdrowia.",
+        "en": "Sleep is important for health.",
+        "ru": "Сон важен для здоровья."
+      },
+      "acceptedAnswers": [
+        "zdrowie"
+      ],
+      "topic": "body-health",
+      "illustrationBrief": "A well-rested adult walking outdoors beside a small arrangement of fruit, water and a pillow. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "choroba",
+        "ból",
+        "zmęczenie"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": [],
+      "usageNote": {
+        "en": "Mass noun in this sense; no ordinary plural.",
+        "ru": "В этом значении неисчисляемое существительное; обычного множественного числа нет."
+      }
+    },
+    {
+      "selectionNumber": 355,
+      "lemma": "ból",
+      "partOfSpeech": "noun",
+      "sense": "pain",
+      "meaning": {
+        "en": "pain",
+        "ru": "боль"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "masculine inanimate"
+        },
+        {
+          "label": "genitive singular",
+          "value": "bólu"
+        },
+        {
+          "label": "nominative plural",
+          "value": "bóle"
+        }
+      ],
+      "example": {
+        "pl": "Ból kolana nie pozwala mi biegać.",
+        "en": "Knee pain prevents me from running.",
+        "ru": "Боль в колене не даёт мне бегать."
+      },
+      "acceptedAnswers": [
+        "ból"
+      ],
+      "topic": "body-health",
+      "illustrationBrief": "A person on a park bench grimacing and holding one knee with a subtle red glow. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "radość",
+        "głód",
+        "sen"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 356,
+      "lemma": "choroba",
+      "partOfSpeech": "noun",
+      "sense": "illness",
+      "meaning": {
+        "en": "illness; disease",
+        "ru": "болезнь"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "feminine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "choroby"
+        },
+        {
+          "label": "nominative plural",
+          "value": "choroby"
+        }
+      ],
+      "example": {
+        "pl": "Z powodu choroby zostałem w domu.",
+        "en": "I stayed home because of illness.",
+        "ru": "Из-за болезни я остался дома."
+      },
+      "acceptedAnswers": [
+        "choroba"
+      ],
+      "topic": "body-health",
+      "illustrationBrief": "An unwell adult resting in bed with tissues and a glass of water nearby. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "zdrowie",
+        "odpoczynek",
+        "wypadek"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 357,
+      "lemma": "lekarz",
+      "partOfSpeech": "noun",
+      "sense": "doctor",
+      "meaning": {
+        "en": "doctor; physician",
+        "ru": "врач"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "masculine personal"
+        },
+        {
+          "label": "genitive singular",
+          "value": "lekarza"
+        },
+        {
+          "label": "nominative plural",
+          "value": "lekarze"
+        }
+      ],
+      "example": {
+        "pl": "Lekarz zbadał moje gardło.",
+        "en": "The doctor examined my throat.",
+        "ru": "Врач осмотрел моё горло."
+      },
+      "acceptedAnswers": [
+        "lekarz"
+      ],
+      "topic": "body-health",
+      "illustrationBrief": "A doctor with a stethoscope examining a seated adult's throat in a clinic. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "pielęgniarz",
+        "aptekarz",
+        "nauczyciel"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 358,
+      "lemma": "szpital",
+      "partOfSpeech": "noun",
+      "sense": "hospital",
+      "meaning": {
+        "en": "hospital",
+        "ru": "больница"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "masculine inanimate"
+        },
+        {
+          "label": "genitive singular",
+          "value": "szpitala"
+        },
+        {
+          "label": "nominative plural",
+          "value": "szpitale"
+        }
+      ],
+      "example": {
+        "pl": "Tata leży w szpitalu.",
+        "en": "Dad is in hospital.",
+        "ru": "Папа лежит в больнице."
+      },
+      "acceptedAnswers": [
+        "szpital"
+      ],
+      "topic": "body-health",
+      "illustrationBrief": "A hospital ward with two beds, plain medical monitors and a nurse beside a patient. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "apteka",
+        "szkoła",
+        "hotel"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 359,
+      "lemma": "apteka",
+      "partOfSpeech": "noun",
+      "sense": "pharmacy",
+      "meaning": {
+        "en": "pharmacy",
+        "ru": "аптека"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "feminine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "apteki"
+        },
+        {
+          "label": "nominative plural",
+          "value": "apteki"
+        }
+      ],
+      "example": {
+        "pl": "Kup ten lek w aptece.",
+        "en": "Buy this medicine at the pharmacy.",
+        "ru": "Купи это лекарство в аптеке."
+      },
+      "acceptedAnswers": [
+        "apteka"
+      ],
+      "topic": "body-health",
+      "illustrationBrief": "A pharmacy counter, pharmacist and neat shelves of plain medicine boxes and bottles. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "szpital",
+        "piekarnia",
+        "biblioteka"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 360,
+      "lemma": "lek",
+      "partOfSpeech": "noun",
+      "sense": "medicine",
+      "meaning": {
+        "en": "medicine; medication",
+        "ru": "лекарство"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "masculine inanimate"
+        },
+        {
+          "label": "genitive singular",
+          "value": "leku"
+        },
+        {
+          "label": "nominative plural",
+          "value": "leki"
+        }
+      ],
+      "example": {
+        "pl": "Ten lek trzeba brać po posiłku.",
+        "en": "This medicine must be taken after a meal.",
+        "ru": "Это лекарство нужно принимать после еды."
+      },
+      "acceptedAnswers": [
+        "lek"
+      ],
+      "topic": "body-health",
+      "illustrationBrief": "A plain blister pack of tablets beside an unmarked medicine bottle and a glass of water. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "kosmetyk",
+        "jedzenie",
+        "zabawka"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 361,
+      "lemma": "pomoc",
+      "partOfSpeech": "noun",
+      "sense": "assistance",
+      "meaning": {
+        "en": "help; assistance",
+        "ru": "помощь"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "feminine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "pomocy"
+        },
+        {
+          "label": "nominative plural",
+          "value": "—"
+        }
+      ],
+      "example": {
+        "pl": "Dziękuję za pomoc przy przeprowadzce.",
+        "en": "Thank you for helping with the move.",
+        "ru": "Спасибо за помощь с переездом."
+      },
+      "acceptedAnswers": [
+        "pomoc"
+      ],
+      "topic": "body-health",
+      "illustrationBrief": "Two adults together carrying one large cardboard box through a doorway. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "rada",
+        "przeszkoda",
+        "problem"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": [],
+      "usageNote": {
+        "en": "Here assistance, normally singular. Pomoce means aids or teaching materials in a different sense.",
+        "ru": "Здесь помощь, обычно единственное число. Pomoce означает вспомогательные средства или учебные пособия в другом значении."
+      }
+    },
+    {
+      "selectionNumber": 362,
+      "lemma": "ubranie",
+      "partOfSpeech": "noun",
+      "sense": "clothing",
+      "meaning": {
+        "en": "clothing; outfit",
+        "ru": "одежда"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "neuter"
+        },
+        {
+          "label": "genitive singular",
+          "value": "ubrania"
+        },
+        {
+          "label": "nominative plural",
+          "value": "ubrania"
+        }
+      ],
+      "example": {
+        "pl": "Przygotowałam czyste ubranie na jutro.",
+        "en": "I have prepared clean clothes for tomorrow.",
+        "ru": "Я приготовила чистую одежду на завтра."
+      },
+      "acceptedAnswers": [
+        "ubranie"
+      ],
+      "topic": "clothes",
+      "illustrationBrief": "A coordinated shirt, trousers and jacket laid out neatly on a bed. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "pościel",
+        "ręcznik",
+        "bagaż"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 363,
+      "lemma": "koszula",
+      "partOfSpeech": "noun",
+      "sense": "shirt",
+      "meaning": {
+        "en": "shirt",
+        "ru": "рубашка"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "feminine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "koszuli"
+        },
+        {
+          "label": "nominative plural",
+          "value": "koszule"
+        }
+      ],
+      "example": {
+        "pl": "Na spotkanie założę białą koszulę.",
+        "en": "I will wear a white shirt to the meeting.",
+        "ru": "На встречу я надену белую рубашку."
+      },
+      "acceptedAnswers": [
+        "koszula"
+      ],
+      "topic": "clothes",
+      "illustrationBrief": "A white long-sleeved button-up shirt with collar hanging on a wooden hanger. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "sweter",
+        "kurtka",
+        "koszulka"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 364,
+      "lemma": "spodnie",
+      "partOfSpeech": "noun",
+      "sense": "trousers",
+      "meaning": {
+        "en": "trousers; pants",
+        "ru": "брюки"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "non-masculine-personal plural"
+        },
+        {
+          "label": "genitive singular",
+          "value": "—"
+        },
+        {
+          "label": "nominative plural",
+          "value": "spodnie"
+        },
+        {
+          "label": "genitive plural",
+          "value": "spodni"
+        }
+      ],
+      "example": {
+        "pl": "Te spodnie są za długie.",
+        "en": "These trousers are too long.",
+        "ru": "Эти брюки слишком длинные."
+      },
+      "acceptedAnswers": [
+        "spodnie"
+      ],
+      "topic": "clothes",
+      "illustrationBrief": "Full-length navy trousers hanging straight from a clip hanger. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "spódnica",
+        "sukienka",
+        "koszula"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": [],
+      "usageNote": {
+        "en": "Plural-only; genitive plural spodni. One pair is jedna para spodni.",
+        "ru": "Только множественное число; родительный множественного spodni. Одна пара — jedna para spodni."
+      }
+    },
+    {
+      "selectionNumber": 365,
+      "lemma": "sukienka",
+      "partOfSpeech": "noun",
+      "sense": "dress",
+      "meaning": {
+        "en": "dress",
+        "ru": "платье"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "feminine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "sukienki"
+        },
+        {
+          "label": "nominative plural",
+          "value": "sukienki"
+        }
+      ],
+      "example": {
+        "pl": "Kupiłam lekką sukienkę na lato.",
+        "en": "I bought a light dress for summer.",
+        "ru": "Я купила лёгкое платье на лето."
+      },
+      "acceptedAnswers": [
+        "sukienka"
+      ],
+      "topic": "clothes",
+      "illustrationBrief": "A light yellow sleeveless dress with fitted bodice and flowing skirt on a hanger. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "spódnica",
+        "koszula",
+        "płaszcz"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 366,
+      "lemma": "but",
+      "partOfSpeech": "noun",
+      "sense": "shoe",
+      "meaning": {
+        "en": "shoe",
+        "ru": "ботинок; туфля"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "masculine inanimate"
+        },
+        {
+          "label": "genitive singular",
+          "value": "buta"
+        },
+        {
+          "label": "nominative plural",
+          "value": "buty"
+        }
+      ],
+      "example": {
+        "pl": "W prawym bucie jest kamyk.",
+        "en": "There is a small stone in my right shoe.",
+        "ru": "В правом ботинке камешек."
+      },
+      "acceptedAnswers": [
+        "but"
+      ],
+      "topic": "clothes",
+      "illustrationBrief": "A single brown lace-up shoe viewed from the side with sole and laces visible. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "skarpetka",
+        "rękawiczka",
+        "czapka"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 367,
+      "lemma": "kurtka",
+      "partOfSpeech": "noun",
+      "sense": "jacket",
+      "meaning": {
+        "en": "jacket",
+        "ru": "куртка"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "feminine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "kurtki"
+        },
+        {
+          "label": "nominative plural",
+          "value": "kurtki"
+        }
+      ],
+      "example": {
+        "pl": "Weź kurtkę, bo wieczorem będzie chłodno.",
+        "en": "Take a jacket because it will be cool this evening.",
+        "ru": "Возьми куртку, потому что вечером будет прохладно."
+      },
+      "acceptedAnswers": [
+        "kurtka"
+      ],
+      "topic": "clothes",
+      "illustrationBrief": "A short padded green jacket with zipper and two pockets on a hanger. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "sweter",
+        "koszula",
+        "sukienka"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 368,
+      "lemma": "czapka",
+      "partOfSpeech": "noun",
+      "sense": "cap",
+      "meaning": {
+        "en": "cap; hat (soft headwear)",
+        "ru": "шапка; кепка"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "feminine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "czapki"
+        },
+        {
+          "label": "nominative plural",
+          "value": "czapki"
+        }
+      ],
+      "example": {
+        "pl": "Załóż czapkę, bo jest zimno.",
+        "en": "Put on a hat because it is cold.",
+        "ru": "Надень шапку, потому что холодно."
+      },
+      "acceptedAnswers": [
+        "czapka"
+      ],
+      "topic": "clothes",
+      "illustrationBrief": "A soft knitted blue winter cap with a turned-up brim and small pompom. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "kapelusz",
+        "szalik",
+        "rękawiczka"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": [],
+      "usageNote": {
+        "en": "Soft headwear, including knitted winter hats and caps; a brimmed hat is normally kapelusz.",
+        "ru": "Мягкий головной убор, в том числе вязаная шапка или кепка; шляпа с полями обычно называется kapelusz."
+      }
+    },
+    {
+      "selectionNumber": 369,
+      "lemma": "sweter",
+      "partOfSpeech": "noun",
+      "sense": "sweater",
+      "meaning": {
+        "en": "sweater; jumper",
+        "ru": "свитер"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "masculine inanimate"
+        },
+        {
+          "label": "genitive singular",
+          "value": "swetra"
+        },
+        {
+          "label": "nominative plural",
+          "value": "swetry"
+        }
+      ],
+      "example": {
+        "pl": "Babcia zrobiła mi ciepły sweter.",
+        "en": "Grandmother knitted me a warm sweater.",
+        "ru": "Бабушка связала мне тёплый свитер."
+      },
+      "acceptedAnswers": [
+        "sweter"
+      ],
+      "topic": "clothes",
+      "illustrationBrief": "A thick knitted rust-colored pullover with long sleeves and a round neck. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "koszula",
+        "kurtka",
+        "płaszcz"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 370,
+      "lemma": "torba",
+      "partOfSpeech": "noun",
+      "sense": "bag",
+      "meaning": {
+        "en": "bag",
+        "ru": "сумка"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "feminine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "torby"
+        },
+        {
+          "label": "nominative plural",
+          "value": "torby"
+        }
+      ],
+      "example": {
+        "pl": "Włożyłem zakupy do torby.",
+        "en": "I put the shopping in the bag.",
+        "ru": "Я положил покупки в сумку."
+      },
+      "acceptedAnswers": [
+        "torba"
+      ],
+      "topic": "clothes",
+      "illustrationBrief": "A cloth shopping bag with two handles, bread and carrots peeking out. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "koszyk",
+        "portfel",
+        "pudełko"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 371,
+      "lemma": "czas",
+      "partOfSpeech": "noun",
+      "sense": "time",
+      "meaning": {
+        "en": "time",
+        "ru": "время"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "masculine inanimate"
+        },
+        {
+          "label": "genitive singular",
+          "value": "czasu"
+        },
+        {
+          "label": "nominative plural",
+          "value": "czasy"
+        }
+      ],
+      "example": {
+        "pl": "Nie mam dziś czasu na spacer.",
+        "en": "I do not have time for a walk today.",
+        "ru": "У меня сегодня нет времени на прогулку."
+      },
+      "acceptedAnswers": [
+        "czas"
+      ],
+      "topic": "time",
+      "illustrationBrief": "An hourglass with sand flowing beside a person preparing to leave. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "miejsce",
+        "odległość",
+        "prędkość"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": [],
+      "usageNote": {
+        "en": "Usually singular for available time or duration; czasy commonly refers to times or eras.",
+        "ru": "Для свободного времени или длительности обычно единственное число; czasy часто обозначает времена или эпохи."
+      }
+    },
+    {
+      "selectionNumber": 372,
+      "lemma": "dzień",
+      "partOfSpeech": "noun",
+      "sense": "day",
+      "meaning": {
+        "en": "day",
+        "ru": "день"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "masculine inanimate"
+        },
+        {
+          "label": "genitive singular",
+          "value": "dnia"
+        },
+        {
+          "label": "nominative plural",
+          "value": "dni"
+        }
+      ],
+      "example": {
+        "pl": "Cały dzień pracuję w ogrodzie.",
+        "en": "I am working in the garden all day.",
+        "ru": "Я весь день работаю в саду."
+      },
+      "acceptedAnswers": [
+        "dzień"
+      ],
+      "topic": "time",
+      "illustrationBrief": "A garden in full daylight with a sun arc suggested across the sky from morning to evening. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "noc",
+        "tydzień",
+        "miesiąc"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 373,
+      "lemma": "noc",
+      "partOfSpeech": "noun",
+      "sense": "night",
+      "meaning": {
+        "en": "night",
+        "ru": "ночь"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "feminine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "nocy"
+        },
+        {
+          "label": "nominative plural",
+          "value": "noce"
+        }
+      ],
+      "example": {
+        "pl": "W nocy padał deszcz.",
+        "en": "It rained during the night.",
+        "ru": "Ночью шёл дождь."
+      },
+      "acceptedAnswers": [
+        "noc"
+      ],
+      "topic": "time",
+      "illustrationBrief": "A sleeping town under a dark starry sky, bright moon and a few warmly lit windows. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "dzień",
+        "rano",
+        "południe"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 374,
+      "lemma": "wieczór",
+      "partOfSpeech": "noun",
+      "sense": "evening",
+      "meaning": {
+        "en": "evening",
+        "ru": "вечер"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "masculine inanimate"
+        },
+        {
+          "label": "genitive singular",
+          "value": "wieczoru"
+        },
+        {
+          "label": "nominative plural",
+          "value": "wieczory"
+        }
+      ],
+      "example": {
+        "pl": "Spędzimy wieczór w domu.",
+        "en": "We will spend the evening at home.",
+        "ru": "Мы проведём вечер дома."
+      },
+      "acceptedAnswers": [
+        "wieczór"
+      ],
+      "topic": "time",
+      "illustrationBrief": "A living room with warm lamplight while a purple-orange sunset fades outside. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "poranek",
+        "noc",
+        "południe"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 375,
+      "lemma": "godzina",
+      "partOfSpeech": "noun",
+      "sense": "hour",
+      "meaning": {
+        "en": "hour",
+        "ru": "час"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "feminine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "godziny"
+        },
+        {
+          "label": "nominative plural",
+          "value": "godziny"
+        }
+      ],
+      "example": {
+        "pl": "Podróż trwa jedną godzinę.",
+        "en": "The journey takes one hour.",
+        "ru": "Поездка длится один час."
+      },
+      "acceptedAnswers": [
+        "godzina"
+      ],
+      "topic": "time",
+      "illustrationBrief": "Two unnumbered clocks with minute hands at the top and hour hands exactly one hour apart. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "minuta",
+        "dzień",
+        "tydzień"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 376,
+      "lemma": "minuta",
+      "partOfSpeech": "noun",
+      "sense": "minute",
+      "meaning": {
+        "en": "minute",
+        "ru": "минута"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "feminine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "minuty"
+        },
+        {
+          "label": "nominative plural",
+          "value": "minuty"
+        }
+      ],
+      "example": {
+        "pl": "Poczekaj jedną minutę.",
+        "en": "Wait one minute.",
+        "ru": "Подожди одну минуту."
+      },
+      "acceptedAnswers": [
+        "minuta"
+      ],
+      "topic": "time",
+      "illustrationBrief": "An unnumbered clock face with one interval between neighboring minute marks highlighted. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "godzina",
+        "sekunda",
+        "miesiąc"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 377,
+      "lemma": "tydzień",
+      "partOfSpeech": "noun",
+      "sense": "week",
+      "meaning": {
+        "en": "week",
+        "ru": "неделя"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "masculine inanimate"
+        },
+        {
+          "label": "genitive singular",
+          "value": "tygodnia"
+        },
+        {
+          "label": "nominative plural",
+          "value": "tygodnie"
+        }
+      ],
+      "example": {
+        "pl": "Za tydzień wracam do domu.",
+        "en": "I am coming home in a week.",
+        "ru": "Через неделю я возвращаюсь домой."
+      },
+      "acceptedAnswers": [
+        "tydzień"
+      ],
+      "topic": "time",
+      "illustrationBrief": "A single horizontal row of exactly seven blank calendar squares connected as one strip. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "dzień",
+        "miesiąc",
+        "rok"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 378,
+      "lemma": "miesiąc",
+      "partOfSpeech": "noun",
+      "sense": "month",
+      "meaning": {
+        "en": "month",
+        "ru": "месяц"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "masculine inanimate"
+        },
+        {
+          "label": "genitive singular",
+          "value": "miesiąca"
+        },
+        {
+          "label": "nominative plural",
+          "value": "miesiące"
+        }
+      ],
+      "example": {
+        "pl": "W tym miesiącu mam dużo pracy.",
+        "en": "I have a lot of work this month.",
+        "ru": "В этом месяце у меня много работы."
+      },
+      "acceptedAnswers": [
+        "miesiąc"
+      ],
+      "topic": "time",
+      "illustrationBrief": "A single calendar sheet with a five-row grid of blank day squares. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "tydzień",
+        "rok",
+        "godzina"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 379,
+      "lemma": "rok",
+      "partOfSpeech": "noun",
+      "sense": "year",
+      "meaning": {
+        "en": "year",
+        "ru": "год"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "masculine inanimate"
+        },
+        {
+          "label": "genitive singular",
+          "value": "roku"
+        },
+        {
+          "label": "nominative plural",
+          "value": "lata"
+        }
+      ],
+      "example": {
+        "pl": "Za rok skończę szkołę.",
+        "en": "I will finish school in a year.",
+        "ru": "Через год я закончу школу."
+      },
+      "acceptedAnswers": [
+        "rok"
+      ],
+      "topic": "time",
+      "illustrationBrief": "A circular sequence of four seasonal landscapes surrounding twelve small blank calendar sheets. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "miesiąc",
+        "tydzień",
+        "dzień"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": [],
+      "usageNote": {
+        "en": "Irregular plural lata; genitive plural lat. The separate noun lato means summer.",
+        "ru": "Нерегулярное множественное lata; родительный множественного lat. Отдельное существительное lato означает лето."
+      }
+    },
+    {
+      "selectionNumber": 380,
+      "lemma": "data",
+      "partOfSpeech": "noun",
+      "sense": "calendar-date",
+      "meaning": {
+        "en": "date (calendar)",
+        "ru": "дата"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "feminine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "daty"
+        },
+        {
+          "label": "nominative plural",
+          "value": "daty"
+        }
+      ],
+      "example": {
+        "pl": "Sprawdź datę na bilecie.",
+        "en": "Check the date on the ticket.",
+        "ru": "Проверь дату на билете."
+      },
+      "acceptedAnswers": [
+        "data"
+      ],
+      "topic": "time",
+      "illustrationBrief": "A calendar grid of blank cells with one cell circled beside a plain ticket. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "godzina",
+        "adres",
+        "cena"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 381,
+      "lemma": "poniedziałek",
+      "partOfSpeech": "noun",
+      "sense": "monday",
+      "meaning": {
+        "en": "Monday",
+        "ru": "понедельник"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "masculine inanimate"
+        },
+        {
+          "label": "genitive singular",
+          "value": "poniedziałku"
+        },
+        {
+          "label": "nominative plural",
+          "value": "poniedziałki"
+        }
+      ],
+      "example": {
+        "pl": "W poniedziałek zaczynam nową pracę.",
+        "en": "I start a new job on Monday.",
+        "ru": "В понедельник я начинаю новую работу."
+      },
+      "acceptedAnswers": [
+        "poniedziałek"
+      ],
+      "topic": "time",
+      "illustrationBrief": "Seven blank calendar cells in a row, only the first blue, with a briefcase beneath. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "wtorek",
+        "piątek",
+        "niedziela"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 382,
+      "lemma": "wtorek",
+      "partOfSpeech": "noun",
+      "sense": "tuesday",
+      "meaning": {
+        "en": "Tuesday",
+        "ru": "вторник"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "masculine inanimate"
+        },
+        {
+          "label": "genitive singular",
+          "value": "wtorku"
+        },
+        {
+          "label": "nominative plural",
+          "value": "wtorki"
+        }
+      ],
+      "example": {
+        "pl": "We wtorek mam lekcję polskiego.",
+        "en": "I have a Polish lesson on Tuesday.",
+        "ru": "Во вторник у меня урок польского."
+      },
+      "acceptedAnswers": [
+        "wtorek"
+      ],
+      "topic": "time",
+      "illustrationBrief": "Seven blank calendar cells in a row, only the second blue, with a closed notebook beneath. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "poniedziałek",
+        "środa",
+        "sobota"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 383,
+      "lemma": "środa",
+      "partOfSpeech": "noun",
+      "sense": "wednesday",
+      "meaning": {
+        "en": "Wednesday",
+        "ru": "среда"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "feminine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "środy"
+        },
+        {
+          "label": "nominative plural",
+          "value": "środy"
+        }
+      ],
+      "example": {
+        "pl": "W środę odwiedzę babcię.",
+        "en": "I will visit my grandmother on Wednesday.",
+        "ru": "В среду я навещу бабушку."
+      },
+      "acceptedAnswers": [
+        "środa"
+      ],
+      "topic": "time",
+      "illustrationBrief": "Seven blank calendar cells in a row, only the third blue, with a flowerpot beneath. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "wtorek",
+        "czwartek",
+        "niedziela"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 384,
+      "lemma": "czwartek",
+      "partOfSpeech": "noun",
+      "sense": "thursday",
+      "meaning": {
+        "en": "Thursday",
+        "ru": "четверг"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "masculine inanimate"
+        },
+        {
+          "label": "genitive singular",
+          "value": "czwartku"
+        },
+        {
+          "label": "nominative plural",
+          "value": "czwartki"
+        }
+      ],
+      "example": {
+        "pl": "W czwartek idziemy do kina.",
+        "en": "We are going to the cinema on Thursday.",
+        "ru": "В четверг мы идём в кино."
+      },
+      "acceptedAnswers": [
+        "czwartek"
+      ],
+      "topic": "time",
+      "illustrationBrief": "Seven blank calendar cells in a row, only the fourth blue, with a plain cinema ticket beneath. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "środa",
+        "piątek",
+        "poniedziałek"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 385,
+      "lemma": "piątek",
+      "partOfSpeech": "noun",
+      "sense": "friday",
+      "meaning": {
+        "en": "Friday",
+        "ru": "пятница"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "masculine inanimate"
+        },
+        {
+          "label": "genitive singular",
+          "value": "piątku"
+        },
+        {
+          "label": "nominative plural",
+          "value": "piątki"
+        }
+      ],
+      "example": {
+        "pl": "W piątek kończę pracę wcześniej.",
+        "en": "I finish work earlier on Friday.",
+        "ru": "В пятницу я заканчиваю работу раньше."
+      },
+      "acceptedAnswers": [
+        "piątek"
+      ],
+      "topic": "time",
+      "illustrationBrief": "Seven blank calendar cells in a row, only the fifth blue, with a closed laptop beneath. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "czwartek",
+        "sobota",
+        "wtorek"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 386,
+      "lemma": "sobota",
+      "partOfSpeech": "noun",
+      "sense": "saturday",
+      "meaning": {
+        "en": "Saturday",
+        "ru": "суббота"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "feminine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "soboty"
+        },
+        {
+          "label": "nominative plural",
+          "value": "soboty"
+        }
+      ],
+      "example": {
+        "pl": "W sobotę jedziemy na wycieczkę.",
+        "en": "We are going on a trip on Saturday.",
+        "ru": "В субботу мы едем на экскурсию."
+      },
+      "acceptedAnswers": [
+        "sobota"
+      ],
+      "topic": "time",
+      "illustrationBrief": "Seven blank calendar cells in a row, only the sixth blue, with a hiking boot beneath. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "piątek",
+        "niedziela",
+        "środa"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 387,
+      "lemma": "niedziela",
+      "partOfSpeech": "noun",
+      "sense": "sunday",
+      "meaning": {
+        "en": "Sunday",
+        "ru": "воскресенье"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "feminine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "niedzieli"
+        },
+        {
+          "label": "nominative plural",
+          "value": "niedziele"
+        }
+      ],
+      "example": {
+        "pl": "W niedzielę jemy razem obiad.",
+        "en": "We have lunch together on Sunday.",
+        "ru": "В воскресенье мы вместе обедаем."
+      },
+      "acceptedAnswers": [
+        "niedziela"
+      ],
+      "topic": "time",
+      "illustrationBrief": "Seven blank calendar cells in a row, only the seventh blue, with a family dining table beneath. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "sobota",
+        "poniedziałek",
+        "czwartek"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 388,
+      "lemma": "wiosna",
+      "partOfSpeech": "noun",
+      "sense": "spring",
+      "meaning": {
+        "en": "spring",
+        "ru": "весна"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "feminine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "wiosny"
+        },
+        {
+          "label": "nominative plural",
+          "value": "wiosny"
+        }
+      ],
+      "example": {
+        "pl": "Wiosną kwitną drzewa.",
+        "en": "Trees blossom in spring.",
+        "ru": "Весной цветут деревья."
+      },
+      "acceptedAnswers": [
+        "wiosna"
+      ],
+      "topic": "time",
+      "illustrationBrief": "A spring park with blossoming fruit trees, fresh leaves and tulips emerging from the soil. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "lato",
+        "jesień",
+        "zima"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 389,
+      "lemma": "lato",
+      "partOfSpeech": "noun",
+      "sense": "summer",
+      "meaning": {
+        "en": "summer",
+        "ru": "лето"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "neuter"
+        },
+        {
+          "label": "genitive singular",
+          "value": "lata"
+        },
+        {
+          "label": "nominative plural",
+          "value": "lata"
+        }
+      ],
+      "example": {
+        "pl": "Latem często chodzimy na plażę.",
+        "en": "We often go to the beach in summer.",
+        "ru": "Летом мы часто ходим на пляж."
+      },
+      "acceptedAnswers": [
+        "lato"
+      ],
+      "topic": "time",
+      "illustrationBrief": "A sunlit summer beach with swimmers, striped parasol and lush green trees nearby. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "wiosna",
+        "jesień",
+        "zima"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": [],
+      "usageNote": {
+        "en": "Lato means summer; its plural lata has the same spelling as the plural of rok (year).",
+        "ru": "Lato означает лето; его множественное lata совпадает по написанию с множественным числом rok (год)."
+      }
+    },
+    {
+      "selectionNumber": 390,
+      "lemma": "jesień",
+      "partOfSpeech": "noun",
+      "sense": "autumn",
+      "meaning": {
+        "en": "autumn; fall",
+        "ru": "осень"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "feminine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "jesieni"
+        },
+        {
+          "label": "nominative plural",
+          "value": "jesienie"
+        }
+      ],
+      "example": {
+        "pl": "Jesienią liście zmieniają kolor.",
+        "en": "Leaves change color in autumn.",
+        "ru": "Осенью листья меняют цвет."
+      },
+      "acceptedAnswers": [
+        "jesień"
+      ],
+      "topic": "time",
+      "illustrationBrief": "A path covered in orange and red leaves beneath golden autumn foliage. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "wiosna",
+        "lato",
+        "zima"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 391,
+      "lemma": "zima",
+      "partOfSpeech": "noun",
+      "sense": "winter",
+      "meaning": {
+        "en": "winter",
+        "ru": "зима"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "feminine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "zimy"
+        },
+        {
+          "label": "nominative plural",
+          "value": "zimy"
+        }
+      ],
+      "example": {
+        "pl": "Zimą noszę ciepłe rękawiczki.",
+        "en": "I wear warm gloves in winter.",
+        "ru": "Зимой я ношу тёплые перчатки."
+      },
+      "acceptedAnswers": [
+        "zima"
+      ],
+      "topic": "time",
+      "illustrationBrief": "A snowy park with bare trees, frozen pond and people in warm coats. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "wiosna",
+        "lato",
+        "jesień"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 392,
+      "lemma": "weekend",
+      "partOfSpeech": "noun",
+      "sense": "weekend",
+      "meaning": {
+        "en": "weekend",
+        "ru": "выходные"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "masculine inanimate"
+        },
+        {
+          "label": "genitive singular",
+          "value": "weekendu"
+        },
+        {
+          "label": "nominative plural",
+          "value": "weekendy"
+        }
+      ],
+      "example": {
+        "pl": "W weekend odpoczywam od pracy.",
+        "en": "I take a break from work at the weekend.",
+        "ru": "На выходных я отдыхаю от работы."
+      },
+      "acceptedAnswers": [
+        "weekend"
+      ],
+      "topic": "time",
+      "illustrationBrief": "Seven blank calendar cells with the final two highlighted together above a picnic basket. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "poniedziałek",
+        "tydzień",
+        "miesiąc"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": [],
+      "usageNote": {
+        "en": "Normally Saturday and Sunday together; Polish uses a singular noun where Russian often uses plural выходные.",
+        "ru": "Обычно суббота и воскресенье вместе; в польском единственное число, а в русском часто множественное выходные."
+      }
+    },
+    {
+      "selectionNumber": 393,
+      "lemma": "początek",
+      "partOfSpeech": "noun",
+      "sense": "beginning",
+      "meaning": {
+        "en": "beginning; start",
+        "ru": "начало"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "masculine inanimate"
+        },
+        {
+          "label": "genitive singular",
+          "value": "początku"
+        },
+        {
+          "label": "nominative plural",
+          "value": "początki"
+        }
+      ],
+      "example": {
+        "pl": "Przegapiłem początek filmu.",
+        "en": "I missed the beginning of the film.",
+        "ru": "Я пропустил начало фильма."
+      },
+      "acceptedAnswers": [
+        "początek"
+      ],
+      "topic": "time",
+      "illustrationBrief": "Runners poised at a plain starting line with a long track stretching ahead. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "koniec",
+        "środek",
+        "przerwa"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 394,
+      "lemma": "koniec",
+      "partOfSpeech": "noun",
+      "sense": "end",
+      "meaning": {
+        "en": "end",
+        "ru": "конец"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "masculine inanimate"
+        },
+        {
+          "label": "genitive singular",
+          "value": "końca"
+        },
+        {
+          "label": "nominative plural",
+          "value": "końce"
+        }
+      ],
+      "example": {
+        "pl": "To już koniec lekcji.",
+        "en": "This is the end of the lesson.",
+        "ru": "Это уже конец урока."
+      },
+      "acceptedAnswers": [
+        "koniec"
+      ],
+      "topic": "time",
+      "illustrationBrief": "A runner crossing a plain finish ribbon at the end of a track, spectators beyond. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "początek",
+        "środek",
+        "przerwa"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 395,
+      "lemma": "jeden",
+      "partOfSpeech": "numeral",
+      "sense": "one",
+      "meaning": {
+        "en": "one",
+        "ru": "один"
+      },
+      "forms": [
+        {
+          "label": "feminine nominative",
+          "value": "jedna"
+        },
+        {
+          "label": "neuter nominative",
+          "value": "jedno"
+        },
+        {
+          "label": "masculine/neuter genitive",
+          "value": "jednego"
+        }
+      ],
+      "example": {
+        "pl": "Mam jeden bilet.",
+        "en": "I have one ticket.",
+        "ru": "У меня один билет."
+      },
+      "acceptedAnswers": [
+        "jeden"
+      ],
+      "usageNote": {
+        "en": "Agrees with the noun in gender and case: jeden bilet, jedna torba, jedno okno.",
+        "ru": "Согласуется с существительным в роде и падеже: jeden bilet, jedna torba, jedno okno."
+      },
+      "topic": "numbers",
+      "illustrationBrief": "One red apple alone on a white plate. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "dwa",
+        "trzy",
+        "cztery"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 396,
+      "lemma": "dwa",
+      "partOfSpeech": "numeral",
+      "sense": "two",
+      "meaning": {
+        "en": "two",
+        "ru": "два"
+      },
+      "forms": [
+        {
+          "label": "feminine nominative",
+          "value": "dwie"
+        },
+        {
+          "label": "masculine-personal nominative",
+          "value": "dwaj"
+        },
+        {
+          "label": "genitive",
+          "value": "dwóch"
+        }
+      ],
+      "example": {
+        "pl": "Na stole leżą dwa jabłka.",
+        "en": "There are two apples on the table.",
+        "ru": "На столе лежат два яблока."
+      },
+      "acceptedAnswers": [
+        "dwa"
+      ],
+      "usageNote": {
+        "en": "Use dwie with feminine nouns and dwa with neuter or non-personal masculine nouns. Dwaj is a masculine-personal nominative form.",
+        "ru": "С женским родом используется dwie, со средним и мужским неличным — dwa. Dwaj — форма именительного падежа мужского личного рода."
+      },
+      "topic": "numbers",
+      "illustrationBrief": "Exactly two green apples side by side on a plain table. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "jeden",
+        "trzy",
+        "cztery"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 397,
+      "lemma": "trzy",
+      "partOfSpeech": "numeral",
+      "sense": "three",
+      "meaning": {
+        "en": "three",
+        "ru": "три"
+      },
+      "forms": [
+        {
+          "label": "masculine-personal nominative",
+          "value": "trzej"
+        },
+        {
+          "label": "genitive",
+          "value": "trzech"
+        }
+      ],
+      "example": {
+        "pl": "Kupuję trzy cytryny.",
+        "en": "I am buying three lemons.",
+        "ru": "Я покупаю три лимона."
+      },
+      "acceptedAnswers": [
+        "trzy"
+      ],
+      "usageNote": {
+        "en": "With ordinary objects the noun is plural: trzy cytryny. Trzej is a masculine-personal nominative form.",
+        "ru": "С обычными предметами существительное стоит во множественном числе: trzy cytryny. Trzej — форма именительного падежа мужского личного рода."
+      },
+      "topic": "numbers",
+      "illustrationBrief": "Exactly three yellow lemons in a triangle on a plain table. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "dwa",
+        "cztery",
+        "pięć"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 398,
+      "lemma": "cztery",
+      "partOfSpeech": "numeral",
+      "sense": "four",
+      "meaning": {
+        "en": "four",
+        "ru": "четыре"
+      },
+      "forms": [
+        {
+          "label": "masculine-personal nominative",
+          "value": "czterej"
+        },
+        {
+          "label": "genitive",
+          "value": "czterech"
+        }
+      ],
+      "example": {
+        "pl": "W pokoju są cztery krzesła.",
+        "en": "There are four chairs in the room.",
+        "ru": "В комнате четыре стула."
+      },
+      "acceptedAnswers": [
+        "cztery"
+      ],
+      "usageNote": {
+        "en": "With ordinary objects the noun is plural: cztery krzesła. Czterej is a masculine-personal nominative form.",
+        "ru": "С обычными предметами существительное стоит во множественном числе: cztery krzesła. Czterej — форма именительного падежа мужского личного рода."
+      },
+      "topic": "numbers",
+      "illustrationBrief": "Exactly four wooden chairs in a square around an empty space. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "trzy",
+        "pięć",
+        "sześć"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 399,
+      "lemma": "pięć",
+      "partOfSpeech": "numeral",
+      "sense": "five",
+      "meaning": {
+        "en": "five",
+        "ru": "пять"
+      },
+      "forms": [
+        {
+          "label": "masculine-personal nominative",
+          "value": "pięciu"
+        },
+        {
+          "label": "genitive",
+          "value": "pięciu"
+        }
+      ],
+      "example": {
+        "pl": "Kupiłam pięć jabłek.",
+        "en": "I bought five apples.",
+        "ru": "Я купила пять яблок."
+      },
+      "acceptedAnswers": [
+        "pięć"
+      ],
+      "usageNote": {
+        "en": "In a basic counting phrase pięć takes a genitive plural noun: pięć jabłek.",
+        "ru": "В обычном счётном сочетании после pięć существительное стоит в родительном множественного: pięć jabłek."
+      },
+      "topic": "numbers",
+      "illustrationBrief": "Exactly five red apples, three in back and two in front, on a bare table. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "cztery",
+        "sześć",
+        "siedem"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 400,
+      "lemma": "sześć",
+      "partOfSpeech": "numeral",
+      "sense": "six",
+      "meaning": {
+        "en": "six",
+        "ru": "шесть"
+      },
+      "forms": [
+        {
+          "label": "masculine-personal nominative",
+          "value": "sześciu"
+        },
+        {
+          "label": "genitive",
+          "value": "sześciu"
+        }
+      ],
+      "example": {
+        "pl": "Na stole jest sześć kubków.",
+        "en": "There are six mugs on the table.",
+        "ru": "На столе шесть кружек."
+      },
+      "acceptedAnswers": [
+        "sześć"
+      ],
+      "usageNote": {
+        "en": "In a basic counting phrase sześć takes a genitive plural noun: sześć kubków.",
+        "ru": "В обычном счётном сочетании после sześć существительное стоит в родительном множественного: sześć kubków."
+      },
+      "topic": "numbers",
+      "illustrationBrief": "Exactly six identical mugs in two rows of three on a bare table. Original scene; no text, numerals, logos or mascots.",
+      "recognitionDistractors": [
+        "pięć",
+        "siedem",
+        "osiem"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    }
+  ]
+}

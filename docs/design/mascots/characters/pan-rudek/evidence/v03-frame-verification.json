@@ -1,0 +1,105 @@
+{
+  "status": "PASS",
+  "variants": 14,
+  "sleeveOpacityRegression": "PASS",
+  "checks": [
+    {
+      "id": "pan-rudek.correct.01",
+      "frames": 37,
+      "boundsPass": true,
+      "startEndPixelIdentical": true,
+      "motionPresent": true
+    },
+    {
+      "id": "pan-rudek.correct.02",
+      "frames": 31,
+      "boundsPass": true,
+      "startEndPixelIdentical": true,
+      "motionPresent": true
+    },
+    {
+      "id": "pan-rudek.correct.03",
+      "frames": 36,
+      "boundsPass": true,
+      "startEndPixelIdentical": true,
+      "motionPresent": true
+    },
+    {
+      "id": "pan-rudek.try_again.01",
+      "frames": 34,
+      "boundsPass": true,
+      "startEndPixelIdentical": true,
+      "motionPresent": true
+    },
+    {
+      "id": "pan-rudek.try_again.02",
+      "frames": 39,
+      "boundsPass": true,
+      "startEndPixelIdentical": true,
+      "motionPresent": true
+    },
+    {
+      "id": "pan-rudek.try_again.03",
+      "frames": 37,
+      "boundsPass": true,
+      "startEndPixelIdentical": true,
+      "motionPresent": true
+    },
+    {
+      "id": "pan-rudek.lesson_complete.01",
+      "frames": 51,
+      "boundsPass": true,
+      "startEndPixelIdentical": true,
+      "motionPresent": true
+    },
+    {
+      "id": "pan-rudek.lesson_complete.02",
+      "frames": 58,
+      "boundsPass": true,
+      "startEndPixelIdentical": true,
+      "motionPresent": true
+    },
+    {
+      "id": "pan-rudek.lesson_complete.03",
+      "frames": 46,
+      "boundsPass": true,
+      "startEndPixelIdentical": true,
+      "motionPresent": true
+    },
+    {
+      "id": "pan-rudek.idle.01",
+      "frames": 67,
+      "boundsPass": true,
+      "startEndPixelIdentical": true,
+      "motionPresent": true
+    },
+    {
+      "id": "pan-rudek.idle.02",
+      "frames": 79,
+      "boundsPass": true,
+      "startEndPixelIdentical": true,
+      "motionPresent": true
+    },
+    {
+      "id": "pan-rudek.idle.03",
+      "frames": 73,
+      "boundsPass": true,
+      "startEndPixelIdentical": true,
+      "motionPresent": true
+    },
+    {
+      "id": "pan-rudek.welcome.01",
+      "frames": 36,
+      "boundsPass": true,
+      "startEndPixelIdentical": true,
+      "motionPresent": true
+    },
+    {
+      "id": "pan-rudek.encourage.01",
+      "frames": 43,
+      "boundsPass": true,
+      "startEndPixelIdentical": true,
+      "motionPresent": true
+    }
+  ]
+}

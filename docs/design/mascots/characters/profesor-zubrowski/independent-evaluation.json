@@ -1,0 +1,138 @@
+{
+  "evaluator": "independent native Codex evaluator; read-only asset review",
+  "evaluatedAt": "2026-09-12T18:37:26.462790+00:00",
+  "overall": "FAIL",
+  "scope": "Ограниченный независимый просмотр исходного и нового аватара, full-body-v02, шести событий в локальном CUA browser и source rig/playback. Массовые хэши/тайминги не дублировались.",
+  "checks": {
+    "avatarIdentityAndOliveEyes": {
+      "status": "PASS",
+      "score": 96,
+      "evidence": "Исходный и avatar-v02 просмотрены непосредственно: цвет радужек оливковый, форма глаз, веки, очки и узнаваемая улыбка сохранены."
+    },
+    "fullBodyIdentity": {
+      "status": "PASS",
+      "evidence": "Европейский зубр, знакомое лицо, зелёный пиджак, кремовая жилетка, бордовый галстук, видимые копыта; прозрачный фон."
+    },
+    "fullBodyFinish": {
+      "status": "FAIL",
+      "evidence": "У обоих рукавов округлые верхушки выступают выше линии плеч торса, образуя два отдельных бугра. Это явно видно в full-body-v02.png и при 360 px высоте в реальном preview, на светлом и тёмном фоне."
+    },
+    "articulatedExport": {
+      "status": "PASS",
+      "evidence": "Реальный atlas playback просмотрен через CUA: correct.01, try_again.01, lesson_complete.02 (два последовательных момента), idle.03, welcome.01, encourage.01. Руки и голова перемещаются относительно торса/ног. В rig шесть слоёв с отдельными pivot и track. Это не перемещение единого PNG."
+    },
+    "variantInventory": {
+      "status": "PASS",
+      "evidence": "14 distinct atlas URI и 14 существующих static PNG: 3 correct + 3 try_again + 3 lesson_complete + 3 idle + 1 welcome + 1 encourage. Независимая проверка существования; проверка уникальности содержимого и хэшей оставлена владельцу."
+    },
+    "staticAndReducedMotion": {
+      "status": "PASS",
+      "evidence": "CUA encourage.01: кнопка статичной позы отрисовала fallback; reduced motion + воспроизвести оставили изображение статичным, status статично, slider неизменен. Проверено вручную, не только декларацией manifest."
+    },
+    "animationLanding": {
+      "status": "FAIL",
+      "evidence": "Клипы возвращают tracks к neutral, затем createPlayback.onStatic заменяет последний кадр на peak staticTimeMs. Для lesson_complete.02 в CUA сравнен кадр 1800 ms и Статичная поза: руки, голова/торс скачком возвращаются к позе 1000 ms. Тот же переход выполняется автоматически в motion.mjs при завершении."
+    },
+    "eventExpressiveness": {
+      "status": "FAIL",
+      "evidence": "В просмотренных correct/try_again/welcome/encourage в основном небольшие плечевые повороты и наклоны неизменной головы. Семантика реакций слабо различима без подписи; лицо остаётся одной улыбкой. Это оценка художественной готовности, а не отрицание наличия отдельных технических клипов."
+    },
+    "nativeIPhone": {
+      "status": "BLOCKED",
+      "evidence": "Физическое устройство/Expo integration не проверялись; browser acceptance не переносится на iPhone."
+    },
+    "hashesAndAllFrameBounds": {
+      "status": "BLOCKED",
+      "evidence": "Вне ограниченной evaluator-партии; владелец выполняет отдельную массовую проверку."
+    }
+  },
+  "defects": [
+    {
+      "priority": "P2",
+      "id": "shoulder-caps",
+      "files": [
+        "full-body-v02.png",
+        "source/rig.json",
+        "source/layers/armL.png",
+        "source/layers/armR.png"
+      ],
+      "fix": "Скрыть верхушки arm layers под торсом либо переработать контур и placement так, чтобы плечо непрерывно переходило в рукав; проверить крайние углы."
+    },
+    {
+      "priority": "P2",
+      "id": "end-pose-pop",
+      "files": [
+        "source/motion.mjs",
+        "preview/preview.mjs"
+      ],
+      "fix": "Разделить neutral landing после проигрывания и выразительный static/reduced-motion fallback либо закончить траекторию в той же static позе, не подменять neutral на peak скачком."
+    },
+    {
+      "priority": "P2",
+      "id": "weak-event-language",
+      "files": [
+        "source/clips.json",
+        "source/rig.json"
+      ],
+      "fix": "Усилить различимость welcome, try_again, encourage и lesson_complete через характерный жест/удержание/позу; для выразительности можно добавить ограниченные facial/hand states, сохранив анатомию глаз."
+    }
+  ],
+  "visual_verdict": {
+    "score": 82,
+    "verdict": "revise",
+    "category_match": true,
+    "differences": [
+      "Выступающие округлые стыки плеч нарушают цельный силуэт пиджака.",
+      "Возврат из нейтрали в peak fallback после конца клипа создаёт скачок.",
+      "Реакции слабо отличаются по жесту и выражению лица."
+    ],
+    "suggestions": [
+      "Исправить перекрытие/контур плеч.",
+      "Согласовать последний кадр и landing static.",
+      "Придать событиям более узнаваемые позы без изменения формы глаз."
+    ],
+    "reasoning": "Узнаваемость и цвет глаз сохранены, articulated PNG export технически подтверждён. До художественного порога 90 не хватает цельности плеч, непрерывного окончания и различимости реакций."
+  },
+  "nextStep": "Исправить указанные дефекты в рамках бюджета, затем один ограниченный визуальный recheck; native iPhone оставить отдельным acceptance gate.",
+  "writeScopeNote": "Отчёт записан только в разрешённую evaluator область; .omx/state не изменялся из-за явно ограниченной области записи.",
+  "recheck": {
+    "evaluatedAt": "2026-09-12T18:48:33.315703+00:00",
+    "overall": "FAIL",
+    "scope": "Один ограниченный recheck трёх дефектов. Новый CUA Chrome tab после недоступности прежнего iab. Непосредственно просмотрен новый full-body PNG, реальное движение welcome.01, try_again.01, lesson_complete.02, encourage.01; 200px и 360px. После завершения финального экспорта выполнен reload и сравнение последнего idle.02 кадра со static.",
+    "checks": {
+      "shoulder-caps": {
+        "status": "FAIL",
+        "evidence": "Выступы сверху уменьшились. Но на full-body и рендере 360px сохраняется замкнутый тёмный овал на левом плече зрителя, двойной дуговой контур правого плеча; эти границы читаются как наложенные суставные детали, а не швы пиджака. На 200px слабее, но на 360px заметны. Новые forearm layers при сгибе дают угловатый выступ/обрыв внешнего контура у локтя (welcome около371ms, lesson_complete около711ms).",
+        "next": "Убрать видимый овальный внутренний контур в верхней части sleeve artwork и округлить/согласовать внешний elbow overlap. Одна перестановка слоёв не убирает чёрную линию, уже нарисованную в PNG."
+      },
+      "end-pose-pop": {
+        "status": "PASS",
+        "scope": "Выборочные lesson_complete.02 и idle.02 после финального reload",
+        "evidence": "В CUA сравнены lesson_complete.02 кадр1800ms и idle.02 кадр2200ms с кнопкой Статичная поза: голова, торс и руки визуально остаются в той же позе, прежнего скачка нет. Idle перепроверен после сообщения владельца о завершении финального экспорта и reload."
+      },
+      "weak-event-language": {
+        "status": "PASS",
+        "evidence": "Локти дают читаемые жесты вместо одного плечевого качания: welcome поднимает руку к груди, try_again тянется выше к подбородку, lesson_complete чередует сгибания, encourage складывает обе руки ниже. На200px основные различия сохраняются. Неподвижная улыбка остаётся ограничением, но сама по себе больше не блокирует этот пункт."
+      },
+      "nativeIPhone": {
+        "status": "BLOCKED",
+        "evidence": "По-прежнему не проверено на физическом устройстве."
+      }
+    },
+    "visual_verdict": {
+      "score": 86,
+      "verdict": "revise",
+      "category_match": true,
+      "differences": [
+        "Сохраняются тёмные овальные контуры суставов на плечах.",
+        "При сгибании заметны угловатые края перекрытия предплечья и верхнего рукава."
+      ],
+      "suggestions": [
+        "Исправить сами контуры sleeve artwork, включая чёрные внутренние овалы.",
+        "Сгладить внешний elbow contour в representative и extreme poses."
+      ],
+      "reasoning": "Жесты и выбранный landing исправлены, силуэт стал лучше. До90 мешают всё ещё заметные на360px границы отдельных деталей пиджака; оценка художественной готовности остаётся FAIL."
+    },
+    "finalNote": "Предыдущая оценка сохранена как история; recheck является последней независимой оценкой. Изменён только этот отчёт."
+  }
+}

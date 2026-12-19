@@ -1,0 +1,158 @@
+{
+  "schemaVersion": "dictionary-authoring-source-0.1",
+  "status": "PASS",
+  "scope": "text-source structural validation only; not app import/media/language/human acceptance",
+  "targetCount": 500,
+  "authoredCount": 500,
+  "missingCount": 0,
+  "sourceHashes": {
+    "source/authoring/batch-001-100.json": "6191dab21df88fd501972da83900046b1f7bfac9d5a3ad3f0791a8f018b9d5db",
+    "source/authoring/batch-101-200.json": "beb6a8fea817f06ab612719c362b090cef1a11ef00117c9021a8f8af81e94623",
+    "source/authoring/batch-201-300.json": "6217ef7165aa02d27322610c524d93453d37163b3c7c70ff075e88f4e0e12e94",
+    "source/authoring/batch-301-400.json": "2a8d4fad8648b61ee591a230c50e9d1f29f04ffb4b418b3b9e10ea652b101740",
+    "source/authoring/batch-401-500.json": "3ac190388a56eefd335d0b3d4a0dfaf066ee8ed84eb6e91fd799d0b463e8777b"
+  },
+  "errors": [],
+  "authorFlags": [
+    {
+      "selectionNumber": 192,
+      "lemma": "imię",
+      "flags": [
+        "Illustration cannot uniquely communicate this abstract naming concept without text; independent media review required."
+      ]
+    },
+    {
+      "selectionNumber": 193,
+      "lemma": "nazwisko",
+      "flags": [
+        "Illustration cannot uniquely communicate this abstract naming concept without text; independent media review required."
+      ]
+    },
+    {
+      "selectionNumber": 248,
+      "lemma": "śniadanie",
+      "flags": [
+        "Meal identity is contextual; the text-free scene alone cannot reliably establish the time or meal name."
+      ]
+    },
+    {
+      "selectionNumber": 249,
+      "lemma": "obiad",
+      "flags": [
+        "Meal identity is contextual; the text-free scene alone cannot reliably establish the time or meal name."
+      ]
+    },
+    {
+      "selectionNumber": 250,
+      "lemma": "kolacja",
+      "flags": [
+        "Meal identity is contextual; the text-free scene alone cannot reliably establish the time or meal name."
+      ]
+    },
+    {
+      "selectionNumber": 259,
+      "lemma": "adres",
+      "flags": [
+        "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+      ]
+    },
+    {
+      "selectionNumber": 260,
+      "lemma": "miejsce",
+      "flags": [
+        "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+      ]
+    },
+    {
+      "selectionNumber": 261,
+      "lemma": "kraj",
+      "flags": [
+        "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+      ]
+    },
+    {
+      "selectionNumber": 262,
+      "lemma": "świat",
+      "flags": [
+        "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+      ]
+    },
+    {
+      "selectionNumber": 273,
+      "lemma": "podróż",
+      "flags": [
+        "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+      ]
+    },
+    {
+      "selectionNumber": 274,
+      "lemma": "wakacje",
+      "flags": [
+        "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+      ]
+    },
+    {
+      "selectionNumber": 283,
+      "lemma": "praca",
+      "flags": [
+        "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+      ]
+    },
+    {
+      "selectionNumber": 285,
+      "lemma": "lekcja",
+      "flags": [
+        "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+      ]
+    },
+    {
+      "selectionNumber": 286,
+      "lemma": "kurs",
+      "flags": [
+        "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+      ]
+    },
+    {
+      "selectionNumber": 287,
+      "lemma": "język",
+      "flags": [
+        "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+      ]
+    },
+    {
+      "selectionNumber": 288,
+      "lemma": "słowo",
+      "flags": [
+        "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+      ]
+    },
+    {
+      "selectionNumber": 289,
+      "lemma": "zdanie",
+      "flags": [
+        "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+      ]
+    },
+    {
+      "selectionNumber": 290,
+      "lemma": "pytanie",
+      "flags": [
+        "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+      ]
+    },
+    {
+      "selectionNumber": 291,
+      "lemma": "odpowiedź",
+      "flags": [
+        "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+      ]
+    },
+    {
+      "selectionNumber": 297,
+      "lemma": "firma",
+      "flags": [
+        "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "beforeSha256": "c98e23021d1d0e363211c54142a9b539cc20e8e83124c837e72ebed3b50e4b91",
+  "afterSha256": "2a8d4fad8648b61ee591a230c50e9d1f29f04ffb4b418b3b9e10ea652b101740",
+  "changedEntries": [
+    {
+      "selectionNumber": 306,
+      "before": {
+        "selectionNumber": 306,
+        "lemma": "zdjęcie",
+        "partOfSpeech": "noun",
+        "sense": "photograph",
+        "meaning": {
+          "en": "photograph",
+          "ru": "фотография"
+        },
+        "forms": [
+          {
+            "label": "gender",
+            "value": "neuter"
+          },
+          {
+            "label": "genitive singular",
+            "value": "zdjęcia"
+          },
+          {
+            "label": "nominative plural",
+            "value": "zdjęcia"
+          }
+        ],
+        "example": {
+          "pl": "To zdjęcie z naszych wakacji.",
+          "en": "This is a photo from our holiday.",
+          "ru": "Это фотография с нашего отпуска."
+        },
+        "acceptedAnswers": [
+          "zdjęcie"
+        ],
+        "topic": "work-study",
+        "illustrationBrief": "A printed photograph of a family beside a lake, held by its white border. Original scene; no text, numerals, logos or mascots.",
+        "recognitionDistractors": [
+          "rysunek",
+          "lustro",
+          "mapa"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": []
+      },
+      "after": {
+        "selectionNumber": 306,
+        "lemma": "zdjęcie",
+        "partOfSpeech": "noun",
+        "sense": "photograph",
+        "meaning": {
+          "en": "photograph",
+          "ru": "фотография"
+        },
+        "forms": [
+          {
+            "label": "gender",
+            "value": "neuter"
+          },
+          {
+            "label": "genitive singular",
+            "value": "zdjęcia"
+          },
+          {
+            "label": "nominative plural",
+            "value": "zdjęcia"
+          }
+        ],
+        "example": {
+          "pl": "To zdjęcie z naszych wakacji.",
+          "en": "This is a photo from our holiday.",
+          "ru": "Это фотография из нашего отпуска."
+        },
+        "acceptedAnswers": [
+          "zdjęcie"
+        ],
+        "topic": "work-study",
+        "illustrationBrief": "A printed photograph of a family beside a lake, held by its white border. Original scene; no text, numerals, logos or mascots.",
+        "recognitionDistractors": [
+          "rysunek",
+          "lustro",
+          "mapa"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": []
+      }
+    },
+    {
+      "selectionNumber": 312,
+      "before": {
+        "selectionNumber": 312,
+        "lemma": "słońce",
+        "partOfSpeech": "noun",
+        "sense": "sun",
+        "meaning": {
+          "en": "sun",
+          "ru": "солнце"
+        },
+        "forms": [
+          {
+            "label": "gender",
+            "value": "neuter"
+          },
+          {
+            "label": "genitive singular",
+            "value": "słońca"
+          },
+          {
+            "label": "nominative plural",
+            "value": "słońca"
+          }
+        ],
+        "example": {
+          "pl": "Słońce świeci nad jeziorem.",
+          "en": "The sun is shining over the lake.",
+          "ru": "Солнце светит над озером."
+        },
+        "acceptedAnswers": [
+          "słońce"
+        ],
+        "topic": "nature",
+        "illustrationBrief": "A bright yellow sun over a blue lake reflected as a golden path on water. Original scene; no text, numerals, logos or mascots.",
+        "recognitionDistractors": [
+          "księżyc",
+          "chmura",
+          "gwiazda"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": [],
+        "usageNote": {
+          "en": "Usually singular for the sun seen from Earth; the plural can refer to stars like the sun.",
+          "ru": "Для солнца, видимого с Земли, обычно используется единственное число; множественное может обозначать похожие на Солнце звёзды."
+        }
+      },
+      "after": {
+        "selectionNumber": 312,
+        "lemma": "słońce",
+        "partOfSpeech": "noun",
+        "sense": "sun",
+        "meaning": {
+          "en": "sun",
+          "ru": "солнце"
+        },
+        "forms": [
+          {
+            "label": "gender",
+            "value": "neuter"
+          },
+          {
+            "label": "genitive singular",
+            "value": "słońca"
+          },
+          {
+            "label": "nominative plural",
+            "value": "słońca"
+          }
+        ],
+        "example": {
+          "pl": "Słońce świeci nad jeziorem.",
+          "en": "The sun is shining over the lake.",
+          "ru": "Солнце светит над озером."
+        },
+        "acceptedAnswers": [
+          "słońce"
+        ],
+        "topic": "nature",
+        "illustrationBrief": "A bright yellow sun over a blue lake reflected as a golden path on water. Original scene; no text, numerals, logos or mascots.",
+        "recognitionDistractors": [
+          "księżyc",
+          "chmura",
+          "deszcz"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": [],
+        "usageNote": {
+          "en": "Usually singular for the sun seen from Earth; the plural can refer to stars like the sun.",
+          "ru": "Для солнца, видимого с Земли, обычно используется единственное число; множественное может обозначать похожие на Солнце звёзды."
+        }
+      }
+    }
+  ],
+  "status": "AWAITING_INDEPENDENT_RETEST",
+  "unchangedEntries": 98
+}

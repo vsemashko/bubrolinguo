@@ -1,0 +1,177 @@
+{
+  "schema": "pan-rudek.independent-evaluation.v1",
+  "evaluatedAt": "2026-09-12T18:31:03.072Z",
+  "evaluator": "bounded native Codex evaluator; independent single pass; inherited current model",
+  "scope": "One existing candidate, read-only assets and real local browser preview; no cloud calls, no asset edits",
+  "overallStatus": "FAIL",
+  "productionAcceptance": false,
+  "visualVerdict": {
+    "score": 55,
+    "verdict": "fail",
+    "category_match": true,
+    "differences": [
+      "Checkerboard/white wedges remain around both cheeks and whiskers; broad artifact on viewer-right cheek.",
+      "White contaminated edge strips are visible beside trouser legs, between legs, and along feet/tail.",
+      "The torso-to-trousers boundary has open triangular gaps; shoulder and arm cut boundaries create unnatural notches.",
+      "These defects remain visible in the 320×480 browser stage and static fallback."
+    ],
+    "suggestions": [
+      "Create clean alpha contours preserving whiskers and fur, with no baked checkerboard pixels.",
+      "Paint hidden coverage behind neck, shoulders, sleeves, waist, and tail; overlap joint layers before deformation.",
+      "Re-export the single articulated clip and inspect neutral, peak, and return poses on light and dark backgrounds before expanding the batch."
+    ],
+    "reasoning": "The character and clothing remain recognisable, and distinct parts move, but background remnants and missing joint coverage make the current export visibly unfinished."
+  },
+  "components": {
+    "avatar": {
+      "status": "PASS",
+      "score": 96,
+      "findings": [
+        "Directly viewed avatar-v01 and avatar-v02: both irises now read green.",
+        "Half-closed eye shape, lids, gaze, eyebrows, glasses, and dry expression are visually preserved."
+      ],
+      "limitation": "Visual inspection, not a pixel-exact proof that all non-iris pixels are unchanged."
+    },
+    "fullbody": {
+      "status": "FAIL",
+      "score": 60,
+      "findings": [
+        "Complete ears, feet, relaxed posture and expressive tail are present; dark cardigan, burgundy waistcoat and cream collar match the brief.",
+        "Alpha cutout contains visible checkerboard remnants and jagged gaps; not production-ready."
+      ]
+    },
+    "editableRig": {
+      "status": "PASS",
+      "findings": [
+        "rig.json provides 11 named layers, pivots, outlines and parent relationships; editable SVG and source scripts exist.",
+        "correct.01 contains independent head, forearm, hand and tail tracks, not a whole-PNG translation."
+      ],
+      "limitation": "This is structural editability only. Clean painted separated artwork and covered joints are not demonstrated."
+    },
+    "articulatedVisualQuality": {
+      "status": "FAIL",
+      "score": 55,
+      "findings": [
+        "Viewed real stage at playback frame 2, completion, scrub frame 10, and static/reduced-motion pose.",
+        "Arm/head/tail pose changes are visible while body position is stable.",
+        "Waist gaps, shoulder notches, and white contour contamination persist across poses."
+      ]
+    },
+    "atlasIntegrity": {
+      "status": "PASS",
+      "findings": [
+        "Ran source/verify.mjs with bundled Node; exit code 0.",
+        "Manifest SHA-256, byte counts, PNG dimensions and RGBA format match exported atlas and static PNG.",
+        "One 1000 ms clip exports 25 atlas frames at 320×480 each, atlas 2560×1920."
+      ]
+    },
+    "browserPlayback": {
+      "status": "PASS",
+      "url": "http://127.0.0.1:8793/preview/index.html",
+      "findings": [
+        "CUA loaded real local preview.",
+        "Checked slow playback: UI changed to playing frame 2, later returned to static frame 23 without looping.",
+        "Manual scrub selected frame 10 and displayed the corresponding articulated pose."
+      ],
+      "limitation": "Completion switches to the authored static fallback; label retains the last sampled animation frame. Native Expo runtime was not exercised."
+    },
+    "reducedMotionBehavior": {
+      "status": "PASS",
+      "findings": [
+        "Enabled reduced motion during playback; next observed state was static, reducedMotion true.",
+        "Triggered another event while reduced motion remained enabled: state stayed static.",
+        "Read-only DOM verification confirmed fallbackHidden=false and spriteHidden=true."
+      ],
+      "limitation": "Explicit preview control tested; operating-system preference propagation was not tested."
+    },
+    "staticVisualQuality": {
+      "status": "FAIL",
+      "findings": [
+        "Static PNG loads and renders, but repeats the checkerboard wedges, contour contamination and waist/shoulder gaps."
+      ]
+    },
+    "eventBehavior": {
+      "status": "PASS",
+      "findings": [
+        "Automated tests pass for duplicate suppression, new-event interruption, hidden-stage stop, missing-media fallback, reduced motion and single completion."
+      ],
+      "limitation": "Event cases other than playback/reduced-motion were verified through the test harness, not individually clicked in the browser."
+    },
+    "fullVariantSet": {
+      "status": "BLOCKED",
+      "expected": 14,
+      "exported": 1,
+      "accepted": 0,
+      "findings": [
+        "Manifest contains only pan-rudek.correct.01.",
+        "production-plan.json lists the remaining 13 as BLOCKED; no delivery claim for those variants is supportable."
+      ]
+    },
+    "iPhoneExpoAcceptance": {
+      "status": "BLOCKED",
+      "findings": [
+        "No native iPhone/Expo device execution was performed. Browser inspection is not iPhone acceptance."
+      ]
+    }
+  },
+  "nextActions": [
+    "Repair clean artwork and hidden joint coverage within the existing character sources.",
+    "Re-run the bounded sample export and visual inspection until it reaches 90+ with no visible seams.",
+    "Only then produce all remaining 13 variants and per-variant static/reduced-motion equivalents.",
+    "Verify the complete manifest and test actual Expo iPhone playback before acceptance."
+  ],
+  "files": {
+    "assets/mascots/characters/pan-rudek/source/avatar-v01.png": {
+      "bytes": 2101476,
+      "sha256": "4b7de63159857b049a6c1019b6d31b5fd003863e47ef7762b47520fce0a07264"
+    },
+    "assets/mascots/characters/pan-rudek/avatar-v02.png": {
+      "bytes": 2024827,
+      "sha256": "7282d79be5e43124f850423a91b487bc2810671c6f33555ec3640dced645b8fc"
+    },
+    "assets/mascots/characters/pan-rudek/fullbody-v02.png": {
+      "bytes": 734782,
+      "sha256": "960f1b1384dddae19458baa1ff6de31aa1323d96a1ec2d9427b66d44674d847b"
+    },
+    "assets/mascots/characters/pan-rudek/static/pan-rudek.correct.01.png": {
+      "bytes": 124290,
+      "sha256": "1e7dfb1965d757095acd9cc8b4bfc4e4ca599dd4a0176afeea90d73cc996fcab"
+    },
+    "assets/mascots/characters/pan-rudek/animations/pan-rudek.correct.01.png": {
+      "bytes": 1512301,
+      "sha256": "d4d9d5130a92575b0b6b3bc827024bb16422dc1d7d89e70719b6b4bfb1708419"
+    },
+    "assets/mascots/characters/pan-rudek/manifest.json": {
+      "bytes": 6950,
+      "sha256": "cb9706b27d5aacbb514e3ea2d06b0360666ae319ec82fdacf613d77728cf5839"
+    },
+    "assets/mascots/characters/pan-rudek/rig/rig.json": {
+      "bytes": 4992,
+      "sha256": "415fa26da75da5ef582b29e45da9dd9229c3215fc20935bcd13c89b0757a15e6"
+    },
+    "assets/mascots/characters/pan-rudek/rig/character.svg": {
+      "bytes": 2958889,
+      "sha256": "a8c8081896ac09746f075093799080665c508209e40a65066bce7c20b942519e"
+    },
+    "assets/mascots/characters/pan-rudek/source/verify.mjs": {
+      "bytes": 2399,
+      "sha256": "b29b659a67311d15c8250623c424d94c168e37aed2ea955dddcb03de2b0a8cf9"
+    },
+    "assets/mascots/characters/pan-rudek/preview/player.mjs": {
+      "bytes": 1308,
+      "sha256": "a166eab0fd27c3166d139b679f6988d3189d48d7f3ea00b4d6cca6123a202372"
+    },
+    "assets/mascots/characters/pan-rudek/preview/index.html": {
+      "bytes": 5057104,
+      "sha256": "edbc33cc63855cb5f1c45bd4b20a2ab1108362bcfc121a256c9c1a30648f895d"
+    }
+  },
+  "modifications": [
+    "docs/design/mascots/characters/pan-rudek/evidence/independent-evaluation.json"
+  ],
+  "remainingRisks": [
+    "Current sample is unsuitable for shipping despite passing technical checks.",
+    "Long idle cadence and all unexported variants remain untested.",
+    "Browser preview compatibility does not establish app integration or native performance."
+  ]
+}

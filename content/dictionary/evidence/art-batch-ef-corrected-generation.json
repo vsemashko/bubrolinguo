@@ -1,0 +1,197 @@
+{
+  "entries": [
+    {
+      "lemma": "ser",
+      "selectionNumber": 228,
+      "prompt": "Original scene: A wedge of firm yellow cheese with two thin slices beside it on a board. No mascot, readable text, labels, or logos.",
+      "promptStatus": "intended job prompt; exact original call association not asserted",
+      "associationMethod": "Original-to-owned exact SHA256; word association reconstructed from independent actual-image audit05 and direct parent soup inspection; awaiting corrected association retest",
+      "priorFaultyManifest": "evidence/art-batch-ef-generation.json",
+      "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096d0-cefa-7572-8c79-0e0fc94fe417/exec-be5ea4e6-fa84-4b2a-9ff4-1be6745bd594.png",
+      "ownedPath": "content/dictionary/media/illustrations/batch-ef-corrected/ser.png",
+      "SHA256": "9514f23049f82db13386c56bd253fa0c126c33997ba1672e680434a2490b0613",
+      "bytes": 1540684,
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "thumbnailPath": "content/dictionary/media/illustrations/batch-ef-corrected/ser-160.png",
+      "sourceCopyHashMatch": true,
+      "qualityStatus": "PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "lemma": "jajko",
+      "selectionNumber": 229,
+      "prompt": "Original scene: Two hen eggs next to one halved boiled egg showing its yellow yolk and white. No mascot, readable text, labels, or logos.",
+      "promptStatus": "intended job prompt; exact original call association not asserted",
+      "associationMethod": "Original-to-owned exact SHA256; word association reconstructed from independent actual-image audit05 and direct parent soup inspection; awaiting corrected association retest",
+      "priorFaultyManifest": "evidence/art-batch-ef-generation.json",
+      "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096d0-cefa-7572-8c79-0e0fc94fe417/exec-82393df5-add6-419f-9069-2604ede71642.png",
+      "ownedPath": "content/dictionary/media/illustrations/batch-ef-corrected/jajko.png",
+      "SHA256": "6796eb0e54701a488ec628490abe3759d0955ed296dc1af3f51fae2d67d4c115",
+      "bytes": 1328925,
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "thumbnailPath": "content/dictionary/media/illustrations/batch-ef-corrected/jajko-160.png",
+      "sourceCopyHashMatch": true,
+      "qualityStatus": "PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "lemma": "zupa",
+      "selectionNumber": 233,
+      "prompt": "Original scene: A deep bowl of hot vegetable soup with broth, carrot rounds and potato pieces visible. No mascot, readable text, labels, or logos.",
+      "promptStatus": "intended job prompt; exact original call association not asserted",
+      "associationMethod": "Original-to-owned exact SHA256; word association reconstructed from independent actual-image audit05 and direct parent soup inspection; awaiting corrected association retest",
+      "priorFaultyManifest": "evidence/art-batch-ef-generation.json",
+      "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096d0-cefa-7572-8c79-0e0fc94fe417/exec-f452617f-c29f-4c54-87c1-4b108b07d184.png",
+      "ownedPath": "content/dictionary/media/illustrations/batch-ef-corrected/zupa.png",
+      "SHA256": "140ba1c69706c5ec488826b358034309048c185fe275bfaf7b35ede5ad2bed9f",
+      "bytes": 1544706,
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "thumbnailPath": "content/dictionary/media/illustrations/batch-ef-corrected/zupa-160.png",
+      "sourceCopyHashMatch": true,
+      "qualityStatus": "PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "lemma": "ryba",
+      "selectionNumber": 231,
+      "prompt": "Original scene: A whole cooked fish on an oval serving plate with a lemon wedge, its head and tail visible. No mascot, readable text, labels, or logos.",
+      "promptStatus": "intended job prompt; exact original call association not asserted",
+      "associationMethod": "Original-to-owned exact SHA256; word association reconstructed from independent actual-image audit05 and direct parent soup inspection; awaiting corrected association retest",
+      "priorFaultyManifest": "evidence/art-batch-ef-generation.json",
+      "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096d0-cefa-7572-8c79-0e0fc94fe417/exec-e6639183-0eef-4edb-95be-ba89323e680e.png",
+      "ownedPath": "content/dictionary/media/illustrations/batch-ef-corrected/ryba.png",
+      "SHA256": "7f08dc9dad8214c211e05b9165746d4d8987ac1efbe631a140c054558ee885ac",
+      "bytes": 2202523,
+      "dimensions": {
+        "width": 1536,
+        "height": 1024
+      },
+      "thumbnailPath": "content/dictionary/media/illustrations/batch-ef-corrected/ryba-160.png",
+      "sourceCopyHashMatch": true,
+      "qualityStatus": "PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "lemma": "banan",
+      "selectionNumber": 240,
+      "prompt": "Original scene: A single ripe yellow banana, partly peeled to show the pale fruit inside. No mascot, readable text, labels, or logos.",
+      "promptStatus": "intended job prompt; exact original call association not asserted",
+      "associationMethod": "Original-to-owned exact SHA256; word association reconstructed from independent actual-image audit05 and direct parent soup inspection; awaiting corrected association retest",
+      "priorFaultyManifest": "evidence/art-batch-ef-generation.json",
+      "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096d0-cefa-7572-8c79-0e0fc94fe417/exec-173eef46-6a18-48ba-96d6-271ad8724b3f.png",
+      "ownedPath": "content/dictionary/media/illustrations/batch-ef-corrected/banan.png",
+      "SHA256": "f154a0a53f46f1f424ba78a71909fafed13873d3ca6e6960148d7fba49fd3ca7",
+      "bytes": 1216280,
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "thumbnailPath": "content/dictionary/media/illustrations/batch-ef-corrected/banan-160.png",
+      "sourceCopyHashMatch": true,
+      "qualityStatus": "PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "lemma": "słońce",
+      "selectionNumber": 312,
+      "prompt": "A bright yellow sun over a blue lake reflected as a golden path on water. Original scene; no text, numerals, logos or mascots.",
+      "promptStatus": "intended job prompt; exact original call association not asserted",
+      "associationMethod": "Original-to-owned exact SHA256; word association reconstructed from independent actual-image audit05 and direct parent soup inspection; awaiting corrected association retest",
+      "priorFaultyManifest": "evidence/art-batch-ef-generation.json",
+      "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096d0-cefa-7572-8c79-0e0fc94fe417/exec-2028f301-3368-44db-a459-4ed260d7483d.png",
+      "ownedPath": "content/dictionary/media/illustrations/batch-ef-corrected/slonce.png",
+      "SHA256": "215beb6db5454cb190ea402e68635d3077e72bb6f25dfcf0e6ab6c113db2d45a",
+      "bytes": 1591959,
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "thumbnailPath": "content/dictionary/media/illustrations/batch-ef-corrected/slonce-160.png",
+      "sourceCopyHashMatch": true,
+      "qualityStatus": "PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "lemma": "deszcz",
+      "selectionNumber": 316,
+      "prompt": "Distinct raindrops running down a window with wet paving outside. Original scene; no text, numerals, logos or mascots.",
+      "promptStatus": "intended job prompt; exact original call association not asserted",
+      "associationMethod": "Original-to-owned exact SHA256; word association reconstructed from independent actual-image audit05 and direct parent soup inspection; awaiting corrected association retest",
+      "priorFaultyManifest": "evidence/art-batch-ef-generation.json",
+      "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096d0-cefa-7572-8c79-0e0fc94fe417/exec-1dc9ed48-f789-4a00-8fcd-6cb827e7dd6a.png",
+      "ownedPath": "content/dictionary/media/illustrations/batch-ef-corrected/deszcz.png",
+      "SHA256": "5b0e24b9e6bde3a3bffc002a4fc5865cee29623e62d83868bb735ff1fb50e126",
+      "bytes": 1807328,
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "thumbnailPath": "content/dictionary/media/illustrations/batch-ef-corrected/deszcz-160.png",
+      "sourceCopyHashMatch": true,
+      "qualityStatus": "PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "lemma": "drzewo",
+      "selectionNumber": 328,
+      "prompt": "One mature tree with thick trunk, spreading branches and a green crown on a lawn. Original scene; no text, numerals, logos or mascots.",
+      "promptStatus": "intended job prompt; exact original call association not asserted",
+      "associationMethod": "Original-to-owned exact SHA256; word association reconstructed from independent actual-image audit05 and direct parent soup inspection; awaiting corrected association retest",
+      "priorFaultyManifest": "evidence/art-batch-ef-generation.json",
+      "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096d0-cefa-7572-8c79-0e0fc94fe417/exec-338cbd0c-6d3c-41d0-8fab-cc2fa3cee5f6.png",
+      "ownedPath": "content/dictionary/media/illustrations/batch-ef-corrected/drzewo.png",
+      "SHA256": "bbea474775b540fdfd6cac0dec56c5a38fd79867c47da4c0cbf67af494c07533",
+      "bytes": 2313522,
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "thumbnailPath": "content/dictionary/media/illustrations/batch-ef-corrected/drzewo-160.png",
+      "sourceCopyHashMatch": true,
+      "qualityStatus": "PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "lemma": "kwiat",
+      "selectionNumber": 329,
+      "prompt": "One pink flower with layered petals, stem and two green leaves in close view. Original scene; no text, numerals, logos or mascots.",
+      "promptStatus": "intended job prompt; exact original call association not asserted",
+      "associationMethod": "Original-to-owned exact SHA256; word association reconstructed from independent actual-image audit05 and direct parent soup inspection; awaiting corrected association retest",
+      "priorFaultyManifest": "evidence/art-batch-ef-generation.json",
+      "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096d0-cefa-7572-8c79-0e0fc94fe417/exec-22a8806e-caff-4406-8df0-3f0df6bfe68f.png",
+      "ownedPath": "content/dictionary/media/illustrations/batch-ef-corrected/kwiat.png",
+      "SHA256": "050170d4f32cbf39fa1632ac84149a64e8f0607b42fc447a0ad1078f004c8a28",
+      "bytes": 1478515,
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "thumbnailPath": "content/dictionary/media/illustrations/batch-ef-corrected/kwiat-160.png",
+      "sourceCopyHashMatch": true,
+      "qualityStatus": "PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "lemma": "księżyc",
+      "selectionNumber": 313,
+      "prompt": "A bright full moon with craters above dark roof silhouettes. Original scene; no text, numerals, logos or mascots.",
+      "promptStatus": "intended job prompt; exact original call association not asserted",
+      "associationMethod": "Original-to-owned exact SHA256; word association reconstructed from independent actual-image audit05 and direct parent soup inspection; awaiting corrected association retest",
+      "priorFaultyManifest": "evidence/art-batch-ef-generation.json",
+      "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096d0-cefa-7572-8c79-0e0fc94fe417/exec-97d217f0-114a-4235-a169-d95b24f3b759.png",
+      "ownedPath": "content/dictionary/media/illustrations/batch-ef-corrected/ksiezyc.png",
+      "SHA256": "aa61df48fde5be7d53fde30b0f28a965d295152fb5daa589c40dd89ab9b4d721",
+      "bytes": 1483413,
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "thumbnailPath": "content/dictionary/media/illustrations/batch-ef-corrected/ksiezyc-160.png",
+      "sourceCopyHashMatch": true,
+      "qualityStatus": "PENDING_INDEPENDENT_REVIEW"
+    }
+  ],
+  "imageCalls": 0,
+  "repairType": "file association recovery, no new image generation",
+  "quarantined": "media/illustrations/batch-ef/"
+}

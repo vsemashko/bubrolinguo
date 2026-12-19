@@ -1,0 +1,61 @@
+{
+  "version": "character-task-launches/1",
+  "status": "queued-worktree-setup; persistent thread IDs not yet returned by list_threads",
+  "characterContract": "character-production-contract-v02.md",
+  "tasks": [
+    {
+      "characterId": "teodor-mostowski",
+      "title": "Teodor Mostowski — полный рост и анимации",
+      "clientThreadId": "client-new-thread:82367261-a476-4d53-9973-a434f89ccd03",
+      "hostId": "local"
+    },
+    {
+      "characterId": "dzejson-kabanos",
+      "title": "Dzejson Kabanos — полный рост и анимации",
+      "clientThreadId": "client-new-thread:3d437239-b77d-4d05-8f3b-bf5199982fae",
+      "hostId": "local"
+    },
+    {
+      "characterId": "profesor-zubrowski",
+      "title": "Profesor Żubrowski — полный рост и анимации",
+      "clientThreadId": "client-new-thread:4c3050bd-07d3-40cf-a493-823135cdb25e",
+      "hostId": "local"
+    },
+    {
+      "characterId": "szarlotka",
+      "title": "Szarlotka — полный рост и анимации",
+      "clientThreadId": "client-new-thread:b48ab542-3037-413d-bf70-5f1852664d8d",
+      "hostId": "local"
+    },
+    {
+      "characterId": "bociana",
+      "title": "Bociana — полный рост и анимации",
+      "clientThreadId": "client-new-thread:71a0447c-9365-4f8f-a05d-b9a97d0d7852",
+      "hostId": "local"
+    },
+    {
+      "characterId": "wydra-karolina",
+      "title": "Wydra Karolina — полный рост и анимации",
+      "clientThreadId": "client-new-thread:e42a804b-0db4-44f9-b6e2-6ae7e61132b2",
+      "hostId": "local"
+    },
+    {
+      "characterId": "pan-rudek",
+      "title": "Pan Rudek — полный рост и анимации",
+      "clientThreadId": "client-new-thread:2cb0a738-aa3f-46c8-9bcf-272cf1cc2f79",
+      "hostId": "local"
+    },
+    {
+      "kind": "design-system",
+      "title": "Bubrolinguo — дизайн-система приложения",
+      "clientThreadId": "client-new-thread:1e626ff8-3a4e-46f6-ac42-1cb685143141",
+      "hostId": "local"
+    }
+  ],
+  "budget": {
+    "codexUsedPercent": 37,
+    "ollamaUsedPercent": 5.45,
+    "ceilingPercent": 80
+  },
+  "latestUserCorrection": "The issue is matching brown iris colour; existing eye shapes already differ and should mostly be preserved."
+}

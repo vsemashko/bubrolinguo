@@ -1,0 +1,798 @@
+{
+  "version": "visual-word-registry-0.1",
+  "wordCount": 53,
+  "missingWordCount": 447,
+  "counts": {
+    "PENDING_INDEPENDENT_REVIEW": 10,
+    "PASS": 42,
+    "REVISE": 1
+  },
+  "entries": [
+    {
+      "lemma": "ja",
+      "selectionNumber": 1,
+      "path": "media/illustrations/direct-02/word-1.png",
+      "sha256": "1e2851562520b4e48c2df4bf3246269d7b036673043c9b7523d195d61ceb51b2",
+      "bytes": 1956405,
+      "visualReview": {
+        "status": "PENDING_INDEPENDENT_REVIEW",
+        "score": null,
+        "evidence": null
+      },
+      "generationEvidence": "evidence/art-direct-02/word-1.json",
+      "captureMethod": "Result paired with its job by promise value, never filesystem order"
+    },
+    {
+      "lemma": "ty",
+      "selectionNumber": 2,
+      "path": "media/illustrations/direct-02/word-2.png",
+      "sha256": "d282523d895cb21a1f563a7a561c1f8aa00a5849e39af929fe0c80b7af45f529",
+      "bytes": 2164341,
+      "visualReview": {
+        "status": "PENDING_INDEPENDENT_REVIEW",
+        "score": null,
+        "evidence": null
+      },
+      "generationEvidence": "evidence/art-direct-02/word-2.json",
+      "captureMethod": "Result paired with its job by promise value, never filesystem order"
+    },
+    {
+      "lemma": "on",
+      "selectionNumber": 3,
+      "path": "media/illustrations/direct-02/word-3.png",
+      "sha256": "507182e6d21140a3e20079bbe04aea6c12ff17d2e310c0524c4795aac9a629a7",
+      "bytes": 2194615,
+      "visualReview": {
+        "status": "PENDING_INDEPENDENT_REVIEW",
+        "score": null,
+        "evidence": null
+      },
+      "generationEvidence": "evidence/art-direct-02/word-3.json",
+      "captureMethod": "Result paired with its job by promise value, never filesystem order"
+    },
+    {
+      "lemma": "my",
+      "selectionNumber": 4,
+      "path": "media/illustrations/direct-02/word-4.png",
+      "sha256": "7040637d0f0ca57aa231f205114daa8c388542ba9e417cdb23a68fc4c110936f",
+      "bytes": 2083788,
+      "visualReview": {
+        "status": "PENDING_INDEPENDENT_REVIEW",
+        "score": null,
+        "evidence": null
+      },
+      "generationEvidence": "evidence/art-direct-02/word-4.json",
+      "captureMethod": "Result paired with its job by promise value, never filesystem order"
+    },
+    {
+      "lemma": "wy",
+      "selectionNumber": 5,
+      "path": "media/illustrations/direct-02/word-5.png",
+      "sha256": "9001b20a1f13cf9bfe10793cb163c3e9ef2b7a804c4f08a153c930a8c8b93e06",
+      "bytes": 1690344,
+      "visualReview": {
+        "status": "PENDING_INDEPENDENT_REVIEW",
+        "score": null,
+        "evidence": null
+      },
+      "generationEvidence": "evidence/art-direct-02/word-5.json",
+      "captureMethod": "Result paired with its job by promise value, never filesystem order"
+    },
+    {
+      "lemma": "pod",
+      "selectionNumber": 29,
+      "path": "media/illustrations/batch-b/pod-v1.png",
+      "sha256": "4e0c2337efd51395fc2a1654c4f2d710a6cb27a33f2a8676bee5af61326f0f22",
+      "bytes": 1444800,
+      "visualReview": {
+        "status": "PASS",
+        "score": 95,
+        "evidence": "evidence/word-media-review-03.json",
+        "reviewedPath": "content/dictionary/media/illustrations/batch-b/pod-v1.png"
+      },
+      "generationEvidence": "evidence/art-batch-b-generation.json",
+      "captureMethod": "see generation evidence"
+    },
+    {
+      "lemma": "pić",
+      "selectionNumber": 93,
+      "path": "media/illustrations/batch-b/pic-v1.png",
+      "sha256": "74500ff98d5698c460e69594cce918c5a0937feb839a8982cbbe63c4cd4539c1",
+      "bytes": 1898459,
+      "visualReview": {
+        "status": "PASS",
+        "score": 94,
+        "evidence": "evidence/word-media-review-03.json",
+        "reviewedPath": "content/dictionary/media/illustrations/batch-b/pic-v1.png"
+      },
+      "generationEvidence": "evidence/art-batch-b-generation.json",
+      "captureMethod": "see generation evidence"
+    },
+    {
+      "lemma": "iść",
+      "selectionNumber": 117,
+      "path": "media/illustrations/batch-b/isc-v1.png",
+      "sha256": "e1e72ff59dd38031972383ad2808d8657afc226194148ad029181415fc3960b9",
+      "bytes": 1723130,
+      "visualReview": {
+        "status": "PASS",
+        "score": 93,
+        "evidence": "evidence/word-media-review-03.json",
+        "reviewedPath": "content/dictionary/media/illustrations/batch-b/isc-v1.png"
+      },
+      "generationEvidence": "evidence/art-batch-b-generation.json",
+      "captureMethod": "see generation evidence"
+    },
+    {
+      "lemma": "dziecko",
+      "selectionNumber": 171,
+      "path": "media/illustrations/batch-a/dziecko.png",
+      "sha256": "8c9e68364cffc31bcb146d5b0715fe28d87d96dabca9ee402a3276b3435adbce",
+      "bytes": 1793679,
+      "visualReview": {
+        "status": "PASS",
+        "score": 91,
+        "evidence": "evidence/word-media-review-03.json",
+        "reviewedPath": "content/dictionary/media/illustrations/batch-a/dziecko.png"
+      },
+      "generationEvidence": "evidence/art-batch-a-generation.json",
+      "captureMethod": "see generation evidence"
+    },
+    {
+      "lemma": "dom",
+      "selectionNumber": 194,
+      "path": "media/illustrations/dom-v1.png",
+      "sha256": "9ddd9e946b75d9f331336547800d0bb1050e7105ccbbae64914a2be66194d34d",
+      "bytes": 1418651,
+      "visualReview": {
+        "status": "PASS",
+        "score": 92,
+        "evidence": "evidence/word-media-review-02.json",
+        "reviewedPath": "content/dictionary/media/illustrations/dom-v1.png"
+      },
+      "generationEvidence": null,
+      "captureMethod": "see generation evidence"
+    },
+    {
+      "lemma": "drzwi",
+      "selectionNumber": 200,
+      "path": "media/illustrations/batch-d/drzwi-v1.png",
+      "sha256": "5d60a1e7083c6f4f44b6b35eccd30e60ed309fc1c0d255ac68e1114309421cc4",
+      "bytes": 1451770,
+      "visualReview": {
+        "status": "PASS",
+        "score": 95,
+        "evidence": "evidence/word-media-review-04.json",
+        "reviewedPath": "content/dictionary/media/illustrations/batch-d/drzwi-v1.png"
+      },
+      "generationEvidence": "evidence/art-batch-d-generation.json",
+      "captureMethod": "see generation evidence"
+    },
+    {
+      "lemma": "okno",
+      "selectionNumber": 201,
+      "path": "media/illustrations/batch-d/okno-v1.png",
+      "sha256": "47db2a5701c4487cea56317a8d09b7014546b2f6b64b415a38b4dc31b87cefc9",
+      "bytes": 1903090,
+      "visualReview": {
+        "status": "PASS",
+        "score": 94,
+        "evidence": "evidence/word-media-review-04.json",
+        "reviewedPath": "content/dictionary/media/illustrations/batch-d/okno-v1.png"
+      },
+      "generationEvidence": "evidence/art-batch-d-generation.json",
+      "captureMethod": "see generation evidence"
+    },
+    {
+      "lemma": "stół",
+      "selectionNumber": 204,
+      "path": "media/illustrations/batch-c/stol.png",
+      "sha256": "ae58457b951426533fbf3337ba2e054dfeb854a384218d30de661c62f1609286",
+      "bytes": 1276158,
+      "visualReview": {
+        "status": "PASS",
+        "score": 95,
+        "evidence": "evidence/word-media-review-04.json",
+        "reviewedPath": "content/dictionary/media/illustrations/batch-c/stol.png"
+      },
+      "generationEvidence": "evidence/art-batch-c-generation.json",
+      "captureMethod": "see generation evidence"
+    },
+    {
+      "lemma": "krzesło",
+      "selectionNumber": 205,
+      "path": "media/illustrations/batch-d/krzeslo-v1.png",
+      "sha256": "1cdac949fbe7f3dbffc603ab0cb8642ad35cbc7260daa0e7e5d89b86c6c4f9a8",
+      "bytes": 1416297,
+      "visualReview": {
+        "status": "PASS",
+        "score": 95,
+        "evidence": "evidence/word-media-review-04.json",
+        "reviewedPath": "content/dictionary/media/illustrations/batch-d/krzeslo-v1.png"
+      },
+      "generationEvidence": "evidence/art-batch-d-generation.json",
+      "captureMethod": "see generation evidence"
+    },
+    {
+      "lemma": "łóżko",
+      "selectionNumber": 206,
+      "path": "media/illustrations/batch-d/lozko-v1.png",
+      "sha256": "5ced2f5e241f9894d247b9a01dc69ce773865ca7f9c00d5ce3180e9996a50b01",
+      "bytes": 1572790,
+      "visualReview": {
+        "status": "PASS",
+        "score": 94,
+        "evidence": "evidence/word-media-review-04.json",
+        "reviewedPath": "content/dictionary/media/illustrations/batch-d/lozko-v1.png"
+      },
+      "generationEvidence": "evidence/art-batch-d-generation.json",
+      "captureMethod": "see generation evidence"
+    },
+    {
+      "lemma": "woda",
+      "selectionNumber": 220,
+      "path": "media/illustrations/woda-v1.png",
+      "sha256": "f8fd0d85dd5b295fcc3e9ec5af92229f3bd5b1f81891f1ead98594a9c2afd285",
+      "bytes": 1097655,
+      "visualReview": {
+        "status": "PASS",
+        "score": 94,
+        "evidence": "evidence/word-media-review-01.json",
+        "reviewedPath": "content/dictionary/media/illustrations/woda-v1.png"
+      },
+      "generationEvidence": null,
+      "captureMethod": "see generation evidence"
+    },
+    {
+      "lemma": "kawa",
+      "selectionNumber": 221,
+      "path": "media/illustrations/batch-a/kawa.png",
+      "sha256": "c70ffa851304851c4ac6a51e4868c930010578cec620acc3cacfc95aa205e88c",
+      "bytes": 1412538,
+      "visualReview": {
+        "status": "PASS",
+        "score": 95,
+        "evidence": "evidence/word-media-review-03.json",
+        "reviewedPath": "content/dictionary/media/illustrations/batch-a/kawa.png"
+      },
+      "generationEvidence": "evidence/art-batch-a-generation.json",
+      "captureMethod": "see generation evidence"
+    },
+    {
+      "lemma": "mleko",
+      "selectionNumber": 223,
+      "path": "media/illustrations/qualification-light/mleko.png",
+      "sha256": "c36a9e1db2f99a7fcbf5e33cf37eb5169b96706b12da90f2ef8add59be75bde6",
+      "bytes": 1551297,
+      "visualReview": {
+        "status": "PASS",
+        "score": 92,
+        "evidence": "evidence/art-light-qualification-review.json",
+        "reviewedPath": "content/dictionary/media/illustrations/qualification-light/mleko.png"
+      },
+      "generationEvidence": null,
+      "captureMethod": "see generation evidence"
+    },
+    {
+      "lemma": "chleb",
+      "selectionNumber": 225,
+      "path": "media/illustrations/batch-b/chleb-v1.png",
+      "sha256": "68cd6041749fe0aa9b8304139018df52cd518482173ed677daac3a4d0af73c8b",
+      "bytes": 1874791,
+      "visualReview": {
+        "status": "PASS",
+        "score": 94,
+        "evidence": "evidence/word-media-review-03.json",
+        "reviewedPath": "content/dictionary/media/illustrations/batch-b/chleb-v1.png"
+      },
+      "generationEvidence": "evidence/art-batch-b-generation.json",
+      "captureMethod": "see generation evidence"
+    },
+    {
+      "lemma": "ser",
+      "selectionNumber": 228,
+      "path": "media/illustrations/batch-ef-corrected/ser.png",
+      "sha256": "9514f23049f82db13386c56bd253fa0c126c33997ba1672e680434a2490b0613",
+      "bytes": 1540684,
+      "visualReview": {
+        "status": "PASS",
+        "score": 94,
+        "evidence": "evidence/word-media-review-06.json",
+        "reviewedPath": "content/dictionary/media/illustrations/batch-ef-corrected/ser.png"
+      },
+      "generationEvidence": "evidence/art-batch-ef-corrected-generation.json",
+      "captureMethod": "Original-to-owned exact SHA256; word association reconstructed from independent actual-image audit05 and direct parent soup inspection; awaiting corrected association retest"
+    },
+    {
+      "lemma": "jajko",
+      "selectionNumber": 229,
+      "path": "media/illustrations/batch-ef-corrected/jajko.png",
+      "sha256": "6796eb0e54701a488ec628490abe3759d0955ed296dc1af3f51fae2d67d4c115",
+      "bytes": 1328925,
+      "visualReview": {
+        "status": "PASS",
+        "score": 94,
+        "evidence": "evidence/word-media-review-06.json",
+        "reviewedPath": "content/dictionary/media/illustrations/batch-ef-corrected/jajko.png"
+      },
+      "generationEvidence": "evidence/art-batch-ef-corrected-generation.json",
+      "captureMethod": "Original-to-owned exact SHA256; word association reconstructed from independent actual-image audit05 and direct parent soup inspection; awaiting corrected association retest"
+    },
+    {
+      "lemma": "ryba",
+      "selectionNumber": 231,
+      "path": "media/illustrations/batch-ef-corrected/ryba.png",
+      "sha256": "7f08dc9dad8214c211e05b9165746d4d8987ac1efbe631a140c054558ee885ac",
+      "bytes": 2202523,
+      "visualReview": {
+        "status": "PASS",
+        "score": 92,
+        "evidence": "evidence/word-media-review-06.json",
+        "reviewedPath": "content/dictionary/media/illustrations/batch-ef-corrected/ryba.png"
+      },
+      "generationEvidence": "evidence/art-batch-ef-corrected-generation.json",
+      "captureMethod": "Original-to-owned exact SHA256; word association reconstructed from independent actual-image audit05 and direct parent soup inspection; awaiting corrected association retest"
+    },
+    {
+      "lemma": "zupa",
+      "selectionNumber": 233,
+      "path": "media/illustrations/batch-ef-corrected/zupa.png",
+      "sha256": "140ba1c69706c5ec488826b358034309048c185fe275bfaf7b35ede5ad2bed9f",
+      "bytes": 1544706,
+      "visualReview": {
+        "status": "PASS",
+        "score": 94,
+        "evidence": "evidence/word-media-review-06.json",
+        "reviewedPath": "content/dictionary/media/illustrations/batch-ef-corrected/zupa.png"
+      },
+      "generationEvidence": "evidence/art-batch-ef-corrected-generation.json",
+      "captureMethod": "Original-to-owned exact SHA256; word association reconstructed from independent actual-image audit05 and direct parent soup inspection; awaiting corrected association retest"
+    },
+    {
+      "lemma": "jabłko",
+      "selectionNumber": 239,
+      "path": "media/illustrations/batch-c/jablko.png",
+      "sha256": "74147f1ccfa8023d6dcd68025f318f99951dc6cb73311614f920ef09048127be",
+      "bytes": 1608989,
+      "visualReview": {
+        "status": "PASS",
+        "score": 95,
+        "evidence": "evidence/word-media-review-04.json",
+        "reviewedPath": "content/dictionary/media/illustrations/batch-c/jablko.png"
+      },
+      "generationEvidence": "evidence/art-batch-c-generation.json",
+      "captureMethod": "see generation evidence"
+    },
+    {
+      "lemma": "banan",
+      "selectionNumber": 240,
+      "path": "media/illustrations/batch-ef-corrected/banan.png",
+      "sha256": "f154a0a53f46f1f424ba78a71909fafed13873d3ca6e6960148d7fba49fd3ca7",
+      "bytes": 1216280,
+      "visualReview": {
+        "status": "PASS",
+        "score": 91,
+        "evidence": "evidence/word-media-review-06.json",
+        "reviewedPath": "content/dictionary/media/illustrations/batch-ef-corrected/banan.png"
+      },
+      "generationEvidence": "evidence/art-batch-ef-corrected-generation.json",
+      "captureMethod": "Original-to-owned exact SHA256; word association reconstructed from independent actual-image audit05 and direct parent soup inspection; awaiting corrected association retest"
+    },
+    {
+      "lemma": "samochód",
+      "selectionNumber": 263,
+      "path": "media/illustrations/batch-c/samochod.png",
+      "sha256": "a89ae82e7ddb333656aff2fd8971441315f3c8496cc43a6fde44d09e06b32f24",
+      "bytes": 1726477,
+      "visualReview": {
+        "status": "PASS",
+        "score": 93,
+        "evidence": "evidence/word-media-review-04.json",
+        "reviewedPath": "content/dictionary/media/illustrations/batch-c/samochod.png"
+      },
+      "generationEvidence": "evidence/art-batch-c-generation.json",
+      "captureMethod": "see generation evidence"
+    },
+    {
+      "lemma": "autobus",
+      "selectionNumber": 264,
+      "path": "media/illustrations/batch-gh/autobus-264.png",
+      "sha256": "770ef5eef29c7e9cac5d2ec73b55e61dece8010eeec6a562b9118e8fe7436596",
+      "bytes": 2055822,
+      "visualReview": {
+        "status": "PASS",
+        "score": 92,
+        "evidence": "evidence/word-media-review-06.json",
+        "reviewedPath": "content/dictionary/media/illustrations/batch-gh/autobus-264.png"
+      },
+      "generationEvidence": "evidence/art-batch-gh-repaired-generation.json",
+      "captureMethod": "see generation evidence"
+    },
+    {
+      "lemma": "pociąg",
+      "selectionNumber": 266,
+      "path": "media/illustrations/batch-gh/pociag-266.png",
+      "sha256": "bc8d8d9ada40a0c8d10615aa48522aac8c108ca6efaaa933cdeaf33884850e1e",
+      "bytes": 2120492,
+      "visualReview": {
+        "status": "PASS",
+        "score": 91,
+        "evidence": "evidence/word-media-review-06.json",
+        "reviewedPath": "content/dictionary/media/illustrations/batch-gh/pociag-266.png"
+      },
+      "generationEvidence": "evidence/art-batch-gh-repaired-generation.json",
+      "captureMethod": "see generation evidence"
+    },
+    {
+      "lemma": "samolot",
+      "selectionNumber": 267,
+      "path": "media/illustrations/batch-gh/samolot-267.png",
+      "sha256": "93b819990dbec64c130d664d2c38d15e4dd37fa09f98801a15df27fb6710a14f",
+      "bytes": 1608709,
+      "visualReview": {
+        "status": "PASS",
+        "score": 91,
+        "evidence": "evidence/word-media-review-06.json",
+        "reviewedPath": "content/dictionary/media/illustrations/batch-gh/samolot-267.png"
+      },
+      "generationEvidence": "evidence/art-batch-gh-repaired-generation.json",
+      "captureMethod": "see generation evidence"
+    },
+    {
+      "lemma": "rower",
+      "selectionNumber": 268,
+      "path": "media/illustrations/batch-d/rower-v1.png",
+      "sha256": "de8982ef7f53e9b5cf464d4566386e3938a9ec5d77fbc7b6368162a34fe0c96d",
+      "bytes": 1457537,
+      "visualReview": {
+        "status": "PASS",
+        "score": 93,
+        "evidence": "evidence/word-media-review-04.json",
+        "reviewedPath": "content/dictionary/media/illustrations/batch-d/rower-v1.png"
+      },
+      "generationEvidence": "evidence/art-batch-d-generation.json",
+      "captureMethod": "see generation evidence"
+    },
+    {
+      "lemma": "sklep",
+      "selectionNumber": 276,
+      "path": "media/illustrations/batch-gh/sklep-276.png",
+      "sha256": "7f7619cc99004d5f054bb725e7dbaf37596225749ecc1c554c278f86a92dc265",
+      "bytes": 1906486,
+      "visualReview": {
+        "status": "PASS",
+        "score": 91,
+        "evidence": "evidence/word-media-review-06.json",
+        "reviewedPath": "content/dictionary/media/illustrations/batch-gh/sklep-276.png"
+      },
+      "generationEvidence": "evidence/art-batch-gh-repaired-generation.json",
+      "captureMethod": "see generation evidence"
+    },
+    {
+      "lemma": "plecak",
+      "selectionNumber": 282,
+      "path": "media/illustrations/batch-gh/plecak-282.png",
+      "sha256": "d8837a0b274342262b5b53006c67a83c4414af977bee65ff985be0e4e6065d59",
+      "bytes": 2281762,
+      "visualReview": {
+        "status": "PASS",
+        "score": 92,
+        "evidence": "evidence/word-media-review-06.json",
+        "reviewedPath": "content/dictionary/media/illustrations/batch-gh/plecak-282.png"
+      },
+      "generationEvidence": "evidence/art-batch-gh-repaired-generation.json",
+      "captureMethod": "see generation evidence"
+    },
+    {
+      "lemma": "szkoła",
+      "selectionNumber": 284,
+      "path": "media/illustrations/batch-gh-repaired/szkola-v2.png",
+      "sha256": "ce6302472b431849d0b0912c096cfc99b80ab842e2ce907135447e77c64cd931",
+      "bytes": 1946569,
+      "visualReview": {
+        "status": "PASS",
+        "score": 92,
+        "evidence": "evidence/word-media-review-06.json",
+        "reviewedPath": "content/dictionary/media/illustrations/batch-gh-repaired/szkola-v2.png"
+      },
+      "generationEvidence": "evidence/art-batch-gh-repaired-generation.json",
+      "captureMethod": "explicit result path immediately after image_gen call"
+    },
+    {
+      "lemma": "książka",
+      "selectionNumber": 292,
+      "path": "media/illustrations/batch-c/ksiazka.png",
+      "sha256": "00b0da279749c05c56e8cf2dc252708354956130712eb2c66f8295eef050cf33",
+      "bytes": 1367823,
+      "visualReview": {
+        "status": "PASS",
+        "score": 95,
+        "evidence": "evidence/word-media-review-04.json",
+        "reviewedPath": "content/dictionary/media/illustrations/batch-c/ksiazka.png"
+      },
+      "generationEvidence": "evidence/art-batch-c-generation.json",
+      "captureMethod": "see generation evidence"
+    },
+    {
+      "lemma": "telefon",
+      "selectionNumber": 302,
+      "path": "media/illustrations/batch-c/telefon.png",
+      "sha256": "4ab3d5d462fac03262ffe535eb980384951f297b04934c30f76bc6ba3f288b93",
+      "bytes": 1525169,
+      "visualReview": {
+        "status": "PASS",
+        "score": 90,
+        "evidence": "evidence/word-media-review-04.json",
+        "reviewedPath": "content/dictionary/media/illustrations/batch-c/telefon.png"
+      },
+      "generationEvidence": "evidence/art-batch-c-generation.json",
+      "captureMethod": "see generation evidence"
+    },
+    {
+      "lemma": "słońce",
+      "selectionNumber": 312,
+      "path": "media/illustrations/batch-ef-corrected/slonce.png",
+      "sha256": "215beb6db5454cb190ea402e68635d3077e72bb6f25dfcf0e6ab6c113db2d45a",
+      "bytes": 1591959,
+      "visualReview": {
+        "status": "PASS",
+        "score": 94,
+        "evidence": "evidence/word-media-review-06.json",
+        "reviewedPath": "content/dictionary/media/illustrations/batch-ef-corrected/slonce.png"
+      },
+      "generationEvidence": "evidence/art-batch-ef-corrected-generation.json",
+      "captureMethod": "Original-to-owned exact SHA256; word association reconstructed from independent actual-image audit05 and direct parent soup inspection; awaiting corrected association retest"
+    },
+    {
+      "lemma": "księżyc",
+      "selectionNumber": 313,
+      "path": "media/illustrations/batch-ef-corrected/ksiezyc.png",
+      "sha256": "aa61df48fde5be7d53fde30b0f28a965d295152fb5daa589c40dd89ab9b4d721",
+      "bytes": 1483413,
+      "visualReview": {
+        "status": "PASS",
+        "score": 93,
+        "evidence": "evidence/word-media-review-06.json",
+        "reviewedPath": "content/dictionary/media/illustrations/batch-ef-corrected/ksiezyc.png"
+      },
+      "generationEvidence": "evidence/art-batch-ef-corrected-generation.json",
+      "captureMethod": "Original-to-owned exact SHA256; word association reconstructed from independent actual-image audit05 and direct parent soup inspection; awaiting corrected association retest"
+    },
+    {
+      "lemma": "deszcz",
+      "selectionNumber": 316,
+      "path": "media/illustrations/batch-ef-corrected/deszcz.png",
+      "sha256": "5b0e24b9e6bde3a3bffc002a4fc5865cee29623e62d83868bb735ff1fb50e126",
+      "bytes": 1807328,
+      "visualReview": {
+        "status": "REVISE",
+        "score": 86,
+        "evidence": "evidence/word-media-review-06.json",
+        "reviewedPath": "content/dictionary/media/illustrations/batch-ef-corrected/deszcz.png"
+      },
+      "generationEvidence": "evidence/art-batch-ef-corrected-generation.json",
+      "captureMethod": "Original-to-owned exact SHA256; word association reconstructed from independent actual-image audit05 and direct parent soup inspection; awaiting corrected association retest"
+    },
+    {
+      "lemma": "rzeka",
+      "selectionNumber": 323,
+      "path": "media/illustrations/direct-01/word-323.png",
+      "sha256": "a7324df4bb0c1809cc4a496a1ee845b75f167e2c4994c82ef0c765db28e982b6",
+      "bytes": 2193138,
+      "visualReview": {
+        "status": "PENDING_INDEPENDENT_REVIEW",
+        "score": null,
+        "evidence": null
+      },
+      "generationEvidence": "evidence/art-direct-01/word-323.json",
+      "captureMethod": "explicit result path immediately following generation"
+    },
+    {
+      "lemma": "jezioro",
+      "selectionNumber": 324,
+      "path": "media/illustrations/direct-01/word-324.png",
+      "sha256": "ecaf95f0455f249d9b9b8361f4f69b4d282bd4374935cfd946e796be97da5326",
+      "bytes": 2282654,
+      "visualReview": {
+        "status": "PENDING_INDEPENDENT_REVIEW",
+        "score": null,
+        "evidence": null
+      },
+      "generationEvidence": "evidence/art-direct-01/word-324.json",
+      "captureMethod": "explicit result path immediately following generation"
+    },
+    {
+      "lemma": "morze",
+      "selectionNumber": 325,
+      "path": "media/illustrations/direct-01/word-325.png",
+      "sha256": "18208a89421ab3498c4226c40b16b5bd56c179be84ec782159b757867c9b37a5",
+      "bytes": 2069409,
+      "visualReview": {
+        "status": "PENDING_INDEPENDENT_REVIEW",
+        "score": null,
+        "evidence": null
+      },
+      "generationEvidence": "evidence/art-direct-01/word-325.json",
+      "captureMethod": "explicit result path immediately following generation"
+    },
+    {
+      "lemma": "góra",
+      "selectionNumber": 326,
+      "path": "media/illustrations/direct-01/word-326.png",
+      "sha256": "69739444bbd5d15b1329d52436c4778ea874fa665d81bdbde3db4b1524a9b4b0",
+      "bytes": 2348774,
+      "visualReview": {
+        "status": "PENDING_INDEPENDENT_REVIEW",
+        "score": null,
+        "evidence": null
+      },
+      "generationEvidence": "evidence/art-direct-01/word-326.json",
+      "captureMethod": "explicit result path immediately following generation"
+    },
+    {
+      "lemma": "las",
+      "selectionNumber": 327,
+      "path": "media/illustrations/direct-01/word-327.png",
+      "sha256": "e5009bcbc401d6588b0bcdcde23c78b2997f6b2e1a5d4bc7ad49ae8ded10db2a",
+      "bytes": 2736182,
+      "visualReview": {
+        "status": "PENDING_INDEPENDENT_REVIEW",
+        "score": null,
+        "evidence": null
+      },
+      "generationEvidence": "evidence/art-direct-01/word-327.json",
+      "captureMethod": "explicit result path immediately following generation"
+    },
+    {
+      "lemma": "drzewo",
+      "selectionNumber": 328,
+      "path": "media/illustrations/batch-ef-corrected/drzewo.png",
+      "sha256": "bbea474775b540fdfd6cac0dec56c5a38fd79867c47da4c0cbf67af494c07533",
+      "bytes": 2313522,
+      "visualReview": {
+        "status": "PASS",
+        "score": 91,
+        "evidence": "evidence/word-media-review-06.json",
+        "reviewedPath": "content/dictionary/media/illustrations/batch-ef-corrected/drzewo.png"
+      },
+      "generationEvidence": "evidence/art-batch-ef-corrected-generation.json",
+      "captureMethod": "Original-to-owned exact SHA256; word association reconstructed from independent actual-image audit05 and direct parent soup inspection; awaiting corrected association retest"
+    },
+    {
+      "lemma": "kwiat",
+      "selectionNumber": 329,
+      "path": "media/illustrations/batch-ef-corrected/kwiat.png",
+      "sha256": "050170d4f32cbf39fa1632ac84149a64e8f0607b42fc447a0ad1078f004c8a28",
+      "bytes": 1478515,
+      "visualReview": {
+        "status": "PASS",
+        "score": 93,
+        "evidence": "evidence/word-media-review-06.json",
+        "reviewedPath": "content/dictionary/media/illustrations/batch-ef-corrected/kwiat.png"
+      },
+      "generationEvidence": "evidence/art-batch-ef-corrected-generation.json",
+      "captureMethod": "Original-to-owned exact SHA256; word association reconstructed from independent actual-image audit05 and direct parent soup inspection; awaiting corrected association retest"
+    },
+    {
+      "lemma": "pies",
+      "selectionNumber": 332,
+      "path": "media/illustrations/batch-a/pies.png",
+      "sha256": "b3d1adca007bb82abd85e7a9a66a401655df90836444861ca2c24f35fa99074b",
+      "bytes": 1599712,
+      "visualReview": {
+        "status": "PASS",
+        "score": 94,
+        "evidence": "evidence/word-media-review-03.json",
+        "reviewedPath": "content/dictionary/media/illustrations/batch-a/pies.png"
+      },
+      "generationEvidence": "evidence/art-batch-a-generation.json",
+      "captureMethod": "see generation evidence"
+    },
+    {
+      "lemma": "kot",
+      "selectionNumber": 333,
+      "path": "media/illustrations/batch-a/kot.png",
+      "sha256": "e1b7a5838a9a763c721f50697dcdc40a2f6a177df226a6b31fd4809836807b1f",
+      "bytes": 1664426,
+      "visualReview": {
+        "status": "PASS",
+        "score": 94,
+        "evidence": "evidence/word-media-review-03.json",
+        "reviewedPath": "content/dictionary/media/illustrations/batch-a/kot.png"
+      },
+      "generationEvidence": "evidence/art-batch-a-generation.json",
+      "captureMethod": "see generation evidence"
+    },
+    {
+      "lemma": "ręka",
+      "selectionNumber": 345,
+      "path": "media/illustrations/batch-a/reka.png",
+      "sha256": "60a02f96e2321dc3620da4fcfe2f4d9fa8e42aaeafaf1f1a572e40824c1da76b",
+      "bytes": 1325831,
+      "visualReview": {
+        "status": "PASS",
+        "score": 92,
+        "evidence": "evidence/word-media-review-03.json",
+        "reviewedPath": "content/dictionary/media/illustrations/batch-a/reka.png"
+      },
+      "generationEvidence": "evidence/art-batch-a-generation.json",
+      "captureMethod": "see generation evidence"
+    },
+    {
+      "lemma": "szpital",
+      "selectionNumber": 358,
+      "path": "media/illustrations/batch-gh-repaired/szpital-v2.png",
+      "sha256": "32b7cdcbe95f680e538660b81f5472fcd8db13cbcea3804228a161cb1649266f",
+      "bytes": 1722614,
+      "visualReview": {
+        "status": "PASS",
+        "score": 92,
+        "evidence": "evidence/word-media-review-06.json",
+        "reviewedPath": "content/dictionary/media/illustrations/batch-gh-repaired/szpital-v2.png"
+      },
+      "generationEvidence": "evidence/art-batch-gh-repaired-generation.json",
+      "captureMethod": "explicit result path immediately after image_gen call"
+    },
+    {
+      "lemma": "koszula",
+      "selectionNumber": 363,
+      "path": "media/illustrations/batch-gh/koszula-363.png",
+      "sha256": "f5c51ef14f80c5115f21d982c857fd61137318aa674280e7fe529ab812fe61d8",
+      "bytes": 1431429,
+      "visualReview": {
+        "status": "PASS",
+        "score": 93,
+        "evidence": "evidence/word-media-review-06.json",
+        "reviewedPath": "content/dictionary/media/illustrations/batch-gh/koszula-363.png"
+      },
+      "generationEvidence": "evidence/art-batch-gh-repaired-generation.json",
+      "captureMethod": "see generation evidence"
+    },
+    {
+      "lemma": "spodnie",
+      "selectionNumber": 364,
+      "path": "media/illustrations/batch-gh/spodnie-364.png",
+      "sha256": "8e3f52d34ae5d1abf89155bd3b11ced3ed91ad30452b0edc667ced89fcddaae3",
+      "bytes": 1499726,
+      "visualReview": {
+        "status": "PASS",
+        "score": 94,
+        "evidence": "evidence/word-media-review-06.json",
+        "reviewedPath": "content/dictionary/media/illustrations/batch-gh/spodnie-364.png"
+      },
+      "generationEvidence": "evidence/art-batch-gh-repaired-generation.json",
+      "captureMethod": "see generation evidence"
+    },
+    {
+      "lemma": "but",
+      "selectionNumber": 366,
+      "path": "media/illustrations/batch-gh-repaired/but-v2.png",
+      "sha256": "613d5df13df6ddb549241d6bdbb4fddcd22d72462db9bbd50e426d15c4dfb13f",
+      "bytes": 1925930,
+      "visualReview": {
+        "status": "PASS",
+        "score": 94,
+        "evidence": "evidence/word-media-review-06.json",
+        "reviewedPath": "content/dictionary/media/illustrations/batch-gh-repaired/but-v2.png"
+      },
+      "generationEvidence": "evidence/art-batch-gh-repaired-generation.json",
+      "captureMethod": "explicit result path immediately after image_gen call"
+    },
+    {
+      "lemma": "mały",
+      "selectionNumber": 409,
+      "path": "media/illustrations/batch-b/maly-v1.png",
+      "sha256": "1f2defc806f2af95f3ea81306fb6964f62c0766efc827f52f978b7978bfabaf0",
+      "bytes": 1713437,
+      "visualReview": {
+        "status": "PASS",
+        "score": 92,
+        "evidence": "evidence/word-media-review-03.json",
+        "reviewedPath": "content/dictionary/media/illustrations/batch-b/maly-v1.png"
+      },
+      "generationEvidence": "evidence/art-batch-b-generation.json",
+      "captureMethod": "see generation evidence"
+    }
+  ],
+  "note": "One current file per lemma. Quarantined manifests and duplicate historical files never inflate word coverage. Review binds lemma+filehash, not filehash alone."
+}

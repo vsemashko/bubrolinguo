@@ -1,0 +1,18 @@
+{
+  "lemma": "szpital",
+  "selectionNumber": 358,
+  "prompt": "Edit this original hospital illustration only to remove all numeric or letter-like UI marks from both heart monitors. Each display should contain just one simple green waveform line on a plain dark field, without numbers, letters or interface icons. Preserve nurse, patient, beds, lighting, room and composition unchanged. No other edits. This is a dictionary image of a hospital.",
+  "captureMethod": "explicit result path immediately after image_gen call",
+  "replaces": "szpital-358.png",
+  "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a09653-de3d-7fa0-b4be-9fa912340f75/exec-45497f23-f82f-4fa0-880b-5491e92414e1.png",
+  "ownedPath": "content/dictionary/media/illustrations/batch-gh-repaired/szpital-v2.png",
+  "SHA256": "32b7cdcbe95f680e538660b81f5472fcd8db13cbcea3804228a161cb1649266f",
+  "bytes": 1722614,
+  "dimensions": {
+    "width": 1254,
+    "height": 1254
+  },
+  "thumbnailPath": "content/dictionary/media/illustrations/batch-gh-repaired/szpital-v2-160.png",
+  "sourceCopyHashMatch": true,
+  "qualityStatus": "PENDING_INDEPENDENT_REVIEW"
+}

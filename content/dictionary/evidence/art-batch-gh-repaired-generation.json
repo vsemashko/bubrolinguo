@@ -1,0 +1,173 @@
+{
+  "entries": [
+    {
+      "lemma": "szkoła",
+      "selectionNumber": 284,
+      "prompt": "Edit this original school illustration only to remove every alphabet letter from the classroom posters in the distant doorway. Replace the yellow A-like poster and other poster contents with simple blank colored paper or non-letter geometric circles. Keep all children, teacher, school architecture, lighting, clock and composition unchanged. No readable text, letters, numbers, logos or new marks. This is a dictionary image of a school.",
+      "captureMethod": "explicit result path immediately after image_gen call",
+      "replaces": "szkola-284.png",
+      "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a09653-de3d-7fa0-b4be-9fa912340f75/exec-9880af6f-4e30-4623-bcd5-d457224379b8.png",
+      "ownedPath": "content/dictionary/media/illustrations/batch-gh-repaired/szkola-v2.png",
+      "SHA256": "ce6302472b431849d0b0912c096cfc99b80ab842e2ce907135447e77c64cd931",
+      "bytes": 1946569,
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "thumbnailPath": "content/dictionary/media/illustrations/batch-gh-repaired/szkola-v2-160.png",
+      "sourceCopyHashMatch": true,
+      "qualityStatus": "PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "lemma": "sklep",
+      "selectionNumber": 276,
+      "prompt": "Small grocery shop interior with unlabelled shelves, checkout and customer carrying basket; warm off-white educational illustration; no text, logos, mascot or branding.",
+      "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096da-35ee-7300-ad68-6e1a4ab222ef/exec-e3e27518-5de1-4190-9adf-ee5a4cb43ee7.png",
+      "ownedPath": "content/dictionary/media/illustrations/batch-gh/sklep-276.png",
+      "sha256": "7f7619cc99004d5f054bb725e7dbaf37596225749ecc1c554c278f86a92dc265",
+      "bytes": 1906486,
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "thumbnailPath": "content/dictionary/media/illustrations/batch-gh/sklep-276-qa.png",
+      "producerInspection": "PASS: shop interior, shelves, checkout, basket; original and 160px thumbnail viewed",
+      "qualityStatus": "PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "lemma": "szpital",
+      "selectionNumber": 358,
+      "prompt": "Edit this original hospital illustration only to remove all numeric or letter-like UI marks from both heart monitors. Each display should contain just one simple green waveform line on a plain dark field, without numbers, letters or interface icons. Preserve nurse, patient, beds, lighting, room and composition unchanged. No other edits. This is a dictionary image of a hospital.",
+      "captureMethod": "explicit result path immediately after image_gen call",
+      "replaces": "szpital-358.png",
+      "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a09653-de3d-7fa0-b4be-9fa912340f75/exec-45497f23-f82f-4fa0-880b-5491e92414e1.png",
+      "ownedPath": "content/dictionary/media/illustrations/batch-gh-repaired/szpital-v2.png",
+      "SHA256": "32b7cdcbe95f680e538660b81f5472fcd8db13cbcea3804228a161cb1649266f",
+      "bytes": 1722614,
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "thumbnailPath": "content/dictionary/media/illustrations/batch-gh-repaired/szpital-v2-160.png",
+      "sourceCopyHashMatch": true,
+      "qualityStatus": "PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "lemma": "pociąg",
+      "selectionNumber": 266,
+      "prompt": "Passenger train with locomotive and several carriages waiting beside railway platform; warm educational illustration; no text, logos, mascot or branding.",
+      "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096da-35ee-7300-ad68-6e1a4ab222ef/exec-08d71ea9-dbbc-4b09-bc3d-4ff399b1beee.png",
+      "ownedPath": "content/dictionary/media/illustrations/batch-gh/pociag-266.png",
+      "sha256": "bc8d8d9ada40a0c8d10615aa48522aac8c108ca6efaaa933cdeaf33884850e1e",
+      "bytes": 2120492,
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "thumbnailPath": "content/dictionary/media/illustrations/batch-gh/pociag-266-qa.png",
+      "producerInspection": "PASS: locomotive, carriages, platform; original and 160px thumbnail viewed",
+      "qualityStatus": "PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "lemma": "autobus",
+      "selectionNumber": 264,
+      "prompt": "Large city bus with rows of windows and rubber tires stopping beside pavement; warm educational illustration; no text, logos, mascot or branding.",
+      "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096da-35ee-7300-ad68-6e1a4ab222ef/exec-f689aea6-2789-4ad0-b625-3d7457b7b434.png",
+      "ownedPath": "content/dictionary/media/illustrations/batch-gh/autobus-264.png",
+      "sha256": "770ef5eef29c7e9cac5d2ec73b55e61dece8010eeec6a562b9118e8fe7436596",
+      "bytes": 2055822,
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "thumbnailPath": "content/dictionary/media/illustrations/batch-gh/autobus-264-qa.png",
+      "producerInspection": "PASS: city bus, windows, tires and pavement; original and 160px thumbnail viewed",
+      "qualityStatus": "PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "lemma": "samolot",
+      "selectionNumber": 267,
+      "prompt": "Passenger airplane with broad wings and two engines flying above distant city in clear daylight; warm educational illustration; no text, logos, mascot or branding.",
+      "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096da-35ee-7300-ad68-6e1a4ab222ef/exec-48ecc5b7-a3af-4ec1-9fc7-aafe6335f00b.png",
+      "ownedPath": "content/dictionary/media/illustrations/batch-gh/samolot-267.png",
+      "sha256": "93b819990dbec64c130d664d2c38d15e4dd37fa09f98801a15df27fb6710a14f",
+      "bytes": 1608709,
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "thumbnailPath": "content/dictionary/media/illustrations/batch-gh/samolot-267-qa.png",
+      "producerInspection": "PASS: airplane, wings, two engines, city; original and 160px thumbnail viewed",
+      "qualityStatus": "PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "lemma": "plecak",
+      "selectionNumber": 282,
+      "prompt": "Sturdy fabric backpack from behind and slightly side, two shoulder straps and zipped pocket; warm educational illustration; no text, logos, mascot or branding.",
+      "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096da-35ee-7300-ad68-6e1a4ab222ef/exec-b9fa3587-fccd-49c4-81cd-4b475125a4d6.png",
+      "ownedPath": "content/dictionary/media/illustrations/batch-gh/plecak-282.png",
+      "sha256": "d8837a0b274342262b5b53006c67a83c4414af977bee65ff985be0e4e6065d59",
+      "bytes": 2281762,
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "thumbnailPath": "content/dictionary/media/illustrations/batch-gh/plecak-282-qa.png",
+      "producerInspection": "PASS: backpack, straps, zipped pocket; original and 160px thumbnail viewed",
+      "qualityStatus": "PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "lemma": "but",
+      "selectionNumber": 366,
+      "prompt": "Generate a NEW original square Polish dictionary illustration for but, meaning a shoe. Show exactly ONE intact ordinary brown leather lace-up shoe in clear three-quarter side view on a warm off-white background, softly shaded educational editorial illustration. The whole shoe is normal, complete and wearable, with closed leather sides and a continuous sole. No cutaway, damage, split comparison, check marks, crosses, letters, words, numbers, logos or symbols. Only the shoe and a subtle grounding shadow. Clean legible silhouette at160px.",
+      "captureMethod": "explicit result path immediately after image_gen call",
+      "replaces": "but-366.png",
+      "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a09653-de3d-7fa0-b4be-9fa912340f75/exec-17566608-9c11-4132-b3e5-4e5624723351.png",
+      "ownedPath": "content/dictionary/media/illustrations/batch-gh-repaired/but-v2.png",
+      "SHA256": "613d5df13df6ddb549241d6bdbb4fddcd22d72462db9bbd50e426d15c4dfb13f",
+      "bytes": 1925930,
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "thumbnailPath": "content/dictionary/media/illustrations/batch-gh-repaired/but-v2-160.png",
+      "sourceCopyHashMatch": true,
+      "qualityStatus": "PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "lemma": "koszula",
+      "selectionNumber": 363,
+      "prompt": "White long-sleeved button-up shirt with collar hanging on wooden hanger; warm educational illustration; no text, logos, mascot or branding.",
+      "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096da-35ee-7300-ad68-6e1a4ab222ef/exec-a0e457b2-90f1-4b08-a934-96e04b3f0955.png",
+      "ownedPath": "content/dictionary/media/illustrations/batch-gh/koszula-363.png",
+      "sha256": "f5c51ef14f80c5115f21d982c857fd61137318aa674280e7fe529ab812fe61d8",
+      "bytes": 1431429,
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "thumbnailPath": "content/dictionary/media/illustrations/batch-gh/koszula-363-qa.png",
+      "producerInspection": "PASS: shirt, collar, buttons, hanger; original and 160px thumbnail viewed",
+      "qualityStatus": "PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "lemma": "spodnie",
+      "selectionNumber": 364,
+      "prompt": "Full-length navy trousers hanging straight from clip hanger; warm educational illustration; no text, numerals, logos, mascot or branding.",
+      "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096da-35ee-7300-ad68-6e1a4ab222ef/exec-ceb98b4d-dce0-4d06-a3e2-d4ecefcf6b16.png",
+      "ownedPath": "content/dictionary/media/illustrations/batch-gh/spodnie-364.png",
+      "sha256": "8e3f52d34ae5d1abf89155bd3b11ced3ed91ad30452b0edc667ced89fcddaae3",
+      "bytes": 1499726,
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "thumbnailPath": "content/dictionary/media/illustrations/batch-gh/spodnie-364-qa.png",
+      "producerInspection": "PASS: trousers and clip hanger; original and 160px thumbnail viewed",
+      "qualityStatus": "PENDING_INDEPENDENT_REVIEW"
+    }
+  ],
+  "imageCalls": 3,
+  "repairType": "three new explicitly captured results; seven original candidates retained with unchanged hashes",
+  "priorManifest": "art-batch-gh-generation.json"
+}

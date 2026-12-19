@@ -1,0 +1,54 @@
+{
+  "jobs": [
+    {
+      "selectionNumber": 16,
+      "lemma": "mój",
+      "sense": "my",
+      "meaning": {
+        "en": "my; mine (belonging to the speaker)",
+        "ru": "мой (принадлежащий говорящему)"
+      },
+      "illustrationBrief": "Original scene: A person points to herself and then to her bicycle. No mascot, readable text, labels, or logos."
+    },
+    {
+      "selectionNumber": 17,
+      "lemma": "twój",
+      "sense": "your-singular",
+      "meaning": {
+        "en": "your; yours (one informal addressee)",
+        "ru": "твой (один собеседник)"
+      },
+      "illustrationBrief": "Original scene: A speaker points from one listener to that listener’s phone on a table. No mascot, readable text, labels, or logos."
+    },
+    {
+      "selectionNumber": 18,
+      "lemma": "nasz",
+      "sense": "our",
+      "meaning": {
+        "en": "our; ours",
+        "ru": "наш"
+      },
+      "illustrationBrief": "Original scene: A family sits together beside their sleeping dog. No mascot, readable text, labels, or logos."
+    },
+    {
+      "selectionNumber": 19,
+      "lemma": "wasz",
+      "sense": "your-plural",
+      "meaning": {
+        "en": "your; yours (several informal addressees)",
+        "ru": "ваш (несколько собеседников)"
+      },
+      "illustrationBrief": "Original scene: A host shows two guests the room prepared for both of them. No mascot, readable text, labels, or logos."
+    },
+    {
+      "selectionNumber": 20,
+      "lemma": "swój",
+      "sense": "own-reflexive",
+      "meaning": {
+        "en": "one’s own (belonging to the subject)",
+        "ru": "свой (принадлежащий подлежащему)"
+      },
+      "illustrationBrief": "Original scene: Anna retrieves her own umbrella from beside her coat. No mascot, readable text, labels, or logos."
+    }
+  ]
+}

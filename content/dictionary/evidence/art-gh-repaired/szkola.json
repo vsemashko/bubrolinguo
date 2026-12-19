@@ -1,0 +1,18 @@
+{
+  "lemma": "szkoła",
+  "selectionNumber": 284,
+  "prompt": "Edit this original school illustration only to remove every alphabet letter from the classroom posters in the distant doorway. Replace the yellow A-like poster and other poster contents with simple blank colored paper or non-letter geometric circles. Keep all children, teacher, school architecture, lighting, clock and composition unchanged. No readable text, letters, numbers, logos or new marks. This is a dictionary image of a school.",
+  "captureMethod": "explicit result path immediately after image_gen call",
+  "replaces": "szkola-284.png",
+  "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a09653-de3d-7fa0-b4be-9fa912340f75/exec-9880af6f-4e30-4623-bcd5-d457224379b8.png",
+  "ownedPath": "content/dictionary/media/illustrations/batch-gh-repaired/szkola-v2.png",
+  "SHA256": "ce6302472b431849d0b0912c096cfc99b80ab842e2ce907135447e77c64cd931",
+  "bytes": 1946569,
+  "dimensions": {
+    "width": 1254,
+    "height": 1254
+  },
+  "thumbnailPath": "content/dictionary/media/illustrations/batch-gh-repaired/szkola-v2-160.png",
+  "sourceCopyHashMatch": true,
+  "qualityStatus": "PENDING_INDEPENDENT_REVIEW"
+}

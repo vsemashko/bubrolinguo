@@ -1,0 +1,72 @@
+[
+  {
+    "id": "teodor-mostowski.correct.01",
+    "meanAbsoluteChannelError": 0.3561368189102564,
+    "channelFractionOver30": 0.002320713141025641
+  },
+  {
+    "id": "teodor-mostowski.correct.02",
+    "meanAbsoluteChannelError": 0.2162880608974359,
+    "channelFractionOver30": 0.00035056089743589744
+  },
+  {
+    "id": "teodor-mostowski.correct.03",
+    "meanAbsoluteChannelError": 0.3667888621794872,
+    "channelFractionOver30": 0.0022465945512820515
+  },
+  {
+    "id": "teodor-mostowski.try_again.01",
+    "meanAbsoluteChannelError": 0.2279717548076923,
+    "channelFractionOver30": 0.0004777644230769231
+  },
+  {
+    "id": "teodor-mostowski.try_again.02",
+    "meanAbsoluteChannelError": 0.4430348557692308,
+    "channelFractionOver30": 0.002697315705128205
+  },
+  {
+    "id": "teodor-mostowski.try_again.03",
+    "meanAbsoluteChannelError": 0.49230068108974356,
+    "channelFractionOver30": 0.0026642628205128206
+  },
+  {
+    "id": "teodor-mostowski.lesson_complete.01",
+    "meanAbsoluteChannelError": 0.2989122596153846,
+    "channelFractionOver30": 0.001491386217948718
+  },
+  {
+    "id": "teodor-mostowski.lesson_complete.02",
+    "meanAbsoluteChannelError": 1.0233814102564103,
+    "channelFractionOver30": 0.010205328525641025
+  },
+  {
+    "id": "teodor-mostowski.lesson_complete.03",
+    "meanAbsoluteChannelError": 0.33049078525641024,
+    "channelFractionOver30": 0.001840945512820513
+  },
+  {
+    "id": "teodor-mostowski.idle.01",
+    "meanAbsoluteChannelError": 0.23299379006410256,
+    "channelFractionOver30": 0.0007091346153846154
+  },
+  {
+    "id": "teodor-mostowski.idle.02",
+    "meanAbsoluteChannelError": 0.2209455128205128,
+    "channelFractionOver30": 0.0003966346153846154
+  },
+  {
+    "id": "teodor-mostowski.idle.03",
+    "meanAbsoluteChannelError": 0.21759815705128205,
+    "channelFractionOver30": 0.0003966346153846154
+  },
+  {
+    "id": "teodor-mostowski.welcome.01",
+    "meanAbsoluteChannelError": 0.3859314903846154,
+    "channelFractionOver30": 0.002434895833333333
+  },
+  {
+    "id": "teodor-mostowski.encourage.01",
+    "meanAbsoluteChannelError": 0.5430608974358975,
+    "channelFractionOver30": 0.0041015625
+  }
+]

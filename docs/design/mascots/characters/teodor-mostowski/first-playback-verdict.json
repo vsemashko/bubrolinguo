@@ -1,0 +1,1 @@
+{"score":92,"verdict":"pass","category_match":true,"differences":["Edges are slightly softened at 256px atlas resolution."],"suggestions":["Judge extreme arm/neck poses for remaining variants."],"reasoning":"Actual browser playback advanced through atlas frames at 164 and 208ms. Head, forearm and tail articulate with stable face, true alpha and coherent joints."}

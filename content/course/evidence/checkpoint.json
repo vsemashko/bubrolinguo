@@ -1,0 +1,60 @@
+{
+  "recordedAt": "2026-09-12T16:20:43.144186+00:00",
+  "status": "BLOCKED",
+  "worktree": "/Users/vsemashko/.codex/worktrees/1e0f/bubrolinguo",
+  "branch": "codex/course-first-topic",
+  "baseRevision": "b28a9f701d8960e7d4ee6f08ff8fe4400904870b",
+  "contentToolFingerprint": "d97ef27eeadca53455dea2536ec8bbd2590f7c3acbed6910cfac002b13b47d81",
+  "fingerprintMethod": "sorted relative path NUL bytes NUL; evidence and __pycache__ excluded",
+  "python": "3.14.7",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "providerMode": "no auth/provider; local content-only oracles",
+  "contractVersion": "course-proposal/0.1.0-draft; canonical app version unavailable",
+  "counts": {
+    "outlineTopics": 32,
+    "authoredLessons": 9,
+    "lessonQuestions": 72,
+    "assessmentQuestions": 10,
+    "stories": 3,
+    "requiredListeningAssets": 10,
+    "generatedListeningAssets": 3,
+    "acceptedListeningAssets": 0,
+    "acceptedPlayableLessons": 0
+  },
+  "gates": {
+    "authoringStructure": "PASS",
+    "independentTextReview": "PASS",
+    "contentRegressionTests": "PASS",
+    "pythonSyntax": "PASS",
+    "actualAudioDecode": "PASS",
+    "remainingAudioGeneration": "BLOCKED",
+    "auditoryReview": "BLOCKED",
+    "humanReview": "BLOCKED",
+    "canonicalImport": "BLOCKED",
+    "dictionaryIdentityBinding": "BLOCKED",
+    "mascotIdentityBinding": "BLOCKED",
+    "webIphoneIntegration": "BLOCKED",
+    "learnerTiming": "BLOCKED",
+    "fullB2Instruction": "NOT_DELIVERED_OUTLINE_ONLY"
+  },
+  "tests": {
+    "count": 20,
+    "assessmentMasks": 1024,
+    "evidence": "tests.txt"
+  },
+  "budget": {
+    "codexUsedPercent": 21,
+    "ollamaLastObservedUsedPercent": 5.45,
+    "ollamaRefresh": "BLOCKED_MAC_LOCKED",
+    "furtherCloudDelegation": "PAUSED",
+    "purchases": 0,
+    "ollamaRequests": 0
+  },
+  "nextActions": [
+    "Unlock Mac and export remaining seven scripts with verified Gosia selection",
+    "Polish auditory review of all ten clips and rate fidelity",
+    "Consume canonical app contracts; serialize and validate all nine lessons",
+    "Resolve dictionary and mascot stable IDs",
+    "Human adjudication and app/device/timing evidence"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "lemma": "mleko",
+  "prompt": "Original warm off-white restrained editorial illustration for Polish mleko (milk as a drink): a clear glass filled with opaque white milk beside a small clear glass jug containing the same milk; simple rounded silhouettes, muted cool gray-blue glass outlines, soft grounding shadow, centered still life, legible at 160 px; exactly two vessels; no text, labels, numbers, mascot, branding, logo, watermark, people, colored liquid, pouring, splash, or extra objects.",
+  "model": "gpt-5.6-luna",
+  "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096d0-cefa-7572-8c79-0e0fc94fe417/exec-40c531af-4f81-4f14-a8c1-7b3e84e90a43.png",
+  "ownedPath": "content/dictionary/media/illustrations/qualification-light/mleko.png",
+  "qaPath": "content/dictionary/media/illustrations/qualification-light/mleko-qa.png",
+  "sha256": "c36a9e1db2f99a7fcbf5e33cf37eb5169b96706b12da90f2ef8add59be75bde6",
+  "bytes": 1551297,
+  "dimensions": {
+    "source": [1254, 1254],
+    "qa": [160, 160]
+  },
+  "producerInspection": "Inspected source and 160 px QA thumbnail: glass and jug are immediately legible, milk reads opaque white, warm off-white editorial style matches references, and no text or branding is present.",
+  "qualityStatus": "PENDING_INDEPENDENT_REVIEW"
+}

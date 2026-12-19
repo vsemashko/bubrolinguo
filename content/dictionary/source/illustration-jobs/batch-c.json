@@ -1,0 +1,55 @@
+{
+  "styleVersion": "dictionary-neutral-illustration-0.1",
+  "jobs": [
+    {
+      "selectionNumber": 239,
+      "lemma": "jabłko",
+      "sense": "apple",
+      "meaning": {
+        "en": "apple",
+        "ru": "яблоко"
+      },
+      "illustrationBrief": "Original scene: One red-and-green apple with a stem and leaf beside a cut half showing the seeds. No mascot, readable text, labels, or logos."
+    },
+    {
+      "selectionNumber": 263,
+      "lemma": "samochód",
+      "sense": "car",
+      "meaning": {
+        "en": "car",
+        "ru": "автомобиль; машина"
+      },
+      "illustrationBrief": "Original scene: An ordinary compact passenger car parked beside a house, with four wheels and cabin clearly visible. No mascot, readable text, labels, or logos."
+    },
+    {
+      "selectionNumber": 292,
+      "lemma": "książka",
+      "sense": "book",
+      "meaning": {
+        "en": "book",
+        "ru": "книга"
+      },
+      "illustrationBrief": "Original scene: An open hardcover book with a thick block of pages and a cloth bookmark, pages containing no readable text. No mascot, readable text, labels, or logos."
+    },
+    {
+      "selectionNumber": 302,
+      "lemma": "telefon",
+      "sense": "phone",
+      "meaning": {
+        "en": "phone",
+        "ru": "телефон"
+      },
+      "illustrationBrief": "A smartphone with a blank screen beside a bowl of oranges on a kitchen counter. Original scene; no text, numerals, logos or mascots."
+    },
+    {
+      "selectionNumber": 204,
+      "lemma": "stół",
+      "sense": "table",
+      "meaning": {
+        "en": "table",
+        "ru": "стол"
+      },
+      "illustrationBrief": "Original scene: A plain dining table with four legs and a single plate on its tabletop, viewed at an angle. No mascot, readable text, labels, or logos."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+--- a/apps/learner/package.json
++++ b/apps/learner/package.json
+@@ -12,6 +12,7 @@
+     "test": "node --experimental-strip-types --test tests/*.test.ts"
+   },
+   "dependencies": {
++    "@bubrolinguo/design-system": "0.1.0",
+     "@bubrolinguo/content-contracts": "0.1.0",
+     "@bubrolinguo/learning-domain": "0.1.0",
+     "@expo/metro-runtime": "55.0.12",

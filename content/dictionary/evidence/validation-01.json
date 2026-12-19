@@ -1,0 +1,230 @@
+{
+  "candidateSha256": "1612ba643910af676cfa3453802f180ce157fa2cc43c2eff1cbaf5b773dfe79f",
+  "schemaVersion": "dictionary-proposal-0.1",
+  "contentVersion": "sample-0.1.0",
+  "structure": "PASS",
+  "release": "BLOCKED",
+  "targetCount": 500,
+  "authoredCount": 24,
+  "acceptedCount": 0,
+  "remainingToAcceptance": 500,
+  "errors": [],
+  "blockedEntries": {
+    "pl-dom-noun-house": [
+      "language-review-pending",
+      "visual-review-pending",
+      "audio-review-pending",
+      "human-review-pending",
+      "unresolved-flags",
+      "illustration-missing",
+      "audio-missing"
+    ],
+    "pl-woda-noun-water": [
+      "language-review-pending",
+      "visual-review-pending",
+      "audio-review-pending",
+      "human-review-pending",
+      "unresolved-flags",
+      "illustration-missing",
+      "audio-missing"
+    ],
+    "pl-kot-noun-cat": [
+      "language-review-pending",
+      "visual-review-pending",
+      "audio-review-pending",
+      "human-review-pending",
+      "unresolved-flags",
+      "illustration-missing",
+      "audio-missing"
+    ],
+    "pl-pies-noun-dog": [
+      "language-review-pending",
+      "visual-review-pending",
+      "audio-review-pending",
+      "human-review-pending",
+      "unresolved-flags",
+      "illustration-missing",
+      "audio-missing"
+    ],
+    "pl-dziecko-noun-child": [
+      "language-review-pending",
+      "visual-review-pending",
+      "audio-review-pending",
+      "human-review-pending",
+      "unresolved-flags",
+      "illustration-missing",
+      "audio-missing"
+    ],
+    "pl-czlowiek-noun-person": [
+      "language-review-pending",
+      "visual-review-pending",
+      "audio-review-pending",
+      "human-review-pending",
+      "unresolved-flags",
+      "illustration-missing",
+      "audio-missing"
+    ],
+    "pl-dzien-noun-day": [
+      "language-review-pending",
+      "visual-review-pending",
+      "audio-review-pending",
+      "human-review-pending",
+      "unresolved-flags",
+      "illustration-missing",
+      "audio-missing"
+    ],
+    "pl-reka-noun-hand-arm": [
+      "language-review-pending",
+      "visual-review-pending",
+      "audio-review-pending",
+      "human-review-pending",
+      "unresolved-flags",
+      "illustration-missing",
+      "audio-missing"
+    ],
+    "pl-isc-verb-go-on-foot": [
+      "language-review-pending",
+      "visual-review-pending",
+      "audio-review-pending",
+      "human-review-pending",
+      "unresolved-flags",
+      "illustration-missing",
+      "audio-missing"
+    ],
+    "pl-pic-verb-drink": [
+      "language-review-pending",
+      "visual-review-pending",
+      "audio-review-pending",
+      "human-review-pending",
+      "unresolved-flags",
+      "illustration-missing",
+      "audio-missing"
+    ],
+    "pl-miec-verb-have": [
+      "language-review-pending",
+      "visual-review-pending",
+      "audio-review-pending",
+      "human-review-pending",
+      "unresolved-flags",
+      "illustration-missing",
+      "audio-missing"
+    ],
+    "pl-byc-verb-be-location": [
+      "language-review-pending",
+      "visual-review-pending",
+      "audio-review-pending",
+      "human-review-pending",
+      "unresolved-flags",
+      "illustration-missing",
+      "audio-missing"
+    ],
+    "pl-uczyc-sie-verb-learn": [
+      "language-review-pending",
+      "visual-review-pending",
+      "audio-review-pending",
+      "human-review-pending",
+      "unresolved-flags",
+      "illustration-missing",
+      "audio-missing"
+    ],
+    "pl-dobry-adjective-good-quality": [
+      "language-review-pending",
+      "visual-review-pending",
+      "audio-review-pending",
+      "human-review-pending",
+      "unresolved-flags",
+      "illustration-missing",
+      "audio-missing"
+    ],
+    "pl-maly-adjective-small": [
+      "language-review-pending",
+      "visual-review-pending",
+      "audio-review-pending",
+      "human-review-pending",
+      "unresolved-flags",
+      "illustration-missing",
+      "audio-missing"
+    ],
+    "pl-dobrze-adverb-well": [
+      "language-review-pending",
+      "visual-review-pending",
+      "audio-review-pending",
+      "human-review-pending",
+      "unresolved-flags",
+      "illustration-missing",
+      "audio-missing"
+    ],
+    "pl-dzisiaj-adverb-today": [
+      "language-review-pending",
+      "visual-review-pending",
+      "audio-review-pending",
+      "human-review-pending",
+      "unresolved-flags",
+      "illustration-missing",
+      "audio-missing"
+    ],
+    "pl-ja-pronoun-i": [
+      "language-review-pending",
+      "visual-review-pending",
+      "audio-review-pending",
+      "human-review-pending",
+      "unresolved-flags",
+      "illustration-missing",
+      "audio-missing"
+    ],
+    "pl-jeden-numeral-one": [
+      "language-review-pending",
+      "visual-review-pending",
+      "audio-review-pending",
+      "human-review-pending",
+      "unresolved-flags",
+      "illustration-missing",
+      "audio-missing"
+    ],
+    "pl-pod-preposition-under-static": [
+      "language-review-pending",
+      "visual-review-pending",
+      "audio-review-pending",
+      "human-review-pending",
+      "unresolved-flags",
+      "illustration-missing",
+      "audio-missing"
+    ],
+    "pl-i-conjunction-and": [
+      "language-review-pending",
+      "visual-review-pending",
+      "audio-review-pending",
+      "human-review-pending",
+      "unresolved-flags",
+      "illustration-missing",
+      "audio-missing"
+    ],
+    "pl-nie-particle-not": [
+      "language-review-pending",
+      "visual-review-pending",
+      "audio-review-pending",
+      "human-review-pending",
+      "unresolved-flags",
+      "illustration-missing",
+      "audio-missing"
+    ],
+    "pl-czesc-interjection-hello-informal": [
+      "language-review-pending",
+      "visual-review-pending",
+      "audio-review-pending",
+      "human-review-pending",
+      "unresolved-flags",
+      "illustration-missing",
+      "audio-missing"
+    ],
+    "pl-praca-noun-work-activity": [
+      "language-review-pending",
+      "visual-review-pending",
+      "audio-review-pending",
+      "human-review-pending",
+      "unresolved-flags",
+      "illustration-missing",
+      "audio-missing"
+    ]
+  }
+}

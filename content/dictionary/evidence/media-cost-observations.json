@@ -1,0 +1,15 @@
+{
+  "actualOriginalImages": 2,
+  "imageBytes": 2516306,
+  "actualTrialWordAudios": 24,
+  "audioBytes": 564768,
+  "projected500AudioBytesAtObservedMean": 11766000,
+  "projected500ImageBytesAtObservedMean": 629076500,
+  "projectionNotMeasuredFullCatalogue": true,
+  "additionalPurchases": 0,
+  "paidApiCalls": 0,
+  "localTtsInferenceCloudRequests": 0,
+  "bulkImageQuota": "NOT_VERIFIED; no claim500image generations fit current entitlement",
+  "hostingQuotaFit": "NOT_VERIFIED; app lane owns actual hosting/account quotas",
+  "note": "Two images are generation/export samples, not proof of bulk quota. TTS rights/listening review remain distinct from local no-paid-inference feasibility."
+}

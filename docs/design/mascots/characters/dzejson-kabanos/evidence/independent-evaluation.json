@@ -1,0 +1,71 @@
+{
+  "evaluator": "independent native Codex; inherited model; one bounded pass",
+  "scope": "Dzejson Kabanos candidate only; read-only assets, no browser, no delegation",
+  "overall": "FAIL",
+  "visualScore": 78,
+  "candidateManifestSha256": "213b9081cd03ef0da6a0230feb617f41d007f173752f9f869f0e90eeb2b77cd8",
+  "checks": {
+    "avatarIdentityAndEyeShape": {
+      "status": "PASS",
+      "detail": "Original asymmetrical eyes, lids, eyebrows, pupils, highlights, snout, tusks, smile and clothing preserved recognizably. Irises read dark brown; color is shaded, not a flat exact swatch. Some non-eye texture regeneration is visible."
+    },
+    "fullBodyIdentityAt160To240px": {
+      "status": "PASS",
+      "detail": "Stocky boar, navy tracksuit, two tusks, recognizable head and dark eyes remain readable in actual 160x200 and192x240 contact sheets. Full-body fur is warmer and face slightly slimmer than avatar, a non-blocking continuity difference."
+    },
+    "inventory": {
+      "status": "PASS",
+      "detail": "Independently counted correct3, try_again3, lesson_complete3, idle3, welcome1, encourage1."
+    },
+    "articulation": {
+      "status": "PASS",
+      "detail": "Nine rig nodes; independent head, torso, upper-arm, forearm, leg and root tracks. Every clip has multiple bone tracks. Atlas phases show elbows flex and head/limbs move relative to torso; not whole-image motion."
+    },
+    "supportiveTryAgain": {
+      "status": "PASS",
+      "detail": "Calm head tilt and hand-to-chest poses; no ridicule, aggression or punitive gesture."
+    },
+    "boundsAndAlpha": {
+      "status": "PASS",
+      "detail": "Independently decoded all450 atlas frames. Alpha content above24 has at least6px edge padding; no clipping. Light/dark neutral composites show no obvious background or opaque rectangle."
+    },
+    "jointSilhouette": {
+      "status": "FAIL",
+      "detail": "Raised-arm poses reveal a stationary oval sleeve/shoulder cap on the torso below the raised upper arm. Clearest in lesson_complete.01.static.png, both shoulder positions, especially viewer-left; similar issue visible in welcome atlas raised phases. It reads as an extra disconnected shoulder/sleeve rather than a continuous articulated jacket."
+    },
+    "staticAndReducedMotion": {
+      "status": "PASS",
+      "detail": "All14 static PNG paths, dimensions and checksums verified. Every variant declares immediate static reduced motion. Nine player tests rerun and passed, including reduced motion, interruption, deduplication, visibility and failure fallback."
+    },
+    "manifestAndTiming": {
+      "status": "PASS",
+      "detail": "Independently verified44 file byte counts, SHA256 hashes and image dimensions. All450 frames decoded; strictly increasing frame times begin0 and end at duration; each clip has18-56 distinct frames and identical neutral first/last frames."
+    },
+    "realtimeBrowserPlayback": {
+      "status": "BLOCKED",
+      "detail": "Intentionally not tested in this independent pass; parent owns browser QA. Rendered phases and exported pixels reviewed."
+    },
+    "iphoneAcceptance": {
+      "status": "BLOCKED",
+      "detail": "No integrated iPhone application or actual-device run. Browser evidence cannot establish native acceptance."
+    }
+  },
+  "minimalRequiredFix": "Remove or remodel baked-in upper-sleeve/shoulder cap contours from torso.png in the raised-arm overlap region, keeping jacket body intact, so articulated upper arms form one continuous shoulder silhouette. Regenerate affected atlases/statics and inspect raised extremes on light/dark backgrounds. Keep face and eyes unchanged.",
+  "nonBlockingNotes": [
+    "Face is a single raster layer; no eyelid/blink or mouth articulation is delivered. Do not describe these as existing.",
+    "correct/try_again/idle gestures are deliberately subtle and several static silhouettes are close; labels remain necessary context.",
+    "Production notes/handoff were stale during review; parent is concurrently updating them, so this was not scored as an asset failure."
+  ],
+  "methods": [
+    "view_image: avatar-source-v1.png, avatar-v2.png, full-body-rig-neutral.png, all-static-poses.png, all-motion-phases.png, alpha-light-dark.png, lesson_complete.01.static.png, try_again.02.static.png, welcome.01.atlas.png",
+    "Read manifest, rig, choreography, exporter, verifier, animations, player and tests.",
+    "Independent Pillow/hashlib atlas/hash audit (no asset writes).",
+    "Bundled Node: node --test source/player.test.mjs,9/9passed."
+  ],
+  "notClaimed": [
+    "Exact iris hex across shaded pixels",
+    "Temporal perceptual smoothness from real-time playback",
+    "Every-frame manual visual joint review",
+    "App integration or iPhone performance acceptance"
+  ]
+}

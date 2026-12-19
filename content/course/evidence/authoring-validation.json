@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "scope": "authoring structure only",
+  "lessons": 9,
+  "lessonItems": 72,
+  "assessmentItems": 10,
+  "stories": 3,
+  "sourceSha256": "4907fe4b1b50ba83603f4e875ea98e208b32e03ac6bdfec5e92b97f2c1385792",
+  "errors": [],
+  "notProven": [
+    "language acceptance",
+    "media",
+    "human review",
+    "app integration",
+    "learner timing"
+  ]
+}

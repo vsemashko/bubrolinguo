@@ -1,0 +1,9 @@
+{
+  "observedAt": "2026-09-12T16:37:18.320895+00:00",
+  "codexUsedPercent": 22,
+  "ollamaUsedPercent": 5.45,
+  "ollamaUsedUSD": 16.35,
+  "ollamaIncludedUSD": 300,
+  "source": "live tool and refreshed Safari usage",
+  "dispatch": "native Codex only; no Ollama private artifact export"
+}

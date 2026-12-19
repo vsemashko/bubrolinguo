@@ -1,0 +1,125 @@
+{
+  "characterId": "pan-rudek",
+  "version": "0.3.2-candidate",
+  "requiredCount": 14,
+  "exportedCount": 14,
+  "productionStatus": "VERIFIED_CANDIDATE_NATIVE_PENDING",
+  "variants": [
+    {
+      "id": "pan-rudek.correct.01",
+      "name": "Ну конечно. Я и не сомневался.",
+      "durationMs": 1200,
+      "status": "EXPORTED_CANDIDATE",
+      "appReaction": "correct",
+      "staticId": "pan-rudek.correct.01.static"
+    },
+    {
+      "id": "pan-rudek.correct.02",
+      "name": "Одобрительный жест",
+      "durationMs": 1000,
+      "status": "EXPORTED_CANDIDATE",
+      "appReaction": "correct",
+      "staticId": "pan-rudek.correct.02.static"
+    },
+    {
+      "id": "pan-rudek.correct.03",
+      "name": "Небольшой поклон",
+      "durationMs": 1150,
+      "status": "EXPORTED_CANDIDATE",
+      "appReaction": "correct",
+      "staticId": "pan-rudek.correct.03.static"
+    },
+    {
+      "id": "pan-rudek.try_again.01",
+      "name": "Давай подумаем",
+      "durationMs": 1100,
+      "status": "EXPORTED_CANDIDATE",
+      "appReaction": "try_again",
+      "staticId": "pan-rudek.try_again.01.static"
+    },
+    {
+      "id": "pan-rudek.try_again.02",
+      "name": "Ничего страшного",
+      "durationMs": 1250,
+      "status": "EXPORTED_CANDIDATE",
+      "appReaction": "try_again",
+      "staticId": "pan-rudek.try_again.02.static"
+    },
+    {
+      "id": "pan-rudek.try_again.03",
+      "name": "Ещё одна попытка",
+      "durationMs": 1200,
+      "status": "EXPORTED_CANDIDATE",
+      "appReaction": "try_again",
+      "staticId": "pan-rudek.try_again.03.static"
+    },
+    {
+      "id": "pan-rudek.lesson_complete.01",
+      "name": "Ленивые аплодисменты",
+      "durationMs": 1650,
+      "status": "EXPORTED_CANDIDATE",
+      "appReaction": "lesson_complete",
+      "staticId": "pan-rudek.lesson_complete.01.static"
+    },
+    {
+      "id": "pan-rudek.lesson_complete.02",
+      "name": "Довольный потяг",
+      "durationMs": 1900,
+      "status": "EXPORTED_CANDIDATE",
+      "appReaction": "lesson_complete",
+      "staticId": "pan-rudek.lesson_complete.02.static"
+    },
+    {
+      "id": "pan-rudek.lesson_complete.03",
+      "name": "Это было достойно",
+      "durationMs": 1500,
+      "status": "EXPORTED_CANDIDATE",
+      "appReaction": "lesson_complete",
+      "staticId": "pan-rudek.lesson_complete.03.static"
+    },
+    {
+      "id": "pan-rudek.idle.01",
+      "name": "Медленное моргание",
+      "durationMs": 2200,
+      "status": "EXPORTED_CANDIDATE",
+      "appReaction": "idle",
+      "staticId": "pan-rudek.idle.01.static"
+    },
+    {
+      "id": "pan-rudek.idle.02",
+      "name": "Ленивый хвост",
+      "durationMs": 2600,
+      "status": "EXPORTED_CANDIDATE",
+      "appReaction": "idle",
+      "staticId": "pan-rudek.idle.02.static"
+    },
+    {
+      "id": "pan-rudek.idle.03",
+      "name": "Всё под контролем",
+      "durationMs": 2400,
+      "status": "EXPORTED_CANDIDATE",
+      "appReaction": "idle",
+      "staticId": "pan-rudek.idle.03.static"
+    },
+    {
+      "id": "pan-rudek.welcome.01",
+      "name": "А, это вы",
+      "durationMs": 1150,
+      "status": "EXPORTED_CANDIDATE",
+      "appReaction": "welcome",
+      "staticId": "pan-rudek.welcome.01.static"
+    },
+    {
+      "id": "pan-rudek.encourage.01",
+      "name": "Я рядом. Попробуем ещё",
+      "durationMs": 1400,
+      "status": "EXPORTED_CANDIDATE",
+      "appReaction": "try_again",
+      "staticId": "pan-rudek.encourage.01.static"
+    }
+  ],
+  "remainingBlockers": [
+    "Native iPhone integration/performance not tested",
+    "Final user art acceptance pending"
+  ]
+}

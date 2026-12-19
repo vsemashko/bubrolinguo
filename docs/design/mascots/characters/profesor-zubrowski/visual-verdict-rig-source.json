@@ -1,0 +1,8 @@
+{
+  "score": 80,
+  "verdict": "revise",
+  "category_match": true,
+  "differences": ["The six parts are correctly separated with complete joints, but the generated sheet still has an RGB checkerboard"],
+  "suggestions": ["Author editable SVG contour clips for the six texture layers and verify rendered RGBA edges on contrasting backgrounds before shipping"],
+  "reasoning": "This is useful texture source for a cutout rig, not a transparent sprite. Vector contour clips are needed in the editable rig; the raw sheet must not be exposed as runtime media."
+}

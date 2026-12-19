@@ -1,0 +1,24 @@
+{
+  "date": "2026-09-12T16:41:07.639797+00:00",
+  "piperVersion": "1.8.0",
+  "environment": "/private/tmp/bubrolinguo-piper-trial-20260912",
+  "voice": "pl_PL-gosia-medium",
+  "modelSha256": "38f66464240ed74f186e6b7dc13c6e3b22e023426299f25c2b3cc9dfa9373fbc",
+  "configSha256": "1aefb31a9d53ffe44a8163ff73ec833acb7a6253848f6bb0403d8a66f9c7510d",
+  "wavSha256": "d3c898a5a77f19dbdd63037cb8a6c4294bee4e926b5797ee86c79759023b62fe",
+  "command": "python -m piper -m /private/tmp/bubrolinguo-piper-models/pl_PL-gosia-medium.onnx -f content/dictionary/media/audio/woda-piper-trial.wav -- woda",
+  "exitCode": 0,
+  "networkDuringSynthesis": "sandbox restricted; model/config present locally",
+  "warning": "ONNX runtime could not persist telemetry device ID; in-memory identifier used",
+  "audio": {
+    "channels": 1,
+    "sampleRate": 22050,
+    "sampleWidth": 2,
+    "frames": 11264,
+    "duration": 0.5108390022675737
+  },
+  "technicalStatus": "PASS",
+  "pronunciationStatus": "BLOCKED: not independently listened",
+  "rightsStatus": "BLOCKED: Gosia CC0 dataset but lessac ancestry license needs clarification; trial local only",
+  "cost": "existing local hardware, no cloud synthesis or paid API"
+}

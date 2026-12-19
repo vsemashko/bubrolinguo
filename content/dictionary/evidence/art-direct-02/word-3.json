@@ -1,0 +1,23 @@
+{
+  "selectionNumber": 3,
+  "lemma": "on",
+  "sense": "he",
+  "meaning": {
+    "en": "he (masculine singular)",
+    "ru": "он (мужской род, единственное число)"
+  },
+  "illustrationBrief": "Original scene: A speaker gestures toward a man standing outside his house near a park. No mascot, readable text, labels, or logos.",
+  "prompt": "Create ONE NEW original square Polish vocabulary illustration. Target: on — he (masculine singular). Use this meaningful context scene: Original scene: A speaker gestures toward a man standing outside his house near a park. No mascot, readable text, labels, or logos. Restrained softly painted educational editorial style, clean shapes, warm off-white margin, clear160px composition. No visible text, letters, numerals, logos or mascots. This image supports the written meaning, not an image-only test. Do not copy subjects from other images.",
+  "captureMethod": "Result paired with its job by promise value, never filesystem order",
+  "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a09653-de3d-7fa0-b4be-9fa912340f75/exec-4558b919-8262-4201-9750-33f1551ea4fe.png",
+  "ownedPath": "content/dictionary/media/illustrations/direct-02/word-3.png",
+  "SHA256": "507182e6d21140a3e20079bbe04aea6c12ff17d2e310c0524c4795aac9a629a7",
+  "bytes": 2194615,
+  "dimensions": {
+    "width": 1254,
+    "height": 1254
+  },
+  "thumbnailPath": "content/dictionary/media/illustrations/direct-02/word-3-160.png",
+  "sourceCopyHashMatch": true,
+  "qualityStatus": "PENDING_INDEPENDENT_REVIEW"
+}

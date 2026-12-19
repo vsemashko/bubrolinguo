@@ -1,0 +1,855 @@
+{
+  "seed": "bubrolinguo-human-review-v1",
+  "population": 500,
+  "sampleCount": 50,
+  "sampleIds": [
+    "siostra",
+    "usta",
+    "osiem",
+    "na",
+    "góra",
+    "czasem",
+    "zaczynać",
+    "dawać",
+    "piątek",
+    "jeść",
+    "nie",
+    "torba",
+    "człowiek",
+    "prosić",
+    "tydzień",
+    "sprawa",
+    "rzecz",
+    "ciepły",
+    "jeśli",
+    "zdjęcie",
+    "cześć",
+    "ponieważ",
+    "prać",
+    "droga",
+    "strona",
+    "stać się",
+    "żyć",
+    "gdzie",
+    "rok",
+    "szpital",
+    "trochę",
+    "różny",
+    "płacić",
+    "skończyć",
+    "mówić",
+    "bardzo",
+    "używać",
+    "wasz",
+    "mieszkanie",
+    "myśleć",
+    "swój",
+    "list",
+    "źle",
+    "las",
+    "może",
+    "rodzina",
+    "trzy",
+    "móc",
+    "jeden",
+    "kanapa"
+  ],
+  "allFlagged": [
+    {
+      "identity": "w",
+      "flags": [
+        "Listen for isolated function-word pronunciation versus letter name; context-dependent assimilation is not represented."
+      ]
+    },
+    {
+      "identity": "na",
+      "flags": [
+        "Listen for isolated function-word pronunciation versus letter name; context-dependent assimilation is not represented."
+      ]
+    },
+    {
+      "identity": "z",
+      "flags": [
+        "Listen for isolated function-word pronunciation versus letter name; context-dependent assimilation is not represented."
+      ]
+    },
+    {
+      "identity": "do",
+      "flags": [
+        "Listen for isolated function-word pronunciation versus letter name; context-dependent assimilation is not represented."
+      ]
+    },
+    {
+      "identity": "od",
+      "flags": [
+        "Listen for isolated function-word pronunciation versus letter name; context-dependent assimilation is not represented."
+      ]
+    },
+    {
+      "identity": "o",
+      "flags": [
+        "Listen for isolated function-word pronunciation versus letter name; context-dependent assimilation is not represented."
+      ]
+    },
+    {
+      "identity": "po",
+      "flags": [
+        "Listen for isolated function-word pronunciation versus letter name; context-dependent assimilation is not represented."
+      ]
+    },
+    {
+      "identity": "za",
+      "flags": [
+        "Listen for isolated function-word pronunciation versus letter name; context-dependent assimilation is not represented."
+      ]
+    },
+    {
+      "identity": "u",
+      "flags": [
+        "Listen for isolated function-word pronunciation versus letter name; context-dependent assimilation is not represented."
+      ]
+    },
+    {
+      "identity": "i",
+      "flags": [
+        "Listen for isolated function-word pronunciation versus letter name; context-dependent assimilation is not represented."
+      ]
+    },
+    {
+      "identity": "a",
+      "flags": [
+        "Listen for isolated function-word pronunciation versus letter name; context-dependent assimilation is not represented."
+      ]
+    },
+    {
+      "identity": "bo",
+      "flags": [
+        "Listen for isolated function-word pronunciation versus letter name; context-dependent assimilation is not represented."
+      ]
+    },
+    {
+      "identity": "że",
+      "flags": [
+        "Listen for isolated function-word pronunciation versus letter name; context-dependent assimilation is not represented."
+      ]
+    },
+    {
+      "identity": "imię",
+      "flags": [
+        "Illustration cannot uniquely communicate this abstract naming concept without text; independent media review required."
+      ]
+    },
+    {
+      "identity": "nazwisko",
+      "flags": [
+        "Illustration cannot uniquely communicate this abstract naming concept without text; independent media review required."
+      ]
+    },
+    {
+      "identity": "śniadanie",
+      "flags": [
+        "Meal identity is contextual; the text-free scene alone cannot reliably establish the time or meal name."
+      ]
+    },
+    {
+      "identity": "obiad",
+      "flags": [
+        "Meal identity is contextual; the text-free scene alone cannot reliably establish the time or meal name."
+      ]
+    },
+    {
+      "identity": "kolacja",
+      "flags": [
+        "Meal identity is contextual; the text-free scene alone cannot reliably establish the time or meal name."
+      ]
+    },
+    {
+      "identity": "adres",
+      "flags": [
+        "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+      ]
+    },
+    {
+      "identity": "miejsce",
+      "flags": [
+        "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+      ]
+    },
+    {
+      "identity": "kraj",
+      "flags": [
+        "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+      ]
+    },
+    {
+      "identity": "świat",
+      "flags": [
+        "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+      ]
+    },
+    {
+      "identity": "podróż",
+      "flags": [
+        "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+      ]
+    },
+    {
+      "identity": "wakacje",
+      "flags": [
+        "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+      ]
+    },
+    {
+      "identity": "praca",
+      "flags": [
+        "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+      ]
+    },
+    {
+      "identity": "lekcja",
+      "flags": [
+        "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+      ]
+    },
+    {
+      "identity": "kurs",
+      "flags": [
+        "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+      ]
+    },
+    {
+      "identity": "język",
+      "flags": [
+        "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+      ]
+    },
+    {
+      "identity": "słowo",
+      "flags": [
+        "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+      ]
+    },
+    {
+      "identity": "zdanie",
+      "flags": [
+        "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+      ]
+    },
+    {
+      "identity": "pytanie",
+      "flags": [
+        "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+      ]
+    },
+    {
+      "identity": "odpowiedź",
+      "flags": [
+        "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+      ]
+    },
+    {
+      "identity": "firma",
+      "flags": [
+        "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+      ]
+    },
+    {
+      "identity": "numer",
+      "flags": [
+        "independent-review-advisory-for-human"
+      ]
+    },
+    {
+      "identity": "deszcz",
+      "flags": [
+        "Illustration requires style revision before acceptance."
+      ]
+    },
+    {
+      "identity": "poniedziałek",
+      "flags": [
+        "independent-review-advisory-for-human"
+      ]
+    },
+    {
+      "identity": "wtorek",
+      "flags": [
+        "independent-review-advisory-for-human"
+      ]
+    },
+    {
+      "identity": "środa",
+      "flags": [
+        "independent-review-advisory-for-human"
+      ]
+    },
+    {
+      "identity": "czwartek",
+      "flags": [
+        "independent-review-advisory-for-human"
+      ]
+    },
+    {
+      "identity": "piątek",
+      "flags": [
+        "independent-review-advisory-for-human"
+      ]
+    },
+    {
+      "identity": "sobota",
+      "flags": [
+        "independent-review-advisory-for-human"
+      ]
+    },
+    {
+      "identity": "niedziela",
+      "flags": [
+        "independent-review-advisory-for-human"
+      ]
+    },
+    {
+      "identity": "weekend",
+      "flags": [
+        "independent-review-advisory-for-human"
+      ]
+    },
+    {
+      "identity": "własny",
+      "flags": [
+        "independent-review-advisory-for-human"
+      ]
+    },
+    {
+      "identity": "szczęście",
+      "flags": [
+        "independent-review-advisory-for-human"
+      ]
+    }
+  ],
+  "strata": [
+    {
+      "key": [
+        "noun",
+        "lower",
+        "pl-people"
+      ],
+      "sampled": 1
+    },
+    {
+      "key": [
+        "noun",
+        "lower",
+        "pl-body-health"
+      ],
+      "sampled": 1
+    },
+    {
+      "key": [
+        "numeral",
+        "lower",
+        "pl-numbers"
+      ],
+      "sampled": 1
+    },
+    {
+      "key": [
+        "preposition",
+        "high",
+        "pl-relations"
+      ],
+      "sampled": 1
+    },
+    {
+      "key": [
+        "noun",
+        "middle",
+        "pl-nature"
+      ],
+      "sampled": 1
+    },
+    {
+      "key": [
+        "adverb",
+        "unknown",
+        "pl-adverbs"
+      ],
+      "sampled": 1
+    },
+    {
+      "key": [
+        "verb",
+        "middle",
+        "pl-time"
+      ],
+      "sampled": 1
+    },
+    {
+      "key": [
+        "verb",
+        "lower",
+        "pl-verbs-daily"
+      ],
+      "sampled": 1
+    },
+    {
+      "key": [
+        "noun",
+        "lower",
+        "pl-time"
+      ],
+      "sampled": 1
+    },
+    {
+      "key": [
+        "verb",
+        "lower",
+        "pl-body-health"
+      ],
+      "sampled": 1
+    },
+    {
+      "key": [
+        "particle",
+        "high",
+        "pl-relations"
+      ],
+      "sampled": 1
+    },
+    {
+      "key": [
+        "noun",
+        "lower",
+        "pl-clothes"
+      ],
+      "sampled": 1
+    },
+    {
+      "key": [
+        "noun",
+        "high",
+        "pl-people"
+      ],
+      "sampled": 1
+    },
+    {
+      "key": [
+        "verb",
+        "middle",
+        "pl-people"
+      ],
+      "sampled": 1
+    },
+    {
+      "key": [
+        "noun",
+        "middle",
+        "pl-time"
+      ],
+      "sampled": 1
+    },
+    {
+      "key": [
+        "noun",
+        "high",
+        "pl-society"
+      ],
+      "sampled": 1
+    },
+    {
+      "key": [
+        "noun",
+        "middle",
+        "pl-society"
+      ],
+      "sampled": 1
+    },
+    {
+      "key": [
+        "adjective",
+        "lower",
+        "pl-qualities"
+      ],
+      "sampled": 1
+    },
+    {
+      "key": [
+        "conjunction",
+        "high",
+        "pl-relations"
+      ],
+      "sampled": 1
+    },
+    {
+      "key": [
+        "noun",
+        "middle",
+        "pl-work-study"
+      ],
+      "sampled": 1
+    },
+    {
+      "key": [
+        "interjection",
+        "lower",
+        "pl-social"
+      ],
+      "sampled": 1
+    },
+    {
+      "key": [
+        "conjunction",
+        "middle",
+        "pl-relations"
+      ],
+      "sampled": 1
+    },
+    {
+      "key": [
+        "verb",
+        "lower",
+        "pl-home"
+      ],
+      "sampled": 1
+    },
+    {
+      "key": [
+        "noun",
+        "middle",
+        "pl-travel"
+      ],
+      "sampled": 1
+    },
+    {
+      "key": [
+        "noun",
+        "high",
+        "pl-work-study"
+      ],
+      "sampled": 1
+    },
+    {
+      "key": [
+        "verb",
+        "middle",
+        "pl-verbs-home"
+      ],
+      "sampled": 1
+    },
+    {
+      "key": [
+        "verb",
+        "lower",
+        "pl-verbs-movement"
+      ],
+      "sampled": 1
+    },
+    {
+      "key": [
+        "adverb",
+        "middle",
+        "pl-adverbs"
+      ],
+      "sampled": 1
+    },
+    {
+      "key": [
+        "noun",
+        "high",
+        "pl-time"
+      ],
+      "sampled": 1
+    },
+    {
+      "key": [
+        "noun",
+        "middle",
+        "pl-body-health"
+      ],
+      "sampled": 1
+    },
+    {
+      "key": [
+        "numeral",
+        "middle",
+        "pl-adverbs"
+      ],
+      "sampled": 1
+    },
+    {
+      "key": [
+        "adjective",
+        "middle",
+        "pl-qualities"
+      ],
+      "sampled": 1
+    },
+    {
+      "key": [
+        "verb",
+        "lower",
+        "pl-food"
+      ],
+      "sampled": 1
+    },
+    {
+      "key": [
+        "verb",
+        "lower",
+        "pl-time"
+      ],
+      "sampled": 1
+    },
+    {
+      "key": [
+        "verb",
+        "high",
+        "pl-people"
+      ],
+      "sampled": 1
+    },
+    {
+      "key": [
+        "adverb",
+        "high",
+        "pl-adverbs"
+      ],
+      "sampled": 1
+    },
+    {
+      "key": [
+        "verb",
+        "lower",
+        "pl-verbs-home"
+      ],
+      "sampled": 1
+    },
+    {
+      "key": [
+        "pronoun",
+        "lower",
+        "pl-people"
+      ],
+      "sampled": 1
+    },
+    {
+      "key": [
+        "noun",
+        "middle",
+        "pl-home"
+      ],
+      "sampled": 1
+    },
+    {
+      "key": [
+        "verb",
+        "middle",
+        "pl-verbs-basic"
+      ],
+      "sampled": 1
+    },
+    {
+      "key": [
+        "pronoun",
+        "high",
+        "pl-people"
+      ],
+      "sampled": 1
+    },
+    {
+      "key": [
+        "noun",
+        "lower",
+        "pl-work-study"
+      ],
+      "sampled": 1
+    },
+    {
+      "key": [
+        "adverb",
+        "lower",
+        "pl-adverbs"
+      ],
+      "sampled": 1
+    },
+    {
+      "key": [
+        "noun",
+        "lower",
+        "pl-nature"
+      ],
+      "sampled": 1
+    },
+    {
+      "key": [
+        "particle",
+        "middle",
+        "pl-relations"
+      ],
+      "sampled": 1
+    },
+    {
+      "key": [
+        "noun",
+        "middle",
+        "pl-people"
+      ],
+      "sampled": 1
+    },
+    {
+      "key": [
+        "numeral",
+        "middle",
+        "pl-numbers"
+      ],
+      "sampled": 1
+    },
+    {
+      "key": [
+        "verb",
+        "high",
+        "pl-verbs-basic"
+      ],
+      "sampled": 1
+    },
+    {
+      "key": [
+        "numeral",
+        "high",
+        "pl-numbers"
+      ],
+      "sampled": 1
+    },
+    {
+      "key": [
+        "noun",
+        "lower",
+        "pl-home"
+      ],
+      "sampled": 1
+    },
+    {
+      "key": [
+        "verb",
+        "lower",
+        "pl-travel"
+      ],
+      "sampled": 0
+    },
+    {
+      "key": [
+        "verb",
+        "middle",
+        "pl-verbs-movement"
+      ],
+      "sampled": 0
+    },
+    {
+      "key": [
+        "noun",
+        "lower",
+        "pl-society"
+      ],
+      "sampled": 0
+    },
+    {
+      "key": [
+        "verb",
+        "middle",
+        "pl-verbs-daily"
+      ],
+      "sampled": 0
+    },
+    {
+      "key": [
+        "preposition",
+        "middle",
+        "pl-relations"
+      ],
+      "sampled": 0
+    },
+    {
+      "key": [
+        "pronoun",
+        "middle",
+        "pl-people"
+      ],
+      "sampled": 0
+    },
+    {
+      "key": [
+        "adjective",
+        "high",
+        "pl-qualities"
+      ],
+      "sampled": 0
+    },
+    {
+      "key": [
+        "noun",
+        "lower",
+        "pl-travel"
+      ],
+      "sampled": 0
+    },
+    {
+      "key": [
+        "noun",
+        "high",
+        "pl-travel"
+      ],
+      "sampled": 0
+    },
+    {
+      "key": [
+        "verb",
+        "middle",
+        "pl-travel"
+      ],
+      "sampled": 0
+    },
+    {
+      "key": [
+        "noun",
+        "lower",
+        "pl-food"
+      ],
+      "sampled": 0
+    },
+    {
+      "key": [
+        "verb",
+        "lower",
+        "pl-verbs-basic"
+      ],
+      "sampled": 0
+    },
+    {
+      "key": [
+        "verb",
+        "lower",
+        "pl-people"
+      ],
+      "sampled": 0
+    },
+    {
+      "key": [
+        "preposition",
+        "lower",
+        "pl-relations"
+      ],
+      "sampled": 0
+    },
+    {
+      "key": [
+        "verb",
+        "middle",
+        "pl-body-health"
+      ],
+      "sampled": 0
+    }
+  ],
+  "humanStatus": "NOT_STARTED",
+  "note": "Queue is not a completed review. All flags require adjudication in addition to sampled entries; expand the affected batch for systematic errors. Generic pending workflow gates are tracked separately from substantive flags; this does not waive any language/media release check.",
+  "scope": "500 fully authored textual entries; media pending",
+  "candidateSha256": "b5327590796d0d59a90107edcf2e765bc17fffdba3cdd7fec81d2f36f45b494a"
+}

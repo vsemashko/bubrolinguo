@@ -1,0 +1,55 @@
+{
+  "styleVersion": "dictionary-neutral-illustration-0.1",
+  "jobs": [
+    {
+      "selectionNumber": 205,
+      "lemma": "krzesło",
+      "sense": "chair",
+      "meaning": {
+        "en": "chair",
+        "ru": "стул"
+      },
+      "illustrationBrief": "Original scene: One wooden dining chair with a backrest, four legs and a soft seat cushion against a plain wall. No mascot, readable text, labels, or logos."
+    },
+    {
+      "selectionNumber": 206,
+      "lemma": "łóżko",
+      "sense": "bed",
+      "meaning": {
+        "en": "bed",
+        "ru": "кровать"
+      },
+      "illustrationBrief": "Original scene: A made bed with a pillow, blanket and visible bedframe, with a small domestic cat asleep near the foot. No mascot, readable text, labels, or logos."
+    },
+    {
+      "selectionNumber": 201,
+      "lemma": "okno",
+      "sense": "window",
+      "meaning": {
+        "en": "window",
+        "ru": "окно"
+      },
+      "illustrationBrief": "Original scene: An open kitchen window with its handle and panes clearly visible, a light curtain moving beside it. No mascot, readable text, labels, or logos."
+    },
+    {
+      "selectionNumber": 200,
+      "lemma": "drzwi",
+      "sense": "door",
+      "meaning": {
+        "en": "door",
+        "ru": "дверь"
+      },
+      "illustrationBrief": "Original scene: One interior door in its frame, partly open, with a clearly visible handle and hinges. No mascot, readable text, labels, or logos."
+    },
+    {
+      "selectionNumber": 268,
+      "lemma": "rower",
+      "sense": "bicycle",
+      "meaning": {
+        "en": "bicycle; bike",
+        "ru": "велосипед"
+      },
+      "illustrationBrief": "Original scene: A simple bicycle in profile with two wheels, handlebars, pedals, chain and saddle clearly visible. No mascot, readable text, labels, or logos."
+    }
+  ]
+}

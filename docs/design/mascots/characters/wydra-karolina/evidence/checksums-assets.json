@@ -1,0 +1,228 @@
+{
+  "version": "wydra-karolina-v02-candidate",
+  "algorithm": "sha256",
+  "assetRoot": "assets/mascots/characters/wydra-karolina",
+  "files": [
+    {
+      "uri": "authoring/character.svg",
+      "bytes": 2946276,
+      "sha256": "98c5566db685d1847c9c3c9216c36113b008d4410612cc61c528ac480f224e98"
+    },
+    {
+      "uri": "authoring/controller.mjs",
+      "bytes": 1382,
+      "sha256": "b6069f0f75d8eef06ea8fc5fea2fd2e015789eadbfab84daf542675c5ae13ee7"
+    },
+    {
+      "uri": "authoring/export.mjs",
+      "bytes": 3738,
+      "sha256": "6e5a254bbc5a602ad85c6a824165a7f4d8edd9787ae326dc523eca54f43fe0e6"
+    },
+    {
+      "uri": "authoring/motions.json",
+      "bytes": 3405,
+      "sha256": "05dabeafda2c1b63aea41aaddad06a5a9ff3ede747d93c01ca2aa8a0180ae960"
+    },
+    {
+      "uri": "authoring/render.mjs",
+      "bytes": 1765,
+      "sha256": "9ef6d887a899f6937a4df24f66836120d1614a27f464903e4a333c57b3d9c3af"
+    },
+    {
+      "uri": "authoring/rig.json",
+      "bytes": 1524,
+      "sha256": "73fcb6788af2de6e3a336867b5f1cf54e7828d87edb342b75f9f618f551d4406"
+    },
+    {
+      "uri": "authoring/verify.mjs",
+      "bytes": 5553,
+      "sha256": "348d76f1645424aa3ba1adfdcf09c1b232fdad0b01f8ccc07026b51f2180a6d2"
+    },
+    {
+      "uri": "avatar-v02.png",
+      "bytes": 1995644,
+      "sha256": "2d3bc7fd14fbd2ab41f9fa85ea6542a53a01fea24b5c2306bdb6fd1b9e4a570f"
+    },
+    {
+      "uri": "exports/wydra-karolina.correct.01.png",
+      "bytes": 306855,
+      "sha256": "3a5cbaf9e7245f469d44e71fa288740284d2e26d5247587889676557d47b85c3"
+    },
+    {
+      "uri": "exports/wydra-karolina.correct.02.png",
+      "bytes": 428223,
+      "sha256": "61e5aa2f6c610d0b7a57a3a7da5dab791c5f38c666d49eca9ab842d3471fc672"
+    },
+    {
+      "uri": "exports/wydra-karolina.correct.03.png",
+      "bytes": 422604,
+      "sha256": "bbfd1df94839d2a1ab4d72b6a6d513a52a99f04fc38abb6f78d2555231628c5d"
+    },
+    {
+      "uri": "exports/wydra-karolina.encourage.01.png",
+      "bytes": 472003,
+      "sha256": "ab994607fe9621189d945c2d0935e71a932859d8096a45667c48f312541cf9c4"
+    },
+    {
+      "uri": "exports/wydra-karolina.idle.01.png",
+      "bytes": 617988,
+      "sha256": "e47463e1782d6b0703c7442c11b9a9065091a6faf477f56265fc7b420bd53731"
+    },
+    {
+      "uri": "exports/wydra-karolina.idle.02.png",
+      "bytes": 562990,
+      "sha256": "b18803095941e9b923ac125f4f3f9c7fab3f07625dc45d232b48286ecd0c96c2"
+    },
+    {
+      "uri": "exports/wydra-karolina.idle.03.png",
+      "bytes": 792415,
+      "sha256": "d1ce6a21eb8eb6050efd09c5962733071646c3a75fbb296df39c11867b21bc0e"
+    },
+    {
+      "uri": "exports/wydra-karolina.lesson_complete.01.png",
+      "bytes": 584155,
+      "sha256": "c2db2cac1f9f9e6443296714a5ef8829bcb78a45eb3d0b744bf5f73b32bd5496"
+    },
+    {
+      "uri": "exports/wydra-karolina.lesson_complete.02.png",
+      "bytes": 722433,
+      "sha256": "5b942298b475c3d5cef4045c5765f6877d205dc6906f03c0a4988ce9691084ab"
+    },
+    {
+      "uri": "exports/wydra-karolina.lesson_complete.03.png",
+      "bytes": 633822,
+      "sha256": "f9ee9f8e678eff7fe746bd3590ec660a940fde9eee258048f6614cba3f0fb54c"
+    },
+    {
+      "uri": "exports/wydra-karolina.try_again.01.png",
+      "bytes": 348478,
+      "sha256": "85936dab4eeb30f9caf150d136b71f4fb5be98e08bc768ce1193cd4364e20185"
+    },
+    {
+      "uri": "exports/wydra-karolina.try_again.02.png",
+      "bytes": 428625,
+      "sha256": "1f31930266b5ee358d2183fa9bd1e18cb1bf771d6acf590ddd268bbc41db708d"
+    },
+    {
+      "uri": "exports/wydra-karolina.try_again.03.png",
+      "bytes": 432780,
+      "sha256": "5f24dd361fe8295ee6b436502b1a3e2fade26e076d1729940caae21a24553c0d"
+    },
+    {
+      "uri": "exports/wydra-karolina.welcome.01.png",
+      "bytes": 397625,
+      "sha256": "aae39297d130a0759db2f5702527d3ea0e4d896fa4beab9bbb45e3d71a8548a3"
+    },
+    {
+      "uri": "index.html",
+      "bytes": 3214,
+      "sha256": "2b631028715633b159be7900cbcb26eff420dc574f8f93a937c98eada9941844"
+    },
+    {
+      "uri": "inspect.html",
+      "bytes": 286,
+      "sha256": "99ced5ec428ee42bccbbc59f66b69acf8b8b8bbb4c6e1b978f2b0115faf26e24"
+    },
+    {
+      "uri": "manifest.json",
+      "bytes": 75425,
+      "sha256": "6f422813bac220049f9de3bd1ffd9da93190f7d9208ef68713062d919b570889"
+    },
+    {
+      "uri": "preview.mjs",
+      "bytes": 4034,
+      "sha256": "c27b03c6c56fa056700dbcaffc80ce78d6e7922f249de2b02cb1433ddc4f98d9"
+    },
+    {
+      "uri": "source/avatar-original.png",
+      "bytes": 1999340,
+      "sha256": "23aa4cec0e96b7dd8e5b883b0b43617bb99911f0ab58148e9212a14ab8177981"
+    },
+    {
+      "uri": "source/full-body-candidate-01.png",
+      "bytes": 2208110,
+      "sha256": "ffeb51ba9ef32264f9d085600a610d13c827b5dcbfbfe8e7663961a321e5575c"
+    },
+    {
+      "uri": "static/avatar-64.png",
+      "bytes": 9040,
+      "sha256": "114768b928357191e8f922937af034f0f7218ffa82e24664eba8041ddd7b13d9"
+    },
+    {
+      "uri": "static/neutral.png",
+      "bytes": 56608,
+      "sha256": "153e6ac26b1b9cf8104a87d072c9eba4ac64ce89e9407e37a6166b5b356b1c01"
+    },
+    {
+      "uri": "static/wydra-karolina.correct.01.png",
+      "bytes": 56607,
+      "sha256": "52a17b184856028ed275d0848fa0d08710baed32624e519d2c5de950bb10cacd"
+    },
+    {
+      "uri": "static/wydra-karolina.correct.02.png",
+      "bytes": 56475,
+      "sha256": "dabd2b3fa05e349475cfc48bfe55e26d36ecf90cd82c276af5653f5ed69fc7cb"
+    },
+    {
+      "uri": "static/wydra-karolina.correct.03.png",
+      "bytes": 56624,
+      "sha256": "4cd81fc9de4cf8ef4abde6e5ff99ee697881aa3af420cf8646138914d2a60105"
+    },
+    {
+      "uri": "static/wydra-karolina.encourage.01.png",
+      "bytes": 56633,
+      "sha256": "f49d06fafb2147dfb03bee7e8c469fd6b3c9f9b5fe99f831c75dfacc658a6c37"
+    },
+    {
+      "uri": "static/wydra-karolina.idle.01.png",
+      "bytes": 56605,
+      "sha256": "b44c6336da8cbf984b749b30af64614d26118c8e9df502852bfddddc8e4413f6"
+    },
+    {
+      "uri": "static/wydra-karolina.idle.02.png",
+      "bytes": 56605,
+      "sha256": "b44c6336da8cbf984b749b30af64614d26118c8e9df502852bfddddc8e4413f6"
+    },
+    {
+      "uri": "static/wydra-karolina.idle.03.png",
+      "bytes": 56605,
+      "sha256": "b44c6336da8cbf984b749b30af64614d26118c8e9df502852bfddddc8e4413f6"
+    },
+    {
+      "uri": "static/wydra-karolina.lesson_complete.01.png",
+      "bytes": 56467,
+      "sha256": "c4e910df3ca2e1d55aed96b1245c76c97ba8b319de963840e93378a9bc447946"
+    },
+    {
+      "uri": "static/wydra-karolina.lesson_complete.02.png",
+      "bytes": 56456,
+      "sha256": "32f0ed26d66f01c731f8de910b3fb9c66f471e198d18c590a4011daeb81a24c5"
+    },
+    {
+      "uri": "static/wydra-karolina.lesson_complete.03.png",
+      "bytes": 56431,
+      "sha256": "7e4c5656dfb3e3ec66060e564d094944a564f2fedcf45b635ba9efa5f1191516"
+    },
+    {
+      "uri": "static/wydra-karolina.try_again.01.png",
+      "bytes": 56638,
+      "sha256": "339303975b05704fd89fa28fa24eb463f2b56150db02fb266c5ad51d82a53969"
+    },
+    {
+      "uri": "static/wydra-karolina.try_again.02.png",
+      "bytes": 56644,
+      "sha256": "c0d4e8a6246283a4691fb5caec49101f8a75c54895677c3a1c888892deee024c"
+    },
+    {
+      "uri": "static/wydra-karolina.try_again.03.png",
+      "bytes": 56604,
+      "sha256": "2ce15eb18722923177b7a04866d86ca08d2a23ab23dabd5be4aeb141a336b95f"
+    },
+    {
+      "uri": "static/wydra-karolina.welcome.01.png",
+      "bytes": 56634,
+      "sha256": "0bf767885aa20664fbec03ebda43c0841fa286f2aa4a5ef3fadbe4062ba1cea7"
+    }
+  ],
+  "totalBytes": 17258368
+}

@@ -1,0 +1,58 @@
+{
+  "recordedAt": "2026-09-12T19:50:55.157758+00:00",
+  "worktree": "/Users/vsemashko/.codex/worktrees/743f/bubrolinguo",
+  "branch": "detached HEAD",
+  "baseRevision": "b28a9f701d8960e7d4ee6f08ff8fe4400904870b",
+  "editorialVersion": "editorial-500-0.6.0",
+  "mediaVersion": "media-500-0.3.0",
+  "counts": {
+    "textualEntries": 500,
+    "independentLanguagePass": 500,
+    "audioCandidates": 500,
+    "audioTechnicalPass": 500,
+    "audioBytes": 14259696,
+    "currentWordIllustrations": 53,
+    "visualPass": 42,
+    "visualAwaitingReview": 10,
+    "visualRevision": 1,
+    "missingIllustrations": 447,
+    "packProposals": 20,
+    "memberships": 1084,
+    "humanSample": 50,
+    "flaggedEntries": 45,
+    "acceptedCompleteReleaseEntries": 0
+  },
+  "verification": {
+    "pythonTests": 37,
+    "captureBudgetMockChecks": 9,
+    "independentPipeline": "pipeline-review-04:33tests+44probesPASS; laterregistry/captureadditions locallytested andawaitindependentreview",
+    "actualBrowser": "SearchPL/EN/RU, missingmarks,forms,filters,wordaudioended; updatedzupausescorrectrecoveredimage",
+    "auditoryCapability": "IndependentblindprobeUNAVAILABLE;modeldoesnotsupportaudioinput"
+  },
+  "scope": "Dictionarycontent/toolsonly;noscheduler,appscreens,rootdependencies,publicationorpromotion",
+  "openGates": [
+    "447wordillustrations",
+    "10visualreviews+rainstyleremediation",
+    "humanlisteningandadjudication",
+    "word-voiceoutputrightsforadoption",
+    "canonicalappIDs/import+deviceintegration"
+  ],
+  "usage": {
+    "codexLastObservedPercent": 59,
+    "ollamaLastObservedPercent": 5.45,
+    "ollamaCurrent": "UNAVAILABLE_MAC_LOCKED",
+    "newCloudDispatch": "PAUSED",
+    "purchases": 0,
+    "resets": 0,
+    "ollamaInferenceCalls": 0
+  },
+  "recovery": [
+    "ImageEFassociationfailurequarantined;actualoriginalsrecoveredbyvisualchecksandhashes",
+    "GHshoe/school/hospitalrepairedthroughimmediateresultcapture",
+    "Useimage_batch_runner.jswithactualroot,freshollamaObservedAtandollamaUsedPercent;nevermanualdirectory-orderassociation",
+    "Direct03–05jobfilesplannednotexecuted",
+    "Direct01–02pendingvisualreview;rainneedspaintedstyleretake"
+  ],
+  "contentToolsFingerprint": "a9ef9854cb5401df2344d5846f9e558e9f27aa377c7b14d57e310eca94c8be26",
+  "fingerprintMethod": "sorted relative path/NUL/bytes/NUL; excludes evidence/** and *handoff.md"
+}

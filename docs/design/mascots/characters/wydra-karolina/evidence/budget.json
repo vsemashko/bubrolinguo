@@ -1,0 +1,50 @@
+{
+  "stopAtPercent": 80,
+  "noPurchases": true,
+  "noResets": true,
+  "ollamaDispatches": 0,
+  "checks": [
+    {
+      "phase": "before-image-generation",
+      "codexUsedPercent": 37,
+      "ollamaUsed": 16.35,
+      "ollamaIncluded": 300,
+      "ollamaUsedPercent": 5.45,
+      "observedAtUtc": "2026-09-12T18:19:00Z",
+      "timePrecision": "minute"
+    },
+    {
+      "phase": "after-pilot-before-expansion",
+      "codexUsedPercent": 39,
+      "ollamaUsedPercent": 5.45,
+      "observedAtUtc": "2026-09-12T18:26:23Z",
+      "timePrecision": "approximately-minute",
+      "sources": [
+        "Codex live usage tool",
+        "Ollama settings reloaded in browser"
+      ]
+    },
+    {
+      "phase": "after-final-batch-before-same-evaluator-recheck",
+      "codexUsedPercent": 44,
+      "ollamaUsed": 16.35,
+      "ollamaIncluded": 300,
+      "ollamaUsedPercent": 5.45,
+      "recordedAtUtc": "2026-09-12T18:40:31.484Z",
+      "sources": [
+        "Codex live usage tool",
+        "Ollama live settings in fresh browser tab"
+      ]
+    },
+    {
+      "phase": "after-final-evaluation",
+      "codexUsedPercent": 45,
+      "ollamaUsedPercent": 5.45,
+      "recordedAtUtc": "2026-09-12T18:42:21.690Z",
+      "sources": [
+        "Codex live usage tool",
+        "Ollama settings reloaded"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "lemma": "zupa",
+  "selectionNumber": 233,
+  "prompt": "Original scene: A deep bowl of hot vegetable soup with broth, carrot rounds and potato pieces visible. No mascot, readable text, labels, or logos.",
+  "promptStatus": "intended job prompt; exact original call association not asserted",
+  "associationMethod": "Original-to-owned exact SHA256; word association reconstructed from independent actual-image audit05 and direct parent soup inspection; awaiting corrected association retest",
+  "priorFaultyManifest": "evidence/art-batch-ef-generation.json",
+  "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096d0-cefa-7572-8c79-0e0fc94fe417/exec-f452617f-c29f-4c54-87c1-4b108b07d184.png",
+  "ownedPath": "content/dictionary/media/illustrations/batch-ef-corrected/zupa.png",
+  "SHA256": "140ba1c69706c5ec488826b358034309048c185fe275bfaf7b35ede5ad2bed9f",
+  "bytes": 1544706,
+  "dimensions": {
+    "width": 1254,
+    "height": 1254
+  },
+  "thumbnailPath": "content/dictionary/media/illustrations/batch-ef-corrected/zupa-160.png",
+  "sourceCopyHashMatch": true,
+  "qualityStatus": "PENDING_INDEPENDENT_REVIEW"
+}

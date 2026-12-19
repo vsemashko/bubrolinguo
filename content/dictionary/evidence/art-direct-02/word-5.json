@@ -1,0 +1,23 @@
+{
+  "selectionNumber": 5,
+  "lemma": "wy",
+  "sense": "you-plural",
+  "meaning": {
+    "en": "you (several people, informal)",
+    "ru": "вы (несколько собеседников)"
+  },
+  "illustrationBrief": "Original scene: A speaker faces two friends holding tickets and gestures toward both. No mascot, readable text, labels, or logos.",
+  "prompt": "Create ONE NEW original square Polish vocabulary illustration. Target: wy — you (several people, informal). Use this meaningful context scene: Original scene: A speaker faces two friends holding tickets and gestures toward both. No mascot, readable text, labels, or logos. Restrained softly painted educational editorial style, clean shapes, warm off-white margin, clear160px composition. No visible text, letters, numerals, logos or mascots. This image supports the written meaning, not an image-only test. Do not copy subjects from other images.",
+  "captureMethod": "Result paired with its job by promise value, never filesystem order",
+  "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a09653-de3d-7fa0-b4be-9fa912340f75/exec-164d7b5c-be99-4085-b4a0-11bcab1378f0.png",
+  "ownedPath": "content/dictionary/media/illustrations/direct-02/word-5.png",
+  "SHA256": "9001b20a1f13cf9bfe10793cb163c3e9ef2b7a804c4f08a153c930a8c8b93e06",
+  "bytes": 1690344,
+  "dimensions": {
+    "width": 1254,
+    "height": 1254
+  },
+  "thumbnailPath": "content/dictionary/media/illustrations/direct-02/word-5-160.png",
+  "sourceCopyHashMatch": true,
+  "qualityStatus": "PENDING_INDEPENDENT_REVIEW"
+}

@@ -1,0 +1,109 @@
+{
+  "evaluation": "initial bounded independent evaluation",
+  "date": "2026-09-12",
+  "characterId": "szarlotka",
+  "candidateManifestSha256": "e32f23d5204111de5773b6ca0266cbffbcaa047beb3093f4864269ae37a76f04",
+  "overall": "FAIL",
+  "scope": "Candidate pack only; evaluation is not user approval or native app acceptance.",
+  "visualVerdict": {
+    "score": 84,
+    "verdict": "revise",
+    "category_match": true,
+    "differences": [
+      "The 14 static poses share the same open smile and similar lowered forepaws. Supportive, correct and celebration families are weakly differentiated at 160–256px.",
+      "lesson_complete.01 at rendered frame 13 spreads the paws modestly below shoulder height; the labelled celebratory both-paws gesture reads as mild acknowledgement.",
+      "try_again variants retain the same cheerful open mouth as success and offer little thoughtful/supportive facial contrast."
+    ],
+    "suggestions": [
+      "Give celebration and welcome clearer distinct silhouettes through articulated forepaw poses, keeping joints covered and stage bounds safe.",
+      "Add a calm supportive mouth option for try_again/encourage without changing the established eye outlines or eyelids.",
+      "Recheck the resulting static sheet and real playback at 160–256px after these bounded changes."
+    ],
+    "reasoning": "Species, coral cardigan, confident stance, friendly character and eye identity are coherent. The playable cutout rig is real, but reaction semantics need stronger visual separation before a 90+ visual pass."
+  },
+  "PASS": [
+    {
+      "check": "avatar identity and palette",
+      "evidence": "Viewed source/avatar-v1.png and avatar.png side by side. Eye outlines, lids, pupils/highlights and expression remain recognizable; revised iris reads warm chestnut brown. #633D2B is treated as a shaded palette reference, not a flat pixel requirement."
+    },
+    {
+      "check": "full-body identity and small-size readability",
+      "evidence": "Viewed full-body.png and live browser at 256px stage, 160px body and 64px portrait. Spaniel ears, chestnut/white coat, coral cardigan and confident planted stance remain readable."
+    },
+    {
+      "check": "articulation and editable source",
+      "evidence": "Read rig.mjs and keyframes.json: seven independently clipped parts with explicit pivots and separate head/forepaw/hind-leg/tail tracks. This is an editable raster cutout rig, not whole-PNG translation."
+    },
+    {
+      "check": "required variant inventory and timings",
+      "evidence": "Independently parsed manifest: 3 correct, 3 try_again, 3 lesson_complete, 3 idle, 1 welcome, 1 encourage; all durations within contract windows. Manifest reports 440 frames total."
+    },
+    {
+      "check": "integrity and true alpha",
+      "evidence": "Independently recomputed and matched all 28 exported atlas/static SHA-256 values. All exports have RGBA PNG headers. Decoded alpha independently for full body, correct.01 static and lesson_complete.01 static; transparent pixel counts were 184234/262144, 45928/65536 and 45777/65536 respectively."
+    },
+    {
+      "check": "static equivalence",
+      "evidence": "Inspected supplied verification.json: all 14 static equivalents and all frame bounds pass. This report was read, not rerun by this evaluator."
+    },
+    {
+      "check": "real browser playback",
+      "evidence": "Own CUA tab at http://127.0.0.1:8764/preview.html: correct.01 animated frames 2/4 then neutral; lesson_complete.01 animated frames 2/3 then neutral; scrubbed celebration frame13 to inspect peak gesture."
+    },
+    {
+      "check": "reduced motion",
+      "evidence": "Checkbox immediately yielded correct.01 static, then lesson_complete.01 static; no animated frame or transition delay observed."
+    },
+    {
+      "check": "latest event interruption",
+      "evidence": "Dispatched lesson_complete.01 followed immediately by correct.01; updated state and screenshot showed correct.01 animated frame4."
+    },
+    {
+      "check": "offscreen stop",
+      "evidence": "Temporary 390x600 viewport: idle.01 replay reached animated frame4, scrolling two pages down immediately changed status to unlabelled neutral within the same 1.2-second tool batch, shorter than the 2600ms clip. Scrolling back retained neutral. Viewport reset afterward."
+    },
+    {
+      "check": "event semantics boundary",
+      "evidence": "timeline.mjs is presentation-only, deduplicates sessionId/eventId, and replaces current variant. encourage maps through existing try_again presentation context; no scoring or navigation side effects found in the inspected source."
+    }
+  ],
+  "FAIL": [
+    {
+      "check": "visual acceptance threshold",
+      "evidence": "84/100 is below the visual-verdict 90-point threshold; specific artistic deficiencies are listed above."
+    },
+    {
+      "check": "reaction semantic distinction",
+      "evidence": "All-static-poses contact sheet and live celebration peak show insufficient distinction between support, correct and celebration. Unique numeric tracks alone do not establish clearly distinct expressive gestures."
+    }
+  ],
+  "BLOCKED": [
+    {
+      "check": "native iPhone acceptance",
+      "reason": "No native app integration or device run was available in this bounded evaluator scope. Browser playback is not native evidence."
+    },
+    {
+      "check": "app namespace and role integration",
+      "reason": "Manifest remains a candidate with Media namespace/alias reconciliation pending the app owner."
+    },
+    {
+      "check": "root lint/typecheck/tests",
+      "reason": "Parent reports root turbo/node_modules unavailable. Scoped verification PASS14/440 was inspected; root checks were not rerun here."
+    },
+    {
+      "check": "final user art approval",
+      "reason": "Not requested or obtained by this evaluator."
+    }
+  ],
+  "notIndependentlyExercised": [
+    "A full 25-second idle scheduling interval",
+    "Background tab lifecycle",
+    "Missing-image fallback path",
+    "Live playback of every remaining variant"
+  ],
+  "sourceReviewNotes": [
+    "Preview eagerly loads every atlas and static asset; 13457678 total compressed atlas bytes. This is acceptable for the review page but should not be copied directly into a resource-constrained native player.",
+    "No asset or shared app file was changed by this evaluator. Only this evidence file was written."
+  ],
+  "nextAction": "Parent may revise the visual deficiencies and request one bounded reevaluation of the revised candidate."
+}

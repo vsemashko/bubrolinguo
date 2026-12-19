@@ -1,0 +1,54 @@
+{
+  "jobs": [
+    {
+      "selectionNumber": 323,
+      "lemma": "rzeka",
+      "sense": "river",
+      "meaning": {
+        "en": "river",
+        "ru": "река"
+      },
+      "illustrationBrief": "A winding river passing through a small town under a stone bridge. Original scene; no text, numerals, logos or mascots."
+    },
+    {
+      "selectionNumber": 324,
+      "lemma": "jezioro",
+      "sense": "lake",
+      "meaning": {
+        "en": "lake",
+        "ru": "озеро"
+      },
+      "illustrationBrief": "A still oval lake enclosed by wooded shores with a swimmer near a jetty. Original scene; no text, numerals, logos or mascots."
+    },
+    {
+      "selectionNumber": 325,
+      "lemma": "morze",
+      "sense": "sea",
+      "meaning": {
+        "en": "sea",
+        "ru": "море"
+      },
+      "illustrationBrief": "Wide sea waves rolling onto sand with an open horizon in the distance. Original scene; no text, numerals, logos or mascots."
+    },
+    {
+      "selectionNumber": 326,
+      "lemma": "góra",
+      "sense": "mountain",
+      "meaning": {
+        "en": "mountain",
+        "ru": "гора"
+      },
+      "illustrationBrief": "A single tall mountain with rugged summit above foothills and a winding trail. Original scene; no text, numerals, logos or mascots."
+    },
+    {
+      "selectionNumber": 327,
+      "lemma": "las",
+      "sense": "forest",
+      "meaning": {
+        "en": "forest",
+        "ru": "лес"
+      },
+      "illustrationBrief": "Dense tall trees surrounding a narrow earthy path with dappled light. Original scene; no text, numerals, logos or mascots."
+    }
+  ]
+}

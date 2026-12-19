@@ -1,0 +1,59 @@
+{
+  "styleVersion": "dictionary-neutral-illustration-0.1",
+  "styleReferences": [
+    "content/dictionary/media/illustrations/woda-v1.png",
+    "content/dictionary/media/illustrations/dom-v1.png"
+  ],
+  "jobs": [
+    {
+      "selectionNumber": 333,
+      "lemma": "kot",
+      "sense": "cat",
+      "meaning": {
+        "en": "cat",
+        "ru": "кот; кошка"
+      },
+      "illustrationBrief": "A striped domestic cat on a sunny windowsill with tail curled around its paws. Original scene; no text, numerals, logos or mascots."
+    },
+    {
+      "selectionNumber": 332,
+      "lemma": "pies",
+      "sense": "dog",
+      "meaning": {
+        "en": "dog",
+        "ru": "собака"
+      },
+      "illustrationBrief": "A brown pet dog with floppy ears sleeping on a round mat by a doorway. Original scene; no text, numerals, logos or mascots."
+    },
+    {
+      "selectionNumber": 171,
+      "lemma": "dziecko",
+      "sense": "child",
+      "meaning": {
+        "en": "child",
+        "ru": "ребёнок"
+      },
+      "illustrationBrief": "Original scene: A young child stacking colourful blocks on a playroom floor. No mascot, readable text, labels, or logos."
+    },
+    {
+      "selectionNumber": 345,
+      "lemma": "ręka",
+      "sense": "arm",
+      "meaning": {
+        "en": "arm",
+        "ru": "рука"
+      },
+      "illustrationBrief": "A person raising one whole arm from shoulder to fingertips, arm highlighted in warm color. Original scene; no text, numerals, logos or mascots."
+    },
+    {
+      "selectionNumber": 221,
+      "lemma": "kawa",
+      "sense": "coffee-drink",
+      "meaning": {
+        "en": "coffee",
+        "ru": "кофе"
+      },
+      "illustrationBrief": "Original scene: A small cup of dark coffee beside several roasted coffee beans on a breakfast table. No mascot, readable text, labels, or logos."
+    }
+  ]
+}

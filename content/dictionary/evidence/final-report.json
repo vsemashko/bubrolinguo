@@ -1,0 +1,49 @@
+{
+  "recordedAt": "2026-09-12T16:16:12.988538+00:00",
+  "worktree": "/Users/vsemashko/.codex/worktrees/743f/bubrolinguo",
+  "branch": "detached HEAD",
+  "baseRevision": "b28a9f701d8960e7d4ee6f08ff8fe4400904870b",
+  "contentAndToolsFingerprint": "b0f2d1d254039a8dbb3bdf684f145386c3414d7141e8e5d5e53aa12f58da8785",
+  "fingerprintMethod": "sorted relative path + NUL + bytes + NUL; excludes evidence/** and final-handoff.md to avoid self-reference",
+  "filesCounted": 19,
+  "python": "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "providerMode": "content-only; no app/backend/device integration",
+  "schema": "dictionary-proposal-0.1",
+  "contentVersion": "sample-0.1.1",
+  "gates": {
+    "localPipeline": "PASS: 19 tests plus 26 independent probes",
+    "languageSample": "PASS: 24 of 24 independent language evaluations",
+    "reproducibility": "PASS: exact sample/source SHA256 match in temporary rebuild",
+    "media": "BLOCKED: 1 audio decoded but not pronunciation/device approved; 0 images",
+    "canonicalAppImport": "BLOCKED: app schema handshake pending",
+    "humanReview": "BLOCKED: full 500 enriched queue pending; all flags retained",
+    "fullCatalogue": "BLOCKED: 0 accepted of required 500"
+  },
+  "counts": {
+    "researchCandidates": 500,
+    "authoredTextEntries": 24,
+    "languagePassed": 24,
+    "audioFilesForEntries": 1,
+    "illustrations": 0,
+    "acceptedCompleteEntries": 0,
+    "remainingToAcceptance": 500
+  },
+  "evidence": [
+    "language-review-02.json",
+    "pipeline-review-02.json",
+    "validation-03.json",
+    "reproducibility.json"
+  ],
+  "scope": "Only dictionary content/tooling; no shared root dependency or app screen changes",
+  "usageAtFinish": {
+    "codexUsedPercent": 20,
+    "ollamaCurrent": "UNKNOWN: final refresh blocked by locked Mac",
+    "ollamaLastObservedUsedPercent": 5.45,
+    "lastObservedOllamaSpendUSD": 16.35,
+    "cloudDelegation": "PAUSED until both usage receipts can be refreshed",
+    "purchases": 0,
+    "resets": 0,
+    "ollamaRequests": 0
+  }
+}

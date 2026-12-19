@@ -1,0 +1,17 @@
+{
+  "status": "pass",
+  "frames": 121,
+  "originalFaceAndTeethPreserved": true,
+  "otherTwoReactionsUnchanged": true,
+  "actualShoeContactChecked": true,
+  "keyedPropertyTargetsValidated": true,
+  "flightMs": 500,
+  "height": 66,
+  "recognitionTakeoffLaughSettle": true,
+  "nativeAppAcceptance": "not tested",
+  "reviewGifTotalMs": 2700,
+  "reviewGifExtraHoldMs": 700,
+  "completeNativeCapture": 61,
+  "independentActingReview": "pass; better expression and rhythm thanv11, not Duolingo parity",
+  "independentContactReview": "pass frames050,054,060"
+}

@@ -1,0 +1,106 @@
+{
+  "version": "0.2.0-candidate",
+  "files": [
+    {
+      "path": "assets/mascots/characters/pan-rudek/animations/pan-rudek.correct.01.json",
+      "bytes": 3791,
+      "sha256": "0de6edee47ae00e21f91876e3dceb434b4f9f96a23e4cc1ef244fac9611ce923"
+    },
+    {
+      "path": "assets/mascots/characters/pan-rudek/animations/pan-rudek.correct.01.png",
+      "bytes": 1512301,
+      "sha256": "d4d9d5130a92575b0b6b3bc827024bb16422dc1d7d89e70719b6b4bfb1708419",
+      "width": 2560,
+      "height": 1920,
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/mascots/characters/pan-rudek/avatar-v02.png",
+      "bytes": 2024827,
+      "sha256": "7282d79be5e43124f850423a91b487bc2810671c6f33555ec3640dced645b8fc",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/mascots/characters/pan-rudek/fullbody-v02.png",
+      "bytes": 734782,
+      "sha256": "960f1b1384dddae19458baa1ff6de31aa1323d96a1ec2d9427b66d44674d847b",
+      "width": 800,
+      "height": 1200,
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/mascots/characters/pan-rudek/manifest.json",
+      "bytes": 6950,
+      "sha256": "cb9706b27d5aacbb514e3ea2d06b0360666ae319ec82fdacf613d77728cf5839"
+    },
+    {
+      "path": "assets/mascots/characters/pan-rudek/preview/index.html",
+      "bytes": 5057104,
+      "sha256": "edbc33cc63855cb5f1c45bd4b20a2ab1108362bcfc121a256c9c1a30648f895d"
+    },
+    {
+      "path": "assets/mascots/characters/pan-rudek/preview/player.mjs",
+      "bytes": 1308,
+      "sha256": "a166eab0fd27c3166d139b679f6988d3189d48d7f3ea00b4d6cca6123a202372"
+    },
+    {
+      "path": "assets/mascots/characters/pan-rudek/rig/character.svg",
+      "bytes": 2958889,
+      "sha256": "a8c8081896ac09746f075093799080665c508209e40a65066bce7c20b942519e"
+    },
+    {
+      "path": "assets/mascots/characters/pan-rudek/rig/rig.json",
+      "bytes": 4992,
+      "sha256": "415fa26da75da5ef582b29e45da9dd9229c3215fc20935bcd13c89b0757a15e6"
+    },
+    {
+      "path": "assets/mascots/characters/pan-rudek/source/avatar-v01.png",
+      "bytes": 2101476,
+      "sha256": "4b7de63159857b049a6c1019b6d31b5fd003863e47ef7762b47520fce0a07264",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/mascots/characters/pan-rudek/source/build.mjs",
+      "bytes": 8378,
+      "sha256": "64f2846da029ef052d2b0b9c8cc3582e297d8d12a8bd486645b7327da3088894"
+    },
+    {
+      "path": "assets/mascots/characters/pan-rudek/source/fullbody-candidate-01.png",
+      "bytes": 2215458,
+      "sha256": "5d210765354315676845253a923c6626ca4de4241b572e063b9cf3c8cafeb1d4",
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/mascots/characters/pan-rudek/source/fullbody-candidate-02-rejected.png",
+      "bytes": 2281199,
+      "sha256": "32393d28469056dd0266abe30e9c9d647ebee99227d3516187e401f2ce62cbab",
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/mascots/characters/pan-rudek/source/make-preview.mjs",
+      "bytes": 6590,
+      "sha256": "9451e779e89d7454aa688711f0fe3417052986461240d0033a4c9e1cf74a63b9"
+    },
+    {
+      "path": "assets/mascots/characters/pan-rudek/source/verify.mjs",
+      "bytes": 2399,
+      "sha256": "b29b659a67311d15c8250623c424d94c168e37aed2ea955dddcb03de2b0a8cf9"
+    },
+    {
+      "path": "assets/mascots/characters/pan-rudek/static/pan-rudek.correct.01.png",
+      "bytes": 124290,
+      "sha256": "1e7dfb1965d757095acd9cc8b4bfc4e4ca599dd4a0176afeea90d73cc996fcab",
+      "width": 320,
+      "height": 480,
+      "mode": "RGBA"
+    }
+  ]
+}

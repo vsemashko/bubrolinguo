@@ -1,0 +1,16 @@
+{
+  "source": "evaluated RML to SVG, checked against native Rive key frames and browser playback",
+  "frames": 61,
+  "nativeChecks": [
+    24,
+    54,
+    70
+  ],
+  "fps": 30,
+  "durationMs": 2000,
+  "gifExtraHoldMs": 700,
+  "earlyIterationChecks": [
+    16,
+    34
+  ]
+}

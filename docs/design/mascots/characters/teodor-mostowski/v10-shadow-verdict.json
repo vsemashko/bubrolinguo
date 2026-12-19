@@ -1,0 +1,16 @@
+{
+  "score": 86,
+  "verdict": "revise",
+  "category_match": true,
+  "differences": [
+    "Infinite shadow catcher leaves a gray veil clipped at sprite edges"
+  ],
+  "suggestions": [
+    "Replace with bounded transparent contact shadow on the ground"
+  ],
+  "reasoning": "Character passes independent review; browser reveals remaining shadow edge artifact.",
+  "next_actions": [
+    "Bound shadow opacity to a finite footprint, vary with jump height, rerender",
+    "Add gentle frontal fill to compensate for removal of ground bounce"
+  ]
+}

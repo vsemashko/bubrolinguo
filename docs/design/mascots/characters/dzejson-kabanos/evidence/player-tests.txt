@@ -1,0 +1,17 @@
+✔ atlas actually advances and completes once (1.027ms)
+✔ duplicate event does not restart, new event interrupts (0.198209ms)
+✔ slow old image cannot replace newer event (0.196333ms)
+✔ reduced motion chooses exact fallback without scheduling frames (0.119541ms)
+✔ changing reduced motion cancels active playback immediately (0.099292ms)
+✔ hidden or offscreen stops frame requests and does not auto resume (0.100791ms)
+✔ broken atlas uses matching static, broken static uses neutral (0.204417ms)
+✔ all media absent terminates safely without frame work (0.114667ms)
+✔ dispose invalidates a pending load (0.530625ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 100.8915

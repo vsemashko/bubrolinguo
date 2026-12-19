@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "reportedBug": "New character appeared motionless despite progress timer",
+  "rootCause": "Rive2.42.1 reset() reinstantiates the artboard/state machine but does not start its rendering loop. UI timer was independent and incorrectly counted as playback evidence.",
+  "before": {"fullRunDistinctCanvasStates":1,"timerReachedEnd":true},
+  "fix": "reset with autoplay:false, redraw neutral via public resizeDrawingSurfaceToCanvas(), then explicitly play('Approval'); apply neutral redraw on reduced-motion reset too",
+  "after": {"fullRunDistinctCanvasStates":17,"repeatRunDistinctCanvasStatesDuringPlayback":5,"visibleBlinkScreenshot":true,"compareButton":"PASS","newOnlyButton":"PASS","reducedMotion":"PASS","browserErrors":[]},
+  "measurement": "Browser-side hashes of actual new canvas head-region pixels sampled every100ms; read through rendered canvas data attribute using CUA. Timer alone is no longer accepted as evidence.",
+  "scope": "compare.js only; artwork and .riv unchanged",
+  "nativeIphone": "not tested"
+}

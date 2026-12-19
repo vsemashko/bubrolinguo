@@ -1,0 +1,60 @@
+{
+  "version": "recovered-references/0.1.0",
+  "retrievedDate": "2026-09-12",
+  "references": [
+    {
+      "path": "assets/mascots/references/2026-04-24/teodor-paper-reference.jpeg",
+      "sha256": "3153f7ebd0992a944101a697b7cac94e35b0a752f04eb24b095020bc0a76e3c5",
+      "bytes": 731754,
+      "sourceChat": "https://chatgpt.com/c/69ebc0f4-fad8-83eb-b7c6-365b46a64b96",
+      "sourceKind": "user attachment",
+      "inspected": true,
+      "status": "reference-only; not runtime asset"
+    },
+    {
+      "path": "assets/mascots/references/2026-04-24/pan-rudek-origami-reference.jpeg",
+      "sha256": "603e3873569b59b739887bed18b0e8d3bfae5ef632e243b881bcc3b2bbc706da",
+      "bytes": 377674,
+      "sourceChat": "https://chatgpt.com/c/69ebc0f4-fad8-83eb-b7c6-365b46a64b96",
+      "sourceKind": "user attachment",
+      "inspected": true,
+      "status": "reference-only; not runtime asset"
+    },
+    {
+      "path": "assets/mascots/references/2026-04-24/wydra-karolina-paper-original.png",
+      "sha256": "40caf4ce602935ccceb9a679523fec9600f2a81d8664e6df0ad60ab2b875666e",
+      "bytes": 2972165,
+      "sourceChat": "https://chatgpt.com/c/69ebc0f4-fad8-83eb-b7c6-365b46a64b96",
+      "sourceKind": "generated output saved via browser UI",
+      "inspected": true,
+      "status": "reference-only; not runtime asset"
+    },
+    {
+      "path": "assets/mascots/references/2026-04-24/los-antos-paper-original.png",
+      "sha256": "0756fec4d7066e2e26d41d87b650d9434311d0cb33a71035619e921000964c01",
+      "bytes": 3050764,
+      "sourceChat": "https://chatgpt.com/c/69ebc0f4-fad8-83eb-b7c6-365b46a64b96",
+      "sourceKind": "generated output saved via browser UI",
+      "inspected": true,
+      "status": "reference-only; not runtime asset"
+    },
+    {
+      "path": "assets/mascots/references/2026-04-24/bubro-pixel-reference.jpeg",
+      "sha256": "4ff1564efe39ae110d8fc9ff8eead4640c149c3a921d81fe117d020693f5fa99",
+      "bytes": 449169,
+      "sourceChat": "https://chatgpt.com/c/69ebe13b-8cd0-83eb-b391-6b1e25987088",
+      "sourceKind": "user attachment",
+      "inspected": true,
+      "status": "reference-only; not runtime asset"
+    },
+    {
+      "path": "assets/mascots/references/2026-04-24/profesor-origami-reference.jpeg",
+      "sha256": "0942afab180cc62241a0c85d6f9a86cacd71788d07fd149b14b3553031410e16",
+      "bytes": 320966,
+      "sourceChat": "https://chatgpt.com/c/69ebc23a-6758-83eb-b728-c2ea436b4699",
+      "sourceKind": "user attachment",
+      "inspected": true,
+      "status": "reference-only; not runtime asset"
+    }
+  ]
+}

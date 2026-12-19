@@ -1,0 +1,29 @@
+test_every_binary_score_sequence_and_exact_unlock (test_assessment.AssessmentTests.test_every_binary_score_sequence_and_exact_unlock) ... ok
+test_invalid_payloads_fail_closed (test_assessment.AssessmentTests.test_invalid_payloads_fail_closed) ... ok
+test_matching_is_all_or_nothing (test_assessment.AssessmentTests.test_matching_is_all_or_nothing) ... ok
+test_missing_diacritics_count_as_correct (test_assessment.AssessmentTests.test_missing_diacritics_count_as_correct) ... ok
+test_seven_vs_eight_preserves_existing_higher_boundary (test_assessment.AssessmentTests.test_seven_vs_eight_preserves_existing_higher_boundary) ... ok
+test_wrong_known_option_loses_point (test_assessment.AssessmentTests.test_wrong_known_option_loses_point) ... ok
+test_empty_file_is_reported_fail_and_missing_is_blocked (test_media.MediaTests.test_empty_file_is_reported_fail_and_missing_is_blocked) ... ok
+test_valid_bounded_pcm_and_truncation (test_media.MediaTests.test_valid_bounded_pcm_and_truncation) ... ok
+test_all_canonical_and_authored_variants (test_validate.AnswerPolicyTests.test_all_canonical_and_authored_variants) ... ok
+test_case_spacing_terminal_punctuation_and_nfc (test_validate.AnswerPolicyTests.test_case_spacing_terminal_punctuation_and_nfc) ... ok
+test_explicit_missing_mark_oracles (test_validate.AnswerPolicyTests.test_explicit_missing_mark_oracles) ... ok
+test_internal_punctuation_only_when_explicit_variant (test_validate.AnswerPolicyTests.test_internal_punctuation_only_when_explicit_variant) ... ok
+test_no_arbitrary_reordering_or_semantic_guess (test_validate.AnswerPolicyTests.test_no_arbitrary_reordering_or_semantic_guess) ... ok
+test_wrong_case_negation_and_wrong_marks_are_not_typos (test_validate.AnswerPolicyTests.test_wrong_case_negation_and_wrong_marks_are_not_typos) ... ok
+test_all_authored_material_is_structurally_valid (test_validate.AuthoringTests.test_all_authored_material_is_structurally_valid) ... ok
+test_assessment_cannot_assess_unimplemented_boundary (test_validate.AuthoringTests.test_assessment_cannot_assess_unimplemented_boundary) ... ok
+test_choice_key_and_duplicate_options_are_rejected (test_validate.AuthoringTests.test_choice_key_and_duplicate_options_are_rejected) ... ok
+test_empty_or_missing_polish_matching_phrase_is_rejected (test_validate.AuthoringTests.test_empty_or_missing_polish_matching_phrase_is_rejected) ... ok
+test_listening_transcript_and_translation_are_required (test_validate.AuthoringTests.test_listening_transcript_and_translation_are_required) ... ok
+test_malformed_shapes_report_errors_without_crashing (test_validate.AuthoringTests.test_malformed_shapes_report_errors_without_crashing) ... ok
+test_matching_translation_collisions_are_rejected (test_validate.AuthoringTests.test_matching_translation_collisions_are_rejected) ... ok
+test_missing_locale_is_rejected (test_validate.AuthoringTests.test_missing_locale_is_rejected) ... ok
+test_story_roles_and_translations_are_required (test_validate.AuthoringTests.test_story_roles_and_translations_are_required) ... ok
+test_unknown_exercise_is_rejected (test_validate.AuthoringTests.test_unknown_exercise_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.083s
+
+OK

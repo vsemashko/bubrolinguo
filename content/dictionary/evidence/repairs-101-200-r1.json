@@ -1,0 +1,202 @@
+{
+  "beforeSha256": "beb6a8fea817f06ab612719c362b090cef1a11ef00117c9021a8f8af81e94623",
+  "afterSha256": "269ff0e756f170a5c51950c333c15ee489819e4ec40200bb9737bcd40218c370",
+  "changedEntries": [
+    {
+      "selectionNumber": 135,
+      "before": {
+        "selectionNumber": 135,
+        "lemma": "mieszkać",
+        "partOfSpeech": "verb",
+        "sense": "reside",
+        "meaning": {
+          "en": "to live; to reside",
+          "ru": "жить; проживать"
+        },
+        "forms": [
+          {
+            "label": "aspect",
+            "value": "imperfective"
+          },
+          {
+            "label": "present 1st person singular",
+            "value": "mieszkam"
+          },
+          {
+            "label": "present 3rd person singular",
+            "value": "mieszka"
+          },
+          {
+            "label": "past 3rd person singular masculine",
+            "value": "mieszkał"
+          },
+          {
+            "label": "past 3rd person singular feminine",
+            "value": "mieszkała"
+          }
+        ],
+        "example": {
+          "pl": "Mieszkam na drugim piętrze tego domu.",
+          "en": "I live on the second floor of this building.",
+          "ru": "Я живу на втором этаже этого дома."
+        },
+        "acceptedAnswers": [
+          "mieszkać"
+        ],
+        "usageNote": {
+          "en": "Imperfective: the present forms describe an ongoing or habitual action.",
+          "ru": "Несовершенный вид: формы настоящего времени описывают текущее или повторяющееся действие."
+        },
+        "topic": "verbs-movement",
+        "illustrationBrief": "Original scene: A resident watering a houseplant in the window of their lived-in apartment, with personal furnishings visible. No mascot, readable text, labels, or logos.",
+        "recognitionDistractors": [
+          "podróżować",
+          "gotować",
+          "czytać"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": []
+      },
+      "after": {
+        "selectionNumber": 135,
+        "lemma": "mieszkać",
+        "partOfSpeech": "verb",
+        "sense": "reside",
+        "meaning": {
+          "en": "to live; to reside",
+          "ru": "жить; проживать"
+        },
+        "forms": [
+          {
+            "label": "aspect",
+            "value": "imperfective"
+          },
+          {
+            "label": "present 1st person singular",
+            "value": "mieszkam"
+          },
+          {
+            "label": "present 3rd person singular",
+            "value": "mieszka"
+          },
+          {
+            "label": "past 3rd person singular masculine",
+            "value": "mieszkał"
+          },
+          {
+            "label": "past 3rd person singular feminine",
+            "value": "mieszkała"
+          }
+        ],
+        "example": {
+          "pl": "Mieszkam na drugim piętrze tego domu.",
+          "en": "I live on the second floor of this building.",
+          "ru": "Я живу на третьем этаже этого дома (на втором по польской нумерации)."
+        },
+        "acceptedAnswers": [
+          "mieszkać"
+        ],
+        "usageNote": {
+          "en": "Imperfective: the present forms describe an ongoing or habitual action.",
+          "ru": "Несовершенный вид: формы настоящего времени описывают текущее или повторяющееся действие."
+        },
+        "topic": "verbs-movement",
+        "illustrationBrief": "Original scene: A resident watering a houseplant in the window of their lived-in apartment, with personal furnishings visible. No mascot, readable text, labels, or logos.",
+        "recognitionDistractors": [
+          "podróżować",
+          "gotować",
+          "czytać"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": []
+      }
+    },
+    {
+      "selectionNumber": 195,
+      "before": {
+        "selectionNumber": 195,
+        "lemma": "mieszkanie",
+        "partOfSpeech": "noun",
+        "sense": "flat-apartment",
+        "meaning": {
+          "en": "flat; apartment",
+          "ru": "квартира"
+        },
+        "forms": [
+          {
+            "label": "gender",
+            "value": "neuter"
+          },
+          {
+            "label": "genitive singular",
+            "value": "mieszkania"
+          },
+          {
+            "label": "nominative plural",
+            "value": "mieszkania"
+          }
+        ],
+        "example": {
+          "pl": "Wynajmujemy mieszkanie na trzecim piętrze.",
+          "en": "We rent a flat on the third floor.",
+          "ru": "Мы снимаем квартиру на третьем этаже."
+        },
+        "acceptedAnswers": [
+          "mieszkanie"
+        ],
+        "topic": "home",
+        "illustrationBrief": "Original scene: A cutaway of one self-contained apartment within a larger block, showing its kitchen, bedroom and entrance. No mascot, readable text, labels, or logos.",
+        "recognitionDistractors": [
+          "ogród",
+          "garaż",
+          "piwnica"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": []
+      },
+      "after": {
+        "selectionNumber": 195,
+        "lemma": "mieszkanie",
+        "partOfSpeech": "noun",
+        "sense": "flat-apartment",
+        "meaning": {
+          "en": "flat; apartment",
+          "ru": "квартира"
+        },
+        "forms": [
+          {
+            "label": "gender",
+            "value": "neuter"
+          },
+          {
+            "label": "genitive singular",
+            "value": "mieszkania"
+          },
+          {
+            "label": "nominative plural",
+            "value": "mieszkania"
+          }
+        ],
+        "example": {
+          "pl": "Wynajmujemy mieszkanie na trzecim piętrze.",
+          "en": "We rent a flat on the third floor.",
+          "ru": "Мы снимаем квартиру на четвёртом этаже (на третьем по польской нумерации)."
+        },
+        "acceptedAnswers": [
+          "mieszkanie"
+        ],
+        "topic": "home",
+        "illustrationBrief": "Original scene: A cutaway of one self-contained apartment within a larger block, showing its kitchen, bedroom and entrance. No mascot, readable text, labels, or logos.",
+        "recognitionDistractors": [
+          "ogród",
+          "garaż",
+          "piwnica"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": []
+      }
+    }
+  ],
+  "unchangedEntries": 98,
+  "status": "AWAITING_INDEPENDENT_RETEST"
+}

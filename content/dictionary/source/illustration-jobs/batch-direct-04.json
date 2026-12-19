@@ -1,0 +1,54 @@
+{
+  "jobs": [
+    {
+      "selectionNumber": 11,
+      "lemma": "nic",
+      "sense": "nothing",
+      "meaning": {
+        "en": "nothing (not a single thing)",
+        "ru": "ничто; ничего"
+      },
+      "illustrationBrief": "Original scene: An open box with a clearly empty interior. No mascot, readable text, labels, or logos."
+    },
+    {
+      "selectionNumber": 12,
+      "lemma": "każdy",
+      "sense": "each",
+      "meaning": {
+        "en": "each; every (considered individually)",
+        "ru": "каждый (по отдельности)"
+      },
+      "illustrationBrief": "Original scene: Four pupils each have a separate notebook on their desk. No mascot, readable text, labels, or logos."
+    },
+    {
+      "selectionNumber": 13,
+      "lemma": "ten",
+      "sense": "this",
+      "meaning": {
+        "en": "this (near the speaker; masculine singular)",
+        "ru": "этот (рядом с говорящим)"
+      },
+      "illustrationBrief": "Original scene: A hand points to the nearest of two mugs. No mascot, readable text, labels, or logos."
+    },
+    {
+      "selectionNumber": 14,
+      "lemma": "tamten",
+      "sense": "that-distant",
+      "meaning": {
+        "en": "that (farther from the speaker; masculine singular)",
+        "ru": "тот (дальше от говорящего)"
+      },
+      "illustrationBrief": "Original scene: A person points past a nearby house toward a distant house with a red roof. No mascot, readable text, labels, or logos."
+    },
+    {
+      "selectionNumber": 15,
+      "lemma": "taki",
+      "sense": "like-that",
+      "meaning": {
+        "en": "such; like that (of that kind)",
+        "ru": "такой (такого рода)"
+      },
+      "illustrationBrief": "Original scene: A shopper compares two matching backpacks of the same shape and color. No mascot, readable text, labels, or logos."
+    }
+  ]
+}

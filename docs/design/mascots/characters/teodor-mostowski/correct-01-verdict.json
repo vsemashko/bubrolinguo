@@ -1,0 +1,12 @@
+{
+  "score": 90,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "Tiny residual paw pixels overlap tail mask at top edge."
+  ],
+  "suggestions": [
+    "Exclude paw residue from tail and trim one boundary pixel before final export."
+  ],
+  "reasoning": "Head nod and separate upper/lower arm transforms are visibly articulated; clothing joins remain coherent at target scale."
+}

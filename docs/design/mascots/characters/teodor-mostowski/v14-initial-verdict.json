@@ -1,0 +1,14 @@
+{
+  "score": 65,
+  "verdict": "revise",
+  "category_match": true,
+  "differences": [
+    "Elbow guide flips through a pole-vector singularity at066\u2013070",
+    "Wrist approaches elbow and collapses the forearm before the flip"
+  ],
+  "suggestions": [
+    "Explicit stable elbow guide on return",
+    "Outward wrist arc, with a visible straightened-arm transition"
+  ],
+  "reasoning": "The defect is in the return trajectory, not the sleeve outline."
+}

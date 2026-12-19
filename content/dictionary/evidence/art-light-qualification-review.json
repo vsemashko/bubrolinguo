@@ -1,0 +1,126 @@
+{
+  "reviewId": "art-light-qualification-review",
+  "reviewer": "independent Codex word_media_evaluator",
+  "reviewedAtUtc": "2026-09-12T18:18:11.586842+00:00",
+  "lemma": "mleko",
+  "sense": "milk as a drink",
+  "evaluationClass": "PRIVATE_EVALUATION_CANDIDATE",
+  "threshold": 90,
+  "status": "PASS",
+  "provenance": {
+    "path": "content/dictionary/evidence/art-light-qualification.json",
+    "sha256": "b8b893da977b82d3f615f5252630abe500f7d3802951b115f71caaea0fbffcc4",
+    "bytes": 1296
+  },
+  "operator": {
+    "modelRecorded": "gpt-5.6-luna",
+    "parentReportedReasoning": "low",
+    "parentReportedImageBackend": "same built-in image_gen backend",
+    "parentReportedCalls": 1,
+    "costLimit": "This evaluates the lighter prompting/operator model on one asset; no independent cost measurement or claim of a cheaper image-generation backend."
+  },
+  "original": {
+    "path": "content/dictionary/media/illustrations/qualification-light/mleko.png",
+    "sha256": "c36a9e1db2f99a7fcbf5e33cf37eb5169b96706b12da90f2ef8add59be75bde6",
+    "bytes": 1551297,
+    "dimensions": [
+      1254,
+      1254
+    ]
+  },
+  "thumbnail": {
+    "path": "content/dictionary/media/illustrations/qualification-light/mleko-qa.png",
+    "sha256": "7846b988895c4521827616afa947ac358c0e6f6362e327a96463687693475046",
+    "bytes": 27908,
+    "dimensions": [
+      160,
+      160
+    ]
+  },
+  "filesAndHashesMatchManifest": true,
+  "originalActuallyViewed": true,
+  "thumbnailActuallyViewed": true,
+  "styleAnchors": [
+    {
+      "path": "content/dictionary/media/illustrations/woda-v1.png",
+      "sha256": "f8fd0d85dd5b295fcc3e9ec5af92229f3bd5b1f81891f1ead98594a9c2afd285",
+      "bytes": 1097655,
+      "dimensions": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "path": "content/dictionary/media/illustrations/dom-v1.png",
+      "sha256": "9ddd9e946b75d9f331336547800d0bb1050e7105ccbbae64914a2be66194d34d",
+      "bytes": 1418651,
+      "dimensions": [
+        1254,
+        1254
+      ]
+    }
+  ],
+  "visualVerdict": {
+    "score": 92,
+    "verdict": "pass",
+    "category_match": true,
+    "differences": [
+      "White milk has modest contrast against the warm cream background; blue-gray vessel contours supply most thumbnail separation.",
+      "Glass surface treatment is a little more painterly than the smoother original water anchor."
+    ],
+    "suggestions": [
+      "Optional: slightly deepen the cream-gray milk shading or grounding shadow in future assets while preserving opaque white milk and clean glass outlines."
+    ],
+    "reasoning": "Opaque white liquid occupies both the glass and jug, unlike the transparent blue water anchor; vessel outlines and visible liquid levels remain distinct at160px. Exactly two coherent vessels, a plain background and gentle shading fit the independent illustration family, with no visible text, mascot or blocking artifact."
+  },
+  "observations": {
+    "milkOpacity": "PASS: liquid is opaque creamy white, with no visible background through filled sections; empty glass portions remain transparent.",
+    "thumbnailReadability": "PASS: glass, jug, handle and filled-versus-empty sections remain identifiable at actual160px despite pale tones.",
+    "artifacts": "PASS: coherent rims, bases, handle and surface levels; no extra vessel, disconnected object or severe rendering error.",
+    "semanticLimit": "Suitable for general milk-as-drink; image alone does not identify animal versus plant source, fat percentage or other unrequested subtype.",
+    "styleOriginalityLimit": "No visible brand or mascot; visual inspection does not prove legal originality."
+  },
+  "negativeControls": [
+    {
+      "claim": "The inspected milk image illustrates woda (water)",
+      "score": 10,
+      "verdict": "fail",
+      "category_match": false,
+      "differences": [
+        "Filled regions are opaque white rather than transparent water."
+      ],
+      "suggestions": [
+        "Reject water association; retain milk sense."
+      ],
+      "reasoning": "Shared drinking vessels do not override the contrasting liquid appearance."
+    },
+    {
+      "claim": "The prior transparent-blue water anchor illustrates mleko (milk)",
+      "score": 10,
+      "verdict": "fail",
+      "category_match": false,
+      "differences": [
+        "Previously directly viewed woda anchor shows transparent blue water and pouring, not opaque white milk."
+      ],
+      "suggestions": [
+        "Reject milk association for the water anchor."
+      ],
+      "reasoning": "Style consistency and vessel similarity cannot substitute for the intended drink identity."
+    }
+  ],
+  "operatorQualification": {
+    "status": "PASS_BOUNDED_BATCHES",
+    "basis": "This one independent asset meets the90-point visual threshold and file/provenance checks; lighter operator can produce further bounded candidate batches with independent review.",
+    "limits": [
+      "One successful sample is not a statistical reliability guarantee across subjects.",
+      "Retain per-asset original/160px inspection, hashes and independent acceptance gate.",
+      "No human acceptance or public distribution approval conferred."
+    ]
+  },
+  "requiredRepairs": [],
+  "writeScope": "Only content/dictionary/evidence/art-light-qualification-review.json",
+  "limits": [
+    "No new image generation, subagents, web research, API/quota calls or product edits.",
+    "No audio checks repeated."
+  ]
+}

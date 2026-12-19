@@ -1,0 +1,19 @@
+{
+  "lemma": "jajko",
+  "selectionNumber": 229,
+  "prompt": "Original scene: Two hen eggs next to one halved boiled egg showing its yellow yolk and white. No mascot, readable text, labels, or logos.",
+  "promptStatus": "intended job prompt; exact original call association not asserted",
+  "associationMethod": "Original-to-owned exact SHA256; word association reconstructed from independent actual-image audit05 and direct parent soup inspection; awaiting corrected association retest",
+  "priorFaultyManifest": "evidence/art-batch-ef-generation.json",
+  "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096d0-cefa-7572-8c79-0e0fc94fe417/exec-82393df5-add6-419f-9069-2604ede71642.png",
+  "ownedPath": "content/dictionary/media/illustrations/batch-ef-corrected/jajko.png",
+  "SHA256": "6796eb0e54701a488ec628490abe3759d0955ed296dc1af3f51fae2d67d4c115",
+  "bytes": 1328925,
+  "dimensions": {
+    "width": 1254,
+    "height": 1254
+  },
+  "thumbnailPath": "content/dictionary/media/illustrations/batch-ef-corrected/jajko-160.png",
+  "sourceCopyHashMatch": true,
+  "qualityStatus": "PENDING_INDEPENDENT_REVIEW"
+}

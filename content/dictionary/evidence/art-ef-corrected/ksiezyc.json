@@ -1,0 +1,19 @@
+{
+  "lemma": "księżyc",
+  "selectionNumber": 313,
+  "prompt": "A bright full moon with craters above dark roof silhouettes. Original scene; no text, numerals, logos or mascots.",
+  "promptStatus": "intended job prompt; exact original call association not asserted",
+  "associationMethod": "Original-to-owned exact SHA256; word association reconstructed from independent actual-image audit05 and direct parent soup inspection; awaiting corrected association retest",
+  "priorFaultyManifest": "evidence/art-batch-ef-generation.json",
+  "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096d0-cefa-7572-8c79-0e0fc94fe417/exec-97d217f0-114a-4235-a169-d95b24f3b759.png",
+  "ownedPath": "content/dictionary/media/illustrations/batch-ef-corrected/ksiezyc.png",
+  "SHA256": "aa61df48fde5be7d53fde30b0f28a965d295152fb5daa589c40dd89ab9b4d721",
+  "bytes": 1483413,
+  "dimensions": {
+    "width": 1254,
+    "height": 1254
+  },
+  "thumbnailPath": "content/dictionary/media/illustrations/batch-ef-corrected/ksiezyc-160.png",
+  "sourceCopyHashMatch": true,
+  "qualityStatus": "PENDING_INDEPENDENT_REVIEW"
+}

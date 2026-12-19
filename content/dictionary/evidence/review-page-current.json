@@ -1,0 +1,12 @@
+{
+  "observedAt": "2026-09-12T19:43:50.731709+00:00",
+  "documentSha256": "f8d7c5cf7e0b0eb8475ec54902d55e983101fddf78978e70acf5d4e13c87e460",
+  "browser": "Codex in-app browser",
+  "checks": {
+    "initialCount": 500,
+    "imageFilterCount": 53,
+    "zupaImagePath": "media/illustrations/batch-ef-corrected/zupa.png",
+    "zupaVisibleVisualStatus": "PASS"
+  },
+  "scope": "Actual review-document UI, not learner app or human acceptance"
+}

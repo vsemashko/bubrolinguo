@@ -1,0 +1,97 @@
+{
+  "checkedAt": "2026-09-12T18:44:48.954Z",
+  "status": "PASS",
+  "variantCount": 14,
+  "totalFrames": 432,
+  "alpha": "PASS",
+  "paddedStage": "PASS",
+  "distinctJointTracks": "PASS",
+  "hashes": "PASS",
+  "results": [
+    {
+      "id": "teodor-mostowski.correct.01",
+      "uniqueFrames": 18,
+      "frameCount": 19,
+      "minPaddingPx": 24
+    },
+    {
+      "id": "teodor-mostowski.correct.02",
+      "uniqueFrames": 22,
+      "frameCount": 23,
+      "minPaddingPx": 23
+    },
+    {
+      "id": "teodor-mostowski.correct.03",
+      "uniqueFrames": 20,
+      "frameCount": 21,
+      "minPaddingPx": 23
+    },
+    {
+      "id": "teodor-mostowski.encourage.01",
+      "uniqueFrames": 24,
+      "frameCount": 25,
+      "minPaddingPx": 23
+    },
+    {
+      "id": "teodor-mostowski.idle.01",
+      "uniqueFrames": 44,
+      "frameCount": 45,
+      "minPaddingPx": 23
+    },
+    {
+      "id": "teodor-mostowski.idle.02",
+      "uniqueFrames": 56,
+      "frameCount": 57,
+      "minPaddingPx": 23
+    },
+    {
+      "id": "teodor-mostowski.idle.03",
+      "uniqueFrames": 50,
+      "frameCount": 51,
+      "minPaddingPx": 24
+    },
+    {
+      "id": "teodor-mostowski.lesson_complete.01",
+      "uniqueFrames": 32,
+      "frameCount": 33,
+      "minPaddingPx": 23
+    },
+    {
+      "id": "teodor-mostowski.lesson_complete.02",
+      "uniqueFrames": 36,
+      "frameCount": 37,
+      "minPaddingPx": 22
+    },
+    {
+      "id": "teodor-mostowski.lesson_complete.03",
+      "uniqueFrames": 30,
+      "frameCount": 31,
+      "minPaddingPx": 23
+    },
+    {
+      "id": "teodor-mostowski.try_again.01",
+      "uniqueFrames": 22,
+      "frameCount": 23,
+      "minPaddingPx": 23
+    },
+    {
+      "id": "teodor-mostowski.try_again.02",
+      "uniqueFrames": 24,
+      "frameCount": 25,
+      "minPaddingPx": 23
+    },
+    {
+      "id": "teodor-mostowski.try_again.03",
+      "uniqueFrames": 20,
+      "frameCount": 21,
+      "minPaddingPx": 24
+    },
+    {
+      "id": "teodor-mostowski.welcome.01",
+      "uniqueFrames": 20,
+      "frameCount": 21,
+      "minPaddingPx": 23
+    }
+  ],
+  "nativeAcceptance": "BLOCKED: no device validation"
+}

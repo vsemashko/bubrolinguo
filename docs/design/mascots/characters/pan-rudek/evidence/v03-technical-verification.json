@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "scope": "complete set",
+  "variants": 14,
+  "tests": [
+    "PNG dimensions, byte sizes, RGBA format and SHA-256 match manifest",
+    "Real timeline advances through atlas frames",
+    "Duplicate eventId does not restart",
+    "New event interrupts and restarts at frame zero",
+    "Reduced motion stops immediately",
+    "Reduced motion event selects static fallback",
+    "Hidden stage cannot start playback",
+    "Animation finishes once without looping",
+    "Missing media selects static fallback",
+    "Multiple articulated layer tracks, no whole-image movement",
+    "Normal completion remains at final neutral frame"
+  ],
+  "checks": [
+    "family counts and duration ranges",
+    "all tracks start and end neutral",
+    "all atlases within4096x4096",
+    "zero-delay reduced motion",
+    "18-second idle cadence enforced"
+  ],
+  "notProven": [
+    "native iPhone performance",
+    "final user preference"
+  ]
+}

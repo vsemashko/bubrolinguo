@@ -1,0 +1,4326 @@
+{
+  "reviewId": "selection-review-01",
+  "createdAtUtc": "2026-09-12T16:50:05.029817Z",
+  "evaluator": {
+    "identity": "Codex native subagent /root/language_evaluator",
+    "independentFromSelector": true,
+    "human": false,
+    "model": "Inherited default, no explicit override"
+  },
+  "candidate": {
+    "path": "content/dictionary/source/selection-500.json",
+    "sha256": "a454c53b735cc6c848e646abe25e237d07bed0a3b6456bdcdeec71ae63059fba",
+    "version": "lexical-selection-0.3"
+  },
+  "draftCandidate": {
+    "path": "content/dictionary/source/selection-draft.txt",
+    "sha256": "810e6af881f7121d8a799d86e5795cf14fd2612d99511b76c881726336a8e960"
+  },
+  "concurrentRevisionNote": "Initial lexical-selection-0.2 SHA256 a335a840ed1eab64a85786a5b8bea9b78ff62d7b772a94696f3412dfa7f5010e was read completely. Leader updated source during audit after preliminary findings; final evidence pins the actual current JSON bytes above and retains original issues. No source edits by evaluator.",
+  "scope": {
+    "boundedSelectionAudit": 1,
+    "namesPosTopicsReviewed": 500,
+    "bulkArticleReview": false,
+    "canonicalAppSerializationReview": false,
+    "visualReview": false,
+    "audioReview": false,
+    "humanAcceptance": false,
+    "ollamaDispatched": false
+  },
+  "budgetAtDispatch": {
+    "codexUsedPercent": 25,
+    "ollamaUsedPercent": 5.45
+  },
+  "deterministicChecks": {
+    "count": 500,
+    "uniqueLemmas": 500,
+    "consecutiveNumbers": true,
+    "draftCount": 500,
+    "jsonDraftMismatchCount": 0,
+    "sourceRowsPresent": 499,
+    "unmatched": [
+      "czasem"
+    ]
+  },
+  "summary": {
+    "lexicalSelectionVerdicts": {
+      "PASS": 500
+    },
+    "overallSourceSelectionStatus": "LEXICAL_PASS_SOURCE_EVIDENCE_PARTIAL",
+    "unaffectedArticleDraftingMayProceed": true,
+    "acceptedCompleteEntries": 0
+  },
+  "findings": [
+    {
+      "id": "S01",
+      "selectionNumber": 344,
+      "initialLemma": "włosy",
+      "proposedLemma": "włos",
+      "proposedPartOfSpeech": "noun",
+      "status": "RESOLVED_IN_CURRENT_JSON",
+      "reason": "WSJP lists włos singular and włosy plural. Current policy wants singular except plural-only nouns. Preserve włosy as a form; no extra entry."
+    },
+    {
+      "id": "S02",
+      "selectionNumber": 64,
+      "initialLemma": "proszę",
+      "proposedLemma": "prosić",
+      "proposedPartOfSpeech": "verb",
+      "status": "RESOLVED_IN_CURRENT_JSON",
+      "reason": "Proszę is genuinely lexicalized, so not universally invalid; however consulted WSJP courtesy use is a restricted first-person verb, not the unsourced selected interjection. One-for-one replacement prosić keeps canonical request-verb policy. Do not claim request frequency measures please."
+    },
+    {
+      "id": "S03",
+      "selectionNumber": 474,
+      "initialLemma": "czasami",
+      "currentLemma": "czasem",
+      "status": "SOURCE_EVIDENCE_PENDING",
+      "reason": "Both czasami and czasem are valid adverbs. Inspected final JSON has empty czasem frequencyRows; exact KWJP frequency remains unavailable in this review. The earlier direct-evidence claim required repair; leader reports that sourceReason has now been corrected. Do not transfer synonym frequency or infer lemma counts from a word-form list.",
+      "pinnedCorrection": {
+        "lemma": "czasem",
+        "partOfSpeech": "adverb",
+        "sourceLemma": null,
+        "frequencyRows": [],
+        "selectionReason": "Everyday utility; WSJP confirms sometimes sense; KWJP frequency unavailable in inspected source mapping."
+      }
+    },
+    {
+      "id": "S04",
+      "status": "RESOLVED",
+      "reason": "Keep selection-draft.txt and selection-500.json synchronized so downstream authors receive the same 500 lemma/POS/topic choices.",
+      "mismatches": []
+    }
+  ],
+  "countPreservation": "All corrections/replacements use existing selection slots. Current JSON still has 500 distinct strings; no 501st entry is proposed.",
+  "countingDecisions": [
+    "On gender/number variants and ludzie are correctly excluded as separately counted inflections.",
+    "Aspect pairs are distinct infinitive lemmas, not finite conjugation forms; retaining both is legitimate.",
+    "Independent reflexive lemmas including myć się, uczyć się and stać się can coexist with non-reflexive lemmas, but must keep sense distinctions.",
+    "Drzwi/usta/plecy/spodnie/wakacje are valid plural-only lemmas.",
+    "Synonymous distinct lemmas ręka/dłoń, osoba/człowiek, mama/matka and tata/ojciec are not duplicate lemma counts; they must not be unqualified incorrect distractors.",
+    "Ordinal pierwszy may use adjective POS under WSJP/SGJP morphology; no forced correction necessary.",
+    "Pronoun/pronominal-adjective ontology differs from flexeme tags; compatible frequency mapping must be explicit."
+  ],
+  "frequencyCautions": [
+    "Raw frequencyRows still mix incompatible POS, homonyms and derived participles/gerunds. Retain only as explicitly raw spelling evidence; filter compatible flexemes before ranks/sums.",
+    "Empty czasem frequencyRows mean its KWJP lemma frequency is not established. Leader reports the earlier direct-evidence wording corrected; any new orthographic word-form evidence requires separate provenance and must not be mislabeled as lemma frequency.",
+    "Reflexive sourceLemma strips się, notably stać się to stać and uczyć się to uczyć; no isolated reflexive-sense frequency is established."
+  ],
+  "sources": [
+    {
+      "url": "https://wsjp.pl/haslo/podglad/5869/wlos/5023593/na-glowie",
+      "checked": "włos singular, włosy plural"
+    },
+    {
+      "url": "https://wsjp.pl/haslo/podglad/31431/czasami/4881863/od-czasu-do-czasu",
+      "checked": "czasami adverb, synonym czasem"
+    },
+    {
+      "url": "https://wsjp.pl/haslo/podglad/29721/prosze/4610880/uprzejmie",
+      "checked": "lexicalized proszę courtesy use labeled verb, restricted first-person form"
+    },
+    {
+      "url": "https://wsjp.pl/haslo/podglad/7501/prosic/4598076/o-przysluge",
+      "checked": "prosić request sense"
+    },
+    {
+      "url": "https://wsjp.pl/haslo/podglad/13719/myc-sie",
+      "checked": "separate reflexive dictionary lemma"
+    },
+    {
+      "url": "https://pliki.wsjp.pl/zasady_opracowania_wsjp.pdf",
+      "checked": "page 68 text supports adjective treatment of ordinal forms"
+    },
+    {
+      "path": "content/dictionary/source/candidates-500.json",
+      "checked": "prosić verb source candidate exists, candidateNumber 299"
+    }
+  ],
+  "sourceCoverageLimit": "All names/POS/topics were read. External sources checked only for the named uncertain cases; no claim of a full 500-entry dictionary-source or corpus-source audit.",
+  "entries": [
+    {
+      "selectionNumber": 1,
+      "lemma": "ja",
+      "partOfSpeech": "pronoun",
+      "topic": "people",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 2,
+      "lemma": "ty",
+      "partOfSpeech": "pronoun",
+      "topic": "people",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 3,
+      "lemma": "on",
+      "partOfSpeech": "pronoun",
+      "topic": "people",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 4,
+      "lemma": "my",
+      "partOfSpeech": "pronoun",
+      "topic": "people",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 5,
+      "lemma": "wy",
+      "partOfSpeech": "pronoun",
+      "topic": "people",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 6,
+      "lemma": "kto",
+      "partOfSpeech": "pronoun",
+      "topic": "people",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 7,
+      "lemma": "co",
+      "partOfSpeech": "pronoun",
+      "topic": "people",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Choose interrogative what pronoun; avoid conflating relative and distributive uses."
+      ]
+    },
+    {
+      "selectionNumber": 8,
+      "lemma": "ktoś",
+      "partOfSpeech": "pronoun",
+      "topic": "people",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 9,
+      "lemma": "coś",
+      "partOfSpeech": "pronoun",
+      "topic": "people",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 10,
+      "lemma": "nikt",
+      "partOfSpeech": "pronoun",
+      "topic": "people",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 11,
+      "lemma": "nic",
+      "partOfSpeech": "pronoun",
+      "topic": "people",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 12,
+      "lemma": "każdy",
+      "partOfSpeech": "pronoun",
+      "topic": "people",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Pedagogical pronoun/pronominal-adjective category is defensible; KWJP adj may be compatible."
+      ]
+    },
+    {
+      "selectionNumber": 13,
+      "lemma": "ten",
+      "partOfSpeech": "pronoun",
+      "topic": "people",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 14,
+      "lemma": "tamten",
+      "partOfSpeech": "pronoun",
+      "topic": "people",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 15,
+      "lemma": "taki",
+      "partOfSpeech": "pronoun",
+      "topic": "people",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 16,
+      "lemma": "mój",
+      "partOfSpeech": "pronoun",
+      "topic": "people",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 17,
+      "lemma": "twój",
+      "partOfSpeech": "pronoun",
+      "topic": "people",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 18,
+      "lemma": "nasz",
+      "partOfSpeech": "pronoun",
+      "topic": "people",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 19,
+      "lemma": "wasz",
+      "partOfSpeech": "pronoun",
+      "topic": "people",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 20,
+      "lemma": "swój",
+      "partOfSpeech": "pronoun",
+      "topic": "people",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 21,
+      "lemma": "w",
+      "partOfSpeech": "preposition",
+      "topic": "relations",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Static in + locative versus destination accusative: choose one and explain the construction."
+      ]
+    },
+    {
+      "selectionNumber": 22,
+      "lemma": "na",
+      "partOfSpeech": "preposition",
+      "topic": "relations",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Static on + locative versus destination accusative: choose one and explain the construction."
+      ]
+    },
+    {
+      "selectionNumber": 23,
+      "lemma": "z",
+      "partOfSpeech": "preposition",
+      "topic": "relations",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Choose with + instrumental or from + genitive, not a single unqualified slash-merged gloss."
+      ]
+    },
+    {
+      "selectionNumber": 24,
+      "lemma": "do",
+      "partOfSpeech": "preposition",
+      "topic": "relations",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 25,
+      "lemma": "od",
+      "partOfSpeech": "preposition",
+      "topic": "relations",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 26,
+      "lemma": "dla",
+      "partOfSpeech": "preposition",
+      "topic": "relations",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 27,
+      "lemma": "o",
+      "partOfSpeech": "preposition",
+      "topic": "relations",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Choose about + locative; time-at and asking-for are separate constructions."
+      ]
+    },
+    {
+      "selectionNumber": 28,
+      "lemma": "po",
+      "partOfSpeech": "preposition",
+      "topic": "relations",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Choose after + locative; going-for with accusative is separate."
+      ]
+    },
+    {
+      "selectionNumber": 29,
+      "lemma": "pod",
+      "partOfSpeech": "preposition",
+      "topic": "relations",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Under location + instrumental; destination accusative requires explanation."
+      ]
+    },
+    {
+      "selectionNumber": 30,
+      "lemma": "nad",
+      "partOfSpeech": "preposition",
+      "topic": "relations",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Choose spatial above + instrumental, not supervision/work-on as another unqualified meaning."
+      ]
+    },
+    {
+      "selectionNumber": 31,
+      "lemma": "przed",
+      "partOfSpeech": "preposition",
+      "topic": "relations",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Choose spatial in front of, not simultaneous temporal before."
+      ]
+    },
+    {
+      "selectionNumber": 32,
+      "lemma": "za",
+      "partOfSpeech": "preposition",
+      "topic": "relations",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Choose spatial behind + instrumental; for/in-exchange-for is separate."
+      ]
+    },
+    {
+      "selectionNumber": 33,
+      "lemma": "między",
+      "partOfSpeech": "preposition",
+      "topic": "relations",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 34,
+      "lemma": "przez",
+      "partOfSpeech": "preposition",
+      "topic": "relations",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 35,
+      "lemma": "bez",
+      "partOfSpeech": "preposition",
+      "topic": "relations",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 36,
+      "lemma": "przy",
+      "partOfSpeech": "preposition",
+      "topic": "relations",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 37,
+      "lemma": "u",
+      "partOfSpeech": "preposition",
+      "topic": "relations",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 38,
+      "lemma": "obok",
+      "partOfSpeech": "preposition",
+      "topic": "relations",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 39,
+      "lemma": "i",
+      "partOfSpeech": "conjunction",
+      "topic": "relations",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 40,
+      "lemma": "a",
+      "partOfSpeech": "conjunction",
+      "topic": "relations",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 41,
+      "lemma": "ale",
+      "partOfSpeech": "conjunction",
+      "topic": "relations",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 42,
+      "lemma": "lub",
+      "partOfSpeech": "conjunction",
+      "topic": "relations",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 43,
+      "lemma": "albo",
+      "partOfSpeech": "conjunction",
+      "topic": "relations",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 44,
+      "lemma": "bo",
+      "partOfSpeech": "conjunction",
+      "topic": "relations",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 45,
+      "lemma": "ponieważ",
+      "partOfSpeech": "conjunction",
+      "topic": "relations",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 46,
+      "lemma": "więc",
+      "partOfSpeech": "conjunction",
+      "topic": "relations",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 47,
+      "lemma": "jeśli",
+      "partOfSpeech": "conjunction",
+      "topic": "relations",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 48,
+      "lemma": "kiedy",
+      "partOfSpeech": "conjunction",
+      "topic": "relations",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Conjunction when in a subordinate clause is valid; interrogative when needs adverb treatment."
+      ]
+    },
+    {
+      "selectionNumber": 49,
+      "lemma": "żeby",
+      "partOfSpeech": "conjunction",
+      "topic": "relations",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 50,
+      "lemma": "że",
+      "partOfSpeech": "conjunction",
+      "topic": "relations",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 51,
+      "lemma": "czy",
+      "partOfSpeech": "conjunction",
+      "topic": "relations",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Choose conjunction whether/or; yes-no question particle is another use."
+      ]
+    },
+    {
+      "selectionNumber": 52,
+      "lemma": "choć",
+      "partOfSpeech": "conjunction",
+      "topic": "relations",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 53,
+      "lemma": "nie",
+      "partOfSpeech": "particle",
+      "topic": "relations",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 54,
+      "lemma": "tak",
+      "partOfSpeech": "particle",
+      "topic": "relations",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Affirmative yes response/particle versus adverb so/like this: select the intended use."
+      ]
+    },
+    {
+      "selectionNumber": 55,
+      "lemma": "też",
+      "partOfSpeech": "particle",
+      "topic": "relations",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 56,
+      "lemma": "tylko",
+      "partOfSpeech": "particle",
+      "topic": "relations",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 57,
+      "lemma": "nawet",
+      "partOfSpeech": "particle",
+      "topic": "relations",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 58,
+      "lemma": "już",
+      "partOfSpeech": "particle",
+      "topic": "relations",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Choose already; POS terminology may differ across dictionaries."
+      ]
+    },
+    {
+      "selectionNumber": 59,
+      "lemma": "jeszcze",
+      "partOfSpeech": "particle",
+      "topic": "relations",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Choose continuation still or temporal yet; more is a different contextual use."
+      ]
+    },
+    {
+      "selectionNumber": 60,
+      "lemma": "właśnie",
+      "partOfSpeech": "particle",
+      "topic": "relations",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Choose precisely/just particle; temporal just now needs context."
+      ]
+    },
+    {
+      "selectionNumber": 61,
+      "lemma": "chyba",
+      "partOfSpeech": "particle",
+      "topic": "relations",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 62,
+      "lemma": "może",
+      "partOfSpeech": "particle",
+      "topic": "relations",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Particle maybe/perhaps, not finite może from móc."
+      ]
+    },
+    {
+      "selectionNumber": 63,
+      "lemma": "cześć",
+      "partOfSpeech": "interjection",
+      "topic": "social",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Informal hello sense; goodbye and noun honor separate."
+      ]
+    },
+    {
+      "selectionNumber": 64,
+      "lemma": "prosić",
+      "partOfSpeech": "verb",
+      "topic": "social",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Canonical request/ask-for verb; proszę may be a first-person form. Do not label request frequency as please-only frequency."
+      ]
+    },
+    {
+      "selectionNumber": 65,
+      "lemma": "dziękować",
+      "partOfSpeech": "verb",
+      "topic": "social",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 66,
+      "lemma": "przepraszać",
+      "partOfSpeech": "verb",
+      "topic": "social",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 67,
+      "lemma": "być",
+      "partOfSpeech": "verb",
+      "topic": "verbs-basic",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Choose one everyday copular/location sense; no unbounded mixture of existence/auxiliary senses."
+      ]
+    },
+    {
+      "selectionNumber": 68,
+      "lemma": "mieć",
+      "partOfSpeech": "verb",
+      "topic": "verbs-basic",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Possession; obligation mieć + infinitive is a distinct construction."
+      ]
+    },
+    {
+      "selectionNumber": 69,
+      "lemma": "robić",
+      "partOfSpeech": "verb",
+      "topic": "verbs-basic",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 70,
+      "lemma": "zrobić",
+      "partOfSpeech": "verb",
+      "topic": "verbs-basic",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 71,
+      "lemma": "mówić",
+      "partOfSpeech": "verb",
+      "topic": "verbs-basic",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 72,
+      "lemma": "powiedzieć",
+      "partOfSpeech": "verb",
+      "topic": "verbs-basic",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 73,
+      "lemma": "pytać",
+      "partOfSpeech": "verb",
+      "topic": "verbs-basic",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 74,
+      "lemma": "zapytać",
+      "partOfSpeech": "verb",
+      "topic": "verbs-basic",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 75,
+      "lemma": "odpowiadać",
+      "partOfSpeech": "verb",
+      "topic": "verbs-basic",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 76,
+      "lemma": "odpowiedzieć",
+      "partOfSpeech": "verb",
+      "topic": "verbs-basic",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 77,
+      "lemma": "wiedzieć",
+      "partOfSpeech": "verb",
+      "topic": "verbs-basic",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Know facts; distinguish familiarity znać."
+      ]
+    },
+    {
+      "selectionNumber": 78,
+      "lemma": "znać",
+      "partOfSpeech": "verb",
+      "topic": "verbs-basic",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Familiarity with person/place; distinguish knowledge of facts wiedzieć."
+      ]
+    },
+    {
+      "selectionNumber": 79,
+      "lemma": "myśleć",
+      "partOfSpeech": "verb",
+      "topic": "verbs-basic",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 80,
+      "lemma": "rozumieć",
+      "partOfSpeech": "verb",
+      "topic": "verbs-basic",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 81,
+      "lemma": "pamiętać",
+      "partOfSpeech": "verb",
+      "topic": "verbs-basic",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 82,
+      "lemma": "zapomnieć",
+      "partOfSpeech": "verb",
+      "topic": "verbs-basic",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 83,
+      "lemma": "chcieć",
+      "partOfSpeech": "verb",
+      "topic": "verbs-basic",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 84,
+      "lemma": "móc",
+      "partOfSpeech": "verb",
+      "topic": "verbs-basic",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 85,
+      "lemma": "musieć",
+      "partOfSpeech": "verb",
+      "topic": "verbs-basic",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 86,
+      "lemma": "potrzebować",
+      "partOfSpeech": "verb",
+      "topic": "verbs-basic",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 87,
+      "lemma": "lubić",
+      "partOfSpeech": "verb",
+      "topic": "verbs-basic",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 88,
+      "lemma": "kochać",
+      "partOfSpeech": "verb",
+      "topic": "verbs-basic",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 89,
+      "lemma": "czuć",
+      "partOfSpeech": "verb",
+      "topic": "verbs-basic",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 90,
+      "lemma": "bać się",
+      "partOfSpeech": "verb",
+      "topic": "verbs-basic",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Keep się; base source mapping is not isolated reflexive-sense frequency."
+      ]
+    },
+    {
+      "selectionNumber": 91,
+      "lemma": "cieszyć się",
+      "partOfSpeech": "verb",
+      "topic": "verbs-basic",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Keep się; base source mapping is not isolated reflexive-sense frequency."
+      ]
+    },
+    {
+      "selectionNumber": 92,
+      "lemma": "jeść",
+      "partOfSpeech": "verb",
+      "topic": "verbs-daily",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 93,
+      "lemma": "pić",
+      "partOfSpeech": "verb",
+      "topic": "verbs-daily",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 94,
+      "lemma": "gotować",
+      "partOfSpeech": "verb",
+      "topic": "verbs-daily",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 95,
+      "lemma": "kupować",
+      "partOfSpeech": "verb",
+      "topic": "verbs-daily",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 96,
+      "lemma": "kupić",
+      "partOfSpeech": "verb",
+      "topic": "verbs-daily",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 97,
+      "lemma": "płacić",
+      "partOfSpeech": "verb",
+      "topic": "verbs-daily",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 98,
+      "lemma": "zapłacić",
+      "partOfSpeech": "verb",
+      "topic": "verbs-daily",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 99,
+      "lemma": "brać",
+      "partOfSpeech": "verb",
+      "topic": "verbs-daily",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 100,
+      "lemma": "wziąć",
+      "partOfSpeech": "verb",
+      "topic": "verbs-daily",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 101,
+      "lemma": "dawać",
+      "partOfSpeech": "verb",
+      "topic": "verbs-daily",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 102,
+      "lemma": "dać",
+      "partOfSpeech": "verb",
+      "topic": "verbs-daily",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 103,
+      "lemma": "szukać",
+      "partOfSpeech": "verb",
+      "topic": "verbs-daily",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 104,
+      "lemma": "znaleźć",
+      "partOfSpeech": "verb",
+      "topic": "verbs-daily",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 105,
+      "lemma": "widzieć",
+      "partOfSpeech": "verb",
+      "topic": "verbs-daily",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 106,
+      "lemma": "patrzeć",
+      "partOfSpeech": "verb",
+      "topic": "verbs-daily",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 107,
+      "lemma": "słyszeć",
+      "partOfSpeech": "verb",
+      "topic": "verbs-daily",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 108,
+      "lemma": "słuchać",
+      "partOfSpeech": "verb",
+      "topic": "verbs-daily",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 109,
+      "lemma": "czytać",
+      "partOfSpeech": "verb",
+      "topic": "verbs-daily",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 110,
+      "lemma": "pisać",
+      "partOfSpeech": "verb",
+      "topic": "verbs-daily",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 111,
+      "lemma": "uczyć się",
+      "partOfSpeech": "verb",
+      "topic": "verbs-daily",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Learn/study; preserve się. Source uczyć does not isolate reflexive frequency.",
+        "Keep się; base source mapping is not isolated reflexive-sense frequency."
+      ]
+    },
+    {
+      "selectionNumber": 112,
+      "lemma": "uczyć",
+      "partOfSpeech": "verb",
+      "topic": "verbs-daily",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Teach someone; distinguish obligatory-reflexive uczyć się learn."
+      ]
+    },
+    {
+      "selectionNumber": 113,
+      "lemma": "pracować",
+      "partOfSpeech": "verb",
+      "topic": "verbs-daily",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 114,
+      "lemma": "odpoczywać",
+      "partOfSpeech": "verb",
+      "topic": "verbs-daily",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 115,
+      "lemma": "spać",
+      "partOfSpeech": "verb",
+      "topic": "verbs-daily",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 116,
+      "lemma": "wstawać",
+      "partOfSpeech": "verb",
+      "topic": "verbs-daily",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 117,
+      "lemma": "iść",
+      "partOfSpeech": "verb",
+      "topic": "verbs-movement",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Directed walking versus repeated/undirected chodzić."
+      ]
+    },
+    {
+      "selectionNumber": 118,
+      "lemma": "chodzić",
+      "partOfSpeech": "verb",
+      "topic": "verbs-movement",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Repeated/undirected walking; distinguish directed iść."
+      ]
+    },
+    {
+      "selectionNumber": 119,
+      "lemma": "jechać",
+      "partOfSpeech": "verb",
+      "topic": "verbs-movement",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Directed vehicle travel versus repeated/undirected jeździć."
+      ]
+    },
+    {
+      "selectionNumber": 120,
+      "lemma": "jeździć",
+      "partOfSpeech": "verb",
+      "topic": "verbs-movement",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Repeated/undirected vehicle travel; distinguish jechać."
+      ]
+    },
+    {
+      "selectionNumber": 121,
+      "lemma": "biec",
+      "partOfSpeech": "verb",
+      "topic": "verbs-movement",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Directed running; distinguish repeated/undirected biegać."
+      ]
+    },
+    {
+      "selectionNumber": 122,
+      "lemma": "biegać",
+      "partOfSpeech": "verb",
+      "topic": "verbs-movement",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Repeated/undirected running; distinguish biec."
+      ]
+    },
+    {
+      "selectionNumber": 123,
+      "lemma": "przyjść",
+      "partOfSpeech": "verb",
+      "topic": "verbs-movement",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 124,
+      "lemma": "przyjechać",
+      "partOfSpeech": "verb",
+      "topic": "verbs-movement",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 125,
+      "lemma": "wracać",
+      "partOfSpeech": "verb",
+      "topic": "verbs-movement",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 126,
+      "lemma": "wrócić",
+      "partOfSpeech": "verb",
+      "topic": "verbs-movement",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 127,
+      "lemma": "wychodzić",
+      "partOfSpeech": "verb",
+      "topic": "verbs-movement",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 128,
+      "lemma": "wyjść",
+      "partOfSpeech": "verb",
+      "topic": "verbs-movement",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 129,
+      "lemma": "wchodzić",
+      "partOfSpeech": "verb",
+      "topic": "verbs-movement",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 130,
+      "lemma": "wejść",
+      "partOfSpeech": "verb",
+      "topic": "verbs-movement",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 131,
+      "lemma": "siedzieć",
+      "partOfSpeech": "verb",
+      "topic": "verbs-movement",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 132,
+      "lemma": "stać",
+      "partOfSpeech": "verb",
+      "topic": "verbs-movement",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Stand; cost/afford readings are separate."
+      ]
+    },
+    {
+      "selectionNumber": 133,
+      "lemma": "leżeć",
+      "partOfSpeech": "verb",
+      "topic": "verbs-movement",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 134,
+      "lemma": "czekać",
+      "partOfSpeech": "verb",
+      "topic": "verbs-movement",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 135,
+      "lemma": "mieszkać",
+      "partOfSpeech": "verb",
+      "topic": "verbs-movement",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 136,
+      "lemma": "żyć",
+      "partOfSpeech": "verb",
+      "topic": "verbs-movement",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Be alive/live; residence uses mieszkać, so English live needs a cue."
+      ]
+    },
+    {
+      "selectionNumber": 137,
+      "lemma": "zaczynać",
+      "partOfSpeech": "verb",
+      "topic": "verbs-movement",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 138,
+      "lemma": "zacząć",
+      "partOfSpeech": "verb",
+      "topic": "verbs-movement",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 139,
+      "lemma": "kończyć",
+      "partOfSpeech": "verb",
+      "topic": "verbs-movement",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 140,
+      "lemma": "skończyć",
+      "partOfSpeech": "verb",
+      "topic": "verbs-movement",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 141,
+      "lemma": "pomagać",
+      "partOfSpeech": "verb",
+      "topic": "verbs-movement",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 142,
+      "lemma": "otwierać",
+      "partOfSpeech": "verb",
+      "topic": "verbs-home",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 143,
+      "lemma": "otworzyć",
+      "partOfSpeech": "verb",
+      "topic": "verbs-home",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 144,
+      "lemma": "zamykać",
+      "partOfSpeech": "verb",
+      "topic": "verbs-home",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 145,
+      "lemma": "zamknąć",
+      "partOfSpeech": "verb",
+      "topic": "verbs-home",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 146,
+      "lemma": "myć",
+      "partOfSpeech": "verb",
+      "topic": "verbs-home",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Wash something/someone, distinct from myć się self-washing."
+      ]
+    },
+    {
+      "selectionNumber": 147,
+      "lemma": "myć się",
+      "partOfSpeech": "verb",
+      "topic": "verbs-home",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Independent reflexive lemma confirmed in WSJP; not a finite-form counting duplicate.",
+        "Keep się; base source mapping is not isolated reflexive-sense frequency."
+      ]
+    },
+    {
+      "selectionNumber": 148,
+      "lemma": "sprzątać",
+      "partOfSpeech": "verb",
+      "topic": "verbs-home",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 149,
+      "lemma": "prać",
+      "partOfSpeech": "verb",
+      "topic": "verbs-home",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 150,
+      "lemma": "nosić",
+      "partOfSpeech": "verb",
+      "topic": "verbs-home",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Choose carry habitually or wear; separate sense cue needed."
+      ]
+    },
+    {
+      "selectionNumber": 151,
+      "lemma": "ubierać się",
+      "partOfSpeech": "verb",
+      "topic": "verbs-home",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Keep się; base source mapping is not isolated reflexive-sense frequency."
+      ]
+    },
+    {
+      "selectionNumber": 152,
+      "lemma": "spotykać",
+      "partOfSpeech": "verb",
+      "topic": "verbs-home",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 153,
+      "lemma": "spotkać",
+      "partOfSpeech": "verb",
+      "topic": "verbs-home",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 154,
+      "lemma": "dzwonić",
+      "partOfSpeech": "verb",
+      "topic": "verbs-home",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 155,
+      "lemma": "grać",
+      "partOfSpeech": "verb",
+      "topic": "verbs-home",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Choose game or instrument use with its construction."
+      ]
+    },
+    {
+      "selectionNumber": 156,
+      "lemma": "oglądać",
+      "partOfSpeech": "verb",
+      "topic": "verbs-home",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 157,
+      "lemma": "próbować",
+      "partOfSpeech": "verb",
+      "topic": "verbs-home",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 158,
+      "lemma": "używać",
+      "partOfSpeech": "verb",
+      "topic": "verbs-home",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 159,
+      "lemma": "wybrać",
+      "partOfSpeech": "verb",
+      "topic": "verbs-home",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 160,
+      "lemma": "zmieniać",
+      "partOfSpeech": "verb",
+      "topic": "verbs-home",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 161,
+      "lemma": "zostawić",
+      "partOfSpeech": "verb",
+      "topic": "verbs-home",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 162,
+      "lemma": "prowadzić",
+      "partOfSpeech": "verb",
+      "topic": "verbs-home",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Choose drive vehicle or lead; separate sense cue needed."
+      ]
+    },
+    {
+      "selectionNumber": 163,
+      "lemma": "trzymać",
+      "partOfSpeech": "verb",
+      "topic": "verbs-home",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 164,
+      "lemma": "pokazać",
+      "partOfSpeech": "verb",
+      "topic": "verbs-home",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 165,
+      "lemma": "dostawać",
+      "partOfSpeech": "verb",
+      "topic": "verbs-home",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 166,
+      "lemma": "stać się",
+      "partOfSpeech": "verb",
+      "topic": "verbs-home",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Become, perfective. Base stać source collides with stand/cost and does not isolate this sense.",
+        "Keep się; base source mapping is not isolated reflexive-sense frequency."
+      ]
+    },
+    {
+      "selectionNumber": 167,
+      "lemma": "człowiek",
+      "partOfSpeech": "noun",
+      "topic": "people",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Person/human; osoba is a valid synonym in some contexts and not an automatic distractor."
+      ]
+    },
+    {
+      "selectionNumber": 168,
+      "lemma": "osoba",
+      "partOfSpeech": "noun",
+      "topic": "people",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Person; człowiek is not an automatic wrong distractor."
+      ]
+    },
+    {
+      "selectionNumber": 169,
+      "lemma": "kobieta",
+      "partOfSpeech": "noun",
+      "topic": "people",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 170,
+      "lemma": "mężczyzna",
+      "partOfSpeech": "noun",
+      "topic": "people",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 171,
+      "lemma": "dziecko",
+      "partOfSpeech": "noun",
+      "topic": "people",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 172,
+      "lemma": "dziewczynka",
+      "partOfSpeech": "noun",
+      "topic": "people",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 173,
+      "lemma": "chłopiec",
+      "partOfSpeech": "noun",
+      "topic": "people",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 174,
+      "lemma": "rodzina",
+      "partOfSpeech": "noun",
+      "topic": "people",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 175,
+      "lemma": "matka",
+      "partOfSpeech": "noun",
+      "topic": "people",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Mother; mama is an informal synonym, not always wrong."
+      ]
+    },
+    {
+      "selectionNumber": 176,
+      "lemma": "ojciec",
+      "partOfSpeech": "noun",
+      "topic": "people",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Father; tata is an informal synonym."
+      ]
+    },
+    {
+      "selectionNumber": 177,
+      "lemma": "mama",
+      "partOfSpeech": "noun",
+      "topic": "people",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Mum/mom; register cue if contrasting matka."
+      ]
+    },
+    {
+      "selectionNumber": 178,
+      "lemma": "tata",
+      "partOfSpeech": "noun",
+      "topic": "people",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Dad; register cue if contrasting ojciec."
+      ]
+    },
+    {
+      "selectionNumber": 179,
+      "lemma": "rodzic",
+      "partOfSpeech": "noun",
+      "topic": "people",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 180,
+      "lemma": "syn",
+      "partOfSpeech": "noun",
+      "topic": "people",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 181,
+      "lemma": "córka",
+      "partOfSpeech": "noun",
+      "topic": "people",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 182,
+      "lemma": "brat",
+      "partOfSpeech": "noun",
+      "topic": "people",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 183,
+      "lemma": "siostra",
+      "partOfSpeech": "noun",
+      "topic": "people",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 184,
+      "lemma": "babcia",
+      "partOfSpeech": "noun",
+      "topic": "people",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 185,
+      "lemma": "dziadek",
+      "partOfSpeech": "noun",
+      "topic": "people",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 186,
+      "lemma": "mąż",
+      "partOfSpeech": "noun",
+      "topic": "people",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 187,
+      "lemma": "żona",
+      "partOfSpeech": "noun",
+      "topic": "people",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 188,
+      "lemma": "przyjaciel",
+      "partOfSpeech": "noun",
+      "topic": "people",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 189,
+      "lemma": "kolega",
+      "partOfSpeech": "noun",
+      "topic": "people",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 190,
+      "lemma": "sąsiad",
+      "partOfSpeech": "noun",
+      "topic": "people",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 191,
+      "lemma": "gość",
+      "partOfSpeech": "noun",
+      "topic": "people",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 192,
+      "lemma": "imię",
+      "partOfSpeech": "noun",
+      "topic": "people",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 193,
+      "lemma": "nazwisko",
+      "partOfSpeech": "noun",
+      "topic": "people",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 194,
+      "lemma": "dom",
+      "partOfSpeech": "noun",
+      "topic": "home",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 195,
+      "lemma": "mieszkanie",
+      "partOfSpeech": "noun",
+      "topic": "home",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 196,
+      "lemma": "pokój",
+      "partOfSpeech": "noun",
+      "topic": "home",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Room in home topic; peace separate."
+      ]
+    },
+    {
+      "selectionNumber": 197,
+      "lemma": "kuchnia",
+      "partOfSpeech": "noun",
+      "topic": "home",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 198,
+      "lemma": "łazienka",
+      "partOfSpeech": "noun",
+      "topic": "home",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 199,
+      "lemma": "sypialnia",
+      "partOfSpeech": "noun",
+      "topic": "home",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 200,
+      "lemma": "drzwi",
+      "partOfSpeech": "noun",
+      "topic": "home",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Legitimate plural-only headword; retain plural, do not invent singular."
+      ]
+    },
+    {
+      "selectionNumber": 201,
+      "lemma": "okno",
+      "partOfSpeech": "noun",
+      "topic": "home",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 202,
+      "lemma": "ściana",
+      "partOfSpeech": "noun",
+      "topic": "home",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 203,
+      "lemma": "podłoga",
+      "partOfSpeech": "noun",
+      "topic": "home",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 204,
+      "lemma": "stół",
+      "partOfSpeech": "noun",
+      "topic": "home",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 205,
+      "lemma": "krzesło",
+      "partOfSpeech": "noun",
+      "topic": "home",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 206,
+      "lemma": "łóżko",
+      "partOfSpeech": "noun",
+      "topic": "home",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 207,
+      "lemma": "kanapa",
+      "partOfSpeech": "noun",
+      "topic": "home",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 208,
+      "lemma": "szafa",
+      "partOfSpeech": "noun",
+      "topic": "home",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 209,
+      "lemma": "półka",
+      "partOfSpeech": "noun",
+      "topic": "home",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 210,
+      "lemma": "lampa",
+      "partOfSpeech": "noun",
+      "topic": "home",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 211,
+      "lemma": "klucz",
+      "partOfSpeech": "noun",
+      "topic": "home",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 212,
+      "lemma": "lodówka",
+      "partOfSpeech": "noun",
+      "topic": "home",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 213,
+      "lemma": "kubek",
+      "partOfSpeech": "noun",
+      "topic": "home",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 214,
+      "lemma": "szklanka",
+      "partOfSpeech": "noun",
+      "topic": "home",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 215,
+      "lemma": "talerz",
+      "partOfSpeech": "noun",
+      "topic": "home",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 216,
+      "lemma": "nóż",
+      "partOfSpeech": "noun",
+      "topic": "home",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 217,
+      "lemma": "łyżka",
+      "partOfSpeech": "noun",
+      "topic": "home",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 218,
+      "lemma": "ręcznik",
+      "partOfSpeech": "noun",
+      "topic": "home",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 219,
+      "lemma": "mydło",
+      "partOfSpeech": "noun",
+      "topic": "home",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 220,
+      "lemma": "woda",
+      "partOfSpeech": "noun",
+      "topic": "food",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 221,
+      "lemma": "kawa",
+      "partOfSpeech": "noun",
+      "topic": "food",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 222,
+      "lemma": "herbata",
+      "partOfSpeech": "noun",
+      "topic": "food",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 223,
+      "lemma": "mleko",
+      "partOfSpeech": "noun",
+      "topic": "food",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 224,
+      "lemma": "sok",
+      "partOfSpeech": "noun",
+      "topic": "food",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 225,
+      "lemma": "chleb",
+      "partOfSpeech": "noun",
+      "topic": "food",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 226,
+      "lemma": "bułka",
+      "partOfSpeech": "noun",
+      "topic": "food",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 227,
+      "lemma": "masło",
+      "partOfSpeech": "noun",
+      "topic": "food",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 228,
+      "lemma": "ser",
+      "partOfSpeech": "noun",
+      "topic": "food",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 229,
+      "lemma": "jajko",
+      "partOfSpeech": "noun",
+      "topic": "food",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 230,
+      "lemma": "mięso",
+      "partOfSpeech": "noun",
+      "topic": "food",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 231,
+      "lemma": "ryba",
+      "partOfSpeech": "noun",
+      "topic": "food",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 232,
+      "lemma": "kurczak",
+      "partOfSpeech": "noun",
+      "topic": "food",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Food chicken for this topic; live young bird needs a separate cue."
+      ]
+    },
+    {
+      "selectionNumber": 233,
+      "lemma": "zupa",
+      "partOfSpeech": "noun",
+      "topic": "food",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 234,
+      "lemma": "ziemniak",
+      "partOfSpeech": "noun",
+      "topic": "food",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 235,
+      "lemma": "ryż",
+      "partOfSpeech": "noun",
+      "topic": "food",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 236,
+      "lemma": "makaron",
+      "partOfSpeech": "noun",
+      "topic": "food",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 237,
+      "lemma": "warzywo",
+      "partOfSpeech": "noun",
+      "topic": "food",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 238,
+      "lemma": "owoc",
+      "partOfSpeech": "noun",
+      "topic": "food",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 239,
+      "lemma": "jabłko",
+      "partOfSpeech": "noun",
+      "topic": "food",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 240,
+      "lemma": "banan",
+      "partOfSpeech": "noun",
+      "topic": "food",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 241,
+      "lemma": "pomidor",
+      "partOfSpeech": "noun",
+      "topic": "food",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 242,
+      "lemma": "ogórek",
+      "partOfSpeech": "noun",
+      "topic": "food",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 243,
+      "lemma": "cebula",
+      "partOfSpeech": "noun",
+      "topic": "food",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 244,
+      "lemma": "marchew",
+      "partOfSpeech": "noun",
+      "topic": "food",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 245,
+      "lemma": "cukier",
+      "partOfSpeech": "noun",
+      "topic": "food",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 246,
+      "lemma": "sól",
+      "partOfSpeech": "noun",
+      "topic": "food",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 247,
+      "lemma": "pieprz",
+      "partOfSpeech": "noun",
+      "topic": "food",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 248,
+      "lemma": "śniadanie",
+      "partOfSpeech": "noun",
+      "topic": "food",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 249,
+      "lemma": "obiad",
+      "partOfSpeech": "noun",
+      "topic": "food",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 250,
+      "lemma": "kolacja",
+      "partOfSpeech": "noun",
+      "topic": "food",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 251,
+      "lemma": "jedzenie",
+      "partOfSpeech": "noun",
+      "topic": "food",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Lexicalized food noun valid; distinguish food from the process of eating."
+      ]
+    },
+    {
+      "selectionNumber": 252,
+      "lemma": "napój",
+      "partOfSpeech": "noun",
+      "topic": "food",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 253,
+      "lemma": "piwo",
+      "partOfSpeech": "noun",
+      "topic": "food",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 254,
+      "lemma": "ciasto",
+      "partOfSpeech": "noun",
+      "topic": "food",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 255,
+      "lemma": "miasto",
+      "partOfSpeech": "noun",
+      "topic": "travel",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 256,
+      "lemma": "wieś",
+      "partOfSpeech": "noun",
+      "topic": "travel",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 257,
+      "lemma": "ulica",
+      "partOfSpeech": "noun",
+      "topic": "travel",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 258,
+      "lemma": "droga",
+      "partOfSpeech": "noun",
+      "topic": "travel",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 259,
+      "lemma": "adres",
+      "partOfSpeech": "noun",
+      "topic": "travel",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 260,
+      "lemma": "miejsce",
+      "partOfSpeech": "noun",
+      "topic": "travel",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 261,
+      "lemma": "kraj",
+      "partOfSpeech": "noun",
+      "topic": "travel",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 262,
+      "lemma": "świat",
+      "partOfSpeech": "noun",
+      "topic": "travel",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 263,
+      "lemma": "samochód",
+      "partOfSpeech": "noun",
+      "topic": "travel",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 264,
+      "lemma": "autobus",
+      "partOfSpeech": "noun",
+      "topic": "travel",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 265,
+      "lemma": "tramwaj",
+      "partOfSpeech": "noun",
+      "topic": "travel",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 266,
+      "lemma": "pociąg",
+      "partOfSpeech": "noun",
+      "topic": "travel",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 267,
+      "lemma": "samolot",
+      "partOfSpeech": "noun",
+      "topic": "travel",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 268,
+      "lemma": "rower",
+      "partOfSpeech": "noun",
+      "topic": "travel",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 269,
+      "lemma": "bilet",
+      "partOfSpeech": "noun",
+      "topic": "travel",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 270,
+      "lemma": "dworzec",
+      "partOfSpeech": "noun",
+      "topic": "travel",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 271,
+      "lemma": "lotnisko",
+      "partOfSpeech": "noun",
+      "topic": "travel",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 272,
+      "lemma": "przystanek",
+      "partOfSpeech": "noun",
+      "topic": "travel",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 273,
+      "lemma": "podróż",
+      "partOfSpeech": "noun",
+      "topic": "travel",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 274,
+      "lemma": "wakacje",
+      "partOfSpeech": "noun",
+      "topic": "travel",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Legitimate plural-only headword; retain plural, do not invent singular."
+      ]
+    },
+    {
+      "selectionNumber": 275,
+      "lemma": "hotel",
+      "partOfSpeech": "noun",
+      "topic": "travel",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 276,
+      "lemma": "sklep",
+      "partOfSpeech": "noun",
+      "topic": "travel",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 277,
+      "lemma": "restauracja",
+      "partOfSpeech": "noun",
+      "topic": "travel",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 278,
+      "lemma": "kawiarnia",
+      "partOfSpeech": "noun",
+      "topic": "travel",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 279,
+      "lemma": "park",
+      "partOfSpeech": "noun",
+      "topic": "travel",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 280,
+      "lemma": "most",
+      "partOfSpeech": "noun",
+      "topic": "travel",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 281,
+      "lemma": "mapa",
+      "partOfSpeech": "noun",
+      "topic": "travel",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 282,
+      "lemma": "plecak",
+      "partOfSpeech": "noun",
+      "topic": "travel",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 283,
+      "lemma": "praca",
+      "partOfSpeech": "noun",
+      "topic": "work-study",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 284,
+      "lemma": "szkoła",
+      "partOfSpeech": "noun",
+      "topic": "work-study",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 285,
+      "lemma": "lekcja",
+      "partOfSpeech": "noun",
+      "topic": "work-study",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 286,
+      "lemma": "kurs",
+      "partOfSpeech": "noun",
+      "topic": "work-study",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 287,
+      "lemma": "język",
+      "partOfSpeech": "noun",
+      "topic": "work-study",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Language in study topic; anatomical tongue separate."
+      ]
+    },
+    {
+      "selectionNumber": 288,
+      "lemma": "słowo",
+      "partOfSpeech": "noun",
+      "topic": "work-study",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 289,
+      "lemma": "zdanie",
+      "partOfSpeech": "noun",
+      "topic": "work-study",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Sentence in study topic; opinion separate."
+      ]
+    },
+    {
+      "selectionNumber": 290,
+      "lemma": "pytanie",
+      "partOfSpeech": "noun",
+      "topic": "work-study",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 291,
+      "lemma": "odpowiedź",
+      "partOfSpeech": "noun",
+      "topic": "work-study",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 292,
+      "lemma": "książka",
+      "partOfSpeech": "noun",
+      "topic": "work-study",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 293,
+      "lemma": "zeszyt",
+      "partOfSpeech": "noun",
+      "topic": "work-study",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 294,
+      "lemma": "długopis",
+      "partOfSpeech": "noun",
+      "topic": "work-study",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 295,
+      "lemma": "papier",
+      "partOfSpeech": "noun",
+      "topic": "work-study",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 296,
+      "lemma": "biuro",
+      "partOfSpeech": "noun",
+      "topic": "work-study",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 297,
+      "lemma": "firma",
+      "partOfSpeech": "noun",
+      "topic": "work-study",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 298,
+      "lemma": "pracownik",
+      "partOfSpeech": "noun",
+      "topic": "work-study",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 299,
+      "lemma": "nauczyciel",
+      "partOfSpeech": "noun",
+      "topic": "work-study",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 300,
+      "lemma": "student",
+      "partOfSpeech": "noun",
+      "topic": "work-study",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 301,
+      "lemma": "komputer",
+      "partOfSpeech": "noun",
+      "topic": "work-study",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 302,
+      "lemma": "telefon",
+      "partOfSpeech": "noun",
+      "topic": "work-study",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 303,
+      "lemma": "internet",
+      "partOfSpeech": "noun",
+      "topic": "work-study",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 304,
+      "lemma": "wiadomość",
+      "partOfSpeech": "noun",
+      "topic": "work-study",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 305,
+      "lemma": "list",
+      "partOfSpeech": "noun",
+      "topic": "work-study",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Correspondence letter, not English list."
+      ]
+    },
+    {
+      "selectionNumber": 306,
+      "lemma": "zdjęcie",
+      "partOfSpeech": "noun",
+      "topic": "work-study",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 307,
+      "lemma": "film",
+      "partOfSpeech": "noun",
+      "topic": "work-study",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 308,
+      "lemma": "muzyka",
+      "partOfSpeech": "noun",
+      "topic": "work-study",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 309,
+      "lemma": "gra",
+      "partOfSpeech": "noun",
+      "topic": "work-study",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 310,
+      "lemma": "numer",
+      "partOfSpeech": "noun",
+      "topic": "work-study",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 311,
+      "lemma": "strona",
+      "partOfSpeech": "noun",
+      "topic": "work-study",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Choose page; side/website separate."
+      ]
+    },
+    {
+      "selectionNumber": 312,
+      "lemma": "słońce",
+      "partOfSpeech": "noun",
+      "topic": "nature",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 313,
+      "lemma": "księżyc",
+      "partOfSpeech": "noun",
+      "topic": "nature",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 314,
+      "lemma": "niebo",
+      "partOfSpeech": "noun",
+      "topic": "nature",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 315,
+      "lemma": "chmura",
+      "partOfSpeech": "noun",
+      "topic": "nature",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 316,
+      "lemma": "deszcz",
+      "partOfSpeech": "noun",
+      "topic": "nature",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 317,
+      "lemma": "śnieg",
+      "partOfSpeech": "noun",
+      "topic": "nature",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 318,
+      "lemma": "wiatr",
+      "partOfSpeech": "noun",
+      "topic": "nature",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 319,
+      "lemma": "pogoda",
+      "partOfSpeech": "noun",
+      "topic": "nature",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 320,
+      "lemma": "powietrze",
+      "partOfSpeech": "noun",
+      "topic": "nature",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 321,
+      "lemma": "ziemia",
+      "partOfSpeech": "noun",
+      "topic": "nature",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Choose soil/ground versus Earth/land; no unqualified multimeaning prompt."
+      ]
+    },
+    {
+      "selectionNumber": 322,
+      "lemma": "ogień",
+      "partOfSpeech": "noun",
+      "topic": "nature",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 323,
+      "lemma": "rzeka",
+      "partOfSpeech": "noun",
+      "topic": "nature",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 324,
+      "lemma": "jezioro",
+      "partOfSpeech": "noun",
+      "topic": "nature",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 325,
+      "lemma": "morze",
+      "partOfSpeech": "noun",
+      "topic": "nature",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 326,
+      "lemma": "góra",
+      "partOfSpeech": "noun",
+      "topic": "nature",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Mountain noun, not spatial up adverbial use."
+      ]
+    },
+    {
+      "selectionNumber": 327,
+      "lemma": "las",
+      "partOfSpeech": "noun",
+      "topic": "nature",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 328,
+      "lemma": "drzewo",
+      "partOfSpeech": "noun",
+      "topic": "nature",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 329,
+      "lemma": "kwiat",
+      "partOfSpeech": "noun",
+      "topic": "nature",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 330,
+      "lemma": "trawa",
+      "partOfSpeech": "noun",
+      "topic": "nature",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 331,
+      "lemma": "zwierzę",
+      "partOfSpeech": "noun",
+      "topic": "nature",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 332,
+      "lemma": "pies",
+      "partOfSpeech": "noun",
+      "topic": "nature",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 333,
+      "lemma": "kot",
+      "partOfSpeech": "noun",
+      "topic": "nature",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 334,
+      "lemma": "ptak",
+      "partOfSpeech": "noun",
+      "topic": "nature",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 335,
+      "lemma": "koń",
+      "partOfSpeech": "noun",
+      "topic": "nature",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 336,
+      "lemma": "ogród",
+      "partOfSpeech": "noun",
+      "topic": "nature",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 337,
+      "lemma": "głowa",
+      "partOfSpeech": "noun",
+      "topic": "body-health",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 338,
+      "lemma": "twarz",
+      "partOfSpeech": "noun",
+      "topic": "body-health",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 339,
+      "lemma": "oko",
+      "partOfSpeech": "noun",
+      "topic": "body-health",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 340,
+      "lemma": "ucho",
+      "partOfSpeech": "noun",
+      "topic": "body-health",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 341,
+      "lemma": "nos",
+      "partOfSpeech": "noun",
+      "topic": "body-health",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 342,
+      "lemma": "usta",
+      "partOfSpeech": "noun",
+      "topic": "body-health",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Legitimate plural-only headword; retain plural, do not invent singular."
+      ]
+    },
+    {
+      "selectionNumber": 343,
+      "lemma": "ząb",
+      "partOfSpeech": "noun",
+      "topic": "body-health",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 344,
+      "lemma": "włos",
+      "partOfSpeech": "noun",
+      "topic": "body-health",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Correct nominative singular; retain włosy as plural and explain a hair versus collective hair."
+      ]
+    },
+    {
+      "selectionNumber": 345,
+      "lemma": "ręka",
+      "partOfSpeech": "noun",
+      "topic": "body-health",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Hand/upper-limb usage note needed; hand sense overlaps dłoń."
+      ]
+    },
+    {
+      "selectionNumber": 346,
+      "lemma": "dłoń",
+      "partOfSpeech": "noun",
+      "topic": "body-health",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Hand/palm; ręka is a correct synonym for hand, not a wrong distractor."
+      ]
+    },
+    {
+      "selectionNumber": 347,
+      "lemma": "palec",
+      "partOfSpeech": "noun",
+      "topic": "body-health",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 348,
+      "lemma": "noga",
+      "partOfSpeech": "noun",
+      "topic": "body-health",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 349,
+      "lemma": "stopa",
+      "partOfSpeech": "noun",
+      "topic": "body-health",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 350,
+      "lemma": "serce",
+      "partOfSpeech": "noun",
+      "topic": "body-health",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 351,
+      "lemma": "plecy",
+      "partOfSpeech": "noun",
+      "topic": "body-health",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Legitimate plural-only headword; retain plural, do not invent singular."
+      ]
+    },
+    {
+      "selectionNumber": 352,
+      "lemma": "brzuch",
+      "partOfSpeech": "noun",
+      "topic": "body-health",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 353,
+      "lemma": "ciało",
+      "partOfSpeech": "noun",
+      "topic": "body-health",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 354,
+      "lemma": "zdrowie",
+      "partOfSpeech": "noun",
+      "topic": "body-health",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 355,
+      "lemma": "ból",
+      "partOfSpeech": "noun",
+      "topic": "body-health",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 356,
+      "lemma": "choroba",
+      "partOfSpeech": "noun",
+      "topic": "body-health",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 357,
+      "lemma": "lekarz",
+      "partOfSpeech": "noun",
+      "topic": "body-health",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 358,
+      "lemma": "szpital",
+      "partOfSpeech": "noun",
+      "topic": "body-health",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 359,
+      "lemma": "apteka",
+      "partOfSpeech": "noun",
+      "topic": "body-health",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 360,
+      "lemma": "lek",
+      "partOfSpeech": "noun",
+      "topic": "body-health",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Medicine; keep distinct from lęk fear."
+      ]
+    },
+    {
+      "selectionNumber": 361,
+      "lemma": "pomoc",
+      "partOfSpeech": "noun",
+      "topic": "body-health",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 362,
+      "lemma": "ubranie",
+      "partOfSpeech": "noun",
+      "topic": "clothes",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 363,
+      "lemma": "koszula",
+      "partOfSpeech": "noun",
+      "topic": "clothes",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 364,
+      "lemma": "spodnie",
+      "partOfSpeech": "noun",
+      "topic": "clothes",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Legitimate plural-only headword; retain plural, do not invent singular."
+      ]
+    },
+    {
+      "selectionNumber": 365,
+      "lemma": "sukienka",
+      "partOfSpeech": "noun",
+      "topic": "clothes",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 366,
+      "lemma": "but",
+      "partOfSpeech": "noun",
+      "topic": "clothes",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 367,
+      "lemma": "kurtka",
+      "partOfSpeech": "noun",
+      "topic": "clothes",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 368,
+      "lemma": "czapka",
+      "partOfSpeech": "noun",
+      "topic": "clothes",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 369,
+      "lemma": "sweter",
+      "partOfSpeech": "noun",
+      "topic": "clothes",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 370,
+      "lemma": "torba",
+      "partOfSpeech": "noun",
+      "topic": "clothes",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 371,
+      "lemma": "czas",
+      "partOfSpeech": "noun",
+      "topic": "time",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 372,
+      "lemma": "dzień",
+      "partOfSpeech": "noun",
+      "topic": "time",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 373,
+      "lemma": "noc",
+      "partOfSpeech": "noun",
+      "topic": "time",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 374,
+      "lemma": "wieczór",
+      "partOfSpeech": "noun",
+      "topic": "time",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 375,
+      "lemma": "godzina",
+      "partOfSpeech": "noun",
+      "topic": "time",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 376,
+      "lemma": "minuta",
+      "partOfSpeech": "noun",
+      "topic": "time",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 377,
+      "lemma": "tydzień",
+      "partOfSpeech": "noun",
+      "topic": "time",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 378,
+      "lemma": "miesiąc",
+      "partOfSpeech": "noun",
+      "topic": "time",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 379,
+      "lemma": "rok",
+      "partOfSpeech": "noun",
+      "topic": "time",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 380,
+      "lemma": "data",
+      "partOfSpeech": "noun",
+      "topic": "time",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 381,
+      "lemma": "poniedziałek",
+      "partOfSpeech": "noun",
+      "topic": "time",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 382,
+      "lemma": "wtorek",
+      "partOfSpeech": "noun",
+      "topic": "time",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 383,
+      "lemma": "środa",
+      "partOfSpeech": "noun",
+      "topic": "time",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 384,
+      "lemma": "czwartek",
+      "partOfSpeech": "noun",
+      "topic": "time",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 385,
+      "lemma": "piątek",
+      "partOfSpeech": "noun",
+      "topic": "time",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 386,
+      "lemma": "sobota",
+      "partOfSpeech": "noun",
+      "topic": "time",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 387,
+      "lemma": "niedziela",
+      "partOfSpeech": "noun",
+      "topic": "time",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 388,
+      "lemma": "wiosna",
+      "partOfSpeech": "noun",
+      "topic": "time",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 389,
+      "lemma": "lato",
+      "partOfSpeech": "noun",
+      "topic": "time",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 390,
+      "lemma": "jesień",
+      "partOfSpeech": "noun",
+      "topic": "time",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 391,
+      "lemma": "zima",
+      "partOfSpeech": "noun",
+      "topic": "time",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 392,
+      "lemma": "weekend",
+      "partOfSpeech": "noun",
+      "topic": "time",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 393,
+      "lemma": "początek",
+      "partOfSpeech": "noun",
+      "topic": "time",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 394,
+      "lemma": "koniec",
+      "partOfSpeech": "noun",
+      "topic": "time",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 395,
+      "lemma": "jeden",
+      "partOfSpeech": "numeral",
+      "topic": "numbers",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 396,
+      "lemma": "dwa",
+      "partOfSpeech": "numeral",
+      "topic": "numbers",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 397,
+      "lemma": "trzy",
+      "partOfSpeech": "numeral",
+      "topic": "numbers",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 398,
+      "lemma": "cztery",
+      "partOfSpeech": "numeral",
+      "topic": "numbers",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 399,
+      "lemma": "pięć",
+      "partOfSpeech": "numeral",
+      "topic": "numbers",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 400,
+      "lemma": "sześć",
+      "partOfSpeech": "numeral",
+      "topic": "numbers",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 401,
+      "lemma": "siedem",
+      "partOfSpeech": "numeral",
+      "topic": "numbers",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 402,
+      "lemma": "osiem",
+      "partOfSpeech": "numeral",
+      "topic": "numbers",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 403,
+      "lemma": "dziewięć",
+      "partOfSpeech": "numeral",
+      "topic": "numbers",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 404,
+      "lemma": "dziesięć",
+      "partOfSpeech": "numeral",
+      "topic": "numbers",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 405,
+      "lemma": "sto",
+      "partOfSpeech": "numeral",
+      "topic": "numbers",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 406,
+      "lemma": "dobry",
+      "partOfSpeech": "adjective",
+      "topic": "qualities",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 407,
+      "lemma": "zły",
+      "partOfSpeech": "adjective",
+      "topic": "qualities",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Bad quality versus angry; choose one."
+      ]
+    },
+    {
+      "selectionNumber": 408,
+      "lemma": "duży",
+      "partOfSpeech": "adjective",
+      "topic": "qualities",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 409,
+      "lemma": "mały",
+      "partOfSpeech": "adjective",
+      "topic": "qualities",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 410,
+      "lemma": "nowy",
+      "partOfSpeech": "adjective",
+      "topic": "qualities",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 411,
+      "lemma": "stary",
+      "partOfSpeech": "adjective",
+      "topic": "qualities",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 412,
+      "lemma": "młody",
+      "partOfSpeech": "adjective",
+      "topic": "qualities",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 413,
+      "lemma": "piękny",
+      "partOfSpeech": "adjective",
+      "topic": "qualities",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 414,
+      "lemma": "brzydki",
+      "partOfSpeech": "adjective",
+      "topic": "qualities",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 415,
+      "lemma": "łatwy",
+      "partOfSpeech": "adjective",
+      "topic": "qualities",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 416,
+      "lemma": "trudny",
+      "partOfSpeech": "adjective",
+      "topic": "qualities",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 417,
+      "lemma": "ważny",
+      "partOfSpeech": "adjective",
+      "topic": "qualities",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 418,
+      "lemma": "prosty",
+      "partOfSpeech": "adjective",
+      "topic": "qualities",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Simple/easy versus straight; choose one."
+      ]
+    },
+    {
+      "selectionNumber": 419,
+      "lemma": "drogi",
+      "partOfSpeech": "adjective",
+      "topic": "qualities",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Expensive versus dear/beloved; choose one."
+      ]
+    },
+    {
+      "selectionNumber": 420,
+      "lemma": "tani",
+      "partOfSpeech": "adjective",
+      "topic": "qualities",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 421,
+      "lemma": "szybki",
+      "partOfSpeech": "adjective",
+      "topic": "qualities",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 422,
+      "lemma": "wolny",
+      "partOfSpeech": "adjective",
+      "topic": "qualities",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Slow to contrast szybki; free/available separate."
+      ]
+    },
+    {
+      "selectionNumber": 423,
+      "lemma": "długi",
+      "partOfSpeech": "adjective",
+      "topic": "qualities",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 424,
+      "lemma": "krótki",
+      "partOfSpeech": "adjective",
+      "topic": "qualities",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 425,
+      "lemma": "wysoki",
+      "partOfSpeech": "adjective",
+      "topic": "qualities",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Tall/high physical dimension; English choice depends on referent."
+      ]
+    },
+    {
+      "selectionNumber": 426,
+      "lemma": "niski",
+      "partOfSpeech": "adjective",
+      "topic": "qualities",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Short/low physical dimension; English choice depends on referent."
+      ]
+    },
+    {
+      "selectionNumber": 427,
+      "lemma": "ciepły",
+      "partOfSpeech": "adjective",
+      "topic": "qualities",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 428,
+      "lemma": "zimny",
+      "partOfSpeech": "adjective",
+      "topic": "qualities",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 429,
+      "lemma": "gorący",
+      "partOfSpeech": "adjective",
+      "topic": "qualities",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 430,
+      "lemma": "czysty",
+      "partOfSpeech": "adjective",
+      "topic": "qualities",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 431,
+      "lemma": "brudny",
+      "partOfSpeech": "adjective",
+      "topic": "qualities",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 432,
+      "lemma": "pełny",
+      "partOfSpeech": "adjective",
+      "topic": "qualities",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 433,
+      "lemma": "pusty",
+      "partOfSpeech": "adjective",
+      "topic": "qualities",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 434,
+      "lemma": "otwarty",
+      "partOfSpeech": "adjective",
+      "topic": "qualities",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Lexical state adjective open is valid; do not count another inflected passive instance."
+      ]
+    },
+    {
+      "selectionNumber": 435,
+      "lemma": "zamknięty",
+      "partOfSpeech": "adjective",
+      "topic": "qualities",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Lexical state adjective closed valid; not automatically duplicate of zamknąć."
+      ]
+    },
+    {
+      "selectionNumber": 436,
+      "lemma": "gotowy",
+      "partOfSpeech": "adjective",
+      "topic": "qualities",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 437,
+      "lemma": "możliwy",
+      "partOfSpeech": "adjective",
+      "topic": "qualities",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 438,
+      "lemma": "potrzebny",
+      "partOfSpeech": "adjective",
+      "topic": "qualities",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 439,
+      "lemma": "różny",
+      "partOfSpeech": "adjective",
+      "topic": "qualities",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 440,
+      "lemma": "cały",
+      "partOfSpeech": "adjective",
+      "topic": "qualities",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 441,
+      "lemma": "pierwszy",
+      "partOfSpeech": "adjective",
+      "topic": "qualities",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Adjective classification defensible under WSJP/SGJP morphology despite traditional ordinal-numeral label."
+      ]
+    },
+    {
+      "selectionNumber": 442,
+      "lemma": "ostatni",
+      "partOfSpeech": "adjective",
+      "topic": "qualities",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 443,
+      "lemma": "następny",
+      "partOfSpeech": "adjective",
+      "topic": "qualities",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 444,
+      "lemma": "własny",
+      "partOfSpeech": "adjective",
+      "topic": "qualities",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 445,
+      "lemma": "polski",
+      "partOfSpeech": "adjective",
+      "topic": "qualities",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 446,
+      "lemma": "biały",
+      "partOfSpeech": "adjective",
+      "topic": "qualities",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 447,
+      "lemma": "czarny",
+      "partOfSpeech": "adjective",
+      "topic": "qualities",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 448,
+      "lemma": "czerwony",
+      "partOfSpeech": "adjective",
+      "topic": "qualities",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 449,
+      "lemma": "niebieski",
+      "partOfSpeech": "adjective",
+      "topic": "qualities",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 450,
+      "lemma": "zielony",
+      "partOfSpeech": "adjective",
+      "topic": "qualities",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 451,
+      "lemma": "żółty",
+      "partOfSpeech": "adjective",
+      "topic": "qualities",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 452,
+      "lemma": "szary",
+      "partOfSpeech": "adjective",
+      "topic": "qualities",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 453,
+      "lemma": "szczęśliwy",
+      "partOfSpeech": "adjective",
+      "topic": "qualities",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 454,
+      "lemma": "smutny",
+      "partOfSpeech": "adjective",
+      "topic": "qualities",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 455,
+      "lemma": "zmęczony",
+      "partOfSpeech": "adjective",
+      "topic": "qualities",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Lexical state adjective tired valid; distinguish eventive participle uses."
+      ]
+    },
+    {
+      "selectionNumber": 456,
+      "lemma": "rano",
+      "partOfSpeech": "adverb",
+      "topic": "adverbs",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 457,
+      "lemma": "dobrze",
+      "partOfSpeech": "adverb",
+      "topic": "adverbs",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 458,
+      "lemma": "źle",
+      "partOfSpeech": "adverb",
+      "topic": "adverbs",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 459,
+      "lemma": "dużo",
+      "partOfSpeech": "adverb",
+      "topic": "adverbs",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Quantity adverb label is reasonable; watch numeral-like syntax."
+      ]
+    },
+    {
+      "selectionNumber": 460,
+      "lemma": "mało",
+      "partOfSpeech": "adverb",
+      "topic": "adverbs",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Quantity adverb, not adjective small."
+      ]
+    },
+    {
+      "selectionNumber": 461,
+      "lemma": "bardzo",
+      "partOfSpeech": "adverb",
+      "topic": "adverbs",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 462,
+      "lemma": "trochę",
+      "partOfSpeech": "adverb",
+      "topic": "adverbs",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 463,
+      "lemma": "tutaj",
+      "partOfSpeech": "adverb",
+      "topic": "adverbs",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 464,
+      "lemma": "tam",
+      "partOfSpeech": "adverb",
+      "topic": "adverbs",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 465,
+      "lemma": "gdzie",
+      "partOfSpeech": "adverb",
+      "topic": "adverbs",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Where-location; distinguish destination dokąd and origin skąd."
+      ]
+    },
+    {
+      "selectionNumber": 466,
+      "lemma": "dokąd",
+      "partOfSpeech": "adverb",
+      "topic": "adverbs",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Where-to/destination; distinguish gdzie."
+      ]
+    },
+    {
+      "selectionNumber": 467,
+      "lemma": "skąd",
+      "partOfSpeech": "adverb",
+      "topic": "adverbs",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Where-from/origin."
+      ]
+    },
+    {
+      "selectionNumber": 468,
+      "lemma": "teraz",
+      "partOfSpeech": "adverb",
+      "topic": "adverbs",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 469,
+      "lemma": "dzisiaj",
+      "partOfSpeech": "adverb",
+      "topic": "adverbs",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Current-day sense; include dziś among accepted variants, not a wrong distractor."
+      ]
+    },
+    {
+      "selectionNumber": 470,
+      "lemma": "wczoraj",
+      "partOfSpeech": "adverb",
+      "topic": "adverbs",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 471,
+      "lemma": "jutro",
+      "partOfSpeech": "adverb",
+      "topic": "adverbs",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 472,
+      "lemma": "zawsze",
+      "partOfSpeech": "adverb",
+      "topic": "adverbs",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 473,
+      "lemma": "często",
+      "partOfSpeech": "adverb",
+      "topic": "adverbs",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 474,
+      "lemma": "czasem",
+      "partOfSpeech": "adverb",
+      "topic": "adverbs",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Valid adverb sometimes; czasami is a synonym. Do not claim frequency evidence when rows are empty."
+      ]
+    },
+    {
+      "selectionNumber": 475,
+      "lemma": "nigdy",
+      "partOfSpeech": "adverb",
+      "topic": "adverbs",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 476,
+      "lemma": "późno",
+      "partOfSpeech": "adverb",
+      "topic": "adverbs",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 477,
+      "lemma": "wcześnie",
+      "partOfSpeech": "adverb",
+      "topic": "adverbs",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 478,
+      "lemma": "szybko",
+      "partOfSpeech": "adverb",
+      "topic": "adverbs",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 479,
+      "lemma": "wolno",
+      "partOfSpeech": "adverb",
+      "topic": "adverbs",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 480,
+      "lemma": "razem",
+      "partOfSpeech": "adverb",
+      "topic": "adverbs",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 481,
+      "lemma": "blisko",
+      "partOfSpeech": "adverb",
+      "topic": "adverbs",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Near adverb versus preposition with genitive: keep POS/example consistent."
+      ]
+    },
+    {
+      "selectionNumber": 482,
+      "lemma": "daleko",
+      "partOfSpeech": "adverb",
+      "topic": "adverbs",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 483,
+      "lemma": "potem",
+      "partOfSpeech": "adverb",
+      "topic": "adverbs",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 484,
+      "lemma": "pieniądz",
+      "partOfSpeech": "noun",
+      "topic": "society",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Valid singular money-unit/coin lemma; collective money often uses plural pieniądze. Keep canonical singular versus plural usage clear."
+      ]
+    },
+    {
+      "selectionNumber": 485,
+      "lemma": "cena",
+      "partOfSpeech": "noun",
+      "topic": "society",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 486,
+      "lemma": "rachunek",
+      "partOfSpeech": "noun",
+      "topic": "society",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Choose bill versus calculation/account."
+      ]
+    },
+    {
+      "selectionNumber": 487,
+      "lemma": "karta",
+      "partOfSpeech": "noun",
+      "topic": "society",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Choose a card such as payment card; map/menu/page senses separate."
+      ]
+    },
+    {
+      "selectionNumber": 488,
+      "lemma": "konto",
+      "partOfSpeech": "noun",
+      "topic": "society",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Choose bank account versus online account."
+      ]
+    },
+    {
+      "selectionNumber": 489,
+      "lemma": "dokument",
+      "partOfSpeech": "noun",
+      "topic": "society",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 490,
+      "lemma": "problem",
+      "partOfSpeech": "noun",
+      "topic": "society",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 491,
+      "lemma": "sprawa",
+      "partOfSpeech": "noun",
+      "topic": "society",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 492,
+      "lemma": "rzecz",
+      "partOfSpeech": "noun",
+      "topic": "society",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 493,
+      "lemma": "powód",
+      "partOfSpeech": "noun",
+      "topic": "society",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 494,
+      "lemma": "pomysł",
+      "partOfSpeech": "noun",
+      "topic": "society",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 495,
+      "lemma": "przykład",
+      "partOfSpeech": "noun",
+      "topic": "society",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 496,
+      "lemma": "życie",
+      "partOfSpeech": "noun",
+      "topic": "society",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": [
+        "Lexicalized life noun valid; derivation from żyć does not automatically inflate lemma count."
+      ]
+    },
+    {
+      "selectionNumber": 497,
+      "lemma": "miłość",
+      "partOfSpeech": "noun",
+      "topic": "society",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 498,
+      "lemma": "szczęście",
+      "partOfSpeech": "noun",
+      "topic": "society",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 499,
+      "lemma": "strach",
+      "partOfSpeech": "noun",
+      "topic": "society",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    },
+    {
+      "selectionNumber": 500,
+      "lemma": "nadzieja",
+      "partOfSpeech": "noun",
+      "topic": "society",
+      "lexicalSelectionVerdict": "PASS",
+      "senseAndCountingConstraints": []
+    }
+  ],
+  "followupBoundary": "Leader will inspect newly obtained KWJP orth_lc word-form data and pin a later repaired final. This bounded review is complete for lexical/POS/counting decisions and partial for source-frequency evidence; no additional source file was opened after that instruction."
+}

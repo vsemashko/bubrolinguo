@@ -1,0 +1,14 @@
+{
+  "status": "pass",
+  "sameOriginalFaceGeometry": true,
+  "otherTwoPerformancesUnchanged": true,
+  "fixed3DArmLengths": 65,
+  "maxNearPawScale": 1.2019230769230769,
+  "nativeFrameSamples": 61,
+  "runtime": "native Rive vectors; no raster or 3D engine",
+  "nativeDeviceAcceptance": "untested",
+  "singlePalmContourMorph": true,
+  "completeFinalNativeCapture": 61,
+  "browser": "normal/slow/scrub/reduced motion checked",
+  "independentReview": "PASS91; user artistic approval pending"
+}

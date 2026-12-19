@@ -1,0 +1,46 @@
+{
+  "thresholdPercent": 80,
+  "dispatchPolicy": "Stop cloud dispatch if either current limit is unknown/stale or >=80%; no purchases/resets",
+  "observations": [
+    {
+      "phase": "initial",
+      "codexUsedPercent": 36,
+      "ollamaUsedPercent": 5.45,
+      "ollamaUsed": 16.35,
+      "ollamaIncluded": 300
+    },
+    {
+      "phase": "after first articulated sample",
+      "codexUsedPercent": 39,
+      "ollamaUsedPercent": 5.45
+    },
+    {
+      "phase": "before independent evaluator",
+      "codexUsedPercent": 41,
+      "ollamaUsedPercent": 5.45
+    },
+    {
+      "phase": "before expression donor",
+      "observedAtUtc": "2026-09-12T18:34:33Z",
+      "codexUsedPercent": 42,
+      "ollamaUsedPercent": 5.45
+    },
+    {
+      "phase": "before final evaluator followup",
+      "observedAtUtc": "2026-09-12T18:43:06Z",
+      "codexUsedPercent": 46,
+      "ollamaUsedPercent": 5.45
+    },
+    {
+      "phase": "after final evaluator",
+      "observedAtUtc": "2026-09-12T18:47:10Z",
+      "codexUsedPercent": 48,
+      "ollamaUsedPercent": 5.45
+    }
+  ],
+  "tools": "Codex account usage tool; fresh authenticated Ollama settings UI",
+  "ollamaInferenceRequests": 0,
+  "imageGenerationCalls": 3,
+  "purchases": 0,
+  "resetsRedeemed": 0
+}

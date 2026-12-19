@@ -1,0 +1,6 @@
+{
+  "observed": "ONNX import created a51-byte session marker in its launch directory at trial startup",
+  "action": "Marker preserved inside isolated temporary environment; runner now resolves all artifact paths then imports dependencies from isolated model directory",
+  "markerContents": "not included; runtime identifier not needed for evidence",
+  "appRootChanges": "none retained"
+}

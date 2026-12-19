@@ -1,0 +1,23 @@
+{
+  "selectionNumber": 2,
+  "lemma": "ty",
+  "sense": "you-singular",
+  "meaning": {
+    "en": "you (one person, informal)",
+    "ru": "ты (один собеседник)"
+  },
+  "illustrationBrief": "Original scene: A speaker gestures toward one seated listener beside a window. No mascot, readable text, labels, or logos.",
+  "prompt": "Create ONE NEW original square Polish vocabulary illustration. Target: ty — you (one person, informal). Use this meaningful context scene: Original scene: A speaker gestures toward one seated listener beside a window. No mascot, readable text, labels, or logos. Restrained softly painted educational editorial style, clean shapes, warm off-white margin, clear160px composition. No visible text, letters, numerals, logos or mascots. This image supports the written meaning, not an image-only test. Do not copy subjects from other images.",
+  "captureMethod": "Result paired with its job by promise value, never filesystem order",
+  "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a09653-de3d-7fa0-b4be-9fa912340f75/exec-28ae0ba1-9af1-47c6-9176-46fe34d28f4c.png",
+  "ownedPath": "content/dictionary/media/illustrations/direct-02/word-2.png",
+  "SHA256": "d282523d895cb21a1f563a7a561c1f8aa00a5849e39af929fe0c80b7af45f529",
+  "bytes": 2164341,
+  "dimensions": {
+    "width": 1254,
+    "height": 1254
+  },
+  "thumbnailPath": "content/dictionary/media/illustrations/direct-02/word-2-160.png",
+  "sourceCopyHashMatch": true,
+  "qualityStatus": "PENDING_INDEPENDENT_REVIEW"
+}

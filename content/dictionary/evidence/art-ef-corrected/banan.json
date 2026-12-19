@@ -1,0 +1,19 @@
+{
+  "lemma": "banan",
+  "selectionNumber": 240,
+  "prompt": "Original scene: A single ripe yellow banana, partly peeled to show the pale fruit inside. No mascot, readable text, labels, or logos.",
+  "promptStatus": "intended job prompt; exact original call association not asserted",
+  "associationMethod": "Original-to-owned exact SHA256; word association reconstructed from independent actual-image audit05 and direct parent soup inspection; awaiting corrected association retest",
+  "priorFaultyManifest": "evidence/art-batch-ef-generation.json",
+  "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096d0-cefa-7572-8c79-0e0fc94fe417/exec-173eef46-6a18-48ba-96d6-271ad8724b3f.png",
+  "ownedPath": "content/dictionary/media/illustrations/batch-ef-corrected/banan.png",
+  "SHA256": "f154a0a53f46f1f424ba78a71909fafed13873d3ca6e6960148d7fba49fd3ca7",
+  "bytes": 1216280,
+  "dimensions": {
+    "width": 1254,
+    "height": 1254
+  },
+  "thumbnailPath": "content/dictionary/media/illustrations/batch-ef-corrected/banan-160.png",
+  "sourceCopyHashMatch": true,
+  "qualityStatus": "PENDING_INDEPENDENT_REVIEW"
+}

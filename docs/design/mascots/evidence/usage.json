@@ -1,0 +1,12 @@
+{
+  "observedAtUtc": "2026-09-12T16:01:00Z",
+  "observationPrecision": "minute",
+  "codex": {"usedPercent": 18, "window": "weekly", "source": "live get_usage_limits tool"},
+  "ollama": {"usedPercent": 5.45, "usedUsd": 16.35, "includedUsd": 300, "window": "monthly included usage", "source": "refreshed signed-in Ollama settings via Safari UI"},
+  "stopThresholdPercent": 80,
+  "batch": "Three built-in Image Gen concept requests; one failed evaluator startup followed by one bounded native evaluator",
+  "ollamaRequestsByThisTask": 0,
+  "purchasesOrResets": 0,
+  "costAcceptance": "BLOCKED: built-in generation succeeded, but no separate image quota/cost meter or bulk export feasibility verified",
+  "note": "Account-wide receipts, not a continuous controller. Recheck before next dispatch. Existing Ollama auto-reload was observed on; no changes or purchases made and no Ollama requests dispatched."
+}

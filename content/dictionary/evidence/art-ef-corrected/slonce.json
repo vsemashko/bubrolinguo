@@ -1,0 +1,19 @@
+{
+  "lemma": "słońce",
+  "selectionNumber": 312,
+  "prompt": "A bright yellow sun over a blue lake reflected as a golden path on water. Original scene; no text, numerals, logos or mascots.",
+  "promptStatus": "intended job prompt; exact original call association not asserted",
+  "associationMethod": "Original-to-owned exact SHA256; word association reconstructed from independent actual-image audit05 and direct parent soup inspection; awaiting corrected association retest",
+  "priorFaultyManifest": "evidence/art-batch-ef-generation.json",
+  "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096d0-cefa-7572-8c79-0e0fc94fe417/exec-2028f301-3368-44db-a459-4ed260d7483d.png",
+  "ownedPath": "content/dictionary/media/illustrations/batch-ef-corrected/slonce.png",
+  "SHA256": "215beb6db5454cb190ea402e68635d3077e72bb6f25dfcf0e6ab6c113db2d45a",
+  "bytes": 1591959,
+  "dimensions": {
+    "width": 1254,
+    "height": 1254
+  },
+  "thumbnailPath": "content/dictionary/media/illustrations/batch-ef-corrected/slonce-160.png",
+  "sourceCopyHashMatch": true,
+  "qualityStatus": "PENDING_INDEPENDENT_REVIEW"
+}

@@ -1,0 +1,25 @@
+# Curated lexical selection draft; canonical app serialization remains separate.
+people|pronoun|ja, ty, on, my, wy, kto, co, ktoś, coś, nikt, nic, każdy, ten, tamten, taki, mój, twój, nasz, wasz, swój
+relations|preposition|w, na, z, do, od, dla, o, po, pod, nad, przed, za, między, przez, bez, przy, u, obok
+relations|conjunction|i, a, ale, lub, albo, bo, ponieważ, więc, jeśli, kiedy, żeby, że, czy, choć
+relations|particle|nie, tak, też, tylko, nawet, już, jeszcze, właśnie, chyba, może
+social|interjection|cześć
+social|verb|prosić
+social|verb|dziękować, przepraszać
+verbs-basic|verb|być, mieć, robić, zrobić, mówić, powiedzieć, pytać, zapytać, odpowiadać, odpowiedzieć, wiedzieć, znać, myśleć, rozumieć, pamiętać, zapomnieć, chcieć, móc, musieć, potrzebować, lubić, kochać, czuć, bać się, cieszyć się
+verbs-daily|verb|jeść, pić, gotować, kupować, kupić, płacić, zapłacić, brać, wziąć, dawać, dać, szukać, znaleźć, widzieć, patrzeć, słyszeć, słuchać, czytać, pisać, uczyć się, uczyć, pracować, odpoczywać, spać, wstawać
+verbs-movement|verb|iść, chodzić, jechać, jeździć, biec, biegać, przyjść, przyjechać, wracać, wrócić, wychodzić, wyjść, wchodzić, wejść, siedzieć, stać, leżeć, czekać, mieszkać, żyć, zaczynać, zacząć, kończyć, skończyć, pomagać
+verbs-home|verb|otwierać, otworzyć, zamykać, zamknąć, myć, myć się, sprzątać, prać, nosić, ubierać się, spotykać, spotkać, dzwonić, grać, oglądać, próbować, używać, wybrać, zmieniać, zostawić, prowadzić, trzymać, pokazać, dostawać, stać się
+people|noun|człowiek, osoba, kobieta, mężczyzna, dziecko, dziewczynka, chłopiec, rodzina, matka, ojciec, mama, tata, rodzic, syn, córka, brat, siostra, babcia, dziadek, mąż, żona, przyjaciel, kolega, sąsiad, gość, imię, nazwisko
+home|noun|dom, mieszkanie, pokój, kuchnia, łazienka, sypialnia, drzwi, okno, ściana, podłoga, stół, krzesło, łóżko, kanapa, szafa, półka, lampa, klucz, lodówka, kubek, szklanka, talerz, nóż, łyżka, ręcznik, mydło
+food|noun|woda, kawa, herbata, mleko, sok, chleb, bułka, masło, ser, jajko, mięso, ryba, kurczak, zupa, ziemniak, ryż, makaron, warzywo, owoc, jabłko, banan, pomidor, ogórek, cebula, marchew, cukier, sól, pieprz, śniadanie, obiad, kolacja, jedzenie, napój, piwo, ciasto
+travel|noun|miasto, wieś, ulica, droga, adres, miejsce, kraj, świat, samochód, autobus, tramwaj, pociąg, samolot, rower, bilet, dworzec, lotnisko, przystanek, podróż, wakacje, hotel, sklep, restauracja, kawiarnia, park, most, mapa, plecak
+work-study|noun|praca, szkoła, lekcja, kurs, język, słowo, zdanie, pytanie, odpowiedź, książka, zeszyt, długopis, papier, biuro, firma, pracownik, nauczyciel, student, komputer, telefon, internet, wiadomość, list, zdjęcie, film, muzyka, gra, numer, strona
+nature|noun|słońce, księżyc, niebo, chmura, deszcz, śnieg, wiatr, pogoda, powietrze, ziemia, ogień, rzeka, jezioro, morze, góra, las, drzewo, kwiat, trawa, zwierzę, pies, kot, ptak, koń, ogród
+body-health|noun|głowa, twarz, oko, ucho, nos, usta, ząb, włos, ręka, dłoń, palec, noga, stopa, serce, plecy, brzuch, ciało, zdrowie, ból, choroba, lekarz, szpital, apteka, lek, pomoc
+clothes|noun|ubranie, koszula, spodnie, sukienka, but, kurtka, czapka, sweter, torba
+time|noun|czas, dzień, noc, wieczór, godzina, minuta, tydzień, miesiąc, rok, data, poniedziałek, wtorek, środa, czwartek, piątek, sobota, niedziela, wiosna, lato, jesień, zima, weekend, początek, koniec
+numbers|numeral|jeden, dwa, trzy, cztery, pięć, sześć, siedem, osiem, dziewięć, dziesięć, sto
+qualities|adjective|dobry, zły, duży, mały, nowy, stary, młody, piękny, brzydki, łatwy, trudny, ważny, prosty, drogi, tani, szybki, wolny, długi, krótki, wysoki, niski, ciepły, zimny, gorący, czysty, brudny, pełny, pusty, otwarty, zamknięty, gotowy, możliwy, potrzebny, różny, cały, pierwszy, ostatni, następny, własny, polski, biały, czarny, czerwony, niebieski, zielony, żółty, szary, szczęśliwy, smutny, zmęczony
+adverbs|adverb|rano, dobrze, źle, dużo, mało, bardzo, trochę, tutaj, tam, gdzie, dokąd, skąd, teraz, dzisiaj, wczoraj, jutro, zawsze, często, czasem, nigdy, późno, wcześnie, szybko, wolno, razem, blisko, daleko, potem
+society|noun|pieniądz, cena, rachunek, karta, konto, dokument, problem, sprawa, rzecz, powód, pomysł, przykład, życie, miłość, szczęście, strach, nadzieja

@@ -1,0 +1,1951 @@
+{
+  "status": "DRAFT_AUTHORING_ASSIGNMENT_NOT_APP_IMPORT",
+  "selectionVersion": "lexical-selection-0.3",
+  "entries": [
+    {
+      "lemma": "komputer",
+      "partOfSpeech": "noun",
+      "topic": "work-study",
+      "selectionNumber": 301,
+      "sourceLemma": "komputer",
+      "frequencyRows": [
+        {
+          "sourceRank": 1645,
+          "sourcePos": "subst",
+          "frequency": 5961
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "telefon",
+      "partOfSpeech": "noun",
+      "topic": "work-study",
+      "selectionNumber": 302,
+      "sourceLemma": "telefon",
+      "frequencyRows": [
+        {
+          "sourceRank": 511,
+          "sourcePos": "subst",
+          "frequency": 16954
+        },
+        {
+          "sourceRank": 4483,
+          "sourcePos": "brev",
+          "frequency": 1981
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "internet",
+      "partOfSpeech": "noun",
+      "topic": "work-study",
+      "selectionNumber": 303,
+      "sourceLemma": "internet",
+      "frequencyRows": [
+        {
+          "sourceRank": 1304,
+          "sourcePos": "subst",
+          "frequency": 7394
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "wiadomość",
+      "partOfSpeech": "noun",
+      "topic": "work-study",
+      "selectionNumber": 304,
+      "sourceLemma": "wiadomość",
+      "frequencyRows": [
+        {
+          "sourceRank": 932,
+          "sourcePos": "subst",
+          "frequency": 10081
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "list",
+      "partOfSpeech": "noun",
+      "topic": "work-study",
+      "selectionNumber": 305,
+      "sourceLemma": "list",
+      "frequencyRows": [
+        {
+          "sourceRank": 528,
+          "sourcePos": "subst",
+          "frequency": 16548
+        },
+        {
+          "sourceRank": 183969,
+          "sourcePos": "xxx",
+          "frequency": 5
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "zdjęcie",
+      "partOfSpeech": "noun",
+      "topic": "work-study",
+      "selectionNumber": 306,
+      "sourceLemma": "zdjęcie",
+      "frequencyRows": [
+        {
+          "sourceRank": 363,
+          "sourcePos": "subst",
+          "frequency": 22230
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "film",
+      "partOfSpeech": "noun",
+      "topic": "work-study",
+      "selectionNumber": 307,
+      "sourceLemma": "film",
+      "frequencyRows": [
+        {
+          "sourceRank": 260,
+          "sourcePos": "subst",
+          "frequency": 30095
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "muzyka",
+      "partOfSpeech": "noun",
+      "topic": "work-study",
+      "selectionNumber": 308,
+      "sourceLemma": "muzyka",
+      "frequencyRows": [
+        {
+          "sourceRank": 608,
+          "sourcePos": "subst",
+          "frequency": 14737
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "gra",
+      "partOfSpeech": "noun",
+      "topic": "work-study",
+      "selectionNumber": 309,
+      "sourceLemma": "gra",
+      "frequencyRows": [
+        {
+          "sourceRank": 409,
+          "sourcePos": "subst",
+          "frequency": 19807
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "numer",
+      "partOfSpeech": "noun",
+      "topic": "work-study",
+      "selectionNumber": 310,
+      "sourceLemma": "numer",
+      "frequencyRows": [
+        {
+          "sourceRank": 404,
+          "sourcePos": "brev",
+          "frequency": 19990
+        },
+        {
+          "sourceRank": 646,
+          "sourcePos": "subst",
+          "frequency": 13944
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "strona",
+      "partOfSpeech": "noun",
+      "topic": "work-study",
+      "selectionNumber": 311,
+      "sourceLemma": "strona",
+      "frequencyRows": [
+        {
+          "sourceRank": 99,
+          "sourcePos": "subst",
+          "frequency": 82037
+        },
+        {
+          "sourceRank": 1004,
+          "sourcePos": "brev",
+          "frequency": 9416
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "słońce",
+      "partOfSpeech": "noun",
+      "topic": "nature",
+      "selectionNumber": 312,
+      "sourceLemma": "słońce",
+      "frequencyRows": [
+        {
+          "sourceRank": 849,
+          "sourcePos": "subst",
+          "frequency": 10958
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "księżyc",
+      "partOfSpeech": "noun",
+      "topic": "nature",
+      "selectionNumber": 313,
+      "sourceLemma": "księżyc",
+      "frequencyRows": [
+        {
+          "sourceRank": 4762,
+          "sourcePos": "subst",
+          "frequency": 1828
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "niebo",
+      "partOfSpeech": "noun",
+      "topic": "nature",
+      "selectionNumber": 314,
+      "sourceLemma": "niebo",
+      "frequencyRows": [
+        {
+          "sourceRank": 855,
+          "sourcePos": "subst",
+          "frequency": 10858
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "chmura",
+      "partOfSpeech": "noun",
+      "topic": "nature",
+      "selectionNumber": 315,
+      "sourceLemma": "chmura",
+      "frequencyRows": [
+        {
+          "sourceRank": 2441,
+          "sourcePos": "subst",
+          "frequency": 3858
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "deszcz",
+      "partOfSpeech": "noun",
+      "topic": "nature",
+      "selectionNumber": 316,
+      "sourceLemma": "deszcz",
+      "frequencyRows": [
+        {
+          "sourceRank": 1699,
+          "sourcePos": "subst",
+          "frequency": 5787
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "śnieg",
+      "partOfSpeech": "noun",
+      "topic": "nature",
+      "selectionNumber": 317,
+      "sourceLemma": "śnieg",
+      "frequencyRows": [
+        {
+          "sourceRank": 1646,
+          "sourcePos": "subst",
+          "frequency": 5955
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "wiatr",
+      "partOfSpeech": "noun",
+      "topic": "nature",
+      "selectionNumber": 318,
+      "sourceLemma": "wiatr",
+      "frequencyRows": [
+        {
+          "sourceRank": 1155,
+          "sourcePos": "subst",
+          "frequency": 8262
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "pogoda",
+      "partOfSpeech": "noun",
+      "topic": "nature",
+      "selectionNumber": 319,
+      "sourceLemma": "pogoda",
+      "frequencyRows": [
+        {
+          "sourceRank": 2052,
+          "sourcePos": "subst",
+          "frequency": 4714
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "powietrze",
+      "partOfSpeech": "noun",
+      "topic": "nature",
+      "selectionNumber": 320,
+      "sourceLemma": "powietrze",
+      "frequencyRows": [
+        {
+          "sourceRank": 657,
+          "sourcePos": "subst",
+          "frequency": 13767
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "ziemia",
+      "partOfSpeech": "noun",
+      "topic": "nature",
+      "selectionNumber": 321,
+      "sourceLemma": "ziemia",
+      "frequencyRows": [
+        {
+          "sourceRank": 282,
+          "sourcePos": "subst",
+          "frequency": 27726
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "ogień",
+      "partOfSpeech": "noun",
+      "topic": "nature",
+      "selectionNumber": 322,
+      "sourceLemma": "ogień",
+      "frequencyRows": [
+        {
+          "sourceRank": 1134,
+          "sourcePos": "subst",
+          "frequency": 8400
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "rzeka",
+      "partOfSpeech": "noun",
+      "topic": "nature",
+      "selectionNumber": 323,
+      "sourceLemma": "rzeka",
+      "frequencyRows": [
+        {
+          "sourceRank": 1151,
+          "sourcePos": "subst",
+          "frequency": 8281
+        },
+        {
+          "sourceRank": 79975,
+          "sourcePos": "brev",
+          "frequency": 24
+        },
+        {
+          "sourceRank": 166859,
+          "sourcePos": "adj",
+          "frequency": 6
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "jezioro",
+      "partOfSpeech": "noun",
+      "topic": "nature",
+      "selectionNumber": 324,
+      "sourceLemma": "jezioro",
+      "frequencyRows": [
+        {
+          "sourceRank": 2140,
+          "sourcePos": "subst",
+          "frequency": 4495
+        },
+        {
+          "sourceRank": 89423,
+          "sourcePos": "brev",
+          "frequency": 19
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "morze",
+      "partOfSpeech": "noun",
+      "topic": "nature",
+      "selectionNumber": 325,
+      "sourceLemma": "morze",
+      "frequencyRows": [
+        {
+          "sourceRank": 1024,
+          "sourcePos": "subst",
+          "frequency": 9215
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "góra",
+      "partOfSpeech": "noun",
+      "topic": "nature",
+      "selectionNumber": 326,
+      "sourceLemma": "góra",
+      "frequencyRows": [
+        {
+          "sourceRank": 348,
+          "sourcePos": "subst",
+          "frequency": 22828
+        },
+        {
+          "sourceRank": 19662,
+          "sourcePos": "part",
+          "frequency": 270
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "las",
+      "partOfSpeech": "noun",
+      "topic": "nature",
+      "selectionNumber": 327,
+      "sourceLemma": "las",
+      "frequencyRows": [
+        {
+          "sourceRank": 667,
+          "sourcePos": "subst",
+          "frequency": 13492
+        },
+        {
+          "sourceRank": 86739,
+          "sourcePos": "xxx",
+          "frequency": 21
+        },
+        {
+          "sourceRank": 92913,
+          "sourcePos": "frag",
+          "frequency": 18
+        },
+        {
+          "sourceRank": 143915,
+          "sourcePos": "xxs",
+          "frequency": 7
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "drzewo",
+      "partOfSpeech": "noun",
+      "topic": "nature",
+      "selectionNumber": 328,
+      "sourceLemma": "drzewo",
+      "frequencyRows": [
+        {
+          "sourceRank": 634,
+          "sourcePos": "subst",
+          "frequency": 14145
+        },
+        {
+          "sourceRank": 78320,
+          "sourcePos": "adv",
+          "frequency": 25
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "kwiat",
+      "partOfSpeech": "noun",
+      "topic": "nature",
+      "selectionNumber": 329,
+      "sourceLemma": "kwiat",
+      "frequencyRows": [
+        {
+          "sourceRank": 1216,
+          "sourcePos": "subst",
+          "frequency": 7855
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "trawa",
+      "partOfSpeech": "noun",
+      "topic": "nature",
+      "selectionNumber": 330,
+      "sourceLemma": "trawa",
+      "frequencyRows": [
+        {
+          "sourceRank": 2113,
+          "sourcePos": "subst",
+          "frequency": 4557
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "zwierzę",
+      "partOfSpeech": "noun",
+      "topic": "nature",
+      "selectionNumber": 331,
+      "sourceLemma": "zwierzę",
+      "frequencyRows": [
+        {
+          "sourceRank": 536,
+          "sourcePos": "subst",
+          "frequency": 16345
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "pies",
+      "partOfSpeech": "noun",
+      "topic": "nature",
+      "selectionNumber": 332,
+      "sourceLemma": "pies",
+      "frequencyRows": [
+        {
+          "sourceRank": 531,
+          "sourcePos": "subst",
+          "frequency": 16496
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "kot",
+      "partOfSpeech": "noun",
+      "topic": "nature",
+      "selectionNumber": 333,
+      "sourceLemma": "kot",
+      "frequencyRows": [
+        {
+          "sourceRank": 1440,
+          "sourcePos": "subst",
+          "frequency": 6756
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "ptak",
+      "partOfSpeech": "noun",
+      "topic": "nature",
+      "selectionNumber": 334,
+      "sourceLemma": "ptak",
+      "frequencyRows": [
+        {
+          "sourceRank": 1537,
+          "sourcePos": "subst",
+          "frequency": 6333
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "koń",
+      "partOfSpeech": "noun",
+      "topic": "nature",
+      "selectionNumber": 335,
+      "sourceLemma": "koń",
+      "frequencyRows": [
+        {
+          "sourceRank": 1515,
+          "sourcePos": "subst",
+          "frequency": 6398
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "ogród",
+      "partOfSpeech": "noun",
+      "topic": "nature",
+      "selectionNumber": 336,
+      "sourceLemma": "ogród",
+      "frequencyRows": [
+        {
+          "sourceRank": 1208,
+          "sourcePos": "subst",
+          "frequency": 7924
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "głowa",
+      "partOfSpeech": "noun",
+      "topic": "body-health",
+      "selectionNumber": 337,
+      "sourceLemma": "głowa",
+      "frequencyRows": [
+        {
+          "sourceRank": 127,
+          "sourcePos": "subst",
+          "frequency": 62389
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "twarz",
+      "partOfSpeech": "noun",
+      "topic": "body-health",
+      "selectionNumber": 338,
+      "sourceLemma": "twarz",
+      "frequencyRows": [
+        {
+          "sourceRank": 228,
+          "sourcePos": "subst",
+          "frequency": 33518
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "oko",
+      "partOfSpeech": "noun",
+      "topic": "body-health",
+      "selectionNumber": 339,
+      "sourceLemma": "oko",
+      "frequencyRows": [
+        {
+          "sourceRank": 129,
+          "sourcePos": "subst",
+          "frequency": 61242
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "ucho",
+      "partOfSpeech": "noun",
+      "topic": "body-health",
+      "selectionNumber": 340,
+      "sourceLemma": "ucho",
+      "frequencyRows": [
+        {
+          "sourceRank": 1026,
+          "sourcePos": "subst",
+          "frequency": 9196
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "nos",
+      "partOfSpeech": "noun",
+      "topic": "body-health",
+      "selectionNumber": 341,
+      "sourceLemma": "nos",
+      "frequencyRows": [
+        {
+          "sourceRank": 922,
+          "sourcePos": "subst",
+          "frequency": 10140
+        },
+        {
+          "sourceRank": 63440,
+          "sourcePos": "xxx",
+          "frequency": 38
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "usta",
+      "partOfSpeech": "noun",
+      "topic": "body-health",
+      "selectionNumber": 342,
+      "sourceLemma": "usta",
+      "frequencyRows": [
+        {
+          "sourceRank": 521,
+          "sourcePos": "subst",
+          "frequency": 16785
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "ząb",
+      "partOfSpeech": "noun",
+      "topic": "body-health",
+      "selectionNumber": 343,
+      "sourceLemma": "ząb",
+      "frequencyRows": [
+        {
+          "sourceRank": 1376,
+          "sourcePos": "subst",
+          "frequency": 7002
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "włos",
+      "partOfSpeech": "noun",
+      "topic": "body-health",
+      "selectionNumber": 344,
+      "sourceLemma": "włos",
+      "frequencyRows": [
+        {
+          "sourceRank": 647,
+          "sourcePos": "subst",
+          "frequency": 13941
+        }
+      ],
+      "selectionReason": "włosy retained as plural form, not counted as separate lemma.",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "ręka",
+      "partOfSpeech": "noun",
+      "topic": "body-health",
+      "selectionNumber": 345,
+      "sourceLemma": "ręka",
+      "frequencyRows": [
+        {
+          "sourceRank": 136,
+          "sourcePos": "subst",
+          "frequency": 57557
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "dłoń",
+      "partOfSpeech": "noun",
+      "topic": "body-health",
+      "selectionNumber": 346,
+      "sourceLemma": "dłoń",
+      "frequencyRows": [
+        {
+          "sourceRank": 367,
+          "sourcePos": "subst",
+          "frequency": 22019
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "palec",
+      "partOfSpeech": "noun",
+      "topic": "body-health",
+      "selectionNumber": 347,
+      "sourceLemma": "palec",
+      "frequencyRows": [
+        {
+          "sourceRank": 615,
+          "sourcePos": "subst",
+          "frequency": 14540
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "noga",
+      "partOfSpeech": "noun",
+      "topic": "body-health",
+      "selectionNumber": 348,
+      "sourceLemma": "noga",
+      "frequencyRows": [
+        {
+          "sourceRank": 403,
+          "sourcePos": "subst",
+          "frequency": 20051
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "stopa",
+      "partOfSpeech": "noun",
+      "topic": "body-health",
+      "selectionNumber": 349,
+      "sourceLemma": "stopa",
+      "frequencyRows": [
+        {
+          "sourceRank": 1086,
+          "sourcePos": "subst",
+          "frequency": 8806
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "serce",
+      "partOfSpeech": "noun",
+      "topic": "body-health",
+      "selectionNumber": 350,
+      "sourceLemma": "serce",
+      "frequencyRows": [
+        {
+          "sourceRank": 356,
+          "sourcePos": "subst",
+          "frequency": 22409
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "plecy",
+      "partOfSpeech": "noun",
+      "topic": "body-health",
+      "selectionNumber": 351,
+      "sourceLemma": "plecy",
+      "frequencyRows": [
+        {
+          "sourceRank": 947,
+          "sourcePos": "subst",
+          "frequency": 9864
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "brzuch",
+      "partOfSpeech": "noun",
+      "topic": "body-health",
+      "selectionNumber": 352,
+      "sourceLemma": "brzuch",
+      "frequencyRows": [
+        {
+          "sourceRank": 1879,
+          "sourcePos": "subst",
+          "frequency": 5184
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "ciało",
+      "partOfSpeech": "noun",
+      "topic": "body-health",
+      "selectionNumber": 353,
+      "sourceLemma": "ciało",
+      "frequencyRows": [
+        {
+          "sourceRank": 241,
+          "sourcePos": "subst",
+          "frequency": 32229
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "zdrowie",
+      "partOfSpeech": "noun",
+      "topic": "body-health",
+      "selectionNumber": 354,
+      "sourceLemma": "zdrowie",
+      "frequencyRows": [
+        {
+          "sourceRank": 518,
+          "sourcePos": "subst",
+          "frequency": 16858
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "ból",
+      "partOfSpeech": "noun",
+      "topic": "body-health",
+      "selectionNumber": 355,
+      "sourceLemma": "ból",
+      "frequencyRows": [
+        {
+          "sourceRank": 764,
+          "sourcePos": "subst",
+          "frequency": 11940
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "choroba",
+      "partOfSpeech": "noun",
+      "topic": "body-health",
+      "selectionNumber": 356,
+      "sourceLemma": "choroba",
+      "frequencyRows": [
+        {
+          "sourceRank": 549,
+          "sourcePos": "subst",
+          "frequency": 16113
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "lekarz",
+      "partOfSpeech": "noun",
+      "topic": "body-health",
+      "selectionNumber": 357,
+      "sourceLemma": "lekarz",
+      "frequencyRows": [
+        {
+          "sourceRank": 418,
+          "sourcePos": "subst",
+          "frequency": 19603
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "szpital",
+      "partOfSpeech": "noun",
+      "topic": "body-health",
+      "selectionNumber": 358,
+      "sourceLemma": "szpital",
+      "frequencyRows": [
+        {
+          "sourceRank": 376,
+          "sourcePos": "subst",
+          "frequency": 21551
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "apteka",
+      "partOfSpeech": "noun",
+      "topic": "body-health",
+      "selectionNumber": 359,
+      "sourceLemma": "apteka",
+      "frequencyRows": [
+        {
+          "sourceRank": 4931,
+          "sourcePos": "subst",
+          "frequency": 1763
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "lek",
+      "partOfSpeech": "noun",
+      "topic": "body-health",
+      "selectionNumber": 360,
+      "sourceLemma": "lek",
+      "frequencyRows": [
+        {
+          "sourceRank": 1390,
+          "sourcePos": "subst",
+          "frequency": 6947
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "pomoc",
+      "partOfSpeech": "noun",
+      "topic": "body-health",
+      "selectionNumber": 361,
+      "sourceLemma": "pomoc",
+      "frequencyRows": [
+        {
+          "sourceRank": 222,
+          "sourcePos": "subst",
+          "frequency": 34094
+        },
+        {
+          "sourceRank": 112433,
+          "sourcePos": "inf",
+          "frequency": 12
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "ubranie",
+      "partOfSpeech": "noun",
+      "topic": "clothes",
+      "selectionNumber": 362,
+      "sourceLemma": "ubranie",
+      "frequencyRows": [
+        {
+          "sourceRank": 1508,
+          "sourcePos": "subst",
+          "frequency": 6426
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "koszula",
+      "partOfSpeech": "noun",
+      "topic": "clothes",
+      "selectionNumber": 363,
+      "sourceLemma": "koszula",
+      "frequencyRows": [
+        {
+          "sourceRank": 2241,
+          "sourcePos": "subst",
+          "frequency": 4274
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "spodnie",
+      "partOfSpeech": "noun",
+      "topic": "clothes",
+      "selectionNumber": 364,
+      "sourceLemma": "spodnie",
+      "frequencyRows": [
+        {
+          "sourceRank": 2063,
+          "sourcePos": "subst",
+          "frequency": 4676
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "sukienka",
+      "partOfSpeech": "noun",
+      "topic": "clothes",
+      "selectionNumber": 365,
+      "sourceLemma": "sukienka",
+      "frequencyRows": [
+        {
+          "sourceRank": 2477,
+          "sourcePos": "subst",
+          "frequency": 3799
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "but",
+      "partOfSpeech": "noun",
+      "topic": "clothes",
+      "selectionNumber": 366,
+      "sourceLemma": "but",
+      "frequencyRows": [
+        {
+          "sourceRank": 1171,
+          "sourcePos": "subst",
+          "frequency": 8184
+        },
+        {
+          "sourceRank": 28160,
+          "sourcePos": "xxx",
+          "frequency": 156
+        },
+        {
+          "sourceRank": 51733,
+          "sourcePos": "conj",
+          "frequency": 55
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "kurtka",
+      "partOfSpeech": "noun",
+      "topic": "clothes",
+      "selectionNumber": 367,
+      "sourceLemma": "kurtka",
+      "frequencyRows": [
+        {
+          "sourceRank": 3103,
+          "sourcePos": "subst",
+          "frequency": 2966
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "czapka",
+      "partOfSpeech": "noun",
+      "topic": "clothes",
+      "selectionNumber": 368,
+      "sourceLemma": "czapka",
+      "frequencyRows": [
+        {
+          "sourceRank": 3806,
+          "sourcePos": "subst",
+          "frequency": 2390
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "sweter",
+      "partOfSpeech": "noun",
+      "topic": "clothes",
+      "selectionNumber": 369,
+      "sourceLemma": "sweter",
+      "frequencyRows": [
+        {
+          "sourceRank": 6144,
+          "sourcePos": "subst",
+          "frequency": 1325
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "torba",
+      "partOfSpeech": "noun",
+      "topic": "clothes",
+      "selectionNumber": 370,
+      "sourceLemma": "torba",
+      "frequencyRows": [
+        {
+          "sourceRank": 2338,
+          "sourcePos": "subst",
+          "frequency": 4070
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "czas",
+      "partOfSpeech": "noun",
+      "topic": "time",
+      "selectionNumber": 371,
+      "sourceLemma": "czas",
+      "frequencyRows": [
+        {
+          "sourceRank": 40,
+          "sourcePos": "subst",
+          "frequency": 171564
+        },
+        {
+          "sourceRank": 4791,
+          "sourcePos": "pred",
+          "frequency": 1817
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "dzień",
+      "partOfSpeech": "noun",
+      "topic": "time",
+      "selectionNumber": 372,
+      "sourceLemma": "dzień",
+      "frequencyRows": [
+        {
+          "sourceRank": 65,
+          "sourcePos": "subst",
+          "frequency": 110040
+        },
+        {
+          "sourceRank": 21709,
+          "sourcePos": "brev",
+          "frequency": 233
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "noc",
+      "partOfSpeech": "noun",
+      "topic": "time",
+      "selectionNumber": 373,
+      "sourceLemma": "noc",
+      "frequencyRows": [
+        {
+          "sourceRank": 303,
+          "sourcePos": "subst",
+          "frequency": 25641
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "wieczór",
+      "partOfSpeech": "noun",
+      "topic": "time",
+      "selectionNumber": 374,
+      "sourceLemma": "wieczór",
+      "frequencyRows": [
+        {
+          "sourceRank": 573,
+          "sourcePos": "subst",
+          "frequency": 15489
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "godzina",
+      "partOfSpeech": "noun",
+      "topic": "time",
+      "selectionNumber": 375,
+      "sourceLemma": "godzina",
+      "frequencyRows": [
+        {
+          "sourceRank": 200,
+          "sourcePos": "subst",
+          "frequency": 37242
+        },
+        {
+          "sourceRank": 468,
+          "sourcePos": "brev",
+          "frequency": 18245
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "minuta",
+      "partOfSpeech": "noun",
+      "topic": "time",
+      "selectionNumber": 376,
+      "sourceLemma": "minuta",
+      "frequencyRows": [
+        {
+          "sourceRank": 445,
+          "sourcePos": "subst",
+          "frequency": 18846
+        },
+        {
+          "sourceRank": 5410,
+          "sourcePos": "brev",
+          "frequency": 1563
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "tydzień",
+      "partOfSpeech": "noun",
+      "topic": "time",
+      "selectionNumber": 377,
+      "sourceLemma": "tydzień",
+      "frequencyRows": [
+        {
+          "sourceRank": 275,
+          "sourcePos": "subst",
+          "frequency": 28092
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "miesiąc",
+      "partOfSpeech": "noun",
+      "topic": "time",
+      "selectionNumber": 378,
+      "sourceLemma": "miesiąc",
+      "frequencyRows": [
+        {
+          "sourceRank": 227,
+          "sourcePos": "subst",
+          "frequency": 33596
+        },
+        {
+          "sourceRank": 57573,
+          "sourcePos": "brev",
+          "frequency": 45
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "rok",
+      "partOfSpeech": "noun",
+      "topic": "time",
+      "selectionNumber": 379,
+      "sourceLemma": "rok",
+      "frequencyRows": [
+        {
+          "sourceRank": 26,
+          "sourcePos": "subst",
+          "frequency": 315221
+        },
+        {
+          "sourceRank": 102,
+          "sourcePos": "brev",
+          "frequency": 81389
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "data",
+      "partOfSpeech": "noun",
+      "topic": "time",
+      "selectionNumber": 380,
+      "sourceLemma": "data",
+      "frequencyRows": [
+        {
+          "sourceRank": 1915,
+          "sourcePos": "subst",
+          "frequency": 5081
+        },
+        {
+          "sourceRank": 69645,
+          "sourcePos": "xxs",
+          "frequency": 32
+        },
+        {
+          "sourceRank": 147592,
+          "sourcePos": "xxx",
+          "frequency": 7
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "poniedziałek",
+      "partOfSpeech": "noun",
+      "topic": "time",
+      "selectionNumber": 381,
+      "sourceLemma": "poniedziałek",
+      "frequencyRows": [
+        {
+          "sourceRank": 1611,
+          "sourcePos": "subst",
+          "frequency": 6086
+        },
+        {
+          "sourceRank": 21288,
+          "sourcePos": "brev",
+          "frequency": 240
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "wtorek",
+      "partOfSpeech": "noun",
+      "topic": "time",
+      "selectionNumber": 382,
+      "sourceLemma": "wtorek",
+      "frequencyRows": [
+        {
+          "sourceRank": 2194,
+          "sourcePos": "subst",
+          "frequency": 4369
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "środa",
+      "partOfSpeech": "noun",
+      "topic": "time",
+      "selectionNumber": 383,
+      "sourceLemma": "środa",
+      "frequencyRows": [
+        {
+          "sourceRank": 2045,
+          "sourcePos": "subst",
+          "frequency": 4734
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "czwartek",
+      "partOfSpeech": "noun",
+      "topic": "time",
+      "selectionNumber": 384,
+      "sourceLemma": "czwartek",
+      "frequencyRows": [
+        {
+          "sourceRank": 2028,
+          "sourcePos": "subst",
+          "frequency": 4777
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "piątek",
+      "partOfSpeech": "noun",
+      "topic": "time",
+      "selectionNumber": 385,
+      "sourceLemma": "piątek",
+      "frequencyRows": [
+        {
+          "sourceRank": 1351,
+          "sourcePos": "subst",
+          "frequency": 7112
+        },
+        {
+          "sourceRank": 96427,
+          "sourcePos": "brev",
+          "frequency": 17
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "sobota",
+      "partOfSpeech": "noun",
+      "topic": "time",
+      "selectionNumber": 386,
+      "sourceLemma": "sobota",
+      "frequencyRows": [
+        {
+          "sourceRank": 1093,
+          "sourcePos": "subst",
+          "frequency": 8736
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "niedziela",
+      "partOfSpeech": "noun",
+      "topic": "time",
+      "selectionNumber": 387,
+      "sourceLemma": "niedziela",
+      "frequencyRows": [
+        {
+          "sourceRank": 985,
+          "sourcePos": "subst",
+          "frequency": 9582
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "wiosna",
+      "partOfSpeech": "noun",
+      "topic": "time",
+      "selectionNumber": 388,
+      "sourceLemma": "wiosna",
+      "frequencyRows": [
+        {
+          "sourceRank": 1451,
+          "sourcePos": "subst",
+          "frequency": 6707
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "lato",
+      "partOfSpeech": "noun",
+      "topic": "time",
+      "selectionNumber": 389,
+      "sourceLemma": "lato",
+      "frequencyRows": [
+        {
+          "sourceRank": 1367,
+          "sourcePos": "subst",
+          "frequency": 7044
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "jesień",
+      "partOfSpeech": "noun",
+      "topic": "time",
+      "selectionNumber": 390,
+      "sourceLemma": "jesień",
+      "frequencyRows": [
+        {
+          "sourceRank": 1716,
+          "sourcePos": "subst",
+          "frequency": 5738
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "zima",
+      "partOfSpeech": "noun",
+      "topic": "time",
+      "selectionNumber": 391,
+      "sourceLemma": "zima",
+      "frequencyRows": [
+        {
+          "sourceRank": 1456,
+          "sourcePos": "subst",
+          "frequency": 6680
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "weekend",
+      "partOfSpeech": "noun",
+      "topic": "time",
+      "selectionNumber": 392,
+      "sourceLemma": "weekend",
+      "frequencyRows": [
+        {
+          "sourceRank": 2196,
+          "sourcePos": "subst",
+          "frequency": 4367
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "początek",
+      "partOfSpeech": "noun",
+      "topic": "time",
+      "selectionNumber": 393,
+      "sourceLemma": "początek",
+      "frequencyRows": [
+        {
+          "sourceRank": 218,
+          "sourcePos": "subst",
+          "frequency": 34993
+        },
+        {
+          "sourceRank": 167263,
+          "sourcePos": "brev",
+          "frequency": 5
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "koniec",
+      "partOfSpeech": "noun",
+      "topic": "time",
+      "selectionNumber": 394,
+      "sourceLemma": "koniec",
+      "frequencyRows": [
+        {
+          "sourceRank": 114,
+          "sourcePos": "subst",
+          "frequency": 74948
+        },
+        {
+          "sourceRank": 38588,
+          "sourcePos": "prep",
+          "frequency": 93
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "jeden",
+      "partOfSpeech": "numeral",
+      "topic": "numbers",
+      "selectionNumber": 395,
+      "sourceLemma": "jeden",
+      "frequencyRows": [
+        {
+          "sourceRank": 41,
+          "sourcePos": "adj",
+          "frequency": 168550
+        },
+        {
+          "sourceRank": 11166,
+          "sourcePos": "num",
+          "frequency": 604
+        },
+        {
+          "sourceRank": 77846,
+          "sourcePos": "adjp",
+          "frequency": 25
+        },
+        {
+          "sourceRank": 101661,
+          "sourcePos": "subst",
+          "frequency": 15
+        },
+        {
+          "sourceRank": 112722,
+          "sourcePos": "numcomp",
+          "frequency": 12
+        },
+        {
+          "sourceRank": 163702,
+          "sourcePos": "dig",
+          "frequency": 6
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "dwa",
+      "partOfSpeech": "numeral",
+      "topic": "numbers",
+      "selectionNumber": 396,
+      "sourceLemma": "dwa",
+      "frequencyRows": [
+        {
+          "sourceRank": 67,
+          "sourcePos": "num",
+          "frequency": 108438
+        },
+        {
+          "sourceRank": 34065,
+          "sourcePos": "adj",
+          "frequency": 115
+        },
+        {
+          "sourceRank": 38559,
+          "sourcePos": "dig",
+          "frequency": 93
+        },
+        {
+          "sourceRank": 49668,
+          "sourcePos": "adv",
+          "frequency": 60
+        },
+        {
+          "sourceRank": 76709,
+          "sourcePos": "numcomp",
+          "frequency": 26
+        },
+        {
+          "sourceRank": 100164,
+          "sourcePos": "subst",
+          "frequency": 15
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "trzy",
+      "partOfSpeech": "numeral",
+      "topic": "numbers",
+      "selectionNumber": 397,
+      "sourceLemma": "trzy",
+      "frequencyRows": [
+        {
+          "sourceRank": 160,
+          "sourcePos": "num",
+          "frequency": 49511
+        },
+        {
+          "sourceRank": 34230,
+          "sourcePos": "dig",
+          "frequency": 114
+        },
+        {
+          "sourceRank": 85012,
+          "sourcePos": "numcomp",
+          "frequency": 21
+        },
+        {
+          "sourceRank": 89507,
+          "sourcePos": "adj",
+          "frequency": 19
+        },
+        {
+          "sourceRank": 90462,
+          "sourcePos": "adv",
+          "frequency": 19
+        },
+        {
+          "sourceRank": 122006,
+          "sourcePos": "subst",
+          "frequency": 10
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "cztery",
+      "partOfSpeech": "numeral",
+      "topic": "numbers",
+      "selectionNumber": 398,
+      "sourceLemma": "cztery",
+      "frequencyRows": [
+        {
+          "sourceRank": 360,
+          "sourcePos": "num",
+          "frequency": 22335
+        },
+        {
+          "sourceRank": 58878,
+          "sourcePos": "dig",
+          "frequency": 44
+        },
+        {
+          "sourceRank": 126075,
+          "sourcePos": "adj",
+          "frequency": 10
+        },
+        {
+          "sourceRank": 144809,
+          "sourcePos": "subst",
+          "frequency": 7
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "pięć",
+      "partOfSpeech": "numeral",
+      "topic": "numbers",
+      "selectionNumber": 399,
+      "sourceLemma": "pięć",
+      "frequencyRows": [
+        {
+          "sourceRank": 427,
+          "sourcePos": "num",
+          "frequency": 19236
+        },
+        {
+          "sourceRank": 146144,
+          "sourcePos": "dig",
+          "frequency": 7
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "sześć",
+      "partOfSpeech": "numeral",
+      "topic": "numbers",
+      "selectionNumber": 400,
+      "sourceLemma": "sześć",
+      "frequencyRows": [
+        {
+          "sourceRank": 960,
+          "sourcePos": "num",
+          "frequency": 9761
+        },
+        {
+          "sourceRank": 144127,
+          "sourcePos": "dig",
+          "frequency": 7
+        },
+        {
+          "sourceRank": 178814,
+          "sourcePos": "subst",
+          "frequency": 5
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    }
+  ]
+}

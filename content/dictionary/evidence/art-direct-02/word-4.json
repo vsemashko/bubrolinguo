@@ -1,0 +1,23 @@
+{
+  "selectionNumber": 4,
+  "lemma": "my",
+  "sense": "we",
+  "meaning": {
+    "en": "we (including the speaker)",
+    "ru": "мы (включая говорящего)"
+  },
+  "illustrationBrief": "Original scene: One of three cooks gestures to the whole group, including herself. No mascot, readable text, labels, or logos.",
+  "prompt": "Create ONE NEW original square Polish vocabulary illustration. Target: my — we (including the speaker). Use this meaningful context scene: Original scene: One of three cooks gestures to the whole group, including herself. No mascot, readable text, labels, or logos. Restrained softly painted educational editorial style, clean shapes, warm off-white margin, clear160px composition. No visible text, letters, numerals, logos or mascots. This image supports the written meaning, not an image-only test. Do not copy subjects from other images.",
+  "captureMethod": "Result paired with its job by promise value, never filesystem order",
+  "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a09653-de3d-7fa0-b4be-9fa912340f75/exec-e09ad596-bee8-4ec9-aa06-c933548990b7.png",
+  "ownedPath": "content/dictionary/media/illustrations/direct-02/word-4.png",
+  "SHA256": "7040637d0f0ca57aa231f205114daa8c388542ba9e417cdb23a68fc4c110936f",
+  "bytes": 2083788,
+  "dimensions": {
+    "width": 1254,
+    "height": 1254
+  },
+  "thumbnailPath": "content/dictionary/media/illustrations/direct-02/word-4-160.png",
+  "sourceCopyHashMatch": true,
+  "qualityStatus": "PENDING_INDEPENDENT_REVIEW"
+}

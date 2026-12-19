@@ -1,0 +1,12 @@
+{
+  "score": 84,
+  "verdict": "revise",
+  "category_match": true,
+  "differences": [
+    "Duplicate ankle names directed foot transform keys to path vertices; shoe timing retained old jump"
+  ],
+  "suggestions": [
+    "Resolve shoe Nodes by type and validate contact against actual keyed shoe transforms"
+  ],
+  "reasoning": "Compile success does not verify keyed-property target types. Correct before final publication."
+}

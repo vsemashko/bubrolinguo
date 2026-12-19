@@ -1,0 +1,16 @@
+[
+  {
+    "lemma": "woda",
+    "file": "media/illustrations/woda-v1.png",
+    "tool": "built-in image_gen",
+    "prompt": "Use case: scientific-educational. Create ONE original square vocabulary illustration for Polish word 'woda', sense: water as a drink. It must be easy to understand at 160px. Show a clear drinking glass half-filled with transparent light blue water, a clear jug pouring a small visible water stream into it, a couple of water droplets. Only these everyday objects; no people, mascot, face, logo, letters, numerals or text. Style: polished simple flat editorial illustration with softly rounded geometric silhouettes, minimal subtle depth, warm off-white background, teal-blue water and calm neutral glass outlines. Strong clear silhouette, restrained palette, generous empty margin. The transparent water must not look like milk, juice or an opaque solid. Straight stable glass base, sensible handle/spout anatomy. Original shapes, not a copy of any app's assets. Center the objects as a coherent mini-scene, no border, no multi-panel grid.",
+    "sha256": "f8fd0d85dd5b295fcc3e9ec5af92229f3bd5b1f81891f1ead98594a9c2afd285"
+  },
+  {
+    "lemma": "dom",
+    "file": "media/illustrations/dom-v1.png",
+    "tool": "built-in image_gen",
+    "prompt": "Use case: scientific-educational. ONE original square Polish vocabulary illustration: 'dom', meaning a house (building people live in). A welcoming small detached house, a pitched roof, front door, two windows, short path and a little garden. No people, mascot characters, logos, numbers, signs or text. Polished simple flat editorial illustration with soft rounded silhouettes, restrained soft depth and coherent muted colors, warm off-white background, teal details and warm terracotta roof. Clear at160px, generous margin. Make the HOUSE the unmistakable single focal object. Natural simple architecture with coherent door/window layout, no busy extra buildings. Original asset not copied from any app. Same calm educational family as a clean glass-and-jug water illustration, but depict only a house scene.",
+    "sha256": "9ddd9e946b75d9f331336547800d0bb1050e7105ccbbae64914a2be66194d34d"
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "checkedAt": "2026-09-12T19:43:50.731419+00:00",
+  "status": "NO_SUPPORTED_ALTERNATIVE_ESTABLISHED",
+  "cli": "ollama --help offers no account-quota command",
+  "officialDocs": "https://docs.ollama.com/api/usage documents per-generation token/timing metrics, not account quota",
+  "openFeatureRequest": "https://github.com/ollama/ollama/issues/12532",
+  "action": "Do not substitute token metrics or scrape cookies for a fresh account-usage receipt; newcloud work remains paused while Mac is locked."
+}

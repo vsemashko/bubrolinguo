@@ -1,0 +1,123 @@
+{
+  "status": "PASS",
+  "checkedAt": "2026-09-12T18:38:32.485Z",
+  "manifestSha256": "2406abfb0e30f13f5035a63c27df735ac1e4554af7d7886c5581d53a6b38a71a",
+  "fileChecksums": 42,
+  "frameTotal": 532,
+  "variants": [
+    {
+      "id": "bociana.correct.01",
+      "frames": 22,
+      "uniqueFrames": 22,
+      "minimumPaddingPx": 25,
+      "durationMs": 900,
+      "status": "PASS"
+    },
+    {
+      "id": "bociana.correct.02",
+      "frames": 27,
+      "uniqueFrames": 27,
+      "minimumPaddingPx": 25,
+      "durationMs": 1100,
+      "status": "PASS"
+    },
+    {
+      "id": "bociana.correct.03",
+      "frames": 24,
+      "uniqueFrames": 24,
+      "minimumPaddingPx": 25,
+      "durationMs": 1000,
+      "status": "PASS"
+    },
+    {
+      "id": "bociana.try_again.01",
+      "frames": 27,
+      "uniqueFrames": 27,
+      "minimumPaddingPx": 25,
+      "durationMs": 1100,
+      "status": "PASS"
+    },
+    {
+      "id": "bociana.try_again.02",
+      "frames": 29,
+      "uniqueFrames": 29,
+      "minimumPaddingPx": 25,
+      "durationMs": 1200,
+      "status": "PASS"
+    },
+    {
+      "id": "bociana.try_again.03",
+      "frames": 32,
+      "uniqueFrames": 32,
+      "minimumPaddingPx": 25,
+      "durationMs": 1300,
+      "status": "PASS"
+    },
+    {
+      "id": "bociana.lesson_complete.01",
+      "frames": 44,
+      "uniqueFrames": 44,
+      "minimumPaddingPx": 24,
+      "durationMs": 1800,
+      "status": "PASS"
+    },
+    {
+      "id": "bociana.lesson_complete.02",
+      "frames": 39,
+      "uniqueFrames": 39,
+      "minimumPaddingPx": 25,
+      "durationMs": 1600,
+      "status": "PASS"
+    },
+    {
+      "id": "bociana.lesson_complete.03",
+      "frames": 48,
+      "uniqueFrames": 48,
+      "minimumPaddingPx": 25,
+      "durationMs": 2000,
+      "status": "PASS"
+    },
+    {
+      "id": "bociana.idle.01",
+      "frames": 58,
+      "uniqueFrames": 30,
+      "minimumPaddingPx": 25,
+      "durationMs": 2400,
+      "status": "PASS"
+    },
+    {
+      "id": "bociana.idle.02",
+      "frames": 68,
+      "uniqueFrames": 68,
+      "minimumPaddingPx": 25,
+      "durationMs": 2800,
+      "status": "PASS"
+    },
+    {
+      "id": "bociana.idle.03",
+      "frames": 53,
+      "uniqueFrames": 53,
+      "minimumPaddingPx": 25,
+      "durationMs": 2200,
+      "status": "PASS"
+    },
+    {
+      "id": "bociana.welcome.01",
+      "frames": 27,
+      "uniqueFrames": 27,
+      "minimumPaddingPx": 25,
+      "durationMs": 1100,
+      "status": "PASS"
+    },
+    {
+      "id": "bociana.encourage.01",
+      "frames": 34,
+      "uniqueFrames": 34,
+      "minimumPaddingPx": 25,
+      "durationMs": 1400,
+      "status": "PASS"
+    }
+  ],
+  "nativeAcceptance": "BLOCKED: requires app integration and physical iPhone validation",
+  "visualAcceptance": "separate human/model inspection required"
+}

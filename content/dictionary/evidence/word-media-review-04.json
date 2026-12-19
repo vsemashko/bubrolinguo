@@ -1,0 +1,476 @@
+{
+  "reviewId": "word-media-review-04",
+  "reviewer": "independent Codex child word_media_evaluator",
+  "reviewedAtUtc": "2026-09-12T18:12:31.678382+00:00",
+  "scope": "Ten batchC/D actual originals and ten actual160px thumbnails; visual-only bounded review",
+  "evaluationClass": "PRIVATE_EVALUATION_CANDIDATES",
+  "threshold": 90,
+  "styleAnchors": [
+    {
+      "path": "content/dictionary/media/illustrations/woda-v1.png",
+      "sha256": "f8fd0d85dd5b295fcc3e9ec5af92229f3bd5b1f81891f1ead98594a9c2afd285",
+      "bytes": 1097655,
+      "dimensions": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "path": "content/dictionary/media/illustrations/dom-v1.png",
+      "sha256": "9ddd9e946b75d9f331336547800d0bb1050e7105ccbbae64914a2be66194d34d",
+      "bytes": 1418651,
+      "dimensions": [
+        1254,
+        1254
+      ]
+    }
+  ],
+  "referenceLimit": "Compared against previously directly viewed independent local style anchors. This is no claim of fidelity to an external artist/mascot or of legal originality.",
+  "candidateArtifacts": [
+    {
+      "path": "content/dictionary/evidence/art-batch-c-generation.json",
+      "sha256": "4c5b72d75bb6658020f9e7fd4ba3eee7fb112dcb0039fda0cbefeea2e7301dd8",
+      "bytes": 9082
+    },
+    {
+      "path": "content/dictionary/source/illustration-jobs/batch-c.json",
+      "sha256": "e6ce7f931065aede891ad009ad62e87b6a891d6132ca889ee171ce9575fe4fbc",
+      "bytes": 1857
+    },
+    {
+      "path": "content/dictionary/evidence/art-batch-d-generation.json",
+      "sha256": "62fd8d9352f0a4df1f2fd75e9f136a4e711a6a611c99cbb2fd684883640599cb",
+      "bytes": 9799
+    },
+    {
+      "path": "content/dictionary/source/illustration-jobs/batch-d.json",
+      "sha256": "398d034ead925b415cc814c39443410d9ea814d74b0bd171ea79577278dfb2d3",
+      "bytes": 1872
+    }
+  ],
+  "summary": {
+    "originalsViewed": 10,
+    "thumbnailsViewed": 10,
+    "passCount": 10,
+    "failCount": 0,
+    "scoreRange": [
+      90,
+      95
+    ]
+  },
+  "illustrations": [
+    {
+      "lemma": "jabłko",
+      "selectionNumber": 239,
+      "sense": "apple",
+      "status": "PASS",
+      "original": {
+        "path": "content/dictionary/media/illustrations/batch-c/jablko.png",
+        "sha256": "74147f1ccfa8023d6dcd68025f318f99951dc6cb73311614f920ef09048127be",
+        "bytes": 1608989,
+        "dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "thumbnail": {
+        "path": "content/dictionary/media/illustrations/batch-c/qa/jablko.png",
+        "sha256": "d03bec31b5e68ed2e94579a11e692ef6edbfd1af51b819cbb224f5b302862934",
+        "bytes": 32999,
+        "dimensions": [
+          160,
+          160
+        ]
+      },
+      "producerMetadataMatchesActual": true,
+      "originalActuallyViewed": true,
+      "thumbnailActuallyViewed": true,
+      "visualVerdict": {
+        "score": 95,
+        "verdict": "pass",
+        "category_match": true,
+        "differences": [],
+        "suggestions": [],
+        "reasoning": "Whole red-green apple with stem and leaf plus a cut half with seeds unmistakably shows apple at160px. Warm shading, cream background and simple composition fit the independent anchors."
+      },
+      "defectsAndStructure": "No blocking fruit-shape artifact; cut core and seeds are simplified rather than a botanical diagram.",
+      "repairBrief": "No required repair.",
+      "noTextMascotBranding": "PASS: no visible readable text, logo, mascot or anthropomorphic object observed."
+    },
+    {
+      "lemma": "samochód",
+      "selectionNumber": 263,
+      "sense": "car",
+      "status": "PASS",
+      "original": {
+        "path": "content/dictionary/media/illustrations/batch-c/samochod.png",
+        "sha256": "a89ae82e7ddb333656aff2fd8971441315f3c8496cc43a6fde44d09e06b32f24",
+        "bytes": 1726477,
+        "dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "thumbnail": {
+        "path": "content/dictionary/media/illustrations/batch-c/qa/samochod.png",
+        "sha256": "07f6355a52aa2f2a3a0a2d8c1437d3e3b8e93c0ffa2ac7bc30da2be926576707",
+        "bytes": 41346,
+        "dimensions": [
+          160,
+          160
+        ]
+      },
+      "producerMetadataMatchesActual": true,
+      "originalActuallyViewed": true,
+      "thumbnailActuallyViewed": true,
+      "visualVerdict": {
+        "score": 93,
+        "verdict": "pass",
+        "category_match": true,
+        "differences": [
+          "Far-side wheels are hidden by the vehicle body in three-quarter perspective; four wheels are not individually visible."
+        ],
+        "suggestions": [
+          "No required repair; only change viewing angle if literal visibility of all four wheels becomes a separate acceptance requirement."
+        ],
+        "reasoning": "Cabin, windows, doors, headlights and two near wheels clearly identify a compact car at160px; the house is secondary. Wheel occlusion is plausible and does not make the car malformed or change the intended sense."
+      },
+      "defectsAndStructure": "No extra wheels, disconnected body parts or visible branding; blank plate.",
+      "repairBrief": "No required repair; only change viewing angle if literal visibility of all four wheels becomes a separate acceptance requirement.",
+      "noTextMascotBranding": "PASS: no visible readable text, logo, mascot or anthropomorphic object observed."
+    },
+    {
+      "lemma": "książka",
+      "selectionNumber": 292,
+      "sense": "book",
+      "status": "PASS",
+      "original": {
+        "path": "content/dictionary/media/illustrations/batch-c/ksiazka.png",
+        "sha256": "00b0da279749c05c56e8cf2dc252708354956130712eb2c66f8295eef050cf33",
+        "bytes": 1367823,
+        "dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "thumbnail": {
+        "path": "content/dictionary/media/illustrations/batch-c/qa/ksiazka.png",
+        "sha256": "d271c8b38f281ada85a3ebf955e31d6f9a76105a229350f4aa6a89cb904e65cf",
+        "bytes": 27402,
+        "dimensions": [
+          160,
+          160
+        ]
+      },
+      "producerMetadataMatchesActual": true,
+      "originalActuallyViewed": true,
+      "thumbnailActuallyViewed": true,
+      "visualVerdict": {
+        "score": 95,
+        "verdict": "pass",
+        "category_match": true,
+        "differences": [],
+        "suggestions": [],
+        "reasoning": "Open spread, thick page block, teal covers, binding and ribbon bookmark identify a physical book clearly at160px. Blank pages satisfy the no-text brief and do not prevent the intended book meaning."
+      },
+      "defectsAndStructure": "Coherent page/cover perspective; no false lettering or major binding artifact.",
+      "repairBrief": "No required repair.",
+      "noTextMascotBranding": "PASS: no visible readable text, logo, mascot or anthropomorphic object observed."
+    },
+    {
+      "lemma": "telefon",
+      "selectionNumber": 302,
+      "sense": "phone",
+      "status": "PASS",
+      "original": {
+        "path": "content/dictionary/media/illustrations/batch-c/telefon.png",
+        "sha256": "4ab3d5d462fac03262ffe535eb980384951f297b04934c30f76bc6ba3f288b93",
+        "bytes": 1525169,
+        "dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "thumbnail": {
+        "path": "content/dictionary/media/illustrations/batch-c/qa/telefon.png",
+        "sha256": "926a4a0a8c0e88d367bd01605dbdb584fdaa2414790ddad48d602c029fe1322c",
+        "bytes": 35652,
+        "dimensions": [
+          160,
+          160
+        ]
+      },
+      "producerMetadataMatchesActual": true,
+      "originalActuallyViewed": true,
+      "thumbnailActuallyViewed": true,
+      "visualVerdict": {
+        "score": 90,
+        "verdict": "pass",
+        "category_match": true,
+        "differences": [
+          "Tilted upright phone has no visible prop or support.",
+          "Kitchen decor is busier than the isolated-object anchors."
+        ],
+        "suggestions": [
+          "Optional refinement: add a small plain stand, lean the phone against an object, or place it flat while keeping the screen silhouette dominant."
+        ],
+        "reasoning": "Large rounded rectangular screen, speaker slit and side buttons make the smartphone dominant and readable at160px. The unsupported pose is a minor scene-plausibility issue rather than a wrong sense or unreadable subject."
+      },
+      "defectsAndStructure": "No malformed frame, visible interface text, brand mark or mascot; support is visually unexplained.",
+      "repairBrief": "Optional refinement: add a small plain stand, lean the phone against an object, or place it flat while keeping the screen silhouette dominant.",
+      "noTextMascotBranding": "PASS: no visible readable text, logo, mascot or anthropomorphic object observed."
+    },
+    {
+      "lemma": "stół",
+      "selectionNumber": 204,
+      "sense": "table",
+      "status": "PASS",
+      "original": {
+        "path": "content/dictionary/media/illustrations/batch-c/stol.png",
+        "sha256": "ae58457b951426533fbf3337ba2e054dfeb854a384218d30de661c62f1609286",
+        "bytes": 1276158,
+        "dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "thumbnail": {
+        "path": "content/dictionary/media/illustrations/batch-c/qa/stol.png",
+        "sha256": "0d078654af61fe68e8c140d468c82501ea3d632e21e7a3f789aab1977c2f9005",
+        "bytes": 23960,
+        "dimensions": [
+          160,
+          160
+        ]
+      },
+      "producerMetadataMatchesActual": true,
+      "originalActuallyViewed": true,
+      "thumbnailActuallyViewed": true,
+      "visualVerdict": {
+        "score": 95,
+        "verdict": "pass",
+        "category_match": true,
+        "differences": [],
+        "suggestions": [],
+        "reasoning": "Plain rectangular tabletop, four distinguishable legs and one plate unmistakably depict a dining table at160px. Sparse composition and warm painted wood align with the house anchor."
+      },
+      "defectsAndStructure": "Four legs visible with coherent table structure; no extra furniture or duplicated plate.",
+      "repairBrief": "No required repair.",
+      "noTextMascotBranding": "PASS: no visible readable text, logo, mascot or anthropomorphic object observed."
+    },
+    {
+      "lemma": "krzesło",
+      "selectionNumber": 205,
+      "sense": "chair",
+      "status": "PASS",
+      "original": {
+        "path": "content/dictionary/media/illustrations/batch-d/krzeslo-v1.png",
+        "sha256": "1cdac949fbe7f3dbffc603ab0cb8642ad35cbc7260daa0e7e5d89b86c6c4f9a8",
+        "bytes": 1416297,
+        "dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "thumbnail": {
+        "path": "content/dictionary/media/illustrations/batch-d/krzeslo-v1-160.png",
+        "sha256": "f1474e8a232e97fb9eef2e4ce7007c5024a4da74fe64ed3e07f3d1ec26e6221e",
+        "bytes": 25381,
+        "dimensions": [
+          160,
+          160
+        ]
+      },
+      "producerMetadataMatchesActual": true,
+      "originalActuallyViewed": true,
+      "thumbnailActuallyViewed": true,
+      "visualVerdict": {
+        "score": 95,
+        "verdict": "pass",
+        "category_match": true,
+        "differences": [],
+        "suggestions": [],
+        "reasoning": "Backrest, seat cushion and four legs clearly identify a chair at160px. Sage upholstery, warm wood, cream background and soft shadow fit the shared illustration family."
+      },
+      "defectsAndStructure": "No missing/disconnected support; four legs remain separately visible.",
+      "repairBrief": "No required repair.",
+      "noTextMascotBranding": "PASS: no visible readable text, logo, mascot or anthropomorphic object observed."
+    },
+    {
+      "lemma": "łóżko",
+      "selectionNumber": 206,
+      "sense": "bed",
+      "status": "PASS",
+      "original": {
+        "path": "content/dictionary/media/illustrations/batch-d/lozko-v1.png",
+        "sha256": "5ced2f5e241f9894d247b9a01dc69ce773865ca7f9c00d5ce3180e9996a50b01",
+        "bytes": 1572790,
+        "dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "thumbnail": {
+        "path": "content/dictionary/media/illustrations/batch-d/lozko-v1-160.png",
+        "sha256": "de5246aeab82cdf4c266c9d03af5940f7bdb96a497de37c8f1cacde9065ea685",
+        "bytes": 29933,
+        "dimensions": [
+          160,
+          160
+        ]
+      },
+      "producerMetadataMatchesActual": true,
+      "originalActuallyViewed": true,
+      "thumbnailActuallyViewed": true,
+      "visualVerdict": {
+        "score": 94,
+        "verdict": "pass",
+        "category_match": true,
+        "differences": [],
+        "suggestions": [],
+        "reasoning": "Bedframe, headboard, pillow and blanket dominate at160px; the small sleeping cat remains secondary. The scene clearly communicates bed rather than cat, with compatible warm wood and sage colors."
+      },
+      "defectsAndStructure": "Frame and bedding are coherent; natural curled cat has no major visible anatomical defect.",
+      "repairBrief": "No required repair.",
+      "noTextMascotBranding": "PASS: no visible readable text, logo, mascot or anthropomorphic object observed."
+    },
+    {
+      "lemma": "okno",
+      "selectionNumber": 201,
+      "sense": "window",
+      "status": "PASS",
+      "original": {
+        "path": "content/dictionary/media/illustrations/batch-d/okno-v1.png",
+        "sha256": "47db2a5701c4487cea56317a8d09b7014546b2f6b64b415a38b4dc31b87cefc9",
+        "bytes": 1903090,
+        "dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "thumbnail": {
+        "path": "content/dictionary/media/illustrations/batch-d/okno-v1-160.png",
+        "sha256": "f60a38062cf55a59cdde26bce974b37831cece3ebe8f86cb936351fda8391ab4",
+        "bytes": 37001,
+        "dimensions": [
+          160,
+          160
+        ]
+      },
+      "producerMetadataMatchesActual": true,
+      "originalActuallyViewed": true,
+      "thumbnailActuallyViewed": true,
+      "visualVerdict": {
+        "score": 94,
+        "verdict": "pass",
+        "category_match": true,
+        "differences": [
+          "Curtain and outdoor foliage make the composition fuller than an isolated object."
+        ],
+        "suggestions": [
+          "No required repair; optional reduction of outdoor detail for a sparser future variant."
+        ],
+        "reasoning": "Open casement, handle, glazed panes and sill make the subject unmistakably a window at160px. Curtain and greenery provide context without obscuring the defining structure."
+      },
+      "defectsAndStructure": "Frame, hinge side and free handle side are coherent; no doorway confusion or blocking artifact.",
+      "repairBrief": "No required repair; optional reduction of outdoor detail for a sparser future variant.",
+      "noTextMascotBranding": "PASS: no visible readable text, logo, mascot or anthropomorphic object observed."
+    },
+    {
+      "lemma": "drzwi",
+      "selectionNumber": 200,
+      "sense": "door",
+      "status": "PASS",
+      "original": {
+        "path": "content/dictionary/media/illustrations/batch-d/drzwi-v1.png",
+        "sha256": "5d60a1e7083c6f4f44b6b35eccd30e60ed309fc1c0d255ac68e1114309421cc4",
+        "bytes": 1451770,
+        "dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "thumbnail": {
+        "path": "content/dictionary/media/illustrations/batch-d/drzwi-v1-160.png",
+        "sha256": "f9ac6004ce4eef9e068fd1a7f5e746bb1c91c8b134e3f075082ce209adfc00a4",
+        "bytes": 24330,
+        "dimensions": [
+          160,
+          160
+        ]
+      },
+      "producerMetadataMatchesActual": true,
+      "originalActuallyViewed": true,
+      "thumbnailActuallyViewed": true,
+      "visualVerdict": {
+        "score": 95,
+        "verdict": "pass",
+        "category_match": true,
+        "differences": [],
+        "suggestions": [],
+        "reasoning": "Full framed teal door, partial opening and contrasting handle clearly show a door at160px. Shape, palette and shading are particularly consistent with the house anchor."
+      },
+      "defectsAndStructure": "Hinges lie on one side and handle on the opposite free edge; no blocking structural defect.",
+      "repairBrief": "No required repair.",
+      "noTextMascotBranding": "PASS: no visible readable text, logo, mascot or anthropomorphic object observed."
+    },
+    {
+      "lemma": "rower",
+      "selectionNumber": 268,
+      "sense": "bicycle",
+      "status": "PASS",
+      "original": {
+        "path": "content/dictionary/media/illustrations/batch-d/rower-v1.png",
+        "sha256": "de8982ef7f53e9b5cf464d4566386e3938a9ec5d77fbc7b6368162a34fe0c96d",
+        "bytes": 1457537,
+        "dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "thumbnail": {
+        "path": "content/dictionary/media/illustrations/batch-d/rower-v1-160.png",
+        "sha256": "94356bbf0d439f664755092e161672bc4c79c2634c6d7265da68824d050dcb11",
+        "bytes": 32987,
+        "dimensions": [
+          160,
+          160
+        ]
+      },
+      "producerMetadataMatchesActual": true,
+      "originalActuallyViewed": true,
+      "thumbnailActuallyViewed": true,
+      "visualVerdict": {
+        "score": 93,
+        "verdict": "pass",
+        "category_match": true,
+        "differences": [
+          "Fine spokes, chain links and controls simplify at160px."
+        ],
+        "suggestions": [
+          "No required semantic repair; keep mechanical details subordinate to the clear bicycle silhouette."
+        ],
+        "reasoning": "Two equal wheels, diamond frame, saddle, handlebar, crank and chain make the bicycle instantly recognizable at160px. Clean profile and teal/brown palette fit the anchor family."
+      },
+      "defectsAndStructure": "Wheel hubs, fork, frame, crank and chain form a coherent basic bicycle; small brake-control detail is schematic, not an engineering diagram.",
+      "repairBrief": "No required semantic repair; keep mechanical details subordinate to the clear bicycle silhouette.",
+      "noTextMascotBranding": "PASS: no visible readable text, logo, mascot or anthropomorphic object observed."
+    }
+  ],
+  "requiredRepairs": [],
+  "optionalRefinements": [
+    "Phone: make the support/placement physically explicit.",
+    "Car: use another angle only if separately requiring all four wheels to be visible.",
+    "Reduce nonessential background or mechanical detail in future variants where useful."
+  ],
+  "audioVerification": {
+    "status": "NOT_REPEATED_AS_REQUESTED",
+    "priorEvidence": "content/dictionary/evidence/word-media-review-03.json",
+    "scope": "Parent reports audio unchanged; this visual-only review does not rerun or expand prior500-file evidence. Pronunciation remains pending actual listening and distribution rights unresolved."
+  },
+  "limits": [
+    "Only assigned word-media-review-04.json written; no source/product edits.",
+    "No subagents, generation, installations, API/quota calls or publication.",
+    "Visual PASS is bounded private-candidate semantic/style acceptance, not full catalogue or distribution approval."
+  ]
+}
