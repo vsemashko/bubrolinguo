@@ -1,0 +1,12 @@
+{
+  "score": 75,
+  "verdict": "revise",
+  "category_match": true,
+  "differences": [
+    "Tail translation replaced its base position and detached it"
+  ],
+  "suggestions": [
+    "Animate tail relative to its original pivot"
+  ],
+  "reasoning": "Original face remains; tail needs anchoring before motion review."
+}

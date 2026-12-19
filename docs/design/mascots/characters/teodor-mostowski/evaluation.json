@@ -1,0 +1,8 @@
+{
+  "evaluator":"bounded_evaluator (native Codex, inherited current model)",
+  "status":"BLOCKED",
+  "findings":["PASS: avatar identity, eyelids, eye shape and gaze preserved; grey-blue irises visible.","PASS: full-body anatomy has two arms, two legs and one broad flattened tail; clothing matches brief.","FAIL: both full-body PNGs have color_type=2, no alpha and no tRNS; checkerboard baked in.","BLOCKED: no layers, rig, real playback or proven export delivered.","BLOCKED: no iPhone acceptance."],
+  "avatar_visual_verdict":{"score":95,"verdict":"pass","category_match":true,"differences":["Brown irises replaced with grey-blue as requested.","Minor regenerated texture differences, no visible change to eye anatomy."],"suggestions":["Use avatar-v03.png as rig face reference."],"reasoning":"Colour correction retains identity and characteristic gaze."},
+  "body_visual_verdict":{"score":82,"verdict":"revise","category_match":true,"differences":["Both PNGs are opaque although backdrop imitates transparency.","Single flattened raster with no articulation."],"suggestions":["Preserve anatomy and identity.","Prepare real RGBA layers with hidden joint surfaces.","Verify one played articulated clip and export before bulk work."],"reasoning":"Visual direction is suitable but current images are not animation-ready sources."},
+  "next_step":"Prove one transparent cutout on white and dark backgrounds, then complete joint layers and one articulated correct.01 clip + static fallback. Only then produce remaining 13 variants."
+}

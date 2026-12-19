@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "all14Completed": true,
+  "pixelStatesInClipOrder": [
+    10,
+    10,
+    10,
+    11,
+    12,
+    11,
+    16,
+    16,
+    14,
+    20,
+    22,
+    21,
+    10,
+    13
+  ],
+  "errors": [],
+  "reducedMotion": {
+    "selection": "correct-02",
+    "staticSource": "static/correct-02.svg",
+    "running": false
+  },
+  "avatarReviewSizes": [
+    40,
+    64
+  ],
+  "method": "Actual canvas image signatures sampled every120ms; full-run completion awaited via CUA"
+}

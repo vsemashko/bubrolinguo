@@ -1,0 +1,11 @@
+{
+  "status": "PASS-local-structure",
+  "flightMs": 550,
+  "hipCompressionBeforeTakeoff": 23,
+  "hipCompressionAfterContact": 20,
+  "fixedContactFeet": true,
+  "globalScale": 1,
+  "faceGeometry": "accepted outlines unchanged",
+  "nativeDevice": "not tested",
+  "review": "pending"
+}

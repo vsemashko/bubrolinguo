@@ -1,0 +1,20 @@
+[
+  {
+    "event": "correct",
+    "sampledNativeFrames": 37,
+    "fps": 30,
+    "reviewOnly": "looping GIF with700ms terminal hold; native Rive remains one-shot"
+  },
+  {
+    "event": "try_again",
+    "sampledNativeFrames": 40,
+    "fps": 30,
+    "reviewOnly": "looping GIF with700ms terminal hold; native Rive remains one-shot"
+  },
+  {
+    "event": "lesson_complete",
+    "sampledNativeFrames": 61,
+    "fps": 30,
+    "reviewOnly": "looping GIF with700ms terminal hold; native Rive remains one-shot"
+  }
+]

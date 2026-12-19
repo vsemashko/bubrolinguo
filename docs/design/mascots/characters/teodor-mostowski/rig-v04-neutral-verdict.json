@@ -1,0 +1,12 @@
+{
+  "score": 90,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "Minor edge fringes require dark/light stage inspection."
+  ],
+  "suggestions": [
+    "Inspect animated extremes before expanding movement."
+  ],
+  "reasoning": "Neutral assembly preserves source face and silhouette, has actual transparent background and coherent clothing joins."
+}

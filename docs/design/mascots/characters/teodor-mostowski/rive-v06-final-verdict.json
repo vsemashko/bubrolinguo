@@ -1,0 +1,10 @@
+{
+  "score": 93,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "Subtle polish of the accepted vector design, not a wholesale redesign."
+  ],
+  "suggestions": [],
+  "reasoning": "All14native clips play with distinct pixel changes; native/SVG pose comparisons and the specific closed-eye crop pass. Accepted eye outlines remain unchanged; small avatar stays readable. Final user artistic approval remains pending."
+}

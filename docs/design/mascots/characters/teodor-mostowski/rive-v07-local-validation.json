@@ -1,0 +1,39 @@
+{
+  "status": "PASS-local-geometry",
+  "checks": [
+    {
+      "event": "correct",
+      "nativeFrames": 73,
+      "halfFrameSamples": 145,
+      "maxAttachmentErrorPx": 0.09679890794547863,
+      "holdMs": 252,
+      "pawShape": "rigid",
+      "neutralReturn": "PASS"
+    },
+    {
+      "event": "try_again",
+      "nativeFrames": 79,
+      "halfFrameSamples": 157,
+      "maxAttachmentErrorPx": 0.25101441006862574,
+      "holdMs": 325,
+      "pawShape": "rigid",
+      "neutralReturn": "PASS"
+    },
+    {
+      "event": "lesson_complete",
+      "nativeFrames": 121,
+      "halfFrameSamples": 241,
+      "maxAttachmentErrorPx": 0.1290242223118286,
+      "holdMs": 460,
+      "pawShape": "rigid",
+      "neutralReturn": "PASS"
+    }
+  ],
+  "build": "PASS",
+  "inspect": "PASS",
+  "nativeFrameStrips": 24,
+  "browserNormalSlowScrub": "PASS: normal3clips,35%slow,frame stepping,reduced motion",
+  "independentRevisionReview": "PASS92/100 after celebration transition correction",
+  "artisticAcceptance": "not claimed",
+  "iphone": "not tested"
+}

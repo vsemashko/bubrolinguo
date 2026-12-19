@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "staticTimeMs": 756,
+  "nativeAdvanceFrames": 45,
+  "report": [
+    {
+      "source": "svg-fallback",
+      "brightEyePixels": 0
+    },
+    {
+      "source": "native",
+      "brightEyePixels": 0
+    }
+  ]
+}

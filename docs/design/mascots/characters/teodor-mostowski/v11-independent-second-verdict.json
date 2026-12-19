@@ -1,0 +1,12 @@
+{
+  "score": 87,
+  "verdict": "revise",
+  "category_match": true,
+  "differences": [
+    "Old fist and new palm crossfade produces double outlines at028,074,086"
+  ],
+  "suggestions": [
+    "Morph a single contour without layered outer strokes"
+  ],
+  "reasoning": "Open gesture and tapered sleeve accepted; eliminate hand ghosting."
+}

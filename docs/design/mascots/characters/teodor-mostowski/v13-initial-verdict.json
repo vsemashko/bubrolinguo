@@ -1,0 +1,16 @@
+{
+  "score": 70,
+  "verdict": "revise",
+  "category_match": true,
+  "differences": [
+    "Shoulder caps drawn over the shirt",
+    "Two incompatible elbow contours",
+    "Pant capsule ends enter boots obliquely"
+  ],
+  "suggestions": [
+    "Bury shoulder roots beneath clothing",
+    "Use one sleeve construction with compact bends",
+    "Align tailored cuffs with boot openings"
+  ],
+  "reasoning": "User and independent reviewer agree that mathematically joined parts still look disconnected."
+}

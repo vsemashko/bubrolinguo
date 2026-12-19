@@ -1,0 +1,16 @@
+{
+  "version": "0.4.0",
+  "checkedAt": "2026-09-12T18:46:24.284888+00:00",
+  "export": "PASS:14 clips,432 RGBA frames,minimum22px stage padding",
+  "motionLogic": "PASS including20s rest after completion/cancellation",
+  "browser": "PASS real playback, latest-event interruption, duplicate suppression, reduced motion static, offscreen cancellation,160/240px review and white/dark backgrounds",
+  "browserErrors": [],
+  "iphoneAcceptance": "BLOCKED: device integration not performed",
+  "independentEvaluation": "PASS export/articulation; two findings corrected locally and regression-checked",
+  "finalLocalVisualScore": 92,
+  "ollamaUsedPercent": 5.45,
+  "codexUsedPercentBeforeFinal": 45,
+  "localExtractionAuthorization": "User explicitly agreed in task",
+  "newDependencies": [],
+  "finalCodexUsedPercent": 47
+}

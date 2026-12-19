@@ -1,0 +1,12 @@
+{
+  "score": 86,
+  "verdict": "revise",
+  "category_match": true,
+  "differences": [
+    "Hip patch lower outline crosses emerging trouser contours"
+  ],
+  "suggestions": [
+    "Remove the hidden seat outline inside the continuous trouser fill"
+  ],
+  "reasoning": "Shoulders, sleeves and cuffs are improved; the remaining crossing lines are internal paint boundaries."
+}

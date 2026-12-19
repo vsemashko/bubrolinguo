@@ -1,0 +1,1 @@
+{"score":84,"verdict":"revise","category_match":true,"differences":["Ground shadow reaches lower and left canvas boundary, exposing rectangular crop"],"suggestions":["Raise lighting and reduce rim intensity to contain physical shadow"],"reasoning":"Comparison loads and plays, but the shadow must fit the transparent frame.","next_actions":["Revise lighting before final render"]}

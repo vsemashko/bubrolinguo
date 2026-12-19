@@ -1,0 +1,21 @@
+{
+  "status": "reviewed and privately hosted",
+  "performances": 3,
+  "independentCycle": [
+    {"pass":1,"result":"rejected v0.6 approach; requested distinct acting and stable joints"},
+    {"pass":2,"score":87,"result":"success/try_again passed; celebration transitions required correction"},
+    {"pass":3,"score":92,"result":"all3passed after outward-first, staggered arm paths"}
+  ],
+  "browserChecks": {"normalPixelStates":[13,13,21],"slowCelebrationPixelStates":56,"frameStep":true,"reducedMotionStatic":"static/try_again.svg"},
+  "site": {
+    "project_id":"appgprj_6aa648c275bc819194a5b0a701b73ae3",
+    "version_id":"appgprj_6aa648c275bc819194a5b0a701b73ae3~appgver_ff64a4c91abc8191b49babb32682e9b8",
+    "deployment_id":"appgdep_6aa64aa616708191a4af588859a509cc",
+    "status":"succeeded",
+    "access":"owner-private",
+    "url":"https://teodor-three-reactions.vsemashko.chatgpt.site",
+    "sourceCommit":"3c0320b1f9b93e074bb4b63344bb9ff3f73a25c3"
+  },
+  "iphoneAcceptance":"not tested",
+  "userArtisticApproval":"not assumed"
+}

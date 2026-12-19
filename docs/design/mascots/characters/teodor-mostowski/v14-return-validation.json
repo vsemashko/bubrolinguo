@@ -1,0 +1,22 @@
+{
+  "Left": {
+    "minForearmLength": 61.88029286465518,
+    "maxElbowStepPx": 2.697472070805187,
+    "bendChangesOnlyThroughStraightArm": [
+      [
+        75,
+        76
+      ]
+    ]
+  },
+  "Right": {
+    "minForearmLength": 31.64533571334185,
+    "maxElbowStepPx": 1.5360438418873974,
+    "bendChangesOnlyThroughStraightArm": [
+      [
+        75,
+        76
+      ]
+    ]
+  }
+}

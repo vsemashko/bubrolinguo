@@ -1,0 +1,69 @@
+{
+  "status": "PASS",
+  "clips": 14,
+  "tracks": [
+    {
+      "id": "teodor-mostowski.correct.01",
+      "tracks": 55
+    },
+    {
+      "id": "teodor-mostowski.correct.02",
+      "tracks": 133
+    },
+    {
+      "id": "teodor-mostowski.correct.03",
+      "tracks": 223
+    },
+    {
+      "id": "teodor-mostowski.try_again.01",
+      "tracks": 134
+    },
+    {
+      "id": "teodor-mostowski.try_again.02",
+      "tracks": 121
+    },
+    {
+      "id": "teodor-mostowski.try_again.03",
+      "tracks": 222
+    },
+    {
+      "id": "teodor-mostowski.lesson_complete.01",
+      "tracks": 223
+    },
+    {
+      "id": "teodor-mostowski.lesson_complete.02",
+      "tracks": 145
+    },
+    {
+      "id": "teodor-mostowski.lesson_complete.03",
+      "tracks": 222
+    },
+    {
+      "id": "teodor-mostowski.idle.01",
+      "tracks": 39
+    },
+    {
+      "id": "teodor-mostowski.idle.02",
+      "tracks": 9
+    },
+    {
+      "id": "teodor-mostowski.idle.03",
+      "tracks": 126
+    },
+    {
+      "id": "teodor-mostowski.welcome.01",
+      "tracks": 132
+    },
+    {
+      "id": "teodor-mostowski.encourage.01",
+      "tracks": 222
+    }
+  ],
+  "sourceReferences": "all valid",
+  "firstLastKeys": "all return to neutral",
+  "durationRanges": "PASS",
+  "pureSvg": "PASS",
+  "nativeSvgMatch": "PASS",
+  "binaryBytes": 301697,
+  "manifestFiles": 42
+}
