@@ -1,0 +1,16 @@
+{
+  "candidateStatus": "PASS",
+  "visualScore": 92,
+  "variants": 14,
+  "frames": 440,
+  "durationMs": 22000,
+  "manifestSha256": "7a9dc5cf77528a5b9b2e3555b7605b23c948baa2bc1b718088a266569e354dac",
+  "sealedFiles": 53,
+  "sealedBytes": 26887445,
+  "checksumsSha256": "5cb9941e780fe342093257b0bfcea868776ea1da4719d28c5a5709762dcb8d90",
+  "nativeAcceptance": "BLOCKED",
+  "appIntegration": "BLOCKED",
+  "rootChecks": "BLOCKED",
+  "finalUserArtApproval": "PENDING",
+  "localPreview": "http://127.0.0.1:8764/preview.html"
+}

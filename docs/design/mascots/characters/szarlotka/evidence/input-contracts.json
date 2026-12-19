@@ -1,0 +1,21 @@
+{
+  "readAt": "2026-09-12T18:31:00.481666+00:00",
+  "inputs": [
+    {
+      "path": "/Users/vsemashko/.codex/worktrees/5931/bubrolinguo/docs/design/mascots/character-production-contract-v02.md",
+      "sha256": "08f4841d03fb41e88b1a7bf699105c6bcb42378378f7f8d846ed0f8d004b7082"
+    },
+    {
+      "path": "/Users/vsemashko/.codex/worktrees/5931/bubrolinguo/docs/design/mascots/character-briefs-v02.json",
+      "sha256": "95ff78944fd7c5e163e3c0a06e3fbd5b2c94153925207d92806f050a5593052e"
+    },
+    {
+      "path": "/Users/vsemashko/.codex/worktrees/7550/bubrolinguo/packages/content-contracts/CONTRACTS-v0.md",
+      "sha256": "80ebe412ff6a1b4338016b940aed64ba989495e20a09a7b83c8b95c2e0492d3a"
+    },
+    {
+      "path": "/Users/vsemashko/.codex/worktrees/7550/bubrolinguo/packages/content-contracts/src/index.ts",
+      "sha256": "2339d62d5c26612616a26973fc254e188b4c76bdbed980ea418a348b7f68bfde"
+    }
+  ]
+}
