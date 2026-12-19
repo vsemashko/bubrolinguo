@@ -21,7 +21,14 @@
     "smoke": "node scripts/local-smoke.mjs",
     "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md}\"",
     "clean": "turbo run clean && rm -rf node_modules",
-    "prepare": "husky install"
+    "prepare": "husky install",
+    "learner:web": "npm run web --workspace @bubrolinguo/learner",
+    "learner:check": "npm run typecheck --workspace @bubrolinguo/learner && npm run test --workspace @bubrolinguo/learning-domain",
+    "learner:export": "npm run export:web --workspace @bubrolinguo/learner",
+    "learner:backend": "bash supabase/scripts/local.sh start",
+    "learner:bootstrap": "bash apps/learner/scripts/bootstrap.sh",
+    "design:export": "npm run export:web --workspace @bubrolinguo/design-system-preview",
+    "design:preview": "npm run design:export && python3 -m http.server 8094 --bind 127.0.0.1 --directory apps/design-system-preview/dist"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.4",
@@ -32,7 +39,8 @@
     "react": "19.2.5",
     "react-dom": "19.2.5",
     "turbo": "^2.9.6",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "supabase": "2.117.0"
   },
   "engines": {
     "node": ">=24.0.0 <25.0.0",
@@ -52,6 +60,8 @@
   "license": "PROPRIETARY",
   "overrides": {
     "react": "19.2.5",
-    "react-dom": "19.2.5"
-  }
+    "react-dom": "19.2.5",
+    "expo": "55.0.31"
+  },
+  "packageManager": "npm@11.6.0"
 }

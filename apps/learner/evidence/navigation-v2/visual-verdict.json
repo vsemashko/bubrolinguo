@@ -1,0 +1,15 @@
+{
+  "score": 93,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": [
+    "Adopts unit-banner hierarchy, staggered raised lesson nodes and icon-led bottom tabs from the reference pattern",
+    "Retains original green branding, three working destinations and honest sample/locked states",
+    "Focused lesson screen uses fixed close/progress controls and preserves submitted answers when returning to the path"
+  ],
+  "suggestions": [],
+  "reasoning": "Current CUA web and iPhone Simulator captures show coherent navigation and readable English/Russian labels. This is an intentional adaptation of navigation patterns, not a pixel-identical Duolingo clone.",
+  "next_actions": [
+    "Resolve whether Course and Words should keep separate saved sessions"
+  ]
+}

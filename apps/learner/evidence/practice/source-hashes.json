@@ -1,0 +1,37 @@
+{
+  "observedAt": "2026-09-12T19:15:32.381060+00:00",
+  "files": [
+    {
+      "path": "apps/learner/App.tsx",
+      "sha256": "dc5214b008c4d31f2200015f816b6192a2adf16d852869149ae42b13dabdeab3"
+    },
+    {
+      "path": "apps/learner/src/Button.tsx",
+      "sha256": "0afdda135df0d0d00926c526f8e8c308827c4eaacb5bace6d7a9a1fd35f13518"
+    },
+    {
+      "path": "apps/learner/src/PracticeOverview.tsx",
+      "sha256": "98eb927dd6892e58da48bee1531f62902a496ca4279d00e27909c50424d2ea7d"
+    },
+    {
+      "path": "apps/learner/src/session-slots.ts",
+      "sha256": "01fc16d71db05f9bbd5ec034f5176da627f4e39e83369185bb429a97fec0848a"
+    },
+    {
+      "path": "apps/learner/src/storage.ts",
+      "sha256": "876837c3eca047c418e097e0b193f70641c0bf3cb7f79e39fd7e988412e541be"
+    },
+    {
+      "path": "apps/learner/src/storage.web.ts",
+      "sha256": "6731be47aa23b434174fb32cfb4023a55d10b3e2900eb7ee81aa6dadc1cb6cb6"
+    },
+    {
+      "path": "packages/content-contracts/src/index.ts",
+      "sha256": "9891dd9d2d618ec927cea078242562853d4779ca7f6f6cb14b96bf1c7c6da4c9"
+    },
+    {
+      "path": "supabase/migrations/20260912000400_mistake_practice.sql",
+      "sha256": "5c171de0f4dfaef1a34d8d88df1c145cc827b611f68b7b2add918f43f7fa2293"
+    }
+  ]
+}

@@ -1,0 +1,236 @@
+{
+  "branch": "codex/app-skeleton-mvp",
+  "baseRevision": "b28a9f701d8960e7d4ee6f08ff8fe4400904870b",
+  "observedAt": "2026-09-12T17:02:28.729346+00:00",
+  "sourceFingerprint": "032c1bb11c30b29a874ea7bdd8712eabe360e99e7255a11e6658a03bb010f11a",
+  "files": [
+    {
+      "path": ".github/workflows/learner.yml",
+      "sha256": "044b933e508899860d00ad2a9e453e9a7e3a357d19337a93d52c60ba9fcf0fbc"
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "28720e9cde876d0ca7187aa709d286e7b9107806fc1bdcac063ab240f8745a3e"
+    },
+    {
+      "path": "apps/learner/.eslintrc.cjs",
+      "sha256": "42ba2a13f22786cfc1f58ba720af8060d768f0136f9df99e9b4c2badb91a4132"
+    },
+    {
+      "path": "apps/learner/.node-version",
+      "sha256": "082eb58209e903bc7cacc0f43e14cafa58f8bf41e7879b6683517a648ea64875"
+    },
+    {
+      "path": "apps/learner/.tool-versions",
+      "sha256": "bd20b8445759f9ebea0d6dec46ac0f00fc5c54eecb0c169ec3e946b4a5017e27"
+    },
+    {
+      "path": "apps/learner/App.tsx",
+      "sha256": "d48370f01dde74c60f77d2f9c98e274ac0d762ae683a3c24ed24fc734f241433"
+    },
+    {
+      "path": "apps/learner/RUNBOOK.md",
+      "sha256": "ea8632377a008a3f46889da18940cd94fe27b77a2b5609d9e8398b58e5a75412"
+    },
+    {
+      "path": "apps/learner/app.json",
+      "sha256": "7c0d4dbf338613e650e88863a5aa48181da308b82c6f8cea2ad53635f805b884"
+    },
+    {
+      "path": "apps/learner/index.ts",
+      "sha256": "a59c6391b64211f1ae252fac18ecdb074e3bede5c98728faa0659c316765166a"
+    },
+    {
+      "path": "apps/learner/native/Podfile.lock",
+      "sha256": "d52cacae3f2c80c9540f196871e7eabb55850fb7b0193fddd7d9446225ad0382"
+    },
+    {
+      "path": "apps/learner/package.json",
+      "sha256": "e108d7a04b84604aec4707231e81e003307e0d62f18c6c2826c7ca7c77fb33c4"
+    },
+    {
+      "path": "apps/learner/public/media/fixture-tone.wav",
+      "sha256": "8e0996b05ec9105d93e3440e33c12082d756a983cf7333ed26af7610a34f6226"
+    },
+    {
+      "path": "apps/learner/scripts/bootstrap.sh",
+      "sha256": "cc77656dde8fb4f98fab6124bb2abcf02213bff9536547064b8773e50d2ec57c"
+    },
+    {
+      "path": "apps/learner/scripts/build-shell.mjs",
+      "sha256": "1185bba9a77fb52d4dfa7308b8c8806c5c498502adb42a853d24550180341afa"
+    },
+    {
+      "path": "apps/learner/scripts/configure-local.mjs",
+      "sha256": "a5dd0fe53063d2a4de88384528c69dc276ac3937c6e8b3c4a7887107dd894315"
+    },
+    {
+      "path": "apps/learner/scripts/readiness.mjs",
+      "sha256": "34856fdcda31abd2904ffaec008dd908a94b141b34320b0b0967c987911b6e88"
+    },
+    {
+      "path": "apps/learner/scripts/serve.mjs",
+      "sha256": "b2d5b20aaac1d06cd2a776cd221e0f644beacd4d96d38c5a62c0b2de7331a765"
+    },
+    {
+      "path": "apps/learner/src/AudioControl.tsx",
+      "sha256": "0c34fb90ea9d47a2b65c5d5477420145488b516a925b479d2826070bfda90688"
+    },
+    {
+      "path": "apps/learner/src/AudioControl.web.tsx",
+      "sha256": "d2a9097fcc3f75226201b8cafcd93a3e6cdff4f55fe95fba69e174df5f3728d3"
+    },
+    {
+      "path": "apps/learner/src/auth-storage.ts",
+      "sha256": "8bf4ba505a26c68935f8dcdfcc8759474b20fe0f7706575c5eeaa1819115347a"
+    },
+    {
+      "path": "apps/learner/src/auth-storage.web.ts",
+      "sha256": "30b8f196f0fa144aef98b3fe0afaa5a350a87f5d6b31b3c18dafdb7ffd4fee78"
+    },
+    {
+      "path": "apps/learner/src/auth.ts",
+      "sha256": "2a41600403267bb02b49d140244035c142e0f0cc254d21e3d978d1015c02fa26"
+    },
+    {
+      "path": "apps/learner/src/copy.ts",
+      "sha256": "75b40f4a26ed36c8b8a0f148d9df5d4c6c1578a5388dfad0827a21f4effa22ff"
+    },
+    {
+      "path": "apps/learner/src/hash.ts",
+      "sha256": "10bc4b7e7dd7e1ef1e8047c2c7acd3f2f1b18c2cc64d9a699d20b96fbe9574cf"
+    },
+    {
+      "path": "apps/learner/src/media.ts",
+      "sha256": "62c9556a680aeda2e7ae07cff9d642b00f7be2ac3cf03d2bc6a5a132e490b7ce"
+    },
+    {
+      "path": "apps/learner/src/media.web.ts",
+      "sha256": "248e944980eeb0960e89059d247901ff1e803c6d9e2024099ab42248b95a38e6"
+    },
+    {
+      "path": "apps/learner/src/storage.ts",
+      "sha256": "11805e0027a09d5b8f1cf1d97c4197f8dd5898086daeafb030dcb653392de47b"
+    },
+    {
+      "path": "apps/learner/src/storage.web.ts",
+      "sha256": "b0c892fda18bd5705224460c5e5ed6445976c80eb3d0e9a3218769fba3ff1571"
+    },
+    {
+      "path": "apps/learner/tests/contracts.test.ts",
+      "sha256": "6ef3e2fbfb07551031c01a4001e7f80f24a3164dc4e2cda0b9cf77fd20588f37"
+    },
+    {
+      "path": "apps/learner/tests/package.json",
+      "sha256": "1239d4d885dcad42201a27ed9324f8f0f760b78700d8db9ced39a511cffe7eae"
+    },
+    {
+      "path": "apps/learner/tsconfig.json",
+      "sha256": "85bd03e1f254474699b47fc97e0f8d53fff0817d25ce68678432c243724b9a5b"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "e99355b41bbbb2948311db75a2f2062f883d1395450fb585b8a70ceb4654c1cc"
+    },
+    {
+      "path": "package.json",
+      "sha256": "d95871ce91599278c0b4af377a4545675884f426e89cb61ec8243a437c598edd"
+    },
+    {
+      "path": "packages/content-contracts/CONTRACTS-v0.md",
+      "sha256": "80ebe412ff6a1b4338016b940aed64ba989495e20a09a7b83c8b95c2e0492d3a"
+    },
+    {
+      "path": "packages/content-contracts/examples/handshake-v0.json",
+      "sha256": "78dd5dad357c950bece1e33e8d7b458724291358ea3f571d6d4cf070c0e7935f"
+    },
+    {
+      "path": "packages/content-contracts/package.json",
+      "sha256": "fe197c7f84da46e2f752a878e479015f334e83b6ed8bce92a5a3f964804a677c"
+    },
+    {
+      "path": "packages/content-contracts/src/index.ts",
+      "sha256": "2339d62d5c26612616a26973fc254e188b4c76bdbed980ea418a348b7f68bfde"
+    },
+    {
+      "path": "packages/learning-domain/decisions/ADR-001.md",
+      "sha256": "8f3a9f71cc5bafffcbd40a96b14204f460fa1bb2337919db58b955b520452e47"
+    },
+    {
+      "path": "packages/learning-domain/decisions/scheduler-oracles.json",
+      "sha256": "e7e64749b52187e88fc19a9407810858b563830ea185cc0d41121a5f74613063"
+    },
+    {
+      "path": "packages/learning-domain/package.json",
+      "sha256": "96404f8494f59f223893d9fc089f2560066af8a3dba8a0ec5deb7acdb8f12328"
+    },
+    {
+      "path": "packages/learning-domain/src/index.ts",
+      "sha256": "98b1a8fb5ae84a99754285bdad24e4093a2e316c335a615cc2cb0c889f416857"
+    },
+    {
+      "path": "packages/learning-domain/tests/domain.test.ts",
+      "sha256": "885c44584c1c12337803a17d088ea07288561e69d735744da338a7639528d0f3"
+    },
+    {
+      "path": "supabase/.gitignore",
+      "sha256": "8a8f69fdb8dba82d42d5d74edf01362d20b42aca2e28dfdfceb24803769ec9da"
+    },
+    {
+      "path": "supabase/API.md",
+      "sha256": "da82892f15493cc120957073b552f2cc7fb57b8bde7e31e133021b405ecef4aa"
+    },
+    {
+      "path": "supabase/README.md",
+      "sha256": "73fda4e2263178f95a615086177fd2c7bfac649187c9eb7f9a555b32b13316fc"
+    },
+    {
+      "path": "supabase/config.toml",
+      "sha256": "3243c37f14eb6289676f6eba7d1872bb5787fc8d63006b13c900f7b5c8e5e722"
+    },
+    {
+      "path": "supabase/fixture-tone.wav",
+      "sha256": "8e0996b05ec9105d93e3440e33c12082d756a983cf7333ed26af7610a34f6226"
+    },
+    {
+      "path": "supabase/fixture.json",
+      "sha256": "5cb0971ecd7f0f22807f39ba7fbb107c14620643a25bb1c3ff603c7c1b02328e"
+    },
+    {
+      "path": "supabase/migrations/20260912000100_fixture_e1.sql",
+      "sha256": "78ab448f2b65ddfd6b66faa13b1b9748fe951f10a8a4e4c52067560ad67b0f6c"
+    },
+    {
+      "path": "supabase/migrations/20260912000200_preserve_completion_retries.sql",
+      "sha256": "e0775bc5f92759bc503aabc7ffde04d7595503ca178bea475257a625c4678ca1"
+    },
+    {
+      "path": "supabase/migrations/20260912000300_align_trailing_punctuation.sql",
+      "sha256": "c9a72be5b7c65fb8cd9aaea73375579eea54d0b735157b51ebc60342f066c408"
+    },
+    {
+      "path": "supabase/scripts/generate-fixture.py",
+      "sha256": "bb84f6a639324e55e88cfcd00939bf3a56e51057c6ebbc0d553e550e335360bf"
+    },
+    {
+      "path": "supabase/scripts/generate-seed.py",
+      "sha256": "4af1ebc3f6211ad4bdc1bef92b4e442835cb2d34e310a82a7ce9841578bfcdc3"
+    },
+    {
+      "path": "supabase/scripts/local.sh",
+      "sha256": "4b9176e174dbbd638ba0320772ee07675ba77f59beddfc94805d2fe8ddc0f5b1"
+    },
+    {
+      "path": "supabase/scripts/provider-test.py",
+      "sha256": "4e2531f83154a7351e1f8917200459c874c8e6d80aefaade13ca9fce6a035716"
+    },
+    {
+      "path": "supabase/seed.sql",
+      "sha256": "5f980b67e9ac382144c0d48719b32c8ea968dc4b052bf58cd2ea580b0eda768a"
+    },
+    {
+      "path": "supabase/tests/fixture_e1.sql",
+      "sha256": "86d799271af350f0c6836dafd040940a60e72f63dcf5048babde204c833534c9"
+    }
+  ]
+}

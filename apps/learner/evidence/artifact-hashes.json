@@ -1,0 +1,32 @@
+{
+  "observedAt": "2026-09-12T17:04:20.214833+00:00",
+  "nativeBuild": "PASS Release ARM Simulator clean derived data",
+  "sourceFingerprint": "032c1bb11c30b29a874ea7bdd8712eabe360e99e7255a11e6658a03bb010f11a",
+  "files": [
+    {
+      "path": "apps/learner/.native-build/Build/Products/Release-iphonesimulator/Bubrolinguo.app/Bubrolinguo",
+      "bytes": 6663600,
+      "sha256": "853e801663a867de1d4ea154bc6bde54a06b2cfe81f98e47503dccf0017e6867"
+    },
+    {
+      "path": "apps/learner/.native-build/Build/Products/Release-iphonesimulator/Bubrolinguo.app/main.jsbundle",
+      "bytes": 2534572,
+      "sha256": "a831923e649b648a128ad3dc1d2e6fca31c855da2bdf142e96e83ab03d5499f8"
+    },
+    {
+      "path": "apps/learner/dist/index.html",
+      "bytes": 1178,
+      "sha256": "202d8b3f3500dd66fbba6613797f0655a842be4dc73c516dcdabad2d3a75e55c"
+    },
+    {
+      "path": "apps/learner/dist/sw.js",
+      "bytes": 2106,
+      "sha256": "36ee2f16ed5e66d64409c9c61c3d27d6360dee470cb558d650aca21df076905f"
+    },
+    {
+      "path": "apps/learner/public/media/fixture-tone.wav",
+      "bytes": 4844,
+      "sha256": "8e0996b05ec9105d93e3440e33c12082d756a983cf7333ed26af7610a34f6226"
+    }
+  ]
+}

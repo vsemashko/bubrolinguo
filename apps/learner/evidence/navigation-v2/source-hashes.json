@@ -1,0 +1,25 @@
+{
+  "observedAt": "2026-09-12T18:37:07.794564+00:00",
+  "files": [
+    {
+      "path": "apps/learner/App.tsx",
+      "sha256": "01187b1c2bbee1335a9fcc59077be4810008892add05117167c90df0f038b342"
+    },
+    {
+      "path": "apps/learner/src/CoursePath.tsx",
+      "sha256": "b3dadd069b892adaff6144c98e60c79bd2ced7fc29189af90a2f82c405ed3cd5"
+    },
+    {
+      "path": "apps/learner/src/copy.ts",
+      "sha256": "8264375813b7ef0da20824e46779373c59b831a8ed7d7ab20280214b5362739a"
+    },
+    {
+      "path": "apps/learner/package.json",
+      "sha256": "ea989415c10efa0007af1b23e4cbf083a7246611647420eb2e3400da325b3e2b"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "ffee376f65fe177705de26d292157b4de8e2a8a99673d36bc90087f3eaf45220"
+    }
+  ]
+}

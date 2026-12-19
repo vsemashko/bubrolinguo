@@ -1,41 +1,36 @@
-# 🦫 Bubrolinguo - Learn Polish from A1 to C1
+# Bubrolinguo
 
-> Master Polish language with AI-powered lessons, 10,000 vocabulary words, and engaging characters. Unlike Duolingo, we take you all the way to C1 fluency!
+## Run the learner and design preview
 
----
+Use Node 24.9.0, npm 11, Docker and Python 3 from the repository root.
+Run the learner first. Its bootstrap installs the shared lockfile and starts the
+local Supabase project. It preserves existing learner data.
 
-## 🚀 Project Status
-
-**Current Phase:** Phase 3 - Production Readiness ✨
-**Version:** 0.3.0
-**Last Updated:** 2025-11-22
-
-- ✅ Phase 1: Backend MVP Complete
-- ✅ Phase 2: Enhanced UX Complete
-- 🔄 Phase 3: Production Prep In Progress
-
----
-
-## 📁 Project Structure
-
-This is a monorepo containing all Bubrolinguo applications and packages:
-
-```
-bubrolinguo/
-├── apps/
-│   ├── web/              # Next.js web application
-│   ├── api/              # Express.js API server
-│   └── mobile/           # React Native mobile app (coming soon)
-├── packages/
-│   ├── shared-types/     # TypeScript types (coming soon)
-│   ├── shared-utils/     # Utility functions (coming soon)
-│   └── ui-components/    # Shared UI components (coming soon)
-├── docs/                 # Comprehensive PRD documentation
-├── roadmap/              # Phase-by-phase development roadmap
-└── content/              # Lesson content (coming soon)
+```sh
+npm run learner:bootstrap
 ```
 
----
+Open [the learner](http://127.0.0.1:8086/). Create a local account and confirm
+it in [Mailpit](http://127.0.0.1:55434/). See the [learner runbook](apps/learner/RUNBOOK.md)
+for offline testing, prerequisites and restart commands.
+
+For the standalone [design preview](http://127.0.0.1:8094/?lang=en), run
+`npm run design:preview` in a second terminal after installation. The gallery
+uses example progress. It does not update the learner account.
+
+| Area | Contents |
+| --- | --- |
+| [Learner](apps/learner/) | Expo app with a sample lesson, vocabulary and mistake review |
+| [Shared packages](packages/) | Learning logic, content contracts and design components |
+| [Course](content/course/) and [dictionary](content/dictionary/) | Authored material under review, separate from the sample exercises |
+| [Mascots](assets/mascots/) | Character assets and animation experiments |
+| [Design preview](apps/design-system-preview/) | Standalone gallery and proposed course path |
+| [Supabase](supabase/) | Local authentication, database migrations, test fixtures and checks |
+
+## Legacy web and API prototype
+
+The following setup and roadmap refer to the earlier Next.js and Express
+prototype in `apps/web` and `apps/api`. Its database and start commands are separate.
 
 ## 🛠️ Tech Stack
 

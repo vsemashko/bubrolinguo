@@ -1,5 +1,5 @@
 # Dependencies
-node_modules/
+node_modules
 .pnp/
 .pnp.js
 
@@ -48,3 +48,16 @@ lerna-debug.log*
 # Generated files
 *.tsbuildinfo
 .eslintcache
+
+# Isolated Expo learner generated artifacts
+apps/learner/.expo/
+apps/learner/ios/
+apps/learner/android/
+supabase/.temp/
+supabase/.branches/
+apps/learner/.native-build/
+
+# Local coordination state and Python caches
+.omx/metrics.json
+.omx/state/
+__pycache__/
