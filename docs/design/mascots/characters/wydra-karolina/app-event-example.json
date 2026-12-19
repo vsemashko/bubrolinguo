@@ -1,0 +1,10 @@
+{
+ "eventId":"sample.wydra-karolina.correct.01",
+ "sessionId":"sample-session",
+ "attemptId":"sample-attempt",
+ "characterRoleId":"wydra-karolina",
+ "reaction":"correct",
+ "intensity":"small",
+ "text":{"en":"Nice work!","ru":"Отлично!"},
+ "reducedMotion":false
+}

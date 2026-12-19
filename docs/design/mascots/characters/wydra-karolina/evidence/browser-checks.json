@@ -1,0 +1,13 @@
+{
+ "status":"PASS",
+ "surface":"Actual local in-app browser, PNG atlas playback at http://127.0.0.1:8796/",
+ "observations":[
+  "All fourteen variant buttons rendered after final export.",
+  "Final lesson_complete.01 advanced through 3/24 and 4/24 with separate head/forearm/tail movement.",
+  "Reduced motion enabled, then welcome.01 clicked: immediately observed Ну привет · статичная поза.",
+  "Missing-resource simulation showed Нейтральная поза · резервный ресурс.",
+  "Background simulation enabled, then lesson_complete.02 clicked: Маленький танец · статичная поза.",
+  "Offscreen simulation enabled, then correct.01 clicked: Уверенный кивок · статичная поза."
+ ],
+ "limitations":["Offscreen/background manual toggles verify the player path; native lifecycle has not been exercised.","Event interruption, deduplication and idle cadence also covered with deterministic controller assertions.","Browser observations are not iPhone acceptance."]
+}

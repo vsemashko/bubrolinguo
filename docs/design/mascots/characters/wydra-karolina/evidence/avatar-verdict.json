@@ -1,0 +1,11 @@
+{
+  "score": 96,
+  "verdict": "pass",
+  "category_match": true,
+  "differences": ["Both iris pigments are now golden amber; subtle texture changes from generative edit remain."],
+  "suggestions": [],
+  "reasoning": "Visual inspection against the current avatar preserves eye outlines, pupils, eyelids, eyebrows and smiling identity. Amber is clearly distinguished from original brown.",
+  "next_actions": ["Create neutral full body using revised avatar as identity reference."],
+  "threshold": 90,
+  "storage_note": "Stored in character-owned docs because exclusive write scope excludes root .omx."
+}
