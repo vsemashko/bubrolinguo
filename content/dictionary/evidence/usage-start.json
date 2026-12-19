@@ -1,0 +1,15 @@
+{
+  "observedAt": "2026-09-12T15:56:01.477888+00:00",
+  "codex": {
+    "usedPercent": 17,
+    "source": "live get_usage_limits"
+  },
+  "ollama": {
+    "usedPercent": 5.45,
+    "usedUSD": 16.35,
+    "includedUSD": 300,
+    "source": "Safari settings refreshed via CUA",
+    "autoReloadObserved": true
+  },
+  "cloudDispatch": "native Codex only; no Ollama payloads"
+}

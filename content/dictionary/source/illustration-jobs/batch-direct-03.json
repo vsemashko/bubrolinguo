@@ -1,0 +1,54 @@
+{
+  "jobs": [
+    {
+      "selectionNumber": 6,
+      "lemma": "kto",
+      "sense": "who",
+      "meaning": {
+        "en": "who (asking about a person)",
+        "ru": "кто (вопрос о человеке)"
+      },
+      "illustrationBrief": "Original scene: A puzzled host looks toward the silhouette of a visitor at the door. No mascot, readable text, labels, or logos."
+    },
+    {
+      "selectionNumber": 7,
+      "lemma": "co",
+      "sense": "what",
+      "meaning": {
+        "en": "what (asking about a thing)",
+        "ru": "что (вопрос о предмете)"
+      },
+      "illustrationBrief": "Original scene: A person peers curiously into a closed shopping bag. No mascot, readable text, labels, or logos."
+    },
+    {
+      "selectionNumber": 8,
+      "lemma": "ktoś",
+      "sense": "someone",
+      "meaning": {
+        "en": "someone; somebody",
+        "ru": "кто-то"
+      },
+      "illustrationBrief": "Original scene: An unidentified person waits outside a softly lit entrance. No mascot, readable text, labels, or logos."
+    },
+    {
+      "selectionNumber": 9,
+      "lemma": "coś",
+      "sense": "something",
+      "meaning": {
+        "en": "something (an unspecified thing)",
+        "ru": "что-то (неуказанный предмет)"
+      },
+      "illustrationBrief": "Original scene: An indistinct small object is partly visible beneath a table. No mascot, readable text, labels, or logos."
+    },
+    {
+      "selectionNumber": 10,
+      "lemma": "nikt",
+      "sense": "nobody",
+      "meaning": {
+        "en": "nobody; no one",
+        "ru": "никто"
+      },
+      "illustrationBrief": "Original scene: An empty bus stop with no people anywhere around it. No mascot, readable text, labels, or logos."
+    }
+  ]
+}

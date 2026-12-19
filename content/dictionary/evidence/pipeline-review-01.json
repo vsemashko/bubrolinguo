@@ -1,0 +1,141 @@
+{
+  "reviewId": "pipeline-review-01",
+  "reviewer": "independent Codex child pipeline_evaluator",
+  "reviewedAtUtc": "2026-09-12T16:12:54.388346+00:00",
+  "scope": "Read-only evaluation of current artifacts; only this evidence file authored. In-memory deep copies and temporary fake media used for rejection probes. No app scheduler, Ollama, human acceptance, pronunciation listening, illustration viewing, or device tests performed.",
+  "overall": "FAIL",
+  "release": "BLOCKED",
+  "runtime": {
+    "unitTestsSeconds": 0.034,
+    "firstProbeShellWallSeconds": 0.210546041,
+    "followupProbeShellWallSeconds": 0.491950042,
+    "oversizeQueueTimeoutSeconds": 0.5,
+    "totalReviewWallSeconds": null,
+    "note": "One bounded pass; overall stopwatch was not instrumented. Initial multiprocessing oversize probe failed to launch from stdin; replaced by subprocess timeout, which confirmed the hang."
+  },
+  "candidateHashes": {
+    "content/dictionary/sample/entries.json": "3707c8e12404ae6be0a3ebaafa83b6540e46b8875996f37525285bb4fcdcdc5d",
+    "content/dictionary/source/candidates-500.json": "369459ad3a9abeaa129da8c580bbffd35375e50f201edac946920ab8e85c5ccb",
+    "content/dictionary/sample/media-manifest.json": "3d3036ab9a91c86d26f5506ef98f6d41599ab78422e4abae88682c70dc009e4a",
+    "content/dictionary/media/audio/woda.wav": "ef7133246bc79b3b58e82a2566d9ce5f06a39f9f106cbdb5271f7c4294c6347f",
+    "content/dictionary/evidence/selection-human-queue.json": "d274ffe4bde93dfcf86be4038c82f4710156fd63e5b906bdf187f2aecbfdeb69"
+  },
+  "toolHashes": {
+    "validate.py": "94d1cb9fc664a1e2721cc430a3af2298d5496b5534b8adc8aae241ca3453eafe",
+    "practice.py": "a10a8e7e6aed5aaa61b8c3800c5fddd8d3da605067b9eb250cbbf15344452d4e",
+    "test_pipeline.py": "455f9d42202cde9cf349a0f40bf7122bd4b926a88989f5eee3794645f2bb61a5",
+    "review_queue.py": "14cceb6123a490a9340986edb4d25b77d671661c7dc9dd2b4b20759a0b9934ce",
+    "prepare_frequency.py": "2d18674146c01ba4048b1da3e8ffdfa5076d8edb82cf134008e3681ddf0a4e3c"
+  },
+  "commands": [
+    {
+      "command": "python3 tools/content/dictionary/test_pipeline.py",
+      "exitCode": 0,
+      "result": "PASS: 12 tests, 0.034 seconds"
+    },
+    {
+      "command": "python3 tools/content/dictionary/validate.py --release",
+      "exitCode": 2,
+      "result": "Expected BLOCKED: structure PASS, sample-0.1.1, authored24, accepted0, remaining500, errors[]"
+    },
+    {
+      "command": "python3 stdin probe harness importing errors_for, fixture, validate_fixture, select; mutate copy.deepcopy of entries JSON",
+      "exitCode": 0,
+      "result": "See qualification and findings; production artifacts unchanged"
+    },
+    {
+      "command": "python3 -c \"import sys,json;sys.path.insert(0,'tools/content/dictionary');from review_queue import select;select(json.load(open('content/dictionary/source/candidates-500.json'))['candidates'],size=501)\"",
+      "result": "Timed out after0.5s; subprocess terminated"
+    }
+  ],
+  "contracts": {
+    "500_complete_reviewed_words": "BLOCKED: 500 distinct sourced research lemmas; only24 enriched distinct entries, zero accepted, zero illustrations, one unreviewed sourced WAV",
+    "bilingual_meanings_forms_examples": "PASS structure for24; BLOCKED linguistic acceptance",
+    "shared_pack_meaning_identity": "PASS content references overlap without multiplying24 identities; persistence not implemented/tested",
+    "reviewed_dictionary_answers": "FAIL validator accepts unreviewed inflected aliases",
+    "letters": "PASS tests preserve repeated letters, Polish marks and reflexive space",
+    "four_choices": "PASS generated fixtures contain4 unique choices and one target; semantic unambiguity remains BLOCKED independent language review",
+    "translation_only_recall": "FAIL validator qualification; generated current fixtures conform structurally",
+    "human_queue": "PASS deterministic50 unique IDs and all500 flags; BLOCKED lexical-selection-only queue cannot approve enriched catalogue"
+  },
+  "qualification": [
+    {
+      "mutation": "Duplicate meaningId",
+      "result": "PASS rejection: meaningId: duplicate plus pack consistency errors"
+    },
+    {
+      "mutation": "Remove meaning.ru",
+      "result": "PASS rejection: missing meaning.ru"
+    },
+    {
+      "mutation": "Referenced audio path absent",
+      "result": "PASS rejection: media file absent"
+    },
+    {
+      "mutation": "Existing fake.wav containing non-audio bytes with correct checksum/byte count and audio/wav MIME",
+      "result": "PASS rejection: invalid audio encoding"
+    },
+    {
+      "mutation": "Add answer key to beforeReveal",
+      "result": "PASS rejection: recall front leaks extra content"
+    },
+    {
+      "mutation": "Change beforeReveal.prompt to dom; remove all actions; empty selfRatings (separate deep copies)",
+      "result": "FAIL: each returned errors[]"
+    },
+    {
+      "mutation": "Append domu to dom acceptedAnswers; numeric forms[0].value (separate deep copies)",
+      "result": "FAIL: each returned errors[], blocked24 due to unrelated existing gates"
+    },
+    {
+      "mutation": "Use WAV mediaId as illustrationId",
+      "result": "FAIL: errors[]; illustration treated as present/unverified rather than wrong media type"
+    }
+  ],
+  "findings": [
+    {
+      "id": "P1-recall",
+      "severity": "P1",
+      "file": "tools/content/dictionary/practice.py",
+      "finding": "validate_fixture checks front key names only. Answer text in prompt, absent type/reveal actions and absent self-rating all pass.",
+      "fix": "Validate prompt equals selected source translation, action contract and afterReveal answer/ratings; validate full nested types before indexing."
+    },
+    {
+      "id": "P1-media",
+      "severity": "P1",
+      "file": "tools/content/dictionary/validate.py",
+      "finding": "Illustration checks only file/checksum/status. Existing WAV can occupy illustration slot without structural error.",
+      "fix": "Validate media kind, supported image MIME/signature and decode dimensions; retain actual independent viewing evidence gate."
+    },
+    {
+      "id": "P2-alias",
+      "severity": "P2",
+      "file": "tools/content/dictionary/validate.py",
+      "finding": "Only lemma inclusion is checked; domu is accepted as a recall alias for dom without variant-review evidence. Numeric form values also pass.",
+      "fix": "Require reviewed dictionary-form variants and nonempty string form labels/values."
+    },
+    {
+      "id": "P2-shapes",
+      "severity": "P2",
+      "file": "tools/content/dictionary/validate.py",
+      "finding": "path=null, durationSeconds string and audioId object throw TypeError. CLI null throws AttributeError and {} throws KeyError while building report.",
+      "fix": "Validate all nested scalar types and report malformed roots safely before arithmetic, lookup or path resolution."
+    },
+    {
+      "id": "P2-queue",
+      "severity": "P2",
+      "file": "tools/content/dictionary/review_queue.py",
+      "finding": "size501 exhausts500 buckets then loops forever.",
+      "fix": "Reject size outside0..population or stop when no buckets retain entries."
+    }
+  ],
+  "sourceAndQueueReview": "prepare_frequency pins input SHA/revision, derives one lemma per POS-selected research row and labels it non-importable. Actual slate has500 unique lemmas with sourceRows. Raw source was not re-downloaded/reprocessed in this pass. AllFlagged includes500, sampleIds50 unique and stable under reversed input; queue hash matches slate. Topic strata remain selection-topic-pending, so final enriched stratification is pending. Embedded/external media manifests match. Existing automated tests passing does not establish full contract coverage.",
+  "remainingGates": [
+    "Repair qualification failures and rerun independent evidence",
+    "Complete and linguistically review500 entries",
+    "Create and independently view500 illustrations",
+    "Source/generate and independently listen to500 pronunciations",
+    "Canonical application schema/answer-policy handshake",
+    "Resolve every flag and complete final enriched50-of500 human queue"
+  ]
+}

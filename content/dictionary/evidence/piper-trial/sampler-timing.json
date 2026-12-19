@@ -1,0 +1,56 @@
+{
+  "path": "content/dictionary/media/audio/piper-review-8.wav",
+  "order": [
+    "woda",
+    "dom",
+    "ręka",
+    "iść",
+    "uczyć się",
+    "dzisiaj",
+    "pod",
+    "i"
+  ],
+  "offsets": [
+    {
+      "file": "pl-woda-noun.wav",
+      "startSeconds": 0,
+      "durationSeconds": 0.5340589569160997
+    },
+    {
+      "file": "pl-dom-noun.wav",
+      "startSeconds": 1.534,
+      "durationSeconds": 0.4527891156462585
+    },
+    {
+      "file": "pl-reka-noun.wav",
+      "startSeconds": 2.987,
+      "durationSeconds": 0.592108843537415
+    },
+    {
+      "file": "pl-isc-verb.wav",
+      "startSeconds": 4.579,
+      "durationSeconds": 0.4876190476190476
+    },
+    {
+      "file": "pl-uczyc-sie-verb.wav",
+      "startSeconds": 6.067,
+      "durationSeconds": 0.9752380952380952
+    },
+    {
+      "file": "pl-dzisiaj-adverb.wav",
+      "startSeconds": 8.042,
+      "durationSeconds": 0.5572789115646258
+    },
+    {
+      "file": "pl-pod-preposition.wav",
+      "startSeconds": 9.599,
+      "durationSeconds": 0.4992290249433107
+    },
+    {
+      "file": "pl-i-conjunction.wav",
+      "startSeconds": 11.098,
+      "durationSeconds": 0.2089795918367347
+    }
+  ],
+  "notes": "One-second silent gaps added between separate local synthesis samples; speech content not edited. Listening review pending."
+}

@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "method": "rebuild sample + frequency pipeline into independent temporary root; compare SHA256",
+  "matches": {
+    "sample/entries.json": true,
+    "source/candidates-500.json": true
+  },
+  "python": "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]"
+}

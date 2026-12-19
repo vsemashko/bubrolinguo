@@ -1,0 +1,2663 @@
+{
+  "beforeSha256": "b1b309aed63e13a1517846dfc37c641f856d934bad7bde8f87ce77dc54aaba70",
+  "afterSha256": "3ac190388a56eefd335d0b3d4a0dfaf066ee8ed84eb6e91fd799d0b463e8777b",
+  "changedEntries": [
+    {
+      "selectionNumber": 402,
+      "before": {
+        "selectionNumber": 402,
+        "lemma": "osiem",
+        "partOfSpeech": "numeral",
+        "sense": "eight",
+        "meaning": {
+          "en": "eight",
+          "ru": "восемь"
+        },
+        "forms": [
+          {
+            "label": "genitive",
+            "value": "ośmiu"
+          }
+        ],
+        "example": {
+          "pl": "W pudełku jest osiem kredek.",
+          "en": "There are eight colored pencils in the box.",
+          "ru": "В коробке восемь карандашей."
+        },
+        "acceptedAnswers": [
+          "osiem"
+        ],
+        "usageNote": {
+          "en": "A cardinal numeral; in this counting pattern the noun takes the genitive plural.",
+          "ru": "Количественное числительное; в такой конструкции существительное стоит в родительном падеже множественного числа."
+        },
+        "topic": "numbers",
+        "illustrationBrief": "An open flat box holding exactly eight separate colored pencils. Original scene; no text, numbers, logos, or mascot.",
+        "recognitionDistractors": [
+          "siedem",
+          "dziewięć",
+          "dziesięć"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": []
+      },
+      "after": {
+        "selectionNumber": 402,
+        "lemma": "osiem",
+        "partOfSpeech": "numeral",
+        "sense": "eight",
+        "meaning": {
+          "en": "eight",
+          "ru": "восемь"
+        },
+        "forms": [
+          {
+            "label": "genitive",
+            "value": "ośmiu"
+          }
+        ],
+        "example": {
+          "pl": "W pudełku jest osiem kredek.",
+          "en": "There are eight colored pencils in the box.",
+          "ru": "В коробке восемь цветных карандашей."
+        },
+        "acceptedAnswers": [
+          "osiem"
+        ],
+        "usageNote": {
+          "en": "A cardinal numeral; in this counting pattern the noun takes the genitive plural.",
+          "ru": "Количественное числительное; в такой конструкции существительное стоит в родительном падеже множественного числа."
+        },
+        "topic": "numbers",
+        "illustrationBrief": "An open flat box holding exactly eight separate colored pencils. Original scene; no text, numbers, logos, or mascot.",
+        "recognitionDistractors": [
+          "siedem",
+          "dziewięć",
+          "dziesięć"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": []
+      }
+    },
+    {
+      "selectionNumber": 417,
+      "before": {
+        "selectionNumber": 417,
+        "lemma": "ważny",
+        "partOfSpeech": "adjective",
+        "sense": "important",
+        "meaning": {
+          "en": "important",
+          "ru": "важный"
+        },
+        "forms": [
+          {
+            "label": "feminine nominative singular",
+            "value": "ważna"
+          },
+          {
+            "label": "neuter nominative singular",
+            "value": "ważne"
+          },
+          {
+            "label": "comparative masculine nominative singular",
+            "value": "ważniejszy"
+          },
+          {
+            "label": "superlative masculine nominative singular",
+            "value": "najważniejszy"
+          }
+        ],
+        "example": {
+          "pl": "Jutro mam ważny egzamin.",
+          "en": "I have an important exam tomorrow.",
+          "ru": "Завтра у меня важный экзамен."
+        },
+        "acceptedAnswers": [
+          "ważny"
+        ],
+        "topic": "qualities",
+        "illustrationBrief": "A student carefully preparing pens and study materials for an exam beside neatly packed clothes. Original scene; no text, logos, or mascot.",
+        "recognitionDistractors": [
+          "nieważny",
+          "przypadkowy",
+          "zabawny"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": [],
+        "usageNote": {
+          "en": "Selected sense: important. With documents and tickets, ważny can also mean valid.",
+          "ru": "Выбранное значение — «важный». О документах и билетах ważny также может означать «действительный»."
+        }
+      },
+      "after": {
+        "selectionNumber": 417,
+        "lemma": "ważny",
+        "partOfSpeech": "adjective",
+        "sense": "important",
+        "meaning": {
+          "en": "important",
+          "ru": "важный"
+        },
+        "forms": [
+          {
+            "label": "feminine nominative singular",
+            "value": "ważna"
+          },
+          {
+            "label": "neuter nominative singular",
+            "value": "ważne"
+          },
+          {
+            "label": "comparative masculine nominative singular",
+            "value": "ważniejszy"
+          },
+          {
+            "label": "superlative masculine nominative singular",
+            "value": "najważniejszy"
+          }
+        ],
+        "example": {
+          "pl": "Jutro mam ważny egzamin.",
+          "en": "I have an important exam tomorrow.",
+          "ru": "Завтра у меня важный экзамен."
+        },
+        "acceptedAnswers": [
+          "ważny",
+          "istotny"
+        ],
+        "topic": "qualities",
+        "illustrationBrief": "A student carefully preparing pens and study materials for an exam beside neatly packed clothes. Original scene; no text, logos, or mascot.",
+        "recognitionDistractors": [
+          "nieważny",
+          "przypadkowy",
+          "zabawny"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": [],
+        "usageNote": {
+          "en": "Selected sense: important. With documents and tickets, ważny can also mean valid.",
+          "ru": "Выбранное значение — «важный». О документах и билетах ważny также может означать «действительный»."
+        },
+        "answerEvidenceNote": {
+          "en": "An accepted equivalent is linguistically correct; only the target lemma demonstrates recall of this particular word. Show the target after an equivalent answer and retain the actual answer in review evidence.",
+          "ru": "Допустимый эквивалент лингвистически верен, но лишь целевое слово показывает воспроизведение именно этого слова. После эквивалента покажите целевое слово и сохраните фактический ответ в данных повторения."
+        }
+      }
+    },
+    {
+      "selectionNumber": 418,
+      "before": {
+        "selectionNumber": 418,
+        "lemma": "prosty",
+        "partOfSpeech": "adjective",
+        "sense": "simple-uncomplicated",
+        "meaning": {
+          "en": "simple; uncomplicated",
+          "ru": "простой (несложный)"
+        },
+        "forms": [
+          {
+            "label": "feminine nominative singular",
+            "value": "prosta"
+          },
+          {
+            "label": "neuter nominative singular",
+            "value": "proste"
+          },
+          {
+            "label": "comparative masculine nominative singular",
+            "value": "prostszy"
+          },
+          {
+            "label": "superlative masculine nominative singular",
+            "value": "najprostszy"
+          }
+        ],
+        "example": {
+          "pl": "To prosty przepis na zupę z trzech składników.",
+          "en": "This is a simple recipe for soup with three ingredients.",
+          "ru": "Это простой рецепт супа из трёх ингредиентов."
+        },
+        "acceptedAnswers": [
+          "prosty"
+        ],
+        "topic": "qualities",
+        "illustrationBrief": "A pot of soup next to just a carrot, a potato, and an onion on a clear worktop. Original scene; no text, logos, or mascot.",
+        "recognitionDistractors": [
+          "skomplikowany",
+          "drogi",
+          "zimny"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": [],
+        "usageNote": {
+          "en": "Selected sense: uncomplicated. Prosty can also describe a straight shape or line.",
+          "ru": "Выбранное значение — «несложный». Prosty также может описывать прямую форму или линию."
+        }
+      },
+      "after": {
+        "selectionNumber": 418,
+        "lemma": "prosty",
+        "partOfSpeech": "adjective",
+        "sense": "simple-uncomplicated",
+        "meaning": {
+          "en": "simple; uncomplicated",
+          "ru": "простой (несложный)"
+        },
+        "forms": [
+          {
+            "label": "feminine nominative singular",
+            "value": "prosta"
+          },
+          {
+            "label": "neuter nominative singular",
+            "value": "proste"
+          },
+          {
+            "label": "comparative masculine nominative singular",
+            "value": "prostszy"
+          },
+          {
+            "label": "superlative masculine nominative singular",
+            "value": "najprostszy"
+          }
+        ],
+        "example": {
+          "pl": "To prosty przepis na zupę z trzech składników.",
+          "en": "This is a simple recipe for soup with three ingredients.",
+          "ru": "Это простой рецепт супа из трёх ингредиентов."
+        },
+        "acceptedAnswers": [
+          "prosty",
+          "nieskomplikowany"
+        ],
+        "topic": "qualities",
+        "illustrationBrief": "A pot of soup next to just a carrot, a potato, and an onion on a clear worktop. Original scene; no text, logos, or mascot.",
+        "recognitionDistractors": [
+          "skomplikowany",
+          "drogi",
+          "zimny"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": [],
+        "usageNote": {
+          "en": "Selected sense: uncomplicated. Prosty can also describe a straight shape or line.",
+          "ru": "Выбранное значение — «несложный». Prosty также может описывать прямую форму или линию."
+        },
+        "answerEvidenceNote": {
+          "en": "An accepted equivalent is linguistically correct; only the target lemma demonstrates recall of this particular word. Show the target after an equivalent answer and retain the actual answer in review evidence.",
+          "ru": "Допустимый эквивалент лингвистически верен, но лишь целевое слово показывает воспроизведение именно этого слова. После эквивалента покажите целевое слово и сохраните фактический ответ в данных повторения."
+        }
+      }
+    },
+    {
+      "selectionNumber": 422,
+      "before": {
+        "selectionNumber": 422,
+        "lemma": "wolny",
+        "partOfSpeech": "adjective",
+        "sense": "slow-speed",
+        "meaning": {
+          "en": "slow (moving at low speed)",
+          "ru": "медленный (о скорости)"
+        },
+        "forms": [
+          {
+            "label": "feminine nominative singular",
+            "value": "wolna"
+          },
+          {
+            "label": "neuter nominative singular",
+            "value": "wolne"
+          },
+          {
+            "label": "comparative masculine nominative singular",
+            "value": "wolniejszy"
+          },
+          {
+            "label": "superlative masculine nominative singular",
+            "value": "najwolniejszy"
+          }
+        ],
+        "example": {
+          "pl": "Ten pociąg jest bardzo wolny i ciągle się zatrzymuje.",
+          "en": "This train is very slow and keeps stopping.",
+          "ru": "Этот поезд очень медленный и постоянно останавливается."
+        },
+        "acceptedAnswers": [
+          "wolny"
+        ],
+        "topic": "qualities",
+        "illustrationBrief": "An old passenger train creeping along a track while a cyclist on a parallel path overtakes it. Original scene; no text, logos, or mascot.",
+        "recognitionDistractors": [
+          "szybki",
+          "ciężki",
+          "głośny"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": [],
+        "usageNote": {
+          "en": "Selected sense: slow, referring to speed. Other uses include free, available, or unoccupied.",
+          "ru": "Выбранное значение — «медленный», о скорости. В других контекстах слово означает «свободный, доступный, незанятый»."
+        }
+      },
+      "after": {
+        "selectionNumber": 422,
+        "lemma": "wolny",
+        "partOfSpeech": "adjective",
+        "sense": "slow-speed",
+        "meaning": {
+          "en": "slow (moving at low speed)",
+          "ru": "медленный (о скорости)"
+        },
+        "forms": [
+          {
+            "label": "feminine nominative singular",
+            "value": "wolna"
+          },
+          {
+            "label": "neuter nominative singular",
+            "value": "wolne"
+          },
+          {
+            "label": "comparative masculine nominative singular",
+            "value": "wolniejszy"
+          },
+          {
+            "label": "superlative masculine nominative singular",
+            "value": "najwolniejszy"
+          }
+        ],
+        "example": {
+          "pl": "Ten pociąg jest bardzo wolny i ciągle się zatrzymuje.",
+          "en": "This train is very slow and keeps stopping.",
+          "ru": "Этот поезд очень медленный и постоянно останавливается."
+        },
+        "acceptedAnswers": [
+          "wolny",
+          "powolny"
+        ],
+        "topic": "qualities",
+        "illustrationBrief": "An old passenger train creeping along a track while a cyclist on a parallel path overtakes it. Original scene; no text, logos, or mascot.",
+        "recognitionDistractors": [
+          "szybki",
+          "ciężki",
+          "głośny"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": [],
+        "usageNote": {
+          "en": "Selected sense: slow, referring to speed. Other uses include free, available, or unoccupied.",
+          "ru": "Выбранное значение — «медленный», о скорости. В других контекстах слово означает «свободный, доступный, незанятый»."
+        },
+        "answerEvidenceNote": {
+          "en": "An accepted equivalent is linguistically correct; only the target lemma demonstrates recall of this particular word. Show the target after an equivalent answer and retain the actual answer in review evidence.",
+          "ru": "Допустимый эквивалент лингвистически верен, но лишь целевое слово показывает воспроизведение именно этого слова. После эквивалента покажите целевое слово и сохраните фактический ответ в данных повторения."
+        }
+      }
+    },
+    {
+      "selectionNumber": 433,
+      "before": {
+        "selectionNumber": 433,
+        "lemma": "pusty",
+        "partOfSpeech": "adjective",
+        "sense": "empty-container",
+        "meaning": {
+          "en": "empty",
+          "ru": "пустой"
+        },
+        "forms": [
+          {
+            "label": "feminine nominative singular",
+            "value": "pusta"
+          },
+          {
+            "label": "neuter nominative singular",
+            "value": "puste"
+          },
+          {
+            "label": "comparative masculine nominative singular",
+            "value": "pustszy"
+          },
+          {
+            "label": "superlative masculine nominative singular",
+            "value": "najpustszy"
+          }
+        ],
+        "example": {
+          "pl": "Ten kubek jest pusty, możesz nalać herbaty.",
+          "en": "This mug is empty; you can pour some tea.",
+          "ru": "Эта кружка пустая, можешь налить чай."
+        },
+        "acceptedAnswers": [
+          "pusty"
+        ],
+        "topic": "qualities",
+        "illustrationBrief": "A clearly empty mug viewed from above beside a full teapot. Original scene; no text, logos, or mascot.",
+        "recognitionDistractors": [
+          "pełny",
+          "brudny",
+          "gorący"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": []
+      },
+      "after": {
+        "selectionNumber": 433,
+        "lemma": "pusty",
+        "partOfSpeech": "adjective",
+        "sense": "empty-container",
+        "meaning": {
+          "en": "empty",
+          "ru": "пустой"
+        },
+        "forms": [
+          {
+            "label": "feminine nominative singular",
+            "value": "pusta"
+          },
+          {
+            "label": "neuter nominative singular",
+            "value": "puste"
+          },
+          {
+            "label": "degree in this literal sense",
+            "value": "normally not compared: a completely empty container has no contents"
+          }
+        ],
+        "example": {
+          "pl": "Ten kubek jest pusty, możesz nalać herbaty.",
+          "en": "This mug is empty; you can pour some tea.",
+          "ru": "Эта кружка пустая, можешь налить чай."
+        },
+        "acceptedAnswers": [
+          "pusty"
+        ],
+        "topic": "qualities",
+        "illustrationBrief": "A clearly empty mug viewed from above beside a full teapot. Original scene; no text, logos, or mascot.",
+        "recognitionDistractors": [
+          "pełny",
+          "brudny",
+          "gorący"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": [],
+        "usageNote": {
+          "en": " In this literal empty-container sense, no ordinary comparison is taught. Relative or figurative uses of pustszy are separate.",
+          "ru": " В буквальном значении полностью пустой ёмкости степени сравнения здесь не изучаются. Относительные и переносные употребления pustszy рассматриваются отдельно."
+        }
+      }
+    },
+    {
+      "selectionNumber": 434,
+      "before": {
+        "selectionNumber": 434,
+        "lemma": "otwarty",
+        "partOfSpeech": "adjective",
+        "sense": "open-physical",
+        "meaning": {
+          "en": "open (not shut)",
+          "ru": "открытый (не закрытый)"
+        },
+        "forms": [
+          {
+            "label": "feminine nominative singular",
+            "value": "otwarta"
+          },
+          {
+            "label": "neuter nominative singular",
+            "value": "otwarte"
+          },
+          {
+            "label": "comparison",
+            "value": "No ordinary degree comparison in this selected sense."
+          }
+        ],
+        "example": {
+          "pl": "Sklep jest otwarty, więc kupimy chleb.",
+          "en": "The shop is open, so we will buy bread.",
+          "ru": "Магазин открыт, поэтому мы купим хлеб."
+        },
+        "acceptedAnswers": [
+          "otwarty"
+        ],
+        "topic": "qualities",
+        "illustrationBrief": "A small bakery with its door wide open and a baker welcoming a customer. Original scene; no text, logos, or mascot.",
+        "recognitionDistractors": [
+          "zamknięty",
+          "pusty",
+          "nowy"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": []
+      },
+      "after": {
+        "selectionNumber": 434,
+        "lemma": "otwarty",
+        "partOfSpeech": "adjective",
+        "sense": "open-physical",
+        "meaning": {
+          "en": "open (not shut)",
+          "ru": "открытый (не закрытый)"
+        },
+        "forms": [
+          {
+            "label": "feminine nominative singular",
+            "value": "otwarta"
+          },
+          {
+            "label": "neuter nominative singular",
+            "value": "otwarte"
+          },
+          {
+            "label": "comparison",
+            "value": "No ordinary degree comparison in this selected sense."
+          }
+        ],
+        "example": {
+          "pl": "Ten słoik jest otwarty, możesz wyjąć ogórki.",
+          "en": "This jar is open; you can take out the pickles.",
+          "ru": "Эта банка открыта, можешь достать огурцы."
+        },
+        "acceptedAnswers": [
+          "otwarty"
+        ],
+        "topic": "qualities",
+        "illustrationBrief": "An open jar with its lid beside it and pickles visible inside; original scene without text or mascots.",
+        "recognitionDistractors": [
+          "zamknięty",
+          "pusty",
+          "nowy"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": []
+      }
+    },
+    {
+      "selectionNumber": 435,
+      "before": {
+        "selectionNumber": 435,
+        "lemma": "zamknięty",
+        "partOfSpeech": "adjective",
+        "sense": "closed-physical",
+        "meaning": {
+          "en": "closed; shut",
+          "ru": "закрытый"
+        },
+        "forms": [
+          {
+            "label": "feminine nominative singular",
+            "value": "zamknięta"
+          },
+          {
+            "label": "neuter nominative singular",
+            "value": "zamknięte"
+          },
+          {
+            "label": "comparison",
+            "value": "No ordinary degree comparison in this selected sense."
+          }
+        ],
+        "example": {
+          "pl": "Sklep jest już zamknięty i w środku jest ciemno.",
+          "en": "The shop is already closed, and it is dark inside.",
+          "ru": "Магазин уже закрыт, и внутри темно."
+        },
+        "acceptedAnswers": [
+          "zamknięty"
+        ],
+        "topic": "qualities",
+        "illustrationBrief": "A shop with a closed locked door and dark interior at night. Original scene; no text, logos, or mascot.",
+        "recognitionDistractors": [
+          "otwarty",
+          "pełny",
+          "jasny"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": []
+      },
+      "after": {
+        "selectionNumber": 435,
+        "lemma": "zamknięty",
+        "partOfSpeech": "adjective",
+        "sense": "closed-physical",
+        "meaning": {
+          "en": "closed; shut",
+          "ru": "закрытый"
+        },
+        "forms": [
+          {
+            "label": "feminine nominative singular",
+            "value": "zamknięta"
+          },
+          {
+            "label": "neuter nominative singular",
+            "value": "zamknięte"
+          },
+          {
+            "label": "comparison",
+            "value": "No ordinary degree comparison in this selected sense."
+          }
+        ],
+        "example": {
+          "pl": "Ten słoik jest zamknięty, muszę odkręcić pokrywkę.",
+          "en": "This jar is closed; I need to unscrew the lid.",
+          "ru": "Эта банка закрыта, мне нужно открутить крышку."
+        },
+        "acceptedAnswers": [
+          "zamknięty"
+        ],
+        "topic": "qualities",
+        "illustrationBrief": "A closed jar with its lid screwed on and a hand preparing to open it; original scene without text or mascots.",
+        "recognitionDistractors": [
+          "otwarty",
+          "pełny",
+          "jasny"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": []
+      }
+    },
+    {
+      "selectionNumber": 438,
+      "before": {
+        "selectionNumber": 438,
+        "lemma": "potrzebny",
+        "partOfSpeech": "adjective",
+        "sense": "needed",
+        "meaning": {
+          "en": "needed; necessary",
+          "ru": "нужный; необходимый"
+        },
+        "forms": [
+          {
+            "label": "feminine nominative singular",
+            "value": "potrzebna"
+          },
+          {
+            "label": "neuter nominative singular",
+            "value": "potrzebne"
+          },
+          {
+            "label": "comparative masculine nominative singular",
+            "value": "bardziej potrzebny"
+          },
+          {
+            "label": "superlative masculine nominative singular",
+            "value": "najbardziej potrzebny"
+          }
+        ],
+        "example": {
+          "pl": "Do naprawy jest potrzebny śrubokręt.",
+          "en": "A screwdriver is needed for the repair.",
+          "ru": "Для ремонта нужна отвёртка."
+        },
+        "acceptedAnswers": [
+          "potrzebny"
+        ],
+        "topic": "qualities",
+        "illustrationBrief": "A loose screw in a chair beside the exact screwdriver required to tighten it. Original scene; no text, logos, or mascot.",
+        "recognitionDistractors": [
+          "zbędny",
+          "zepsuty",
+          "brudny"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": []
+      },
+      "after": {
+        "selectionNumber": 438,
+        "lemma": "potrzebny",
+        "partOfSpeech": "adjective",
+        "sense": "needed",
+        "meaning": {
+          "en": "needed; necessary",
+          "ru": "нужный; необходимый"
+        },
+        "forms": [
+          {
+            "label": "feminine nominative singular",
+            "value": "potrzebna"
+          },
+          {
+            "label": "neuter nominative singular",
+            "value": "potrzebne"
+          },
+          {
+            "label": "comparative masculine nominative singular",
+            "value": "bardziej potrzebny"
+          },
+          {
+            "label": "superlative masculine nominative singular",
+            "value": "najbardziej potrzebny"
+          }
+        ],
+        "example": {
+          "pl": "Do naprawy jest potrzebny śrubokręt.",
+          "en": "A screwdriver is needed for the repair.",
+          "ru": "Для ремонта нужна отвёртка."
+        },
+        "acceptedAnswers": [
+          "potrzebny",
+          "niezbędny",
+          "konieczny"
+        ],
+        "topic": "qualities",
+        "illustrationBrief": "A loose screw in a chair beside the exact screwdriver required to tighten it. Original scene; no text, logos, or mascot.",
+        "recognitionDistractors": [
+          "zbędny",
+          "zepsuty",
+          "brudny"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": [],
+        "answerEvidenceNote": {
+          "en": "An accepted equivalent is linguistically correct; only the target lemma demonstrates recall of this particular word. Show the target after an equivalent answer and retain the actual answer in review evidence.",
+          "ru": "Допустимый эквивалент лингвистически верен, но лишь целевое слово показывает воспроизведение именно этого слова. После эквивалента покажите целевое слово и сохраните фактический ответ в данных повторения."
+        }
+      }
+    },
+    {
+      "selectionNumber": 439,
+      "before": {
+        "selectionNumber": 439,
+        "lemma": "różny",
+        "partOfSpeech": "adjective",
+        "sense": "different",
+        "meaning": {
+          "en": "different",
+          "ru": "разный; различный"
+        },
+        "forms": [
+          {
+            "label": "feminine nominative singular",
+            "value": "różna"
+          },
+          {
+            "label": "neuter nominative singular",
+            "value": "różne"
+          },
+          {
+            "label": "comparison",
+            "value": "No ordinary degree comparison in this selected sense."
+          }
+        ],
+        "example": {
+          "pl": "Każdy kubek ma różny kolor.",
+          "en": "Each mug has a different color.",
+          "ru": "У каждой кружки свой цвет."
+        },
+        "acceptedAnswers": [
+          "różny"
+        ],
+        "topic": "qualities",
+        "illustrationBrief": "Three identical mugs side by side, one red, one blue, and one yellow. Original scene; no text, logos, or mascot.",
+        "recognitionDistractors": [
+          "jednakowy",
+          "pusty",
+          "okrągły"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": []
+      },
+      "after": {
+        "selectionNumber": 439,
+        "lemma": "różny",
+        "partOfSpeech": "adjective",
+        "sense": "different",
+        "meaning": {
+          "en": "different",
+          "ru": "разный; различный"
+        },
+        "forms": [
+          {
+            "label": "feminine nominative singular",
+            "value": "różna"
+          },
+          {
+            "label": "neuter nominative singular",
+            "value": "różne"
+          },
+          {
+            "label": "comparison",
+            "value": "No ordinary degree comparison in this selected sense."
+          }
+        ],
+        "example": {
+          "pl": "Te kubki mają różne kolory.",
+          "en": "These mugs have different colors.",
+          "ru": "У этих кружек разные цвета."
+        },
+        "acceptedAnswers": [
+          "różny",
+          "inny",
+          "odmienny"
+        ],
+        "topic": "qualities",
+        "illustrationBrief": "Three identical mugs side by side, one red, one blue, and one yellow. Original scene; no text, logos, or mascot.",
+        "recognitionDistractors": [
+          "jednakowy",
+          "pusty",
+          "okrągły"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": [],
+        "answerEvidenceNote": {
+          "en": "An accepted equivalent is linguistically correct; only the target lemma demonstrates recall of this particular word. Show the target after an equivalent answer and retain the actual answer in review evidence.",
+          "ru": "Допустимый эквивалент лингвистически верен, но лишь целевое слово показывает воспроизведение именно этого слова. После эквивалента покажите целевое слово и сохраните фактический ответ в данных повторения."
+        }
+      }
+    },
+    {
+      "selectionNumber": 443,
+      "before": {
+        "selectionNumber": 443,
+        "lemma": "następny",
+        "partOfSpeech": "adjective",
+        "sense": "next-order",
+        "meaning": {
+          "en": "next",
+          "ru": "следующий"
+        },
+        "forms": [
+          {
+            "label": "feminine nominative singular",
+            "value": "następna"
+          },
+          {
+            "label": "neuter nominative singular",
+            "value": "następne"
+          },
+          {
+            "label": "comparison",
+            "value": "No ordinary degree comparison in this selected sense."
+          }
+        ],
+        "example": {
+          "pl": "Następny przystanek jest przy szkole.",
+          "en": "The next stop is by the school.",
+          "ru": "Следующая остановка у школы."
+        },
+        "acceptedAnswers": [
+          "następny"
+        ],
+        "topic": "qualities",
+        "illustrationBrief": "A bus approaching the immediately upcoming stop beside a school building. Original scene; no text, logos, or mascot.",
+        "recognitionDistractors": [
+          "poprzedni",
+          "pierwszy",
+          "ostatni"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": []
+      },
+      "after": {
+        "selectionNumber": 443,
+        "lemma": "następny",
+        "partOfSpeech": "adjective",
+        "sense": "next-order",
+        "meaning": {
+          "en": "next",
+          "ru": "следующий"
+        },
+        "forms": [
+          {
+            "label": "feminine nominative singular",
+            "value": "następna"
+          },
+          {
+            "label": "neuter nominative singular",
+            "value": "następne"
+          },
+          {
+            "label": "comparison",
+            "value": "No ordinary degree comparison in this selected sense."
+          }
+        ],
+        "example": {
+          "pl": "Następny przystanek jest przy szkole.",
+          "en": "The next stop is by the school.",
+          "ru": "Следующая остановка у школы."
+        },
+        "acceptedAnswers": [
+          "następny",
+          "kolejny"
+        ],
+        "topic": "qualities",
+        "illustrationBrief": "A bus approaching the immediately upcoming stop beside a school building. Original scene; no text, logos, or mascot.",
+        "recognitionDistractors": [
+          "poprzedni",
+          "pierwszy",
+          "ostatni"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": [],
+        "answerEvidenceNote": {
+          "en": "An accepted equivalent is linguistically correct; only the target lemma demonstrates recall of this particular word. Show the target after an equivalent answer and retain the actual answer in review evidence.",
+          "ru": "Допустимый эквивалент лингвистически верен, но лишь целевое слово показывает воспроизведение именно этого слова. После эквивалента покажите целевое слово и сохраните фактический ответ в данных повторения."
+        }
+      }
+    },
+    {
+      "selectionNumber": 459,
+      "before": {
+        "selectionNumber": 459,
+        "lemma": "dużo",
+        "partOfSpeech": "adverb",
+        "sense": "large-quantity",
+        "meaning": {
+          "en": "a lot; much",
+          "ru": "много"
+        },
+        "forms": [
+          {
+            "label": "inflection",
+            "value": "invariable"
+          },
+          {
+            "label": "comparative",
+            "value": "więcej"
+          },
+          {
+            "label": "superlative",
+            "value": "najwięcej"
+          }
+        ],
+        "example": {
+          "pl": "Dzisiaj mam dużo pracy.",
+          "en": "I have a lot of work today.",
+          "ru": "Сегодня у меня много работы."
+        },
+        "acceptedAnswers": [
+          "dużo"
+        ],
+        "topic": "adverbs",
+        "illustrationBrief": "A person at a desk surrounded by many orderly stacks of tasks and tools. Original scene; no text, logos, or mascot.",
+        "recognitionDistractors": [
+          "mało",
+          "trochę",
+          "wcale"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": [],
+        "usageNote": {
+          "en": "With countable nouns, use genitive plural; with mass nouns, genitive singular: dużo książek, dużo wody.",
+          "ru": "С исчисляемыми существительными употребляется родительный множественного числа, с неисчисляемыми — родительный единственного: dużo książek, dużo wody."
+        }
+      },
+      "after": {
+        "selectionNumber": 459,
+        "lemma": "dużo",
+        "partOfSpeech": "numeral",
+        "sense": "large-quantity",
+        "meaning": {
+          "en": "a lot; much",
+          "ru": "много"
+        },
+        "forms": [
+          {
+            "label": "inflection",
+            "value": "invariable"
+          },
+          {
+            "label": "related quantity expression (more/less)",
+            "value": "więcej"
+          },
+          {
+            "label": "related quantity expression (most/least)",
+            "value": "najwięcej"
+          }
+        ],
+        "example": {
+          "pl": "Dzisiaj mam dużo pracy.",
+          "en": "I have a lot of work today.",
+          "ru": "Сегодня у меня много работы."
+        },
+        "acceptedAnswers": [
+          "dużo",
+          "wiele",
+          "sporo"
+        ],
+        "topic": "adverbs",
+        "illustrationBrief": "A person at a desk surrounded by many orderly stacks of tasks and tools. Original scene; no text, logos, or mascot.",
+        "recognitionDistractors": [
+          "mało",
+          "trochę",
+          "wcale"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": [],
+        "usageNote": {
+          "en": "With countable nouns, use genitive plural; with mass nouns, genitive singular: dużo książek, dużo wody. This selected use is an indefinite quantity word with a genitive noun; distinguish it from degree or verb-modifying uses.",
+          "ru": "С исчисляемыми существительными употребляется родительный множественного числа, с неисчисляемыми — родительный единственного: dużo książek, dużo wody. В выбранном употреблении это неопределённое количество с существительным в родительном падеже; его следует отличать от обозначения степени признака или действия."
+        },
+        "answerEvidenceNote": {
+          "en": "An accepted equivalent is linguistically correct; only the target lemma demonstrates recall of this particular word. Show the target after an equivalent answer and retain the actual answer in review evidence.",
+          "ru": "Допустимый эквивалент лингвистически верен, но лишь целевое слово показывает воспроизведение именно этого слова. После эквивалента покажите целевое слово и сохраните фактический ответ в данных повторения."
+        }
+      }
+    },
+    {
+      "selectionNumber": 460,
+      "before": {
+        "selectionNumber": 460,
+        "lemma": "mało",
+        "partOfSpeech": "adverb",
+        "sense": "small-quantity",
+        "meaning": {
+          "en": "little; not much",
+          "ru": "мало"
+        },
+        "forms": [
+          {
+            "label": "inflection",
+            "value": "invariable"
+          },
+          {
+            "label": "comparative",
+            "value": "mniej"
+          },
+          {
+            "label": "superlative",
+            "value": "najmniej"
+          }
+        ],
+        "example": {
+          "pl": "W lodówce zostało mało mleka.",
+          "en": "There is little milk left in the fridge.",
+          "ru": "В холодильнике осталось мало молока."
+        },
+        "acceptedAnswers": [
+          "mało"
+        ],
+        "topic": "adverbs",
+        "illustrationBrief": "A transparent milk bottle with only a shallow amount at the bottom inside a fridge. Original scene; no text, logos, or mascot.",
+        "recognitionDistractors": [
+          "dużo",
+          "mnóstwo",
+          "więcej"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": [],
+        "usageNote": {
+          "en": "With a noun expressing the quantity, use the genitive: mało mleka, mało książek.",
+          "ru": "Существительное, обозначающее количество, ставится в родительном падеже: mało mleka, mało książek."
+        }
+      },
+      "after": {
+        "selectionNumber": 460,
+        "lemma": "mało",
+        "partOfSpeech": "numeral",
+        "sense": "small-quantity",
+        "meaning": {
+          "en": "little; not much",
+          "ru": "мало"
+        },
+        "forms": [
+          {
+            "label": "inflection",
+            "value": "invariable"
+          },
+          {
+            "label": "related quantity expression (more/less)",
+            "value": "mniej"
+          },
+          {
+            "label": "related quantity expression (most/least)",
+            "value": "najmniej"
+          }
+        ],
+        "example": {
+          "pl": "W lodówce zostało mało mleka.",
+          "en": "There is little milk left in the fridge.",
+          "ru": "В холодильнике осталось мало молока."
+        },
+        "acceptedAnswers": [
+          "mało",
+          "niewiele",
+          "niedużo"
+        ],
+        "topic": "adverbs",
+        "illustrationBrief": "A transparent milk bottle with only a shallow amount at the bottom inside a fridge. Original scene; no text, logos, or mascot.",
+        "recognitionDistractors": [
+          "dużo",
+          "mnóstwo",
+          "więcej"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": [],
+        "usageNote": {
+          "en": "With a noun expressing the quantity, use the genitive: mało mleka, mało książek. This selected use is an indefinite quantity word with a genitive noun; distinguish it from degree or verb-modifying uses.",
+          "ru": "Существительное, обозначающее количество, ставится в родительном падеже: mało mleka, mało książek. В выбранном употреблении это неопределённое количество с существительным в родительном падеже; его следует отличать от обозначения степени признака или действия."
+        },
+        "answerEvidenceNote": {
+          "en": "An accepted equivalent is linguistically correct; only the target lemma demonstrates recall of this particular word. Show the target after an equivalent answer and retain the actual answer in review evidence.",
+          "ru": "Допустимый эквивалент лингвистически верен, но лишь целевое слово показывает воспроизведение именно этого слова. После эквивалента покажите целевое слово и сохраните фактический ответ в данных повторения."
+        }
+      }
+    },
+    {
+      "selectionNumber": 462,
+      "before": {
+        "selectionNumber": 462,
+        "lemma": "trochę",
+        "partOfSpeech": "adverb",
+        "sense": "some-quantity",
+        "meaning": {
+          "en": "a little; some",
+          "ru": "немного"
+        },
+        "forms": [
+          {
+            "label": "inflection",
+            "value": "invariable"
+          }
+        ],
+        "example": {
+          "pl": "Dodaj trochę wody do zupy.",
+          "en": "Add a little water to the soup.",
+          "ru": "Добавь немного воды в суп."
+        },
+        "acceptedAnswers": [
+          "trochę"
+        ],
+        "topic": "adverbs",
+        "illustrationBrief": "A cook pouring a small splash of water from a cup into a soup pot. Original scene; no text, logos, or mascot.",
+        "recognitionDistractors": [
+          "dużo",
+          "mnóstwo",
+          "wcale"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": [],
+        "usageNote": {
+          "en": "Selected sense: a small quantity. Before a noun it takes the genitive, as in trochę wody.",
+          "ru": "Выбранное значение — небольшое количество. Перед существительным требует родительного падежа, например trochę wody."
+        }
+      },
+      "after": {
+        "selectionNumber": 462,
+        "lemma": "trochę",
+        "partOfSpeech": "numeral",
+        "sense": "some-quantity",
+        "meaning": {
+          "en": "a little; some",
+          "ru": "немного"
+        },
+        "forms": [
+          {
+            "label": "inflection",
+            "value": "invariable"
+          }
+        ],
+        "example": {
+          "pl": "Dodaj trochę wody do zupy.",
+          "en": "Add a little water to the soup.",
+          "ru": "Добавь немного воды в суп."
+        },
+        "acceptedAnswers": [
+          "trochę",
+          "nieco",
+          "odrobinę"
+        ],
+        "topic": "adverbs",
+        "illustrationBrief": "A cook pouring a small splash of water from a cup into a soup pot. Original scene; no text, logos, or mascot.",
+        "recognitionDistractors": [
+          "dużo",
+          "mnóstwo",
+          "wcale"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": [],
+        "usageNote": {
+          "en": "Selected sense: a small quantity. Before a noun it takes the genitive, as in trochę wody. This selected use is an indefinite quantity word with a genitive noun; distinguish it from degree or verb-modifying uses.",
+          "ru": "Выбранное значение — небольшое количество. Перед существительным требует родительного падежа, например trochę wody. В выбранном употреблении это неопределённое количество с существительным в родительном падеже; его следует отличать от обозначения степени признака или действия."
+        },
+        "answerEvidenceNote": {
+          "en": "An accepted equivalent is linguistically correct; only the target lemma demonstrates recall of this particular word. Show the target after an equivalent answer and retain the actual answer in review evidence.",
+          "ru": "Допустимый эквивалент лингвистически верен, но лишь целевое слово показывает воспроизведение именно этого слова. После эквивалента покажите целевое слово и сохраните фактический ответ в данных повторения."
+        }
+      }
+    },
+    {
+      "selectionNumber": 463,
+      "before": {
+        "selectionNumber": 463,
+        "lemma": "tutaj",
+        "partOfSpeech": "adverb",
+        "sense": "here-location",
+        "meaning": {
+          "en": "here",
+          "ru": "здесь"
+        },
+        "forms": [
+          {
+            "label": "inflection",
+            "value": "invariable"
+          }
+        ],
+        "example": {
+          "pl": "Usiądź tutaj, obok mnie.",
+          "en": "Sit here, next to me.",
+          "ru": "Сядь здесь, рядом со мной."
+        },
+        "acceptedAnswers": [
+          "tutaj"
+        ],
+        "topic": "adverbs",
+        "illustrationBrief": "A seated adult pointing to the immediately adjacent empty chair. Original scene; no text, logos, or mascot.",
+        "recognitionDistractors": [
+          "tam",
+          "daleko",
+          "wszędzie"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": []
+      },
+      "after": {
+        "selectionNumber": 463,
+        "lemma": "tutaj",
+        "partOfSpeech": "adverb",
+        "sense": "here-location",
+        "meaning": {
+          "en": "here",
+          "ru": "здесь"
+        },
+        "forms": [
+          {
+            "label": "inflection",
+            "value": "invariable"
+          }
+        ],
+        "example": {
+          "pl": "Usiądź tutaj, obok mnie.",
+          "en": "Sit here, next to me.",
+          "ru": "Сядь здесь, рядом со мной."
+        },
+        "acceptedAnswers": [
+          "tutaj",
+          "tu"
+        ],
+        "topic": "adverbs",
+        "illustrationBrief": "A seated adult pointing to the immediately adjacent empty chair. Original scene; no text, logos, or mascot.",
+        "recognitionDistractors": [
+          "tam",
+          "daleko",
+          "wszędzie"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": [],
+        "answerEvidenceNote": {
+          "en": "An accepted equivalent is linguistically correct; only the target lemma demonstrates recall of this particular word. Show the target after an equivalent answer and retain the actual answer in review evidence.",
+          "ru": "Допустимый эквивалент лингвистически верен, но лишь целевое слово показывает воспроизведение именно этого слова. После эквивалента покажите целевое слово и сохраните фактический ответ в данных повторения."
+        }
+      }
+    },
+    {
+      "selectionNumber": 469,
+      "before": {
+        "selectionNumber": 469,
+        "lemma": "dzisiaj",
+        "partOfSpeech": "adverb",
+        "sense": "today",
+        "meaning": {
+          "en": "today",
+          "ru": "сегодня"
+        },
+        "forms": [
+          {
+            "label": "inflection",
+            "value": "invariable"
+          }
+        ],
+        "example": {
+          "pl": "Dzisiaj pracuję w domu.",
+          "en": "I am working at home today.",
+          "ru": "Сегодня я работаю дома."
+        },
+        "acceptedAnswers": [
+          "dzisiaj"
+        ],
+        "topic": "adverbs",
+        "illustrationBrief": "A person at a home desk in daylight with a blank current-day calendar page highlighted by a colored frame. Original scene; no text, logos, or mascot.",
+        "recognitionDistractors": [
+          "wczoraj",
+          "jutro",
+          "pojutrze"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": []
+      },
+      "after": {
+        "selectionNumber": 469,
+        "lemma": "dzisiaj",
+        "partOfSpeech": "adverb",
+        "sense": "today",
+        "meaning": {
+          "en": "today",
+          "ru": "сегодня"
+        },
+        "forms": [
+          {
+            "label": "inflection",
+            "value": "invariable"
+          }
+        ],
+        "example": {
+          "pl": "Dzisiaj pracuję w domu.",
+          "en": "I am working at home today.",
+          "ru": "Сегодня я работаю дома."
+        },
+        "acceptedAnswers": [
+          "dzisiaj",
+          "dziś"
+        ],
+        "topic": "adverbs",
+        "illustrationBrief": "A person at a home desk in daylight with a blank current-day calendar page highlighted by a colored frame. Original scene; no text, logos, or mascot.",
+        "recognitionDistractors": [
+          "wczoraj",
+          "jutro",
+          "pojutrze"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": [],
+        "answerEvidenceNote": {
+          "en": "An accepted equivalent is linguistically correct; only the target lemma demonstrates recall of this particular word. Show the target after an equivalent answer and retain the actual answer in review evidence.",
+          "ru": "Допустимый эквивалент лингвистически верен, но лишь целевое слово показывает воспроизведение именно этого слова. После эквивалента покажите целевое слово и сохраните фактический ответ в данных повторения."
+        }
+      }
+    },
+    {
+      "selectionNumber": 474,
+      "before": {
+        "selectionNumber": 474,
+        "lemma": "czasem",
+        "partOfSpeech": "adverb",
+        "sense": "sometimes-frequency",
+        "meaning": {
+          "en": "sometimes",
+          "ru": "иногда"
+        },
+        "forms": [
+          {
+            "label": "inflection",
+            "value": "invariable"
+          }
+        ],
+        "example": {
+          "pl": "Czasem jem śniadanie na balkonie.",
+          "en": "Sometimes I eat breakfast on the balcony.",
+          "ru": "Иногда я завтракаю на балконе."
+        },
+        "acceptedAnswers": [
+          "czasem",
+          "czasami"
+        ],
+        "topic": "adverbs",
+        "illustrationBrief": "A row of several daily breakfast scenes with only a few set on a balcony. Original scene; no text, logos, or mascot.",
+        "recognitionDistractors": [
+          "zawsze",
+          "nigdy",
+          "codziennie"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": [],
+        "usageNote": {
+          "en": "Czasami is an ordinary synonym of czasem in this frequency sense; both mean sometimes.",
+          "ru": "Czasami — обычный синоним czasem в значении частотности; оба слова означают «иногда»."
+        }
+      },
+      "after": {
+        "selectionNumber": 474,
+        "lemma": "czasem",
+        "partOfSpeech": "adverb",
+        "sense": "sometimes-frequency",
+        "meaning": {
+          "en": "sometimes",
+          "ru": "иногда"
+        },
+        "forms": [
+          {
+            "label": "inflection",
+            "value": "invariable"
+          }
+        ],
+        "example": {
+          "pl": "Czasem jem śniadanie na balkonie.",
+          "en": "Sometimes I eat breakfast on the balcony.",
+          "ru": "Иногда я завтракаю на балконе."
+        },
+        "acceptedAnswers": [
+          "czasem",
+          "czasami"
+        ],
+        "topic": "adverbs",
+        "illustrationBrief": "A row of several daily breakfast scenes with only a few set on a balcony. Original scene; no text, logos, or mascot.",
+        "recognitionDistractors": [
+          "zawsze",
+          "nigdy",
+          "codziennie"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": [],
+        "usageNote": {
+          "en": "Czasami is an ordinary synonym of czasem in this frequency sense; both mean sometimes.",
+          "ru": "Czasami — обычный синоним czasem в значении частотности; оба слова означают «иногда»."
+        },
+        "answerEvidenceNote": {
+          "en": "An accepted equivalent is linguistically correct; only the target lemma demonstrates recall of this particular word. Show the target after an equivalent answer and retain the actual answer in review evidence.",
+          "ru": "Допустимый эквивалент лингвистически верен, но лишь целевое слово показывает воспроизведение именно этого слова. После эквивалента покажите целевое слово и сохраните фактический ответ в данных повторения."
+        }
+      }
+    },
+    {
+      "selectionNumber": 478,
+      "before": {
+        "selectionNumber": 478,
+        "lemma": "szybko",
+        "partOfSpeech": "adverb",
+        "sense": "quickly-speed",
+        "meaning": {
+          "en": "quickly; fast",
+          "ru": "быстро"
+        },
+        "forms": [
+          {
+            "label": "inflection",
+            "value": "invariable"
+          },
+          {
+            "label": "comparative",
+            "value": "szybciej"
+          },
+          {
+            "label": "superlative",
+            "value": "najszybciej"
+          }
+        ],
+        "example": {
+          "pl": "Ten pies biega bardzo szybko.",
+          "en": "This dog runs very fast.",
+          "ru": "Эта собака бегает очень быстро."
+        },
+        "acceptedAnswers": [
+          "szybko"
+        ],
+        "topic": "adverbs",
+        "illustrationBrief": "An ordinary dog sprinting across a field with clear motion streaks behind it. Original scene; no text, logos, or mascot.",
+        "recognitionDistractors": [
+          "wolno",
+          "spokojnie",
+          "ostrożnie"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": []
+      },
+      "after": {
+        "selectionNumber": 478,
+        "lemma": "szybko",
+        "partOfSpeech": "adverb",
+        "sense": "quickly-speed",
+        "meaning": {
+          "en": "quickly; fast",
+          "ru": "быстро"
+        },
+        "forms": [
+          {
+            "label": "inflection",
+            "value": "invariable"
+          },
+          {
+            "label": "comparative",
+            "value": "szybciej"
+          },
+          {
+            "label": "superlative",
+            "value": "najszybciej"
+          }
+        ],
+        "example": {
+          "pl": "Ten pies biega bardzo szybko.",
+          "en": "This dog runs very fast.",
+          "ru": "Эта собака бегает очень быстро."
+        },
+        "acceptedAnswers": [
+          "szybko",
+          "prędko"
+        ],
+        "topic": "adverbs",
+        "illustrationBrief": "An ordinary dog sprinting across a field with clear motion streaks behind it. Original scene; no text, logos, or mascot.",
+        "recognitionDistractors": [
+          "wolno",
+          "spokojnie",
+          "ostrożnie"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": [],
+        "answerEvidenceNote": {
+          "en": "An accepted equivalent is linguistically correct; only the target lemma demonstrates recall of this particular word. Show the target after an equivalent answer and retain the actual answer in review evidence.",
+          "ru": "Допустимый эквивалент лингвистически верен, но лишь целевое слово показывает воспроизведение именно этого слова. После эквивалента покажите целевое слово и сохраните фактический ответ в данных повторения."
+        }
+      }
+    },
+    {
+      "selectionNumber": 479,
+      "before": {
+        "selectionNumber": 479,
+        "lemma": "wolno",
+        "partOfSpeech": "adverb",
+        "sense": "slowly-speed",
+        "meaning": {
+          "en": "slowly (at low speed)",
+          "ru": "медленно"
+        },
+        "forms": [
+          {
+            "label": "inflection",
+            "value": "invariable"
+          },
+          {
+            "label": "comparative",
+            "value": "wolniej"
+          },
+          {
+            "label": "superlative",
+            "value": "najwolniej"
+          }
+        ],
+        "example": {
+          "pl": "Babcia idzie wolno, więc na nią czekamy.",
+          "en": "Grandma walks slowly, so we wait for her.",
+          "ru": "Бабушка идёт медленно, поэтому мы её ждём."
+        },
+        "acceptedAnswers": [
+          "wolno"
+        ],
+        "topic": "adverbs",
+        "illustrationBrief": "An older woman moving slowly along a path while family members wait a short distance ahead. Original scene; no text, logos, or mascot.",
+        "recognitionDistractors": [
+          "szybko",
+          "głośno",
+          "daleko"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": [],
+        "usageNote": {
+          "en": "Selected sense: slowly. The separate impersonal use wolno + infinitive means that something is permitted.",
+          "ru": "Выбранное значение — «медленно». В отдельном безличном употреблении wolno + инфинитив означает «можно, разрешено»."
+        }
+      },
+      "after": {
+        "selectionNumber": 479,
+        "lemma": "wolno",
+        "partOfSpeech": "adverb",
+        "sense": "slowly-speed",
+        "meaning": {
+          "en": "slowly (at low speed)",
+          "ru": "медленно"
+        },
+        "forms": [
+          {
+            "label": "inflection",
+            "value": "invariable"
+          },
+          {
+            "label": "comparative",
+            "value": "wolniej"
+          },
+          {
+            "label": "superlative",
+            "value": "najwolniej"
+          }
+        ],
+        "example": {
+          "pl": "Babcia idzie wolno, więc na nią czekamy.",
+          "en": "Grandma walks slowly, so we wait for her.",
+          "ru": "Бабушка идёт медленно, поэтому мы её ждём."
+        },
+        "acceptedAnswers": [
+          "wolno",
+          "powoli",
+          "pomału"
+        ],
+        "topic": "adverbs",
+        "illustrationBrief": "An older woman moving slowly along a path while family members wait a short distance ahead. Original scene; no text, logos, or mascot.",
+        "recognitionDistractors": [
+          "szybko",
+          "głośno",
+          "daleko"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": [],
+        "usageNote": {
+          "en": "Selected sense: slowly. The separate impersonal use wolno + infinitive means that something is permitted.",
+          "ru": "Выбранное значение — «медленно». В отдельном безличном употреблении wolno + инфинитив означает «можно, разрешено»."
+        },
+        "answerEvidenceNote": {
+          "en": "An accepted equivalent is linguistically correct; only the target lemma demonstrates recall of this particular word. Show the target after an equivalent answer and retain the actual answer in review evidence.",
+          "ru": "Допустимый эквивалент лингвистически верен, но лишь целевое слово показывает воспроизведение именно этого слова. После эквивалента покажите целевое слово и сохраните фактический ответ в данных повторения."
+        }
+      }
+    },
+    {
+      "selectionNumber": 480,
+      "before": {
+        "selectionNumber": 480,
+        "lemma": "razem",
+        "partOfSpeech": "adverb",
+        "sense": "together",
+        "meaning": {
+          "en": "together",
+          "ru": "вместе"
+        },
+        "forms": [
+          {
+            "label": "inflection",
+            "value": "invariable"
+          }
+        ],
+        "example": {
+          "pl": "Razem przygotujemy kolację.",
+          "en": "We will prepare dinner together.",
+          "ru": "Мы вместе приготовим ужин."
+        },
+        "acceptedAnswers": [
+          "razem"
+        ],
+        "topic": "adverbs",
+        "illustrationBrief": "Two adults side by side chopping vegetables and stirring a pot in the same kitchen. Original scene; no text, logos, or mascot.",
+        "recognitionDistractors": [
+          "osobno",
+          "samotnie",
+          "oddzielnie"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": []
+      },
+      "after": {
+        "selectionNumber": 480,
+        "lemma": "razem",
+        "partOfSpeech": "adverb",
+        "sense": "together",
+        "meaning": {
+          "en": "together",
+          "ru": "вместе"
+        },
+        "forms": [
+          {
+            "label": "inflection",
+            "value": "invariable"
+          }
+        ],
+        "example": {
+          "pl": "Razem przygotujemy kolację.",
+          "en": "We will prepare dinner together.",
+          "ru": "Мы вместе приготовим ужин."
+        },
+        "acceptedAnswers": [
+          "razem",
+          "wspólnie"
+        ],
+        "topic": "adverbs",
+        "illustrationBrief": "Two adults side by side chopping vegetables and stirring a pot in the same kitchen. Original scene; no text, logos, or mascot.",
+        "recognitionDistractors": [
+          "osobno",
+          "samotnie",
+          "oddzielnie"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": [],
+        "answerEvidenceNote": {
+          "en": "An accepted equivalent is linguistically correct; only the target lemma demonstrates recall of this particular word. Show the target after an equivalent answer and retain the actual answer in review evidence.",
+          "ru": "Допустимый эквивалент лингвистически верен, но лишь целевое слово показывает воспроизведение именно этого слова. После эквивалента покажите целевое слово и сохраните фактический ответ в данных повторения."
+        }
+      }
+    },
+    {
+      "selectionNumber": 481,
+      "before": {
+        "selectionNumber": 481,
+        "lemma": "blisko",
+        "partOfSpeech": "adverb",
+        "sense": "near-distance",
+        "meaning": {
+          "en": "near; nearby",
+          "ru": "близко"
+        },
+        "forms": [
+          {
+            "label": "inflection",
+            "value": "invariable"
+          },
+          {
+            "label": "comparative",
+            "value": "bliżej"
+          },
+          {
+            "label": "superlative",
+            "value": "najbliżej"
+          }
+        ],
+        "example": {
+          "pl": "Szkoła jest blisko, więc idziemy pieszo.",
+          "en": "The school is nearby, so we are walking.",
+          "ru": "Школа близко, поэтому мы идём пешком."
+        },
+        "acceptedAnswers": [
+          "blisko"
+        ],
+        "topic": "adverbs",
+        "illustrationBrief": "A home and school separated by just a short visible footpath. Original scene; no text, logos, or mascot.",
+        "recognitionDistractors": [
+          "daleko",
+          "wysoko",
+          "głęboko"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": []
+      },
+      "after": {
+        "selectionNumber": 481,
+        "lemma": "blisko",
+        "partOfSpeech": "adverb",
+        "sense": "near-distance",
+        "meaning": {
+          "en": "near; nearby",
+          "ru": "близко"
+        },
+        "forms": [
+          {
+            "label": "inflection",
+            "value": "invariable"
+          },
+          {
+            "label": "comparative",
+            "value": "bliżej"
+          },
+          {
+            "label": "superlative",
+            "value": "najbliżej"
+          }
+        ],
+        "example": {
+          "pl": "Szkoła jest blisko, więc idziemy pieszo.",
+          "en": "The school is nearby, so we are walking.",
+          "ru": "Школа близко, поэтому мы идём пешком."
+        },
+        "acceptedAnswers": [
+          "blisko",
+          "niedaleko"
+        ],
+        "topic": "adverbs",
+        "illustrationBrief": "A home and school separated by just a short visible footpath. Original scene; no text, logos, or mascot.",
+        "recognitionDistractors": [
+          "daleko",
+          "wysoko",
+          "głęboko"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": [],
+        "answerEvidenceNote": {
+          "en": "An accepted equivalent is linguistically correct; only the target lemma demonstrates recall of this particular word. Show the target after an equivalent answer and retain the actual answer in review evidence.",
+          "ru": "Допустимый эквивалент лингвистически верен, но лишь целевое слово показывает воспроизведение именно этого слова. После эквивалента покажите целевое слово и сохраните фактический ответ в данных повторения."
+        }
+      }
+    },
+    {
+      "selectionNumber": 483,
+      "before": {
+        "selectionNumber": 483,
+        "lemma": "potem",
+        "partOfSpeech": "adverb",
+        "sense": "afterwards-time",
+        "meaning": {
+          "en": "afterwards; then",
+          "ru": "потом; затем"
+        },
+        "forms": [
+          {
+            "label": "inflection",
+            "value": "invariable"
+          }
+        ],
+        "example": {
+          "pl": "Najpierw zjem obiad, a potem pójdę na spacer.",
+          "en": "First I will eat lunch, and then I will go for a walk.",
+          "ru": "Сначала я пообедаю, а потом пойду гулять."
+        },
+        "acceptedAnswers": [
+          "potem"
+        ],
+        "topic": "adverbs",
+        "illustrationBrief": "A simple two-stage scene showing the same person finishing lunch and subsequently walking outside. Original scene; no text, logos, or mascot.",
+        "recognitionDistractors": [
+          "wcześniej",
+          "teraz",
+          "przedtem"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": []
+      },
+      "after": {
+        "selectionNumber": 483,
+        "lemma": "potem",
+        "partOfSpeech": "adverb",
+        "sense": "afterwards-time",
+        "meaning": {
+          "en": "afterwards; then",
+          "ru": "потом; затем"
+        },
+        "forms": [
+          {
+            "label": "inflection",
+            "value": "invariable"
+          }
+        ],
+        "example": {
+          "pl": "Najpierw zjem obiad, a potem pójdę na spacer.",
+          "en": "First I will eat lunch, and then I will go for a walk.",
+          "ru": "Сначала я пообедаю, а потом пойду гулять."
+        },
+        "acceptedAnswers": [
+          "potem",
+          "następnie",
+          "później"
+        ],
+        "topic": "adverbs",
+        "illustrationBrief": "A simple two-stage scene showing the same person finishing lunch and subsequently walking outside. Original scene; no text, logos, or mascot.",
+        "recognitionDistractors": [
+          "wcześniej",
+          "teraz",
+          "przedtem"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": [],
+        "answerEvidenceNote": {
+          "en": "An accepted equivalent is linguistically correct; only the target lemma demonstrates recall of this particular word. Show the target after an equivalent answer and retain the actual answer in review evidence.",
+          "ru": "Допустимый эквивалент лингвистически верен, но лишь целевое слово показывает воспроизведение именно этого слова. После эквивалента покажите целевое слово и сохраните фактический ответ в данных повторения."
+        }
+      }
+    },
+    {
+      "selectionNumber": 484,
+      "before": {
+        "selectionNumber": 484,
+        "lemma": "pieniądz",
+        "partOfSpeech": "noun",
+        "sense": "money",
+        "meaning": {
+          "en": "money",
+          "ru": "деньги"
+        },
+        "forms": [
+          {
+            "label": "gender",
+            "value": "masculine inanimate"
+          },
+          {
+            "label": "genitive singular",
+            "value": "pieniądza"
+          },
+          {
+            "label": "nominative plural",
+            "value": "pieniądze"
+          },
+          {
+            "label": "genitive plural",
+            "value": "pieniędzy"
+          }
+        ],
+        "example": {
+          "pl": "Potrzebuję pieniędzy na bilet.",
+          "en": "I need money for a ticket.",
+          "ru": "Мне нужны деньги на билет."
+        },
+        "acceptedAnswers": [
+          "pieniądz"
+        ],
+        "topic": "society",
+        "illustrationBrief": "A hand taking coins and plain banknotes from a wallet beside a ticket machine without writing. Original scene; no text, logos, or mascot.",
+        "recognitionDistractors": [
+          "bilet",
+          "portfel",
+          "rachunek"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": [],
+        "usageNote": {
+          "en": "Dictionary headword: pieniądz. Everyday money is usually expressed by the plural pieniądze; genitive plural pieniędzy. Singular can refer to an individual piece of money or money as an economic concept.",
+          "ru": "Словарная форма — pieniądz. В повседневной речи «деньги» обычно передаётся множественным числом pieniądze; родительный множественного — pieniędzy. Единственное число может обозначать отдельный денежный знак или деньги как экономическое понятие."
+        }
+      },
+      "after": {
+        "selectionNumber": 484,
+        "lemma": "pieniądz",
+        "partOfSpeech": "noun",
+        "sense": "money",
+        "meaning": {
+          "en": "money",
+          "ru": "деньги"
+        },
+        "forms": [
+          {
+            "label": "gender",
+            "value": "masculine inanimate"
+          },
+          {
+            "label": "genitive singular",
+            "value": "pieniądza"
+          },
+          {
+            "label": "nominative plural",
+            "value": "pieniądze"
+          },
+          {
+            "label": "genitive plural",
+            "value": "pieniędzy"
+          }
+        ],
+        "example": {
+          "pl": "Potrzebuję pieniędzy na bilet.",
+          "en": "I need money for a ticket.",
+          "ru": "Мне нужны деньги на билет."
+        },
+        "acceptedAnswers": [
+          "pieniądz",
+          "pieniądze"
+        ],
+        "topic": "society",
+        "illustrationBrief": "A hand taking coins and plain banknotes from a wallet beside a ticket machine without writing. Original scene; no text, logos, or mascot.",
+        "recognitionDistractors": [
+          "bilet",
+          "portfel",
+          "rachunek"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": [],
+        "usageNote": {
+          "en": "Dictionary headword: pieniądz. Everyday money is usually expressed by the plural pieniądze; genitive plural pieniędzy. Singular can refer to an individual piece of money or money as an economic concept.",
+          "ru": "Словарная форма — pieniądz. В повседневной речи «деньги» обычно передаётся множественным числом pieniądze; родительный множественного — pieniędzy. Единственное число может обозначать отдельный денежный знак или деньги как экономическое понятие."
+        },
+        "answerEvidenceNote": {
+          "en": "An accepted equivalent is linguistically correct; only the target lemma demonstrates recall of this particular word. Show the target after an equivalent answer and retain the actual answer in review evidence.",
+          "ru": "Допустимый эквивалент лингвистически верен, но лишь целевое слово показывает воспроизведение именно этого слова. После эквивалента покажите целевое слово и сохраните фактический ответ в данных повторения."
+        }
+      }
+    },
+    {
+      "selectionNumber": 487,
+      "before": {
+        "selectionNumber": 487,
+        "lemma": "karta",
+        "partOfSpeech": "noun",
+        "sense": "payment-card",
+        "meaning": {
+          "en": "payment card",
+          "ru": "платёжная карта"
+        },
+        "forms": [
+          {
+            "label": "gender",
+            "value": "feminine"
+          },
+          {
+            "label": "genitive singular",
+            "value": "karty"
+          },
+          {
+            "label": "nominative plural",
+            "value": "karty"
+          }
+        ],
+        "example": {
+          "pl": "Za zakupy zapłacę kartą.",
+          "en": "I will pay for the shopping by card.",
+          "ru": "Я заплачу за покупки картой."
+        },
+        "acceptedAnswers": [
+          "karta"
+        ],
+        "topic": "society",
+        "illustrationBrief": "A hand tapping a plain bank card with a chip against a payment terminal. Original scene; no text, logos, or mascot.",
+        "recognitionDistractors": [
+          "gotówka",
+          "portfel",
+          "paragon"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": [],
+        "usageNote": {
+          "en": "Selected sense: a payment card, often called karta płatnicza. Karta has other card and sheet senses.",
+          "ru": "Выбранное значение — платёжная карта, часто karta płatnicza. У karta есть и другие значения карты или листа."
+        }
+      },
+      "after": {
+        "selectionNumber": 487,
+        "lemma": "karta",
+        "partOfSpeech": "noun",
+        "sense": "payment-card",
+        "meaning": {
+          "en": "payment card",
+          "ru": "платёжная карта"
+        },
+        "forms": [
+          {
+            "label": "gender",
+            "value": "feminine"
+          },
+          {
+            "label": "genitive singular",
+            "value": "karty"
+          },
+          {
+            "label": "nominative plural",
+            "value": "karty"
+          }
+        ],
+        "example": {
+          "pl": "Za zakupy zapłacę kartą.",
+          "en": "I will pay for the shopping by card.",
+          "ru": "Я заплачу за покупки картой."
+        },
+        "acceptedAnswers": [
+          "karta",
+          "karta płatnicza"
+        ],
+        "topic": "society",
+        "illustrationBrief": "A hand tapping a plain bank card with a chip against a payment terminal. Original scene; no text, logos, or mascot.",
+        "recognitionDistractors": [
+          "gotówka",
+          "portfel",
+          "paragon"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": [],
+        "usageNote": {
+          "en": "Selected sense: a payment card, often called karta płatnicza. Karta has other card and sheet senses.",
+          "ru": "Выбранное значение — платёжная карта, часто karta płatnicza. У karta есть и другие значения карты или листа."
+        },
+        "answerEvidenceNote": {
+          "en": "An accepted equivalent is linguistically correct; only the target lemma demonstrates recall of this particular word. Show the target after an equivalent answer and retain the actual answer in review evidence.",
+          "ru": "Допустимый эквивалент лингвистически верен, но лишь целевое слово показывает воспроизведение именно этого слова. После эквивалента покажите целевое слово и сохраните фактический ответ в данных повторения."
+        }
+      }
+    },
+    {
+      "selectionNumber": 488,
+      "before": {
+        "selectionNumber": 488,
+        "lemma": "konto",
+        "partOfSpeech": "noun",
+        "sense": "bank-account",
+        "meaning": {
+          "en": "bank account",
+          "ru": "банковский счёт"
+        },
+        "forms": [
+          {
+            "label": "gender",
+            "value": "neuter"
+          },
+          {
+            "label": "genitive singular",
+            "value": "konta"
+          },
+          {
+            "label": "nominative plural",
+            "value": "konta"
+          }
+        ],
+        "example": {
+          "pl": "Przeleję pieniądze na twoje konto.",
+          "en": "I will transfer money to your account.",
+          "ru": "Я переведу деньги на твой счёт."
+        },
+        "acceptedAnswers": [
+          "konto"
+        ],
+        "topic": "society",
+        "illustrationBrief": "Two people beside a bank building with a simple visual flow of coins from one personal bank container to another. Original scene; no text, logos, or mascot.",
+        "recognitionDistractors": [
+          "portfel",
+          "moneta",
+          "banknot"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": [],
+        "usageNote": {
+          "en": "Selected sense: a bank account. Konto can also mean an account in an online service.",
+          "ru": "Выбранное значение — банковский счёт. Konto также может обозначать учётную запись в онлайн-сервисе."
+        }
+      },
+      "after": {
+        "selectionNumber": 488,
+        "lemma": "konto",
+        "partOfSpeech": "noun",
+        "sense": "bank-account",
+        "meaning": {
+          "en": "bank account",
+          "ru": "банковский счёт"
+        },
+        "forms": [
+          {
+            "label": "gender",
+            "value": "neuter"
+          },
+          {
+            "label": "genitive singular",
+            "value": "konta"
+          },
+          {
+            "label": "nominative plural",
+            "value": "konta"
+          }
+        ],
+        "example": {
+          "pl": "Przeleję pieniądze na twoje konto.",
+          "en": "I will transfer money to your account.",
+          "ru": "Я переведу деньги на твой счёт."
+        },
+        "acceptedAnswers": [
+          "konto",
+          "konto bankowe",
+          "rachunek bankowy"
+        ],
+        "topic": "society",
+        "illustrationBrief": "Two people beside a bank building with a simple visual flow of coins from one personal bank container to another. Original scene; no text, logos, or mascot.",
+        "recognitionDistractors": [
+          "portfel",
+          "moneta",
+          "banknot"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": [],
+        "usageNote": {
+          "en": "Selected sense: a bank account. Konto can also mean an account in an online service.",
+          "ru": "Выбранное значение — банковский счёт. Konto также может обозначать учётную запись в онлайн-сервисе."
+        },
+        "answerEvidenceNote": {
+          "en": "An accepted equivalent is linguistically correct; only the target lemma demonstrates recall of this particular word. Show the target after an equivalent answer and retain the actual answer in review evidence.",
+          "ru": "Допустимый эквивалент лингвистически верен, но лишь целевое слово показывает воспроизведение именно этого слова. После эквивалента покажите целевое слово и сохраните фактический ответ в данных повторения."
+        }
+      }
+    },
+    {
+      "selectionNumber": 490,
+      "before": {
+        "selectionNumber": 490,
+        "lemma": "problem",
+        "partOfSpeech": "noun",
+        "sense": "difficulty",
+        "meaning": {
+          "en": "problem; difficulty",
+          "ru": "проблема; затруднение"
+        },
+        "forms": [
+          {
+            "label": "gender",
+            "value": "masculine inanimate"
+          },
+          {
+            "label": "genitive singular",
+            "value": "problemu"
+          },
+          {
+            "label": "nominative plural",
+            "value": "problemy"
+          }
+        ],
+        "example": {
+          "pl": "Mam problem z otwarciem tego pliku.",
+          "en": "I have a problem opening this file.",
+          "ru": "У меня проблема с открытием этого файла."
+        },
+        "acceptedAnswers": [
+          "problem"
+        ],
+        "topic": "society",
+        "illustrationBrief": "A frustrated person unable to open a file represented by a closed folder icon on a laptop. Original scene; no text, logos, or mascot.",
+        "recognitionDistractors": [
+          "rozwiązanie",
+          "sukces",
+          "pomoc"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": []
+      },
+      "after": {
+        "selectionNumber": 490,
+        "lemma": "problem",
+        "partOfSpeech": "noun",
+        "sense": "difficulty",
+        "meaning": {
+          "en": "problem; difficulty",
+          "ru": "проблема; затруднение"
+        },
+        "forms": [
+          {
+            "label": "gender",
+            "value": "masculine inanimate"
+          },
+          {
+            "label": "genitive singular",
+            "value": "problemu"
+          },
+          {
+            "label": "nominative plural",
+            "value": "problemy"
+          }
+        ],
+        "example": {
+          "pl": "Mam problem z otwarciem tego pliku.",
+          "en": "I have a problem opening this file.",
+          "ru": "У меня проблема с открытием этого файла."
+        },
+        "acceptedAnswers": [
+          "problem",
+          "trudność"
+        ],
+        "topic": "society",
+        "illustrationBrief": "A frustrated person unable to open a file represented by a closed folder icon on a laptop. Original scene; no text, logos, or mascot.",
+        "recognitionDistractors": [
+          "rozwiązanie",
+          "sukces",
+          "pomoc"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": [],
+        "answerEvidenceNote": {
+          "en": "An accepted equivalent is linguistically correct; only the target lemma demonstrates recall of this particular word. Show the target after an equivalent answer and retain the actual answer in review evidence.",
+          "ru": "Допустимый эквивалент лингвистически верен, но лишь целевое слово показывает воспроизведение именно этого слова. После эквивалента покажите целевое слово и сохраните фактический ответ в данных повторения."
+        }
+      }
+    },
+    {
+      "selectionNumber": 492,
+      "before": {
+        "selectionNumber": 492,
+        "lemma": "rzecz",
+        "partOfSpeech": "noun",
+        "sense": "physical-thing",
+        "meaning": {
+          "en": "thing; object",
+          "ru": "вещь; предмет"
+        },
+        "forms": [
+          {
+            "label": "gender",
+            "value": "feminine"
+          },
+          {
+            "label": "genitive singular",
+            "value": "rzeczy"
+          },
+          {
+            "label": "nominative plural",
+            "value": "rzeczy"
+          }
+        ],
+        "example": {
+          "pl": "Zabierz swoje rzeczy z krzesła.",
+          "en": "Take your things off the chair.",
+          "ru": "Убери свои вещи со стула."
+        },
+        "acceptedAnswers": [
+          "rzecz"
+        ],
+        "topic": "society",
+        "illustrationBrief": "A scarf, book, and small bag left together on a chair with a hand collecting them. Original scene; no text, logos, or mascot.",
+        "recognitionDistractors": [
+          "osoba",
+          "zwierzę",
+          "miejsce"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": [],
+        "usageNote": {
+          "en": "Selected sense: a physical thing. The plural rzeczy is frequent when referring to personal belongings.",
+          "ru": "Выбранное значение — физический предмет. Множественное число rzeczy часто обозначает личные вещи."
+        }
+      },
+      "after": {
+        "selectionNumber": 492,
+        "lemma": "rzecz",
+        "partOfSpeech": "noun",
+        "sense": "physical-thing",
+        "meaning": {
+          "en": "thing; object",
+          "ru": "вещь; предмет"
+        },
+        "forms": [
+          {
+            "label": "gender",
+            "value": "feminine"
+          },
+          {
+            "label": "genitive singular",
+            "value": "rzeczy"
+          },
+          {
+            "label": "nominative plural",
+            "value": "rzeczy"
+          }
+        ],
+        "example": {
+          "pl": "Zabierz swoje rzeczy z krzesła.",
+          "en": "Take your things off the chair.",
+          "ru": "Убери свои вещи со стула."
+        },
+        "acceptedAnswers": [
+          "rzecz",
+          "przedmiot"
+        ],
+        "topic": "society",
+        "illustrationBrief": "A scarf, book, and small bag left together on a chair with a hand collecting them. Original scene; no text, logos, or mascot.",
+        "recognitionDistractors": [
+          "osoba",
+          "zwierzę",
+          "miejsce"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": [],
+        "usageNote": {
+          "en": "Selected sense: a physical thing. The plural rzeczy is frequent when referring to personal belongings.",
+          "ru": "Выбранное значение — физический предмет. Множественное число rzeczy часто обозначает личные вещи."
+        },
+        "answerEvidenceNote": {
+          "en": "An accepted equivalent is linguistically correct; only the target lemma demonstrates recall of this particular word. Show the target after an equivalent answer and retain the actual answer in review evidence.",
+          "ru": "Допустимый эквивалент лингвистически верен, но лишь целевое слово показывает воспроизведение именно этого слова. После эквивалента покажите целевое слово и сохраните фактический ответ в данных повторения."
+        }
+      }
+    },
+    {
+      "selectionNumber": 493,
+      "before": {
+        "selectionNumber": 493,
+        "lemma": "powód",
+        "partOfSpeech": "noun",
+        "sense": "reason",
+        "meaning": {
+          "en": "reason",
+          "ru": "причина"
+        },
+        "forms": [
+          {
+            "label": "gender",
+            "value": "masculine inanimate"
+          },
+          {
+            "label": "genitive singular",
+            "value": "powodu"
+          },
+          {
+            "label": "nominative plural",
+            "value": "powody"
+          }
+        ],
+        "example": {
+          "pl": "Jaki jest powód twojego spóźnienia?",
+          "en": "What is the reason for your lateness?",
+          "ru": "В чём причина твоего опоздания?"
+        },
+        "acceptedAnswers": [
+          "powód"
+        ],
+        "topic": "society",
+        "illustrationBrief": "A late arrival explaining a delayed bus using a thought vignette showing a traffic jam. Original scene; no text, logos, or mascot.",
+        "recognitionDistractors": [
+          "skutek",
+          "wynik",
+          "cel"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": [],
+        "usageNote": {
+          "en": "Selected sense: a reason why something happens. In legal language powód can instead mean a plaintiff.",
+          "ru": "Выбранное значение — причина происходящего. В юридическом языке powód также означает истца."
+        }
+      },
+      "after": {
+        "selectionNumber": 493,
+        "lemma": "powód",
+        "partOfSpeech": "noun",
+        "sense": "reason",
+        "meaning": {
+          "en": "reason; cause (why something happened)",
+          "ru": "причина"
+        },
+        "forms": [
+          {
+            "label": "gender",
+            "value": "masculine inanimate"
+          },
+          {
+            "label": "genitive singular",
+            "value": "powodu"
+          },
+          {
+            "label": "nominative plural",
+            "value": "powody"
+          }
+        ],
+        "example": {
+          "pl": "Jaki jest powód twojego spóźnienia?",
+          "en": "What is the reason for your lateness?",
+          "ru": "В чём причина твоего опоздания?"
+        },
+        "acceptedAnswers": [
+          "powód",
+          "przyczyna"
+        ],
+        "topic": "society",
+        "illustrationBrief": "A late arrival explaining a delayed bus using a thought vignette showing a traffic jam. Original scene; no text, logos, or mascot.",
+        "recognitionDistractors": [
+          "skutek",
+          "wynik",
+          "cel"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": [],
+        "usageNote": {
+          "en": "Selected sense: a reason why something happens. In legal language powód can instead mean a plaintiff.",
+          "ru": "Выбранное значение — причина происходящего. В юридическом языке powód также означает истца."
+        },
+        "answerEvidenceNote": {
+          "en": "An accepted equivalent is linguistically correct; only the target lemma demonstrates recall of this particular word. Show the target after an equivalent answer and retain the actual answer in review evidence.",
+          "ru": "Допустимый эквивалент лингвистически верен, но лишь целевое слово показывает воспроизведение именно этого слова. После эквивалента покажите целевое слово и сохраните фактический ответ в данных повторения."
+        }
+      }
+    },
+    {
+      "selectionNumber": 494,
+      "before": {
+        "selectionNumber": 494,
+        "lemma": "pomysł",
+        "partOfSpeech": "noun",
+        "sense": "idea",
+        "meaning": {
+          "en": "idea",
+          "ru": "идея; замысел"
+        },
+        "forms": [
+          {
+            "label": "gender",
+            "value": "masculine inanimate"
+          },
+          {
+            "label": "genitive singular",
+            "value": "pomysłu"
+          },
+          {
+            "label": "nominative plural",
+            "value": "pomysły"
+          }
+        ],
+        "example": {
+          "pl": "Mam pomysł na wspólny weekend.",
+          "en": "I have an idea for a weekend together.",
+          "ru": "У меня есть идея для совместных выходных."
+        },
+        "acceptedAnswers": [
+          "pomysł"
+        ],
+        "topic": "society",
+        "illustrationBrief": "A person excitedly proposing a picnic, with an imagined blanket and basket above the table. Original scene; no text, logos, or mascot.",
+        "recognitionDistractors": [
+          "problem",
+          "przypadek",
+          "wspomnienie"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": []
+      },
+      "after": {
+        "selectionNumber": 494,
+        "lemma": "pomysł",
+        "partOfSpeech": "noun",
+        "sense": "idea",
+        "meaning": {
+          "en": "idea",
+          "ru": "идея; замысел"
+        },
+        "forms": [
+          {
+            "label": "gender",
+            "value": "masculine inanimate"
+          },
+          {
+            "label": "genitive singular",
+            "value": "pomysłu"
+          },
+          {
+            "label": "nominative plural",
+            "value": "pomysły"
+          }
+        ],
+        "example": {
+          "pl": "Mam pomysł na wspólny weekend.",
+          "en": "I have an idea for a weekend together.",
+          "ru": "У меня есть идея для совместных выходных."
+        },
+        "acceptedAnswers": [
+          "pomysł",
+          "idea"
+        ],
+        "topic": "society",
+        "illustrationBrief": "A person excitedly proposing a picnic, with an imagined blanket and basket above the table. Original scene; no text, logos, or mascot.",
+        "recognitionDistractors": [
+          "problem",
+          "przypadek",
+          "wspomnienie"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": [],
+        "answerEvidenceNote": {
+          "en": "An accepted equivalent is linguistically correct; only the target lemma demonstrates recall of this particular word. Show the target after an equivalent answer and retain the actual answer in review evidence.",
+          "ru": "Допустимый эквивалент лингвистически верен, но лишь целевое слово показывает воспроизведение именно этого слова. После эквивалента покажите целевое слово и сохраните фактический ответ в данных повторения."
+        }
+      }
+    },
+    {
+      "selectionNumber": 499,
+      "before": {
+        "selectionNumber": 499,
+        "lemma": "strach",
+        "partOfSpeech": "noun",
+        "sense": "fear-feeling",
+        "meaning": {
+          "en": "fear",
+          "ru": "страх"
+        },
+        "forms": [
+          {
+            "label": "gender",
+            "value": "masculine inanimate"
+          },
+          {
+            "label": "genitive singular",
+            "value": "strachu"
+          },
+          {
+            "label": "nominative plural",
+            "value": "strachy"
+          }
+        ],
+        "example": {
+          "pl": "Czułem strach przed pierwszym lotem.",
+          "en": "I felt fear before my first flight.",
+          "ru": "Я испытывал страх перед первым полётом."
+        },
+        "acceptedAnswers": [
+          "strach"
+        ],
+        "topic": "society",
+        "illustrationBrief": "An anxious adult clutching an armrest while seated in an airplane before takeoff. Original scene; no text, logos, or mascot.",
+        "recognitionDistractors": [
+          "odwaga",
+          "radość",
+          "spokój"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": [],
+        "usageNote": {
+          "en": "As a general feeling, normally singular; strach przed + instrumental names what causes the fear. The plural strachy can refer to particular fears.",
+          "ru": "Как общее чувство обычно употребляется в единственном числе; strach przed + творительный падеж обозначает предмет страха. Множественное strachy может обозначать отдельные страхи."
+        }
+      },
+      "after": {
+        "selectionNumber": 499,
+        "lemma": "strach",
+        "partOfSpeech": "noun",
+        "sense": "fear-feeling",
+        "meaning": {
+          "en": "fear",
+          "ru": "страх"
+        },
+        "forms": [
+          {
+            "label": "gender",
+            "value": "masculine inanimate"
+          },
+          {
+            "label": "genitive singular",
+            "value": "strachu"
+          },
+          {
+            "label": "nominative plural",
+            "value": "strachy"
+          }
+        ],
+        "example": {
+          "pl": "Czułem strach przed pierwszym lotem.",
+          "en": "I felt fear before my first flight.",
+          "ru": "Я испытывал страх перед первым полётом."
+        },
+        "acceptedAnswers": [
+          "strach",
+          "lęk"
+        ],
+        "topic": "society",
+        "illustrationBrief": "An anxious adult clutching an armrest while seated in an airplane before takeoff. Original scene; no text, logos, or mascot.",
+        "recognitionDistractors": [
+          "odwaga",
+          "radość",
+          "spokój"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": [],
+        "usageNote": {
+          "en": "As a general feeling, normally singular; strach przed + instrumental names what causes the fear. The plural strachy can refer to particular fears.",
+          "ru": "Как общее чувство обычно употребляется в единственном числе; strach przed + творительный падеж обозначает предмет страха. Множественное strachy может обозначать отдельные страхи."
+        },
+        "answerEvidenceNote": {
+          "en": "An accepted equivalent is linguistically correct; only the target lemma demonstrates recall of this particular word. Show the target after an equivalent answer and retain the actual answer in review evidence.",
+          "ru": "Допустимый эквивалент лингвистически верен, но лишь целевое слово показывает воспроизведение именно этого слова. После эквивалента покажите целевое слово и сохраните фактический ответ в данных повторения."
+        }
+      }
+    }
+  ],
+  "status": "AWAITING_INDEPENDENT_RETEST",
+  "unchangedEntries": 71
+}

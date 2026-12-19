@@ -1,0 +1,4682 @@
+[
+  {
+    "selectionNumber": 1,
+    "lemma": "ja",
+    "partOfSpeech": "pronoun",
+    "sense": "i-speaker",
+    "meaning": {
+      "en": "I (the speaker)",
+      "ru": "я (говорящий)"
+    },
+    "forms": [
+      {
+        "label": "person",
+        "value": "first"
+      },
+      {
+        "label": "number",
+        "value": "singular"
+      },
+      {
+        "label": "gender",
+        "value": "not distinguished in this pronoun"
+      },
+      {
+        "label": "genitive",
+        "value": "mnie"
+      },
+      {
+        "label": "accusative",
+        "value": "mnie"
+      },
+      {
+        "label": "instrumental",
+        "value": "mną"
+      }
+    ],
+    "example": {
+      "pl": "Ja wybieram tę książkę.",
+      "en": "I choose this book.",
+      "ru": "Я выбираю эту книгу."
+    },
+    "acceptedAnswers": [
+      "ja"
+    ],
+    "topic": "people",
+    "illustrationBrief": "Original scene: A person points to their own chest while choosing a book. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "ty",
+      "on",
+      "wy"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 2,
+    "lemma": "ty",
+    "partOfSpeech": "pronoun",
+    "sense": "you-singular",
+    "meaning": {
+      "en": "you (one person, informal)",
+      "ru": "ты (один собеседник)"
+    },
+    "forms": [
+      {
+        "label": "person",
+        "value": "second"
+      },
+      {
+        "label": "number",
+        "value": "singular"
+      },
+      {
+        "label": "gender",
+        "value": "not distinguished in this pronoun"
+      },
+      {
+        "label": "genitive",
+        "value": "ciebie / cię"
+      },
+      {
+        "label": "accusative",
+        "value": "ciebie / cię"
+      },
+      {
+        "label": "instrumental",
+        "value": "tobą"
+      }
+    ],
+    "example": {
+      "pl": "Ty siedzisz przy oknie.",
+      "en": "You are sitting by the window.",
+      "ru": "Ты сидишь у окна."
+    },
+    "acceptedAnswers": [
+      "ty"
+    ],
+    "topic": "people",
+    "illustrationBrief": "Original scene: A speaker gestures toward one seated listener beside a window. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "ja",
+      "my",
+      "on"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 3,
+    "lemma": "on",
+    "partOfSpeech": "pronoun",
+    "sense": "he",
+    "meaning": {
+      "en": "he (masculine singular)",
+      "ru": "он (мужской род, единственное число)"
+    },
+    "forms": [
+      {
+        "label": "nominative masculine singular",
+        "value": "on"
+      },
+      {
+        "label": "nominative feminine singular",
+        "value": "ona"
+      },
+      {
+        "label": "nominative neuter singular",
+        "value": "ono"
+      },
+      {
+        "label": "nominative masculine-personal plural",
+        "value": "oni"
+      },
+      {
+        "label": "nominative other plural",
+        "value": "one"
+      },
+      {
+        "label": "genitive masculine singular",
+        "value": "jego / go / niego"
+      },
+      {
+        "label": "instrumental masculine singular",
+        "value": "nim"
+      }
+    ],
+    "example": {
+      "pl": "On mieszka blisko parku.",
+      "en": "He lives near the park.",
+      "ru": "Он живёт рядом с парком."
+    },
+    "acceptedAnswers": [
+      "on"
+    ],
+    "topic": "people",
+    "illustrationBrief": "Original scene: A speaker gestures toward a man standing outside his house near a park. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "ja",
+      "ty",
+      "my"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "The target is masculine singular on. Ona, ono, oni and one are corresponding gender and number forms, not accepted answers to “he”.",
+      "ru": "Цель — on, мужской род единственного числа. Ona, ono, oni и one — соответствующие формы рода и числа, а не ответы на «он»."
+    }
+  },
+  {
+    "selectionNumber": 4,
+    "lemma": "my",
+    "partOfSpeech": "pronoun",
+    "sense": "we",
+    "meaning": {
+      "en": "we (including the speaker)",
+      "ru": "мы (включая говорящего)"
+    },
+    "forms": [
+      {
+        "label": "person",
+        "value": "first"
+      },
+      {
+        "label": "number",
+        "value": "plural"
+      },
+      {
+        "label": "gender",
+        "value": "not distinguished in this pronoun"
+      },
+      {
+        "label": "genitive",
+        "value": "nas"
+      },
+      {
+        "label": "accusative",
+        "value": "nas"
+      },
+      {
+        "label": "instrumental",
+        "value": "nami"
+      }
+    ],
+    "example": {
+      "pl": "My gotujemy razem.",
+      "en": "We cook together.",
+      "ru": "Мы готовим вместе."
+    },
+    "acceptedAnswers": [
+      "my"
+    ],
+    "topic": "people",
+    "illustrationBrief": "Original scene: One of three cooks gestures to the whole group, including herself. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "ja",
+      "ty",
+      "wy"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 5,
+    "lemma": "wy",
+    "partOfSpeech": "pronoun",
+    "sense": "you-plural",
+    "meaning": {
+      "en": "you (several people, informal)",
+      "ru": "вы (несколько собеседников)"
+    },
+    "forms": [
+      {
+        "label": "person",
+        "value": "second"
+      },
+      {
+        "label": "number",
+        "value": "plural"
+      },
+      {
+        "label": "gender",
+        "value": "not distinguished in this pronoun"
+      },
+      {
+        "label": "genitive",
+        "value": "was"
+      },
+      {
+        "label": "accusative",
+        "value": "was"
+      },
+      {
+        "label": "instrumental",
+        "value": "wami"
+      }
+    ],
+    "example": {
+      "pl": "Wy macie bilety.",
+      "en": "You have the tickets.",
+      "ru": "У вас есть билеты."
+    },
+    "acceptedAnswers": [
+      "wy"
+    ],
+    "topic": "people",
+    "illustrationBrief": "Original scene: A speaker faces two friends holding tickets and gestures toward both. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "ja",
+      "ty",
+      "my"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 6,
+    "lemma": "kto",
+    "partOfSpeech": "pronoun",
+    "sense": "who",
+    "meaning": {
+      "en": "who (asking about a person)",
+      "ru": "кто (вопрос о человеке)"
+    },
+    "forms": [
+      {
+        "label": "agreement",
+        "value": "masculine singular agreement"
+      },
+      {
+        "label": "genitive",
+        "value": "kogo"
+      },
+      {
+        "label": "dative",
+        "value": "komu"
+      },
+      {
+        "label": "instrumental",
+        "value": "kim"
+      },
+      {
+        "label": "accusative",
+        "value": "kogo"
+      }
+    ],
+    "example": {
+      "pl": "Kto stoi przy drzwiach?",
+      "en": "Who is standing by the door?",
+      "ru": "Кто стоит у двери?"
+    },
+    "acceptedAnswers": [
+      "kto"
+    ],
+    "topic": "people",
+    "illustrationBrief": "Original scene: A puzzled host looks toward the silhouette of a visitor at the door. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "co",
+      "gdzie",
+      "kiedy"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 7,
+    "lemma": "co",
+    "partOfSpeech": "pronoun",
+    "sense": "what",
+    "meaning": {
+      "en": "what (asking about a thing)",
+      "ru": "что (вопрос о предмете)"
+    },
+    "forms": [
+      {
+        "label": "agreement",
+        "value": "neuter singular agreement"
+      },
+      {
+        "label": "genitive",
+        "value": "czego"
+      },
+      {
+        "label": "dative",
+        "value": "czemu"
+      },
+      {
+        "label": "instrumental",
+        "value": "czym"
+      },
+      {
+        "label": "accusative",
+        "value": "co"
+      }
+    ],
+    "example": {
+      "pl": "Co jest w tej torbie?",
+      "en": "What is in this bag?",
+      "ru": "Что в этой сумке?"
+    },
+    "acceptedAnswers": [
+      "co"
+    ],
+    "topic": "people",
+    "illustrationBrief": "Original scene: A person peers curiously into a closed shopping bag. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "kto",
+      "gdzie",
+      "kiedy"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 8,
+    "lemma": "ktoś",
+    "partOfSpeech": "pronoun",
+    "sense": "someone",
+    "meaning": {
+      "en": "someone; somebody",
+      "ru": "кто-то"
+    },
+    "forms": [
+      {
+        "label": "agreement",
+        "value": "masculine singular agreement"
+      },
+      {
+        "label": "genitive",
+        "value": "kogoś"
+      },
+      {
+        "label": "dative",
+        "value": "komuś"
+      },
+      {
+        "label": "instrumental",
+        "value": "kimś"
+      },
+      {
+        "label": "accusative",
+        "value": "kogoś"
+      }
+    ],
+    "example": {
+      "pl": "Ktoś czeka na zewnątrz.",
+      "en": "Someone is waiting outside.",
+      "ru": "Кто-то ждёт снаружи."
+    },
+    "acceptedAnswers": [
+      "ktoś"
+    ],
+    "topic": "people",
+    "illustrationBrief": "Original scene: An unidentified person waits outside a softly lit entrance. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "nikt",
+      "coś",
+      "nic"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 9,
+    "lemma": "coś",
+    "partOfSpeech": "pronoun",
+    "sense": "something",
+    "meaning": {
+      "en": "something (an unspecified thing)",
+      "ru": "что-то (неуказанный предмет)"
+    },
+    "forms": [
+      {
+        "label": "agreement",
+        "value": "neuter singular agreement"
+      },
+      {
+        "label": "genitive",
+        "value": "czegoś"
+      },
+      {
+        "label": "dative",
+        "value": "czemuś"
+      },
+      {
+        "label": "instrumental",
+        "value": "czymś"
+      },
+      {
+        "label": "accusative",
+        "value": "coś"
+      }
+    ],
+    "example": {
+      "pl": "Coś leży pod stołem.",
+      "en": "Something is lying under the table.",
+      "ru": "Что-то лежит под столом."
+    },
+    "acceptedAnswers": [
+      "coś"
+    ],
+    "topic": "people",
+    "illustrationBrief": "Original scene: An indistinct small object is partly visible beneath a table. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "nic",
+      "ktoś",
+      "nikt"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 10,
+    "lemma": "nikt",
+    "partOfSpeech": "pronoun",
+    "sense": "nobody",
+    "meaning": {
+      "en": "nobody; no one",
+      "ru": "никто"
+    },
+    "forms": [
+      {
+        "label": "agreement",
+        "value": "masculine singular agreement"
+      },
+      {
+        "label": "genitive",
+        "value": "nikogo"
+      },
+      {
+        "label": "dative",
+        "value": "nikomu"
+      },
+      {
+        "label": "instrumental",
+        "value": "nikim"
+      },
+      {
+        "label": "accusative",
+        "value": "nikogo"
+      }
+    ],
+    "example": {
+      "pl": "Nikt nie czeka na przystanku.",
+      "en": "Nobody is waiting at the bus stop.",
+      "ru": "Никто не ждёт на остановке."
+    },
+    "acceptedAnswers": [
+      "nikt"
+    ],
+    "topic": "people",
+    "illustrationBrief": "Original scene: An empty bus stop with no people anywhere around it. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "ktoś",
+      "coś",
+      "każdy"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "Polish normally also negates the verb: nikt nie…, nic nie….",
+      "ru": "В польском глагол обычно тоже стоит с отрицанием: nikt nie…, nic nie…."
+    }
+  },
+  {
+    "selectionNumber": 11,
+    "lemma": "nic",
+    "partOfSpeech": "pronoun",
+    "sense": "nothing",
+    "meaning": {
+      "en": "nothing (not a single thing)",
+      "ru": "ничто; ничего"
+    },
+    "forms": [
+      {
+        "label": "agreement",
+        "value": "neuter singular agreement"
+      },
+      {
+        "label": "genitive",
+        "value": "niczego"
+      },
+      {
+        "label": "dative",
+        "value": "niczemu"
+      },
+      {
+        "label": "instrumental",
+        "value": "niczym"
+      },
+      {
+        "label": "accusative",
+        "value": "nic"
+      }
+    ],
+    "example": {
+      "pl": "W pudełku nic nie ma.",
+      "en": "There is nothing in the box.",
+      "ru": "В коробке ничего нет."
+    },
+    "acceptedAnswers": [
+      "nic"
+    ],
+    "topic": "people",
+    "illustrationBrief": "Original scene: An open box with a clearly empty interior. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "coś",
+      "ktoś",
+      "każdy"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "Polish normally also negates the verb: nikt nie…, nic nie….",
+      "ru": "В польском глагол обычно тоже стоит с отрицанием: nikt nie…, nic nie…."
+    }
+  },
+  {
+    "selectionNumber": 12,
+    "lemma": "każdy",
+    "partOfSpeech": "pronoun",
+    "sense": "each",
+    "meaning": {
+      "en": "each; every (considered individually)",
+      "ru": "каждый (по отдельности)"
+    },
+    "forms": [
+      {
+        "label": "nominative masculine singular",
+        "value": "każdy"
+      },
+      {
+        "label": "nominative feminine singular",
+        "value": "każda"
+      },
+      {
+        "label": "nominative neuter singular",
+        "value": "każde"
+      },
+      {
+        "label": "plural usage",
+        "value": "restricted; e.g. każde drzwi, każde dwa dni"
+      }
+    ],
+    "example": {
+      "pl": "Każdy uczeń ma zeszyt.",
+      "en": "Every pupil has a notebook.",
+      "ru": "У каждого ученика есть тетрадь."
+    },
+    "acceptedAnswers": [
+      "każdy"
+    ],
+    "topic": "people",
+    "illustrationBrief": "Original scene: Four pupils each have a separate notebook on their desk. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "żaden",
+      "niektóry",
+      "tamten"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "Usually singular in the distributive sense. Plural forms occur in restricted constructions, including każde drzwi and każde dwa dni.",
+      "ru": "В распределительном значении обычно употребляется единственное число. Множественное встречается в ограниченных конструкциях: każde drzwi, każde dwa dni."
+    },
+    "sources": [
+      "https://wsjp.pl/haslo/podglad/35921/kazdy"
+    ]
+  },
+  {
+    "selectionNumber": 13,
+    "lemma": "ten",
+    "partOfSpeech": "pronoun",
+    "sense": "this",
+    "meaning": {
+      "en": "this (near the speaker; masculine singular)",
+      "ru": "этот (рядом с говорящим)"
+    },
+    "forms": [
+      {
+        "label": "nominative masculine singular",
+        "value": "ten"
+      },
+      {
+        "label": "nominative feminine singular",
+        "value": "ta"
+      },
+      {
+        "label": "nominative neuter singular",
+        "value": "to"
+      },
+      {
+        "label": "nominative masculine-personal plural",
+        "value": "ci"
+      },
+      {
+        "label": "nominative other plural",
+        "value": "te"
+      }
+    ],
+    "example": {
+      "pl": "Ten kubek jest ciepły.",
+      "en": "This mug is warm.",
+      "ru": "Эта кружка тёплая."
+    },
+    "acceptedAnswers": [
+      "ten"
+    ],
+    "topic": "people",
+    "illustrationBrief": "Original scene: A hand points to the nearest of two mugs. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "tamten",
+      "każdy",
+      "żaden"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 14,
+    "lemma": "tamten",
+    "partOfSpeech": "pronoun",
+    "sense": "that-distant",
+    "meaning": {
+      "en": "that (farther from the speaker; masculine singular)",
+      "ru": "тот (дальше от говорящего)"
+    },
+    "forms": [
+      {
+        "label": "nominative masculine singular",
+        "value": "tamten"
+      },
+      {
+        "label": "nominative feminine singular",
+        "value": "tamta"
+      },
+      {
+        "label": "nominative neuter singular",
+        "value": "tamto"
+      },
+      {
+        "label": "nominative masculine-personal plural",
+        "value": "tamci"
+      },
+      {
+        "label": "nominative other plural",
+        "value": "tamte"
+      }
+    ],
+    "example": {
+      "pl": "Tamten dom ma czerwony dach.",
+      "en": "That house has a red roof.",
+      "ru": "У того дома красная крыша."
+    },
+    "acceptedAnswers": [
+      "tamten"
+    ],
+    "topic": "people",
+    "illustrationBrief": "Original scene: A person points past a nearby house toward a distant house with a red roof. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "ten",
+      "każdy",
+      "żaden"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 15,
+    "lemma": "taki",
+    "partOfSpeech": "pronoun",
+    "sense": "like-that",
+    "meaning": {
+      "en": "such; like that (of that kind)",
+      "ru": "такой (такого рода)"
+    },
+    "forms": [
+      {
+        "label": "nominative masculine singular",
+        "value": "taki"
+      },
+      {
+        "label": "nominative feminine singular",
+        "value": "taka"
+      },
+      {
+        "label": "nominative neuter singular",
+        "value": "takie"
+      },
+      {
+        "label": "nominative masculine-personal plural",
+        "value": "tacy"
+      },
+      {
+        "label": "nominative other plural",
+        "value": "takie"
+      }
+    ],
+    "example": {
+      "pl": "Chcę taki sam plecak.",
+      "en": "I want the same kind of backpack.",
+      "ru": "Я хочу такой же рюкзак."
+    },
+    "acceptedAnswers": [
+      "taki"
+    ],
+    "topic": "people",
+    "illustrationBrief": "Original scene: A shopper compares two matching backpacks of the same shape and color. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "inny",
+      "żaden",
+      "czyj"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 16,
+    "lemma": "mój",
+    "partOfSpeech": "pronoun",
+    "sense": "my",
+    "meaning": {
+      "en": "my; mine (belonging to the speaker)",
+      "ru": "мой (принадлежащий говорящему)"
+    },
+    "forms": [
+      {
+        "label": "nominative masculine singular",
+        "value": "mój"
+      },
+      {
+        "label": "nominative feminine singular",
+        "value": "moja"
+      },
+      {
+        "label": "nominative neuter singular",
+        "value": "moje"
+      },
+      {
+        "label": "nominative masculine-personal plural",
+        "value": "moi"
+      },
+      {
+        "label": "nominative other plural",
+        "value": "moje"
+      }
+    ],
+    "example": {
+      "pl": "To jest mój rower.",
+      "en": "This is my bicycle.",
+      "ru": "Это мой велосипед."
+    },
+    "acceptedAnswers": [
+      "mój"
+    ],
+    "topic": "people",
+    "illustrationBrief": "Original scene: A person points to herself and then to her bicycle. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "twój",
+      "wasz",
+      "jego"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 17,
+    "lemma": "twój",
+    "partOfSpeech": "pronoun",
+    "sense": "your-singular",
+    "meaning": {
+      "en": "your; yours (one informal addressee)",
+      "ru": "твой (один собеседник)"
+    },
+    "forms": [
+      {
+        "label": "nominative masculine singular",
+        "value": "twój"
+      },
+      {
+        "label": "nominative feminine singular",
+        "value": "twoja"
+      },
+      {
+        "label": "nominative neuter singular",
+        "value": "twoje"
+      },
+      {
+        "label": "nominative masculine-personal plural",
+        "value": "twoi"
+      },
+      {
+        "label": "nominative other plural",
+        "value": "twoje"
+      }
+    ],
+    "example": {
+      "pl": "Twój telefon leży na stole.",
+      "en": "Your phone is on the table.",
+      "ru": "Твой телефон лежит на столе."
+    },
+    "acceptedAnswers": [
+      "twój"
+    ],
+    "topic": "people",
+    "illustrationBrief": "Original scene: A speaker points from one listener to that listener’s phone on a table. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "mój",
+      "nasz",
+      "jego"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 18,
+    "lemma": "nasz",
+    "partOfSpeech": "pronoun",
+    "sense": "our",
+    "meaning": {
+      "en": "our; ours",
+      "ru": "наш"
+    },
+    "forms": [
+      {
+        "label": "nominative masculine singular",
+        "value": "nasz"
+      },
+      {
+        "label": "nominative feminine singular",
+        "value": "nasza"
+      },
+      {
+        "label": "nominative neuter singular",
+        "value": "nasze"
+      },
+      {
+        "label": "nominative masculine-personal plural",
+        "value": "nasi"
+      },
+      {
+        "label": "nominative other plural",
+        "value": "nasze"
+      }
+    ],
+    "example": {
+      "pl": "Nasz pies śpi.",
+      "en": "Our dog is sleeping.",
+      "ru": "Наша собака спит."
+    },
+    "acceptedAnswers": [
+      "nasz"
+    ],
+    "topic": "people",
+    "illustrationBrief": "Original scene: A family sits together beside their sleeping dog. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "mój",
+      "twój",
+      "wasz"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 19,
+    "lemma": "wasz",
+    "partOfSpeech": "pronoun",
+    "sense": "your-plural",
+    "meaning": {
+      "en": "your; yours (several informal addressees)",
+      "ru": "ваш (несколько собеседников)"
+    },
+    "forms": [
+      {
+        "label": "nominative masculine singular",
+        "value": "wasz"
+      },
+      {
+        "label": "nominative feminine singular",
+        "value": "wasza"
+      },
+      {
+        "label": "nominative neuter singular",
+        "value": "wasze"
+      },
+      {
+        "label": "nominative masculine-personal plural",
+        "value": "wasi"
+      },
+      {
+        "label": "nominative other plural",
+        "value": "wasze"
+      }
+    ],
+    "example": {
+      "pl": "Wasz pokój jest gotowy.",
+      "en": "Your room is ready.",
+      "ru": "Ваша комната готова."
+    },
+    "acceptedAnswers": [
+      "wasz"
+    ],
+    "topic": "people",
+    "illustrationBrief": "Original scene: A host shows two guests the room prepared for both of them. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "mój",
+      "twój",
+      "nasz"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 20,
+    "lemma": "swój",
+    "partOfSpeech": "pronoun",
+    "sense": "own-reflexive",
+    "meaning": {
+      "en": "one’s own (belonging to the subject)",
+      "ru": "свой (принадлежащий подлежащему)"
+    },
+    "forms": [
+      {
+        "label": "nominative masculine singular",
+        "value": "swój"
+      },
+      {
+        "label": "nominative feminine singular",
+        "value": "swoja"
+      },
+      {
+        "label": "nominative neuter singular",
+        "value": "swoje"
+      },
+      {
+        "label": "nominative masculine-personal plural",
+        "value": "swoi"
+      },
+      {
+        "label": "nominative other plural",
+        "value": "swoje"
+      }
+    ],
+    "example": {
+      "pl": "Anna bierze swój parasol.",
+      "en": "Anna is taking her own umbrella.",
+      "ru": "Анна берёт свой зонтик."
+    },
+    "acceptedAnswers": [
+      "swój"
+    ],
+    "topic": "people",
+    "illustrationBrief": "Original scene: Anna retrieves her own umbrella from beside her coat. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "cudzy",
+      "czyj",
+      "żaden"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "Swój refers back to the subject. Anna bierze jej parasol can refer to another woman’s umbrella; swój makes it Anna’s own.",
+      "ru": "Swój отсылает к подлежащему. Anna bierze jej parasol может означать чужой зонтик; swój указывает на собственный зонтик Анны."
+    }
+  },
+  {
+    "selectionNumber": 21,
+    "lemma": "w",
+    "partOfSpeech": "preposition",
+    "sense": "in-location",
+    "meaning": {
+      "en": "in; inside (location)",
+      "ru": "в; внутри (местонахождение)"
+    },
+    "forms": [
+      {
+        "label": "inflection",
+        "value": "invariable"
+      },
+      {
+        "label": "case in this sense",
+        "value": "locative"
+      },
+      {
+        "label": "variants",
+        "value": "w / we"
+      }
+    ],
+    "example": {
+      "pl": "Klucze są w torbie.",
+      "en": "The keys are in the bag.",
+      "ru": "Ключи в сумке."
+    },
+    "acceptedAnswers": [
+      "w"
+    ],
+    "topic": "relations",
+    "illustrationBrief": "Original scene: Keys clearly visible inside an open bag. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "na",
+      "pod",
+      "nad"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "inside is w + locative; other uses, including some time expressions, may take accusative.",
+      "ru": "В значении места w требует предложного падежа; в других значениях возможен винительный."
+    }
+  },
+  {
+    "selectionNumber": 22,
+    "lemma": "na",
+    "partOfSpeech": "preposition",
+    "sense": "on-surface",
+    "meaning": {
+      "en": "on (resting on a surface)",
+      "ru": "на (нахождение на поверхности)"
+    },
+    "forms": [
+      {
+        "label": "inflection",
+        "value": "invariable"
+      },
+      {
+        "label": "case in this sense",
+        "value": "locative"
+      },
+      {
+        "label": "variants",
+        "value": "na"
+      }
+    ],
+    "example": {
+      "pl": "Talerz stoi na stole.",
+      "en": "The plate is on the table.",
+      "ru": "Тарелка стоит на столе."
+    },
+    "acceptedAnswers": [
+      "na"
+    ],
+    "topic": "relations",
+    "illustrationBrief": "Original scene: A plate resting directly on a table surface. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "pod",
+      "w",
+      "nad"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "Location uses locative; movement onto a surface uses accusative.",
+      "ru": "Местонахождение — предложный падеж; движение на поверхность — винительный."
+    }
+  },
+  {
+    "selectionNumber": 23,
+    "lemma": "z",
+    "partOfSpeech": "preposition",
+    "sense": "with-companion",
+    "meaning": {
+      "en": "with (together with someone)",
+      "ru": "с (вместе с кем-то)"
+    },
+    "forms": [
+      {
+        "label": "inflection",
+        "value": "invariable"
+      },
+      {
+        "label": "case in this sense",
+        "value": "instrumental"
+      },
+      {
+        "label": "variants",
+        "value": "z / ze"
+      }
+    ],
+    "example": {
+      "pl": "Idę z siostrą.",
+      "en": "I am going with my sister.",
+      "ru": "Я иду с сестрой."
+    },
+    "acceptedAnswers": [
+      "z"
+    ],
+    "topic": "relations",
+    "illustrationBrief": "Original scene: Two adult sisters walking side by side. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "bez",
+      "przez",
+      "pod"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "Here z takes instrumental. Z + genitive instead can mean from or out of.",
+      "ru": "Здесь z требует творительного падежа. Z с родительным может означать «из» или «с» в значении исходной точки."
+    }
+  },
+  {
+    "selectionNumber": 24,
+    "lemma": "do",
+    "partOfSpeech": "preposition",
+    "sense": "to-destination",
+    "meaning": {
+      "en": "to (a destination)",
+      "ru": "в; к (направление к месту)"
+    },
+    "forms": [
+      {
+        "label": "inflection",
+        "value": "invariable"
+      },
+      {
+        "label": "case in this sense",
+        "value": "genitive"
+      },
+      {
+        "label": "variants",
+        "value": "do"
+      }
+    ],
+    "example": {
+      "pl": "Idę do sklepu.",
+      "en": "I am going to the shop.",
+      "ru": "Я иду в магазин."
+    },
+    "acceptedAnswers": [
+      "do"
+    ],
+    "topic": "relations",
+    "illustrationBrief": "Original scene: A pedestrian approaches the entrance of a small shop. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "od",
+      "bez",
+      "przy"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "Do takes genitive; compare location w sklepie.",
+      "ru": "Do требует родительного падежа; сравните местонахождение w sklepie."
+    }
+  },
+  {
+    "selectionNumber": 25,
+    "lemma": "od",
+    "partOfSpeech": "preposition",
+    "sense": "from-person",
+    "meaning": {
+      "en": "from (a person as the source)",
+      "ru": "от (источник — человек)"
+    },
+    "forms": [
+      {
+        "label": "inflection",
+        "value": "invariable"
+      },
+      {
+        "label": "case in this sense",
+        "value": "genitive"
+      },
+      {
+        "label": "variants",
+        "value": "od / ode"
+      }
+    ],
+    "example": {
+      "pl": "Mam list od brata.",
+      "en": "I have a letter from my brother.",
+      "ru": "У меня письмо от брата."
+    },
+    "acceptedAnswers": [
+      "od"
+    ],
+    "topic": "relations",
+    "illustrationBrief": "Original scene: A brother hands an envelope to his sister. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "dla",
+      "bez",
+      "pod"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "Od takes genitive.",
+      "ru": "Od требует родительного падежа."
+    }
+  },
+  {
+    "selectionNumber": 26,
+    "lemma": "dla",
+    "partOfSpeech": "preposition",
+    "sense": "for-recipient",
+    "meaning": {
+      "en": "for (an intended recipient)",
+      "ru": "для (получатель)"
+    },
+    "forms": [
+      {
+        "label": "inflection",
+        "value": "invariable"
+      },
+      {
+        "label": "case in this sense",
+        "value": "genitive"
+      },
+      {
+        "label": "variants",
+        "value": "dla"
+      }
+    ],
+    "example": {
+      "pl": "To prezent dla mamy.",
+      "en": "This is a present for Mum.",
+      "ru": "Это подарок для мамы."
+    },
+    "acceptedAnswers": [
+      "dla"
+    ],
+    "topic": "relations",
+    "illustrationBrief": "Original scene: A child offers a wrapped present to their mother. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "od",
+      "bez",
+      "przez"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "Dla takes genitive.",
+      "ru": "Dla требует родительного падежа."
+    }
+  },
+  {
+    "selectionNumber": 27,
+    "lemma": "o",
+    "partOfSpeech": "preposition",
+    "sense": "about-topic",
+    "meaning": {
+      "en": "about (the topic of speech)",
+      "ru": "о (тема разговора)"
+    },
+    "forms": [
+      {
+        "label": "inflection",
+        "value": "invariable"
+      },
+      {
+        "label": "case in this sense",
+        "value": "locative"
+      },
+      {
+        "label": "variants",
+        "value": "o"
+      }
+    ],
+    "example": {
+      "pl": "Rozmawiamy o podróży.",
+      "en": "We are talking about the trip.",
+      "ru": "Мы разговариваем о поездке."
+    },
+    "acceptedAnswers": [
+      "o"
+    ],
+    "topic": "relations",
+    "illustrationBrief": "Original scene: Two friends discuss a trip while looking at an unlabelled map and suitcase. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "bez",
+      "pod",
+      "przez"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "Topic o takes locative; other senses, such as asking for something, can take accusative.",
+      "ru": "O в значении темы требует предложного падежа; в других значениях, например просьбы, возможен винительный."
+    }
+  },
+  {
+    "selectionNumber": 28,
+    "lemma": "po",
+    "partOfSpeech": "preposition",
+    "sense": "after-event",
+    "meaning": {
+      "en": "after (an event or activity)",
+      "ru": "после (события или действия)"
+    },
+    "forms": [
+      {
+        "label": "inflection",
+        "value": "invariable"
+      },
+      {
+        "label": "case in this sense",
+        "value": "locative"
+      },
+      {
+        "label": "variants",
+        "value": "po"
+      }
+    ],
+    "example": {
+      "pl": "Po obiedzie piję herbatę.",
+      "en": "After lunch, I drink tea.",
+      "ru": "После обеда я пью чай."
+    },
+    "acceptedAnswers": [
+      "po"
+    ],
+    "topic": "relations",
+    "illustrationBrief": "Original scene: A cleared lunch plate beside a freshly poured cup of tea. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "przed",
+      "bez",
+      "pod"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "In this temporal sense po takes locative.",
+      "ru": "В этом временном значении po требует предложного падежа."
+    }
+  },
+  {
+    "selectionNumber": 29,
+    "lemma": "pod",
+    "partOfSpeech": "preposition",
+    "sense": "under-location",
+    "meaning": {
+      "en": "under (stationary location)",
+      "ru": "под (местонахождение)"
+    },
+    "forms": [
+      {
+        "label": "inflection",
+        "value": "invariable"
+      },
+      {
+        "label": "case in this sense",
+        "value": "instrumental"
+      },
+      {
+        "label": "variants",
+        "value": "pod / pode"
+      }
+    ],
+    "example": {
+      "pl": "Kot śpi pod stołem.",
+      "en": "The cat is sleeping under the table.",
+      "ru": "Кот спит под столом."
+    },
+    "acceptedAnswers": [
+      "pod"
+    ],
+    "topic": "relations",
+    "illustrationBrief": "Original scene: A cat asleep beneath a table with the tabletop clearly above it. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "nad",
+      "na",
+      "przed"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "Location uses instrumental; movement under something uses accusative.",
+      "ru": "Местонахождение — творительный падеж; движение под предмет — винительный."
+    }
+  },
+  {
+    "selectionNumber": 30,
+    "lemma": "nad",
+    "partOfSpeech": "preposition",
+    "sense": "above-location",
+    "meaning": {
+      "en": "above; over (stationary location)",
+      "ru": "над (местонахождение)"
+    },
+    "forms": [
+      {
+        "label": "inflection",
+        "value": "invariable"
+      },
+      {
+        "label": "case in this sense",
+        "value": "instrumental"
+      },
+      {
+        "label": "variants",
+        "value": "nad / nade"
+      }
+    ],
+    "example": {
+      "pl": "Lampa wisi nad stołem.",
+      "en": "A lamp is hanging above the table.",
+      "ru": "Лампа висит над столом."
+    },
+    "acceptedAnswers": [
+      "nad"
+    ],
+    "topic": "relations",
+    "illustrationBrief": "Original scene: A pendant lamp suspended above a table with visible space between them. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "pod",
+      "na",
+      "za"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "Location uses instrumental; direction toward a position above uses accusative.",
+      "ru": "Местонахождение — творительный падеж; направление в положение над чем-либо — винительный."
+    }
+  },
+  {
+    "selectionNumber": 31,
+    "lemma": "przed",
+    "partOfSpeech": "preposition",
+    "sense": "in-front-location",
+    "meaning": {
+      "en": "in front of (stationary location)",
+      "ru": "перед (местонахождение)"
+    },
+    "forms": [
+      {
+        "label": "inflection",
+        "value": "invariable"
+      },
+      {
+        "label": "case in this sense",
+        "value": "instrumental"
+      },
+      {
+        "label": "variants",
+        "value": "przed / przede"
+      }
+    ],
+    "example": {
+      "pl": "Rower stoi przed domem.",
+      "en": "The bicycle is in front of the house.",
+      "ru": "Велосипед стоит перед домом."
+    },
+    "acceptedAnswers": [
+      "przed"
+    ],
+    "topic": "relations",
+    "illustrationBrief": "Original scene: A bicycle parked in front of a house’s entrance. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "za",
+      "nad",
+      "w"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "Location uses instrumental; movement into that position uses accusative.",
+      "ru": "Местонахождение — творительный падеж; движение в это положение — винительный."
+    }
+  },
+  {
+    "selectionNumber": 32,
+    "lemma": "za",
+    "partOfSpeech": "preposition",
+    "sense": "behind-location",
+    "meaning": {
+      "en": "behind (stationary location)",
+      "ru": "за (местонахождение позади)"
+    },
+    "forms": [
+      {
+        "label": "inflection",
+        "value": "invariable"
+      },
+      {
+        "label": "case in this sense",
+        "value": "instrumental"
+      },
+      {
+        "label": "variants",
+        "value": "za"
+      }
+    ],
+    "example": {
+      "pl": "Ogród jest za domem.",
+      "en": "The garden is behind the house.",
+      "ru": "Сад находится за домом."
+    },
+    "acceptedAnswers": [
+      "za"
+    ],
+    "topic": "relations",
+    "illustrationBrief": "Original scene: An elevated view shows a house in front and a garden immediately behind it. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "przed",
+      "nad",
+      "pod"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "Here za means behind and takes instrumental; direction behind takes accusative. Za has other meanings.",
+      "ru": "Здесь za означает «позади» и требует творительного падежа; направление — винительного. У za есть и другие значения."
+    }
+  },
+  {
+    "selectionNumber": 33,
+    "lemma": "między",
+    "partOfSpeech": "preposition",
+    "sense": "between-location",
+    "meaning": {
+      "en": "between (stationary location)",
+      "ru": "между (местонахождение)"
+    },
+    "forms": [
+      {
+        "label": "inflection",
+        "value": "invariable"
+      },
+      {
+        "label": "case in this sense",
+        "value": "instrumental"
+      },
+      {
+        "label": "variants",
+        "value": "między"
+      }
+    ],
+    "example": {
+      "pl": "Krzesło stoi między oknem a drzwiami.",
+      "en": "The chair is between the window and the door.",
+      "ru": "Стул стоит между окном и дверью."
+    },
+    "acceptedAnswers": [
+      "między"
+    ],
+    "topic": "relations",
+    "illustrationBrief": "Original scene: A chair centered between a window on its left and a door on its right. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "nad",
+      "pod",
+      "bez"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "Location uses instrumental; movement into the space between uses accusative.",
+      "ru": "Местонахождение — творительный падеж; движение в промежуток — винительный."
+    }
+  },
+  {
+    "selectionNumber": 34,
+    "lemma": "przez",
+    "partOfSpeech": "preposition",
+    "sense": "through",
+    "meaning": {
+      "en": "through (passing through a space)",
+      "ru": "через; сквозь (движение через пространство)"
+    },
+    "forms": [
+      {
+        "label": "inflection",
+        "value": "invariable"
+      },
+      {
+        "label": "case in this sense",
+        "value": "accusative"
+      },
+      {
+        "label": "variants",
+        "value": "przez / przeze"
+      }
+    ],
+    "example": {
+      "pl": "Idziemy przez tunel.",
+      "en": "We are walking through the tunnel.",
+      "ru": "Мы идём через туннель."
+    },
+    "acceptedAnswers": [
+      "przez",
+      "poprzez"
+    ],
+    "topic": "relations",
+    "illustrationBrief": "Original scene: People walking through a short tunnel with its exit visible ahead. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "obok",
+      "nad",
+      "bez"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "Przez takes accusative.",
+      "ru": "Przez требует винительного падежа."
+    }
+  },
+  {
+    "selectionNumber": 35,
+    "lemma": "bez",
+    "partOfSpeech": "preposition",
+    "sense": "without",
+    "meaning": {
+      "en": "without (absence)",
+      "ru": "без (отсутствие)"
+    },
+    "forms": [
+      {
+        "label": "inflection",
+        "value": "invariable"
+      },
+      {
+        "label": "case in this sense",
+        "value": "genitive"
+      },
+      {
+        "label": "variants",
+        "value": "bez / beze"
+      }
+    ],
+    "example": {
+      "pl": "Piję kawę bez cukru.",
+      "en": "I drink coffee without sugar.",
+      "ru": "Я пью кофе без сахара."
+    },
+    "acceptedAnswers": [
+      "bez"
+    ],
+    "topic": "relations",
+    "illustrationBrief": "Original scene: A person drinks plain black coffee while an untouched sugar bowl remains to one side. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "z",
+      "dla",
+      "nad"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "Bez takes genitive.",
+      "ru": "Bez требует родительного падежа."
+    }
+  },
+  {
+    "selectionNumber": 36,
+    "lemma": "przy",
+    "partOfSpeech": "preposition",
+    "sense": "by-location",
+    "meaning": {
+      "en": "by; beside (close to a place)",
+      "ru": "у; возле (рядом с местом)"
+    },
+    "forms": [
+      {
+        "label": "inflection",
+        "value": "invariable"
+      },
+      {
+        "label": "case in this sense",
+        "value": "locative"
+      },
+      {
+        "label": "variants",
+        "value": "przy"
+      }
+    ],
+    "example": {
+      "pl": "Siedzę przy oknie.",
+      "en": "I am sitting by the window.",
+      "ru": "Я сижу у окна."
+    },
+    "acceptedAnswers": [
+      "przy",
+      "obok",
+      "koło"
+    ],
+    "topic": "relations",
+    "illustrationBrief": "Original scene: A chair with a seated person positioned immediately beside a window. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "pod",
+      "nad",
+      "przez"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "Przy takes locative.",
+      "ru": "Przy требует предложного падежа."
+    }
+  },
+  {
+    "selectionNumber": 37,
+    "lemma": "u",
+    "partOfSpeech": "preposition",
+    "sense": "at-someones-home",
+    "meaning": {
+      "en": "at someone’s home",
+      "ru": "у кого-то дома"
+    },
+    "forms": [
+      {
+        "label": "inflection",
+        "value": "invariable"
+      },
+      {
+        "label": "case in this sense",
+        "value": "genitive"
+      },
+      {
+        "label": "variants",
+        "value": "u"
+      }
+    ],
+    "example": {
+      "pl": "Dziś nocuję u siostry.",
+      "en": "Tonight I am staying at my sister’s place.",
+      "ru": "Сегодня я ночую у сестры."
+    },
+    "acceptedAnswers": [
+      "u"
+    ],
+    "topic": "relations",
+    "illustrationBrief": "Original scene: A guest with an overnight bag is welcomed into her sister’s home. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "od",
+      "bez",
+      "przez"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "U takes genitive; here it locates someone at another person’s home.",
+      "ru": "U требует родительного падежа; здесь означает пребывание у кого-то дома."
+    }
+  },
+  {
+    "selectionNumber": 38,
+    "lemma": "obok",
+    "partOfSpeech": "preposition",
+    "sense": "next-to",
+    "meaning": {
+      "en": "next to; beside",
+      "ru": "рядом с; возле"
+    },
+    "forms": [
+      {
+        "label": "inflection",
+        "value": "invariable"
+      },
+      {
+        "label": "case in this sense",
+        "value": "genitive"
+      },
+      {
+        "label": "variants",
+        "value": "obok"
+      }
+    ],
+    "example": {
+      "pl": "Apteka jest obok piekarni.",
+      "en": "The pharmacy is next to the bakery.",
+      "ru": "Аптека рядом с пекарней."
+    },
+    "acceptedAnswers": [
+      "obok",
+      "przy",
+      "koło"
+    ],
+    "topic": "relations",
+    "illustrationBrief": "Original scene: Two adjacent storefronts, one with medicine bottles and one with bread in the windows. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "wewnątrz",
+      "nad",
+      "pod"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "Obok takes genitive.",
+      "ru": "Obok требует родительного падежа."
+    }
+  },
+  {
+    "selectionNumber": 39,
+    "lemma": "i",
+    "partOfSpeech": "conjunction",
+    "sense": "and",
+    "meaning": {
+      "en": "and (joining items)",
+      "ru": "и (соединение элементов)"
+    },
+    "forms": [
+      {
+        "label": "inflection",
+        "value": "invariable"
+      }
+    ],
+    "example": {
+      "pl": "Mam chleb i ser.",
+      "en": "I have bread and cheese.",
+      "ru": "У меня есть хлеб и сыр."
+    },
+    "acceptedAnswers": [
+      "i",
+      "oraz"
+    ],
+    "topic": "relations",
+    "illustrationBrief": "Original scene: A plate holds both bread and cheese. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "ale",
+      "bo",
+      "więc"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 40,
+    "lemma": "a",
+    "partOfSpeech": "conjunction",
+    "sense": "whereas",
+    "meaning": {
+      "en": "whereas; and (contrasting two statements)",
+      "ru": "а (сопоставление двух утверждений)"
+    },
+    "forms": [
+      {
+        "label": "inflection",
+        "value": "invariable"
+      }
+    ],
+    "example": {
+      "pl": "Ja piję herbatę, a on kawę.",
+      "en": "I drink tea, whereas he drinks coffee.",
+      "ru": "Я пью чай, а он — кофе."
+    },
+    "acceptedAnswers": [
+      "a",
+      "natomiast"
+    ],
+    "topic": "relations",
+    "illustrationBrief": "Original scene: Two people sit opposite each other, one drinking tea and the other coffee. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "bo",
+      "więc",
+      "żeby"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 41,
+    "lemma": "ale",
+    "partOfSpeech": "conjunction",
+    "sense": "but",
+    "meaning": {
+      "en": "but (contrast)",
+      "ru": "но (противопоставление)"
+    },
+    "forms": [
+      {
+        "label": "inflection",
+        "value": "invariable"
+      }
+    ],
+    "example": {
+      "pl": "Jest zimno, ale świeci słońce.",
+      "en": "It is cold, but the sun is shining.",
+      "ru": "Холодно, но светит солнце."
+    },
+    "acceptedAnswers": [
+      "ale",
+      "lecz",
+      "jednak"
+    ],
+    "topic": "relations",
+    "illustrationBrief": "Original scene: A bundled-up person stands in snow under bright sunshine. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "bo",
+      "więc",
+      "żeby"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 42,
+    "lemma": "lub",
+    "partOfSpeech": "conjunction",
+    "sense": "or-choice",
+    "meaning": {
+      "en": "or (offering alternatives)",
+      "ru": "или (предложение вариантов)"
+    },
+    "forms": [
+      {
+        "label": "inflection",
+        "value": "invariable"
+      }
+    ],
+    "example": {
+      "pl": "Możesz wybrać herbatę lub kawę.",
+      "en": "You can choose tea or coffee.",
+      "ru": "Можешь выбрать чай или кофе."
+    },
+    "acceptedAnswers": [
+      "lub",
+      "albo",
+      "bądź"
+    ],
+    "topic": "relations",
+    "illustrationBrief": "Original scene: A host offers a tray with a cup of tea and a cup of coffee for a guest to choose. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "i",
+      "bo",
+      "więc"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "In everyday alternatives lub and albo can overlap; both are accepted here. Do not infer a strict logical exclusive/inclusive distinction from this prompt.",
+      "ru": "В бытовом выборе lub и albo могут совпадать по значению; здесь принимаются оба. Этот пример не задаёт строгого логического различия исключающего и включающего «или»."
+    }
+  },
+  {
+    "selectionNumber": 43,
+    "lemma": "albo",
+    "partOfSpeech": "conjunction",
+    "sense": "or-alternative",
+    "meaning": {
+      "en": "or (one alternative to another)",
+      "ru": "или (один вариант вместо другого)"
+    },
+    "forms": [
+      {
+        "label": "inflection",
+        "value": "invariable"
+      }
+    ],
+    "example": {
+      "pl": "Pojedziemy dziś albo jutro.",
+      "en": "We will go today or tomorrow.",
+      "ru": "Мы поедем сегодня или завтра."
+    },
+    "acceptedAnswers": [
+      "albo",
+      "lub",
+      "bądź"
+    ],
+    "topic": "relations",
+    "illustrationBrief": "Original scene: A traveler considers two successive day panels, each showing the same train journey. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "i",
+      "bo",
+      "żeby"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "In everyday alternatives lub and albo can overlap; both are accepted here. Do not infer a strict logical exclusive/inclusive distinction from this prompt.",
+      "ru": "В бытовом выборе lub и albo могут совпадать по значению; здесь принимаются оба. Этот пример не задаёт строгого логического различия исключающего и включающего «или»."
+    }
+  },
+  {
+    "selectionNumber": 44,
+    "lemma": "bo",
+    "partOfSpeech": "conjunction",
+    "sense": "because",
+    "meaning": {
+      "en": "because (giving a reason)",
+      "ru": "потому что (причина)"
+    },
+    "forms": [
+      {
+        "label": "inflection",
+        "value": "invariable"
+      }
+    ],
+    "example": {
+      "pl": "Zostaję w domu, bo pada deszcz.",
+      "en": "I am staying home because it is raining.",
+      "ru": "Я остаюсь дома, потому что идёт дождь."
+    },
+    "acceptedAnswers": [
+      "bo",
+      "ponieważ",
+      "gdyż"
+    ],
+    "topic": "relations",
+    "illustrationBrief": "Original scene: A person stays indoors beside a window streaked with heavy rain. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "więc",
+      "ale",
+      "lub"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 45,
+    "lemma": "ponieważ",
+    "partOfSpeech": "conjunction",
+    "sense": "because-reason",
+    "meaning": {
+      "en": "because; since (giving a reason)",
+      "ru": "потому что; поскольку (причина)"
+    },
+    "forms": [
+      {
+        "label": "inflection",
+        "value": "invariable"
+      }
+    ],
+    "example": {
+      "pl": "Idziemy pieszo, ponieważ autobus nie przyjechał.",
+      "en": "We are walking because the bus did not come.",
+      "ru": "Мы идём пешком, потому что автобус не приехал."
+    },
+    "acceptedAnswers": [
+      "ponieważ",
+      "bo",
+      "gdyż"
+    ],
+    "topic": "relations",
+    "illustrationBrief": "Original scene: Two people leave an empty bus stop on foot. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "więc",
+      "ale",
+      "albo"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 46,
+    "lemma": "więc",
+    "partOfSpeech": "conjunction",
+    "sense": "so-result",
+    "meaning": {
+      "en": "so; therefore (a result)",
+      "ru": "поэтому; следовательно (следствие)"
+    },
+    "forms": [
+      {
+        "label": "inflection",
+        "value": "invariable"
+      }
+    ],
+    "example": {
+      "pl": "Pada deszcz, więc biorę parasol.",
+      "en": "It is raining, so I am taking an umbrella.",
+      "ru": "Идёт дождь, поэтому я беру зонт."
+    },
+    "acceptedAnswers": [
+      "więc",
+      "zatem",
+      "dlatego",
+      "toteż"
+    ],
+    "topic": "relations",
+    "illustrationBrief": "Original scene: A person notices rain through a window and picks up an umbrella. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "bo",
+      "ponieważ",
+      "lub"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 47,
+    "lemma": "jeśli",
+    "partOfSpeech": "conjunction",
+    "sense": "if-condition",
+    "meaning": {
+      "en": "if (a condition)",
+      "ru": "если (условие)"
+    },
+    "forms": [
+      {
+        "label": "inflection",
+        "value": "invariable"
+      }
+    ],
+    "example": {
+      "pl": "Jeśli będzie ciepło, pójdziemy na spacer.",
+      "en": "If it is warm, we will go for a walk.",
+      "ru": "Если будет тепло, мы пойдём гулять."
+    },
+    "acceptedAnswers": [
+      "jeśli",
+      "jeżeli"
+    ],
+    "topic": "relations",
+    "illustrationBrief": "Original scene: A family considers a walk while checking the weather outside. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "ponieważ",
+      "chociaż",
+      "że"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 48,
+    "lemma": "kiedy",
+    "partOfSpeech": "conjunction",
+    "sense": "when-clause",
+    "meaning": {
+      "en": "when (introducing a time clause)",
+      "ru": "когда (в придаточном времени)"
+    },
+    "forms": [
+      {
+        "label": "inflection",
+        "value": "invariable"
+      }
+    ],
+    "example": {
+      "pl": "Kiedy wracam do domu, robię herbatę.",
+      "en": "When I get home, I make tea.",
+      "ru": "Когда я возвращаюсь домой, я готовлю чай."
+    },
+    "acceptedAnswers": [
+      "kiedy",
+      "gdy"
+    ],
+    "topic": "relations",
+    "illustrationBrief": "Original scene: Two panels show a person entering home and then filling a teapot. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "dlaczego",
+      "ponieważ",
+      "chociaż"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 49,
+    "lemma": "żeby",
+    "partOfSpeech": "conjunction",
+    "sense": "so-that-purpose",
+    "meaning": {
+      "en": "so that; in order to (purpose)",
+      "ru": "чтобы (цель)"
+    },
+    "forms": [
+      {
+        "label": "inflection",
+        "value": "invariable"
+      }
+    ],
+    "example": {
+      "pl": "Mówię cicho, żeby nie obudzić dziecka.",
+      "en": "I speak quietly so as not to wake the child.",
+      "ru": "Я говорю тихо, чтобы не разбудить ребёнка."
+    },
+    "acceptedAnswers": [
+      "żeby",
+      "aby",
+      "by",
+      "ażeby"
+    ],
+    "topic": "relations",
+    "illustrationBrief": "Original scene: An adult speaks softly beside a sleeping child. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "ponieważ",
+      "chociaż",
+      "albo"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 50,
+    "lemma": "że",
+    "partOfSpeech": "conjunction",
+    "sense": "that-clause",
+    "meaning": {
+      "en": "that (introducing a statement clause)",
+      "ru": "что (союз в придаточном)"
+    },
+    "forms": [
+      {
+        "label": "inflection",
+        "value": "invariable"
+      }
+    ],
+    "example": {
+      "pl": "Wiem, że masz czas.",
+      "en": "I know that you have time.",
+      "ru": "Я знаю, что у тебя есть время."
+    },
+    "acceptedAnswers": [
+      "że",
+      "iż"
+    ],
+    "topic": "relations",
+    "illustrationBrief": "Original scene: Two people converse calmly beside a free afternoon setting. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "czy",
+      "chociaż",
+      "żeby"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 51,
+    "lemma": "czy",
+    "partOfSpeech": "conjunction",
+    "sense": "whether",
+    "meaning": {
+      "en": "whether; if (an indirect yes-or-no question)",
+      "ru": "ли (косвенный общий вопрос)"
+    },
+    "forms": [
+      {
+        "label": "inflection",
+        "value": "invariable"
+      }
+    ],
+    "example": {
+      "pl": "Nie wiem, czy sklep jest otwarty.",
+      "en": "I do not know whether the shop is open.",
+      "ru": "Я не знаю, открыт ли магазин."
+    },
+    "acceptedAnswers": [
+      "czy"
+    ],
+    "topic": "relations",
+    "illustrationBrief": "Original scene: A shopper hesitates outside a shop whose interior cannot be seen clearly. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "że",
+      "bo",
+      "żeby"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "Here czy introduces an indirect question. It can also introduce a direct yes-or-no question.",
+      "ru": "Здесь czy вводит косвенный вопрос. Также оно может вводить прямой общий вопрос."
+    }
+  },
+  {
+    "selectionNumber": 52,
+    "lemma": "choć",
+    "partOfSpeech": "conjunction",
+    "sense": "although",
+    "meaning": {
+      "en": "although; even though",
+      "ru": "хотя; несмотря на то что"
+    },
+    "forms": [
+      {
+        "label": "inflection",
+        "value": "invariable"
+      }
+    ],
+    "example": {
+      "pl": "Idziemy na spacer, choć jest zimno.",
+      "en": "We are going for a walk although it is cold.",
+      "ru": "Мы идём гулять, хотя холодно."
+    },
+    "acceptedAnswers": [
+      "choć",
+      "chociaż",
+      "mimo że"
+    ],
+    "topic": "relations",
+    "illustrationBrief": "Original scene: Two people enjoy a walk wearing thick coats on a frosty day. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "ponieważ",
+      "więc",
+      "żeby"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 53,
+    "lemma": "nie",
+    "partOfSpeech": "particle",
+    "sense": "not",
+    "meaning": {
+      "en": "not (negating a statement)",
+      "ru": "не (отрицание)"
+    },
+    "forms": [
+      {
+        "label": "inflection",
+        "value": "invariable"
+      }
+    ],
+    "example": {
+      "pl": "Nie piję kawy.",
+      "en": "I do not drink coffee.",
+      "ru": "Я не пью кофе."
+    },
+    "acceptedAnswers": [
+      "nie"
+    ],
+    "topic": "relations",
+    "illustrationBrief": "Original scene: A person gently pushes away an offered cup of coffee. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "tak",
+      "już",
+      "też"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 54,
+    "lemma": "tak",
+    "partOfSpeech": "particle",
+    "sense": "yes",
+    "meaning": {
+      "en": "yes (an affirmative answer)",
+      "ru": "да (утвердительный ответ)"
+    },
+    "forms": [
+      {
+        "label": "inflection",
+        "value": "invariable"
+      }
+    ],
+    "example": {
+      "pl": "Tak, mam bilet.",
+      "en": "Yes, I have a ticket.",
+      "ru": "Да, у меня есть билет."
+    },
+    "acceptedAnswers": [
+      "tak"
+    ],
+    "topic": "relations",
+    "illustrationBrief": "Original scene: A traveler nods and shows a ticket to an attendant. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "nie",
+      "chyba",
+      "może"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 55,
+    "lemma": "też",
+    "partOfSpeech": "particle",
+    "sense": "also",
+    "meaning": {
+      "en": "also; too",
+      "ru": "тоже; также"
+    },
+    "forms": [
+      {
+        "label": "inflection",
+        "value": "invariable"
+      }
+    ],
+    "example": {
+      "pl": "Ja też lubię tę zupę.",
+      "en": "I like this soup too.",
+      "ru": "Мне тоже нравится этот суп."
+    },
+    "acceptedAnswers": [
+      "też",
+      "także",
+      "również"
+    ],
+    "topic": "relations",
+    "illustrationBrief": "Original scene: A second diner smiles and joins the first in enjoying the same soup. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "tylko",
+      "nigdy",
+      "nie"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 56,
+    "lemma": "tylko",
+    "partOfSpeech": "particle",
+    "sense": "only",
+    "meaning": {
+      "en": "only (excluding other things)",
+      "ru": "только (исключая остальное)"
+    },
+    "forms": [
+      {
+        "label": "inflection",
+        "value": "invariable"
+      }
+    ],
+    "example": {
+      "pl": "Mam tylko jeden klucz.",
+      "en": "I have only one key.",
+      "ru": "У меня только один ключ."
+    },
+    "acceptedAnswers": [
+      "tylko",
+      "jedynie",
+      "wyłącznie"
+    ],
+    "topic": "relations",
+    "illustrationBrief": "Original scene: An open hand holds exactly one key, with no other keys nearby. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "też",
+      "nawet",
+      "nie"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 57,
+    "lemma": "nawet",
+    "partOfSpeech": "particle",
+    "sense": "even",
+    "meaning": {
+      "en": "even (an unexpected inclusion)",
+      "ru": "даже (неожиданное включение)"
+    },
+    "forms": [
+      {
+        "label": "inflection",
+        "value": "invariable"
+      }
+    ],
+    "example": {
+      "pl": "Nawet mój brat lubi tę zupę.",
+      "en": "Even my brother likes this soup.",
+      "ru": "Даже моему брату нравится этот суп."
+    },
+    "acceptedAnswers": [
+      "nawet"
+    ],
+    "topic": "relations",
+    "illustrationBrief": "Original scene: A formerly reluctant diner happily eats soup while the family looks pleasantly surprised. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "tylko",
+      "nie",
+      "chyba"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 58,
+    "lemma": "już",
+    "partOfSpeech": "particle",
+    "sense": "already",
+    "meaning": {
+      "en": "already (earlier than expected or by now)",
+      "ru": "уже"
+    },
+    "forms": [
+      {
+        "label": "inflection",
+        "value": "invariable"
+      }
+    ],
+    "example": {
+      "pl": "Obiad jest już gotowy.",
+      "en": "Lunch is already ready.",
+      "ru": "Обед уже готов."
+    },
+    "acceptedAnswers": [
+      "już"
+    ],
+    "topic": "relations",
+    "illustrationBrief": "Original scene: A steaming meal is fully laid out while a newly arrived diner looks pleasantly surprised. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "jeszcze",
+      "dopiero",
+      "nigdy"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 59,
+    "lemma": "jeszcze",
+    "partOfSpeech": "particle",
+    "sense": "still",
+    "meaning": {
+      "en": "still (continuing until now)",
+      "ru": "ещё; всё ещё (продолжение)"
+    },
+    "forms": [
+      {
+        "label": "inflection",
+        "value": "invariable"
+      }
+    ],
+    "example": {
+      "pl": "Dziecko jeszcze śpi.",
+      "en": "The child is still sleeping.",
+      "ru": "Ребёнок ещё спит."
+    },
+    "acceptedAnswers": [
+      "jeszcze",
+      "nadal",
+      "wciąż"
+    ],
+    "topic": "relations",
+    "illustrationBrief": "Original scene: Two successive morning panels show the same child continuing to sleep. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "już",
+      "nigdy",
+      "dopiero"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "This entry teaches continuing still. Jeszcze can also mean yet, more or another in other contexts.",
+      "ru": "Здесь изучается продолжение: «всё ещё». В других контекстах jeszcze может означать «пока ещё», «ещё больше» или «ещё один»."
+    }
+  },
+  {
+    "selectionNumber": 60,
+    "lemma": "właśnie",
+    "partOfSpeech": "particle",
+    "sense": "right-now",
+    "meaning": {
+      "en": "just; right now (emphasizing the current moment)",
+      "ru": "как раз сейчас (акцент на текущем моменте)"
+    },
+    "forms": [
+      {
+        "label": "inflection",
+        "value": "invariable"
+      }
+    ],
+    "example": {
+      "pl": "Właśnie jem obiad.",
+      "en": "I am eating lunch right now.",
+      "ru": "Я как раз сейчас обедаю."
+    },
+    "acceptedAnswers": [
+      "właśnie",
+      "akurat"
+    ],
+    "topic": "relations",
+    "illustrationBrief": "Original scene: A diner is caught mid-bite during lunch. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "wczoraj",
+      "jutro",
+      "nigdy"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 61,
+    "lemma": "chyba",
+    "partOfSpeech": "particle",
+    "sense": "probably",
+    "meaning": {
+      "en": "probably; I think (tentative belief)",
+      "ru": "наверное; по-видимому (предположение)"
+    },
+    "forms": [
+      {
+        "label": "inflection",
+        "value": "invariable"
+      }
+    ],
+    "example": {
+      "pl": "Chyba zostawiłem klucze w domu.",
+      "en": "I think I left my keys at home.",
+      "ru": "Наверное, я оставил ключи дома."
+    },
+    "acceptedAnswers": [
+      "chyba",
+      "prawdopodobnie",
+      "przypuszczalnie"
+    ],
+    "topic": "relations",
+    "illustrationBrief": "Original scene: A man checks an empty pocket and thinks of keys on a table at home. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "na pewno",
+      "nigdy",
+      "wcale"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 62,
+    "lemma": "może",
+    "partOfSpeech": "particle",
+    "sense": "perhaps",
+    "meaning": {
+      "en": "perhaps; maybe (a possibility)",
+      "ru": "может быть; возможно"
+    },
+    "forms": [
+      {
+        "label": "inflection",
+        "value": "invariable"
+      }
+    ],
+    "example": {
+      "pl": "Może jutro będzie cieplej.",
+      "en": "Perhaps it will be warmer tomorrow.",
+      "ru": "Может быть, завтра будет теплее."
+    },
+    "acceptedAnswers": [
+      "może",
+      "być może",
+      "możliwe, że"
+    ],
+    "topic": "relations",
+    "illustrationBrief": "Original scene: A person looks hopefully from a cool cloudy day toward a possible sunny next day. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "na pewno",
+      "nigdy",
+      "wcale"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 63,
+    "lemma": "cześć",
+    "partOfSpeech": "interjection",
+    "sense": "hi-greeting",
+    "meaning": {
+      "en": "hi; hello (informal greeting)",
+      "ru": "привет (неформальное приветствие)"
+    },
+    "forms": [
+      {
+        "label": "inflection",
+        "value": "invariable"
+      }
+    ],
+    "example": {
+      "pl": "Cześć, Aniu! Miło cię widzieć.",
+      "en": "Hi, Anna! Nice to see you.",
+      "ru": "Привет, Анна! Приятно тебя видеть."
+    },
+    "acceptedAnswers": [
+      "cześć",
+      "hej",
+      "witaj"
+    ],
+    "topic": "social",
+    "illustrationBrief": "Original scene: Two friends meet and wave cheerfully to each other. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "dobranoc",
+      "przepraszam",
+      "dziękuję"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "Informal greeting here; cześć can also mean bye in a farewell context.",
+      "ru": "Здесь неформальное приветствие; при прощании cześć также означает «пока»."
+    }
+  },
+  {
+    "selectionNumber": 64,
+    "lemma": "prosić",
+    "partOfSpeech": "verb",
+    "sense": "ask-for",
+    "meaning": {
+      "en": "to ask for; to request (ongoing or repeated)",
+      "ru": "просить (процесс или повторение)"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "proszę"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "prosi"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "prosił"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "prosiła"
+      }
+    ],
+    "example": {
+      "pl": "Proszę sąsiada o pomoc.",
+      "en": "I am asking my neighbour for help.",
+      "ru": "Я прошу соседа о помощи."
+    },
+    "acceptedAnswers": [
+      "prosić"
+    ],
+    "usageNote": {
+      "en": "Prosić kogoś o coś takes accusative for both the person and the requested thing. Proszę is an inflection, also used as a polite formula, not a dictionary synonym.",
+      "ru": "Prosić kogoś o coś требует винительного падежа для лица и предмета просьбы. Proszę — личная форма, также используемая как вежливая формула, а не словарный синоним."
+    },
+    "topic": "social",
+    "illustrationBrief": "Original scene: A person asks a neighbour to help carry a heavy box. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "dziękować",
+      "odmawiać",
+      "spać"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 65,
+    "lemma": "dziękować",
+    "partOfSpeech": "verb",
+    "sense": "thank",
+    "meaning": {
+      "en": "to thank (ongoing or repeated)",
+      "ru": "благодарить"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "dziękuję"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "dziękuje"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "dziękował"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "dziękowała"
+      }
+    ],
+    "example": {
+      "pl": "Dziękuję koleżance za pomoc.",
+      "en": "I am thanking my colleague for her help.",
+      "ru": "Я благодарю коллегу за помощь."
+    },
+    "acceptedAnswers": [
+      "dziękować"
+    ],
+    "usageNote": {
+      "en": "Dziękować komuś za coś: the person is dative; za takes accusative. Dziękuję is a conjugated form.",
+      "ru": "Dziękować komuś za coś: лицо стоит в дательном падеже, после za — винительный. Dziękuję — личная форма глагола."
+    },
+    "topic": "social",
+    "illustrationBrief": "Original scene: A person smiles appreciatively at a colleague who has helped carry some boxes. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "prosić",
+      "odmawiać",
+      "pytać"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 66,
+    "lemma": "przepraszać",
+    "partOfSpeech": "verb",
+    "sense": "apologize",
+    "meaning": {
+      "en": "to apologize (ongoing or repeated)",
+      "ru": "извиняться"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "przepraszam"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "przeprasza"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "przepraszał"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "przepraszała"
+      }
+    ],
+    "example": {
+      "pl": "Przepraszam za spóźnienie.",
+      "en": "I apologize for being late.",
+      "ru": "Я извиняюсь за опоздание."
+    },
+    "acceptedAnswers": [
+      "przepraszać"
+    ],
+    "usageNote": {
+      "en": "Przepraszać kogoś za coś: person and reason take accusative. Przepraszam is a conjugated form, also used for excuse me.",
+      "ru": "Przepraszać kogoś za coś: лицо и причина стоят в винительном падеже. Przepraszam — личная форма, также означающая «извините» при обращении."
+    },
+    "topic": "social",
+    "illustrationBrief": "Original scene: A late guest enters with an apologetic expression while friends wait at a table. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "chwalić",
+      "śmiać się",
+      "dziękować"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 67,
+    "lemma": "być",
+    "partOfSpeech": "verb",
+    "sense": "be",
+    "meaning": {
+      "en": "to be (exist or be in a place)",
+      "ru": "быть; находиться"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "jestem"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "jest"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "był"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "była"
+      }
+    ],
+    "example": {
+      "pl": "Jestem teraz w domu.",
+      "en": "I am at home now.",
+      "ru": "Я сейчас дома."
+    },
+    "acceptedAnswers": [
+      "być"
+    ],
+    "usageNote": {
+      "en": "Unlike Russian, Polish normally retains the present-tense verb: jestem w domu. Future: będę, będzie.",
+      "ru": "В отличие от русского, в польском обычно сохраняется глагол в настоящем времени: jestem w domu. Будущее: będę, będzie."
+    },
+    "topic": "verbs-basic",
+    "illustrationBrief": "Original scene: A person relaxes inside their home with their coat hung by the door. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "mieć",
+      "robić",
+      "jeść"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 68,
+    "lemma": "mieć",
+    "partOfSpeech": "verb",
+    "sense": "have-possession",
+    "meaning": {
+      "en": "to have (possess)",
+      "ru": "иметь; у кого-то есть"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "mam"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "ma"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "miał"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "miała"
+      }
+    ],
+    "example": {
+      "pl": "Mam nowy plecak.",
+      "en": "I have a new backpack.",
+      "ru": "У меня новый рюкзак."
+    },
+    "acceptedAnswers": [
+      "mieć"
+    ],
+    "usageNote": {
+      "en": "Here mieć expresses possession, not the obligation use mieć coś zrobić.",
+      "ru": "Здесь mieć обозначает наличие, а не обязанность в конструкции mieć coś zrobić."
+    },
+    "topic": "verbs-basic",
+    "illustrationBrief": "Original scene: A person holds their new backpack proudly. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "być",
+      "spać",
+      "iść"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 69,
+    "lemma": "robić",
+    "partOfSpeech": "verb",
+    "sense": "do-make-process",
+    "meaning": {
+      "en": "to do; to make (ongoing or repeated)",
+      "ru": "делать (процесс или повторение)"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "robię"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "robi"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "robił"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "robiła"
+      }
+    ],
+    "example": {
+      "pl": "Robię kanapkę na śniadanie.",
+      "en": "I am making a sandwich for breakfast.",
+      "ru": "Я делаю бутерброд на завтрак."
+    },
+    "acceptedAnswers": [
+      "robić"
+    ],
+    "usageNote": {
+      "en": "Robić focuses on the activity; zrobić presents it as a completed whole.",
+      "ru": "Robić обозначает процесс или повторение; zrobić представляет действие как завершённое целое."
+    },
+    "topic": "verbs-basic",
+    "illustrationBrief": "Original scene: Hands assemble a breakfast sandwich with bread, cheese and tomato. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "spać",
+      "pamiętać",
+      "słyszeć"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 70,
+    "lemma": "zrobić",
+    "partOfSpeech": "verb",
+    "sense": "do-make-complete",
+    "meaning": {
+      "en": "to do; to make (as a completed whole)",
+      "ru": "сделать (завершённое действие)"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "perfective"
+      },
+      {
+        "label": "future 1st person singular",
+        "value": "zrobię"
+      },
+      {
+        "label": "future 3rd person singular",
+        "value": "zrobi"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "zrobił"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "zrobiła"
+      }
+    ],
+    "example": {
+      "pl": "Zrobię kanapkę na drogę.",
+      "en": "I will make a sandwich for the journey.",
+      "ru": "Я сделаю бутерброд в дорогу."
+    },
+    "acceptedAnswers": [
+      "zrobić"
+    ],
+    "usageNote": {
+      "en": "Perfective: zrobię and zrobi refer to the future, not the present. Imperfective partner: robić.",
+      "ru": "Совершенный вид: zrobię и zrobi обозначают будущее, а не настоящее. Соответствующий несовершенный вид: robić."
+    },
+    "topic": "verbs-basic",
+    "illustrationBrief": "Original scene: A finished sandwich is placed into a lunch box beside a travel bag. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "spać",
+      "pamiętać",
+      "słyszeć"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 71,
+    "lemma": "mówić",
+    "partOfSpeech": "verb",
+    "sense": "speak",
+    "meaning": {
+      "en": "to speak (use a language)",
+      "ru": "говорить (на языке)"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "mówię"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "mówi"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "mówił"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "mówiła"
+      }
+    ],
+    "example": {
+      "pl": "Mówię trochę po polsku.",
+      "en": "I speak a little Polish.",
+      "ru": "Я немного говорю по-польски."
+    },
+    "acceptedAnswers": [
+      "mówić"
+    ],
+    "usageNote": {
+      "en": "For a language use mówić po polsku. Mówić also means to say in ongoing or repeated speech.",
+      "ru": "О языке: mówić po polsku. Mówić также означает «говорить, сказать» как процесс или повторение."
+    },
+    "topic": "verbs-basic",
+    "illustrationBrief": "Original scene: Two adults practice a spoken conversation face to face, with an unobtrusive Polish flag nearby. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "milczeć",
+      "pisać",
+      "czytać"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 72,
+    "lemma": "powiedzieć",
+    "partOfSpeech": "verb",
+    "sense": "say-complete",
+    "meaning": {
+      "en": "to say; to tell (one completed utterance)",
+      "ru": "сказать (завершённое высказывание)"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "perfective"
+      },
+      {
+        "label": "future 1st person singular",
+        "value": "powiem"
+      },
+      {
+        "label": "future 3rd person singular",
+        "value": "powie"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "powiedział"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "powiedziała"
+      }
+    ],
+    "example": {
+      "pl": "Powiem ci jutro.",
+      "en": "I will tell you tomorrow.",
+      "ru": "Я скажу тебе завтра."
+    },
+    "acceptedAnswers": [
+      "powiedzieć"
+    ],
+    "usageNote": {
+      "en": "Powiedzieć komuś coś: recipient is dative, content accusative. Powiem is simple future.",
+      "ru": "Powiedzieć komuś coś: адресат в дательном падеже, содержание в винительном. Powiem — простое будущее."
+    },
+    "topic": "verbs-basic",
+    "illustrationBrief": "Original scene: One person leans toward another to share a short piece of information. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "milczeć",
+      "czytać",
+      "słuchać"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 73,
+    "lemma": "pytać",
+    "partOfSpeech": "verb",
+    "sense": "ask-question-process",
+    "meaning": {
+      "en": "to ask a question (ongoing or repeated)",
+      "ru": "спрашивать"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "pytam"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "pyta"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "pytał"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "pytała"
+      }
+    ],
+    "example": {
+      "pl": "Pytam nauczyciela o znaczenie słowa.",
+      "en": "I am asking the teacher what the word means.",
+      "ru": "Я спрашиваю учителя о значении слова."
+    },
+    "acceptedAnswers": [
+      "pytać"
+    ],
+    "usageNote": {
+      "en": "Pytać is asking for information; prosić is requesting something. Pytać kogoś o coś takes accusative.",
+      "ru": "Pytać — спрашивать информацию, prosić — просить о чём-то. Pytać kogoś o coś требует винительного падежа."
+    },
+    "topic": "verbs-basic",
+    "illustrationBrief": "Original scene: A student points to a page and asks a teacher a question. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "odpowiadać",
+      "milczeć",
+      "jeść"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 74,
+    "lemma": "zapytać",
+    "partOfSpeech": "verb",
+    "sense": "ask-question-once",
+    "meaning": {
+      "en": "to ask a question (one completed act)",
+      "ru": "спросить"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "perfective"
+      },
+      {
+        "label": "future 1st person singular",
+        "value": "zapytam"
+      },
+      {
+        "label": "future 3rd person singular",
+        "value": "zapyta"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "zapytał"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "zapytała"
+      }
+    ],
+    "example": {
+      "pl": "Zapytam kierowcę o przystanek.",
+      "en": "I will ask the driver about the stop.",
+      "ru": "Я спрошу водителя об остановке."
+    },
+    "acceptedAnswers": [
+      "zapytać"
+    ],
+    "usageNote": {
+      "en": "Perfective partner of pytać. Zapytam is future.",
+      "ru": "Совершенный вид к pytać. Zapytam — будущее время."
+    },
+    "topic": "verbs-basic",
+    "illustrationBrief": "Original scene: A passenger approaches a bus driver to ask about a stop. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "odpowiedzieć",
+      "zasnąć",
+      "zapłacić"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 75,
+    "lemma": "odpowiadać",
+    "partOfSpeech": "verb",
+    "sense": "answer-process",
+    "meaning": {
+      "en": "to answer; to reply (ongoing or repeated)",
+      "ru": "отвечать"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "odpowiadam"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "odpowiada"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "odpowiadał"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "odpowiadała"
+      }
+    ],
+    "example": {
+      "pl": "Odpowiadam na pytanie nauczyciela.",
+      "en": "I am answering the teacher’s question.",
+      "ru": "Я отвечаю на вопрос учителя."
+    },
+    "acceptedAnswers": [
+      "odpowiadać"
+    ],
+    "usageNote": {
+      "en": "For a question use odpowiadać na pytanie, with accusative after na.",
+      "ru": "О вопросе: odpowiadać na pytanie, после na — винительный падеж."
+    },
+    "topic": "verbs-basic",
+    "illustrationBrief": "Original scene: A student speaks while the teacher listens attentively. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "pytać",
+      "milczeć",
+      "gotować"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 76,
+    "lemma": "odpowiedzieć",
+    "partOfSpeech": "verb",
+    "sense": "answer-complete",
+    "meaning": {
+      "en": "to answer; to reply (one completed response)",
+      "ru": "ответить"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "perfective"
+      },
+      {
+        "label": "future 1st person singular",
+        "value": "odpowiem"
+      },
+      {
+        "label": "future 3rd person singular",
+        "value": "odpowie"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "odpowiedział"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "odpowiedziała"
+      }
+    ],
+    "example": {
+      "pl": "Odpowiem na wiadomość wieczorem.",
+      "en": "I will reply to the message in the evening.",
+      "ru": "Я отвечу на сообщение вечером."
+    },
+    "acceptedAnswers": [
+      "odpowiedzieć"
+    ],
+    "usageNote": {
+      "en": "Perfective partner of odpowiadać. Odpowiem is future.",
+      "ru": "Совершенный вид к odpowiadać. Odpowiem — будущее время."
+    },
+    "topic": "verbs-basic",
+    "illustrationBrief": "Original scene: A person composes a reply on a phone beside an evening lamp, with no visible screen text. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "zapytać",
+      "zasnąć",
+      "kupić"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 77,
+    "lemma": "wiedzieć",
+    "partOfSpeech": "verb",
+    "sense": "know-fact",
+    "meaning": {
+      "en": "to know (a fact or piece of information)",
+      "ru": "знать (факт или информацию)"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "wiem"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "wie"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "wiedział"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "wiedziała"
+      }
+    ],
+    "example": {
+      "pl": "Wiem, gdzie jest dworzec.",
+      "en": "I know where the station is.",
+      "ru": "Я знаю, где вокзал."
+    },
+    "acceptedAnswers": [
+      "wiedzieć"
+    ],
+    "usageNote": {
+      "en": "Use wiedzieć for information, often followed by że, gdzie or how-question words; znać is familiarity with a person, place or subject.",
+      "ru": "Wiedzieć обозначает знание информации, часто перед że, gdzie и другими вопросительными словами; znać — знакомство с человеком, местом или предметом."
+    },
+    "topic": "verbs-basic",
+    "illustrationBrief": "Original scene: A confident local points a traveler toward a railway station. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "zapominać",
+      "spać",
+      "jeść"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 78,
+    "lemma": "znać",
+    "partOfSpeech": "verb",
+    "sense": "know-familiarity",
+    "meaning": {
+      "en": "to know; to be familiar with (a person or place)",
+      "ru": "знать; быть знакомым с (человеком или местом)"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "znam"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "zna"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "znał"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "znała"
+      }
+    ],
+    "example": {
+      "pl": "Znam tę okolicę.",
+      "en": "I know this neighbourhood.",
+      "ru": "Я знаю этот район."
+    },
+    "acceptedAnswers": [
+      "znać"
+    ],
+    "usageNote": {
+      "en": "Znać takes an accusative object: znam tę osobę, znam miasto. Use wiedzieć for factual information.",
+      "ru": "Znać требует дополнения в винительном: znam tę osobę, znam miasto. Для фактической информации используется wiedzieć."
+    },
+    "topic": "verbs-basic",
+    "illustrationBrief": "Original scene: A local walks confidently through a familiar neighbourhood and greets a shopkeeper. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "zapominać",
+      "spać",
+      "kupować"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 79,
+    "lemma": "myśleć",
+    "partOfSpeech": "verb",
+    "sense": "think-about",
+    "meaning": {
+      "en": "to think (consider in the mind)",
+      "ru": "думать (размышлять)"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "myślę"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "myśli"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "myślał"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "myślała"
+      }
+    ],
+    "example": {
+      "pl": "Myślę o jutrzejszym spotkaniu.",
+      "en": "I am thinking about tomorrow’s meeting.",
+      "ru": "Я думаю о завтрашней встрече."
+    },
+    "acceptedAnswers": [
+      "myśleć"
+    ],
+    "usageNote": {
+      "en": "Myśleć o czymś takes locative after o.",
+      "ru": "В myśleć o czymś после o требуется предложный падеж."
+    },
+    "topic": "verbs-basic",
+    "illustrationBrief": "Original scene: A person considers an upcoming meeting, with a small imagined group around a table above them. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "spać",
+      "jeść",
+      "tańczyć"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 80,
+    "lemma": "rozumieć",
+    "partOfSpeech": "verb",
+    "sense": "understand",
+    "meaning": {
+      "en": "to understand (grasp meaning)",
+      "ru": "понимать (смысл)"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "rozumiem"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "rozumie"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "rozumiał"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "rozumiała"
+      }
+    ],
+    "example": {
+      "pl": "Rozumiem to zdanie.",
+      "en": "I understand this sentence.",
+      "ru": "Я понимаю это предложение."
+    },
+    "acceptedAnswers": [
+      "rozumieć"
+    ],
+    "usageNote": {
+      "en": "Present forms are rozumiem and rozumie, not forms with an added j.",
+      "ru": "Формы настоящего времени — rozumiem и rozumie, без добавочного j."
+    },
+    "topic": "verbs-basic",
+    "illustrationBrief": "Original scene: A learner’s puzzled expression changes to recognition while a teacher explains a page. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "zapominać",
+      "pytać",
+      "milczeć"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 81,
+    "lemma": "pamiętać",
+    "partOfSpeech": "verb",
+    "sense": "remember-retain",
+    "meaning": {
+      "en": "to remember (keep in memory)",
+      "ru": "помнить"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "pamiętam"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "pamięta"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "pamiętał"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "pamiętała"
+      }
+    ],
+    "example": {
+      "pl": "Pamiętam twój adres.",
+      "en": "I remember your address.",
+      "ru": "Я помню твой адрес."
+    },
+    "acceptedAnswers": [
+      "pamiętać"
+    ],
+    "usageNote": {
+      "en": "Pamiętać is remembering; przypominać komuś is reminding someone.",
+      "ru": "Pamiętać — помнить; przypominać komuś — напоминать кому-то."
+    },
+    "topic": "verbs-basic",
+    "illustrationBrief": "Original scene: A person recognizes a friend’s house from memory while walking along the street. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "zapominać",
+      "jeść",
+      "spać"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 82,
+    "lemma": "zapomnieć",
+    "partOfSpeech": "verb",
+    "sense": "forget-complete",
+    "meaning": {
+      "en": "to forget (lose or fail to retain a memory)",
+      "ru": "забыть"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "perfective"
+      },
+      {
+        "label": "future 1st person singular",
+        "value": "zapomnę"
+      },
+      {
+        "label": "future 3rd person singular",
+        "value": "zapomni"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "zapomniał"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "zapomniała"
+      }
+    ],
+    "example": {
+      "pl": "Zapomniałem numeru telefonu.",
+      "en": "I forgot the phone number.",
+      "ru": "Я забыл номер телефона."
+    },
+    "acceptedAnswers": [
+      "zapomnieć"
+    ],
+    "usageNote": {
+      "en": "Zapomnieć can take genitive, as in zapomnieć numeru, or o + locative. Imperfective: zapominać.",
+      "ru": "Zapomnieć может требовать родительного, как в zapomnieć numeru, либо o с предложным. Несовершенный вид: zapominać."
+    },
+    "topic": "verbs-basic",
+    "illustrationBrief": "Original scene: A man looks at a phone keypad with an uncertain expression, unable to recall a number. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "zapamiętać",
+      "kupić",
+      "odpowiedzieć"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 83,
+    "lemma": "chcieć",
+    "partOfSpeech": "verb",
+    "sense": "want",
+    "meaning": {
+      "en": "to want (desire)",
+      "ru": "хотеть"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "chcę"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "chce"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "chciał"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "chciała"
+      }
+    ],
+    "example": {
+      "pl": "Chcę odpocząć po pracy.",
+      "en": "I want to rest after work.",
+      "ru": "Я хочу отдохнуть после работы."
+    },
+    "acceptedAnswers": [
+      "chcieć"
+    ],
+    "usageNote": {
+      "en": "Chcieć can be followed by an infinitive: chcę odpocząć.",
+      "ru": "После chcieć возможен инфинитив: chcę odpocząć."
+    },
+    "topic": "verbs-basic",
+    "illustrationBrief": "Original scene: A tired person arrives home and looks longingly at a comfortable armchair. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "musieć",
+      "wiedzieć",
+      "spać"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 84,
+    "lemma": "móc",
+    "partOfSpeech": "verb",
+    "sense": "can-possibility",
+    "meaning": {
+      "en": "can; to be able to (circumstances allow)",
+      "ru": "мочь (обстоятельства позволяют)"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "mogę"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "może"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "mógł"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "mogła"
+      }
+    ],
+    "example": {
+      "pl": "Mogę przyjść jutro.",
+      "en": "I can come tomorrow.",
+      "ru": "Я могу прийти завтра."
+    },
+    "acceptedAnswers": [
+      "móc"
+    ],
+    "usageNote": {
+      "en": "Móc concerns possibility or permission; potrafić often concerns a learned skill. Here może is a verb form; the separate particle może means perhaps.",
+      "ru": "Móc выражает возможность или разрешение; potrafić часто относится к умению. Здесь może — форма глагола; отдельная частица może означает «может быть»."
+    },
+    "topic": "verbs-basic",
+    "illustrationBrief": "Original scene: A person indicates availability for a visit while preparing a travel bag. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "musieć",
+      "chcieć",
+      "wiedzieć"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 85,
+    "lemma": "musieć",
+    "partOfSpeech": "verb",
+    "sense": "must",
+    "meaning": {
+      "en": "must; to have to (necessity)",
+      "ru": "быть должным; нужно; приходиться (необходимость)"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "muszę"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "musi"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "musiał"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "musiała"
+      }
+    ],
+    "example": {
+      "pl": "Muszę dziś pracować.",
+      "en": "I have to work today.",
+      "ru": "Мне нужно сегодня работать."
+    },
+    "acceptedAnswers": [
+      "musieć"
+    ],
+    "usageNote": {
+      "en": "Follow with an infinitive. Nie muszę means I do not have to, not I must not.",
+      "ru": "Далее ставится инфинитив. Nie muszę означает «мне не нужно», а не «мне нельзя»."
+    },
+    "topic": "verbs-basic",
+    "illustrationBrief": "Original scene: A person sits down to necessary work while friends leave for an outing. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "móc",
+      "chcieć",
+      "lubić"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 86,
+    "lemma": "potrzebować",
+    "partOfSpeech": "verb",
+    "sense": "need",
+    "meaning": {
+      "en": "to need (require something)",
+      "ru": "нуждаться в чём-то; испытывать потребность"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "potrzebuję"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "potrzebuje"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "potrzebował"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "potrzebowała"
+      }
+    ],
+    "example": {
+      "pl": "Potrzebuję ciepłej kurtki.",
+      "en": "I need a warm jacket.",
+      "ru": "Мне нужна тёплая куртка."
+    },
+    "acceptedAnswers": [
+      "potrzebować"
+    ],
+    "usageNote": {
+      "en": "Potrzebować takes genitive: potrzebuję kurtki.",
+      "ru": "Potrzebować требует родительного падежа: potrzebuję kurtki."
+    },
+    "topic": "verbs-basic",
+    "illustrationBrief": "Original scene: A shivering person in a thin sweater looks toward a warm winter jacket. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "oddawać",
+      "sprzedawać",
+      "spać"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 87,
+    "lemma": "lubić",
+    "partOfSpeech": "verb",
+    "sense": "like",
+    "meaning": {
+      "en": "to like (find pleasant)",
+      "ru": "любить; нравиться (испытывать симпатию)"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "lubię"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "lubi"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "lubił"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "lubiła"
+      }
+    ],
+    "example": {
+      "pl": "Lubię świeży chleb.",
+      "en": "I like fresh bread.",
+      "ru": "Я люблю свежий хлеб."
+    },
+    "acceptedAnswers": [
+      "lubić"
+    ],
+    "usageNote": {
+      "en": "Lubić expresses liking; kochać is stronger love, especially for people. Russian любить can translate both, so context matters.",
+      "ru": "Lubić выражает симпатию, kochać — более сильную любовь, особенно к людям. Русское «любить» передаёт оба значения, поэтому важен контекст."
+    },
+    "topic": "verbs-basic",
+    "illustrationBrief": "Original scene: A person smiles while tasting a slice of fresh bread. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "nie znosić",
+      "zapominać",
+      "spać"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 88,
+    "lemma": "kochać",
+    "partOfSpeech": "verb",
+    "sense": "love",
+    "meaning": {
+      "en": "to love (deep affection)",
+      "ru": "любить (глубокое чувство)"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "kocham"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "kocha"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "kochał"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "kochała"
+      }
+    ],
+    "example": {
+      "pl": "Kocham moją rodzinę.",
+      "en": "I love my family.",
+      "ru": "Я люблю свою семью."
+    },
+    "acceptedAnswers": [
+      "kochać"
+    ],
+    "usageNote": {
+      "en": "Stronger affection than lubić. This entry concerns love for people.",
+      "ru": "Более сильное чувство, чем lubić. Здесь речь о любви к людям."
+    },
+    "topic": "verbs-basic",
+    "illustrationBrief": "Original scene: A family shares a warm, affectionate embrace. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "nienawidzić",
+      "szukać",
+      "zapominać"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 89,
+    "lemma": "czuć",
+    "partOfSpeech": "verb",
+    "sense": "feel-sensation",
+    "meaning": {
+      "en": "to feel; to sense (perceive a sensation)",
+      "ru": "чувствовать; ощущать (ощущение)"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "czuję"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "czuje"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "czuł"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "czuła"
+      }
+    ],
+    "example": {
+      "pl": "Czuję chłód na twarzy.",
+      "en": "I feel the cool air on my face.",
+      "ru": "Я чувствую прохладу на лице."
+    },
+    "acceptedAnswers": [
+      "czuć"
+    ],
+    "usageNote": {
+      "en": "Czuć takes a sensation as object. Czuć się describes how someone feels: czuję się dobrze.",
+      "ru": "У czuć дополнение обозначает ощущение. Czuć się описывает самочувствие: czuję się dobrze."
+    },
+    "topic": "verbs-basic",
+    "illustrationBrief": "Original scene: A person closes their eyes as a cool breeze brushes their face outdoors. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "zapominać",
+      "kupować",
+      "gotować"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 90,
+    "lemma": "bać się",
+    "partOfSpeech": "verb",
+    "sense": "be-afraid",
+    "meaning": {
+      "en": "to be afraid (of something)",
+      "ru": "бояться"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "boję się"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "boi się"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "bał się"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "bała się"
+      }
+    ],
+    "example": {
+      "pl": "Boję się burzy.",
+      "en": "I am afraid of the storm.",
+      "ru": "Я боюсь грозы."
+    },
+    "acceptedAnswers": [
+      "bać się"
+    ],
+    "usageNote": {
+      "en": "Keep obligatory się. Bać się takes genitive: boję się burzy.",
+      "ru": "Обязательное się сохраняется. Bać się требует родительного падежа: boję się burzy."
+    },
+    "topic": "verbs-basic",
+    "illustrationBrief": "Original scene: A person looks frightened by lightning outside the window. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "cieszyć się",
+      "śmiać się",
+      "odpoczywać"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 91,
+    "lemma": "cieszyć się",
+    "partOfSpeech": "verb",
+    "sense": "be-glad",
+    "meaning": {
+      "en": "to be glad; to be happy (about something)",
+      "ru": "радоваться"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "cieszę się"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "cieszy się"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "cieszył się"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "cieszyła się"
+      }
+    ],
+    "example": {
+      "pl": "Cieszę się z twojego sukcesu.",
+      "en": "I am happy about your success.",
+      "ru": "Я радуюсь твоему успеху."
+    },
+    "acceptedAnswers": [
+      "cieszyć się"
+    ],
+    "usageNote": {
+      "en": "Keep obligatory się for this meaning. Cieszyć się z czegoś takes genitive after z.",
+      "ru": "Для этого значения обязательно się. В cieszyć się z czegoś после z требуется родительный падеж."
+    },
+    "topic": "verbs-basic",
+    "illustrationBrief": "Original scene: A person beams with happiness while congratulating a friend holding a trophy. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "bać się",
+      "smucić się",
+      "martwić się"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 92,
+    "lemma": "jeść",
+    "partOfSpeech": "verb",
+    "sense": "eat",
+    "meaning": {
+      "en": "to eat (ongoing or repeated)",
+      "ru": "есть; кушать (процесс или повторение)"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "jem"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "je"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "jadł"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "jadła"
+      }
+    ],
+    "example": {
+      "pl": "Jem zupę przy stole.",
+      "en": "I am eating soup at the table.",
+      "ru": "Я ем суп за столом."
+    },
+    "acceptedAnswers": [
+      "jeść"
+    ],
+    "usageNote": {
+      "en": "The past stem changes: jadł, jadła.",
+      "ru": "В прошедшем времени меняется основа: jadł, jadła."
+    },
+    "topic": "verbs-daily",
+    "illustrationBrief": "Original scene: A diner lifts a spoonful of soup from a bowl toward their mouth. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "pić",
+      "spać",
+      "czytać"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 93,
+    "lemma": "pić",
+    "partOfSpeech": "verb",
+    "sense": "drink",
+    "meaning": {
+      "en": "to drink (consume liquid)",
+      "ru": "пить"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "piję"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "pije"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "pił"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "piła"
+      }
+    ],
+    "example": {
+      "pl": "Piję wodę po spacerze.",
+      "en": "I am drinking water after a walk.",
+      "ru": "Я пью воду после прогулки."
+    },
+    "acceptedAnswers": [
+      "pić"
+    ],
+    "usageNote": {
+      "en": "This sense covers drinking liquids generally, not specifically alcohol.",
+      "ru": "Это значение относится к любым напиткам, а не только к алкоголю."
+    },
+    "topic": "verbs-daily",
+    "illustrationBrief": "Original scene: A walker drinks clear water from a glass after returning home. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "jeść",
+      "gotować",
+      "spać"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 94,
+    "lemma": "gotować",
+    "partOfSpeech": "verb",
+    "sense": "cook",
+    "meaning": {
+      "en": "to cook (prepare food with heat)",
+      "ru": "готовить еду (с нагреванием)"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "gotuję"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "gotuje"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "gotował"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "gotowała"
+      }
+    ],
+    "example": {
+      "pl": "Gotuję zupę na obiad.",
+      "en": "I am cooking soup for lunch.",
+      "ru": "Я варю суп на обед."
+    },
+    "acceptedAnswers": [
+      "gotować"
+    ],
+    "usageNote": {
+      "en": "Gotować can also mean to boil; here it is preparing a meal.",
+      "ru": "Gotować также означает «варить, кипятить»; здесь речь о приготовлении еды."
+    },
+    "topic": "verbs-daily",
+    "illustrationBrief": "Original scene: A cook stirs vegetables in a steaming soup pot on a stove. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "jeść",
+      "pić",
+      "kupować"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 95,
+    "lemma": "kupować",
+    "partOfSpeech": "verb",
+    "sense": "buy-process",
+    "meaning": {
+      "en": "to buy (ongoing or regularly)",
+      "ru": "покупать"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "kupuję"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "kupuje"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "kupował"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "kupowała"
+      }
+    ],
+    "example": {
+      "pl": "Kupuję chleb w tej piekarni codziennie.",
+      "en": "I buy bread at this bakery every day.",
+      "ru": "Я каждый день покупаю хлеб в этой пекарне."
+    },
+    "acceptedAnswers": [
+      "kupować"
+    ],
+    "usageNote": {
+      "en": "Imperfective: buying as an activity or habit. Kupić presents a purchase as complete.",
+      "ru": "Несовершенный вид: процесс или привычная покупка. Kupić представляет покупку как завершённую."
+    },
+    "topic": "verbs-daily",
+    "illustrationBrief": "Original scene: A regular customer exchanges money for a loaf at a bakery counter. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "sprzedawać",
+      "pożyczać",
+      "oddawać"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 96,
+    "lemma": "kupić",
+    "partOfSpeech": "verb",
+    "sense": "buy-complete",
+    "meaning": {
+      "en": "to buy (complete a purchase)",
+      "ru": "купить"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "perfective"
+      },
+      {
+        "label": "future 1st person singular",
+        "value": "kupię"
+      },
+      {
+        "label": "future 3rd person singular",
+        "value": "kupi"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "kupił"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "kupiła"
+      }
+    ],
+    "example": {
+      "pl": "Kupię chleb po pracy.",
+      "en": "I will buy bread after work.",
+      "ru": "Я куплю хлеб после работы."
+    },
+    "acceptedAnswers": [
+      "kupić"
+    ],
+    "usageNote": {
+      "en": "Perfective partner of kupować. Kupię is simple future.",
+      "ru": "Совершенный вид к kupować. Kupię — простое будущее."
+    },
+    "topic": "verbs-daily",
+    "illustrationBrief": "Original scene: A customer takes a purchased loaf and change from a bakery counter. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "sprzedać",
+      "oddać",
+      "zgubić"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 97,
+    "lemma": "płacić",
+    "partOfSpeech": "verb",
+    "sense": "pay-process",
+    "meaning": {
+      "en": "to pay (ongoing or regularly)",
+      "ru": "платить"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "płacę"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "płaci"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "płacił"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "płaciła"
+      }
+    ],
+    "example": {
+      "pl": "Zwykle płacę kartą.",
+      "en": "I usually pay by card.",
+      "ru": "Обычно я плачу картой."
+    },
+    "acceptedAnswers": [
+      "płacić"
+    ],
+    "usageNote": {
+      "en": "Use płacić za coś with accusative for the purchase, and instrumental for the means: kartą, gotówką.",
+      "ru": "В płacić za coś покупка стоит в винительном; способ оплаты — в творительном: kartą, gotówką."
+    },
+    "topic": "verbs-daily",
+    "illustrationBrief": "Original scene: A shopper holds a bank card to a payment terminal. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "zarabiać",
+      "pożyczać",
+      "gotować"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 98,
+    "lemma": "zapłacić",
+    "partOfSpeech": "verb",
+    "sense": "pay-complete",
+    "meaning": {
+      "en": "to pay (complete a payment)",
+      "ru": "заплатить"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "perfective"
+      },
+      {
+        "label": "future 1st person singular",
+        "value": "zapłacę"
+      },
+      {
+        "label": "future 3rd person singular",
+        "value": "zapłaci"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "zapłacił"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "zapłaciła"
+      }
+    ],
+    "example": {
+      "pl": "Zapłacę za bilety jutro.",
+      "en": "I will pay for the tickets tomorrow.",
+      "ru": "Я заплачу за билеты завтра."
+    },
+    "acceptedAnswers": [
+      "zapłacić"
+    ],
+    "usageNote": {
+      "en": "Perfective partner of płacić. Zapłacę is future.",
+      "ru": "Совершенный вид к płacić. Zapłacę — будущее время."
+    },
+    "topic": "verbs-daily",
+    "illustrationBrief": "Original scene: A traveler hands payment to a ticket clerk, with tickets ready at the counter. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "zarobić",
+      "pożyczyć",
+      "zgubić"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 99,
+    "lemma": "brać",
+    "partOfSpeech": "verb",
+    "sense": "take-process",
+    "meaning": {
+      "en": "to take (ongoing or repeated)",
+      "ru": "брать"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "biorę"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "bierze"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "brał"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "brała"
+      }
+    ],
+    "example": {
+      "pl": "Biorę parasol, bo pada deszcz.",
+      "en": "I am taking an umbrella because it is raining.",
+      "ru": "Я беру зонт, потому что идёт дождь."
+    },
+    "acceptedAnswers": [
+      "brać"
+    ],
+    "usageNote": {
+      "en": "Imperfective brać describes taking as an activity. Perfective partner: wziąć.",
+      "ru": "Brać обозначает процесс или повторение. Совершенный вид: wziąć."
+    },
+    "topic": "verbs-daily",
+    "illustrationBrief": "Original scene: A hand reaches for an umbrella beside a door as rain falls outside. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "dawać",
+      "zostawiać",
+      "spać"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 100,
+    "lemma": "wziąć",
+    "partOfSpeech": "verb",
+    "sense": "take-complete",
+    "meaning": {
+      "en": "to take (one completed act)",
+      "ru": "взять"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "perfective"
+      },
+      {
+        "label": "future 1st person singular",
+        "value": "wezmę"
+      },
+      {
+        "label": "future 3rd person singular",
+        "value": "weźmie"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "wziął"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "wzięła"
+      }
+    ],
+    "example": {
+      "pl": "Wezmę ze sobą wodę.",
+      "en": "I will take water with me.",
+      "ru": "Я возьму с собой воду."
+    },
+    "acceptedAnswers": [
+      "wziąć"
+    ],
+    "usageNote": {
+      "en": "The infinitive is wziąć. Wezmę and weźmie are future; past forms include wziął and wzięła.",
+      "ru": "Инфинитив — wziąć. Wezmę и weźmie — будущее время; прошедшее: wziął и wzięła."
+    },
+    "topic": "verbs-daily",
+    "illustrationBrief": "Original scene: A person places a water bottle into a bag before leaving. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "dać",
+      "zostawić",
+      "zasnąć"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  }
+]

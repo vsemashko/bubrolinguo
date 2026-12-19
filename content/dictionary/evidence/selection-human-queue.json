@@ -1,0 +1,4709 @@
+{
+  "seed": "bubrolinguo-human-review-v1",
+  "population": 500,
+  "sampleCount": 50,
+  "sampleIds": [
+    "nie",
+    "mówić",
+    "więcej",
+    "natomiast",
+    "różny",
+    "dopiero",
+    "siebie",
+    "swój",
+    "pan",
+    "jeśli",
+    "bać",
+    "dwa",
+    "sąd",
+    "wy",
+    "na",
+    "dzięki",
+    "kiedy",
+    "wówczas",
+    "jeszcze",
+    "móc",
+    "ile",
+    "gdyby",
+    "publiczny",
+    "prawie",
+    "ty",
+    "jeden",
+    "to",
+    "że",
+    "dawać",
+    "wiele",
+    "spotkanie",
+    "pod",
+    "wobec",
+    "tak",
+    "gdzie",
+    "też",
+    "zostać",
+    "trzy",
+    "niż",
+    "ludzki",
+    "może",
+    "on",
+    "wszystek",
+    "miejsce",
+    "żeby",
+    "pomyśleć",
+    "kilka",
+    "zdjęcie",
+    "do",
+    "mimo"
+  ],
+  "allFlagged": [
+    {
+      "identity": "w",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "i",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "się",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "być",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "z",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "na",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "on",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "nie",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "do",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "że",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "ten",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "który",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "to",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "mieć",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "a",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "o",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "po",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "ale",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "ja",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "jak",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "od",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "co",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "rok",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "móc",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "za",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "przez",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "już",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "swój",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "dla",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "siebie",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "tak",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "taki",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "bardzo",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "by",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "czas",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "jeden",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "sam",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "bo",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "człowiek",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "tylko",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "też",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "inny",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "chcieć",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "my",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "mówić",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "jednak",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "zostać",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "mój",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "przed",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "jeszcze",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "wiedzieć",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "raz",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "musieć",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "nawet",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "oraz",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "pierwszy",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "wszystko",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "pod",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "nasz",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "życie",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "przy",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "gdy",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "czy",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "dzień",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "nowy",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "dwa",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "cały",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "ty",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "miejsce",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "kiedy",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "praca",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "powiedzieć",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "także",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "duży",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "więc",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "każdy",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "osoba",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "dziecko",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "dobry",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "polski",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "żeby",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "coś",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "sprawa",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "jaki",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "drugi",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "jako",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "pan",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "jeśli",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "bez",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "strona",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "wszystek",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "nic",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "świat",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "kilka",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "dobrze",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "wiele",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "stać",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "dom",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "jakiś",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "teraz",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "lub",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "tu",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "koniec",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "tam",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "kobieta",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "chwila",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "nad",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "zacząć",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "może",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "miasto",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "również",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "gdzie",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "kolejny",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "wielki",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "głowa",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "zrobić",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "oko",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "sposób",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "albo",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "kto",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "potem",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "słowo",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "wtedy",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "ręka",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "prawo",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "ostatni",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "u",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "widzieć",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "ktoś",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "robić",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "droga",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "dać",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "żaden",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "znaleźć",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "pani",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "niż",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "aby",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "ważny",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "zawsze",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "mały",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "własny",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "choć",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "część",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "państwo",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "często",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "trzy",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "chodzić",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "przecież",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "sytuacja",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "kraj",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "stary",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "właśnie",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "rzecz",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "dlatego",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "mężczyzna",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "problem",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "stan",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "między",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "czyli",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "nikt",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "myśleć",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "rodzina",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "młody",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "wysoki",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "podczas",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "późno",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "należeć",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "ojciec",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "nigdy",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "historia",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "przypadek",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "zmiana",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "władza",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "ani",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "książka",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "głos",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "czuć",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "wcześnie",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "iść",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "no",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "wydawać",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "firma",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "szkoła",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "gdyby",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "mało",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "godzina",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "matka",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "dużo",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "pewien",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "uwaga",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "różny",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "cel",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "chyba",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "wojna",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "dziś",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "wiek",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "pisać",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "środek",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "daleko",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "grupa",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "temat",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "szybko",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "bóg",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "początek",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "związek",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "wszyscy",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "pomoc",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "siła",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "społeczny",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "dopiero",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "przykład",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "miesiąc",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "wyglądać",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "twarz",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "jakby",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "śmierć",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "znać",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "pytanie",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "pieniądz",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "kościół",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "dzięki",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "coraz",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "prawda",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "polityczny",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "lecz",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "woda",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "poza",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "ciało",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "powód",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "moment",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "czekać",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "rząd",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "udać",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "oczywiście",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "mieszkaniec",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "zły",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "samochód",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "sąd",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "spotkanie",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "wciąż",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "myśl",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "informacja",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "dlaczego",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "ruch",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "wrócić",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "żyć",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "naprawdę",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "drzwi",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "film",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "ulica",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "pamiętać",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "okazać",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "rozmowa",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "zobaczyć",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "projekt",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "system",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "pracować",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "ponad",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "decyzja",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "prezydent",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "pójść",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "więcej",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "działanie",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "oba",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "tydzień",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "aż",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "zdanie",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "wziąć",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "mimo",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "długi",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "możliwość",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "wyjść",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "ziemia",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "kultura",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "uważać",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "rada",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "prowadzić",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "potrafić",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "twój",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "udział",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "główny",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "rynek",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "przyjść",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "zasada",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "program",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "rodzic",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "język",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "mieszkanie",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "wobec",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "dawać",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "zaczynać",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "próbować",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "bowiem",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "noc",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "jedynie",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "wśród",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "pracownik",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "pełny",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "prosić",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "niektóry",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "większość",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "trochę",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "polityka",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "wynik",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "długo",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "tysiąc",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "pojawić",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "rola",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "ile",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "pokój",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "punkt",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "dziewczyna",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "zespół",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "ustawa",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "dostać",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "publiczny",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "zapytać",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "bliski",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "zmienić",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "trudno",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "prawie",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "znajdować",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "zupełnie",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "badanie",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "raczej",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "żona",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "europejski",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "temu",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "dojść",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "kiedyś",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "według",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "okres",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "stanowić",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "jedyny",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "podobny",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "wzgląd",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "natomiast",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "związany",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "góra",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "obraz",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "policja",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "granica",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "tutaj",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "plan",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "rozumieć",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "autor",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "serce",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "walka",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "siedzieć",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "teren",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "wartość",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "cztery",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "ponieważ",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "forma",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "zdjęcie",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "ogół",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "prawdziwy",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "dłoń",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "zbyt",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "postać",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "ksiądz",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "liczba",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "cena",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "fakt",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "mama",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "szpital",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "nadzieja",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "brak",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "lubić",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "wspólny",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "piękny",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "zaś",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "sztuka",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "rozwój",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "miłość",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "akcja",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "oznaczać",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "gmina",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "działać",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "podstawa",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "syn",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "wejść",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "tyle",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "trzeci",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "poziom",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "czarny",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "wy",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "nagle",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "słyszeć",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "proces",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "zresztą",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "stawać",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "rodzaj",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "szukać",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "budynek",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "wreszcie",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "wniosek",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "noga",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "opowiadać",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "trwać",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "narodowy",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "biały",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "razem",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "gra",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "wpływ",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "pytać",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "spółka",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "spojrzeć",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "mąż",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "minister",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "niemal",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "umowa",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "lekarz",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "koszt",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "trafić",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "okno",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "pomóc",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "istnieć",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "znany",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "okazja",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "brać",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "wrażenie",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "ściana",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "pięć",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "potrzeba",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "szansa",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "partia",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "odpowiedź",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "centrum",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "kolej",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "pomysł",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "pomyśleć",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "światło",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "relacja",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "połowa",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "znów",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "czytać",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "miejski",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "minuta",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "zwłaszcza",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "działalność",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "liczyć",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "jeżeli",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "niestety",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "tamten",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "szczęście",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "rozmawiać",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "organizacja",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "jednocześnie",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "wynikać",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "pewno",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "kwestia",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "uznać",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "trudny",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "dziać",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "usłyszeć",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "prezes",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "członek",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "kierunek",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "podobnie",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "budowa",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "mieszkać",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "bać",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "rosyjski",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "krok",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "wraz",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "znaczenie",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "wolność",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "wówczas",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "odpowiedzieć",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "tekst",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "dość",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "imię",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "napisać",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "ludzki",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "sens",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "nadal",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "brat",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "wypadek",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "dyrektor",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "szef",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "mocno",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "pozwolić",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "spotkać",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "najpierw",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "zatem",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "zarówno",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "ciekawy",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "rzeczywistość",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "wracać",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "zauważyć",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "daleki",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "przepis",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "niemiecki",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "pewnie",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "doświadczenie",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "wszelki",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "wydarzenie",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "powrót",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    },
+    {
+      "identity": "córka",
+      "flags": [
+        "sense-selection-pending",
+        "forms-and-translations-pending",
+        "media-pending",
+        "human-review-pending"
+      ]
+    }
+  ],
+  "strata": [
+    {
+      "key": [
+        "particle",
+        "high",
+        "selection-topic-pending"
+      ],
+      "sampled": 3
+    },
+    {
+      "key": [
+        "verb",
+        "high",
+        "selection-topic-pending"
+      ],
+      "sampled": 3
+    },
+    {
+      "key": [
+        "numeral",
+        "middle",
+        "selection-topic-pending"
+      ],
+      "sampled": 3
+    },
+    {
+      "key": [
+        "conjunction",
+        "middle",
+        "selection-topic-pending"
+      ],
+      "sampled": 3
+    },
+    {
+      "key": [
+        "adjective",
+        "middle",
+        "selection-topic-pending"
+      ],
+      "sampled": 3
+    },
+    {
+      "key": [
+        "particle",
+        "middle",
+        "selection-topic-pending"
+      ],
+      "sampled": 3
+    },
+    {
+      "key": [
+        "pronoun",
+        "high",
+        "selection-topic-pending"
+      ],
+      "sampled": 3
+    },
+    {
+      "key": [
+        "adjective",
+        "high",
+        "selection-topic-pending"
+      ],
+      "sampled": 3
+    },
+    {
+      "key": [
+        "noun",
+        "high",
+        "selection-topic-pending"
+      ],
+      "sampled": 3
+    },
+    {
+      "key": [
+        "conjunction",
+        "high",
+        "selection-topic-pending"
+      ],
+      "sampled": 3
+    },
+    {
+      "key": [
+        "verb",
+        "middle",
+        "selection-topic-pending"
+      ],
+      "sampled": 3
+    },
+    {
+      "key": [
+        "numeral",
+        "high",
+        "selection-topic-pending"
+      ],
+      "sampled": 3
+    },
+    {
+      "key": [
+        "noun",
+        "middle",
+        "selection-topic-pending"
+      ],
+      "sampled": 3
+    },
+    {
+      "key": [
+        "pronoun",
+        "middle",
+        "selection-topic-pending"
+      ],
+      "sampled": 1
+    },
+    {
+      "key": [
+        "preposition",
+        "high",
+        "selection-topic-pending"
+      ],
+      "sampled": 3
+    },
+    {
+      "key": [
+        "preposition",
+        "middle",
+        "selection-topic-pending"
+      ],
+      "sampled": 3
+    },
+    {
+      "key": [
+        "adverb",
+        "high",
+        "selection-topic-pending"
+      ],
+      "sampled": 2
+    },
+    {
+      "key": [
+        "adverb",
+        "middle",
+        "selection-topic-pending"
+      ],
+      "sampled": 2
+    }
+  ],
+  "humanStatus": "BLOCKED",
+  "note": "Queue is not a completed review. All flags require adjudication in addition to sampled entries; expand the affected batch for systematic errors. This research-slate queue does NOT satisfy the final enriched-catalogue human-review gate; regenerate against final content.",
+  "candidateSha256": "369459ad3a9abeaa129da8c580bbffd35375e50f201edac946920ab8e85c5ccb",
+  "scope": "lexical-selection-only"
+}

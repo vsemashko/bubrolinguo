@@ -1,0 +1,21 @@
+{
+  "fromSha256": "3707c8e12404ae6be0a3ebaafa83b6540e46b8875996f37525285bb4fcdcdc5d",
+  "toSha256": "b916a3f178ecd0bcdb95bf25a0c611bc10ea2e2cff570ccd5a560f24b3455ab6",
+  "baseReview": "language-review-02.json",
+  "method": "Exact compared lexical fields against hash-matching immutable prior candidate snapshot",
+  "fields": [
+    "lemma",
+    "partOfSpeech",
+    "sense",
+    "meaning",
+    "forms",
+    "example",
+    "acceptedAnswers",
+    "usageNote",
+    "answerVariantNote",
+    "illustrationBrief"
+  ],
+  "unchanged": true,
+  "count": 24,
+  "note": "Mechanical applicability check, not a new independent evaluation or media/human approval."
+}

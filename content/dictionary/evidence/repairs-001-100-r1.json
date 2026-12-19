@@ -1,0 +1,226 @@
+{
+  "beforeSha256": "6191dab21df88fd501972da83900046b1f7bfac9d5a3ad3f0791a8f018b9d5db",
+  "afterSha256": "611fc0b87d99099073fb47e71ae77682a6e0de9d45b097bde45505772069407c",
+  "changedEntries": [
+    {
+      "selectionNumber": 71,
+      "before": {
+        "selectionNumber": 71,
+        "lemma": "mówić",
+        "partOfSpeech": "verb",
+        "sense": "speak",
+        "meaning": {
+          "en": "to speak (use a language)",
+          "ru": "говорить (на языке)"
+        },
+        "forms": [
+          {
+            "label": "aspect",
+            "value": "imperfective"
+          },
+          {
+            "label": "present 1st person singular",
+            "value": "mówię"
+          },
+          {
+            "label": "present 3rd person singular",
+            "value": "mówi"
+          },
+          {
+            "label": "past 3rd person singular masculine",
+            "value": "mówił"
+          },
+          {
+            "label": "past 3rd person singular feminine",
+            "value": "mówiła"
+          }
+        ],
+        "example": {
+          "pl": "Mówię trochę po polsku.",
+          "en": "I speak a little Polish.",
+          "ru": "Я немного говорю по-польски."
+        },
+        "acceptedAnswers": [
+          "mówić"
+        ],
+        "usageNote": {
+          "en": "For a language use mówić po polsku. Mówić also means to say in ongoing or repeated speech.",
+          "ru": "О языке: mówić po polsku. Mówić также означает «говорить, сказать» как процесс или повторение."
+        },
+        "topic": "verbs-basic",
+        "illustrationBrief": "Original scene: Two adults practice a spoken conversation face to face, with an unobtrusive Polish flag nearby. No mascot, readable text, labels, or logos.",
+        "recognitionDistractors": [
+          "milczeć",
+          "pisać",
+          "czytać"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": []
+      },
+      "after": {
+        "selectionNumber": 71,
+        "lemma": "mówić",
+        "partOfSpeech": "verb",
+        "sense": "speak",
+        "meaning": {
+          "en": "to speak (use a language)",
+          "ru": "говорить (на языке)"
+        },
+        "forms": [
+          {
+            "label": "aspect",
+            "value": "imperfective"
+          },
+          {
+            "label": "present 1st person singular",
+            "value": "mówię"
+          },
+          {
+            "label": "present 3rd person singular",
+            "value": "mówi"
+          },
+          {
+            "label": "past 3rd person singular masculine",
+            "value": "mówił"
+          },
+          {
+            "label": "past 3rd person singular feminine",
+            "value": "mówiła"
+          }
+        ],
+        "example": {
+          "pl": "Mówię trochę po polsku.",
+          "en": "I speak a little Polish.",
+          "ru": "Я немного говорю по-польски."
+        },
+        "acceptedAnswers": [
+          "mówić"
+        ],
+        "usageNote": {
+          "en": "For a language use mówić po polsku. Mówić also means to say in ongoing or repeated speech.",
+          "ru": "О языке: mówić po polsku. Mówić также обозначает передачу слов или сообщения как процесс или повторение («говорить»); powiedzieć — «сказать»."
+        },
+        "topic": "verbs-basic",
+        "illustrationBrief": "Original scene: Two adults practice a spoken conversation face to face, with an unobtrusive Polish flag nearby. No mascot, readable text, labels, or logos.",
+        "recognitionDistractors": [
+          "milczeć",
+          "pisać",
+          "czytać"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": []
+      }
+    },
+    {
+      "selectionNumber": 85,
+      "before": {
+        "selectionNumber": 85,
+        "lemma": "musieć",
+        "partOfSpeech": "verb",
+        "sense": "must",
+        "meaning": {
+          "en": "must; to have to (necessity)",
+          "ru": "быть должным; нужно; приходиться (необходимость)"
+        },
+        "forms": [
+          {
+            "label": "aspect",
+            "value": "imperfective"
+          },
+          {
+            "label": "present 1st person singular",
+            "value": "muszę"
+          },
+          {
+            "label": "present 3rd person singular",
+            "value": "musi"
+          },
+          {
+            "label": "past 3rd person singular masculine",
+            "value": "musiał"
+          },
+          {
+            "label": "past 3rd person singular feminine",
+            "value": "musiała"
+          }
+        ],
+        "example": {
+          "pl": "Muszę dziś pracować.",
+          "en": "I have to work today.",
+          "ru": "Мне нужно сегодня работать."
+        },
+        "acceptedAnswers": [
+          "musieć"
+        ],
+        "usageNote": {
+          "en": "Follow with an infinitive. Nie muszę means I do not have to, not I must not.",
+          "ru": "Далее ставится инфинитив. Nie muszę означает «мне не нужно», а не «мне нельзя»."
+        },
+        "topic": "verbs-basic",
+        "illustrationBrief": "Original scene: A person sits down to necessary work while friends leave for an outing. No mascot, readable text, labels, or logos.",
+        "recognitionDistractors": [
+          "móc",
+          "chcieć",
+          "lubić"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": []
+      },
+      "after": {
+        "selectionNumber": 85,
+        "lemma": "musieć",
+        "partOfSpeech": "verb",
+        "sense": "must",
+        "meaning": {
+          "en": "must; to have to (necessity)",
+          "ru": "должен; нужно; приходиться (необходимость)"
+        },
+        "forms": [
+          {
+            "label": "aspect",
+            "value": "imperfective"
+          },
+          {
+            "label": "present 1st person singular",
+            "value": "muszę"
+          },
+          {
+            "label": "present 3rd person singular",
+            "value": "musi"
+          },
+          {
+            "label": "past 3rd person singular masculine",
+            "value": "musiał"
+          },
+          {
+            "label": "past 3rd person singular feminine",
+            "value": "musiała"
+          }
+        ],
+        "example": {
+          "pl": "Muszę dziś pracować.",
+          "en": "I have to work today.",
+          "ru": "Мне нужно сегодня работать."
+        },
+        "acceptedAnswers": [
+          "musieć"
+        ],
+        "usageNote": {
+          "en": "Follow with an infinitive. Nie muszę means I do not have to, not I must not.",
+          "ru": "Далее ставится инфинитив. Nie muszę означает «мне не нужно», а не «мне нельзя»."
+        },
+        "topic": "verbs-basic",
+        "illustrationBrief": "Original scene: A person sits down to necessary work while friends leave for an outing. No mascot, readable text, labels, or logos.",
+        "recognitionDistractors": [
+          "móc",
+          "chcieć",
+          "lubić"
+        ],
+        "status": "DRAFT",
+        "uncertaintyFlags": []
+      }
+    }
+  ],
+  "unchangedEntries": 98,
+  "status": "AWAITING_INDEPENDENT_RETEST"
+}

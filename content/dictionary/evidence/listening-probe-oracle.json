@@ -1,0 +1,10 @@
+[
+  {
+    "path": "/private/tmp/dictionary-listening-probe/be49a006adb2c346.wav",
+    "expected": "dziękować"
+  },
+  {
+    "path": "/private/tmp/dictionary-listening-probe/27456b026c63f112.wav",
+    "expected": "księżyc"
+  }
+]

@@ -1,0 +1,59 @@
+{
+  "styleVersion": "dictionary-neutral-illustration-0.1",
+  "styleReferences": [
+    "content/dictionary/media/illustrations/woda-v1.png",
+    "content/dictionary/media/illustrations/dom-v1.png"
+  ],
+  "jobs": [
+    {
+      "selectionNumber": 117,
+      "lemma": "iść",
+      "sense": "walk-one-direction",
+      "meaning": {
+        "en": "to go on foot (in one direction)",
+        "ru": "идти пешком"
+      },
+      "illustrationBrief": "Original scene: A pedestrian walking along a pavement toward a shop entrance with an unlettered awning. No mascot, readable text, labels, or logos."
+    },
+    {
+      "selectionNumber": 93,
+      "lemma": "pić",
+      "sense": "drink",
+      "meaning": {
+        "en": "to drink (consume liquid)",
+        "ru": "пить"
+      },
+      "illustrationBrief": "Original scene: A walker drinks clear water from a glass after returning home. No mascot, readable text, labels, or logos."
+    },
+    {
+      "selectionNumber": 409,
+      "lemma": "mały",
+      "sense": "small-size",
+      "meaning": {
+        "en": "small",
+        "ru": "маленький"
+      },
+      "illustrationBrief": "A compact backpack tucked neatly beneath an ordinary chair. Original scene; no text, logos, or mascot."
+    },
+    {
+      "selectionNumber": 29,
+      "lemma": "pod",
+      "sense": "under-location",
+      "meaning": {
+        "en": "under (stationary location)",
+        "ru": "под (местонахождение)"
+      },
+      "illustrationBrief": "Original scene: A cat asleep beneath a table with the tabletop clearly above it. No mascot, readable text, labels, or logos."
+    },
+    {
+      "selectionNumber": 225,
+      "lemma": "chleb",
+      "sense": "bread",
+      "meaning": {
+        "en": "bread",
+        "ru": "хлеб"
+      },
+      "illustrationBrief": "Original scene: A crusty oval loaf of bread with two slices cut off on a wooden board. No mascot, readable text, labels, or logos."
+    }
+  ]
+}

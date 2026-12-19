@@ -1,0 +1,4976 @@
+[
+  {
+    "selectionNumber": 101,
+    "lemma": "dawać",
+    "partOfSpeech": "verb",
+    "sense": "give-repeatedly",
+    "meaning": {
+      "en": "to give (habitually or in progress)",
+      "ru": "давать"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "daję"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "daje"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "dawał"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "dawała"
+      }
+    ],
+    "example": {
+      "pl": "Codziennie daję kotu świeżą wodę.",
+      "en": "I give the cat fresh water every day.",
+      "ru": "Каждый день я даю коту свежую воду."
+    },
+    "acceptedAnswers": [
+      "dawać"
+    ],
+    "usageNote": {
+      "en": "Imperfective: the present forms describe an ongoing or habitual action.",
+      "ru": "Несовершенный вид: формы настоящего времени описывают текущее или повторяющееся действие."
+    },
+    "topic": "verbs-daily",
+    "illustrationBrief": "Original scene: A person tipping fresh water from a small jug into a cat bowl while the cat waits. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "brać",
+      "szukać",
+      "spać"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 102,
+    "lemma": "dać",
+    "partOfSpeech": "verb",
+    "sense": "give-once",
+    "meaning": {
+      "en": "to give (a completed act)",
+      "ru": "дать"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "perfective"
+      },
+      {
+        "label": "future 1st person singular",
+        "value": "dam"
+      },
+      {
+        "label": "future 3rd person singular",
+        "value": "da"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "dał"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "dała"
+      }
+    ],
+    "example": {
+      "pl": "Dam ci jutro zapasowy klucz.",
+      "en": "I will give you a spare key tomorrow.",
+      "ru": "Завтра я дам тебе запасной ключ."
+    },
+    "acceptedAnswers": [
+      "dać"
+    ],
+    "usageNote": {
+      "en": "Perfective: these non-past forms express the future, not the present.",
+      "ru": "Совершенный вид: эти непрошедшие формы выражают будущее, а не настоящее время."
+    },
+    "topic": "verbs-daily",
+    "illustrationBrief": "Original scene: One person placing a spare key into another person's open palm. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "zabrać",
+      "zgubić",
+      "zamknąć"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 103,
+    "lemma": "szukać",
+    "partOfSpeech": "verb",
+    "sense": "look-for",
+    "meaning": {
+      "en": "to look for",
+      "ru": "искать"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "szukam"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "szuka"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "szukał"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "szukała"
+      }
+    ],
+    "example": {
+      "pl": "Szukam kluczy w kieszeniach kurtki.",
+      "en": "I am looking for my keys in my jacket pockets.",
+      "ru": "Я ищу ключи в карманах куртки."
+    },
+    "acceptedAnswers": [
+      "szukać"
+    ],
+    "usageNote": {
+      "en": "Imperfective: the present forms describe an ongoing or habitual action. Takes the genitive: szukać kluczy.",
+      "ru": "Несовершенный вид: формы настоящего времени описывают текущее или повторяющееся действие. Требует родительного падежа: szukać kluczy."
+    },
+    "topic": "verbs-daily",
+    "illustrationBrief": "Original scene: A person checking both jacket pockets beside a closed front door. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "gotować",
+      "spać",
+      "śpiewać"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 104,
+    "lemma": "znaleźć",
+    "partOfSpeech": "verb",
+    "sense": "find",
+    "meaning": {
+      "en": "to find",
+      "ru": "найти"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "perfective"
+      },
+      {
+        "label": "future 1st person singular",
+        "value": "znajdę"
+      },
+      {
+        "label": "future 3rd person singular",
+        "value": "znajdzie"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "znalazł"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "znalazła"
+      }
+    ],
+    "example": {
+      "pl": "Znalazła klucze pod kanapą.",
+      "en": "She found the keys under the sofa.",
+      "ru": "Она нашла ключи под диваном."
+    },
+    "acceptedAnswers": [
+      "znaleźć"
+    ],
+    "usageNote": {
+      "en": "Perfective: these non-past forms express the future, not the present.",
+      "ru": "Совершенный вид: эти непрошедшие формы выражают будущее, а не настоящее время."
+    },
+    "topic": "verbs-daily",
+    "illustrationBrief": "Original scene: A woman lifting keys she has just discovered under a sofa. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "zgubić",
+      "zniszczyć",
+      "zapomnieć"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 105,
+    "lemma": "widzieć",
+    "partOfSpeech": "verb",
+    "sense": "see",
+    "meaning": {
+      "en": "to see",
+      "ru": "видеть"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "widzę"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "widzi"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "widział"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "widziała"
+      }
+    ],
+    "example": {
+      "pl": "Z okna widzę wysoką wieżę.",
+      "en": "I can see a tall tower from the window.",
+      "ru": "Из окна я вижу высокую башню."
+    },
+    "acceptedAnswers": [
+      "widzieć"
+    ],
+    "usageNote": {
+      "en": "Imperfective: the present forms describe an ongoing or habitual action.",
+      "ru": "Несовершенный вид: формы настоящего времени описывают текущее или повторяющееся действие."
+    },
+    "topic": "verbs-daily",
+    "illustrationBrief": "Original scene: View past a person's face at a window toward a clearly visible distant tower. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "słyszeć",
+      "spać",
+      "gotować"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 106,
+    "lemma": "patrzeć",
+    "partOfSpeech": "verb",
+    "sense": "look-at",
+    "meaning": {
+      "en": "to look at",
+      "ru": "смотреть на"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "patrzę"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "patrzy"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "patrzał"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "patrzała"
+      }
+    ],
+    "example": {
+      "pl": "Patrzę na gwiazdy nad lasem.",
+      "en": "I am looking at the stars above the forest.",
+      "ru": "Я смотрю на звёзды над лесом."
+    },
+    "acceptedAnswers": [
+      "patrzeć",
+      "patrzyć"
+    ],
+    "usageNote": {
+      "en": "Imperfective. Use na + accusative for looking at something. The equivalent infinitive patrzyć has past forms patrzył and patrzyła; the forms listed here follow patrzeć.",
+      "ru": "Несовершенный вид. Для «смотреть на» используется na + винительный падеж. Равнозначный инфинитив patrzyć имеет формы прошедшего времени patrzył и patrzyła; здесь показаны формы от patrzeć."
+    },
+    "topic": "verbs-daily",
+    "illustrationBrief": "Original scene: A person deliberately tilting their head up toward bright stars over a forest. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "słuchać",
+      "pisać",
+      "jeść"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 107,
+    "lemma": "słyszeć",
+    "partOfSpeech": "verb",
+    "sense": "hear",
+    "meaning": {
+      "en": "to hear",
+      "ru": "слышать"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "słyszę"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "słyszy"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "słyszał"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "słyszała"
+      }
+    ],
+    "example": {
+      "pl": "Słyszę kroki na schodach.",
+      "en": "I can hear footsteps on the stairs.",
+      "ru": "Я слышу шаги на лестнице."
+    },
+    "acceptedAnswers": [
+      "słyszeć"
+    ],
+    "usageNote": {
+      "en": "Imperfective: the present forms describe an ongoing or habitual action.",
+      "ru": "Несовершенный вид: формы настоящего времени описывают текущее или повторяющееся действие."
+    },
+    "topic": "verbs-daily",
+    "illustrationBrief": "Original scene: A seated person turning toward an unseen sound while shoes on nearby stairs indicate footsteps. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "widzieć",
+      "gotować",
+      "czytać"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 108,
+    "lemma": "słuchać",
+    "partOfSpeech": "verb",
+    "sense": "listen-to",
+    "meaning": {
+      "en": "to listen to",
+      "ru": "слушать"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "słucham"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "słucha"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "słuchał"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "słuchała"
+      }
+    ],
+    "example": {
+      "pl": "Wieczorem słucham muzyki przez słuchawki.",
+      "en": "In the evening I listen to music through headphones.",
+      "ru": "Вечером я слушаю музыку в наушниках."
+    },
+    "acceptedAnswers": [
+      "słuchać"
+    ],
+    "usageNote": {
+      "en": "Imperfective: the present forms describe an ongoing or habitual action. Takes the genitive: słuchać muzyki.",
+      "ru": "Несовершенный вид: формы настоящего времени описывают текущее или повторяющееся действие. Требует родительного падежа: słuchać muzyki."
+    },
+    "topic": "verbs-daily",
+    "illustrationBrief": "Original scene: A relaxed person wearing over-ear headphones beside a music player with a blank screen. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "pisać",
+      "biegać",
+      "rysować"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 109,
+    "lemma": "czytać",
+    "partOfSpeech": "verb",
+    "sense": "read",
+    "meaning": {
+      "en": "to read",
+      "ru": "читать"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "czytam"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "czyta"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "czytał"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "czytała"
+      }
+    ],
+    "example": {
+      "pl": "Czytam książkę przed snem.",
+      "en": "I read a book before bed.",
+      "ru": "Я читаю книгу перед сном."
+    },
+    "acceptedAnswers": [
+      "czytać"
+    ],
+    "usageNote": {
+      "en": "Imperfective: the present forms describe an ongoing or habitual action.",
+      "ru": "Несовершенный вид: формы настоящего времени описывают текущее или повторяющееся действие."
+    },
+    "topic": "verbs-daily",
+    "illustrationBrief": "Original scene: A person following the pages of an open book in bed under a warm reading lamp; pages carry only indistinct marks. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "pisać",
+      "prać",
+      "tańczyć"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 110,
+    "lemma": "pisać",
+    "partOfSpeech": "verb",
+    "sense": "write",
+    "meaning": {
+      "en": "to write",
+      "ru": "писать"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "piszę"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "pisze"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "pisał"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "pisała"
+      }
+    ],
+    "example": {
+      "pl": "Piszę list do babci.",
+      "en": "I am writing a letter to my grandmother.",
+      "ru": "Я пишу письмо бабушке."
+    },
+    "acceptedAnswers": [
+      "pisać"
+    ],
+    "usageNote": {
+      "en": "Imperfective: the present forms describe an ongoing or habitual action.",
+      "ru": "Несовершенный вид: формы настоящего времени описывают текущее или повторяющееся действие."
+    },
+    "topic": "verbs-daily",
+    "illustrationBrief": "Original scene: A hand moving a pen across a sheet beside an envelope; no legible writing. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "czytać",
+      "spać",
+      "pływać"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 111,
+    "lemma": "uczyć się",
+    "partOfSpeech": "verb",
+    "sense": "learn",
+    "meaning": {
+      "en": "to learn; to study",
+      "ru": "учиться; изучать"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "uczę się"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "uczy się"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "uczył się"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "uczyła się"
+      }
+    ],
+    "example": {
+      "pl": "Uczę się polskiego każdego dnia.",
+      "en": "I study Polish every day.",
+      "ru": "Я каждый день учу польский язык."
+    },
+    "acceptedAnswers": [
+      "uczyć się"
+    ],
+    "usageNote": {
+      "en": "Imperfective: the present forms describe an ongoing or habitual action. Use uczyć się + genitive for studying a subject; retain się. Without się, uczyć means to teach.",
+      "ru": "Несовершенный вид: формы настоящего времени описывают текущее или повторяющееся действие. При изучении предмета: uczyć się + родительный падеж. Частица się обязательна; uczyć без неё означает «учить кого-либо»."
+    },
+    "topic": "verbs-daily",
+    "illustrationBrief": "Original scene: A learner concentrating on picture flashcards and an open exercise book at a desk. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "uczyć",
+      "odpoczywać",
+      "sprzedawać"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 112,
+    "lemma": "uczyć",
+    "partOfSpeech": "verb",
+    "sense": "teach",
+    "meaning": {
+      "en": "to teach",
+      "ru": "учить; обучать"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "uczę"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "uczy"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "uczył"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "uczyła"
+      }
+    ],
+    "example": {
+      "pl": "Uczę dzieci pływać.",
+      "en": "I teach children to swim.",
+      "ru": "Я учу детей плавать."
+    },
+    "acceptedAnswers": [
+      "uczyć"
+    ],
+    "usageNote": {
+      "en": "Imperfective: the present forms describe an ongoing or habitual action. Use uczyć kogoś czegoś: the learner takes the accusative and the subject the genitive. Uczyć się means to learn.",
+      "ru": "Несовершенный вид: формы настоящего времени описывают текущее или повторяющееся действие. Модель: uczyć kogoś czegoś — ученик в винительном падеже, предмет в родительном. Uczyć się означает «учиться»."
+    },
+    "topic": "verbs-daily",
+    "illustrationBrief": "Original scene: A swimming instructor demonstrating an arm movement to children in a shallow pool. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "uczyć się",
+      "spać",
+      "kupować"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 113,
+    "lemma": "pracować",
+    "partOfSpeech": "verb",
+    "sense": "work",
+    "meaning": {
+      "en": "to work",
+      "ru": "работать"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "pracuję"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "pracuje"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "pracował"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "pracowała"
+      }
+    ],
+    "example": {
+      "pl": "Pracuję w małej piekarni.",
+      "en": "I work in a small bakery.",
+      "ru": "Я работаю в небольшой пекарне."
+    },
+    "acceptedAnswers": [
+      "pracować"
+    ],
+    "usageNote": {
+      "en": "Imperfective: the present forms describe an ongoing or habitual action.",
+      "ru": "Несовершенный вид: формы настоящего времени описывают текущее или повторяющееся действие."
+    },
+    "topic": "verbs-daily",
+    "illustrationBrief": "Original scene: A baker shaping dough behind a bakery counter in a flour-dusted apron. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "odpoczywać",
+      "spać",
+      "bawić się"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 114,
+    "lemma": "odpoczywać",
+    "partOfSpeech": "verb",
+    "sense": "rest",
+    "meaning": {
+      "en": "to rest",
+      "ru": "отдыхать"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "odpoczywam"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "odpoczywa"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "odpoczywał"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "odpoczywała"
+      }
+    ],
+    "example": {
+      "pl": "Po spacerze odpoczywam na ławce.",
+      "en": "After the walk I rest on a bench.",
+      "ru": "После прогулки я отдыхаю на скамейке."
+    },
+    "acceptedAnswers": [
+      "odpoczywać"
+    ],
+    "usageNote": {
+      "en": "Imperfective: the present forms describe an ongoing or habitual action.",
+      "ru": "Несовершенный вид: формы настоящего времени описывают текущее или повторяющееся действие."
+    },
+    "topic": "verbs-daily",
+    "illustrationBrief": "Original scene: A walker resting on a park bench with their backpack set down beside them. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "pracować",
+      "biegać",
+      "sprzątać"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 115,
+    "lemma": "spać",
+    "partOfSpeech": "verb",
+    "sense": "sleep",
+    "meaning": {
+      "en": "to sleep",
+      "ru": "спать"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "śpię"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "śpi"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "spał"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "spała"
+      }
+    ],
+    "example": {
+      "pl": "Dziecko śpi w swoim łóżku.",
+      "en": "The child is sleeping in their own bed.",
+      "ru": "Ребёнок спит в своей кровати."
+    },
+    "acceptedAnswers": [
+      "spać"
+    ],
+    "usageNote": {
+      "en": "Imperfective: the present forms describe an ongoing or habitual action.",
+      "ru": "Несовершенный вид: формы настоящего времени описывают текущее или повторяющееся действие."
+    },
+    "topic": "verbs-daily",
+    "illustrationBrief": "Original scene: A sleeping child with closed eyes tucked into a small bed. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "wstawać",
+      "tańczyć",
+      "rozmawiać"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 116,
+    "lemma": "wstawać",
+    "partOfSpeech": "verb",
+    "sense": "get-up",
+    "meaning": {
+      "en": "to get up (from bed)",
+      "ru": "вставать (с постели)"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "wstaję"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "wstaje"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "wstawał"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "wstawała"
+      }
+    ],
+    "example": {
+      "pl": "Wstaję z łóżka o siódmej.",
+      "en": "I get out of bed at seven.",
+      "ru": "Я встаю с постели в семь."
+    },
+    "acceptedAnswers": [
+      "wstawać"
+    ],
+    "usageNote": {
+      "en": "Imperfective: the present forms describe an ongoing or habitual action.",
+      "ru": "Несовершенный вид: формы настоящего времени описывают текущее или повторяющееся действие."
+    },
+    "topic": "verbs-daily",
+    "illustrationBrief": "Original scene: A person rising from the edge of a bed in morning light. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "spać",
+      "leżeć",
+      "zasypiać"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 117,
+    "lemma": "iść",
+    "partOfSpeech": "verb",
+    "sense": "walk-one-direction",
+    "meaning": {
+      "en": "to go on foot (in one direction)",
+      "ru": "идти пешком"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "idę"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "idzie"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "szedł"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "szła"
+      }
+    ],
+    "example": {
+      "pl": "Teraz idę pieszo do sklepu.",
+      "en": "I am walking to the shop now.",
+      "ru": "Сейчас я иду пешком в магазин."
+    },
+    "acceptedAnswers": [
+      "iść"
+    ],
+    "usageNote": {
+      "en": "Imperfective: the present forms describe an ongoing or habitual action. Determinate motion on foot: one journey in one direction. Chodzić is used for habitual or multidirectional walking.",
+      "ru": "Несовершенный вид: формы настоящего времени описывают текущее или повторяющееся действие. Однонаправленное движение пешком: идти. Для регулярного или разнонаправленного движения используется chodzić."
+    },
+    "topic": "verbs-movement",
+    "illustrationBrief": "Original scene: A pedestrian walking along a pavement toward a shop entrance with an unlettered awning. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "jechać",
+      "stać",
+      "leżeć"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 118,
+    "lemma": "chodzić",
+    "partOfSpeech": "verb",
+    "sense": "walk-habitually",
+    "meaning": {
+      "en": "to go on foot (habitually)",
+      "ru": "ходить пешком"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "chodzę"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "chodzi"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "chodził"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "chodziła"
+      }
+    ],
+    "example": {
+      "pl": "Codziennie chodzę pieszo do pracy.",
+      "en": "I walk to work every day.",
+      "ru": "Я каждый день хожу на работу пешком."
+    },
+    "acceptedAnswers": [
+      "chodzić"
+    ],
+    "usageNote": {
+      "en": "Imperfective: the present forms describe an ongoing or habitual action. Habitual or multidirectional motion on foot. The example means a regular commute, not one walk happening now.",
+      "ru": "Несовершенный вид: формы настоящего времени описывают текущее или повторяющееся действие. Регулярное или разнонаправленное движение пешком: ходить. В примере речь о регулярном пути на работу."
+    },
+    "topic": "verbs-movement",
+    "illustrationBrief": "Original scene: A three-panel original scene of the same commuter walking to the same workplace on different days, with changing weather. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "jeździć",
+      "siedzieć",
+      "spać"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 119,
+    "lemma": "jechać",
+    "partOfSpeech": "verb",
+    "sense": "travel-by-vehicle-one-way",
+    "meaning": {
+      "en": "to go by vehicle (in one direction)",
+      "ru": "ехать"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "jadę"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "jedzie"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "jechał"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "jechała"
+      }
+    ],
+    "example": {
+      "pl": "Teraz jadę autobusem do centrum.",
+      "en": "I am taking the bus to the city centre now.",
+      "ru": "Сейчас я еду на автобусе в центр."
+    },
+    "acceptedAnswers": [
+      "jechać"
+    ],
+    "usageNote": {
+      "en": "Imperfective: the present forms describe an ongoing or habitual action. Determinate travel by vehicle, such as a bus, car, train or bicycle; it does not itself mean being the driver.",
+      "ru": "Несовершенный вид: формы настоящего времени описывают текущее или повторяющееся действие. Однонаправленное движение на транспорте: ехать. Глагол сам по себе не означает, что человек за рулём."
+    },
+    "topic": "verbs-movement",
+    "illustrationBrief": "Original scene: A passenger seated in a moving bus as buildings pass outside the window. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "iść",
+      "stać",
+      "pływać"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 120,
+    "lemma": "jeździć",
+    "partOfSpeech": "verb",
+    "sense": "travel-by-vehicle-habitually",
+    "meaning": {
+      "en": "to go by vehicle (habitually)",
+      "ru": "ездить"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "jeżdżę"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "jeździ"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "jeździł"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "jeździła"
+      }
+    ],
+    "example": {
+      "pl": "Co tydzień jeżdżę pociągiem do Krakowa.",
+      "en": "Every week I travel to Kraków by train.",
+      "ru": "Каждую неделю я езжу в Краков на поезде."
+    },
+    "acceptedAnswers": [
+      "jeździć"
+    ],
+    "usageNote": {
+      "en": "Imperfective: the present forms describe an ongoing or habitual action. Habitual or multidirectional travel by vehicle. It does not itself mean driving.",
+      "ru": "Несовершенный вид: формы настоящего времени описывают текущее или повторяющееся действие. Регулярное или разнонаправленное движение на транспорте: ездить. Само по себе не означает вождение."
+    },
+    "topic": "verbs-movement",
+    "illustrationBrief": "Original scene: A triptych of the same passenger on repeated train journeys, with different coats and daylight. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "chodzić",
+      "leżeć",
+      "latać"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 121,
+    "lemma": "biec",
+    "partOfSpeech": "verb",
+    "sense": "run-one-direction",
+    "meaning": {
+      "en": "to run (in one direction)",
+      "ru": "бежать"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "biegnę"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "biegnie"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "biegł"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "biegła"
+      }
+    ],
+    "example": {
+      "pl": "Biegnę do autobusu, bo zaraz odjedzie.",
+      "en": "I am running to the bus because it is about to leave.",
+      "ru": "Я бегу к автобусу, потому что он скоро уедет."
+    },
+    "acceptedAnswers": [
+      "biec"
+    ],
+    "usageNote": {
+      "en": "Imperfective: the present forms describe an ongoing or habitual action. Determinate running in one direction. Biegać is used for habitual running or running around.",
+      "ru": "Несовершенный вид: формы настоящего времени описывают текущее или повторяющееся действие. Однонаправленный бег: бежать. Для регулярного бега или бега в разных направлениях используется biegać."
+    },
+    "topic": "verbs-movement",
+    "illustrationBrief": "Original scene: A person sprinting toward an open bus door, scarf trailing behind. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "stać",
+      "siedzieć",
+      "płynąć"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 122,
+    "lemma": "biegać",
+    "partOfSpeech": "verb",
+    "sense": "run-habitually",
+    "meaning": {
+      "en": "to run (habitually or as exercise)",
+      "ru": "бегать"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "biegam"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "biega"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "biegał"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "biegała"
+      }
+    ],
+    "example": {
+      "pl": "Biegam w parku trzy razy w tygodniu.",
+      "en": "I run in the park three times a week.",
+      "ru": "Я бегаю в парке три раза в неделю."
+    },
+    "acceptedAnswers": [
+      "biegać"
+    ],
+    "usageNote": {
+      "en": "Imperfective: the present forms describe an ongoing or habitual action. Habitual running or running around; biec describes a single directed run in progress.",
+      "ru": "Несовершенный вид: формы настоящего времени описывают текущее или повторяющееся действие. Регулярный бег или бег в разных направлениях; biec описывает бег в одном направлении."
+    },
+    "topic": "verbs-movement",
+    "illustrationBrief": "Original scene: A triptych of the same jogger exercising on the same park path on three different days. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "siedzieć",
+      "jeździć",
+      "pływać"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 123,
+    "lemma": "przyjść",
+    "partOfSpeech": "verb",
+    "sense": "arrive-on-foot",
+    "meaning": {
+      "en": "to come; to arrive on foot",
+      "ru": "прийти"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "perfective"
+      },
+      {
+        "label": "future 1st person singular",
+        "value": "przyjdę"
+      },
+      {
+        "label": "future 3rd person singular",
+        "value": "przyjdzie"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "przyszedł"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "przyszła"
+      }
+    ],
+    "example": {
+      "pl": "Przyjdę do ciebie pieszo po obiedzie.",
+      "en": "I will come to your place on foot after lunch.",
+      "ru": "После обеда я приду к тебе пешком."
+    },
+    "acceptedAnswers": [
+      "przyjść"
+    ],
+    "usageNote": {
+      "en": "Perfective: these non-past forms express the future, not the present.",
+      "ru": "Совершенный вид: эти непрошедшие формы выражают будущее, а не настоящее время."
+    },
+    "topic": "verbs-movement",
+    "illustrationBrief": "Original scene: A visitor on foot arriving at a friend's open front door with a small gift. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "wyjść",
+      "zasnąć",
+      "zostać"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 124,
+    "lemma": "przyjechać",
+    "partOfSpeech": "verb",
+    "sense": "arrive-by-vehicle",
+    "meaning": {
+      "en": "to arrive by vehicle",
+      "ru": "приехать"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "perfective"
+      },
+      {
+        "label": "future 1st person singular",
+        "value": "przyjadę"
+      },
+      {
+        "label": "future 3rd person singular",
+        "value": "przyjedzie"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "przyjechał"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "przyjechała"
+      }
+    ],
+    "example": {
+      "pl": "Rodzice przyjadą do nas pociągiem w sobotę.",
+      "en": "My parents will come to visit us by train on Saturday.",
+      "ru": "Родители приедут к нам на поезде в субботу."
+    },
+    "acceptedAnswers": [
+      "przyjechać"
+    ],
+    "usageNote": {
+      "en": "Perfective: these non-past forms express the future, not the present.",
+      "ru": "Совершенный вид: эти непрошедшие формы выражают будущее, а не настоящее время."
+    },
+    "topic": "verbs-movement",
+    "illustrationBrief": "Original scene: Two arriving travellers stepping off a train toward relatives waiting on the platform. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "odjechać",
+      "wyjść",
+      "zasnąć"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 125,
+    "lemma": "wracać",
+    "partOfSpeech": "verb",
+    "sense": "return-in-progress",
+    "meaning": {
+      "en": "to return; to be on the way back",
+      "ru": "возвращаться"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "wracam"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "wraca"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "wracał"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "wracała"
+      }
+    ],
+    "example": {
+      "pl": "Właśnie wracam z pracy do domu.",
+      "en": "I am on my way home from work right now.",
+      "ru": "Я как раз возвращаюсь с работы домой."
+    },
+    "acceptedAnswers": [
+      "wracać"
+    ],
+    "usageNote": {
+      "en": "Imperfective: the present forms describe an ongoing or habitual action.",
+      "ru": "Несовершенный вид: формы настоящего времени описывают текущее или повторяющееся действие."
+    },
+    "topic": "verbs-movement",
+    "illustrationBrief": "Original scene: A tired commuter heading toward their warmly lit home at dusk with a work bag. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "wyjeżdżać",
+      "spać",
+      "czytać"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 126,
+    "lemma": "wrócić",
+    "partOfSpeech": "verb",
+    "sense": "return-completed",
+    "meaning": {
+      "en": "to return; to get back",
+      "ru": "вернуться"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "perfective"
+      },
+      {
+        "label": "future 1st person singular",
+        "value": "wrócę"
+      },
+      {
+        "label": "future 3rd person singular",
+        "value": "wróci"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "wrócił"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "wróciła"
+      }
+    ],
+    "example": {
+      "pl": "Wrócę do domu przed kolacją.",
+      "en": "I will get home before dinner.",
+      "ru": "Я вернусь домой до ужина."
+    },
+    "acceptedAnswers": [
+      "wrócić"
+    ],
+    "usageNote": {
+      "en": "Perfective: these non-past forms express the future, not the present.",
+      "ru": "Совершенный вид: эти непрошедшие формы выражают будущее, а не настоящее время."
+    },
+    "topic": "verbs-movement",
+    "illustrationBrief": "Original scene: A person arriving back inside their own hallway and hanging up their familiar coat. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "wyjechać",
+      "zgubić",
+      "zasnąć"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 127,
+    "lemma": "wychodzić",
+    "partOfSpeech": "verb",
+    "sense": "leave-on-foot",
+    "meaning": {
+      "en": "to leave; to go out (on foot)",
+      "ru": "выходить"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "wychodzę"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "wychodzi"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "wychodził"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "wychodziła"
+      }
+    ],
+    "example": {
+      "pl": "Codziennie wychodzę z domu o ósmej.",
+      "en": "I leave home at eight every day.",
+      "ru": "Каждый день я выхожу из дома в восемь."
+    },
+    "acceptedAnswers": [
+      "wychodzić"
+    ],
+    "usageNote": {
+      "en": "Imperfective: the present forms describe an ongoing or habitual action.",
+      "ru": "Несовершенный вид: формы настоящего времени описывают текущее или повторяющееся действие."
+    },
+    "topic": "verbs-movement",
+    "illustrationBrief": "Original scene: A person stepping from their home across the threshold onto the pavement. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "wchodzić",
+      "siedzieć",
+      "spać"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 128,
+    "lemma": "wyjść",
+    "partOfSpeech": "verb",
+    "sense": "leave-on-foot-once",
+    "meaning": {
+      "en": "to leave; to go out (a completed act)",
+      "ru": "выйти"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "perfective"
+      },
+      {
+        "label": "future 1st person singular",
+        "value": "wyjdę"
+      },
+      {
+        "label": "future 3rd person singular",
+        "value": "wyjdzie"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "wyszedł"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "wyszła"
+      }
+    ],
+    "example": {
+      "pl": "Wyjdę z domu za pięć minut.",
+      "en": "I will leave home in five minutes.",
+      "ru": "Я выйду из дома через пять минут."
+    },
+    "acceptedAnswers": [
+      "wyjść"
+    ],
+    "usageNote": {
+      "en": "Perfective: these non-past forms express the future, not the present.",
+      "ru": "Совершенный вид: эти непрошедшие формы выражают будущее, а не настоящее время."
+    },
+    "topic": "verbs-movement",
+    "illustrationBrief": "Original scene: A person just outside the home pulling the door shut behind them. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "wejść",
+      "zasnąć",
+      "usiąść"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 129,
+    "lemma": "wchodzić",
+    "partOfSpeech": "verb",
+    "sense": "enter-on-foot",
+    "meaning": {
+      "en": "to enter; to go in (on foot)",
+      "ru": "входить"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "wchodzę"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "wchodzi"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "wchodził"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "wchodziła"
+      }
+    ],
+    "example": {
+      "pl": "Wchodzę do sklepu przez główne drzwi.",
+      "en": "I am entering the shop through the main door.",
+      "ru": "Я вхожу в магазин через главную дверь."
+    },
+    "acceptedAnswers": [
+      "wchodzić"
+    ],
+    "usageNote": {
+      "en": "Imperfective: the present forms describe an ongoing or habitual action.",
+      "ru": "Несовершенный вид: формы настоящего времени описывают текущее или повторяющееся действие."
+    },
+    "topic": "verbs-movement",
+    "illustrationBrief": "Original scene: A shopper crossing from the pavement into an open shop doorway. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "wychodzić",
+      "spać",
+      "leżeć"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 130,
+    "lemma": "wejść",
+    "partOfSpeech": "verb",
+    "sense": "enter-on-foot-once",
+    "meaning": {
+      "en": "to enter; to go in (a completed act)",
+      "ru": "войти"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "perfective"
+      },
+      {
+        "label": "future 1st person singular",
+        "value": "wejdę"
+      },
+      {
+        "label": "future 3rd person singular",
+        "value": "wejdzie"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "wszedł"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "weszła"
+      }
+    ],
+    "example": {
+      "pl": "Weszła do pokoju i zamknęła drzwi.",
+      "en": "She entered the room and closed the door.",
+      "ru": "Она вошла в комнату и закрыла дверь."
+    },
+    "acceptedAnswers": [
+      "wejść"
+    ],
+    "usageNote": {
+      "en": "Perfective: these non-past forms express the future, not the present.",
+      "ru": "Совершенный вид: эти непрошедшие формы выражают будущее, а не настоящее время."
+    },
+    "topic": "verbs-movement",
+    "illustrationBrief": "Original scene: A woman now inside a room with one hand on the door she has just closed. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "wyjść",
+      "zasnąć",
+      "odjechać"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 131,
+    "lemma": "siedzieć",
+    "partOfSpeech": "verb",
+    "sense": "sit",
+    "meaning": {
+      "en": "to sit; to be seated",
+      "ru": "сидеть"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "siedzę"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "siedzi"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "siedział"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "siedziała"
+      }
+    ],
+    "example": {
+      "pl": "Siedzę przy oknie w pociągu.",
+      "en": "I am sitting by the window on the train.",
+      "ru": "Я сижу у окна в поезде."
+    },
+    "acceptedAnswers": [
+      "siedzieć"
+    ],
+    "usageNote": {
+      "en": "Imperfective: the present forms describe an ongoing or habitual action.",
+      "ru": "Несовершенный вид: формы настоящего времени описывают текущее или повторяющееся действие."
+    },
+    "topic": "verbs-movement",
+    "illustrationBrief": "Original scene: A passenger clearly seated upright on a train seat beside the window. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "stać",
+      "leżeć",
+      "biec"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 132,
+    "lemma": "stać",
+    "partOfSpeech": "verb",
+    "sense": "stand",
+    "meaning": {
+      "en": "to stand",
+      "ru": "стоять"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "stoję"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "stoi"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "stał"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "stała"
+      }
+    ],
+    "example": {
+      "pl": "Stoję przy drzwiach autobusu.",
+      "en": "I am standing by the bus door.",
+      "ru": "Я стою у двери автобуса."
+    },
+    "acceptedAnswers": [
+      "stać"
+    ],
+    "usageNote": {
+      "en": "Imperfective: the present forms describe an ongoing or habitual action.",
+      "ru": "Несовершенный вид: формы настоящего времени описывают текущее или повторяющееся действие."
+    },
+    "topic": "verbs-movement",
+    "illustrationBrief": "Original scene: A passenger standing upright and holding a rail beside a closed bus door. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "siedzieć",
+      "leżeć",
+      "biec"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 133,
+    "lemma": "leżeć",
+    "partOfSpeech": "verb",
+    "sense": "lie-down-position",
+    "meaning": {
+      "en": "to lie; to be lying down",
+      "ru": "лежать"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "leżę"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "leży"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "leżał"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "leżała"
+      }
+    ],
+    "example": {
+      "pl": "Leżę na kocu w ogrodzie.",
+      "en": "I am lying on a blanket in the garden.",
+      "ru": "Я лежу на одеяле в саду."
+    },
+    "acceptedAnswers": [
+      "leżeć"
+    ],
+    "usageNote": {
+      "en": "Imperfective: the present forms describe an ongoing or habitual action.",
+      "ru": "Несовершенный вид: формы настоящего времени описывают текущее или повторяющееся действие."
+    },
+    "topic": "verbs-movement",
+    "illustrationBrief": "Original scene: A person lying flat on their back on a picnic blanket in grass. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "stać",
+      "siedzieć",
+      "biegać"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 134,
+    "lemma": "czekać",
+    "partOfSpeech": "verb",
+    "sense": "wait",
+    "meaning": {
+      "en": "to wait",
+      "ru": "ждать"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "czekam"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "czeka"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "czekał"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "czekała"
+      }
+    ],
+    "example": {
+      "pl": "Czekam na autobus pod wiatą.",
+      "en": "I am waiting for the bus under the shelter.",
+      "ru": "Я жду автобус под навесом остановки."
+    },
+    "acceptedAnswers": [
+      "czekać"
+    ],
+    "usageNote": {
+      "en": "Imperfective: the present forms describe an ongoing or habitual action.",
+      "ru": "Несовершенный вид: формы настоящего времени описывают текущее или повторяющееся действие."
+    },
+    "topic": "verbs-movement",
+    "illustrationBrief": "Original scene: A waiting passenger at an empty bus shelter looking down the road. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "biec",
+      "gotować",
+      "tańczyć"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 135,
+    "lemma": "mieszkać",
+    "partOfSpeech": "verb",
+    "sense": "reside",
+    "meaning": {
+      "en": "to live; to reside",
+      "ru": "жить; проживать"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "mieszkam"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "mieszka"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "mieszkał"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "mieszkała"
+      }
+    ],
+    "example": {
+      "pl": "Mieszkam na drugim piętrze tego domu.",
+      "en": "I live on the second floor of this building.",
+      "ru": "Я живу на третьем этаже этого дома (на втором по польской нумерации)."
+    },
+    "acceptedAnswers": [
+      "mieszkać"
+    ],
+    "usageNote": {
+      "en": "Imperfective: the present forms describe an ongoing or habitual action.",
+      "ru": "Несовершенный вид: формы настоящего времени описывают текущее или повторяющееся действие."
+    },
+    "topic": "verbs-movement",
+    "illustrationBrief": "Original scene: A resident watering a houseplant in the window of their lived-in apartment, with personal furnishings visible. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "podróżować",
+      "gotować",
+      "czytać"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 136,
+    "lemma": "żyć",
+    "partOfSpeech": "verb",
+    "sense": "be-alive",
+    "meaning": {
+      "en": "to live; to be alive",
+      "ru": "жить; быть живым"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "żyję"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "żyje"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "żył"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "żyła"
+      }
+    ],
+    "example": {
+      "pl": "Ten stary dąb wciąż żyje i wypuszcza liście.",
+      "en": "This old oak is still alive and growing leaves.",
+      "ru": "Этот старый дуб ещё жив и выпускает листья."
+    },
+    "acceptedAnswers": [
+      "żyć"
+    ],
+    "usageNote": {
+      "en": "Imperfective: the present forms describe an ongoing or habitual action.",
+      "ru": "Несовершенный вид: формы настоящего времени описывают текущее или повторяющееся действие."
+    },
+    "topic": "verbs-movement",
+    "illustrationBrief": "Original scene: An ancient hollow oak with fresh green leaves sprouting from its branches. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "umierać",
+      "spać",
+      "mieszkać"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 137,
+    "lemma": "zaczynać",
+    "partOfSpeech": "verb",
+    "sense": "begin-activity",
+    "meaning": {
+      "en": "to begin; to start",
+      "ru": "начинать"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "zaczynam"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "zaczyna"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "zaczynał"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "zaczynała"
+      }
+    ],
+    "example": {
+      "pl": "Zaczynam pracę codziennie o dziewiątej.",
+      "en": "I start work every day at nine.",
+      "ru": "Я начинаю работу каждый день в девять."
+    },
+    "acceptedAnswers": [
+      "zaczynać"
+    ],
+    "usageNote": {
+      "en": "Imperfective: the present forms describe an ongoing or habitual action.",
+      "ru": "Несовершенный вид: формы настоящего времени описывают текущее или повторяющееся действие."
+    },
+    "topic": "verbs-movement",
+    "illustrationBrief": "Original scene: A worker settling at a tidy desk and opening tools at the start of the day. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "kończyć",
+      "przerywać",
+      "odpoczywać"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 138,
+    "lemma": "zacząć",
+    "partOfSpeech": "verb",
+    "sense": "begin-once",
+    "meaning": {
+      "en": "to begin; to start (a single onset)",
+      "ru": "начать"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "perfective"
+      },
+      {
+        "label": "future 1st person singular",
+        "value": "zacznę"
+      },
+      {
+        "label": "future 3rd person singular",
+        "value": "zacznie"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "zaczął"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "zaczęła"
+      }
+    ],
+    "example": {
+      "pl": "Jutro zacznę nowy kurs językowy.",
+      "en": "I will start a new language course tomorrow.",
+      "ru": "Завтра я начну новый языковой курс."
+    },
+    "acceptedAnswers": [
+      "zacząć"
+    ],
+    "usageNote": {
+      "en": "Perfective: these non-past forms express the future, not the present.",
+      "ru": "Совершенный вид: эти непрошедшие формы выражают будущее, а не настоящее время."
+    },
+    "topic": "verbs-movement",
+    "illustrationBrief": "Original scene: A learner opening a new unmarked workbook on the first day of a small class. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "skończyć",
+      "przerwać",
+      "odwołać"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 139,
+    "lemma": "kończyć",
+    "partOfSpeech": "verb",
+    "sense": "finish-activity",
+    "meaning": {
+      "en": "to finish; to be finishing",
+      "ru": "заканчивать"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "kończę"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "kończy"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "kończył"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "kończyła"
+      }
+    ],
+    "example": {
+      "pl": "Kończę pracę codziennie o piątej.",
+      "en": "I finish work every day at five.",
+      "ru": "Я заканчиваю работу каждый день в пять."
+    },
+    "acceptedAnswers": [
+      "kończyć"
+    ],
+    "usageNote": {
+      "en": "Imperfective: the present forms describe an ongoing or habitual action.",
+      "ru": "Несовершенный вид: формы настоящего времени описывают текущее или повторяющееся действие."
+    },
+    "topic": "verbs-movement",
+    "illustrationBrief": "Original scene: A worker packing away tools and putting on a coat at the end of the workday. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "zaczynać",
+      "planować",
+      "przedłużać"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 140,
+    "lemma": "skończyć",
+    "partOfSpeech": "verb",
+    "sense": "finish-once",
+    "meaning": {
+      "en": "to finish; to complete",
+      "ru": "закончить"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "perfective"
+      },
+      {
+        "label": "future 1st person singular",
+        "value": "skończę"
+      },
+      {
+        "label": "future 3rd person singular",
+        "value": "skończy"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "skończył"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "skończyła"
+      }
+    ],
+    "example": {
+      "pl": "Skończę ten raport przed południem.",
+      "en": "I will finish this report before noon.",
+      "ru": "Я закончу этот отчёт до полудня."
+    },
+    "acceptedAnswers": [
+      "skończyć"
+    ],
+    "usageNote": {
+      "en": "Perfective: these non-past forms express the future, not the present.",
+      "ru": "Совершенный вид: эти непрошедшие формы выражают будущее, а не настоящее время."
+    },
+    "topic": "verbs-movement",
+    "illustrationBrief": "Original scene: A person placing the final sheet onto a neatly completed report stack, with no readable writing. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "zacząć",
+      "przedłużyć",
+      "zapomnieć"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 141,
+    "lemma": "pomagać",
+    "partOfSpeech": "verb",
+    "sense": "help",
+    "meaning": {
+      "en": "to help",
+      "ru": "помогать"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "pomagam"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "pomaga"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "pomagał"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "pomagała"
+      }
+    ],
+    "example": {
+      "pl": "Pomagam sąsiadce nieść ciężką torbę.",
+      "en": "I am helping my neighbour carry a heavy bag.",
+      "ru": "Я помогаю соседке нести тяжёлую сумку."
+    },
+    "acceptedAnswers": [
+      "pomagać"
+    ],
+    "usageNote": {
+      "en": "Imperfective: the present forms describe an ongoing or habitual action.",
+      "ru": "Несовершенный вид: формы настоящего времени описывают текущее или повторяющееся действие."
+    },
+    "topic": "verbs-movement",
+    "illustrationBrief": "Original scene: Two neighbours sharing the weight of one heavy shopping bag on stairs. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "przeszkadzać",
+      "odmawiać",
+      "spać"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 142,
+    "lemma": "otwierać",
+    "partOfSpeech": "verb",
+    "sense": "open-object",
+    "meaning": {
+      "en": "to open (in progress or habitually)",
+      "ru": "открывать"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "otwieram"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "otwiera"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "otwierał"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "otwierała"
+      }
+    ],
+    "example": {
+      "pl": "Codziennie rano otwieram okno.",
+      "en": "I open the window every morning.",
+      "ru": "Каждое утро я открываю окно."
+    },
+    "acceptedAnswers": [
+      "otwierać"
+    ],
+    "usageNote": {
+      "en": "Imperfective: the present forms describe an ongoing or habitual action.",
+      "ru": "Несовершенный вид: формы настоящего времени описывают текущее или повторяющееся действие."
+    },
+    "topic": "verbs-home",
+    "illustrationBrief": "Original scene: A hand turning a window handle and pushing the window outward in morning light. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "zamykać",
+      "myć",
+      "malować"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 143,
+    "lemma": "otworzyć",
+    "partOfSpeech": "verb",
+    "sense": "open-object-once",
+    "meaning": {
+      "en": "to open (a completed act)",
+      "ru": "открыть"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "perfective"
+      },
+      {
+        "label": "future 1st person singular",
+        "value": "otworzę"
+      },
+      {
+        "label": "future 3rd person singular",
+        "value": "otworzy"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "otworzył"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "otworzyła"
+      }
+    ],
+    "example": {
+      "pl": "Otworzę drzwi, bo ktoś puka.",
+      "en": "I will open the door because someone is knocking.",
+      "ru": "Я открою дверь, потому что кто-то стучит."
+    },
+    "acceptedAnswers": [
+      "otworzyć"
+    ],
+    "usageNote": {
+      "en": "Perfective: these non-past forms express the future, not the present.",
+      "ru": "Совершенный вид: эти непрошедшие формы выражают будущее, а не настоящее время."
+    },
+    "topic": "verbs-home",
+    "illustrationBrief": "Original scene: A person pulling a front door open to reveal a visitor. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "zamknąć",
+      "zgubić",
+      "naprawić"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 144,
+    "lemma": "zamykać",
+    "partOfSpeech": "verb",
+    "sense": "close-object",
+    "meaning": {
+      "en": "to close (in progress or habitually)",
+      "ru": "закрывать"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "zamykam"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "zamyka"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "zamykał"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "zamykała"
+      }
+    ],
+    "example": {
+      "pl": "Wieczorem zamykam wszystkie okna.",
+      "en": "In the evening I close all the windows.",
+      "ru": "Вечером я закрываю все окна."
+    },
+    "acceptedAnswers": [
+      "zamykać"
+    ],
+    "usageNote": {
+      "en": "Imperfective: the present forms describe an ongoing or habitual action.",
+      "ru": "Несовершенный вид: формы настоящего времени описывают текущее или повторяющееся действие."
+    },
+    "topic": "verbs-home",
+    "illustrationBrief": "Original scene: A resident pulling a window shut as dusk falls outside. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "otwierać",
+      "myć",
+      "malować"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 145,
+    "lemma": "zamknąć",
+    "partOfSpeech": "verb",
+    "sense": "close-object-once",
+    "meaning": {
+      "en": "to close (a completed act)",
+      "ru": "закрыть"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "perfective"
+      },
+      {
+        "label": "future 1st person singular",
+        "value": "zamknę"
+      },
+      {
+        "label": "future 3rd person singular",
+        "value": "zamknie"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "zamknął"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "zamknęła"
+      }
+    ],
+    "example": {
+      "pl": "Zamknę okno przed wyjściem.",
+      "en": "I will close the window before leaving.",
+      "ru": "Я закрою окно перед выходом."
+    },
+    "acceptedAnswers": [
+      "zamknąć"
+    ],
+    "usageNote": {
+      "en": "Perfective: these non-past forms express the future, not the present.",
+      "ru": "Совершенный вид: эти непрошедшие формы выражают будущее, а не настоящее время."
+    },
+    "topic": "verbs-home",
+    "illustrationBrief": "Original scene: A person with a shoulder bag fastening the handle of a now-closed window. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "otworzyć",
+      "zgubić",
+      "znaleźć"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 146,
+    "lemma": "myć",
+    "partOfSpeech": "verb",
+    "sense": "wash-object",
+    "meaning": {
+      "en": "to wash (something)",
+      "ru": "мыть"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "myję"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "myje"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "mył"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "myła"
+      }
+    ],
+    "example": {
+      "pl": "Myję jabłka pod bieżącą wodą.",
+      "en": "I am washing apples under running water.",
+      "ru": "Я мою яблоки под проточной водой."
+    },
+    "acceptedAnswers": [
+      "myć"
+    ],
+    "usageNote": {
+      "en": "Imperfective: the present forms describe an ongoing or habitual action.",
+      "ru": "Несовершенный вид: формы настоящего времени описывают текущее или повторяющееся действие."
+    },
+    "topic": "verbs-home",
+    "illustrationBrief": "Original scene: Two hands rinsing red apples beneath a running kitchen tap. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "kroić",
+      "jeść",
+      "kupować"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 147,
+    "lemma": "myć się",
+    "partOfSpeech": "verb",
+    "sense": "wash-oneself",
+    "meaning": {
+      "en": "to wash oneself",
+      "ru": "мыться"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "myję się"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "myje się"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "mył się"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "myła się"
+      }
+    ],
+    "example": {
+      "pl": "Rano myję się pod prysznicem.",
+      "en": "In the morning I wash in the shower.",
+      "ru": "Утром я моюсь под душем."
+    },
+    "acceptedAnswers": [
+      "myć się"
+    ],
+    "usageNote": {
+      "en": "Imperfective: the present forms describe an ongoing or habitual action. Retain się when the person washes themself; myć without się takes an object.",
+      "ru": "Несовершенный вид: формы настоящего времени описывают текущее или повторяющееся действие. Частица się сохраняется, когда человек моется сам; myć без się требует объекта."
+    },
+    "topic": "verbs-home",
+    "illustrationBrief": "Original scene: A modest shoulder-up view of an adult washing with soap beneath a shower, frosted screen below shoulders. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "ubierać się",
+      "spać",
+      "czesać się"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 148,
+    "lemma": "sprzątać",
+    "partOfSpeech": "verb",
+    "sense": "clean-tidy",
+    "meaning": {
+      "en": "to clean; to tidy up",
+      "ru": "убирать; прибираться"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "sprzątam"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "sprząta"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "sprzątał"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "sprzątała"
+      }
+    ],
+    "example": {
+      "pl": "W sobotę sprzątam całe mieszkanie.",
+      "en": "On Saturday I clean the whole flat.",
+      "ru": "В субботу я убираю всю квартиру."
+    },
+    "acceptedAnswers": [
+      "sprzątać"
+    ],
+    "usageNote": {
+      "en": "Imperfective: the present forms describe an ongoing or habitual action.",
+      "ru": "Несовершенный вид: формы настоящего времени описывают текущее или повторяющееся действие."
+    },
+    "topic": "verbs-home",
+    "illustrationBrief": "Original scene: A person vacuuming a living room with cleaning cloths in a nearby bucket. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "brudzić",
+      "gotować",
+      "odpoczywać"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 149,
+    "lemma": "prać",
+    "partOfSpeech": "verb",
+    "sense": "wash-laundry",
+    "meaning": {
+      "en": "to wash clothes; to do laundry",
+      "ru": "стирать"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "piorę"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "pierze"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "prał"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "prała"
+      }
+    ],
+    "example": {
+      "pl": "Piorę koszule w pralce.",
+      "en": "I wash shirts in the washing machine.",
+      "ru": "Я стираю рубашки в стиральной машине."
+    },
+    "acceptedAnswers": [
+      "prać"
+    ],
+    "usageNote": {
+      "en": "Imperfective: the present forms describe an ongoing or habitual action.",
+      "ru": "Несовершенный вид: формы настоящего времени описывают текущее или повторяющееся действие."
+    },
+    "topic": "verbs-home",
+    "illustrationBrief": "Original scene: A person loading shirts from a laundry basket into a washing machine. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "prasować",
+      "suszyć",
+      "szyć"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 150,
+    "lemma": "nosić",
+    "partOfSpeech": "verb",
+    "sense": "wear-clothes",
+    "meaning": {
+      "en": "to wear (clothing)",
+      "ru": "носить (одежду)"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "noszę"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "nosi"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "nosił"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "nosiła"
+      }
+    ],
+    "example": {
+      "pl": "Zimą noszę ciepły płaszcz.",
+      "en": "In winter I wear a warm coat.",
+      "ru": "Зимой я ношу тёплое пальто."
+    },
+    "acceptedAnswers": [
+      "nosić"
+    ],
+    "usageNote": {
+      "en": "Imperfective: the present forms describe an ongoing or habitual action. This entry is the clothing sense. Nosić can also mean to carry things habitually; carrying something in one direction is nieść.",
+      "ru": "Несовершенный вид: формы настоящего времени описывают текущее или повторяющееся действие. Здесь дано значение «носить одежду». Nosić также означает регулярно переносить вещи; для движения с предметом в одном направлении используется nieść."
+    },
+    "topic": "verbs-home",
+    "illustrationBrief": "Original scene: A person outdoors comfortably wearing a thick coat on a snowy day. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "prać",
+      "szyć",
+      "zdejmować"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 151,
+    "lemma": "ubierać się",
+    "partOfSpeech": "verb",
+    "sense": "get-dressed",
+    "meaning": {
+      "en": "to get dressed",
+      "ru": "одеваться"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "ubieram się"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "ubiera się"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "ubierał się"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "ubierała się"
+      }
+    ],
+    "example": {
+      "pl": "Ubieram się przed śniadaniem.",
+      "en": "I get dressed before breakfast.",
+      "ru": "Я одеваюсь перед завтраком."
+    },
+    "acceptedAnswers": [
+      "ubierać się"
+    ],
+    "usageNote": {
+      "en": "Imperfective: the present forms describe an ongoing or habitual action.",
+      "ru": "Несовершенный вид: формы настоящего времени описывают текущее или повторяющееся действие."
+    },
+    "topic": "verbs-home",
+    "illustrationBrief": "Original scene: A person pulling on a sweater over a T-shirt beside an open wardrobe. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "rozbierać się",
+      "myć się",
+      "spać"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 152,
+    "lemma": "spotykać",
+    "partOfSpeech": "verb",
+    "sense": "encounter-people",
+    "meaning": {
+      "en": "to meet; to encounter (habitually)",
+      "ru": "встречать"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "spotykam"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "spotyka"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "spotykał"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "spotykała"
+      }
+    ],
+    "example": {
+      "pl": "Często spotykam sąsiada w windzie.",
+      "en": "I often meet my neighbour in the lift.",
+      "ru": "Я часто встречаю соседа в лифте."
+    },
+    "acceptedAnswers": [
+      "spotykać"
+    ],
+    "usageNote": {
+      "en": "Imperfective: the present forms describe an ongoing or habitual action. This entry means encountering someone: spotykać kogoś. The separate reflexive construction is spotykać się z kimś.",
+      "ru": "Несовершенный вид: формы настоящего времени описывают текущее или повторяющееся действие. Здесь: spotykać kogoś — встречать кого-либо. Отдельная возвратная конструкция: spotykać się z kimś — встречаться с кем-либо."
+    },
+    "topic": "verbs-home",
+    "illustrationBrief": "Original scene: Two neighbours recognising each other and smiling as they enter the same lift. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "unikać",
+      "zapominać",
+      "szukać"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 153,
+    "lemma": "spotkać",
+    "partOfSpeech": "verb",
+    "sense": "encounter-once",
+    "meaning": {
+      "en": "to meet; to encounter (once)",
+      "ru": "встретить"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "perfective"
+      },
+      {
+        "label": "future 1st person singular",
+        "value": "spotkam"
+      },
+      {
+        "label": "future 3rd person singular",
+        "value": "spotka"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "spotkał"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "spotkała"
+      }
+    ],
+    "example": {
+      "pl": "Wczoraj spotkałam nauczycielkę na targu.",
+      "en": "Yesterday I met my teacher at the market.",
+      "ru": "Вчера я встретила учительницу на рынке."
+    },
+    "acceptedAnswers": [
+      "spotkać"
+    ],
+    "usageNote": {
+      "en": "Perfective: these non-past forms express the future, not the present. This entry means encountering someone: spotkać kogoś. Meeting with someone uses the separate construction spotkać się z kimś.",
+      "ru": "Совершенный вид: эти непрошедшие формы выражают будущее, а не настоящее время. Здесь: spotkać kogoś — встретить кого-либо. Для встречи с кем-либо используется отдельная конструкция spotkać się z kimś."
+    },
+    "topic": "verbs-home",
+    "illustrationBrief": "Original scene: A woman and her former teacher recognising each other unexpectedly beside a vegetable stall. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "ominąć",
+      "zgubić",
+      "zapomnieć"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 154,
+    "lemma": "dzwonić",
+    "partOfSpeech": "verb",
+    "sense": "phone-someone",
+    "meaning": {
+      "en": "to phone; to call",
+      "ru": "звонить (по телефону)"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "dzwonię"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "dzwoni"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "dzwonił"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "dzwoniła"
+      }
+    ],
+    "example": {
+      "pl": "Dzwonię do mamy po pracy.",
+      "en": "I phone my mum after work.",
+      "ru": "Я звоню маме после работы."
+    },
+    "acceptedAnswers": [
+      "dzwonić"
+    ],
+    "usageNote": {
+      "en": "Imperfective: the present forms describe an ongoing or habitual action.",
+      "ru": "Несовершенный вид: формы настоящего времени описывают текущее или повторяющееся действие."
+    },
+    "topic": "verbs-home",
+    "illustrationBrief": "Original scene: A person holding a phone to their ear and speaking while walking home. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "pisać",
+      "spać",
+      "malować"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 155,
+    "lemma": "grać",
+    "partOfSpeech": "verb",
+    "sense": "play-game",
+    "meaning": {
+      "en": "to play (a game)",
+      "ru": "играть (в игру)"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "gram"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "gra"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "grał"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "grała"
+      }
+    ],
+    "example": {
+      "pl": "W niedzielę gramy w szachy.",
+      "en": "On Sundays we play chess.",
+      "ru": "По воскресеньям мы играем в шахматы."
+    },
+    "acceptedAnswers": [
+      "grać"
+    ],
+    "usageNote": {
+      "en": "Imperfective: the present forms describe an ongoing or habitual action. For games, use grać w + accusative. Playing an instrument uses grać na + locative.",
+      "ru": "Несовершенный вид: формы настоящего времени описывают текущее или повторяющееся действие. Для игр: grać w + винительный падеж. Для музыкального инструмента: grać na + местный падеж."
+    },
+    "topic": "verbs-home",
+    "illustrationBrief": "Original scene: Two adults playing chess across a small table, one hand moving a knight. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "spać",
+      "prać",
+      "czytać"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 156,
+    "lemma": "oglądać",
+    "partOfSpeech": "verb",
+    "sense": "watch-video",
+    "meaning": {
+      "en": "to watch (a film or programme)",
+      "ru": "смотреть (фильм или передачу)"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "oglądam"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "ogląda"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "oglądał"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "oglądała"
+      }
+    ],
+    "example": {
+      "pl": "Oglądam film z przyjaciółmi.",
+      "en": "I am watching a film with friends.",
+      "ru": "Я смотрю фильм с друзьями."
+    },
+    "acceptedAnswers": [
+      "oglądać"
+    ],
+    "usageNote": {
+      "en": "Imperfective: the present forms describe an ongoing or habitual action.",
+      "ru": "Несовершенный вид: формы настоящего времени описывают текущее или повторяющееся действие."
+    },
+    "topic": "verbs-home",
+    "illustrationBrief": "Original scene: Three friends facing a television showing an original landscape scene without text. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "pisać",
+      "gotować",
+      "biegać"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 157,
+    "lemma": "próbować",
+    "partOfSpeech": "verb",
+    "sense": "try-to-do",
+    "meaning": {
+      "en": "to try; to attempt",
+      "ru": "пытаться; пробовать"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "próbuję"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "próbuje"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "próbował"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "próbowała"
+      }
+    ],
+    "example": {
+      "pl": "Próbuję otworzyć zacięty zamek.",
+      "en": "I am trying to open the jammed lock.",
+      "ru": "Я пытаюсь открыть заевший замок."
+    },
+    "acceptedAnswers": [
+      "próbować"
+    ],
+    "usageNote": {
+      "en": "Imperfective: the present forms describe an ongoing or habitual action.",
+      "ru": "Несовершенный вид: формы настоящего времени описывают текущее или повторяющееся действие."
+    },
+    "topic": "verbs-home",
+    "illustrationBrief": "Original scene: A person carefully trying a key in a stubborn lock, concentrating as the door remains closed. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "rezygnować",
+      "spać",
+      "zapominać"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 158,
+    "lemma": "używać",
+    "partOfSpeech": "verb",
+    "sense": "use",
+    "meaning": {
+      "en": "to use",
+      "ru": "использовать; пользоваться"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "używam"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "używa"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "używał"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "używała"
+      }
+    ],
+    "example": {
+      "pl": "Używam nożyczek do cięcia papieru.",
+      "en": "I use scissors to cut paper.",
+      "ru": "Я пользуюсь ножницами, чтобы резать бумагу."
+    },
+    "acceptedAnswers": [
+      "używać"
+    ],
+    "usageNote": {
+      "en": "Imperfective: the present forms describe an ongoing or habitual action. Takes the genitive: używać nożyczek.",
+      "ru": "Несовершенный вид: формы настоящего времени описывают текущее или повторяющееся действие. Требует родительного падежа: używać nożyczek."
+    },
+    "topic": "verbs-home",
+    "illustrationBrief": "Original scene: Close view of hands using scissors to cut a blank sheet of coloured paper. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "wyrzucać",
+      "kupować",
+      "gubić"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 159,
+    "lemma": "wybrać",
+    "partOfSpeech": "verb",
+    "sense": "choose",
+    "meaning": {
+      "en": "to choose; to select",
+      "ru": "выбрать"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "perfective"
+      },
+      {
+        "label": "future 1st person singular",
+        "value": "wybiorę"
+      },
+      {
+        "label": "future 3rd person singular",
+        "value": "wybierze"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "wybrał"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "wybrała"
+      }
+    ],
+    "example": {
+      "pl": "Wybrałam niebieski kubek spośród trzech.",
+      "en": "I chose the blue mug out of three.",
+      "ru": "Я выбрала синюю кружку из трёх."
+    },
+    "acceptedAnswers": [
+      "wybrać"
+    ],
+    "usageNote": {
+      "en": "Perfective: these non-past forms express the future, not the present.",
+      "ru": "Совершенный вид: эти непрошедшие формы выражают будущее, а не настоящее время."
+    },
+    "topic": "verbs-home",
+    "illustrationBrief": "Original scene: A hand picking up a blue mug while a yellow mug and a red mug remain on the shelf. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "odrzucić",
+      "zgubić",
+      "rozbić"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 160,
+    "lemma": "zmieniać",
+    "partOfSpeech": "verb",
+    "sense": "change-something",
+    "meaning": {
+      "en": "to change (something)",
+      "ru": "менять; изменять"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "zmieniam"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "zmienia"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "zmieniał"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "zmieniała"
+      }
+    ],
+    "example": {
+      "pl": "Co tydzień zmieniam pościel.",
+      "en": "I change the bed linen every week.",
+      "ru": "Каждую неделю я меняю постельное бельё."
+    },
+    "acceptedAnswers": [
+      "zmieniać"
+    ],
+    "usageNote": {
+      "en": "Imperfective: the present forms describe an ongoing or habitual action.",
+      "ru": "Несовершенный вид: формы настоящего времени описывают текущее или повторяющееся действие."
+    },
+    "topic": "verbs-home",
+    "illustrationBrief": "Original scene: A person removing a used duvet cover and replacing it with a clean differently coloured one. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "zachowywać",
+      "prać",
+      "prasować"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 161,
+    "lemma": "zostawić",
+    "partOfSpeech": "verb",
+    "sense": "leave-something-behind",
+    "meaning": {
+      "en": "to leave (something somewhere)",
+      "ru": "оставить"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "perfective"
+      },
+      {
+        "label": "future 1st person singular",
+        "value": "zostawię"
+      },
+      {
+        "label": "future 3rd person singular",
+        "value": "zostawi"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "zostawił"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "zostawiła"
+      }
+    ],
+    "example": {
+      "pl": "Zostawię klucz pod doniczką.",
+      "en": "I will leave the key under the flowerpot.",
+      "ru": "Я оставлю ключ под цветочным горшком."
+    },
+    "acceptedAnswers": [
+      "zostawić"
+    ],
+    "usageNote": {
+      "en": "Perfective: these non-past forms express the future, not the present.",
+      "ru": "Совершенный вид: эти непрошедшие формы выражают будущее, а не настоящее время."
+    },
+    "topic": "verbs-home",
+    "illustrationBrief": "Original scene: A hand setting a key beneath a flowerpot by a front door. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "zabrać",
+      "znaleźć",
+      "zniszczyć"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 162,
+    "lemma": "prowadzić",
+    "partOfSpeech": "verb",
+    "sense": "drive-vehicle",
+    "meaning": {
+      "en": "to drive (a vehicle)",
+      "ru": "водить; вести (машину)"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "prowadzę"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "prowadzi"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "prowadził"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "prowadziła"
+      }
+    ],
+    "example": {
+      "pl": "Prowadzę samochód bardzo ostrożnie.",
+      "en": "I drive the car very carefully.",
+      "ru": "Я вожу машину очень осторожно."
+    },
+    "acceptedAnswers": [
+      "prowadzić"
+    ],
+    "usageNote": {
+      "en": "Imperfective: the present forms describe an ongoing or habitual action.",
+      "ru": "Несовершенный вид: формы настоящего времени описывают текущее или повторяющееся действие."
+    },
+    "topic": "verbs-home",
+    "illustrationBrief": "Original scene: A focused driver with both hands on a steering wheel looking at the road ahead. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "parkować",
+      "myć",
+      "naprawiać"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 163,
+    "lemma": "trzymać",
+    "partOfSpeech": "verb",
+    "sense": "hold",
+    "meaning": {
+      "en": "to hold",
+      "ru": "держать"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "trzymam"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "trzyma"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "trzymał"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "trzymała"
+      }
+    ],
+    "example": {
+      "pl": "Trzymam gorący kubek obiema rękami.",
+      "en": "I am holding the hot mug with both hands.",
+      "ru": "Я держу горячую кружку обеими руками."
+    },
+    "acceptedAnswers": [
+      "trzymać"
+    ],
+    "usageNote": {
+      "en": "Imperfective: the present forms describe an ongoing or habitual action.",
+      "ru": "Несовершенный вид: формы настоящего времени описывают текущее или повторяющееся действие."
+    },
+    "topic": "verbs-home",
+    "illustrationBrief": "Original scene: Close view of two hands securely holding a steaming mug. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "puszczać",
+      "rzucać",
+      "gubić"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 164,
+    "lemma": "pokazać",
+    "partOfSpeech": "verb",
+    "sense": "show",
+    "meaning": {
+      "en": "to show (once)",
+      "ru": "показать"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "perfective"
+      },
+      {
+        "label": "future 1st person singular",
+        "value": "pokażę"
+      },
+      {
+        "label": "future 3rd person singular",
+        "value": "pokaże"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "pokazał"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "pokazała"
+      }
+    ],
+    "example": {
+      "pl": "Pokażę ci zdjęcia z wakacji.",
+      "en": "I will show you my holiday photos.",
+      "ru": "Я покажу тебе фотографии из отпуска."
+    },
+    "acceptedAnswers": [
+      "pokazać"
+    ],
+    "usageNote": {
+      "en": "Perfective: these non-past forms express the future, not the present.",
+      "ru": "Совершенный вид: эти непрошедшие формы выражают будущее, а не настоящее время."
+    },
+    "topic": "verbs-home",
+    "illustrationBrief": "Original scene: A person turning an album toward a friend to reveal original seaside photographs. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "ukryć",
+      "zgubić",
+      "usunąć"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 165,
+    "lemma": "dostawać",
+    "partOfSpeech": "verb",
+    "sense": "receive-habitually",
+    "meaning": {
+      "en": "to receive; to get (habitually)",
+      "ru": "получать"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "dostaję"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "dostaje"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "dostawał"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "dostawała"
+      }
+    ],
+    "example": {
+      "pl": "Co miesiąc dostaję list od cioci.",
+      "en": "Every month I receive a letter from my aunt.",
+      "ru": "Каждый месяц я получаю письмо от тёти."
+    },
+    "acceptedAnswers": [
+      "dostawać"
+    ],
+    "usageNote": {
+      "en": "Imperfective: the present forms describe an ongoing or habitual action.",
+      "ru": "Несовершенный вид: формы настоящего времени описывают текущее или повторяющееся действие."
+    },
+    "topic": "verbs-home",
+    "illustrationBrief": "Original scene: A resident accepting an unmarked envelope from a postal worker at the door. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "wysyłać",
+      "gubić",
+      "oddawać"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 166,
+    "lemma": "stać się",
+    "partOfSpeech": "verb",
+    "sense": "become",
+    "meaning": {
+      "en": "to become",
+      "ru": "стать"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "perfective"
+      },
+      {
+        "label": "future 1st person singular",
+        "value": "stanę się"
+      },
+      {
+        "label": "future 3rd person singular",
+        "value": "stanie się"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "stał się"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "stała się"
+      }
+    ],
+    "example": {
+      "pl": "Po remoncie pokój stał się jaśniejszy.",
+      "en": "After the renovation the room became brighter.",
+      "ru": "После ремонта комната стала светлее."
+    },
+    "acceptedAnswers": [
+      "stać się"
+    ],
+    "usageNote": {
+      "en": "Perfective: these non-past forms express the future, not the present. Retain się. This is the perfective verb meaning to become, distinct from stać, to stand.",
+      "ru": "Совершенный вид: эти непрошедшие формы выражают будущее, а не настоящее время. Частица się обязательна. Это глагол совершенного вида «стать», отличный от stać — «стоять»."
+    },
+    "topic": "verbs-home",
+    "illustrationBrief": "Original scene: A before-and-after diptych of the same room changing from dark walls to bright pale walls and abundant light. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "pozostać",
+      "zniknąć",
+      "zapomnieć"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 167,
+    "lemma": "człowiek",
+    "partOfSpeech": "noun",
+    "sense": "human-being",
+    "meaning": {
+      "en": "human being; person",
+      "ru": "человек"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "masculine personal"
+      },
+      {
+        "label": "genitive singular",
+        "value": "człowieka"
+      },
+      {
+        "label": "nominative plural",
+        "value": "ludzie"
+      }
+    ],
+    "example": {
+      "pl": "Na pustej plaży stał tylko jeden człowiek.",
+      "en": "There was only one person standing on the deserted beach.",
+      "ru": "На пустынном пляже стоял только один человек."
+    },
+    "acceptedAnswers": [
+      "człowiek",
+      "osoba"
+    ],
+    "topic": "people",
+    "illustrationBrief": "Original scene: A single human figure standing on a broad empty beach, clearly contrasted with small distant seabirds. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "zwierzę",
+      "drzewo",
+      "kwiat"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "The plural is irregular: ludzie. It denotes a human being of any gender.",
+      "ru": "Нерегулярная форма множественного числа: ludzie. Обозначает человека любого пола."
+    }
+  },
+  {
+    "selectionNumber": 168,
+    "lemma": "osoba",
+    "partOfSpeech": "noun",
+    "sense": "person-individual",
+    "meaning": {
+      "en": "person; individual",
+      "ru": "человек; лицо"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "feminine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "osoby"
+      },
+      {
+        "label": "nominative plural",
+        "value": "osoby"
+      }
+    ],
+    "example": {
+      "pl": "Przy stoliku siedzi jedna osoba.",
+      "en": "One person is sitting at the small table.",
+      "ru": "За столиком сидит один человек."
+    },
+    "acceptedAnswers": [
+      "osoba",
+      "człowiek"
+    ],
+    "topic": "people",
+    "illustrationBrief": "Original scene: One adult seated alone at a café table with the surrounding chairs empty. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "grupa",
+      "rodzina",
+      "tłum"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "Grammatically feminine even when referring to a man.",
+      "ru": "Грамматически женского рода, даже если речь о мужчине."
+    }
+  },
+  {
+    "selectionNumber": 169,
+    "lemma": "kobieta",
+    "partOfSpeech": "noun",
+    "sense": "woman",
+    "meaning": {
+      "en": "woman",
+      "ru": "женщина"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "feminine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "kobiety"
+      },
+      {
+        "label": "nominative plural",
+        "value": "kobiety"
+      }
+    ],
+    "example": {
+      "pl": "Ta kobieta czeka na pociąg.",
+      "en": "That woman is waiting for the train.",
+      "ru": "Эта женщина ждёт поезд."
+    },
+    "acceptedAnswers": [
+      "kobieta"
+    ],
+    "topic": "people",
+    "illustrationBrief": "Original scene: An adult woman with a travel bag standing on a railway platform. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "mężczyzna",
+      "chłopiec",
+      "dziewczynka"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 170,
+    "lemma": "mężczyzna",
+    "partOfSpeech": "noun",
+    "sense": "man",
+    "meaning": {
+      "en": "man",
+      "ru": "мужчина"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "masculine personal"
+      },
+      {
+        "label": "genitive singular",
+        "value": "mężczyzny"
+      },
+      {
+        "label": "nominative plural",
+        "value": "mężczyźni"
+      }
+    ],
+    "example": {
+      "pl": "Ten mężczyzna niesie ciężką walizkę.",
+      "en": "That man is carrying a heavy suitcase.",
+      "ru": "Этот мужчина несёт тяжёлый чемодан."
+    },
+    "acceptedAnswers": [
+      "mężczyzna"
+    ],
+    "topic": "people",
+    "illustrationBrief": "Original scene: An adult man carrying a large suitcase along a station platform. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "kobieta",
+      "dziewczynka",
+      "dziecko"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "Masculine personal despite the ending -a.",
+      "ru": "Мужской личный род, несмотря на окончание -a."
+    }
+  },
+  {
+    "selectionNumber": 171,
+    "lemma": "dziecko",
+    "partOfSpeech": "noun",
+    "sense": "child",
+    "meaning": {
+      "en": "child",
+      "ru": "ребёнок"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "neuter"
+      },
+      {
+        "label": "genitive singular",
+        "value": "dziecka"
+      },
+      {
+        "label": "nominative plural",
+        "value": "dzieci"
+      }
+    ],
+    "example": {
+      "pl": "Dziecko buduje wieżę z klocków.",
+      "en": "The child is building a tower out of blocks.",
+      "ru": "Ребёнок строит башню из кубиков."
+    },
+    "acceptedAnswers": [
+      "dziecko"
+    ],
+    "topic": "people",
+    "illustrationBrief": "Original scene: A young child stacking colourful blocks on a playroom floor. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "dorosły",
+      "rodzic",
+      "dziadek"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "Irregular plural: dzieci.",
+      "ru": "Нерегулярная форма множественного числа: dzieci."
+    }
+  },
+  {
+    "selectionNumber": 172,
+    "lemma": "dziewczynka",
+    "partOfSpeech": "noun",
+    "sense": "young-girl",
+    "meaning": {
+      "en": "girl (a child)",
+      "ru": "девочка"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "feminine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "dziewczynki"
+      },
+      {
+        "label": "nominative plural",
+        "value": "dziewczynki"
+      }
+    ],
+    "example": {
+      "pl": "Dziewczynka rysuje czerwony dom.",
+      "en": "The girl is drawing a red house.",
+      "ru": "Девочка рисует красный дом."
+    },
+    "acceptedAnswers": [
+      "dziewczynka"
+    ],
+    "topic": "people",
+    "illustrationBrief": "Original scene: A school-age girl using a red crayon to draw a house on blank paper. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "chłopiec",
+      "kobieta",
+      "mężczyzna"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 173,
+    "lemma": "chłopiec",
+    "partOfSpeech": "noun",
+    "sense": "young-boy",
+    "meaning": {
+      "en": "boy (a child)",
+      "ru": "мальчик"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "masculine personal"
+      },
+      {
+        "label": "genitive singular",
+        "value": "chłopca"
+      },
+      {
+        "label": "nominative plural",
+        "value": "chłopcy"
+      }
+    ],
+    "example": {
+      "pl": "Chłopiec puszcza latawiec na łące.",
+      "en": "The boy is flying a kite in the meadow.",
+      "ru": "Мальчик запускает воздушного змея на лугу."
+    },
+    "acceptedAnswers": [
+      "chłopiec"
+    ],
+    "topic": "people",
+    "illustrationBrief": "Original scene: A school-age boy holding a kite string in a grassy meadow. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "dziewczynka",
+      "kobieta",
+      "mężczyzna"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 174,
+    "lemma": "rodzina",
+    "partOfSpeech": "noun",
+    "sense": "family",
+    "meaning": {
+      "en": "family",
+      "ru": "семья"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "feminine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "rodziny"
+      },
+      {
+        "label": "nominative plural",
+        "value": "rodziny"
+      }
+    ],
+    "example": {
+      "pl": "Cała rodzina je razem kolację.",
+      "en": "The whole family is having dinner together.",
+      "ru": "Вся семья ужинает вместе."
+    },
+    "acceptedAnswers": [
+      "rodzina"
+    ],
+    "topic": "people",
+    "illustrationBrief": "Original scene: An original multigenerational family sharing dinner around a round table in their home. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "sąsiad",
+      "szkoła",
+      "firma"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 175,
+    "lemma": "matka",
+    "partOfSpeech": "noun",
+    "sense": "mother",
+    "meaning": {
+      "en": "mother",
+      "ru": "мать"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "feminine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "matki"
+      },
+      {
+        "label": "nominative plural",
+        "value": "matki"
+      }
+    ],
+    "example": {
+      "pl": "Matka czyta córce bajkę.",
+      "en": "The mother is reading her daughter a fairy tale.",
+      "ru": "Мать читает дочери сказку."
+    },
+    "acceptedAnswers": [
+      "matka",
+      "mama"
+    ],
+    "topic": "people",
+    "illustrationBrief": "Original scene: A mother reading a picture book with her young daughter nestled beside her on a sofa. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "ojciec",
+      "brat",
+      "syn"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "Neutral or formal mother; mama is the everyday affectionate equivalent.",
+      "ru": "Нейтральное или официальное «мать»; mama — обычное семейное «мама»."
+    }
+  },
+  {
+    "selectionNumber": 176,
+    "lemma": "ojciec",
+    "partOfSpeech": "noun",
+    "sense": "father",
+    "meaning": {
+      "en": "father",
+      "ru": "отец"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "masculine personal"
+      },
+      {
+        "label": "genitive singular",
+        "value": "ojca"
+      },
+      {
+        "label": "nominative plural",
+        "value": "ojcowie"
+      }
+    ],
+    "example": {
+      "pl": "Ojciec uczy syna jeździć na rowerze.",
+      "en": "The father is teaching his son to ride a bike.",
+      "ru": "Отец учит сына кататься на велосипеде."
+    },
+    "acceptedAnswers": [
+      "ojciec",
+      "tata",
+      "tato"
+    ],
+    "topic": "people",
+    "illustrationBrief": "Original scene: A father steadying his son's bicycle by the saddle on a quiet path. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "matka",
+      "siostra",
+      "córka"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "Neutral father; tata is the everyday familiar equivalent.",
+      "ru": "Нейтральное «отец»; tata — обычное семейное «папа»."
+    }
+  },
+  {
+    "selectionNumber": 177,
+    "lemma": "mama",
+    "partOfSpeech": "noun",
+    "sense": "mum",
+    "meaning": {
+      "en": "mum; mom",
+      "ru": "мама"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "feminine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "mamy"
+      },
+      {
+        "label": "nominative plural",
+        "value": "mamy"
+      }
+    ],
+    "example": {
+      "pl": "Moja mama piecze dziś chleb.",
+      "en": "My mum is baking bread today.",
+      "ru": "Моя мама сегодня печёт хлеб."
+    },
+    "acceptedAnswers": [
+      "mama",
+      "matka"
+    ],
+    "topic": "people",
+    "illustrationBrief": "Original scene: A child beside their mother watching her lift a fresh loaf from the oven. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "tata",
+      "brat",
+      "syn"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "Everyday affectionate term for mother; matka is more neutral or formal.",
+      "ru": "Повседневное семейное «мама»; matka — более нейтральное или официальное «мать»."
+    }
+  },
+  {
+    "selectionNumber": 178,
+    "lemma": "tata",
+    "partOfSpeech": "noun",
+    "sense": "dad",
+    "meaning": {
+      "en": "dad",
+      "ru": "папа"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "masculine personal"
+      },
+      {
+        "label": "genitive singular",
+        "value": "taty"
+      },
+      {
+        "label": "nominative plural",
+        "value": "tatowie"
+      }
+    ],
+    "example": {
+      "pl": "Mój tata naprawia mój rower.",
+      "en": "My dad is fixing my bike.",
+      "ru": "Мой папа чинит мой велосипед."
+    },
+    "acceptedAnswers": [
+      "tata",
+      "tato",
+      "ojciec"
+    ],
+    "topic": "people",
+    "illustrationBrief": "Original scene: A father repairing a child's bicycle while the child hands him a small tool. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "mama",
+      "siostra",
+      "córka"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "Familiar dad. Masculine personal despite -a; tato is also a standard nominative variant.",
+      "ru": "Семейное «папа». Мужской личный род, несмотря на -a; tato также является нормативным вариантом именительного падежа."
+    }
+  },
+  {
+    "selectionNumber": 179,
+    "lemma": "rodzic",
+    "partOfSpeech": "noun",
+    "sense": "parent",
+    "meaning": {
+      "en": "parent",
+      "ru": "родитель"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "masculine personal"
+      },
+      {
+        "label": "genitive singular",
+        "value": "rodzica"
+      },
+      {
+        "label": "nominative plural",
+        "value": "rodzice"
+      }
+    ],
+    "example": {
+      "pl": "Każdy rodzic otrzymał plan wycieczki szkolnej.",
+      "en": "Each parent received the plan for the school trip.",
+      "ru": "Каждый родитель получил план школьной экскурсии."
+    },
+    "acceptedAnswers": [
+      "rodzic"
+    ],
+    "topic": "people",
+    "illustrationBrief": "Original scene: A parent standing beside their schoolchild as a teacher hands the adult an unlettered information sheet. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "dziecko",
+      "uczeń",
+      "wnuk"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "Can refer to either parent; the common plural is rodzice.",
+      "ru": "Может обозначать любого из родителей; обычное множественное число — rodzice."
+    }
+  },
+  {
+    "selectionNumber": 180,
+    "lemma": "syn",
+    "partOfSpeech": "noun",
+    "sense": "son",
+    "meaning": {
+      "en": "son",
+      "ru": "сын"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "masculine personal"
+      },
+      {
+        "label": "genitive singular",
+        "value": "syna"
+      },
+      {
+        "label": "nominative plural",
+        "value": "synowie"
+      }
+    ],
+    "example": {
+      "pl": "Mój syn ma sześć lat.",
+      "en": "My son is six years old.",
+      "ru": "Моему сыну шесть лет."
+    },
+    "acceptedAnswers": [
+      "syn"
+    ],
+    "topic": "people",
+    "illustrationBrief": "Original scene: A parent smiling beside their young son at a birthday table with six plain candles. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "córka",
+      "ojciec",
+      "matka"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 181,
+    "lemma": "córka",
+    "partOfSpeech": "noun",
+    "sense": "daughter",
+    "meaning": {
+      "en": "daughter",
+      "ru": "дочь"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "feminine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "córki"
+      },
+      {
+        "label": "nominative plural",
+        "value": "córki"
+      }
+    ],
+    "example": {
+      "pl": "Nasza córka zaczyna dziś szkołę.",
+      "en": "Our daughter starts school today.",
+      "ru": "Наша дочь сегодня идёт в школу в первый раз."
+    },
+    "acceptedAnswers": [
+      "córka"
+    ],
+    "topic": "people",
+    "illustrationBrief": "Original scene: Two parents accompanying their young daughter with a new backpack to a school entrance. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "syn",
+      "ojciec",
+      "matka"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 182,
+    "lemma": "brat",
+    "partOfSpeech": "noun",
+    "sense": "brother",
+    "meaning": {
+      "en": "brother",
+      "ru": "брат"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "masculine personal"
+      },
+      {
+        "label": "genitive singular",
+        "value": "brata"
+      },
+      {
+        "label": "nominative plural",
+        "value": "bracia"
+      }
+    ],
+    "example": {
+      "pl": "Mój brat jest ode mnie o dwa lata starszy.",
+      "en": "My brother is two years older than me.",
+      "ru": "Мой брат старше меня на два года."
+    },
+    "acceptedAnswers": [
+      "brat"
+    ],
+    "topic": "people",
+    "illustrationBrief": "Original scene: Two siblings playing a board game, the older brother slightly taller, with a family photograph behind them. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "siostra",
+      "matka",
+      "córka"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 183,
+    "lemma": "siostra",
+    "partOfSpeech": "noun",
+    "sense": "sister",
+    "meaning": {
+      "en": "sister",
+      "ru": "сестра"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "feminine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "siostry"
+      },
+      {
+        "label": "nominative plural",
+        "value": "siostry"
+      }
+    ],
+    "example": {
+      "pl": "Moja siostra mieszka w Gdańsku.",
+      "en": "My sister lives in Gdańsk.",
+      "ru": "Моя сестра живёт в Гданьске."
+    },
+    "acceptedAnswers": [
+      "siostra"
+    ],
+    "topic": "people",
+    "illustrationBrief": "Original scene: Two adult siblings greeting each other at a home doorway, the sister holding a house key. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "brat",
+      "ojciec",
+      "syn"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 184,
+    "lemma": "babcia",
+    "partOfSpeech": "noun",
+    "sense": "grandmother",
+    "meaning": {
+      "en": "grandmother; grandma",
+      "ru": "бабушка"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "feminine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "babci"
+      },
+      {
+        "label": "nominative plural",
+        "value": "babcie"
+      }
+    ],
+    "example": {
+      "pl": "Babcia pokazuje wnuczce stare zdjęcia.",
+      "en": "Grandma is showing her granddaughter old photos.",
+      "ru": "Бабушка показывает внучке старые фотографии."
+    },
+    "acceptedAnswers": [
+      "babcia",
+      "babka"
+    ],
+    "topic": "people",
+    "illustrationBrief": "Original scene: A grandmother and granddaughter looking at old family photos together, including the grandmother at a younger age. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "dziadek",
+      "wnuczka",
+      "brat"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 185,
+    "lemma": "dziadek",
+    "partOfSpeech": "noun",
+    "sense": "grandfather",
+    "meaning": {
+      "en": "grandfather; grandad",
+      "ru": "дедушка"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "masculine personal"
+      },
+      {
+        "label": "genitive singular",
+        "value": "dziadka"
+      },
+      {
+        "label": "nominative plural",
+        "value": "dziadkowie"
+      }
+    ],
+    "example": {
+      "pl": "Dziadek zabiera wnuka na spacer.",
+      "en": "Grandad is taking his grandson for a walk.",
+      "ru": "Дедушка ведёт внука на прогулку."
+    },
+    "acceptedAnswers": [
+      "dziadek",
+      "dziadziuś"
+    ],
+    "topic": "people",
+    "illustrationBrief": "Original scene: A grandfather and young grandson walking hand in hand along a garden path. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "babcia",
+      "wnuk",
+      "siostra"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 186,
+    "lemma": "mąż",
+    "partOfSpeech": "noun",
+    "sense": "husband",
+    "meaning": {
+      "en": "husband",
+      "ru": "муж"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "masculine personal"
+      },
+      {
+        "label": "genitive singular",
+        "value": "męża"
+      },
+      {
+        "label": "nominative plural",
+        "value": "mężowie"
+      }
+    ],
+    "example": {
+      "pl": "Mój mąż przygotowuje dziś obiad.",
+      "en": "My husband is preparing lunch today.",
+      "ru": "Мой муж сегодня готовит обед."
+    },
+    "acceptedAnswers": [
+      "mąż",
+      "małżonek"
+    ],
+    "topic": "people",
+    "illustrationBrief": "Original scene: A married man wearing a wedding ring preparing lunch while his spouse sets their table. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "żona",
+      "córka",
+      "matka"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 187,
+    "lemma": "żona",
+    "partOfSpeech": "noun",
+    "sense": "wife",
+    "meaning": {
+      "en": "wife",
+      "ru": "жена"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "feminine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "żony"
+      },
+      {
+        "label": "nominative plural",
+        "value": "żony"
+      }
+    ],
+    "example": {
+      "pl": "Moja żona wraca jutro z podróży.",
+      "en": "My wife is returning from her trip tomorrow.",
+      "ru": "Моя жена завтра возвращается из поездки."
+    },
+    "acceptedAnswers": [
+      "żona",
+      "małżonka"
+    ],
+    "topic": "people",
+    "illustrationBrief": "Original scene: A woman with a wedding ring and suitcase greeting her spouse at their front door. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "mąż",
+      "syn",
+      "ojciec"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 188,
+    "lemma": "przyjaciel",
+    "partOfSpeech": "noun",
+    "sense": "close-male-friend",
+    "meaning": {
+      "en": "close friend (male)",
+      "ru": "друг (близкий)"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "masculine personal"
+      },
+      {
+        "label": "genitive singular",
+        "value": "przyjaciela"
+      },
+      {
+        "label": "nominative plural",
+        "value": "przyjaciele"
+      }
+    ],
+    "example": {
+      "pl": "Mój przyjaciel zawsze mnie wspiera.",
+      "en": "My friend always supports me.",
+      "ru": "Мой друг всегда меня поддерживает."
+    },
+    "acceptedAnswers": [
+      "przyjaciel"
+    ],
+    "topic": "people",
+    "illustrationBrief": "Original scene: A male friend offering a comforting hand on a friend's shoulder during a quiet conversation. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "wróg",
+      "nieznajomy",
+      "rywal"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "A close male friend. A female friend is przyjaciółka; kolega need not imply the same closeness.",
+      "ru": "Близкий друг-мужчина. Подруга — przyjaciółka; kolega не обязательно означает такую же близость."
+    }
+  },
+  {
+    "selectionNumber": 189,
+    "lemma": "kolega",
+    "partOfSpeech": "noun",
+    "sense": "male-colleague",
+    "meaning": {
+      "en": "colleague (male)",
+      "ru": "коллега (мужчина)"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "masculine personal"
+      },
+      {
+        "label": "genitive singular",
+        "value": "kolegi"
+      },
+      {
+        "label": "nominative plural",
+        "value": "koledzy"
+      }
+    ],
+    "example": {
+      "pl": "Mój kolega z pracy siedzi przy sąsiednim biurku.",
+      "en": "My colleague sits at the next desk at work.",
+      "ru": "Мой коллега сидит за соседним рабочим столом."
+    },
+    "acceptedAnswers": [
+      "kolega",
+      "współpracownik"
+    ],
+    "topic": "people",
+    "illustrationBrief": "Original scene: Two male office colleagues at adjacent desks, one offering the other a folder. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "klient",
+      "szef",
+      "pacjent"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "Here: a male colleague at work. It can also mean a male classmate or acquaintance.",
+      "ru": "Здесь: коллега-мужчина по работе. Также может означать одноклассника или приятеля."
+    }
+  },
+  {
+    "selectionNumber": 190,
+    "lemma": "sąsiad",
+    "partOfSpeech": "noun",
+    "sense": "male-neighbour",
+    "meaning": {
+      "en": "neighbour (male)",
+      "ru": "сосед"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "masculine personal"
+      },
+      {
+        "label": "genitive singular",
+        "value": "sąsiada"
+      },
+      {
+        "label": "nominative plural",
+        "value": "sąsiedzi"
+      }
+    ],
+    "example": {
+      "pl": "Nasz sąsiad mieszka za ścianą.",
+      "en": "Our neighbour lives on the other side of the wall.",
+      "ru": "Наш сосед живёт за стеной."
+    },
+    "acceptedAnswers": [
+      "sąsiad"
+    ],
+    "topic": "people",
+    "illustrationBrief": "Original scene: A male neighbour greeting another resident from the next apartment doorway in a shared corridor. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "turysta",
+      "gość",
+      "kelner"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 191,
+    "lemma": "gość",
+    "partOfSpeech": "noun",
+    "sense": "guest",
+    "meaning": {
+      "en": "guest; visitor",
+      "ru": "гость"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "masculine personal"
+      },
+      {
+        "label": "genitive singular",
+        "value": "gościa"
+      },
+      {
+        "label": "nominative plural",
+        "value": "goście"
+      }
+    ],
+    "example": {
+      "pl": "Nasz gość zostanie u nas na noc.",
+      "en": "Our guest will stay overnight at our place.",
+      "ru": "Наш гость останется у нас на ночь."
+    },
+    "acceptedAnswers": [
+      "gość"
+    ],
+    "topic": "people",
+    "illustrationBrief": "Original scene: A host welcoming a guest with a small overnight bag into a prepared spare bedroom. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "gospodarz",
+      "sąsiad",
+      "kelner"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "Here: an invited visitor, not the colloquial meaning guy.",
+      "ru": "Здесь: приглашённый посетитель, гость, а не разговорное значение «парень»."
+    }
+  },
+  {
+    "selectionNumber": 192,
+    "lemma": "imię",
+    "partOfSpeech": "noun",
+    "sense": "given-name",
+    "meaning": {
+      "en": "first name; given name",
+      "ru": "имя"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "neuter"
+      },
+      {
+        "label": "genitive singular",
+        "value": "imienia"
+      },
+      {
+        "label": "nominative plural",
+        "value": "imiona"
+      }
+    ],
+    "example": {
+      "pl": "Moje imię to Anna, a nazwisko to Nowak.",
+      "en": "My first name is Anna and my surname is Nowak.",
+      "ru": "Моё имя — Анна, а фамилия — Новак."
+    },
+    "acceptedAnswers": [
+      "imię"
+    ],
+    "topic": "people",
+    "illustrationBrief": "Original scene: A person introducing herself with a hand on her chest to a new acquaintance; a blank name badge suggests the concept without lettering. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "nazwisko",
+      "adres",
+      "numer"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [
+      "Illustration cannot uniquely communicate this abstract naming concept without text; independent media review required."
+    ]
+  },
+  {
+    "selectionNumber": 193,
+    "lemma": "nazwisko",
+    "partOfSpeech": "noun",
+    "sense": "surname",
+    "meaning": {
+      "en": "surname; last name",
+      "ru": "фамилия"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "neuter"
+      },
+      {
+        "label": "genitive singular",
+        "value": "nazwiska"
+      },
+      {
+        "label": "nominative plural",
+        "value": "nazwiska"
+      }
+    ],
+    "example": {
+      "pl": "Moje nazwisko to Kowalski, a imię to Jan.",
+      "en": "My surname is Kowalski and my first name is Jan.",
+      "ru": "Моя фамилия — Ковальский, а имя — Ян."
+    },
+    "acceptedAnswers": [
+      "nazwisko"
+    ],
+    "topic": "people",
+    "illustrationBrief": "Original scene: A small family portrait with matching blank identification cards arranged below each relative, suggesting a shared family name without lettering. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "imię",
+      "adres",
+      "zawód"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [
+      "Illustration cannot uniquely communicate this abstract naming concept without text; independent media review required."
+    ]
+  },
+  {
+    "selectionNumber": 194,
+    "lemma": "dom",
+    "partOfSpeech": "noun",
+    "sense": "house-building",
+    "meaning": {
+      "en": "house",
+      "ru": "дом (здание)"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "masculine inanimate"
+      },
+      {
+        "label": "genitive singular",
+        "value": "domu"
+      },
+      {
+        "label": "nominative plural",
+        "value": "domy"
+      }
+    ],
+    "example": {
+      "pl": "Nasz dom ma czerwony dach i mały ogród.",
+      "en": "Our house has a red roof and a small garden.",
+      "ru": "У нашего дома красная крыша и небольшой сад."
+    },
+    "acceptedAnswers": [
+      "dom"
+    ],
+    "topic": "home",
+    "illustrationBrief": "Original scene: A complete detached house with a red pitched roof and a small fenced garden. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "mieszkanie",
+      "pokój",
+      "garaż"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 195,
+    "lemma": "mieszkanie",
+    "partOfSpeech": "noun",
+    "sense": "flat-apartment",
+    "meaning": {
+      "en": "flat; apartment",
+      "ru": "квартира"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "neuter"
+      },
+      {
+        "label": "genitive singular",
+        "value": "mieszkania"
+      },
+      {
+        "label": "nominative plural",
+        "value": "mieszkania"
+      }
+    ],
+    "example": {
+      "pl": "Wynajmujemy mieszkanie na trzecim piętrze.",
+      "en": "We rent a flat on the third floor.",
+      "ru": "Мы снимаем квартиру на четвёртом этаже (на третьем по польской нумерации)."
+    },
+    "acceptedAnswers": [
+      "mieszkanie"
+    ],
+    "topic": "home",
+    "illustrationBrief": "Original scene: A cutaway of one self-contained apartment within a larger block, showing its kitchen, bedroom and entrance. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "ogród",
+      "garaż",
+      "piwnica"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 196,
+    "lemma": "pokój",
+    "partOfSpeech": "noun",
+    "sense": "room",
+    "meaning": {
+      "en": "room",
+      "ru": "комната"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "masculine inanimate"
+      },
+      {
+        "label": "genitive singular",
+        "value": "pokoju"
+      },
+      {
+        "label": "nominative plural",
+        "value": "pokoje"
+      }
+    ],
+    "example": {
+      "pl": "Ten pokój ma dwa duże okna.",
+      "en": "This room has two large windows.",
+      "ru": "В этой комнате два больших окна."
+    },
+    "acceptedAnswers": [
+      "pokój"
+    ],
+    "topic": "home",
+    "illustrationBrief": "Original scene: A single enclosed furnished room with two large windows and one interior doorway. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "ogród",
+      "balkon",
+      "dach"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "Here: a room in a building. The same spelling also means peace.",
+      "ru": "Здесь: комната в здании. То же слово также означает «мир»."
+    }
+  },
+  {
+    "selectionNumber": 197,
+    "lemma": "kuchnia",
+    "partOfSpeech": "noun",
+    "sense": "kitchen-room",
+    "meaning": {
+      "en": "kitchen",
+      "ru": "кухня"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "feminine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "kuchni"
+      },
+      {
+        "label": "nominative plural",
+        "value": "kuchnie"
+      }
+    ],
+    "example": {
+      "pl": "W kuchni pachnie świeżą zupą.",
+      "en": "There is a smell of fresh soup in the kitchen.",
+      "ru": "На кухне пахнет свежим супом."
+    },
+    "acceptedAnswers": [
+      "kuchnia"
+    ],
+    "topic": "home",
+    "illustrationBrief": "Original scene: A kitchen with a steaming soup pot on the stove, sink, cupboards and a preparation counter. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "sypialnia",
+      "łazienka",
+      "balkon"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "Here: the room used for cooking, not a national cuisine.",
+      "ru": "Здесь: помещение для приготовления еды, а не национальная кухня."
+    }
+  },
+  {
+    "selectionNumber": 198,
+    "lemma": "łazienka",
+    "partOfSpeech": "noun",
+    "sense": "bathroom",
+    "meaning": {
+      "en": "bathroom",
+      "ru": "ванная комната"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "feminine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "łazienki"
+      },
+      {
+        "label": "nominative plural",
+        "value": "łazienki"
+      }
+    ],
+    "example": {
+      "pl": "W łazience jest wanna i umywalka.",
+      "en": "There is a bathtub and a washbasin in the bathroom.",
+      "ru": "В ванной комнате есть ванна и раковина."
+    },
+    "acceptedAnswers": [
+      "łazienka"
+    ],
+    "topic": "home",
+    "illustrationBrief": "Original scene: A tiled bathroom with a bathtub, washbasin, mirror and folded towels. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "kuchnia",
+      "sypialnia",
+      "garaż"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 199,
+    "lemma": "sypialnia",
+    "partOfSpeech": "noun",
+    "sense": "bedroom",
+    "meaning": {
+      "en": "bedroom",
+      "ru": "спальня"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "feminine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "sypialni"
+      },
+      {
+        "label": "nominative plural",
+        "value": "sypialnie"
+      }
+    ],
+    "example": {
+      "pl": "W sypialni stoi duże łóżko.",
+      "en": "There is a large bed in the bedroom.",
+      "ru": "В спальне стоит большая кровать."
+    },
+    "acceptedAnswers": [
+      "sypialnia"
+    ],
+    "topic": "home",
+    "illustrationBrief": "Original scene: A bedroom dominated by a neatly made double bed with bedside lamps and a wardrobe. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "kuchnia",
+      "łazienka",
+      "przedpokój"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 200,
+    "lemma": "drzwi",
+    "partOfSpeech": "noun",
+    "sense": "door",
+    "meaning": {
+      "en": "door",
+      "ru": "дверь"
+    },
+    "forms": [
+      {
+        "label": "number",
+        "value": "plural only"
+      },
+      {
+        "label": "agreement",
+        "value": "non-masculine-personal plural"
+      },
+      {
+        "label": "genitive plural",
+        "value": "drzwi"
+      },
+      {
+        "label": "nominative plural",
+        "value": "drzwi"
+      }
+    ],
+    "example": {
+      "pl": "Zamknij drzwi do pokoju.",
+      "en": "Close the door to the room.",
+      "ru": "Закрой дверь в комнату."
+    },
+    "acceptedAnswers": [
+      "drzwi"
+    ],
+    "topic": "home",
+    "illustrationBrief": "Original scene: One interior door in its frame, partly open, with a clearly visible handle and hinges. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "okno",
+      "ściana",
+      "podłoga"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "Plural-only in Polish even for one door: te drzwi są otwarte. There is no singular form.",
+      "ru": "В польском только множественное число даже для одной двери: te drzwi są otwarte. Формы единственного числа нет."
+    }
+  }
+]

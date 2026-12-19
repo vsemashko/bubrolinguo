@@ -1,0 +1,159 @@
+{
+  "reviewId": "word-media-review-01",
+  "reviewer": "independent Codex child word_media_evaluator",
+  "reviewedAtUtc": "2026-09-12T16:41:52.154155+00:00",
+  "scope": "Bounded feasibility evaluation of one independent illustration and two actual WAV files; no product files changed",
+  "threshold": 90,
+  "illustration": {
+    "path": "content/dictionary/media/illustrations/woda-v1.png",
+    "sha256": "f8fd0d85dd5b295fcc3e9ec5af92229f3bd5b1f81891f1ead98594a9c2afd285",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "bytes": 1097655,
+    "inspection": "Actual local PNG viewed using view_image",
+    "referenceImages": [],
+    "styleAnchorStatus": "PROPOSED_INDEPENDENT_ANCHOR",
+    "referenceFidelity": "NOT_APPLICABLE: no external approved reference was supplied; this is a proposed original neutral style anchor",
+    "visualVerdict": {
+      "score": 94,
+      "verdict": "pass",
+      "category_match": true,
+      "differences": [],
+      "suggestions": [
+        "Optional only: simplify overlapping reflections at the pitcher lower-right when producing future small-size assets."
+      ],
+      "reasoning": "The image clearly depicts drinking water flowing from a transparent pitcher into a drinking glass, with a restrained blue palette, plain cream background and no visible text or mascot. The score judges the requested subject and proposed independent visual direction, not fidelity to an absent reference."
+    },
+    "observations": {
+      "waterAsDrink": "PASS: clear water, transparent drinking vessels, no competing drink ingredients",
+      "sceneRelevance": "PASS: pouring into a glass is a relevant use scene for water; it does not show a person speaking or prove pronunciation",
+      "noMascotOrText": "PASS: no character, brand mark, label or text visibly present",
+      "neutralStyle": "PASS: generic clean illustrative rendering; independent legal originality cannot be proved by viewing alone",
+      "artifacts": "PASS: stylized overlapping transparent highlights are visible but no malformed duplicate object or severe rendering artifact obscures the subject",
+      "readableAt160px": "PASS: actual 160x160 preview viewed using view_image; pitcher, pouring stream, glass and blue water remain distinct despite fine reflection detail becoming faint."
+    },
+    "negativeControl": {
+      "claim": "This image illustrates pies (dog)",
+      "score": 0,
+      "verdict": "fail",
+      "category_match": false,
+      "differences": [
+        "No dog or canine feature is present; the visible subject is water and drinking vessels."
+      ],
+      "suggestions": [
+        "Reject the mismatched dog association; use this asset only for a reviewed water-related meaning."
+      ],
+      "reasoning": "A water image must not pass a dog meaning merely because the file is readable or visually polished."
+    },
+    "thumbnailEvidence": {
+      "path": "content/dictionary/evidence/piper-trial/woda-160.png",
+      "sha256": "80e30bdd0f2f9d8e0f6ee0dfcd69cd10ec63e5d32413c120da2e57bca194fd83",
+      "dimensions": [
+        160,
+        160
+      ],
+      "inspection": "Actual local thumbnail viewed directly; no edit by evaluator"
+    }
+  },
+  "audio": {
+    "listeningStatus": "BLOCKED",
+    "listeningReason": "No tool used delivered heard audio to this evaluator. File names, waveforms, model metadata and valid decoding cannot establish Polish pronunciation or listening quality.",
+    "browserIphonePlayback": "BLOCKED: not exercised",
+    "checks": [
+      "Python wave decoded all frames",
+      "ffprobe independently identified PCM signed 16-bit little-endian mono, 22050 Hz"
+    ],
+    "files": [
+      {
+        "path": "content/dictionary/media/audio/woda-piper-trial.wav",
+        "sha256": "d3c898a5a77f19dbdd63037cb8a6c4294bee4e926b5797ee86c79759023b62fe",
+        "bytes": 22572,
+        "frames": 11264,
+        "durationSeconds": 0.5108390022675737,
+        "channels": 1,
+        "sampleRate": 22050,
+        "bitsPerSample": 16,
+        "decoding": "PASS",
+        "peakAbsPcm": 32767,
+        "rmsPcm": 4570.186566582767,
+        "fullScaleSamples": 1
+      },
+      {
+        "path": "content/dictionary/media/audio/woda.wav",
+        "sha256": "ef7133246bc79b3b58e82a2566d9ce5f06a39f9f106cbdb5271f7c4294c6347f",
+        "bytes": 27844,
+        "frames": 13883,
+        "durationSeconds": 0.6296145124716553,
+        "channels": 1,
+        "sampleRate": 22050,
+        "bitsPerSample": 16,
+        "decoding": "PASS",
+        "peakAbsPcm": 32768,
+        "rmsPcm": 4678.0003589901635,
+        "fullScaleSamples": 3
+      }
+    ],
+    "amplitudeCaveat": "A few full-scale samples were counted; this is a listening check item, not proof of audible clipping or a reason to normalize blindly."
+  },
+  "freeOfflineAuthoring": {
+    "status": "PASS_BOUNDED_LOCAL_TRIAL",
+    "evidencePath": "content/dictionary/evidence/piper-trial/trial-evidence.json",
+    "evidenceSha256": "49074fe075018aeb5dca8e8a5283ac5581a5c0e3a69e27b19608353a5f526d71",
+    "piperVersion": "1.8.0",
+    "command": "python -m piper -m /private/tmp/bubrolinguo-piper-models/pl_PL-gosia-medium.onnx -f content/dictionary/media/audio/woda-piper-trial.wav -- woda",
+    "exitCode": 0,
+    "modelSha256": "38f66464240ed74f186e6b7dc13c6e3b22e023426299f25c2b3cc9dfa9373fbc",
+    "configSha256": "1aefb31a9d53ffe44a8163ff73ec833acb7a6253848f6bb0403d8a66f9c7510d",
+    "wavSha256": "d3c898a5a77f19dbdd63037cb8a6c4294bee4e926b5797ee86c79759023b62fe",
+    "cost": "existing local hardware, no cloud synthesis or paid API",
+    "networkDuringSynthesis": "sandbox restricted; model/config present locally",
+    "assessment": "Parent-recorded command uses a local model in an isolated environment and exits zero; its output hash matches the actual independently decoded trial WAV. This establishes free local synthesis/export feasibility for this trial, without a paid API.",
+    "limit": "Evaluator did not rerun synthesis or independently instrument network traffic; the recorded sandbox was restricted, not an independently verified air-gap. This technical pass does not approve pronunciation or generated-output distribution rights."
+  },
+  "rights": {
+    "status": "UNRESOLVED_OUTPUT_RIGHTS",
+    "primaryPagesChecked": 3,
+    "sources": [
+      {
+        "title": "Gosia medium voice model card",
+        "url": "https://huggingface.co/rhasspy/piper-voices/blob/main/pl/pl_PL/gosia/medium/MODEL_CARD",
+        "observed": "Dataset license is stated as CC0; training is fine-tuned from US English lessac medium."
+      },
+      {
+        "title": "Lessac medium voice model card",
+        "url": "https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_US/lessac/medium/MODEL_CARD",
+        "observed": "Dataset license is linked to the Lessac Blizzard 2013 license page; the card itself does not enumerate its terms. Training is from scratch.",
+        "unresolvedLicenseUrl": "https://www.cstr.ed.ac.uk/projects/blizzard/2013/lessac_blizzard2013/license.html"
+      },
+      {
+        "title": "Current Piper engine repository",
+        "url": "https://github.com/OHF-Voice/piper1-gpl",
+        "observed": "Repository identifies GPL-3.0 and describes a local neural text-to-speech engine."
+      },
+      {
+        "title": "Lessac Blizzard 2013 dataset research license",
+        "url": "https://www.cstr.ed.ac.uk/projects/blizzard/2013/lessac_blizzard2013/license.html",
+        "localEvidence": "/tmp/dictionary-lessac-license.html",
+        "retrieval": "Fetched by parent; evaluator read relevant clauses in local HTML",
+        "observed": "Clauses defining research purposes and granting use restrict the original dataset materials to research and exclude commercial use.",
+        "limit": "The inspected text does not clearly settle rights to distribute new output from a Polish model fine-tuned from Lessac; no permission or prohibition for that specific output is asserted."
+      }
+    ],
+    "assessment": "Engine software licensing, per-voice dataset/model lineage and generated-output distribution rights are separate. Gosia states a CC0 dataset and Lessac ancestry; the linked Lessac original-materials license is research-limited. These sources do not clearly settle distribution rights for newly generated Gosia output. The engine license or repository-wide model label alone cannot resolve that question. This is a bounded evidence finding, not a legal determination.",
+    "recordingAlternative": "Existing woda.wav manifest records Frizabela, Commons original source revision and chosen CC-BY-2.5 license. That attribution must remain with the recording; the external source was not independently reopened in this three-page evaluation.",
+    "additionalPrimarySourceProvidedByParent": 1
+  },
+  "concreteNextActions": [
+    "Keep the image as a proposed independent neutral anchor; mascot approval is not a dependency.",
+    "Resolve the linked Lessac lineage terms for the intended generated-audio distribution use before marking its rights PASS.",
+    "Have a Polish-capable listener check both actual clips for the target word, stress, truncation and audible distortion.",
+    "Replace stale README assertions that no illustration exists and mascot selection is required; preserve attribution for the public recording."
+  ],
+  "limits": [
+    "No Ollama calls, subagents, installs or product edits.",
+    "No claims of listened pronunciation, audio semantic acceptance, browser/iPhone playback, or external-reference fidelity.",
+    "Visual semantic PASS applies to woda only; it does not make all media or all dictionary entries accepted."
+  ]
+}

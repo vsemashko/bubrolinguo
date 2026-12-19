@@ -1,0 +1,19 @@
+{
+  "lemma": "ser",
+  "selectionNumber": 228,
+  "prompt": "Original scene: A wedge of firm yellow cheese with two thin slices beside it on a board. No mascot, readable text, labels, or logos.",
+  "promptStatus": "intended job prompt; exact original call association not asserted",
+  "associationMethod": "Original-to-owned exact SHA256; word association reconstructed from independent actual-image audit05 and direct parent soup inspection; awaiting corrected association retest",
+  "priorFaultyManifest": "evidence/art-batch-ef-generation.json",
+  "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096d0-cefa-7572-8c79-0e0fc94fe417/exec-be5ea4e6-fa84-4b2a-9ff4-1be6745bd594.png",
+  "ownedPath": "content/dictionary/media/illustrations/batch-ef-corrected/ser.png",
+  "SHA256": "9514f23049f82db13386c56bd253fa0c126c33997ba1672e680434a2490b0613",
+  "bytes": 1540684,
+  "dimensions": {
+    "width": 1254,
+    "height": 1254
+  },
+  "thumbnailPath": "content/dictionary/media/illustrations/batch-ef-corrected/ser-160.png",
+  "sourceCopyHashMatch": true,
+  "qualityStatus": "PENDING_INDEPENDENT_REVIEW"
+}

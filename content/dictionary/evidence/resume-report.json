@@ -1,0 +1,55 @@
+{
+  "recordedAt": "2026-09-12T17:18:31.307216+00:00",
+  "worktree": "/Users/vsemashko/.codex/worktrees/743f/bubrolinguo",
+  "baseRevision": "b28a9f701d8960e7d4ee6f08ff8fe4400904870b",
+  "branch": "detached HEAD",
+  "contentToolsFingerprint": "23f6c78851274c556cfda6c47554f522339d76995f74d38a3c2f53e0096bc5ba",
+  "fingerprintMethod": "sorted relativepath+NUL+bytes+NUL, excludes evidence/** and *handoff.md",
+  "editorialVersion": "editorial-500-0.3.1",
+  "sampleVersion": "sample-0.2.0",
+  "mascotDependency": "REMOVED_BY_USER",
+  "piperInstallation": "APPROVED_AND_COMPLETE_ISOLATED",
+  "counts": {
+    "textualDrafts": 500,
+    "packProposals": 20,
+    "memberships": 1084,
+    "independentFullEntryReviews": 300,
+    "currentUnchangedLanguagePass": 259,
+    "repairedAwaitingRetest": 41,
+    "notIndependentlyReviewed": 200,
+    "successfulTrialAudioFiles": 24,
+    "originalImages": 2,
+    "independentlyPassedImages": 1,
+    "humanSample": 50,
+    "substantiveFlaggedEntries": 57,
+    "acceptedCompleteEntries": 0
+  },
+  "checks": {
+    "sourceStructure500": "PASS",
+    "sampleMediaTests": "PASS20",
+    "sourcePackQueueTests": "PASS7",
+    "syntaxCompile": "PASS",
+    "piper24FormatSignalChecks": "PASS",
+    "desktopSafariWodaPlayback": "PASS",
+    "polishPronunciation": "PENDING_LISTENING",
+    "iPhonePlayback": "UNTESTED",
+    "appImport": "PENDING_CANONICAL_CONTRACT",
+    "fullRelease": "BLOCKED_INCOMPLETE_MEDIA_AND_REVIEW",
+    "piperRuntimeIsolation": "PASS: one-word local rerun; no session marker retained at repository root"
+  },
+  "usage": {
+    "codexUsedPercent": 29,
+    "ollamaCurrent": "UNKNOWN_MAC_LOCKED",
+    "ollamaLastObservedPercent": 5.45,
+    "newCloudDelegation": "PAUSED_PENDING_REFRESH",
+    "purchases": 0,
+    "paidApiCalls": 0,
+    "ollamaInferenceRequests": 0
+  },
+  "next": [
+    "Unlock Mac to refresh usage; then evaluate1–200 and retest changed41 entries",
+    "Independently review dom and new PNG/source tooling",
+    "Resolve word-voice listening/output-rights adoption and measured bulk image entitlement",
+    "Complete media for all500, canonical app adapter and human adjudication; no mascot wait"
+  ]
+}

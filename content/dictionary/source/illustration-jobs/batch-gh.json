@@ -1,0 +1,105 @@
+{
+  "styleVersion": "dictionary-neutral-illustration-0.1",
+  "jobs": [
+    {
+      "selectionNumber": 284,
+      "lemma": "szkoła",
+      "sense": "school",
+      "meaning": {
+        "en": "school",
+        "ru": "школа"
+      },
+      "illustrationBrief": "Original scene: A school entrance at morning arrival with children carrying backpacks and a teacher greeting them. No mascot, readable text, labels, or logos."
+    },
+    {
+      "selectionNumber": 276,
+      "lemma": "sklep",
+      "sense": "shop",
+      "meaning": {
+        "en": "shop; store",
+        "ru": "магазин"
+      },
+      "illustrationBrief": "Original scene: A small grocery shop interior with shelves of unlabelled products, a checkout and a customer carrying a basket. No mascot, readable text, labels, or logos."
+    },
+    {
+      "selectionNumber": 358,
+      "lemma": "szpital",
+      "sense": "hospital",
+      "meaning": {
+        "en": "hospital",
+        "ru": "больница"
+      },
+      "illustrationBrief": "A hospital ward with two beds, plain medical monitors and a nurse beside a patient. Original scene; no text, numerals, logos or mascots."
+    },
+    {
+      "selectionNumber": 266,
+      "lemma": "pociąg",
+      "sense": "train",
+      "meaning": {
+        "en": "train",
+        "ru": "поезд"
+      },
+      "illustrationBrief": "Original scene: A passenger train with a locomotive and several carriages waiting beside a railway platform. No mascot, readable text, labels, or logos."
+    },
+    {
+      "selectionNumber": 264,
+      "lemma": "autobus",
+      "sense": "bus",
+      "meaning": {
+        "en": "bus",
+        "ru": "автобус"
+      },
+      "illustrationBrief": "Original scene: A large city bus with several rows of windows and rubber tires stopping beside a pavement. No mascot, readable text, labels, or logos."
+    },
+    {
+      "selectionNumber": 267,
+      "lemma": "samolot",
+      "sense": "airplane",
+      "meaning": {
+        "en": "plane; airplane",
+        "ru": "самолёт"
+      },
+      "illustrationBrief": "Original scene: A passenger airplane with broad wings and two engines flying above a distant city in clear daylight. No mascot, readable text, labels, or logos."
+    },
+    {
+      "selectionNumber": 282,
+      "lemma": "plecak",
+      "sense": "backpack",
+      "meaning": {
+        "en": "backpack; rucksack",
+        "ru": "рюкзак"
+      },
+      "illustrationBrief": "Original scene: A sturdy fabric backpack seen from behind and slightly to one side, with two shoulder straps and a zipped pocket. No mascot, readable text, labels, or logos."
+    },
+    {
+      "selectionNumber": 366,
+      "lemma": "but",
+      "sense": "shoe",
+      "meaning": {
+        "en": "shoe",
+        "ru": "ботинок; туфля"
+      },
+      "illustrationBrief": "A single brown lace-up shoe viewed from the side with sole and laces visible. Original scene; no text, numerals, logos or mascots."
+    },
+    {
+      "selectionNumber": 363,
+      "lemma": "koszula",
+      "sense": "shirt",
+      "meaning": {
+        "en": "shirt",
+        "ru": "рубашка"
+      },
+      "illustrationBrief": "A white long-sleeved button-up shirt with collar hanging on a wooden hanger. Original scene; no text, numerals, logos or mascots."
+    },
+    {
+      "selectionNumber": 364,
+      "lemma": "spodnie",
+      "sense": "trousers",
+      "meaning": {
+        "en": "trousers; pants",
+        "ru": "брюки"
+      },
+      "illustrationBrief": "Full-length navy trousers hanging straight from a clip hanger. Original scene; no text, numerals, logos or mascots."
+    }
+  ]
+}

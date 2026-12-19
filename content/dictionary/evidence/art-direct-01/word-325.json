@@ -1,0 +1,23 @@
+{
+  "selectionNumber": 325,
+  "lemma": "morze",
+  "sense": "sea",
+  "meaning": {
+    "en": "sea",
+    "ru": "море"
+  },
+  "illustrationBrief": "Wide sea waves rolling onto sand with an open horizon in the distance. Original scene; no text, numerals, logos or mascots.",
+  "prompt": "Create ONE NEW original square Polish vocabulary illustration. Target word: morze. Exact sense: sea. Scene: Wide sea waves rolling onto sand with an open horizon in the distance. Original scene; no text, numerals, logos or mascots. Style: restrained warm educational editorial illustration, softly shaded clean shapes, generous warm off-white margin and clear160px silhouette. No text, letters, numerals, labels, logos or mascot characters. Depict only this target scene, never objects from previous images. No collage or comparison unless the stated meaning needs it.",
+  "captureMethod": "explicit result path immediately following generation",
+  "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a09653-de3d-7fa0-b4be-9fa912340f75/exec-699ce496-f041-486e-badf-b931f7d0b3bb.png",
+  "ownedPath": "content/dictionary/media/illustrations/direct-01/word-325.png",
+  "SHA256": "18208a89421ab3498c4226c40b16b5bd56c179be84ec782159b757867c9b37a5",
+  "bytes": 2069409,
+  "dimensions": {
+    "width": 1254,
+    "height": 1254
+  },
+  "thumbnailPath": "content/dictionary/media/illustrations/direct-01/word-325-160.png",
+  "sourceCopyHashMatch": true,
+  "qualityStatus": "PENDING_INDEPENDENT_REVIEW"
+}

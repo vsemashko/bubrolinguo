@@ -1,0 +1,259 @@
+{
+  "contentVersion": "sample-0.1.1",
+  "candidateSha256": "3707c8e12404ae6be0a3ebaafa83b6540e46b8875996f37525285bb4fcdcdc5d",
+  "humanStatus": "BLOCKED",
+  "independentLanguageEvidence": "evidence/language-review-02.json",
+  "note": "Authoring flags preserved, not silently waived after model review. Human adjudication remains required. Full 50-of-500 enriched queue cannot exist until 500 enriched candidates exist.",
+  "allFlagged": [
+    {
+      "meaningId": "pl-dom-noun-house",
+      "lemma": "dom",
+      "flags": [
+        "language-review-pending",
+        "audio-missing",
+        "illustration-missing",
+        "human-review-pending"
+      ]
+    },
+    {
+      "meaningId": "pl-woda-noun-water",
+      "lemma": "woda",
+      "flags": [
+        "language-review-pending",
+        "illustration-missing",
+        "human-review-pending",
+        "audio-listening-review-pending"
+      ]
+    },
+    {
+      "meaningId": "pl-kot-noun-cat",
+      "lemma": "kot",
+      "flags": [
+        "language-review-pending",
+        "audio-missing",
+        "illustration-missing",
+        "human-review-pending"
+      ]
+    },
+    {
+      "meaningId": "pl-pies-noun-dog",
+      "lemma": "pies",
+      "flags": [
+        "language-review-pending",
+        "audio-missing",
+        "illustration-missing",
+        "human-review-pending"
+      ]
+    },
+    {
+      "meaningId": "pl-dziecko-noun-child",
+      "lemma": "dziecko",
+      "flags": [
+        "language-review-pending",
+        "audio-missing",
+        "illustration-missing",
+        "human-review-pending"
+      ]
+    },
+    {
+      "meaningId": "pl-czlowiek-noun-person",
+      "lemma": "człowiek",
+      "flags": [
+        "language-review-pending",
+        "audio-missing",
+        "illustration-missing",
+        "human-review-pending",
+        "sense-or-visual-ambiguity-review"
+      ]
+    },
+    {
+      "meaningId": "pl-dzien-noun-day",
+      "lemma": "dzień",
+      "flags": [
+        "language-review-pending",
+        "audio-missing",
+        "illustration-missing",
+        "human-review-pending"
+      ]
+    },
+    {
+      "meaningId": "pl-reka-noun-hand-arm",
+      "lemma": "ręka",
+      "flags": [
+        "language-review-pending",
+        "audio-missing",
+        "illustration-missing",
+        "human-review-pending",
+        "sense-or-visual-ambiguity-review"
+      ]
+    },
+    {
+      "meaningId": "pl-isc-verb-go-on-foot",
+      "lemma": "iść",
+      "flags": [
+        "language-review-pending",
+        "audio-missing",
+        "illustration-missing",
+        "human-review-pending"
+      ]
+    },
+    {
+      "meaningId": "pl-pic-verb-drink",
+      "lemma": "pić",
+      "flags": [
+        "language-review-pending",
+        "audio-missing",
+        "illustration-missing",
+        "human-review-pending"
+      ]
+    },
+    {
+      "meaningId": "pl-miec-verb-have",
+      "lemma": "mieć",
+      "flags": [
+        "language-review-pending",
+        "audio-missing",
+        "illustration-missing",
+        "human-review-pending"
+      ]
+    },
+    {
+      "meaningId": "pl-byc-verb-be-location",
+      "lemma": "być",
+      "flags": [
+        "language-review-pending",
+        "audio-missing",
+        "illustration-missing",
+        "human-review-pending"
+      ]
+    },
+    {
+      "meaningId": "pl-uczyc-sie-verb-learn",
+      "lemma": "uczyć się",
+      "flags": [
+        "language-review-pending",
+        "audio-missing",
+        "illustration-missing",
+        "human-review-pending",
+        "reflexive-frequency-not-separated"
+      ]
+    },
+    {
+      "meaningId": "pl-dobry-adjective-good-quality",
+      "lemma": "dobry",
+      "flags": [
+        "language-review-pending",
+        "audio-missing",
+        "illustration-missing",
+        "human-review-pending"
+      ]
+    },
+    {
+      "meaningId": "pl-maly-adjective-small",
+      "lemma": "mały",
+      "flags": [
+        "language-review-pending",
+        "audio-missing",
+        "illustration-missing",
+        "human-review-pending"
+      ]
+    },
+    {
+      "meaningId": "pl-dobrze-adverb-well",
+      "lemma": "dobrze",
+      "flags": [
+        "language-review-pending",
+        "audio-missing",
+        "illustration-missing",
+        "human-review-pending",
+        "sense-or-visual-ambiguity-review"
+      ]
+    },
+    {
+      "meaningId": "pl-dzisiaj-adverb-today",
+      "lemma": "dzisiaj",
+      "flags": [
+        "language-review-pending",
+        "audio-missing",
+        "illustration-missing",
+        "human-review-pending",
+        "sense-or-visual-ambiguity-review"
+      ]
+    },
+    {
+      "meaningId": "pl-ja-pronoun-i",
+      "lemma": "ja",
+      "flags": [
+        "language-review-pending",
+        "audio-missing",
+        "illustration-missing",
+        "human-review-pending",
+        "sense-or-visual-ambiguity-review"
+      ]
+    },
+    {
+      "meaningId": "pl-jeden-numeral-one",
+      "lemma": "jeden",
+      "flags": [
+        "language-review-pending",
+        "audio-missing",
+        "illustration-missing",
+        "human-review-pending"
+      ]
+    },
+    {
+      "meaningId": "pl-pod-preposition-under-static",
+      "lemma": "pod",
+      "flags": [
+        "language-review-pending",
+        "audio-missing",
+        "illustration-missing",
+        "human-review-pending",
+        "sense-or-visual-ambiguity-review"
+      ]
+    },
+    {
+      "meaningId": "pl-i-conjunction-and",
+      "lemma": "i",
+      "flags": [
+        "language-review-pending",
+        "audio-missing",
+        "illustration-missing",
+        "human-review-pending",
+        "sense-or-visual-ambiguity-review"
+      ]
+    },
+    {
+      "meaningId": "pl-nie-particle-not",
+      "lemma": "nie",
+      "flags": [
+        "language-review-pending",
+        "audio-missing",
+        "illustration-missing",
+        "human-review-pending",
+        "sense-or-visual-ambiguity-review"
+      ]
+    },
+    {
+      "meaningId": "pl-czesc-interjection-hello-informal",
+      "lemma": "cześć",
+      "flags": [
+        "language-review-pending",
+        "audio-missing",
+        "illustration-missing",
+        "human-review-pending",
+        "sense-or-visual-ambiguity-review"
+      ]
+    },
+    {
+      "meaningId": "pl-praca-noun-work-activity",
+      "lemma": "praca",
+      "flags": [
+        "language-review-pending",
+        "audio-missing",
+        "illustration-missing",
+        "human-review-pending"
+      ]
+    }
+  ]
+}

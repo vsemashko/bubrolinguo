@@ -1,0 +1,4536 @@
+{
+  "status": "DRAFT_AUTHORING_ASSIGNMENT_NOT_APP_IMPORT",
+  "selectionVersion": "lexical-selection-0.3",
+  "entries": [
+    {
+      "lemma": "ja",
+      "partOfSpeech": "pronoun",
+      "topic": "people",
+      "selectionNumber": 1,
+      "sourceLemma": "ja",
+      "frequencyRows": [
+        {
+          "sourceRank": 20,
+          "sourcePos": "ppron12",
+          "frequency": 358212
+        },
+        {
+          "sourceRank": 4808,
+          "sourcePos": "subst",
+          "frequency": 1810
+        },
+        {
+          "sourceRank": 45900,
+          "sourcePos": "xxx",
+          "frequency": 69
+        },
+        {
+          "sourceRank": 54281,
+          "sourcePos": "brev",
+          "frequency": 51
+        },
+        {
+          "sourceRank": 54915,
+          "sourcePos": "fin",
+          "frequency": 50
+        },
+        {
+          "sourceRank": 111529,
+          "sourcePos": "adv",
+          "frequency": 12
+        },
+        {
+          "sourceRank": 119875,
+          "sourcePos": "prep",
+          "frequency": 11
+        },
+        {
+          "sourceRank": 127685,
+          "sourcePos": "siebie",
+          "frequency": 9
+        },
+        {
+          "sourceRank": 149484,
+          "sourcePos": "adj",
+          "frequency": 7
+        },
+        {
+          "sourceRank": 156887,
+          "sourcePos": "aglt",
+          "frequency": 6
+        },
+        {
+          "sourceRank": 179013,
+          "sourcePos": "ppron3",
+          "frequency": 5
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "ty",
+      "partOfSpeech": "pronoun",
+      "topic": "people",
+      "selectionNumber": 2,
+      "sourceLemma": "ty",
+      "frequencyRows": [
+        {
+          "sourceRank": 71,
+          "sourcePos": "ppron12",
+          "frequency": 105069
+        },
+        {
+          "sourceRank": 8027,
+          "sourcePos": "subst",
+          "frequency": 936
+        },
+        {
+          "sourceRank": 50217,
+          "sourcePos": "frag",
+          "frequency": 58
+        },
+        {
+          "sourceRank": 88738,
+          "sourcePos": "xxx",
+          "frequency": 20
+        },
+        {
+          "sourceRank": 106389,
+          "sourcePos": "adj",
+          "frequency": 14
+        },
+        {
+          "sourceRank": 128304,
+          "sourcePos": "part",
+          "frequency": 9
+        },
+        {
+          "sourceRank": 145021,
+          "sourcePos": "siebie",
+          "frequency": 7
+        },
+        {
+          "sourceRank": 184851,
+          "sourcePos": "fin",
+          "frequency": 5
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "on",
+      "partOfSpeech": "pronoun",
+      "topic": "people",
+      "selectionNumber": 3,
+      "sourceLemma": "on",
+      "frequencyRows": [
+        {
+          "sourceRank": 6,
+          "sourcePos": "ppron3",
+          "frequency": 1389621
+        },
+        {
+          "sourceRank": 4894,
+          "sourcePos": "subst",
+          "frequency": 1779
+        },
+        {
+          "sourceRank": 10361,
+          "sourcePos": "xxx",
+          "frequency": 667
+        },
+        {
+          "sourceRank": 15125,
+          "sourcePos": "adj",
+          "frequency": 397
+        },
+        {
+          "sourceRank": 30019,
+          "sourcePos": "xxs",
+          "frequency": 141
+        },
+        {
+          "sourceRank": 65441,
+          "sourcePos": "ppron12",
+          "frequency": 36
+        },
+        {
+          "sourceRank": 79617,
+          "sourcePos": "prep",
+          "frequency": 24
+        },
+        {
+          "sourceRank": 86673,
+          "sourcePos": "adv",
+          "frequency": 21
+        },
+        {
+          "sourceRank": 116707,
+          "sourcePos": "part",
+          "frequency": 11
+        },
+        {
+          "sourceRank": 126976,
+          "sourcePos": "brev",
+          "frequency": 10
+        },
+        {
+          "sourceRank": 140849,
+          "sourcePos": "frag",
+          "frequency": 8
+        },
+        {
+          "sourceRank": 147402,
+          "sourcePos": "interj",
+          "frequency": 7
+        },
+        {
+          "sourceRank": 177101,
+          "sourcePos": "fin",
+          "frequency": 5
+        },
+        {
+          "sourceRank": 179558,
+          "sourcePos": "aglt",
+          "frequency": 5
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "my",
+      "partOfSpeech": "pronoun",
+      "topic": "people",
+      "selectionNumber": 4,
+      "sourceLemma": "my",
+      "frequencyRows": [
+        {
+          "sourceRank": 48,
+          "sourcePos": "ppron12",
+          "frequency": 146368
+        },
+        {
+          "sourceRank": 16569,
+          "sourcePos": "xxx",
+          "frequency": 350
+        },
+        {
+          "sourceRank": 26505,
+          "sourcePos": "subst",
+          "frequency": 171
+        },
+        {
+          "sourceRank": 93635,
+          "sourcePos": "adj",
+          "frequency": 18
+        },
+        {
+          "sourceRank": 123158,
+          "sourcePos": "fin",
+          "frequency": 10
+        },
+        {
+          "sourceRank": 137582,
+          "sourcePos": "prep",
+          "frequency": 8
+        },
+        {
+          "sourceRank": 140714,
+          "sourcePos": "adv",
+          "frequency": 8
+        },
+        {
+          "sourceRank": 174734,
+          "sourcePos": "xxs",
+          "frequency": 5
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "wy",
+      "partOfSpeech": "pronoun",
+      "topic": "people",
+      "selectionNumber": 5,
+      "sourceLemma": "wy",
+      "frequencyRows": [
+        {
+          "sourceRank": 395,
+          "sourcePos": "ppron12",
+          "frequency": 20582
+        },
+        {
+          "sourceRank": 56972,
+          "sourcePos": "adj",
+          "frequency": 46
+        },
+        {
+          "sourceRank": 66250,
+          "sourcePos": "subst",
+          "frequency": 35
+        },
+        {
+          "sourceRank": 95546,
+          "sourcePos": "xxx",
+          "frequency": 17
+        },
+        {
+          "sourceRank": 133656,
+          "sourcePos": "fin",
+          "frequency": 9
+        },
+        {
+          "sourceRank": 142620,
+          "sourcePos": "inf",
+          "frequency": 8
+        },
+        {
+          "sourceRank": 183836,
+          "sourcePos": "part",
+          "frequency": 5
+        },
+        {
+          "sourceRank": 183917,
+          "sourcePos": "interj",
+          "frequency": 5
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "kto",
+      "partOfSpeech": "pronoun",
+      "topic": "people",
+      "selectionNumber": 6,
+      "sourceLemma": "kto",
+      "frequencyRows": [
+        {
+          "sourceRank": 132,
+          "sourcePos": "subst",
+          "frequency": 58729
+        },
+        {
+          "sourceRank": 101166,
+          "sourcePos": "adj",
+          "frequency": 15
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "co",
+      "partOfSpeech": "pronoun",
+      "topic": "people",
+      "selectionNumber": 7,
+      "sourceLemma": "co",
+      "frequencyRows": [
+        {
+          "sourceRank": 24,
+          "sourcePos": "subst",
+          "frequency": 319068
+        },
+        {
+          "sourceRank": 271,
+          "sourcePos": "prep",
+          "frequency": 28403
+        },
+        {
+          "sourceRank": 299,
+          "sourcePos": "comp",
+          "frequency": 25976
+        },
+        {
+          "sourceRank": 475,
+          "sourcePos": "part",
+          "frequency": 18006
+        },
+        {
+          "sourceRank": 7776,
+          "sourcePos": "conj",
+          "frequency": 977
+        },
+        {
+          "sourceRank": 37923,
+          "sourcePos": "adj",
+          "frequency": 96
+        },
+        {
+          "sourceRank": 46446,
+          "sourcePos": "adv",
+          "frequency": 67
+        },
+        {
+          "sourceRank": 78299,
+          "sourcePos": "interj",
+          "frequency": 25
+        },
+        {
+          "sourceRank": 85008,
+          "sourcePos": "pred",
+          "frequency": 21
+        },
+        {
+          "sourceRank": 182839,
+          "sourcePos": "xxx",
+          "frequency": 5
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "ktoś",
+      "partOfSpeech": "pronoun",
+      "topic": "people",
+      "selectionNumber": 8,
+      "sourceLemma": "ktoś",
+      "frequencyRows": [
+        {
+          "sourceRank": 141,
+          "sourcePos": "subst",
+          "frequency": 55549
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "coś",
+      "partOfSpeech": "pronoun",
+      "topic": "people",
+      "selectionNumber": 9,
+      "sourceLemma": "coś",
+      "frequencyRows": [
+        {
+          "sourceRank": 87,
+          "sourcePos": "subst",
+          "frequency": 90882
+        },
+        {
+          "sourceRank": 17965,
+          "sourcePos": "part",
+          "frequency": 310
+        },
+        {
+          "sourceRank": 98521,
+          "sourcePos": "comp",
+          "frequency": 16
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "nikt",
+      "partOfSpeech": "pronoun",
+      "topic": "people",
+      "selectionNumber": 10,
+      "sourceLemma": "nikt",
+      "frequencyRows": [
+        {
+          "sourceRank": 177,
+          "sourcePos": "subst",
+          "frequency": 44752
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "nic",
+      "partOfSpeech": "pronoun",
+      "topic": "people",
+      "selectionNumber": 11,
+      "sourceLemma": "nic",
+      "frequencyRows": [
+        {
+          "sourceRank": 101,
+          "sourcePos": "subst",
+          "frequency": 81472
+        },
+        {
+          "sourceRank": 53428,
+          "sourcePos": "part",
+          "frequency": 52
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "każdy",
+      "partOfSpeech": "pronoun",
+      "topic": "people",
+      "selectionNumber": 12,
+      "sourceLemma": "każdy",
+      "frequencyRows": [
+        {
+          "sourceRank": 79,
+          "sourcePos": "adj",
+          "frequency": 93926
+        },
+        {
+          "sourceRank": 68945,
+          "sourcePos": "subst",
+          "frequency": 32
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "ten",
+      "partOfSpeech": "pronoun",
+      "topic": "people",
+      "selectionNumber": 13,
+      "sourceLemma": "ten",
+      "frequencyRows": [
+        {
+          "sourceRank": 12,
+          "sourcePos": "adj",
+          "frequency": 724343
+        },
+        {
+          "sourceRank": 46769,
+          "sourcePos": "subst",
+          "frequency": 66
+        },
+        {
+          "sourceRank": 61933,
+          "sourcePos": "interj",
+          "frequency": 39
+        },
+        {
+          "sourceRank": 78317,
+          "sourcePos": "part",
+          "frequency": 25
+        },
+        {
+          "sourceRank": 95794,
+          "sourcePos": "xxx",
+          "frequency": 17
+        },
+        {
+          "sourceRank": 146389,
+          "sourcePos": "xxs",
+          "frequency": 7
+        },
+        {
+          "sourceRank": 149636,
+          "sourcePos": "comp",
+          "frequency": 7
+        },
+        {
+          "sourceRank": 153894,
+          "sourcePos": "brev",
+          "frequency": 6
+        },
+        {
+          "sourceRank": 183470,
+          "sourcePos": "adv",
+          "frequency": 5
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "tamten",
+      "partOfSpeech": "pronoun",
+      "topic": "people",
+      "selectionNumber": 14,
+      "sourceLemma": "tamten",
+      "frequencyRows": [
+        {
+          "sourceRank": 453,
+          "sourcePos": "adj",
+          "frequency": 18765
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "taki",
+      "partOfSpeech": "pronoun",
+      "topic": "people",
+      "selectionNumber": 15,
+      "sourceLemma": "taki",
+      "frequencyRows": [
+        {
+          "sourceRank": 35,
+          "sourcePos": "adj",
+          "frequency": 201612
+        },
+        {
+          "sourceRank": 81710,
+          "sourcePos": "adv",
+          "frequency": 23
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "mój",
+      "partOfSpeech": "pronoun",
+      "topic": "people",
+      "selectionNumber": 16,
+      "sourceLemma": "mój",
+      "frequencyRows": [
+        {
+          "sourceRank": 50,
+          "sourcePos": "adj",
+          "frequency": 130867
+        },
+        {
+          "sourceRank": 180938,
+          "sourcePos": "subst",
+          "frequency": 5
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "twój",
+      "partOfSpeech": "pronoun",
+      "topic": "people",
+      "selectionNumber": 17,
+      "sourceLemma": "twój",
+      "frequencyRows": [
+        {
+          "sourceRank": 285,
+          "sourcePos": "adj",
+          "frequency": 27279
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "nasz",
+      "partOfSpeech": "pronoun",
+      "topic": "people",
+      "selectionNumber": 18,
+      "sourceLemma": "nasz",
+      "frequencyRows": [
+        {
+          "sourceRank": 60,
+          "sourcePos": "adj",
+          "frequency": 112998
+        },
+        {
+          "sourceRank": 58200,
+          "sourcePos": "subst",
+          "frequency": 45
+        },
+        {
+          "sourceRank": 82824,
+          "sourcePos": "adjp",
+          "frequency": 22
+        },
+        {
+          "sourceRank": 145505,
+          "sourcePos": "fin",
+          "frequency": 7
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "wasz",
+      "partOfSpeech": "pronoun",
+      "topic": "people",
+      "selectionNumber": 19,
+      "sourceLemma": "wasz",
+      "frequencyRows": [
+        {
+          "sourceRank": 1322,
+          "sourcePos": "adj",
+          "frequency": 7299
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "swój",
+      "partOfSpeech": "pronoun",
+      "topic": "people",
+      "selectionNumber": 20,
+      "sourceLemma": "swój",
+      "frequencyRows": [
+        {
+          "sourceRank": 30,
+          "sourcePos": "adj",
+          "frequency": 227387
+        },
+        {
+          "sourceRank": 26406,
+          "sourcePos": "subst",
+          "frequency": 172
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "w",
+      "partOfSpeech": "preposition",
+      "topic": "relations",
+      "selectionNumber": 21,
+      "sourceLemma": "w",
+      "frequencyRows": [
+        {
+          "sourceRank": 1,
+          "sourcePos": "prep",
+          "frequency": 2629030
+        },
+        {
+          "sourceRank": 57510,
+          "sourcePos": "xxx",
+          "frequency": 46
+        },
+        {
+          "sourceRank": 58578,
+          "sourcePos": "subst",
+          "frequency": 44
+        },
+        {
+          "sourceRank": 75574,
+          "sourcePos": "interp",
+          "frequency": 27
+        },
+        {
+          "sourceRank": 87502,
+          "sourcePos": "adv",
+          "frequency": 20
+        },
+        {
+          "sourceRank": 102673,
+          "sourcePos": "adj",
+          "frequency": 15
+        },
+        {
+          "sourceRank": 103904,
+          "sourcePos": "part",
+          "frequency": 14
+        },
+        {
+          "sourceRank": 105316,
+          "sourcePos": "brev",
+          "frequency": 14
+        },
+        {
+          "sourceRank": 127745,
+          "sourcePos": "interj",
+          "frequency": 9
+        },
+        {
+          "sourceRank": 161616,
+          "sourcePos": "conj",
+          "frequency": 6
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "na",
+      "partOfSpeech": "preposition",
+      "topic": "relations",
+      "selectionNumber": 22,
+      "sourceLemma": "na",
+      "frequencyRows": [
+        {
+          "sourceRank": 5,
+          "sourcePos": "prep",
+          "frequency": 1577226
+        },
+        {
+          "sourceRank": 37477,
+          "sourcePos": "xxx",
+          "frequency": 98
+        },
+        {
+          "sourceRank": 49424,
+          "sourcePos": "sym",
+          "frequency": 60
+        },
+        {
+          "sourceRank": 51720,
+          "sourcePos": "interj",
+          "frequency": 55
+        },
+        {
+          "sourceRank": 62369,
+          "sourcePos": "part",
+          "frequency": 39
+        },
+        {
+          "sourceRank": 69934,
+          "sourcePos": "interp",
+          "frequency": 31
+        },
+        {
+          "sourceRank": 75795,
+          "sourcePos": "subst",
+          "frequency": 27
+        },
+        {
+          "sourceRank": 108668,
+          "sourcePos": "adj",
+          "frequency": 13
+        },
+        {
+          "sourceRank": 114294,
+          "sourcePos": "xxs",
+          "frequency": 12
+        },
+        {
+          "sourceRank": 141599,
+          "sourcePos": "brev",
+          "frequency": 8
+        },
+        {
+          "sourceRank": 155627,
+          "sourcePos": "fin",
+          "frequency": 6
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "z",
+      "partOfSpeech": "preposition",
+      "topic": "relations",
+      "selectionNumber": 23,
+      "sourceLemma": "z",
+      "frequencyRows": [
+        {
+          "sourceRank": 4,
+          "sourcePos": "prep",
+          "frequency": 1641565
+        },
+        {
+          "sourceRank": 3679,
+          "sourcePos": "part",
+          "frequency": 2485
+        },
+        {
+          "sourceRank": 50397,
+          "sourcePos": "subst",
+          "frequency": 58
+        },
+        {
+          "sourceRank": 82268,
+          "sourcePos": "adj",
+          "frequency": 23
+        },
+        {
+          "sourceRank": 85921,
+          "sourcePos": "xxx",
+          "frequency": 21
+        },
+        {
+          "sourceRank": 86845,
+          "sourcePos": "interp",
+          "frequency": 20
+        },
+        {
+          "sourceRank": 107133,
+          "sourcePos": "interj",
+          "frequency": 13
+        },
+        {
+          "sourceRank": 114585,
+          "sourcePos": "conj",
+          "frequency": 12
+        },
+        {
+          "sourceRank": 126309,
+          "sourcePos": "brev",
+          "frequency": 10
+        },
+        {
+          "sourceRank": 143168,
+          "sourcePos": "comp",
+          "frequency": 7
+        },
+        {
+          "sourceRank": 166823,
+          "sourcePos": "adv",
+          "frequency": 6
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "do",
+      "partOfSpeech": "preposition",
+      "topic": "relations",
+      "selectionNumber": 24,
+      "sourceLemma": "do",
+      "frequencyRows": [
+        {
+          "sourceRank": 8,
+          "sourcePos": "prep",
+          "frequency": 1006875
+        },
+        {
+          "sourceRank": 17956,
+          "sourcePos": "xxx",
+          "frequency": 310
+        },
+        {
+          "sourceRank": 48532,
+          "sourcePos": "xxs",
+          "frequency": 62
+        },
+        {
+          "sourceRank": 62262,
+          "sourcePos": "pred",
+          "frequency": 39
+        },
+        {
+          "sourceRank": 66539,
+          "sourcePos": "part",
+          "frequency": 34
+        },
+        {
+          "sourceRank": 73814,
+          "sourcePos": "subst",
+          "frequency": 28
+        },
+        {
+          "sourceRank": 86866,
+          "sourcePos": "frag",
+          "frequency": 20
+        },
+        {
+          "sourceRank": 165761,
+          "sourcePos": "adj",
+          "frequency": 6
+        },
+        {
+          "sourceRank": 177747,
+          "sourcePos": "interj",
+          "frequency": 5
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "od",
+      "partOfSpeech": "preposition",
+      "topic": "relations",
+      "selectionNumber": 25,
+      "sourceLemma": "od",
+      "frequencyRows": [
+        {
+          "sourceRank": 23,
+          "sourcePos": "prep",
+          "frequency": 322068
+        },
+        {
+          "sourceRank": 93731,
+          "sourcePos": "xxs",
+          "frequency": 18
+        },
+        {
+          "sourceRank": 101587,
+          "sourcePos": "conj",
+          "frequency": 15
+        },
+        {
+          "sourceRank": 102689,
+          "sourcePos": "xxx",
+          "frequency": 15
+        },
+        {
+          "sourceRank": 105659,
+          "sourcePos": "subst",
+          "frequency": 14
+        },
+        {
+          "sourceRank": 114992,
+          "sourcePos": "brev",
+          "frequency": 12
+        },
+        {
+          "sourceRank": 156787,
+          "sourcePos": "interp",
+          "frequency": 6
+        },
+        {
+          "sourceRank": 171000,
+          "sourcePos": "adv",
+          "frequency": 5
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "dla",
+      "partOfSpeech": "preposition",
+      "topic": "relations",
+      "selectionNumber": 26,
+      "sourceLemma": "dla",
+      "frequencyRows": [
+        {
+          "sourceRank": 31,
+          "sourcePos": "prep",
+          "frequency": 224089
+        },
+        {
+          "sourceRank": 128852,
+          "sourcePos": "xxx",
+          "frequency": 9
+        },
+        {
+          "sourceRank": 164239,
+          "sourcePos": "part",
+          "frequency": 6
+        },
+        {
+          "sourceRank": 183398,
+          "sourcePos": "adv",
+          "frequency": 5
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "o",
+      "partOfSpeech": "preposition",
+      "topic": "relations",
+      "selectionNumber": 27,
+      "sourceLemma": "o",
+      "frequencyRows": [
+        {
+          "sourceRank": 16,
+          "sourcePos": "prep",
+          "frequency": 536036
+        },
+        {
+          "sourceRank": 1247,
+          "sourcePos": "interj",
+          "frequency": 7651
+        },
+        {
+          "sourceRank": 19891,
+          "sourcePos": "subst",
+          "frequency": 266
+        },
+        {
+          "sourceRank": 34193,
+          "sourcePos": "xxx",
+          "frequency": 114
+        },
+        {
+          "sourceRank": 49986,
+          "sourcePos": "conj",
+          "frequency": 59
+        },
+        {
+          "sourceRank": 69541,
+          "sourcePos": "adv",
+          "frequency": 32
+        },
+        {
+          "sourceRank": 80432,
+          "sourcePos": "part",
+          "frequency": 24
+        },
+        {
+          "sourceRank": 88699,
+          "sourcePos": "adj",
+          "frequency": 20
+        },
+        {
+          "sourceRank": 113810,
+          "sourcePos": "brev",
+          "frequency": 12
+        },
+        {
+          "sourceRank": 179058,
+          "sourcePos": "xxs",
+          "frequency": 5
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "po",
+      "partOfSpeech": "preposition",
+      "topic": "relations",
+      "selectionNumber": 28,
+      "sourceLemma": "po",
+      "frequencyRows": [
+        {
+          "sourceRank": 18,
+          "sourcePos": "prep",
+          "frequency": 386187
+        },
+        {
+          "sourceRank": 59398,
+          "sourcePos": "part",
+          "frequency": 43
+        },
+        {
+          "sourceRank": 59993,
+          "sourcePos": "subst",
+          "frequency": 42
+        },
+        {
+          "sourceRank": 91516,
+          "sourcePos": "adv",
+          "frequency": 18
+        },
+        {
+          "sourceRank": 98349,
+          "sourcePos": "adj",
+          "frequency": 16
+        },
+        {
+          "sourceRank": 101373,
+          "sourcePos": "interj",
+          "frequency": 15
+        },
+        {
+          "sourceRank": 121690,
+          "sourcePos": "brev",
+          "frequency": 10
+        },
+        {
+          "sourceRank": 133606,
+          "sourcePos": "inf",
+          "frequency": 9
+        },
+        {
+          "sourceRank": 155805,
+          "sourcePos": "praet",
+          "frequency": 6
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "pod",
+      "partOfSpeech": "preposition",
+      "topic": "relations",
+      "selectionNumber": 29,
+      "sourceLemma": "pod",
+      "frequencyRows": [
+        {
+          "sourceRank": 59,
+          "sourcePos": "prep",
+          "frequency": 113293
+        },
+        {
+          "sourceRank": 87463,
+          "sourcePos": "adv",
+          "frequency": 20
+        },
+        {
+          "sourceRank": 116681,
+          "sourcePos": "subst",
+          "frequency": 11
+        },
+        {
+          "sourceRank": 143158,
+          "sourcePos": "frag",
+          "frequency": 7
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "nad",
+      "partOfSpeech": "preposition",
+      "topic": "relations",
+      "selectionNumber": 30,
+      "sourceLemma": "nad",
+      "frequencyRows": [
+        {
+          "sourceRank": 120,
+          "sourcePos": "prep",
+          "frequency": 68128
+        },
+        {
+          "sourceRank": 21905,
+          "sourcePos": "brev",
+          "frequency": 229
+        },
+        {
+          "sourceRank": 89461,
+          "sourcePos": "adv",
+          "frequency": 19
+        },
+        {
+          "sourceRank": 166860,
+          "sourcePos": "part",
+          "frequency": 6
+        },
+        {
+          "sourceRank": 174510,
+          "sourcePos": "subst",
+          "frequency": 5
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "przed",
+      "partOfSpeech": "preposition",
+      "topic": "relations",
+      "selectionNumber": 31,
+      "sourceLemma": "przed",
+      "frequencyRows": [
+        {
+          "sourceRank": 51,
+          "sourcePos": "prep",
+          "frequency": 130492
+        },
+        {
+          "sourceRank": 70908,
+          "sourcePos": "adv",
+          "frequency": 30
+        },
+        {
+          "sourceRank": 95173,
+          "sourcePos": "subst",
+          "frequency": 17
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "za",
+      "partOfSpeech": "preposition",
+      "topic": "relations",
+      "selectionNumber": 32,
+      "sourceLemma": "za",
+      "frequencyRows": [
+        {
+          "sourceRank": 27,
+          "sourcePos": "prep",
+          "frequency": 276032
+        },
+        {
+          "sourceRank": 301,
+          "sourcePos": "part",
+          "frequency": 25827
+        },
+        {
+          "sourceRank": 74200,
+          "sourcePos": "xxx",
+          "frequency": 28
+        },
+        {
+          "sourceRank": 115378,
+          "sourcePos": "subst",
+          "frequency": 12
+        },
+        {
+          "sourceRank": 119764,
+          "sourcePos": "adj",
+          "frequency": 11
+        },
+        {
+          "sourceRank": 165710,
+          "sourcePos": "adv",
+          "frequency": 6
+        },
+        {
+          "sourceRank": 167410,
+          "sourcePos": "interj",
+          "frequency": 5
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "między",
+      "partOfSpeech": "preposition",
+      "topic": "relations",
+      "selectionNumber": 33,
+      "sourceLemma": "między",
+      "frequencyRows": [
+        {
+          "sourceRank": 175,
+          "sourcePos": "prep",
+          "frequency": 44831
+        },
+        {
+          "sourceRank": 151846,
+          "sourcePos": "adj",
+          "frequency": 7
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "przez",
+      "partOfSpeech": "preposition",
+      "topic": "relations",
+      "selectionNumber": 34,
+      "sourceLemma": "przez",
+      "frequencyRows": [
+        {
+          "sourceRank": 28,
+          "sourcePos": "prep",
+          "frequency": 261791
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "bez",
+      "partOfSpeech": "preposition",
+      "topic": "relations",
+      "selectionNumber": 35,
+      "sourceLemma": "bez",
+      "frequencyRows": [
+        {
+          "sourceRank": 98,
+          "sourcePos": "prep",
+          "frequency": 82153
+        },
+        {
+          "sourceRank": 15591,
+          "sourcePos": "subst",
+          "frequency": 381
+        },
+        {
+          "sourceRank": 180103,
+          "sourcePos": "adj",
+          "frequency": 5
+        },
+        {
+          "sourceRank": 181453,
+          "sourcePos": "interj",
+          "frequency": 5
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "przy",
+      "partOfSpeech": "preposition",
+      "topic": "relations",
+      "selectionNumber": 36,
+      "sourceLemma": "przy",
+      "frequencyRows": [
+        {
+          "sourceRank": 62,
+          "sourcePos": "prep",
+          "frequency": 111305
+        },
+        {
+          "sourceRank": 94189,
+          "sourcePos": "adv",
+          "frequency": 17
+        },
+        {
+          "sourceRank": 126522,
+          "sourcePos": "interj",
+          "frequency": 10
+        },
+        {
+          "sourceRank": 143240,
+          "sourcePos": "subst",
+          "frequency": 7
+        },
+        {
+          "sourceRank": 180474,
+          "sourcePos": "part",
+          "frequency": 5
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "u",
+      "partOfSpeech": "preposition",
+      "topic": "relations",
+      "selectionNumber": 37,
+      "sourceLemma": "u",
+      "frequencyRows": [
+        {
+          "sourceRank": 140,
+          "sourcePos": "prep",
+          "frequency": 56225
+        },
+        {
+          "sourceRank": 11106,
+          "sourcePos": "subst",
+          "frequency": 608
+        },
+        {
+          "sourceRank": 31148,
+          "sourcePos": "interj",
+          "frequency": 133
+        },
+        {
+          "sourceRank": 58682,
+          "sourcePos": "xxx",
+          "frequency": 44
+        },
+        {
+          "sourceRank": 84504,
+          "sourcePos": "conj",
+          "frequency": 22
+        },
+        {
+          "sourceRank": 89518,
+          "sourcePos": "brev",
+          "frequency": 19
+        },
+        {
+          "sourceRank": 118848,
+          "sourcePos": "adv",
+          "frequency": 11
+        },
+        {
+          "sourceRank": 123187,
+          "sourcePos": "inf",
+          "frequency": 10
+        },
+        {
+          "sourceRank": 132077,
+          "sourcePos": "xxs",
+          "frequency": 9
+        },
+        {
+          "sourceRank": 135459,
+          "sourcePos": "interp",
+          "frequency": 8
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "obok",
+      "partOfSpeech": "preposition",
+      "topic": "relations",
+      "selectionNumber": 38,
+      "sourceLemma": "obok",
+      "frequencyRows": [
+        {
+          "sourceRank": 605,
+          "sourcePos": "prep",
+          "frequency": 14845
+        },
+        {
+          "sourceRank": 1543,
+          "sourcePos": "adv",
+          "frequency": 6311
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "i",
+      "partOfSpeech": "conjunction",
+      "topic": "relations",
+      "selectionNumber": 39,
+      "sourceLemma": "i",
+      "frequencyRows": [
+        {
+          "sourceRank": 2,
+          "sourcePos": "conj",
+          "frequency": 1838568
+        },
+        {
+          "sourceRank": 172,
+          "sourcePos": "part",
+          "frequency": 45668
+        },
+        {
+          "sourceRank": 14280,
+          "sourcePos": "xxx",
+          "frequency": 429
+        },
+        {
+          "sourceRank": 14723,
+          "sourcePos": "interp",
+          "frequency": 411
+        },
+        {
+          "sourceRank": 20797,
+          "sourcePos": "subst",
+          "frequency": 248
+        },
+        {
+          "sourceRank": 44379,
+          "sourcePos": "prep",
+          "frequency": 73
+        },
+        {
+          "sourceRank": 62244,
+          "sourcePos": "romandig",
+          "frequency": 39
+        },
+        {
+          "sourceRank": 74995,
+          "sourcePos": "adj",
+          "frequency": 27
+        },
+        {
+          "sourceRank": 80264,
+          "sourcePos": "praet",
+          "frequency": 24
+        },
+        {
+          "sourceRank": 97315,
+          "sourcePos": "dig",
+          "frequency": 16
+        },
+        {
+          "sourceRank": 112224,
+          "sourcePos": "xxs",
+          "frequency": 12
+        },
+        {
+          "sourceRank": 128642,
+          "sourcePos": "adv",
+          "frequency": 9
+        },
+        {
+          "sourceRank": 133134,
+          "sourcePos": "comp",
+          "frequency": 9
+        },
+        {
+          "sourceRank": 176590,
+          "sourcePos": "brev",
+          "frequency": 5
+        },
+        {
+          "sourceRank": 180495,
+          "sourcePos": "fin",
+          "frequency": 5
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "a",
+      "partOfSpeech": "conjunction",
+      "topic": "relations",
+      "selectionNumber": 40,
+      "sourceLemma": "a",
+      "frequencyRows": [
+        {
+          "sourceRank": 15,
+          "sourcePos": "conj",
+          "frequency": 542617
+        },
+        {
+          "sourceRank": 4326,
+          "sourcePos": "part",
+          "frequency": 2050
+        },
+        {
+          "sourceRank": 4831,
+          "sourcePos": "xxx",
+          "frequency": 1799
+        },
+        {
+          "sourceRank": 6380,
+          "sourcePos": "subst",
+          "frequency": 1266
+        },
+        {
+          "sourceRank": 8499,
+          "sourcePos": "interj",
+          "frequency": 871
+        },
+        {
+          "sourceRank": 18981,
+          "sourcePos": "dig",
+          "frequency": 285
+        },
+        {
+          "sourceRank": 28006,
+          "sourcePos": "interp",
+          "frequency": 157
+        },
+        {
+          "sourceRank": 31303,
+          "sourcePos": "prep",
+          "frequency": 132
+        },
+        {
+          "sourceRank": 36579,
+          "sourcePos": "xxs",
+          "frequency": 102
+        },
+        {
+          "sourceRank": 47052,
+          "sourcePos": "comp",
+          "frequency": 66
+        },
+        {
+          "sourceRank": 74410,
+          "sourcePos": "adj",
+          "frequency": 28
+        },
+        {
+          "sourceRank": 91147,
+          "sourcePos": "fin",
+          "frequency": 19
+        },
+        {
+          "sourceRank": 94576,
+          "sourcePos": "frag",
+          "frequency": 17
+        },
+        {
+          "sourceRank": 109720,
+          "sourcePos": "praet",
+          "frequency": 13
+        },
+        {
+          "sourceRank": 158211,
+          "sourcePos": "num",
+          "frequency": 6
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "ale",
+      "partOfSpeech": "conjunction",
+      "topic": "relations",
+      "selectionNumber": 41,
+      "sourceLemma": "ale",
+      "frequencyRows": [
+        {
+          "sourceRank": 19,
+          "sourcePos": "conj",
+          "frequency": 365196
+        },
+        {
+          "sourceRank": 10983,
+          "sourcePos": "part",
+          "frequency": 618
+        },
+        {
+          "sourceRank": 36112,
+          "sourcePos": "subst",
+          "frequency": 104
+        },
+        {
+          "sourceRank": 86419,
+          "sourcePos": "adj",
+          "frequency": 21
+        },
+        {
+          "sourceRank": 132189,
+          "sourcePos": "prep",
+          "frequency": 9
+        },
+        {
+          "sourceRank": 140863,
+          "sourcePos": "xxx",
+          "frequency": 8
+        },
+        {
+          "sourceRank": 143786,
+          "sourcePos": "interp",
+          "frequency": 7
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "lub",
+      "partOfSpeech": "conjunction",
+      "topic": "relations",
+      "selectionNumber": 42,
+      "sourceLemma": "lub",
+      "frequencyRows": [
+        {
+          "sourceRank": 111,
+          "sourcePos": "conj",
+          "frequency": 76462
+        },
+        {
+          "sourceRank": 26767,
+          "sourcePos": "interp",
+          "frequency": 168
+        },
+        {
+          "sourceRank": 94000,
+          "sourcePos": "prep",
+          "frequency": 17
+        },
+        {
+          "sourceRank": 172554,
+          "sourcePos": "part",
+          "frequency": 5
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "albo",
+      "partOfSpeech": "conjunction",
+      "topic": "relations",
+      "selectionNumber": 43,
+      "sourceLemma": "albo",
+      "frequencyRows": [
+        {
+          "sourceRank": 131,
+          "sourcePos": "conj",
+          "frequency": 60104
+        },
+        {
+          "sourceRank": 26549,
+          "sourcePos": "brev",
+          "frequency": 170
+        },
+        {
+          "sourceRank": 55710,
+          "sourcePos": "interp",
+          "frequency": 48
+        },
+        {
+          "sourceRank": 71952,
+          "sourcePos": "part",
+          "frequency": 30
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "bo",
+      "partOfSpeech": "conjunction",
+      "topic": "relations",
+      "selectionNumber": 44,
+      "sourceLemma": "bo",
+      "frequencyRows": [
+        {
+          "sourceRank": 43,
+          "sourcePos": "comp",
+          "frequency": 161891
+        },
+        {
+          "sourceRank": 43243,
+          "sourcePos": "part",
+          "frequency": 76
+        },
+        {
+          "sourceRank": 82042,
+          "sourcePos": "subst",
+          "frequency": 23
+        },
+        {
+          "sourceRank": 104571,
+          "sourcePos": "conj",
+          "frequency": 14
+        },
+        {
+          "sourceRank": 105813,
+          "sourcePos": "prep",
+          "frequency": 14
+        },
+        {
+          "sourceRank": 157984,
+          "sourcePos": "xxx",
+          "frequency": 6
+        },
+        {
+          "sourceRank": 166881,
+          "sourcePos": "interj",
+          "frequency": 6
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "ponieważ",
+      "partOfSpeech": "conjunction",
+      "topic": "relations",
+      "selectionNumber": 45,
+      "sourceLemma": "ponieważ",
+      "frequencyRows": [
+        {
+          "sourceRank": 361,
+          "sourcePos": "comp",
+          "frequency": 22293
+        },
+        {
+          "sourceRank": 105815,
+          "sourcePos": "adv",
+          "frequency": 14
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "więc",
+      "partOfSpeech": "conjunction",
+      "topic": "relations",
+      "selectionNumber": 46,
+      "sourceLemma": "więc",
+      "frequencyRows": [
+        {
+          "sourceRank": 78,
+          "sourcePos": "comp",
+          "frequency": 94018
+        },
+        {
+          "sourceRank": 18626,
+          "sourcePos": "part",
+          "frequency": 294
+        },
+        {
+          "sourceRank": 82813,
+          "sourcePos": "conj",
+          "frequency": 22
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "jeśli",
+      "partOfSpeech": "conjunction",
+      "topic": "relations",
+      "selectionNumber": 47,
+      "sourceLemma": "jeśli",
+      "frequencyRows": [
+        {
+          "sourceRank": 97,
+          "sourcePos": "comp",
+          "frequency": 82169
+        },
+        {
+          "sourceRank": 132078,
+          "sourcePos": "subst",
+          "frequency": 9
+        },
+        {
+          "sourceRank": 158235,
+          "sourcePos": "prep",
+          "frequency": 6
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "kiedy",
+      "partOfSpeech": "conjunction",
+      "topic": "relations",
+      "selectionNumber": 48,
+      "sourceLemma": "kiedy",
+      "frequencyRows": [
+        {
+          "sourceRank": 73,
+          "sourcePos": "adv",
+          "frequency": 101258
+        },
+        {
+          "sourceRank": 6693,
+          "sourcePos": "comp",
+          "frequency": 1193
+        },
+        {
+          "sourceRank": 88487,
+          "sourcePos": "subst",
+          "frequency": 20
+        },
+        {
+          "sourceRank": 144445,
+          "sourcePos": "interp",
+          "frequency": 7
+        },
+        {
+          "sourceRank": 173542,
+          "sourcePos": "adj",
+          "frequency": 5
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "żeby",
+      "partOfSpeech": "conjunction",
+      "topic": "relations",
+      "selectionNumber": 49,
+      "sourceLemma": "żeby",
+      "frequencyRows": [
+        {
+          "sourceRank": 85,
+          "sourcePos": "comp",
+          "frequency": 91697
+        },
+        {
+          "sourceRank": 13266,
+          "sourcePos": "part",
+          "frequency": 474
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "że",
+      "partOfSpeech": "conjunction",
+      "topic": "relations",
+      "selectionNumber": 50,
+      "sourceLemma": "że",
+      "frequencyRows": [
+        {
+          "sourceRank": 9,
+          "sourcePos": "comp",
+          "frequency": 852200
+        },
+        {
+          "sourceRank": 4682,
+          "sourcePos": "part",
+          "frequency": 1871
+        },
+        {
+          "sourceRank": 95642,
+          "sourcePos": "prep",
+          "frequency": 17
+        },
+        {
+          "sourceRank": 97267,
+          "sourcePos": "fin",
+          "frequency": 16
+        },
+        {
+          "sourceRank": 134431,
+          "sourcePos": "conj",
+          "frequency": 9
+        },
+        {
+          "sourceRank": 155389,
+          "sourcePos": "subst",
+          "frequency": 6
+        },
+        {
+          "sourceRank": 171591,
+          "sourcePos": "xxx",
+          "frequency": 5
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "czy",
+      "partOfSpeech": "conjunction",
+      "topic": "relations",
+      "selectionNumber": 51,
+      "sourceLemma": "czy",
+      "frequencyRows": [
+        {
+          "sourceRank": 64,
+          "sourcePos": "part",
+          "frequency": 110660
+        },
+        {
+          "sourceRank": 68,
+          "sourcePos": "conj",
+          "frequency": 106880
+        },
+        {
+          "sourceRank": 49477,
+          "sourcePos": "interp",
+          "frequency": 60
+        },
+        {
+          "sourceRank": 67139,
+          "sourcePos": "subst",
+          "frequency": 34
+        },
+        {
+          "sourceRank": 90666,
+          "sourcePos": "adj",
+          "frequency": 19
+        },
+        {
+          "sourceRank": 100208,
+          "sourcePos": "comp",
+          "frequency": 15
+        },
+        {
+          "sourceRank": 116632,
+          "sourcePos": "adv",
+          "frequency": 11
+        },
+        {
+          "sourceRank": 139228,
+          "sourcePos": "num",
+          "frequency": 8
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "choć",
+      "partOfSpeech": "conjunction",
+      "topic": "relations",
+      "selectionNumber": 52,
+      "sourceLemma": "choć",
+      "frequencyRows": [
+        {
+          "sourceRank": 156,
+          "sourcePos": "comp",
+          "frequency": 50700
+        },
+        {
+          "sourceRank": 3290,
+          "sourcePos": "part",
+          "frequency": 2802
+        },
+        {
+          "sourceRank": 171913,
+          "sourcePos": "prep",
+          "frequency": 5
+        },
+        {
+          "sourceRank": 184652,
+          "sourcePos": "conj",
+          "frequency": 5
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "nie",
+      "partOfSpeech": "particle",
+      "topic": "relations",
+      "selectionNumber": 53,
+      "sourceLemma": "nie",
+      "frequencyRows": [
+        {
+          "sourceRank": 7,
+          "sourcePos": "part",
+          "frequency": 1357771
+        },
+        {
+          "sourceRank": 179,
+          "sourcePos": "conj",
+          "frequency": 43637
+        },
+        {
+          "sourceRank": 20384,
+          "sourcePos": "subst",
+          "frequency": 256
+        },
+        {
+          "sourceRank": 22888,
+          "sourcePos": "interj",
+          "frequency": 215
+        },
+        {
+          "sourceRank": 93494,
+          "sourcePos": "xxx",
+          "frequency": 18
+        },
+        {
+          "sourceRank": 96166,
+          "sourcePos": "adja",
+          "frequency": 17
+        },
+        {
+          "sourceRank": 145050,
+          "sourcePos": "adj",
+          "frequency": 7
+        },
+        {
+          "sourceRank": 166411,
+          "sourcePos": "prep",
+          "frequency": 6
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "tak",
+      "partOfSpeech": "particle",
+      "topic": "relations",
+      "selectionNumber": 54,
+      "sourceLemma": "tak",
+      "frequencyRows": [
+        {
+          "sourceRank": 33,
+          "sourcePos": "adv",
+          "frequency": 208949
+        },
+        {
+          "sourceRank": 167,
+          "sourcePos": "part",
+          "frequency": 47228
+        },
+        {
+          "sourceRank": 7343,
+          "sourcePos": "conj",
+          "frequency": 1055
+        },
+        {
+          "sourceRank": 36894,
+          "sourcePos": "subst",
+          "frequency": 100
+        },
+        {
+          "sourceRank": 45180,
+          "sourcePos": "adj",
+          "frequency": 71
+        },
+        {
+          "sourceRank": 93668,
+          "sourcePos": "interj",
+          "frequency": 18
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "też",
+      "partOfSpeech": "particle",
+      "topic": "relations",
+      "selectionNumber": 55,
+      "sourceLemma": "też",
+      "frequencyRows": [
+        {
+          "sourceRank": 46,
+          "sourcePos": "part",
+          "frequency": 151237
+        },
+        {
+          "sourceRank": 133041,
+          "sourcePos": "comp",
+          "frequency": 9
+        },
+        {
+          "sourceRank": 139567,
+          "sourcePos": "conj",
+          "frequency": 8
+        },
+        {
+          "sourceRank": 163826,
+          "sourcePos": "pred",
+          "frequency": 6
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "tylko",
+      "partOfSpeech": "particle",
+      "topic": "relations",
+      "selectionNumber": 56,
+      "sourceLemma": "tylko",
+      "frequencyRows": [
+        {
+          "sourceRank": 45,
+          "sourcePos": "part",
+          "frequency": 152977
+        },
+        {
+          "sourceRank": 155,
+          "sourcePos": "conj",
+          "frequency": 51090
+        },
+        {
+          "sourceRank": 65527,
+          "sourcePos": "adv",
+          "frequency": 35
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "nawet",
+      "partOfSpeech": "particle",
+      "topic": "relations",
+      "selectionNumber": 57,
+      "sourceLemma": "nawet",
+      "frequencyRows": [
+        {
+          "sourceRank": 55,
+          "sourcePos": "part",
+          "frequency": 119435
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "już",
+      "partOfSpeech": "particle",
+      "topic": "relations",
+      "selectionNumber": 58,
+      "sourceLemma": "już",
+      "frequencyRows": [
+        {
+          "sourceRank": 29,
+          "sourcePos": "part",
+          "frequency": 227729
+        },
+        {
+          "sourceRank": 87875,
+          "sourcePos": "adv",
+          "frequency": 20
+        },
+        {
+          "sourceRank": 118895,
+          "sourcePos": "prep",
+          "frequency": 11
+        },
+        {
+          "sourceRank": 182385,
+          "sourcePos": "conj",
+          "frequency": 5
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "jeszcze",
+      "partOfSpeech": "particle",
+      "topic": "relations",
+      "selectionNumber": 59,
+      "sourceLemma": "jeszcze",
+      "frequencyRows": [
+        {
+          "sourceRank": 52,
+          "sourcePos": "part",
+          "frequency": 130022
+        },
+        {
+          "sourceRank": 79971,
+          "sourcePos": "conj",
+          "frequency": 24
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "właśnie",
+      "partOfSpeech": "particle",
+      "topic": "relations",
+      "selectionNumber": 60,
+      "sourceLemma": "właśnie",
+      "frequencyRows": [
+        {
+          "sourceRank": 166,
+          "sourcePos": "part",
+          "frequency": 47506
+        },
+        {
+          "sourceRank": 715,
+          "sourcePos": "adv",
+          "frequency": 12639
+        },
+        {
+          "sourceRank": 124125,
+          "sourcePos": "adj",
+          "frequency": 10
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "chyba",
+      "partOfSpeech": "particle",
+      "topic": "relations",
+      "selectionNumber": 61,
+      "sourceLemma": "chyba",
+      "frequencyRows": [
+        {
+          "sourceRank": 207,
+          "sourcePos": "part",
+          "frequency": 36387
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "może",
+      "partOfSpeech": "particle",
+      "topic": "relations",
+      "selectionNumber": 62,
+      "sourceLemma": "może",
+      "frequencyRows": [
+        {
+          "sourceRank": 121,
+          "sourcePos": "part",
+          "frequency": 66561
+        },
+        {
+          "sourceRank": 124780,
+          "sourcePos": "pred",
+          "frequency": 10
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "cześć",
+      "partOfSpeech": "interjection",
+      "topic": "social",
+      "selectionNumber": 63,
+      "sourceLemma": "cześć",
+      "frequencyRows": [
+        {
+          "sourceRank": 2418,
+          "sourcePos": "subst",
+          "frequency": 3910
+        },
+        {
+          "sourceRank": 12209,
+          "sourcePos": "interj",
+          "frequency": 535
+        },
+        {
+          "sourceRank": 109781,
+          "sourcePos": "part",
+          "frequency": 13
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "prosić",
+      "partOfSpeech": "verb",
+      "topic": "social",
+      "selectionNumber": 64,
+      "sourceLemma": "prosić",
+      "frequencyRows": [
+        {
+          "sourceRank": 406,
+          "sourcePos": "fin",
+          "frequency": 19897
+        },
+        {
+          "sourceRank": 2511,
+          "sourcePos": "praet",
+          "frequency": 3748
+        },
+        {
+          "sourceRank": 5738,
+          "sourcePos": "inf",
+          "frequency": 1451
+        },
+        {
+          "sourceRank": 10806,
+          "sourcePos": "ppas",
+          "frequency": 630
+        },
+        {
+          "sourceRank": 10847,
+          "sourcePos": "pcon",
+          "frequency": 627
+        },
+        {
+          "sourceRank": 25325,
+          "sourcePos": "pact",
+          "frequency": 184
+        },
+        {
+          "sourceRank": 32342,
+          "sourcePos": "impt",
+          "frequency": 125
+        },
+        {
+          "sourceRank": 35580,
+          "sourcePos": "ger",
+          "frequency": 107
+        },
+        {
+          "sourceRank": 39906,
+          "sourcePos": "imps",
+          "frequency": 88
+        },
+        {
+          "sourceRank": 134289,
+          "sourcePos": "pred",
+          "frequency": 9
+        }
+      ],
+      "selectionReason": "Lexicalized proszę deferred; prosić is canonical request verb.",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "dziękować",
+      "partOfSpeech": "verb",
+      "topic": "social",
+      "selectionNumber": 65,
+      "sourceLemma": "dziękować",
+      "frequencyRows": [
+        {
+          "sourceRank": 1250,
+          "sourcePos": "fin",
+          "frequency": 7633
+        },
+        {
+          "sourceRank": 12327,
+          "sourcePos": "praet",
+          "frequency": 528
+        },
+        {
+          "sourceRank": 17341,
+          "sourcePos": "inf",
+          "frequency": 327
+        },
+        {
+          "sourceRank": 20884,
+          "sourcePos": "pcon",
+          "frequency": 246
+        },
+        {
+          "sourceRank": 44653,
+          "sourcePos": "impt",
+          "frequency": 72
+        },
+        {
+          "sourceRank": 85402,
+          "sourcePos": "ger",
+          "frequency": 21
+        },
+        {
+          "sourceRank": 97714,
+          "sourcePos": "pact",
+          "frequency": 16
+        },
+        {
+          "sourceRank": 98347,
+          "sourcePos": "imps",
+          "frequency": 16
+        },
+        {
+          "sourceRank": 176321,
+          "sourcePos": "subst",
+          "frequency": 5
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "przepraszać",
+      "partOfSpeech": "verb",
+      "topic": "social",
+      "selectionNumber": 66,
+      "sourceLemma": "przepraszać",
+      "frequencyRows": [
+        {
+          "sourceRank": 1739,
+          "sourcePos": "fin",
+          "frequency": 5674
+        },
+        {
+          "sourceRank": 17681,
+          "sourcePos": "praet",
+          "frequency": 318
+        },
+        {
+          "sourceRank": 18689,
+          "sourcePos": "inf",
+          "frequency": 292
+        },
+        {
+          "sourceRank": 39703,
+          "sourcePos": "pact",
+          "frequency": 89
+        },
+        {
+          "sourceRank": 40694,
+          "sourcePos": "pcon",
+          "frequency": 85
+        },
+        {
+          "sourceRank": 58405,
+          "sourcePos": "ger",
+          "frequency": 44
+        },
+        {
+          "sourceRank": 58545,
+          "sourcePos": "impt",
+          "frequency": 44
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "być",
+      "partOfSpeech": "verb",
+      "topic": "verbs-basic",
+      "selectionNumber": 67,
+      "sourceLemma": "być",
+      "frequencyRows": [
+        {
+          "sourceRank": 10,
+          "sourcePos": "fin",
+          "frequency": 797270
+        },
+        {
+          "sourceRank": 11,
+          "sourcePos": "aglt",
+          "frequency": 746254
+        },
+        {
+          "sourceRank": 17,
+          "sourcePos": "praet",
+          "frequency": 531918
+        },
+        {
+          "sourceRank": 34,
+          "sourcePos": "bedzie",
+          "frequency": 203344
+        },
+        {
+          "sourceRank": 54,
+          "sourcePos": "inf",
+          "frequency": 119853
+        },
+        {
+          "sourceRank": 1299,
+          "sourcePos": "pact",
+          "frequency": 7414
+        },
+        {
+          "sourceRank": 1705,
+          "sourcePos": "ger",
+          "frequency": 5772
+        },
+        {
+          "sourceRank": 2894,
+          "sourcePos": "pcon",
+          "frequency": 3199
+        },
+        {
+          "sourceRank": 3702,
+          "sourcePos": "impt",
+          "frequency": 2469
+        },
+        {
+          "sourceRank": 34353,
+          "sourcePos": "xxx",
+          "frequency": 113
+        },
+        {
+          "sourceRank": 35716,
+          "sourcePos": "prep",
+          "frequency": 106
+        },
+        {
+          "sourceRank": 41043,
+          "sourcePos": "subst",
+          "frequency": 84
+        },
+        {
+          "sourceRank": 49071,
+          "sourcePos": "interj",
+          "frequency": 61
+        },
+        {
+          "sourceRank": 65537,
+          "sourcePos": "interp",
+          "frequency": 35
+        },
+        {
+          "sourceRank": 67481,
+          "sourcePos": "part",
+          "frequency": 33
+        },
+        {
+          "sourceRank": 71371,
+          "sourcePos": "adj",
+          "frequency": 30
+        },
+        {
+          "sourceRank": 148879,
+          "sourcePos": "conj",
+          "frequency": 7
+        },
+        {
+          "sourceRank": 178686,
+          "sourcePos": "brev",
+          "frequency": 5
+        },
+        {
+          "sourceRank": 182429,
+          "sourcePos": "ppron3",
+          "frequency": 5
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "mieć",
+      "partOfSpeech": "verb",
+      "topic": "verbs-basic",
+      "selectionNumber": 68,
+      "sourceLemma": "mieć",
+      "frequencyRows": [
+        {
+          "sourceRank": 22,
+          "sourcePos": "fin",
+          "frequency": 326367
+        },
+        {
+          "sourceRank": 36,
+          "sourcePos": "praet",
+          "frequency": 197511
+        },
+        {
+          "sourceRank": 274,
+          "sourcePos": "inf",
+          "frequency": 28145
+        },
+        {
+          "sourceRank": 1292,
+          "sourcePos": "pact",
+          "frequency": 7438
+        },
+        {
+          "sourceRank": 2166,
+          "sourcePos": "pcon",
+          "frequency": 4436
+        },
+        {
+          "sourceRank": 8318,
+          "sourcePos": "impt",
+          "frequency": 894
+        },
+        {
+          "sourceRank": 28865,
+          "sourcePos": "imps",
+          "frequency": 150
+        },
+        {
+          "sourceRank": 134376,
+          "sourcePos": "adj",
+          "frequency": 9
+        },
+        {
+          "sourceRank": 138467,
+          "sourcePos": "subst",
+          "frequency": 8
+        },
+        {
+          "sourceRank": 142826,
+          "sourcePos": "xxx",
+          "frequency": 8
+        },
+        {
+          "sourceRank": 153801,
+          "sourcePos": "interj",
+          "frequency": 6
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "robić",
+      "partOfSpeech": "verb",
+      "topic": "verbs-basic",
+      "selectionNumber": 69,
+      "sourceLemma": "robić",
+      "frequencyRows": [
+        {
+          "sourceRank": 290,
+          "sourcePos": "fin",
+          "frequency": 26626
+        },
+        {
+          "sourceRank": 636,
+          "sourcePos": "praet",
+          "frequency": 14074
+        },
+        {
+          "sourceRank": 723,
+          "sourcePos": "inf",
+          "frequency": 12553
+        },
+        {
+          "sourceRank": 5220,
+          "sourcePos": "ger",
+          "frequency": 1641
+        },
+        {
+          "sourceRank": 6468,
+          "sourcePos": "impt",
+          "frequency": 1245
+        },
+        {
+          "sourceRank": 7107,
+          "sourcePos": "pcon",
+          "frequency": 1100
+        },
+        {
+          "sourceRank": 9249,
+          "sourcePos": "ppas",
+          "frequency": 781
+        },
+        {
+          "sourceRank": 16830,
+          "sourcePos": "pact",
+          "frequency": 342
+        },
+        {
+          "sourceRank": 17645,
+          "sourcePos": "imps",
+          "frequency": 319
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "zrobić",
+      "partOfSpeech": "verb",
+      "topic": "verbs-basic",
+      "selectionNumber": 70,
+      "sourceLemma": "zrobić",
+      "frequencyRows": [
+        {
+          "sourceRank": 277,
+          "sourcePos": "praet",
+          "frequency": 28000
+        },
+        {
+          "sourceRank": 366,
+          "sourcePos": "inf",
+          "frequency": 22037
+        },
+        {
+          "sourceRank": 972,
+          "sourcePos": "fin",
+          "frequency": 9680
+        },
+        {
+          "sourceRank": 4004,
+          "sourcePos": "ppas",
+          "frequency": 2240
+        },
+        {
+          "sourceRank": 5205,
+          "sourcePos": "ger",
+          "frequency": 1646
+        },
+        {
+          "sourceRank": 5367,
+          "sourcePos": "impt",
+          "frequency": 1580
+        },
+        {
+          "sourceRank": 8697,
+          "sourcePos": "imps",
+          "frequency": 846
+        },
+        {
+          "sourceRank": 74120,
+          "sourcePos": "pant",
+          "frequency": 28
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "mówić",
+      "partOfSpeech": "verb",
+      "topic": "verbs-basic",
+      "selectionNumber": 71,
+      "sourceLemma": "mówić",
+      "frequencyRows": [
+        {
+          "sourceRank": 95,
+          "sourcePos": "fin",
+          "frequency": 82772
+        },
+        {
+          "sourceRank": 192,
+          "sourcePos": "praet",
+          "frequency": 39475
+        },
+        {
+          "sourceRank": 701,
+          "sourcePos": "inf",
+          "frequency": 12929
+        },
+        {
+          "sourceRank": 936,
+          "sourcePos": "pcon",
+          "frequency": 9973
+        },
+        {
+          "sourceRank": 3513,
+          "sourcePos": "impt",
+          "frequency": 2614
+        },
+        {
+          "sourceRank": 4313,
+          "sourcePos": "pact",
+          "frequency": 2055
+        },
+        {
+          "sourceRank": 4797,
+          "sourcePos": "ger",
+          "frequency": 1816
+        },
+        {
+          "sourceRank": 6166,
+          "sourcePos": "imps",
+          "frequency": 1321
+        },
+        {
+          "sourceRank": 26671,
+          "sourcePos": "ppas",
+          "frequency": 169
+        },
+        {
+          "sourceRank": 76908,
+          "sourcePos": "adj",
+          "frequency": 26
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "powiedzieć",
+      "partOfSpeech": "verb",
+      "topic": "verbs-basic",
+      "selectionNumber": 72,
+      "sourceLemma": "powiedzieć",
+      "frequencyRows": [
+        {
+          "sourceRank": 128,
+          "sourcePos": "praet",
+          "frequency": 61291
+        },
+        {
+          "sourceRank": 357,
+          "sourcePos": "inf",
+          "frequency": 22392
+        },
+        {
+          "sourceRank": 845,
+          "sourcePos": "fin",
+          "frequency": 11004
+        },
+        {
+          "sourceRank": 2092,
+          "sourcePos": "impt",
+          "frequency": 4607
+        },
+        {
+          "sourceRank": 4421,
+          "sourcePos": "ger",
+          "frequency": 2011
+        },
+        {
+          "sourceRank": 10226,
+          "sourcePos": "ppas",
+          "frequency": 680
+        },
+        {
+          "sourceRank": 13606,
+          "sourcePos": "imps",
+          "frequency": 458
+        },
+        {
+          "sourceRank": 15216,
+          "sourcePos": "pant",
+          "frequency": 393
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "pytać",
+      "partOfSpeech": "verb",
+      "topic": "verbs-basic",
+      "selectionNumber": 73,
+      "sourceLemma": "pytać",
+      "frequencyRows": [
+        {
+          "sourceRank": 776,
+          "sourcePos": "fin",
+          "frequency": 11778
+        },
+        {
+          "sourceRank": 1707,
+          "sourcePos": "praet",
+          "frequency": 5760
+        },
+        {
+          "sourceRank": 5498,
+          "sourcePos": "inf",
+          "frequency": 1533
+        },
+        {
+          "sourceRank": 8200,
+          "sourcePos": "ppas",
+          "frequency": 911
+        },
+        {
+          "sourceRank": 11030,
+          "sourcePos": "pcon",
+          "frequency": 615
+        },
+        {
+          "sourceRank": 14619,
+          "sourcePos": "impt",
+          "frequency": 415
+        },
+        {
+          "sourceRank": 20504,
+          "sourcePos": "imps",
+          "frequency": 254
+        },
+        {
+          "sourceRank": 21792,
+          "sourcePos": "pact",
+          "frequency": 231
+        },
+        {
+          "sourceRank": 53338,
+          "sourcePos": "ger",
+          "frequency": 52
+        },
+        {
+          "sourceRank": 89836,
+          "sourcePos": "adj",
+          "frequency": 19
+        },
+        {
+          "sourceRank": 125391,
+          "sourcePos": "subst",
+          "frequency": 10
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "zapytać",
+      "partOfSpeech": "verb",
+      "topic": "verbs-basic",
+      "selectionNumber": 74,
+      "sourceLemma": "zapytać",
+      "frequencyRows": [
+        {
+          "sourceRank": 423,
+          "sourcePos": "praet",
+          "frequency": 19362
+        },
+        {
+          "sourceRank": 3010,
+          "sourcePos": "inf",
+          "frequency": 3061
+        },
+        {
+          "sourceRank": 7146,
+          "sourcePos": "fin",
+          "frequency": 1092
+        },
+        {
+          "sourceRank": 9079,
+          "sourcePos": "ppas",
+          "frequency": 802
+        },
+        {
+          "sourceRank": 15404,
+          "sourcePos": "impt",
+          "frequency": 387
+        },
+        {
+          "sourceRank": 27154,
+          "sourcePos": "imps",
+          "frequency": 164
+        },
+        {
+          "sourceRank": 66069,
+          "sourcePos": "ger",
+          "frequency": 35
+        },
+        {
+          "sourceRank": 107924,
+          "sourcePos": "pant",
+          "frequency": 13
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "odpowiadać",
+      "partOfSpeech": "verb",
+      "topic": "verbs-basic",
+      "selectionNumber": 75,
+      "sourceLemma": "odpowiadać",
+      "frequencyRows": [
+        {
+          "sourceRank": 944,
+          "sourcePos": "fin",
+          "frequency": 9889
+        },
+        {
+          "sourceRank": 2476,
+          "sourcePos": "praet",
+          "frequency": 3800
+        },
+        {
+          "sourceRank": 6031,
+          "sourcePos": "inf",
+          "frequency": 1357
+        },
+        {
+          "sourceRank": 6579,
+          "sourcePos": "pact",
+          "frequency": 1218
+        },
+        {
+          "sourceRank": 14227,
+          "sourcePos": "pcon",
+          "frequency": 430
+        },
+        {
+          "sourceRank": 32712,
+          "sourcePos": "ger",
+          "frequency": 123
+        },
+        {
+          "sourceRank": 48733,
+          "sourcePos": "impt",
+          "frequency": 62
+        },
+        {
+          "sourceRank": 75770,
+          "sourcePos": "imps",
+          "frequency": 27
+        },
+        {
+          "sourceRank": 107928,
+          "sourcePos": "adj",
+          "frequency": 13
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "odpowiedzieć",
+      "partOfSpeech": "verb",
+      "topic": "verbs-basic",
+      "selectionNumber": 76,
+      "sourceLemma": "odpowiedzieć",
+      "frequencyRows": [
+        {
+          "sourceRank": 733,
+          "sourcePos": "praet",
+          "frequency": 12452
+        },
+        {
+          "sourceRank": 2703,
+          "sourcePos": "inf",
+          "frequency": 3478
+        },
+        {
+          "sourceRank": 4819,
+          "sourcePos": "fin",
+          "frequency": 1802
+        },
+        {
+          "sourceRank": 24680,
+          "sourcePos": "impt",
+          "frequency": 191
+        },
+        {
+          "sourceRank": 71024,
+          "sourcePos": "imps",
+          "frequency": 30
+        },
+        {
+          "sourceRank": 84495,
+          "sourcePos": "ger",
+          "frequency": 22
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "wiedzieć",
+      "partOfSpeech": "verb",
+      "topic": "verbs-basic",
+      "selectionNumber": 77,
+      "sourceLemma": "wiedzieć",
+      "frequencyRows": [
+        {
+          "sourceRank": 94,
+          "sourcePos": "fin",
+          "frequency": 85364
+        },
+        {
+          "sourceRank": 209,
+          "sourcePos": "praet",
+          "frequency": 35593
+        },
+        {
+          "sourceRank": 1121,
+          "sourcePos": "inf",
+          "frequency": 8491
+        },
+        {
+          "sourceRank": 3661,
+          "sourcePos": "pcon",
+          "frequency": 2498
+        },
+        {
+          "sourceRank": 23421,
+          "sourcePos": "imps",
+          "frequency": 207
+        },
+        {
+          "sourceRank": 23913,
+          "sourcePos": "impt",
+          "frequency": 201
+        },
+        {
+          "sourceRank": 32890,
+          "sourcePos": "pact",
+          "frequency": 122
+        },
+        {
+          "sourceRank": 182295,
+          "sourcePos": "ger",
+          "frequency": 5
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "znać",
+      "partOfSpeech": "verb",
+      "topic": "verbs-basic",
+      "selectionNumber": 78,
+      "sourceLemma": "znać",
+      "frequencyRows": [
+        {
+          "sourceRank": 436,
+          "sourcePos": "fin",
+          "frequency": 18990
+        },
+        {
+          "sourceRank": 854,
+          "sourcePos": "praet",
+          "frequency": 10883
+        },
+        {
+          "sourceRank": 3115,
+          "sourcePos": "inf",
+          "frequency": 2954
+        },
+        {
+          "sourceRank": 8443,
+          "sourcePos": "pact",
+          "frequency": 877
+        },
+        {
+          "sourceRank": 9139,
+          "sourcePos": "ppas",
+          "frequency": 794
+        },
+        {
+          "sourceRank": 9307,
+          "sourcePos": "pcon",
+          "frequency": 776
+        },
+        {
+          "sourceRank": 32355,
+          "sourcePos": "imps",
+          "frequency": 125
+        },
+        {
+          "sourceRank": 35980,
+          "sourcePos": "pred",
+          "frequency": 105
+        },
+        {
+          "sourceRank": 94201,
+          "sourcePos": "impt",
+          "frequency": 17
+        },
+        {
+          "sourceRank": 102353,
+          "sourcePos": "subst",
+          "frequency": 15
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "myśleć",
+      "partOfSpeech": "verb",
+      "topic": "verbs-basic",
+      "selectionNumber": 79,
+      "sourceLemma": "myśleć",
+      "frequencyRows": [
+        {
+          "sourceRank": 337,
+          "sourcePos": "fin",
+          "frequency": 23257
+        },
+        {
+          "sourceRank": 612,
+          "sourcePos": "praet",
+          "frequency": 14613
+        },
+        {
+          "sourceRank": 1809,
+          "sourcePos": "inf",
+          "frequency": 5430
+        },
+        {
+          "sourceRank": 5651,
+          "sourcePos": "ger",
+          "frequency": 1485
+        },
+        {
+          "sourceRank": 5874,
+          "sourcePos": "pcon",
+          "frequency": 1408
+        },
+        {
+          "sourceRank": 10307,
+          "sourcePos": "impt",
+          "frequency": 673
+        },
+        {
+          "sourceRank": 10896,
+          "sourcePos": "pact",
+          "frequency": 624
+        },
+        {
+          "sourceRank": 37219,
+          "sourcePos": "imps",
+          "frequency": 99
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "rozumieć",
+      "partOfSpeech": "verb",
+      "topic": "verbs-basic",
+      "selectionNumber": 80,
+      "sourceLemma": "rozumieć",
+      "frequencyRows": [
+        {
+          "sourceRank": 583,
+          "sourcePos": "fin",
+          "frequency": 15297
+        },
+        {
+          "sourceRank": 2035,
+          "sourcePos": "praet",
+          "frequency": 4756
+        },
+        {
+          "sourceRank": 3560,
+          "sourcePos": "ppas",
+          "frequency": 2577
+        },
+        {
+          "sourceRank": 3599,
+          "sourcePos": "inf",
+          "frequency": 2536
+        },
+        {
+          "sourceRank": 6606,
+          "sourcePos": "ger",
+          "frequency": 1212
+        },
+        {
+          "sourceRank": 12561,
+          "sourcePos": "pcon",
+          "frequency": 513
+        },
+        {
+          "sourceRank": 18019,
+          "sourcePos": "pact",
+          "frequency": 308
+        },
+        {
+          "sourceRank": 47293,
+          "sourcePos": "imps",
+          "frequency": 65
+        },
+        {
+          "sourceRank": 48887,
+          "sourcePos": "adj",
+          "frequency": 61
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "pamiętać",
+      "partOfSpeech": "verb",
+      "topic": "verbs-basic",
+      "selectionNumber": 81,
+      "sourceLemma": "pamiętać",
+      "frequencyRows": [
+        {
+          "sourceRank": 509,
+          "sourcePos": "fin",
+          "frequency": 17031
+        },
+        {
+          "sourceRank": 1794,
+          "sourcePos": "inf",
+          "frequency": 5468
+        },
+        {
+          "sourceRank": 2292,
+          "sourcePos": "praet",
+          "frequency": 4171
+        },
+        {
+          "sourceRank": 2941,
+          "sourcePos": "impt",
+          "frequency": 3141
+        },
+        {
+          "sourceRank": 5871,
+          "sourcePos": "pact",
+          "frequency": 1409
+        },
+        {
+          "sourceRank": 14354,
+          "sourcePos": "pcon",
+          "frequency": 426
+        },
+        {
+          "sourceRank": 30634,
+          "sourcePos": "ger",
+          "frequency": 136
+        },
+        {
+          "sourceRank": 36783,
+          "sourcePos": "ppas",
+          "frequency": 101
+        },
+        {
+          "sourceRank": 55256,
+          "sourcePos": "imps",
+          "frequency": 49
+        },
+        {
+          "sourceRank": 109384,
+          "sourcePos": "subst",
+          "frequency": 13
+        },
+        {
+          "sourceRank": 130229,
+          "sourcePos": "adj",
+          "frequency": 9
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "zapomnieć",
+      "partOfSpeech": "verb",
+      "topic": "verbs-basic",
+      "selectionNumber": 82,
+      "sourceLemma": "zapomnieć",
+      "frequencyRows": [
+        {
+          "sourceRank": 1825,
+          "sourcePos": "praet",
+          "frequency": 5374
+        },
+        {
+          "sourceRank": 3071,
+          "sourcePos": "inf",
+          "frequency": 2997
+        },
+        {
+          "sourceRank": 5183,
+          "sourcePos": "ppas",
+          "frequency": 1652
+        },
+        {
+          "sourceRank": 6231,
+          "sourcePos": "fin",
+          "frequency": 1304
+        },
+        {
+          "sourceRank": 12467,
+          "sourcePos": "impt",
+          "frequency": 519
+        },
+        {
+          "sourceRank": 19752,
+          "sourcePos": "imps",
+          "frequency": 269
+        },
+        {
+          "sourceRank": 26235,
+          "sourcePos": "ger",
+          "frequency": 173
+        },
+        {
+          "sourceRank": 55332,
+          "sourcePos": "pant",
+          "frequency": 49
+        },
+        {
+          "sourceRank": 84762,
+          "sourcePos": "adj",
+          "frequency": 21
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "chcieć",
+      "partOfSpeech": "verb",
+      "topic": "verbs-basic",
+      "selectionNumber": 83,
+      "sourceLemma": "chcieć",
+      "frequencyRows": [
+        {
+          "sourceRank": 112,
+          "sourcePos": "praet",
+          "frequency": 75548
+        },
+        {
+          "sourceRank": 116,
+          "sourcePos": "fin",
+          "frequency": 71871
+        },
+        {
+          "sourceRank": 2291,
+          "sourcePos": "pcon",
+          "frequency": 4173
+        },
+        {
+          "sourceRank": 6977,
+          "sourcePos": "inf",
+          "frequency": 1126
+        },
+        {
+          "sourceRank": 8134,
+          "sourcePos": "pact",
+          "frequency": 920
+        },
+        {
+          "sourceRank": 15411,
+          "sourcePos": "imps",
+          "frequency": 387
+        },
+        {
+          "sourceRank": 22433,
+          "sourcePos": "ppas",
+          "frequency": 221
+        },
+        {
+          "sourceRank": 69075,
+          "sourcePos": "impt",
+          "frequency": 32
+        },
+        {
+          "sourceRank": 71157,
+          "sourcePos": "ger",
+          "frequency": 30
+        },
+        {
+          "sourceRank": 99570,
+          "sourcePos": "pred",
+          "frequency": 16
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "móc",
+      "partOfSpeech": "verb",
+      "topic": "verbs-basic",
+      "selectionNumber": 84,
+      "sourceLemma": "móc",
+      "frequencyRows": [
+        {
+          "sourceRank": 38,
+          "sourcePos": "fin",
+          "frequency": 189176
+        },
+        {
+          "sourceRank": 70,
+          "sourcePos": "praet",
+          "frequency": 105957
+        },
+        {
+          "sourceRank": 3372,
+          "sourcePos": "inf",
+          "frequency": 2737
+        },
+        {
+          "sourceRank": 5878,
+          "sourcePos": "pact",
+          "frequency": 1407
+        },
+        {
+          "sourceRank": 6308,
+          "sourcePos": "pcon",
+          "frequency": 1283
+        },
+        {
+          "sourceRank": 98091,
+          "sourcePos": "pred",
+          "frequency": 16
+        },
+        {
+          "sourceRank": 151567,
+          "sourcePos": "adj",
+          "frequency": 7
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "musieć",
+      "partOfSpeech": "verb",
+      "topic": "verbs-basic",
+      "selectionNumber": 85,
+      "sourceLemma": "musieć",
+      "frequencyRows": [
+        {
+          "sourceRank": 115,
+          "sourcePos": "fin",
+          "frequency": 73750
+        },
+        {
+          "sourceRank": 164,
+          "sourcePos": "praet",
+          "frequency": 48892
+        },
+        {
+          "sourceRank": 27998,
+          "sourcePos": "inf",
+          "frequency": 157
+        },
+        {
+          "sourceRank": 43712,
+          "sourcePos": "imps",
+          "frequency": 75
+        },
+        {
+          "sourceRank": 71264,
+          "sourcePos": "pcon",
+          "frequency": 30
+        },
+        {
+          "sourceRank": 129150,
+          "sourcePos": "pact",
+          "frequency": 9
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "potrzebować",
+      "partOfSpeech": "verb",
+      "topic": "verbs-basic",
+      "selectionNumber": 86,
+      "sourceLemma": "potrzebować",
+      "frequencyRows": [
+        {
+          "sourceRank": 870,
+          "sourcePos": "fin",
+          "frequency": 10698
+        },
+        {
+          "sourceRank": 2067,
+          "sourcePos": "praet",
+          "frequency": 4666
+        },
+        {
+          "sourceRank": 8433,
+          "sourcePos": "pact",
+          "frequency": 878
+        },
+        {
+          "sourceRank": 18488,
+          "sourcePos": "inf",
+          "frequency": 297
+        },
+        {
+          "sourceRank": 75876,
+          "sourcePos": "imps",
+          "frequency": 27
+        },
+        {
+          "sourceRank": 98850,
+          "sourcePos": "pcon",
+          "frequency": 16
+        },
+        {
+          "sourceRank": 110104,
+          "sourcePos": "pred",
+          "frequency": 13
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "lubić",
+      "partOfSpeech": "verb",
+      "topic": "verbs-basic",
+      "selectionNumber": 87,
+      "sourceLemma": "lubić",
+      "frequencyRows": [
+        {
+          "sourceRank": 632,
+          "sourcePos": "fin",
+          "frequency": 14152
+        },
+        {
+          "sourceRank": 1433,
+          "sourcePos": "praet",
+          "frequency": 6773
+        },
+        {
+          "sourceRank": 9846,
+          "sourcePos": "ppas",
+          "frequency": 717
+        },
+        {
+          "sourceRank": 12842,
+          "sourcePos": "inf",
+          "frequency": 497
+        },
+        {
+          "sourceRank": 19634,
+          "sourcePos": "pact",
+          "frequency": 271
+        },
+        {
+          "sourceRank": 72937,
+          "sourcePos": "ger",
+          "frequency": 29
+        },
+        {
+          "sourceRank": 88412,
+          "sourcePos": "imps",
+          "frequency": 20
+        },
+        {
+          "sourceRank": 120972,
+          "sourcePos": "adj",
+          "frequency": 11
+        },
+        {
+          "sourceRank": 152540,
+          "sourcePos": "pcon",
+          "frequency": 7
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "kochać",
+      "partOfSpeech": "verb",
+      "topic": "verbs-basic",
+      "selectionNumber": 88,
+      "sourceLemma": "kochać",
+      "frequencyRows": [
+        {
+          "sourceRank": 1223,
+          "sourcePos": "fin",
+          "frequency": 7816
+        },
+        {
+          "sourceRank": 2229,
+          "sourcePos": "praet",
+          "frequency": 4299
+        },
+        {
+          "sourceRank": 4873,
+          "sourcePos": "inf",
+          "frequency": 1786
+        },
+        {
+          "sourceRank": 9578,
+          "sourcePos": "pact",
+          "frequency": 746
+        },
+        {
+          "sourceRank": 13932,
+          "sourcePos": "ppas",
+          "frequency": 443
+        },
+        {
+          "sourceRank": 18527,
+          "sourcePos": "ger",
+          "frequency": 296
+        },
+        {
+          "sourceRank": 22612,
+          "sourcePos": "impt",
+          "frequency": 218
+        },
+        {
+          "sourceRank": 45181,
+          "sourcePos": "pcon",
+          "frequency": 71
+        },
+        {
+          "sourceRank": 93424,
+          "sourcePos": "imps",
+          "frequency": 18
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "czuć",
+      "partOfSpeech": "verb",
+      "topic": "verbs-basic",
+      "selectionNumber": 89,
+      "sourceLemma": "czuć",
+      "frequencyRows": [
+        {
+          "sourceRank": 454,
+          "sourcePos": "praet",
+          "frequency": 18736
+        },
+        {
+          "sourceRank": 485,
+          "sourcePos": "fin",
+          "frequency": 17807
+        },
+        {
+          "sourceRank": 3367,
+          "sourcePos": "inf",
+          "frequency": 2741
+        },
+        {
+          "sourceRank": 4620,
+          "sourcePos": "pcon",
+          "frequency": 1901
+        },
+        {
+          "sourceRank": 8250,
+          "sourcePos": "pred",
+          "frequency": 904
+        },
+        {
+          "sourceRank": 22685,
+          "sourcePos": "pact",
+          "frequency": 218
+        },
+        {
+          "sourceRank": 43277,
+          "sourcePos": "impt",
+          "frequency": 76
+        },
+        {
+          "sourceRank": 48146,
+          "sourcePos": "ger",
+          "frequency": 63
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "bać się",
+      "partOfSpeech": "verb",
+      "topic": "verbs-basic",
+      "selectionNumber": 90,
+      "sourceLemma": "bać",
+      "frequencyRows": [
+        {
+          "sourceRank": 1173,
+          "sourcePos": "fin",
+          "frequency": 8157
+        },
+        {
+          "sourceRank": 1294,
+          "sourcePos": "praet",
+          "frequency": 7427
+        },
+        {
+          "sourceRank": 5129,
+          "sourcePos": "inf",
+          "frequency": 1671
+        },
+        {
+          "sourceRank": 8609,
+          "sourcePos": "impt",
+          "frequency": 856
+        },
+        {
+          "sourceRank": 13416,
+          "sourcePos": "pcon",
+          "frequency": 467
+        },
+        {
+          "sourceRank": 40061,
+          "sourcePos": "pact",
+          "frequency": 87
+        },
+        {
+          "sourceRank": 44838,
+          "sourcePos": "imps",
+          "frequency": 71
+        },
+        {
+          "sourceRank": 157745,
+          "sourcePos": "subst",
+          "frequency": 6
+        },
+        {
+          "sourceRank": 181435,
+          "sourcePos": "ger",
+          "frequency": 5
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "cieszyć się",
+      "partOfSpeech": "verb",
+      "topic": "verbs-basic",
+      "selectionNumber": 91,
+      "sourceLemma": "cieszyć",
+      "frequencyRows": [
+        {
+          "sourceRank": 1232,
+          "sourcePos": "fin",
+          "frequency": 7745
+        },
+        {
+          "sourceRank": 2265,
+          "sourcePos": "praet",
+          "frequency": 4209
+        },
+        {
+          "sourceRank": 3886,
+          "sourcePos": "inf",
+          "frequency": 2319
+        },
+        {
+          "sourceRank": 12411,
+          "sourcePos": "pact",
+          "frequency": 523
+        },
+        {
+          "sourceRank": 17541,
+          "sourcePos": "impt",
+          "frequency": 322
+        },
+        {
+          "sourceRank": 18704,
+          "sourcePos": "pcon",
+          "frequency": 292
+        },
+        {
+          "sourceRank": 41236,
+          "sourcePos": "ger",
+          "frequency": 83
+        },
+        {
+          "sourceRank": 112041,
+          "sourcePos": "imps",
+          "frequency": 12
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "jeść",
+      "partOfSpeech": "verb",
+      "topic": "verbs-daily",
+      "selectionNumber": 92,
+      "sourceLemma": "jeść",
+      "frequencyRows": [
+        {
+          "sourceRank": 3068,
+          "sourcePos": "inf",
+          "frequency": 3003
+        },
+        {
+          "sourceRank": 3086,
+          "sourcePos": "praet",
+          "frequency": 2982
+        },
+        {
+          "sourceRank": 3124,
+          "sourcePos": "fin",
+          "frequency": 2945
+        },
+        {
+          "sourceRank": 5301,
+          "sourcePos": "ger",
+          "frequency": 1604
+        },
+        {
+          "sourceRank": 13954,
+          "sourcePos": "impt",
+          "frequency": 442
+        },
+        {
+          "sourceRank": 22338,
+          "sourcePos": "pcon",
+          "frequency": 222
+        },
+        {
+          "sourceRank": 33010,
+          "sourcePos": "pact",
+          "frequency": 121
+        },
+        {
+          "sourceRank": 57636,
+          "sourcePos": "ppas",
+          "frequency": 45
+        },
+        {
+          "sourceRank": 59363,
+          "sourcePos": "imps",
+          "frequency": 43
+        },
+        {
+          "sourceRank": 170402,
+          "sourcePos": "interj",
+          "frequency": 5
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "pić",
+      "partOfSpeech": "verb",
+      "topic": "verbs-daily",
+      "selectionNumber": 93,
+      "sourceLemma": "pić",
+      "frequencyRows": [
+        {
+          "sourceRank": 2864,
+          "sourcePos": "praet",
+          "frequency": 3249
+        },
+        {
+          "sourceRank": 3060,
+          "sourcePos": "fin",
+          "frequency": 3011
+        },
+        {
+          "sourceRank": 4377,
+          "sourcePos": "inf",
+          "frequency": 2029
+        },
+        {
+          "sourceRank": 4542,
+          "sourcePos": "ger",
+          "frequency": 1944
+        },
+        {
+          "sourceRank": 16232,
+          "sourcePos": "impt",
+          "frequency": 360
+        },
+        {
+          "sourceRank": 19386,
+          "sourcePos": "pact",
+          "frequency": 276
+        },
+        {
+          "sourceRank": 19596,
+          "sourcePos": "pcon",
+          "frequency": 272
+        },
+        {
+          "sourceRank": 39596,
+          "sourcePos": "ppas",
+          "frequency": 89
+        },
+        {
+          "sourceRank": 53345,
+          "sourcePos": "imps",
+          "frequency": 52
+        },
+        {
+          "sourceRank": 150677,
+          "sourcePos": "subst",
+          "frequency": 7
+        },
+        {
+          "sourceRank": 180940,
+          "sourcePos": "adj",
+          "frequency": 5
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "gotować",
+      "partOfSpeech": "verb",
+      "topic": "verbs-daily",
+      "selectionNumber": 94,
+      "sourceLemma": "gotować",
+      "frequencyRows": [
+        {
+          "sourceRank": 7690,
+          "sourcePos": "ger",
+          "frequency": 993
+        },
+        {
+          "sourceRank": 7695,
+          "sourcePos": "fin",
+          "frequency": 992
+        },
+        {
+          "sourceRank": 9067,
+          "sourcePos": "praet",
+          "frequency": 803
+        },
+        {
+          "sourceRank": 9366,
+          "sourcePos": "inf",
+          "frequency": 769
+        },
+        {
+          "sourceRank": 14040,
+          "sourcePos": "ppas",
+          "frequency": 438
+        },
+        {
+          "sourceRank": 27725,
+          "sourcePos": "pact",
+          "frequency": 159
+        },
+        {
+          "sourceRank": 28291,
+          "sourcePos": "impt",
+          "frequency": 154
+        },
+        {
+          "sourceRank": 49174,
+          "sourcePos": "pcon",
+          "frequency": 61
+        },
+        {
+          "sourceRank": 62855,
+          "sourcePos": "imps",
+          "frequency": 38
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "kupować",
+      "partOfSpeech": "verb",
+      "topic": "verbs-daily",
+      "selectionNumber": 95,
+      "sourceLemma": "kupować",
+      "frequencyRows": [
+        {
+          "sourceRank": 3091,
+          "sourcePos": "fin",
+          "frequency": 2977
+        },
+        {
+          "sourceRank": 5337,
+          "sourcePos": "praet",
+          "frequency": 1593
+        },
+        {
+          "sourceRank": 6139,
+          "sourcePos": "inf",
+          "frequency": 1326
+        },
+        {
+          "sourceRank": 9821,
+          "sourcePos": "ger",
+          "frequency": 720
+        },
+        {
+          "sourceRank": 13183,
+          "sourcePos": "ppas",
+          "frequency": 478
+        },
+        {
+          "sourceRank": 13785,
+          "sourcePos": "pcon",
+          "frequency": 450
+        },
+        {
+          "sourceRank": 16648,
+          "sourcePos": "pact",
+          "frequency": 348
+        },
+        {
+          "sourceRank": 24551,
+          "sourcePos": "impt",
+          "frequency": 193
+        },
+        {
+          "sourceRank": 43784,
+          "sourcePos": "imps",
+          "frequency": 74
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "kupić",
+      "partOfSpeech": "verb",
+      "topic": "verbs-daily",
+      "selectionNumber": 96,
+      "sourceLemma": "kupić",
+      "frequencyRows": [
+        {
+          "sourceRank": 1608,
+          "sourcePos": "praet",
+          "frequency": 6090
+        },
+        {
+          "sourceRank": 1670,
+          "sourcePos": "inf",
+          "frequency": 5872
+        },
+        {
+          "sourceRank": 4708,
+          "sourcePos": "fin",
+          "frequency": 1859
+        },
+        {
+          "sourceRank": 6883,
+          "sourcePos": "ppas",
+          "frequency": 1147
+        },
+        {
+          "sourceRank": 13135,
+          "sourcePos": "ger",
+          "frequency": 481
+        },
+        {
+          "sourceRank": 15822,
+          "sourcePos": "impt",
+          "frequency": 374
+        },
+        {
+          "sourceRank": 37914,
+          "sourcePos": "imps",
+          "frequency": 96
+        },
+        {
+          "sourceRank": 134671,
+          "sourcePos": "pant",
+          "frequency": 8
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "płacić",
+      "partOfSpeech": "verb",
+      "topic": "verbs-daily",
+      "selectionNumber": 97,
+      "sourceLemma": "płacić",
+      "frequencyRows": [
+        {
+          "sourceRank": 2368,
+          "sourcePos": "fin",
+          "frequency": 4010
+        },
+        {
+          "sourceRank": 3406,
+          "sourcePos": "inf",
+          "frequency": 2715
+        },
+        {
+          "sourceRank": 5015,
+          "sourcePos": "praet",
+          "frequency": 1724
+        },
+        {
+          "sourceRank": 8878,
+          "sourcePos": "ger",
+          "frequency": 826
+        },
+        {
+          "sourceRank": 17774,
+          "sourcePos": "pcon",
+          "frequency": 315
+        },
+        {
+          "sourceRank": 17826,
+          "sourcePos": "ppas",
+          "frequency": 314
+        },
+        {
+          "sourceRank": 24388,
+          "sourcePos": "imps",
+          "frequency": 195
+        },
+        {
+          "sourceRank": 26461,
+          "sourcePos": "pact",
+          "frequency": 171
+        },
+        {
+          "sourceRank": 46464,
+          "sourcePos": "impt",
+          "frequency": 67
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "zapłacić",
+      "partOfSpeech": "verb",
+      "topic": "verbs-daily",
+      "selectionNumber": 98,
+      "sourceLemma": "zapłacić",
+      "frequencyRows": [
+        {
+          "sourceRank": 2777,
+          "sourcePos": "inf",
+          "frequency": 3383
+        },
+        {
+          "sourceRank": 4054,
+          "sourcePos": "praet",
+          "frequency": 2213
+        },
+        {
+          "sourceRank": 4114,
+          "sourcePos": "fin",
+          "frequency": 2180
+        },
+        {
+          "sourceRank": 14010,
+          "sourcePos": "ppas",
+          "frequency": 440
+        },
+        {
+          "sourceRank": 17457,
+          "sourcePos": "ger",
+          "frequency": 324
+        },
+        {
+          "sourceRank": 27011,
+          "sourcePos": "impt",
+          "frequency": 166
+        },
+        {
+          "sourceRank": 42272,
+          "sourcePos": "imps",
+          "frequency": 79
+        },
+        {
+          "sourceRank": 98397,
+          "sourcePos": "pant",
+          "frequency": 16
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "brać",
+      "partOfSpeech": "verb",
+      "topic": "verbs-daily",
+      "selectionNumber": 99,
+      "sourceLemma": "brać",
+      "frequencyRows": [
+        {
+          "sourceRank": 1041,
+          "sourcePos": "fin",
+          "frequency": 9118
+        },
+        {
+          "sourceRank": 1457,
+          "sourcePos": "praet",
+          "frequency": 6680
+        },
+        {
+          "sourceRank": 2634,
+          "sourcePos": "pcon",
+          "frequency": 3572
+        },
+        {
+          "sourceRank": 3265,
+          "sourcePos": "inf",
+          "frequency": 2821
+        },
+        {
+          "sourceRank": 8001,
+          "sourcePos": "pact",
+          "frequency": 939
+        },
+        {
+          "sourceRank": 10342,
+          "sourcePos": "ppas",
+          "frequency": 669
+        },
+        {
+          "sourceRank": 11054,
+          "sourcePos": "impt",
+          "frequency": 612
+        },
+        {
+          "sourceRank": 14003,
+          "sourcePos": "ger",
+          "frequency": 440
+        },
+        {
+          "sourceRank": 27224,
+          "sourcePos": "imps",
+          "frequency": 164
+        },
+        {
+          "sourceRank": 50043,
+          "sourcePos": "subst",
+          "frequency": 59
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    },
+    {
+      "lemma": "wziąć",
+      "partOfSpeech": "verb",
+      "topic": "verbs-daily",
+      "selectionNumber": 100,
+      "sourceLemma": "wziąć",
+      "frequencyRows": [
+        {
+          "sourceRank": 557,
+          "sourcePos": "praet",
+          "frequency": 15852
+        },
+        {
+          "sourceRank": 1683,
+          "sourcePos": "inf",
+          "frequency": 5843
+        },
+        {
+          "sourceRank": 2631,
+          "sourcePos": "fin",
+          "frequency": 3578
+        },
+        {
+          "sourceRank": 3771,
+          "sourcePos": "impt",
+          "frequency": 2416
+        },
+        {
+          "sourceRank": 7096,
+          "sourcePos": "ppas",
+          "frequency": 1103
+        },
+        {
+          "sourceRank": 8216,
+          "sourcePos": "ger",
+          "frequency": 909
+        },
+        {
+          "sourceRank": 23031,
+          "sourcePos": "imps",
+          "frequency": 213
+        },
+        {
+          "sourceRank": 30334,
+          "sourcePos": "pant",
+          "frequency": 139
+        },
+        {
+          "sourceRank": 128369,
+          "sourcePos": "part",
+          "frequency": 9
+        }
+      ],
+      "selectionReason": "everyday teaching utility with topic coverage; KWJP frequency evidence, not raw top500 claim",
+      "status": "DRAFT_NOT_CANONICAL_IMPORT",
+      "frequencyCaveat": "Spelling/lemma occurrences are evidence only; POS/sense ambiguity and reflexive distinctions require validation. Not a claim of sense frequency."
+    }
+  ]
+}

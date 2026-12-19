@@ -1,0 +1,178 @@
+{
+  "batch": "gh",
+  "generatedAtUtc": "2026-09-12T20:26:00Z",
+  "operator": {
+    "model": "gpt-5.6-luna",
+    "reasoning": "low",
+    "backend": "same built-in image_gen backend",
+    "imageCalls": 10,
+    "costLimit": "bounded candidate batch; no independent cost claim"
+  },
+  "styleAnchors": [
+    "content/dictionary/media/illustrations/woda-v1.png",
+    "content/dictionary/media/illustrations/dom-v1.png"
+  ],
+  "entries": [
+    {
+      "lemma": "szkoła",
+      "selectionNumber": 284,
+      "prompt": "School entrance at morning arrival with children carrying backpacks and a teacher greeting them; warm off-white educational illustration; no text, logos, mascot or branding.",
+      "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096da-35ee-7300-ad68-6e1a4ab222ef/exec-a500e5cf-5e9d-4407-9962-c12672c02387.png",
+      "ownedPath": "content/dictionary/media/illustrations/batch-gh/szkola-284.png",
+      "sha256": "310c7f90bfaed38bdb38b1792ab56667203afa4bb90767a98ce5e45492df71a6",
+      "bytes": 2043753,
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "thumbnailPath": "content/dictionary/media/illustrations/batch-gh/szkola-284-qa.png",
+      "producerInspection": "PASS: school entrance, children, backpacks, teacher; original and 160px thumbnail viewed",
+      "qualityStatus": "PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "lemma": "sklep",
+      "selectionNumber": 276,
+      "prompt": "Small grocery shop interior with unlabelled shelves, checkout and customer carrying basket; warm off-white educational illustration; no text, logos, mascot or branding.",
+      "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096da-35ee-7300-ad68-6e1a4ab222ef/exec-e3e27518-5de1-4190-9adf-ee5a4cb43ee7.png",
+      "ownedPath": "content/dictionary/media/illustrations/batch-gh/sklep-276.png",
+      "sha256": "7f7619cc99004d5f054bb725e7dbaf37596225749ecc1c554c278f86a92dc265",
+      "bytes": 1906486,
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "thumbnailPath": "content/dictionary/media/illustrations/batch-gh/sklep-276-qa.png",
+      "producerInspection": "PASS: shop interior, shelves, checkout, basket; original and 160px thumbnail viewed",
+      "qualityStatus": "PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "lemma": "szpital",
+      "selectionNumber": 358,
+      "prompt": "Hospital ward with two beds, plain medical monitors, nurse beside patient; warm educational illustration; no text, numerals, logos, mascot or branding.",
+      "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096da-35ee-7300-ad68-6e1a4ab222ef/exec-c7a8a682-822b-4d2e-9102-ec9dc7ea53a4.png",
+      "ownedPath": "content/dictionary/media/illustrations/batch-gh/szpital-358.png",
+      "sha256": "f90531b24e65faa5a9a08a743fc7bb97dd2ba2b7c3b2cb1c2cce47fa2baf508e",
+      "bytes": 1828603,
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "thumbnailPath": "content/dictionary/media/illustrations/batch-gh/szpital-358-qa.png",
+      "producerInspection": "PASS: hospital ward, two beds, nurse and patient; original and 160px thumbnail viewed",
+      "qualityStatus": "PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "lemma": "pociąg",
+      "selectionNumber": 266,
+      "prompt": "Passenger train with locomotive and several carriages waiting beside railway platform; warm educational illustration; no text, logos, mascot or branding.",
+      "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096da-35ee-7300-ad68-6e1a4ab222ef/exec-08d71ea9-dbbc-4b09-bc3d-4ff399b1beee.png",
+      "ownedPath": "content/dictionary/media/illustrations/batch-gh/pociag-266.png",
+      "sha256": "bc8d8d9ada40a0c8d10615aa48522aac8c108ca6efaaa933cdeaf33884850e1e",
+      "bytes": 2120492,
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "thumbnailPath": "content/dictionary/media/illustrations/batch-gh/pociag-266-qa.png",
+      "producerInspection": "PASS: locomotive, carriages, platform; original and 160px thumbnail viewed",
+      "qualityStatus": "PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "lemma": "autobus",
+      "selectionNumber": 264,
+      "prompt": "Large city bus with rows of windows and rubber tires stopping beside pavement; warm educational illustration; no text, logos, mascot or branding.",
+      "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096da-35ee-7300-ad68-6e1a4ab222ef/exec-f689aea6-2789-4ad0-b625-3d7457b7b434.png",
+      "ownedPath": "content/dictionary/media/illustrations/batch-gh/autobus-264.png",
+      "sha256": "770ef5eef29c7e9cac5d2ec73b55e61dece8010eeec6a562b9118e8fe7436596",
+      "bytes": 2055822,
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "thumbnailPath": "content/dictionary/media/illustrations/batch-gh/autobus-264-qa.png",
+      "producerInspection": "PASS: city bus, windows, tires and pavement; original and 160px thumbnail viewed",
+      "qualityStatus": "PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "lemma": "samolot",
+      "selectionNumber": 267,
+      "prompt": "Passenger airplane with broad wings and two engines flying above distant city in clear daylight; warm educational illustration; no text, logos, mascot or branding.",
+      "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096da-35ee-7300-ad68-6e1a4ab222ef/exec-48ecc5b7-a3af-4ec1-9fc7-aafe6335f00b.png",
+      "ownedPath": "content/dictionary/media/illustrations/batch-gh/samolot-267.png",
+      "sha256": "93b819990dbec64c130d664d2c38d15e4dd37fa09f98801a15df27fb6710a14f",
+      "bytes": 1608709,
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "thumbnailPath": "content/dictionary/media/illustrations/batch-gh/samolot-267-qa.png",
+      "producerInspection": "PASS: airplane, wings, two engines, city; original and 160px thumbnail viewed",
+      "qualityStatus": "PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "lemma": "plecak",
+      "selectionNumber": 282,
+      "prompt": "Sturdy fabric backpack from behind and slightly side, two shoulder straps and zipped pocket; warm educational illustration; no text, logos, mascot or branding.",
+      "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096da-35ee-7300-ad68-6e1a4ab222ef/exec-b9fa3587-fccd-49c4-81cd-4b475125a4d6.png",
+      "ownedPath": "content/dictionary/media/illustrations/batch-gh/plecak-282.png",
+      "sha256": "d8837a0b274342262b5b53006c67a83c4414af977bee65ff985be0e4e6065d59",
+      "bytes": 2281762,
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "thumbnailPath": "content/dictionary/media/illustrations/batch-gh/plecak-282-qa.png",
+      "producerInspection": "PASS: backpack, straps, zipped pocket; original and 160px thumbnail viewed",
+      "qualityStatus": "PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "lemma": "but",
+      "selectionNumber": 366,
+      "prompt": "Single brown lace-up shoe from side with sole and laces visible; warm educational illustration; no text, numerals, logos, mascot or branding.",
+      "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096da-35ee-7300-ad68-6e1a4ab222ef/exec-06054e12-4216-4fc9-90b4-4a026620f4e2.png",
+      "ownedPath": "content/dictionary/media/illustrations/batch-gh/but-366.png",
+      "sha256": "4693835be4ded0a363ce4c130be299d741a80106842b1e8b4f476b56a23ee5a2",
+      "bytes": 1739427,
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "thumbnailPath": "content/dictionary/media/illustrations/batch-gh/but-366-qa.png",
+      "producerInspection": "REVIEW FLAG: shoe is clear but generated green check/red X symbols violate no-symbol constraint; original and 160px thumbnail viewed",
+      "qualityStatus": "PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "lemma": "koszula",
+      "selectionNumber": 363,
+      "prompt": "White long-sleeved button-up shirt with collar hanging on wooden hanger; warm educational illustration; no text, logos, mascot or branding.",
+      "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096da-35ee-7300-ad68-6e1a4ab222ef/exec-a0e457b2-90f1-4b08-a934-96e04b3f0955.png",
+      "ownedPath": "content/dictionary/media/illustrations/batch-gh/koszula-363.png",
+      "sha256": "f5c51ef14f80c5115f21d982c857fd61137318aa674280e7fe529ab812fe61d8",
+      "bytes": 1431429,
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "thumbnailPath": "content/dictionary/media/illustrations/batch-gh/koszula-363-qa.png",
+      "producerInspection": "PASS: shirt, collar, buttons, hanger; original and 160px thumbnail viewed",
+      "qualityStatus": "PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "lemma": "spodnie",
+      "selectionNumber": 364,
+      "prompt": "Full-length navy trousers hanging straight from clip hanger; warm educational illustration; no text, numerals, logos, mascot or branding.",
+      "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096da-35ee-7300-ad68-6e1a4ab222ef/exec-ceb98b4d-dce0-4d06-a3e2-d4ecefcf6b16.png",
+      "ownedPath": "content/dictionary/media/illustrations/batch-gh/spodnie-364.png",
+      "sha256": "8e3f52d34ae5d1abf89155bd3b11ced3ed91ad30452b0edc667ced89fcddaae3",
+      "bytes": 1499726,
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "thumbnailPath": "content/dictionary/media/illustrations/batch-gh/spodnie-364-qa.png",
+      "producerInspection": "PASS: trousers and clip hanger; original and 160px thumbnail viewed",
+      "qualityStatus": "PENDING_INDEPENDENT_REVIEW"
+    }
+  ],
+  "status": "QUARANTINED_PENDING_GLYPH_REPAIRS"
+}

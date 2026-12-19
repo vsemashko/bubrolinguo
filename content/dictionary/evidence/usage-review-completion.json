@@ -1,0 +1,11 @@
+{
+  "observedAt": "2026-09-12T17:55:47.688311+00:00",
+  "codexUsedPercent": 32,
+  "ollamaUsedPercent": 5.45,
+  "ollamaUsedUSD": 16.35,
+  "ollamaIncludedUSD": 300,
+  "source": "liveCodex tool and refreshedSafari usage; review tab restored",
+  "dispatchPolicy": "boundednativejobs, stop80%; noOllama inference orpaidfallback",
+  "ollamaObservedAt": "2026-09-12T17:56:29.450959+00:00",
+  "note": "Ollama refreshed after previous combined receipt write; this timestamp belongs to the new actual UI observation."
+}

@@ -1,0 +1,88 @@
+{
+  "tool": "built-in image_gen",
+  "imageCalls": 5,
+  "styleVersion": "dictionary-neutral-illustration-0.1",
+  "entries": [
+    {
+      "lemma": "jabłko",
+      "selectionNumber": 239,
+      "prompt": "Use case: illustration-story. Asset type: original Polish dictionary raster illustration for APPLE, square, readable at 160px. Create one distinct image of one red-and-green apple with a stem and leaf beside a cut apple half clearly showing the core and a few brown seeds. The apples are the large unmistakable focal subject. Input image is STYLE REFERENCE ONLY: match its warm offwhite background, restrained educational editorial illustration family, softly shaded clean shapes and warm muted colors. Minimal surface shadow and generous clean margins. Natural fruit; no faces or mascot. No text, letters, numerals, labels, logos, watermark, branding, collage or spritesheet.",
+      "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096bd-05d9-7971-a77d-78a1d85da915/exec-3986586f-f154-4d3d-8df9-5449da1197de.png",
+      "ownedPath": "content/dictionary/media/illustrations/batch-c/jablko.png",
+      "qualityStatus": "PENDING_INDEPENDENT_REVIEW",
+      "SHA256": "74147f1ccfa8023d6dcd68025f318f99951dc6cb73311614f920ef09048127be",
+      "bytes": 1608989,
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "thumbnailPath": "content/dictionary/media/illustrations/batch-c/qa/jablko.png",
+      "producerInspection": "Inspected full generated output and actual 160px thumbnail. Whole red-green apple and cut half with seeds are clear. Natural fruit shape; no text, logo or character artifacts visible. Leaf and half remain distinct at thumbnail size."
+    },
+    {
+      "lemma": "samochód",
+      "selectionNumber": 263,
+      "prompt": "Use case: illustration-story. Asset type: original Polish dictionary raster illustration for CAR, square, readable at 160px. Create one distinct image of an ordinary compact passenger car parked beside a house. The car must be the large clear focal subject, viewed from a slightly elevated three-quarter angle with recognizable cabin, windshield, doors, headlights and four-wheel vehicle structure; show near wheels and plausible glimpses of far wheels according to perspective, never add extra wheels. House detail is small and secondary. Input image is STYLE REFERENCE ONLY: match its warm offwhite background, restrained educational editorial illustration family, softly shaded clean shapes and warm muted colors. Clean margins. Original unbranded vehicle, blank plate, no faces or mascot. No text, letters, numerals, labels, logos, watermark, branding, collage or spritesheet.",
+      "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096bd-05d9-7971-a77d-78a1d85da915/exec-d142f27f-ed59-4ed3-b595-a4170ad7be11.png",
+      "ownedPath": "content/dictionary/media/illustrations/batch-c/samochod.png",
+      "qualityStatus": "PENDING_INDEPENDENT_REVIEW",
+      "SHA256": "a89ae82e7ddb333656aff2fd8971441315f3c8496cc43a6fde44d09e06b32f24",
+      "bytes": 1726477,
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "thumbnailPath": "content/dictionary/media/illustrations/batch-c/qa/samochod.png",
+      "producerInspection": "Inspected full generated output and actual 160px thumbnail. Compact passenger car is clear and dominates house background; cabin and two near wheels visible. Far wheels hidden by body/perspective, so four wheels are implied rather than all individually visible; independent reviewer should assess brief compliance. Plate blank and no visible branding."
+    },
+    {
+      "lemma": "książka",
+      "selectionNumber": 292,
+      "prompt": "Use case: illustration-story. Asset type: original Polish dictionary raster illustration for BOOK, square, readable at 160px. Create one distinct image of an open hardcover book with a thick block of cream pages and a cloth ribbon bookmark, viewed at an angle to clearly show binding, covers, page thickness and open spread. Pages completely blank with NO text or symbols. The book is the single large central focal subject. Input image is STYLE REFERENCE ONLY: match its warm offwhite background, restrained educational editorial illustration family, softly shaded clean shapes and warm muted colors. Minimal surface shadow, generous clean margins, muted teal cloth hardcover. No characters or mascot. No text, letters, numerals, labels, logos, watermark, branding, collage or spritesheet.",
+      "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096bd-05d9-7971-a77d-78a1d85da915/exec-e0584d7e-7877-4007-bdcf-b600b1462c80.png",
+      "ownedPath": "content/dictionary/media/illustrations/batch-c/ksiazka.png",
+      "qualityStatus": "PENDING_INDEPENDENT_REVIEW",
+      "SHA256": "00b0da279749c05c56e8cf2dc252708354956130712eb2c66f8295eef050cf33",
+      "bytes": 1367823,
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "thumbnailPath": "content/dictionary/media/illustrations/batch-c/qa/ksiazka.png",
+      "producerInspection": "Inspected full generated output and actual 160px thumbnail. Open hardcover, thick page edges and ribbon bookmark clear. Blank pages and clean margins; no visible text or branding. Book could also read as a blank journal, but physical book sense is clear."
+    },
+    {
+      "lemma": "telefon",
+      "selectionNumber": 302,
+      "prompt": "Use case: illustration-story. Asset type: original Polish dictionary raster illustration for PHONE, square, readable at 160px. Create one distinct image of a smartphone with a completely blank dark screen beside a small bowl of oranges on a kitchen counter. The smartphone must be the large clear foreground focal subject, propped at a slight angle so its recognizable rectangular screen, rounded frame, small speaker slit and side buttons are visible. Bowl of oranges remains smaller and secondary. Input image is STYLE REFERENCE ONLY: match its warm offwhite background, restrained educational editorial illustration family, softly shaded clean shapes and warm muted colors. Sparse kitchen suggestion and clean margins. Original unbranded phone, no screen icons or characters, no mascot. No text, letters, numerals, labels, logos, watermark, branding, collage or spritesheet.",
+      "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096bd-05d9-7971-a77d-78a1d85da915/exec-cd504fe4-1215-4753-805c-64c420121b7d.png",
+      "ownedPath": "content/dictionary/media/illustrations/batch-c/telefon.png",
+      "qualityStatus": "PENDING_INDEPENDENT_REVIEW",
+      "SHA256": "4ab3d5d462fac03262ffe535eb980384951f297b04934c30f76bc6ba3f288b93",
+      "bytes": 1525169,
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "thumbnailPath": "content/dictionary/media/illustrations/batch-c/qa/telefon.png",
+      "producerInspection": "Inspected full generated output and actual 160px thumbnail. Large smartphone with blank screen clearly dominates bowl of oranges. Kitchen background is more elaborate than sparse object references, but subject silhouette remains strong. Upright tilted pose lacks a visible support. No visible text, logo or mascot."
+    },
+    {
+      "lemma": "stół",
+      "selectionNumber": 204,
+      "prompt": "Use case: illustration-story. Asset type: original Polish dictionary raster illustration for TABLE, square, readable at 160px. Create one distinct image of a plain rectangular wooden dining table with exactly four straight legs and a single plain ceramic plate resting on its tabletop, viewed at a three-quarter angle. Arrange view so all four legs are distinguishable naturally, the table is the single large focal subject, whole tabletop and legs inside frame. No chairs, no other furniture, no extra dishes. Input image is STYLE REFERENCE ONLY: match its warm offwhite background, restrained educational editorial illustration family, softly shaded clean shapes and warm muted colors. Minimal floor shadow, generous clean margins. No characters or mascot. No text, letters, numerals, labels, logos, watermark, branding, collage or spritesheet.",
+      "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096bd-05d9-7971-a77d-78a1d85da915/exec-f0ecc95b-07ad-4d31-8e90-31382edb27c5.png",
+      "ownedPath": "content/dictionary/media/illustrations/batch-c/stol.png",
+      "qualityStatus": "PENDING_INDEPENDENT_REVIEW",
+      "SHA256": "ae58457b951426533fbf3337ba2e054dfeb854a384218d30de661c62f1609286",
+      "bytes": 1276158,
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "thumbnailPath": "content/dictionary/media/illustrations/batch-c/qa/stol.png",
+      "producerInspection": "Inspected full generated output and actual 160px thumbnail. Plain table, exactly four distinguishable legs, and one plate clear. Whole table within frame with clean background; no visible extra furniture, text or branding."
+    }
+  ],
+  "producerInspectionScope": "Producer visual inspection only; no independent acceptance claim."
+}

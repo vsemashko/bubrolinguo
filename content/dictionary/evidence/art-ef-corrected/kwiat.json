@@ -1,0 +1,19 @@
+{
+  "lemma": "kwiat",
+  "selectionNumber": 329,
+  "prompt": "One pink flower with layered petals, stem and two green leaves in close view. Original scene; no text, numerals, logos or mascots.",
+  "promptStatus": "intended job prompt; exact original call association not asserted",
+  "associationMethod": "Original-to-owned exact SHA256; word association reconstructed from independent actual-image audit05 and direct parent soup inspection; awaiting corrected association retest",
+  "priorFaultyManifest": "evidence/art-batch-ef-generation.json",
+  "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096d0-cefa-7572-8c79-0e0fc94fe417/exec-22a8806e-caff-4406-8df0-3f0df6bfe68f.png",
+  "ownedPath": "content/dictionary/media/illustrations/batch-ef-corrected/kwiat.png",
+  "SHA256": "050170d4f32cbf39fa1632ac84149a64e8f0607b42fc447a0ad1078f004c8a28",
+  "bytes": 1478515,
+  "dimensions": {
+    "width": 1254,
+    "height": 1254
+  },
+  "thumbnailPath": "content/dictionary/media/illustrations/batch-ef-corrected/kwiat-160.png",
+  "sourceCopyHashMatch": true,
+  "qualityStatus": "PENDING_INDEPENDENT_REVIEW"
+}

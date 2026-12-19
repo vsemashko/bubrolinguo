@@ -1,0 +1,19 @@
+{
+  "lemma": "drzewo",
+  "selectionNumber": 328,
+  "prompt": "One mature tree with thick trunk, spreading branches and a green crown on a lawn. Original scene; no text, numerals, logos or mascots.",
+  "promptStatus": "intended job prompt; exact original call association not asserted",
+  "associationMethod": "Original-to-owned exact SHA256; word association reconstructed from independent actual-image audit05 and direct parent soup inspection; awaiting corrected association retest",
+  "priorFaultyManifest": "evidence/art-batch-ef-generation.json",
+  "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096d0-cefa-7572-8c79-0e0fc94fe417/exec-338cbd0c-6d3c-41d0-8fab-cc2fa3cee5f6.png",
+  "ownedPath": "content/dictionary/media/illustrations/batch-ef-corrected/drzewo.png",
+  "SHA256": "bbea474775b540fdfd6cac0dec56c5a38fd79867c47da4c0cbf67af494c07533",
+  "bytes": 2313522,
+  "dimensions": {
+    "width": 1254,
+    "height": 1254
+  },
+  "thumbnailPath": "content/dictionary/media/illustrations/batch-ef-corrected/drzewo-160.png",
+  "sourceCopyHashMatch": true,
+  "qualityStatus": "PENDING_INDEPENDENT_REVIEW"
+}

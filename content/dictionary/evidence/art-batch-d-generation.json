@@ -1,0 +1,124 @@
+{
+  "schemaVersion": "1.0",
+  "styleVersion": "dictionary-neutral-illustration-0.1",
+  "generationMode": "built-in image_gen",
+  "imageCalls": 5,
+  "status": "PENDING_INDEPENDENT_REVIEW",
+  "styleReferences": [
+    "content/dictionary/media/illustrations/woda-v1.png",
+    "content/dictionary/media/illustrations/dom-v1.png"
+  ],
+  "entries": [
+    {
+      "lemma": "krzesło",
+      "selectionNumber": 205,
+      "prompt": "Use case: illustration-story. One original square raster dictionary illustration for Polish krzesło, chair. One ordinary wooden dining chair, three-quarter view, with a clear wooden backrest, exactly four structurally plausible legs, and a soft sage-green seat cushion. Whole chair visible with generous margins. Plain warm offwhite wall and subtle floor shadow, no other furniture or objects. Unmistakable chair silhouette at160px. Attached house illustration is STYLE REFERENCE ONLY, not subject: restrained educational editorial painted artwork, gentle texture, clean shapes, warm wood, sage and muted teal palette. No people, mascot, text, letters, numbers, labels, logos, watermark or collage.",
+      "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096bd-4321-7153-b927-f5c1c69ab834/exec-91b6aeb5-7741-4e0c-9132-4b757bcf5c07.png",
+      "ownedPath": "content/dictionary/media/illustrations/batch-d/krzeslo-v1.png",
+      "producerInspection": {
+        "reviewer": "batch-d-producer",
+        "originalViewed": true,
+        "thumbnailViewed": true,
+        "thumbnailPath": "content/dictionary/media/illustrations/batch-d/krzeslo-v1-160.png",
+        "thumbnailSize": 160,
+        "notes": "Inspected original and sips 160px thumbnail. Ordinary dining chair has clear backrest, sage cushion and four visible legs. Isolated clean silhouette remains immediately recognizable at thumbnail size; style matches family. No visible text or mascot."
+      },
+      "qualityStatus": "PENDING_INDEPENDENT_REVIEW",
+      "SHA256": "1cdac949fbe7f3dbffc603ab0cb8642ad35cbc7260daa0e7e5d89b86c6c4f9a8",
+      "bytes": 1416297,
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      }
+    },
+    {
+      "lemma": "łóżko",
+      "selectionNumber": 206,
+      "prompt": "Use case: illustration-story. One original square raster dictionary illustration for Polish łóżko, bed. A neatly made ordinary wooden bed shown fully in three-quarter view with visible bedframe, headboard, legs, one pillow and folded-back sage-green blanket. A small natural domestic cat asleep near the foot of the bed, clearly secondary in size. Bed silhouette and pillow dominate and remain immediately recognizable at160px. Plain warm offwhite background with subtle floor shadow; no other furniture. Attached house image is STYLE REFERENCE ONLY: restrained educational editorial painted illustration, gentle texture, warm natural wood, cream linen and sage. No people, anthropomorphic mascot, text, letters, numbers, labels, logos, watermark or collage. Generous margins.",
+      "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096bd-4321-7153-b927-f5c1c69ab834/exec-54a978fe-aff9-4525-aef4-0198b2ca77f8.png",
+      "ownedPath": "content/dictionary/media/illustrations/batch-d/lozko-v1.png",
+      "producerInspection": {
+        "reviewer": "batch-d-producer",
+        "originalViewed": true,
+        "thumbnailViewed": true,
+        "thumbnailPath": "content/dictionary/media/illustrations/batch-d/lozko-v1-160.png",
+        "thumbnailSize": 160,
+        "notes": "Inspected original and sips 160px thumbnail. Bed frame, headboard, pillow and blanket clearly recognizable. Small sleeping cat at foot remains secondary and does not obscure meaning. Warm painted educational style matches. No visible text or mascot."
+      },
+      "qualityStatus": "PENDING_INDEPENDENT_REVIEW",
+      "SHA256": "5ced2f5e241f9894d247b9a01dc69ce773865ca7f9c00d5ce3180e9996a50b01",
+      "bytes": 1572790,
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      }
+    },
+    {
+      "lemma": "okno",
+      "selectionNumber": 201,
+      "prompt": "Use case: illustration-story. One original square raster dictionary illustration for Polish okno, window. An open ordinary kitchen casement window seen from inside, with wooden frame, transparent glass panes, visible simple handle and one casement swung inward. A light cream curtain moves gently beside it, leaving frame unobstructed. Hint of pale blue sky and muted greenery outside; plain warm offwhite kitchen wall, modest sill. Entire window prominently framed, dominant unmistakable window silhouette at160px, not a doorway. Attached house illustration is STYLE REFERENCE ONLY: restrained educational editorial painted illustration, gentle texture, natural warm wood, muted sage and teal. No other furnishings, people, mascot, text, letters, numbers, logos, labels, watermark or collage.",
+      "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096bd-4321-7153-b927-f5c1c69ab834/exec-444eee34-2505-4eed-9dab-809080396dac.png",
+      "ownedPath": "content/dictionary/media/illustrations/batch-d/okno-v1.png",
+      "producerInspection": {
+        "reviewer": "batch-d-producer",
+        "originalViewed": true,
+        "thumbnailViewed": true,
+        "thumbnailPath": "content/dictionary/media/illustrations/batch-d/okno-v1-160.png",
+        "thumbnailSize": 160,
+        "notes": "Inspected original and sips 160px thumbnail. Open casement window with glass panes, handle, frame and sill reads clearly as window; cream curtain and outdoor greenery are subordinate. No visible text or mascot."
+      },
+      "qualityStatus": "PENDING_INDEPENDENT_REVIEW",
+      "SHA256": "47db2a5701c4487cea56317a8d09b7014546b2f6b64b415a38b4dc31b87cefc9",
+      "bytes": 1903090,
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      }
+    },
+    {
+      "lemma": "drzwi",
+      "selectionNumber": 200,
+      "prompt": "Use case: illustration-story. One original square raster dictionary illustration for Polish drzwi, door. One ordinary solid interior wooden door in a complete simple frame, partly open about35degrees, clear brass lever handle and visible hinges on the hinge side. Full door from top to threshold with plain wall around it and minimal floor shadow; narrow opening shows quiet cream interior, no furnishings. Whole door silhouette dominant and unmistakable at160px. Attached house image STYLE REFERENCE ONLY: restrained educational editorial painted illustration, subtle soft texture, warm offwhite background, muted teal door with warm natural wood frame, clean contours. No glass windows in door, no people, mascot, text, letters, numbers, labels, logos, arrows, watermark or collage. Generous margins.",
+      "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096bd-4321-7153-b927-f5c1c69ab834/exec-3506d549-fca1-4584-a632-4013729754b3.png",
+      "ownedPath": "content/dictionary/media/illustrations/batch-d/drzwi-v1.png",
+      "producerInspection": {
+        "reviewer": "batch-d-producer",
+        "originalViewed": true,
+        "thumbnailViewed": true,
+        "thumbnailPath": "content/dictionary/media/illustrations/batch-d/drzwi-v1-160.png",
+        "thumbnailSize": 160,
+        "notes": "Inspected original and sips 160px thumbnail. Full partly open interior door in wooden frame; lever handle and hinges visible at original resolution, door opening and handle remain recognizable at160px. No visible text or mascot."
+      },
+      "qualityStatus": "PENDING_INDEPENDENT_REVIEW",
+      "SHA256": "5d60a1e7083c6f4f44b6b35eccd30e60ed309fc1c0d255ac68e1114309421cc4",
+      "bytes": 1451770,
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      }
+    },
+    {
+      "lemma": "rower",
+      "selectionNumber": 268,
+      "prompt": "Use case: illustration-story. One original square raster dictionary illustration for Polish rower, bicycle. An ordinary simple bicycle in exact side profile, full object visible with generous margins: exactly two equal round wheels, coherent diamond frame, one saddle, correct handlebars and front fork, pedals with crank at bottom bracket and a visible chain linking chainring to rear wheel hub. No rider, basket, baggage, motor or extra wheels. Mechanically plausible uncluttered silhouette; bicycle instantly clear at160px. Teal painted frame, dark charcoal tires, warm brown saddle and handle grips. Plain warm offwhite background and subtle ground shadow. Attached house image STYLE REFERENCE ONLY: restrained educational editorial painted artwork, gentle paper texture, clean contours and soft shading. No text, letters, numbers, brand/logo, labels, watermark, mascot or collage.",
+      "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096bd-4321-7153-b927-f5c1c69ab834/exec-2354229c-56c6-4da6-a3eb-1c11c078f15e.png",
+      "ownedPath": "content/dictionary/media/illustrations/batch-d/rower-v1.png",
+      "producerInspection": {
+        "reviewer": "batch-d-producer",
+        "originalViewed": true,
+        "thumbnailViewed": true,
+        "thumbnailPath": "content/dictionary/media/illustrations/batch-d/rower-v1-160.png",
+        "thumbnailSize": 160,
+        "notes": "Inspected original and sips 160px thumbnail. Bicycle silhouette unmistakable with two round wheels, diamond frame, saddle, handlebars, pedals and chain. Fine spokes and chain simplify at160px as expected; identity remains clear. No visible text or mascot."
+      },
+      "qualityStatus": "PENDING_INDEPENDENT_REVIEW",
+      "SHA256": "de8982ef7f53e9b5cf464d4566386e3938a9ec5d77fbc7b6368162a34fe0c96d",
+      "bytes": 1457537,
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      }
+    }
+  ],
+  "generatedAt": "2026-09-12T18:06:37.062270+00:00"
+}

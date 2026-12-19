@@ -1,0 +1,238 @@
+[
+  {
+    "lemma": "ręka",
+    "partOfSpeech": "noun",
+    "sense": "hand",
+    "meaning": {
+      "en": "hand",
+      "ru": "кисть руки"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "feminine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "ręki"
+      },
+      {
+        "label": "nominative plural",
+        "value": "ręce"
+      }
+    ],
+    "example": {
+      "pl": "Mam klucz w ręce.",
+      "en": "I have a key in my hand.",
+      "ru": "У меня в руке ключ."
+    },
+    "acceptedAnswers": [
+      "ręka",
+      "dłoń"
+    ],
+    "usageNote": {
+      "en": "Here ręka means the hand, from the wrist to the fingers; dłoń is also accepted for this sense. In other contexts ręka can mean the whole upper limb, translated as arm. Russian рука covers both hand and arm.",
+      "ru": "Здесь ręka означает кисть руки; для этого значения подходит и dłoń. В других контекстах ręka может обозначать всю верхнюю конечность (по-английски arm). Русское рука охватывает оба значения."
+    },
+    "topic": "body",
+    "illustrationBrief": "Original close-up of an adult human hand, visible from the wrist to all five fingers, holding one small brass key against a plain pale background. No mascot, writing, labels, or symbols.",
+    "recognitionDistractors": [
+      "noga",
+      "głowa",
+      "ucho"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "sources": [
+      "https://wsjp.pl/haslo/podglad/15951/reka"
+    ]
+  },
+  {
+    "lemma": "iść",
+    "partOfSpeech": "verb",
+    "sense": "go-on-foot",
+    "meaning": {
+      "en": "to go on foot",
+      "ru": "идти пешком"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "idę"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "idzie"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "szedł"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "szła"
+      }
+    ],
+    "example": {
+      "pl": "Idę do sklepu.",
+      "en": "I am walking to the shop.",
+      "ru": "Я иду в магазин."
+    },
+    "acceptedAnswers": [
+      "iść"
+    ],
+    "usageNote": {
+      "en": "Use iść for movement on foot in one direction, including a trip happening now. Chodzić commonly describes repeated walking; jechać describes travel by vehicle. They are not accepted equivalents for this sense.",
+      "ru": "Iść обозначает движение пешком в одном направлении, в том числе сейчас. Chodzić обычно описывает повторяющееся хождение, а jechać — поездку на транспорте. Для данного значения они не принимаются как эквиваленты."
+    },
+    "topic": "movement",
+    "illustrationBrief": "Original side view of a person in everyday clothes walking along a pavement toward a small shop with fruit visible in its window. One foot is raised mid-step; both feet and the destination are visible. No mascot, text, or signs.",
+    "recognitionDistractors": [
+      "spać",
+      "jeść",
+      "czytać"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "sources": [
+      "https://wsjp.pl/haslo/podglad/19012/isc/5066139/do-domu"
+    ]
+  },
+  {
+    "lemma": "uczyć się",
+    "partOfSpeech": "verb",
+    "sense": "learn",
+    "meaning": {
+      "en": "to learn; to study",
+      "ru": "учиться; изучать"
+    },
+    "forms": [
+      {
+        "label": "aspect",
+        "value": "imperfective"
+      },
+      {
+        "label": "present 1st person singular",
+        "value": "uczę się"
+      },
+      {
+        "label": "present 3rd person singular",
+        "value": "uczy się"
+      },
+      {
+        "label": "past 3rd person singular masculine",
+        "value": "uczył się"
+      },
+      {
+        "label": "past 3rd person singular feminine",
+        "value": "uczyła się"
+      }
+    ],
+    "example": {
+      "pl": "Uczę się polskiego.",
+      "en": "I am learning Polish.",
+      "ru": "Я учу польский язык."
+    },
+    "acceptedAnswers": [
+      "uczyć się"
+    ],
+    "usageNote": {
+      "en": "Keep się: uczyć się means to learn, while uczyć kogoś means to teach someone. The subject studied takes the genitive, as in uczyć się polskiego. Russian учить can mean either learn or teach depending on its objects.",
+      "ru": "Не опускайте się: uczyć się означает учиться или изучать, а uczyć kogoś — учить кого-либо. Название изучаемого предмета стоит в родительном падеже: uczyć się polskiego. Русское учить может означать и изучение, и преподавание — в зависимости от дополнений."
+    },
+    "topic": "learning",
+    "illustrationBrief": "Original everyday scene of an adult learner sitting alone at a kitchen table, looking between an open textbook and a notebook while holding a pencil and wearing headphones. Pages contain only abstract non-letter marks. No instructor, mascot, readable text, or logos.",
+    "recognitionDistractors": [
+      "gotować",
+      "tańczyć",
+      "odpoczywać"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "sources": [
+      "https://wsjp.pl/haslo/podglad/16905/uczyc-sie/4762109/wiersza"
+    ]
+  },
+  {
+    "lemma": "dzisiaj",
+    "partOfSpeech": "adverb",
+    "sense": "today",
+    "meaning": {
+      "en": "today",
+      "ru": "сегодня"
+    },
+    "forms": [
+      {
+        "label": "inflection",
+        "value": "invariable"
+      }
+    ],
+    "example": {
+      "pl": "Dzisiaj jestem w domu.",
+      "en": "I am at home today.",
+      "ru": "Сегодня я дома."
+    },
+    "acceptedAnswers": [
+      "dzisiaj",
+      "dziś"
+    ],
+    "usageNote": {
+      "en": "Dziś and dzisiaj both mean today and are accepted here. This entry refers to the current day; the broader meaning nowadays is a separate sense. Dzisiejszy is an adjective meaning today’s, not an equivalent adverb.",
+      "ru": "Dziś и dzisiaj означают сегодня; здесь принимаются оба варианта. Это значение относится к текущему дню; значение в наши дни рассматривается отдельно. Dzisiejszy — прилагательное сегодняшний, а не эквивалентное наречие."
+    },
+    "topic": "time",
+    "illustrationBrief": "Original scene of a person at home pointing at one highlighted square on a simple wall calendar, with the current daylight visible through a nearby window. All calendar squares are blank; no numbers, writing, mascot, or logos.",
+    "recognitionDistractors": [
+      "wczoraj",
+      "jutro",
+      "zawsze"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [
+      "A text-free calendar image cannot uniquely establish today; use it with the written meaning and example, not as a standalone image-only question."
+    ],
+    "sources": [
+      "https://wsjp.pl/haslo/podglad/26978/dzisiaj/5086150/danego-dnia"
+    ]
+  },
+  {
+    "lemma": "pod",
+    "partOfSpeech": "preposition",
+    "sense": "under-location",
+    "meaning": {
+      "en": "under; beneath",
+      "ru": "под"
+    },
+    "forms": [
+      {
+        "label": "inflection",
+        "value": "invariable"
+      }
+    ],
+    "example": {
+      "pl": "Kot śpi pod stołem.",
+      "en": "The cat is sleeping under the table.",
+      "ru": "Кот спит под столом."
+    },
+    "acceptedAnswers": [
+      "pod"
+    ],
+    "usageNote": {
+      "en": "For a location, pod takes the instrumental: pod stołem (under the table). For movement into a position underneath, it takes the accusative: Kot wchodzi pod stół (The cat is going under the table). Movement while already underneath still uses the instrumental: Kot biega pod stołem.",
+      "ru": "При обозначении места pod требует творительного падежа: pod stołem (под столом). Движение в положение под предметом требует винительного: Kot wchodzi pod stół (Кот заходит под стол). Движение уже под предметом сохраняет творительный: Kot biega pod stołem (Кот бегает под столом)."
+    },
+    "topic": "position",
+    "illustrationBrief": "Original low side view of a domestic cat sleeping on the floor directly beneath the center of a plain four-legged table. The tabletop clearly covers the cat from above and all four table legs are visible. No mascot, writing, or arrows.",
+    "recognitionDistractors": [
+      "nad",
+      "przed",
+      "za"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  }
+]

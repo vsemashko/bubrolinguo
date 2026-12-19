@@ -1,0 +1,1947 @@
+{
+  "reviewId": "word-media-review-05",
+  "reviewer": "independent Codex word_media_evaluator",
+  "reviewedAtUtc": "2026-09-12T18:37:15.462577+00:00",
+  "scope": "Exactly20 owned originals plus their20 QA thumbnails viewed; all20 recorded source paths hashed; no new generation or remapping",
+  "threshold": 90,
+  "status": "FAIL_ASSOCIATION_AUDIT",
+  "summary": {
+    "originalsViewed": 20,
+    "thumbnailsViewed": 20,
+    "EFassignedWordPass": 0,
+    "EFassignedWordFail": 10,
+    "GHassignedBroadSubjectPass": 10,
+    "GHvisualPass": 7,
+    "GHvisualRevise": 2,
+    "GHvisualFail": 1,
+    "recordedSourceExistsCount": 20,
+    "sourceHashMatchesOwnedCount": 11,
+    "sourceHashMismatchCount": 9,
+    "ownedMetadataHashMatchCount": 20,
+    "originalDimensionsMismatchCount": 1,
+    "approvedForAdoptionByThisAudit": 0
+  },
+  "candidateArtifacts": [
+    {
+      "path": "content/dictionary/evidence/art-batch-ef-generation.json",
+      "exists": true,
+      "sha256": "308c8f8440d41ad1da8827a19488efc654f066c78f0ea66e835e7dccd76c32e1",
+      "bytes": 8881
+    },
+    {
+      "path": "content/dictionary/source/illustration-jobs/batch-ef.json",
+      "exists": true,
+      "sha256": "8ec7eabfae2494ba19d64c87da374590c73c928e007a190c497bc445f1522c6c",
+      "bytes": 3381
+    },
+    {
+      "path": "content/dictionary/evidence/art-batch-gh-generation.json",
+      "exists": true,
+      "sha256": "7113587dfd7596e1a66a302626cb314d27715691afe10f3996bd711578eb4ad2",
+      "bytes": 8469
+    },
+    {
+      "path": "content/dictionary/source/illustration-jobs/batch-gh.json",
+      "exists": true,
+      "sha256": "84570751dc33eb3dad67ec7af49734ea5b3b02e9c554be622b7ed9be0c16265e",
+      "bytes": 3642
+    }
+  ],
+  "entries": [
+    {
+      "batch": "ef",
+      "recordedMetadata": {
+        "lemma": "ser",
+        "selectionNumber": 228,
+        "prompt": "Original scene: A wedge of firm yellow cheese with two thin slices beside it on a board. No mascot, readable text, labels, or logos.",
+        "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096d0-cefa-7572-8c79-0e0fc94fe417/exec-22a8806e-caff-4406-8df0-3f0df6bfe68f.png",
+        "ownedPath": "content/dictionary/media/illustrations/batch-ef/1.png",
+        "sha256": "f154a0a53f46f1f424ba78a71909fafed13873d3ca6e6960148d7fba49fd3ca7",
+        "bytes": 1216280,
+        "dimensions": {
+          "width": 1254,
+          "height": 1254
+        },
+        "thumbnailPath": "content/dictionary/media/illustrations/batch-ef/1-qa.png",
+        "producerInspection": "Source and 160 px QA thumbnail created; pending detailed independent review.",
+        "qualityStatus": "PENDING_INDEPENDENT_REVIEW"
+      },
+      "recordedJob": {
+        "selectionNumber": 228,
+        "lemma": "ser",
+        "sense": "cheese",
+        "meaning": {
+          "en": "cheese",
+          "ru": "сыр"
+        },
+        "illustrationBrief": "Original scene: A wedge of firm yellow cheese with two thin slices beside it on a board. No mascot, readable text, labels, or logos."
+      },
+      "original": {
+        "path": "content/dictionary/media/illustrations/batch-ef/1.png",
+        "exists": true,
+        "sha256": "f154a0a53f46f1f424ba78a71909fafed13873d3ca6e6960148d7fba49fd3ca7",
+        "bytes": 1216280,
+        "dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "thumbnail": {
+        "path": "content/dictionary/media/illustrations/batch-ef/1-qa.png",
+        "exists": true,
+        "sha256": "d70ce0edf999065c9d3a892c9c84369d2f2a9acb0cf18eda06027b5dff60c86b",
+        "bytes": 26202,
+        "dimensions": [
+          160,
+          160
+        ]
+      },
+      "recordedSourceFile": {
+        "path": "/Users/vsemashko/.codex/generated_images/01a096d0-cefa-7572-8c79-0e0fc94fe417/exec-22a8806e-caff-4406-8df0-3f0df6bfe68f.png",
+        "exists": true,
+        "sha256": "050170d4f32cbf39fa1632ac84149a64e8f0607b42fc447a0ad1078f004c8a28",
+        "bytes": 1478515,
+        "dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "sourceFileMatchesOwned": false,
+      "ownedHashMatchesMetadata": true,
+      "ownedDimensionsMatchMetadata": true,
+      "provenanceErrors": [
+        "recorded generated-source SHA256 does not match owned file SHA256"
+      ],
+      "originalActuallyViewed": true,
+      "thumbnailActuallyViewed": true,
+      "actualDepictedSubject": "partly peeled yellow banana",
+      "depictedSubjectConfidence": "HIGH",
+      "assignedWordSemanticStatus": "FAIL",
+      "suggestedCorrectWord": "banan",
+      "suggestedWordStatus": "NOT_A_REMAP_OR_PROMPT_PROVENANCE_APPROVAL",
+      "visualVerdict": {
+        "score": 0,
+        "verdict": "fail",
+        "category_match": false,
+        "differences": [
+          "Assigned ser / cheese, but actual image depicts partly peeled yellow banana."
+        ],
+        "suggestions": [
+          "Keep quarantined. Recover the exact generation-call prompt/result/source association; only then issue a new reviewed manifest or generate a correctly associated replacement. Suggested word is a semantic clue, not remapping approval."
+        ],
+        "reasoning": "The actual original and thumbnail depict partly peeled yellow banana, not the assigned meaning. Readability/style quality cannot rescue an incorrect word association."
+      },
+      "thumbnailFindings": "Pale ribbed fruit, curved yellow peel; immediately recognizable at160px.",
+      "styleFindings": "Material detail is more realistic than the soft simplified anchors.",
+      "additionalFindings": "No actual soup image occurs among the10 owned EF candidates.",
+      "repairBrief": "Keep quarantined. Recover the exact generation-call prompt/result/source association; only then issue a new reviewed manifest or generate a correctly associated replacement. Suggested word is a semantic clue, not remapping approval.",
+      "adoptionStatus": "QUARANTINED_PENDING_VALID_ASSOCIATION_AND_REVIEW"
+    },
+    {
+      "batch": "ef",
+      "recordedMetadata": {
+        "lemma": "jajko",
+        "selectionNumber": 229,
+        "prompt": "Original scene: Two hen eggs next to one halved boiled egg showing its yellow yolk and white. No mascot, readable text, labels, or logos.",
+        "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096d0-cefa-7572-8c79-0e0fc94fe417/exec-82393df5-add6-419f-9069-2604ede71642.png",
+        "ownedPath": "content/dictionary/media/illustrations/batch-ef/2.png",
+        "sha256": "5b0e24b9e6bde3a3bffc002a4fc5865cee29623e62d83868bb735ff1fb50e126",
+        "bytes": 1807328,
+        "dimensions": {
+          "width": 1254,
+          "height": 1254
+        },
+        "thumbnailPath": "content/dictionary/media/illustrations/batch-ef/2-qa.png",
+        "producerInspection": "Source and 160 px QA thumbnail created; pending detailed independent review.",
+        "qualityStatus": "PENDING_INDEPENDENT_REVIEW"
+      },
+      "recordedJob": {
+        "selectionNumber": 229,
+        "lemma": "jajko",
+        "sense": "egg-food",
+        "meaning": {
+          "en": "egg",
+          "ru": "яйцо"
+        },
+        "illustrationBrief": "Original scene: Two hen eggs next to one halved boiled egg showing its yellow yolk and white. No mascot, readable text, labels, or logos."
+      },
+      "original": {
+        "path": "content/dictionary/media/illustrations/batch-ef/2.png",
+        "exists": true,
+        "sha256": "5b0e24b9e6bde3a3bffc002a4fc5865cee29623e62d83868bb735ff1fb50e126",
+        "bytes": 1807328,
+        "dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "thumbnail": {
+        "path": "content/dictionary/media/illustrations/batch-ef/2-qa.png",
+        "exists": true,
+        "sha256": "df7c77d7ed264ae608193dd28b2d6a60d2a42c9771bf9e4bb31a8773c57ae835",
+        "bytes": 38352,
+        "dimensions": [
+          160,
+          160
+        ]
+      },
+      "recordedSourceFile": {
+        "path": "/Users/vsemashko/.codex/generated_images/01a096d0-cefa-7572-8c79-0e0fc94fe417/exec-82393df5-add6-419f-9069-2604ede71642.png",
+        "exists": true,
+        "sha256": "6796eb0e54701a488ec628490abe3759d0955ed296dc1af3f51fae2d67d4c115",
+        "bytes": 1328925,
+        "dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "sourceFileMatchesOwned": false,
+      "ownedHashMatchesMetadata": true,
+      "ownedDimensionsMatchMetadata": true,
+      "provenanceErrors": [
+        "recorded generated-source SHA256 does not match owned file SHA256"
+      ],
+      "originalActuallyViewed": true,
+      "thumbnailActuallyViewed": true,
+      "actualDepictedSubject": "raindrops and vertical runnels on glass overlooking wet paving",
+      "depictedSubjectConfidence": "HIGH",
+      "assignedWordSemanticStatus": "FAIL",
+      "suggestedCorrectWord": "deszcz",
+      "suggestedWordStatus": "NOT_A_REMAP_OR_PROMPT_PROVENANCE_APPROVAL",
+      "visualVerdict": {
+        "score": 0,
+        "verdict": "fail",
+        "category_match": false,
+        "differences": [
+          "Assigned jajko / egg-food, but actual image depicts raindrops and vertical runnels on glass overlooking wet paving."
+        ],
+        "suggestions": [
+          "Keep quarantined. Recover the exact generation-call prompt/result/source association; only then issue a new reviewed manifest or generate a correctly associated replacement. Suggested word is a semantic clue, not remapping approval."
+        ],
+        "reasoning": "The actual original and thumbnail depict raindrops and vertical runnels on glass overlooking wet paving, not the assigned meaning. Readability/style quality cannot rescue an incorrect word association."
+      },
+      "thumbnailFindings": "Drops/runnels and wet scene readable at160px, although fine drops are small.",
+      "styleFindings": "Photographic depth-of-field and dense detail drift substantially from painted object anchors.",
+      "additionalFindings": "No actual soup image occurs among the10 owned EF candidates.",
+      "repairBrief": "Keep quarantined. Recover the exact generation-call prompt/result/source association; only then issue a new reviewed manifest or generate a correctly associated replacement. Suggested word is a semantic clue, not remapping approval.",
+      "adoptionStatus": "QUARANTINED_PENDING_VALID_ASSOCIATION_AND_REVIEW"
+    },
+    {
+      "batch": "ef",
+      "recordedMetadata": {
+        "lemma": "zupa",
+        "selectionNumber": 233,
+        "prompt": "Original scene: A deep bowl of hot vegetable soup with broth, carrot rounds and potato pieces visible. No mascot, readable text, labels, or logos.",
+        "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096d0-cefa-7572-8c79-0e0fc94fe417/exec-97d217f0-114a-4235-a169-d95b24f3b759.png",
+        "ownedPath": "content/dictionary/media/illustrations/batch-ef/3.png",
+        "sha256": "215beb6db5454cb190ea402e68635d3077e72bb6f25dfcf0e6ab6c113db2d45a",
+        "bytes": 1591959,
+        "dimensions": {
+          "width": 1254,
+          "height": 1254
+        },
+        "thumbnailPath": "content/dictionary/media/illustrations/batch-ef/3-qa.png",
+        "producerInspection": "Producer reported actual image is milk glass/jug, not requested soup. Keep original for review; do not adopt for zupa.",
+        "qualityStatus": "PRODUCER_REJECTED_SEMANTIC"
+      },
+      "recordedJob": {
+        "selectionNumber": 233,
+        "lemma": "zupa",
+        "sense": "soup",
+        "meaning": {
+          "en": "soup",
+          "ru": "суп"
+        },
+        "illustrationBrief": "Original scene: A deep bowl of hot vegetable soup with broth, carrot rounds and potato pieces visible. No mascot, readable text, labels, or logos."
+      },
+      "original": {
+        "path": "content/dictionary/media/illustrations/batch-ef/3.png",
+        "exists": true,
+        "sha256": "215beb6db5454cb190ea402e68635d3077e72bb6f25dfcf0e6ab6c113db2d45a",
+        "bytes": 1591959,
+        "dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "thumbnail": {
+        "path": "content/dictionary/media/illustrations/batch-ef/3-qa.png",
+        "exists": true,
+        "sha256": "a9abe3a583b0772b1de18fc04a2779e303eab39f7c5a870bfa57227d391d04e7",
+        "bytes": 34128,
+        "dimensions": [
+          160,
+          160
+        ]
+      },
+      "recordedSourceFile": {
+        "path": "/Users/vsemashko/.codex/generated_images/01a096d0-cefa-7572-8c79-0e0fc94fe417/exec-97d217f0-114a-4235-a169-d95b24f3b759.png",
+        "exists": true,
+        "sha256": "aa61df48fde5be7d53fde30b0f28a965d295152fb5daa589c40dd89ab9b4d721",
+        "bytes": 1483413,
+        "dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "sourceFileMatchesOwned": false,
+      "ownedHashMatchesMetadata": true,
+      "ownedDimensionsMatchMetadata": true,
+      "provenanceErrors": [
+        "recorded generated-source SHA256 does not match owned file SHA256"
+      ],
+      "originalActuallyViewed": true,
+      "thumbnailActuallyViewed": true,
+      "actualDepictedSubject": "bright yellow sun reflected across a blue lake",
+      "depictedSubjectConfidence": "HIGH",
+      "assignedWordSemanticStatus": "FAIL",
+      "suggestedCorrectWord": "słońce",
+      "suggestedWordStatus": "NOT_A_REMAP_OR_PROMPT_PROVENANCE_APPROVAL",
+      "visualVerdict": {
+        "score": 0,
+        "verdict": "fail",
+        "category_match": false,
+        "differences": [
+          "Assigned zupa / soup, but actual image depicts bright yellow sun reflected across a blue lake."
+        ],
+        "suggestions": [
+          "Keep quarantined. Recover the exact generation-call prompt/result/source association; only then issue a new reviewed manifest or generate a correctly associated replacement. Suggested word is a semantic clue, not remapping approval."
+        ],
+        "reasoning": "The actual original and thumbnail depict bright yellow sun reflected across a blue lake, not the assigned meaning. Readability/style quality cannot rescue an incorrect word association."
+      },
+      "thumbnailFindings": "Sun disk and gold reflection clearly visible at160px.",
+      "styleFindings": "Painted circular landscape compatible in palette, but it is not soup or milk.",
+      "additionalFindings": "No actual soup image occurs among the10 owned EF candidates.",
+      "repairBrief": "Keep quarantined. Recover the exact generation-call prompt/result/source association; only then issue a new reviewed manifest or generate a correctly associated replacement. Suggested word is a semantic clue, not remapping approval.",
+      "adoptionStatus": "QUARANTINED_PENDING_VALID_ASSOCIATION_AND_REVIEW"
+    },
+    {
+      "batch": "ef",
+      "recordedMetadata": {
+        "lemma": "ryba",
+        "selectionNumber": 231,
+        "prompt": "Original scene: A whole cooked fish on an oval serving plate with a lemon wedge, its head and tail visible. No mascot, readable text, labels, or logos.",
+        "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096d0-cefa-7572-8c79-0e0fc94fe417/exec-173eef46-6a18-48ba-96d6-271ad8724b3f.png",
+        "ownedPath": "content/dictionary/media/illustrations/batch-ef/4.png",
+        "sha256": "050170d4f32cbf39fa1632ac84149a64e8f0607b42fc447a0ad1078f004c8a28",
+        "bytes": 1478515,
+        "dimensions": {
+          "width": 1254,
+          "height": 1254
+        },
+        "thumbnailPath": "content/dictionary/media/illustrations/batch-ef/4-qa.png",
+        "producerInspection": "Source and 160 px QA thumbnail created; pending detailed independent review.",
+        "qualityStatus": "PENDING_INDEPENDENT_REVIEW"
+      },
+      "recordedJob": {
+        "selectionNumber": 231,
+        "lemma": "ryba",
+        "sense": "fish-food",
+        "meaning": {
+          "en": "fish",
+          "ru": "рыба"
+        },
+        "illustrationBrief": "Original scene: A whole cooked fish on an oval serving plate with a lemon wedge, its head and tail visible. No mascot, readable text, labels, or logos."
+      },
+      "original": {
+        "path": "content/dictionary/media/illustrations/batch-ef/4.png",
+        "exists": true,
+        "sha256": "050170d4f32cbf39fa1632ac84149a64e8f0607b42fc447a0ad1078f004c8a28",
+        "bytes": 1478515,
+        "dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "thumbnail": {
+        "path": "content/dictionary/media/illustrations/batch-ef/4-qa.png",
+        "exists": true,
+        "sha256": "c9d79e76af433128b36947ae11065046d55dc443e5bcb304d7d06de7296919f2",
+        "bytes": 33979,
+        "dimensions": [
+          160,
+          160
+        ]
+      },
+      "recordedSourceFile": {
+        "path": "/Users/vsemashko/.codex/generated_images/01a096d0-cefa-7572-8c79-0e0fc94fe417/exec-173eef46-6a18-48ba-96d6-271ad8724b3f.png",
+        "exists": true,
+        "sha256": "f154a0a53f46f1f424ba78a71909fafed13873d3ca6e6960148d7fba49fd3ca7",
+        "bytes": 1216280,
+        "dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "sourceFileMatchesOwned": false,
+      "ownedHashMatchesMetadata": true,
+      "ownedDimensionsMatchMetadata": true,
+      "provenanceErrors": [
+        "recorded generated-source SHA256 does not match owned file SHA256"
+      ],
+      "originalActuallyViewed": true,
+      "thumbnailActuallyViewed": true,
+      "actualDepictedSubject": "large pink flower with stem and two leaves",
+      "depictedSubjectConfidence": "HIGH",
+      "assignedWordSemanticStatus": "FAIL",
+      "suggestedCorrectWord": "kwiat",
+      "suggestedWordStatus": "NOT_A_REMAP_OR_PROMPT_PROVENANCE_APPROVAL",
+      "visualVerdict": {
+        "score": 0,
+        "verdict": "fail",
+        "category_match": false,
+        "differences": [
+          "Assigned ryba / fish-food, but actual image depicts large pink flower with stem and two leaves."
+        ],
+        "suggestions": [
+          "Keep quarantined. Recover the exact generation-call prompt/result/source association; only then issue a new reviewed manifest or generate a correctly associated replacement. Suggested word is a semantic clue, not remapping approval."
+        ],
+        "reasoning": "The actual original and thumbnail depict large pink flower with stem and two leaves, not the assigned meaning. Readability/style quality cannot rescue an incorrect word association."
+      },
+      "thumbnailFindings": "Petals, stem and leaves clear at160px.",
+      "styleFindings": "More detailed botanical shading than anchor; no fish present.",
+      "additionalFindings": "No actual soup image occurs among the10 owned EF candidates.",
+      "repairBrief": "Keep quarantined. Recover the exact generation-call prompt/result/source association; only then issue a new reviewed manifest or generate a correctly associated replacement. Suggested word is a semantic clue, not remapping approval.",
+      "adoptionStatus": "QUARANTINED_PENDING_VALID_ASSOCIATION_AND_REVIEW"
+    },
+    {
+      "batch": "ef",
+      "recordedMetadata": {
+        "lemma": "banan",
+        "selectionNumber": 240,
+        "prompt": "Original scene: A single ripe yellow banana, partly peeled to show the pale fruit inside. No mascot, readable text, labels, or logos.",
+        "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096d0-cefa-7572-8c79-0e0fc94fe417/exec-1dc9ed48-f789-4a00-8fcd-6cb827e7dd6a.png",
+        "ownedPath": "content/dictionary/media/illustrations/batch-ef/5.png",
+        "sha256": "bbea474775b540fdfd6cac0dec56c5a38fd79867c47da4c0cbf67af494c07533",
+        "bytes": 2313522,
+        "dimensions": {
+          "width": 1254,
+          "height": 1254
+        },
+        "thumbnailPath": "content/dictionary/media/illustrations/batch-ef/5-qa.png",
+        "producerInspection": "Source and 160 px QA thumbnail created; pending detailed independent review.",
+        "qualityStatus": "PENDING_INDEPENDENT_REVIEW"
+      },
+      "recordedJob": {
+        "selectionNumber": 240,
+        "lemma": "banan",
+        "sense": "banana",
+        "meaning": {
+          "en": "banana",
+          "ru": "банан"
+        },
+        "illustrationBrief": "Original scene: A single ripe yellow banana, partly peeled to show the pale fruit inside. No mascot, readable text, labels, or logos."
+      },
+      "original": {
+        "path": "content/dictionary/media/illustrations/batch-ef/5.png",
+        "exists": true,
+        "sha256": "bbea474775b540fdfd6cac0dec56c5a38fd79867c47da4c0cbf67af494c07533",
+        "bytes": 2313522,
+        "dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "thumbnail": {
+        "path": "content/dictionary/media/illustrations/batch-ef/5-qa.png",
+        "exists": true,
+        "sha256": "7804187b71300b3ac90e695a6fcdadbc2222de45135e5c0709ddbb5d33a0decc",
+        "bytes": 49689,
+        "dimensions": [
+          160,
+          160
+        ]
+      },
+      "recordedSourceFile": {
+        "path": "/Users/vsemashko/.codex/generated_images/01a096d0-cefa-7572-8c79-0e0fc94fe417/exec-1dc9ed48-f789-4a00-8fcd-6cb827e7dd6a.png",
+        "exists": true,
+        "sha256": "5b0e24b9e6bde3a3bffc002a4fc5865cee29623e62d83868bb735ff1fb50e126",
+        "bytes": 1807328,
+        "dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "sourceFileMatchesOwned": false,
+      "ownedHashMatchesMetadata": true,
+      "ownedDimensionsMatchMetadata": true,
+      "provenanceErrors": [
+        "recorded generated-source SHA256 does not match owned file SHA256"
+      ],
+      "originalActuallyViewed": true,
+      "thumbnailActuallyViewed": true,
+      "actualDepictedSubject": "mature green tree on lawn",
+      "depictedSubjectConfidence": "HIGH",
+      "assignedWordSemanticStatus": "FAIL",
+      "suggestedCorrectWord": "drzewo",
+      "suggestedWordStatus": "NOT_A_REMAP_OR_PROMPT_PROVENANCE_APPROVAL",
+      "visualVerdict": {
+        "score": 0,
+        "verdict": "fail",
+        "category_match": false,
+        "differences": [
+          "Assigned banan / banana, but actual image depicts mature green tree on lawn."
+        ],
+        "suggestions": [
+          "Keep quarantined. Recover the exact generation-call prompt/result/source association; only then issue a new reviewed manifest or generate a correctly associated replacement. Suggested word is a semantic clue, not remapping approval."
+        ],
+        "reasoning": "The actual original and thumbnail depict mature green tree on lawn, not the assigned meaning. Readability/style quality cannot rescue an incorrect word association."
+      },
+      "thumbnailFindings": "Trunk and crown clear at160px.",
+      "styleFindings": "Foliage much finer/more naturalistic than house anchor.",
+      "additionalFindings": "No actual soup image occurs among the10 owned EF candidates.",
+      "repairBrief": "Keep quarantined. Recover the exact generation-call prompt/result/source association; only then issue a new reviewed manifest or generate a correctly associated replacement. Suggested word is a semantic clue, not remapping approval.",
+      "adoptionStatus": "QUARANTINED_PENDING_VALID_ASSOCIATION_AND_REVIEW"
+    },
+    {
+      "batch": "ef",
+      "recordedMetadata": {
+        "lemma": "słońce",
+        "selectionNumber": 312,
+        "prompt": "A bright yellow sun over a blue lake reflected as a golden path on water. Original scene; no text, numerals, logos or mascots.",
+        "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096d0-cefa-7572-8c79-0e0fc94fe417/exec-40c531af-4f81-4f14-a8c1-7b3e84e90a43.png",
+        "ownedPath": "content/dictionary/media/illustrations/batch-ef/6.png",
+        "sha256": "c36a9e1db2f99a7fcbf5e33cf37eb5169b96706b12da90f2ef8add59be75bde6",
+        "bytes": 1551297,
+        "dimensions": {
+          "width": 1254,
+          "height": 1254
+        },
+        "thumbnailPath": "content/dictionary/media/illustrations/batch-ef/6-qa.png",
+        "producerInspection": "Source and 160 px QA thumbnail created; pending detailed independent review.",
+        "qualityStatus": "PENDING_INDEPENDENT_REVIEW"
+      },
+      "recordedJob": {
+        "selectionNumber": 312,
+        "lemma": "słońce",
+        "sense": "sun",
+        "meaning": {
+          "en": "sun",
+          "ru": "солнце"
+        },
+        "illustrationBrief": "A bright yellow sun over a blue lake reflected as a golden path on water. Original scene; no text, numerals, logos or mascots."
+      },
+      "original": {
+        "path": "content/dictionary/media/illustrations/batch-ef/6.png",
+        "exists": true,
+        "sha256": "c36a9e1db2f99a7fcbf5e33cf37eb5169b96706b12da90f2ef8add59be75bde6",
+        "bytes": 1551297,
+        "dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "thumbnail": {
+        "path": "content/dictionary/media/illustrations/batch-ef/6-qa.png",
+        "exists": true,
+        "sha256": "7846b988895c4521827616afa947ac358c0e6f6362e327a96463687693475046",
+        "bytes": 27908,
+        "dimensions": [
+          160,
+          160
+        ]
+      },
+      "recordedSourceFile": {
+        "path": "/Users/vsemashko/.codex/generated_images/01a096d0-cefa-7572-8c79-0e0fc94fe417/exec-40c531af-4f81-4f14-a8c1-7b3e84e90a43.png",
+        "exists": true,
+        "sha256": "c36a9e1db2f99a7fcbf5e33cf37eb5169b96706b12da90f2ef8add59be75bde6",
+        "bytes": 1551297,
+        "dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "sourceFileMatchesOwned": true,
+      "ownedHashMatchesMetadata": true,
+      "ownedDimensionsMatchMetadata": true,
+      "provenanceErrors": [],
+      "originalActuallyViewed": true,
+      "thumbnailActuallyViewed": true,
+      "actualDepictedSubject": "opaque white milk in a glass and glass jug",
+      "depictedSubjectConfidence": "HIGH",
+      "assignedWordSemanticStatus": "FAIL",
+      "suggestedCorrectWord": "mleko",
+      "suggestedWordStatus": "NOT_A_REMAP_OR_PROMPT_PROVENANCE_APPROVAL",
+      "visualVerdict": {
+        "score": 0,
+        "verdict": "fail",
+        "category_match": false,
+        "differences": [
+          "Assigned słońce / sun, but actual image depicts opaque white milk in a glass and glass jug."
+        ],
+        "suggestions": [
+          "Keep quarantined. Recover the exact generation-call prompt/result/source association; only then issue a new reviewed manifest or generate a correctly associated replacement. Suggested word is a semantic clue, not remapping approval."
+        ],
+        "reasoning": "The actual original and thumbnail depict opaque white milk in a glass and glass jug, not the assigned meaning. Readability/style quality cannot rescue an incorrect word association."
+      },
+      "thumbnailFindings": "Same directly viewed milk qualification asset, readable at160px.",
+      "styleFindings": "Exact reuse of prior approved qualification image; no sun present.",
+      "additionalFindings": "No actual soup image occurs among the10 owned EF candidates.",
+      "repairBrief": "Keep quarantined. Recover the exact generation-call prompt/result/source association; only then issue a new reviewed manifest or generate a correctly associated replacement. Suggested word is a semantic clue, not remapping approval.",
+      "adoptionStatus": "QUARANTINED_PENDING_VALID_ASSOCIATION_AND_REVIEW"
+    },
+    {
+      "batch": "ef",
+      "recordedMetadata": {
+        "lemma": "deszcz",
+        "selectionNumber": 316,
+        "prompt": "Distinct raindrops running down a window with wet paving outside. Original scene; no text, numerals, logos or mascots.",
+        "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096d0-cefa-7572-8c79-0e0fc94fe417/exec-2028f301-3368-44db-a459-4ed260d7483d.png",
+        "ownedPath": "content/dictionary/media/illustrations/batch-ef/7.png",
+        "sha256": "6796eb0e54701a488ec628490abe3759d0955ed296dc1af3f51fae2d67d4c115",
+        "bytes": 1328925,
+        "dimensions": {
+          "width": 1254,
+          "height": 1254
+        },
+        "thumbnailPath": "content/dictionary/media/illustrations/batch-ef/7-qa.png",
+        "producerInspection": "Source and 160 px QA thumbnail created; pending detailed independent review.",
+        "qualityStatus": "PENDING_INDEPENDENT_REVIEW"
+      },
+      "recordedJob": {
+        "selectionNumber": 316,
+        "lemma": "deszcz",
+        "sense": "rain",
+        "meaning": {
+          "en": "rain",
+          "ru": "дождь"
+        },
+        "illustrationBrief": "Distinct raindrops running down a window with wet paving outside. Original scene; no text, numerals, logos or mascots."
+      },
+      "original": {
+        "path": "content/dictionary/media/illustrations/batch-ef/7.png",
+        "exists": true,
+        "sha256": "6796eb0e54701a488ec628490abe3759d0955ed296dc1af3f51fae2d67d4c115",
+        "bytes": 1328925,
+        "dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "thumbnail": {
+        "path": "content/dictionary/media/illustrations/batch-ef/7-qa.png",
+        "exists": true,
+        "sha256": "d90825e61032a509dd225d074fb4a26edade443e9b153fd3e656c9286c1050c4",
+        "bytes": 27875,
+        "dimensions": [
+          160,
+          160
+        ]
+      },
+      "recordedSourceFile": {
+        "path": "/Users/vsemashko/.codex/generated_images/01a096d0-cefa-7572-8c79-0e0fc94fe417/exec-2028f301-3368-44db-a459-4ed260d7483d.png",
+        "exists": true,
+        "sha256": "215beb6db5454cb190ea402e68635d3077e72bb6f25dfcf0e6ab6c113db2d45a",
+        "bytes": 1591959,
+        "dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "sourceFileMatchesOwned": false,
+      "ownedHashMatchesMetadata": true,
+      "ownedDimensionsMatchMetadata": true,
+      "provenanceErrors": [
+        "recorded generated-source SHA256 does not match owned file SHA256"
+      ],
+      "originalActuallyViewed": true,
+      "thumbnailActuallyViewed": true,
+      "actualDepictedSubject": "two whole brown eggs and halved boiled egg",
+      "depictedSubjectConfidence": "HIGH",
+      "assignedWordSemanticStatus": "FAIL",
+      "suggestedCorrectWord": "jajko",
+      "suggestedWordStatus": "NOT_A_REMAP_OR_PROMPT_PROVENANCE_APPROVAL",
+      "visualVerdict": {
+        "score": 0,
+        "verdict": "fail",
+        "category_match": false,
+        "differences": [
+          "Assigned deszcz / rain, but actual image depicts two whole brown eggs and halved boiled egg."
+        ],
+        "suggestions": [
+          "Keep quarantined. Recover the exact generation-call prompt/result/source association; only then issue a new reviewed manifest or generate a correctly associated replacement. Suggested word is a semantic clue, not remapping approval."
+        ],
+        "reasoning": "The actual original and thumbnail depict two whole brown eggs and halved boiled egg, not the assigned meaning. Readability/style quality cannot rescue an incorrect word association."
+      },
+      "thumbnailFindings": "Shells, white and yolk clear at160px.",
+      "styleFindings": "Naturalistic still life; no rain or window.",
+      "additionalFindings": "No actual soup image occurs among the10 owned EF candidates.",
+      "repairBrief": "Keep quarantined. Recover the exact generation-call prompt/result/source association; only then issue a new reviewed manifest or generate a correctly associated replacement. Suggested word is a semantic clue, not remapping approval.",
+      "adoptionStatus": "QUARANTINED_PENDING_VALID_ASSOCIATION_AND_REVIEW"
+    },
+    {
+      "batch": "ef",
+      "recordedMetadata": {
+        "lemma": "drzewo",
+        "selectionNumber": 328,
+        "prompt": "One mature tree with thick trunk, spreading branches and a green crown on a lawn. Original scene; no text, numerals, logos or mascots.",
+        "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096d0-cefa-7572-8c79-0e0fc94fe417/exec-e6639183-0eef-4edb-95be-ba89323e680e.png",
+        "ownedPath": "content/dictionary/media/illustrations/batch-ef/8.png",
+        "sha256": "aa61df48fde5be7d53fde30b0f28a965d295152fb5daa589c40dd89ab9b4d721",
+        "bytes": 1483413,
+        "dimensions": {
+          "width": 1254,
+          "height": 1254
+        },
+        "thumbnailPath": "content/dictionary/media/illustrations/batch-ef/8-qa.png",
+        "producerInspection": "Source and 160 px QA thumbnail created; pending detailed independent review.",
+        "qualityStatus": "PENDING_INDEPENDENT_REVIEW"
+      },
+      "recordedJob": {
+        "selectionNumber": 328,
+        "lemma": "drzewo",
+        "sense": "tree",
+        "meaning": {
+          "en": "tree",
+          "ru": "дерево"
+        },
+        "illustrationBrief": "One mature tree with thick trunk, spreading branches and a green crown on a lawn. Original scene; no text, numerals, logos or mascots."
+      },
+      "original": {
+        "path": "content/dictionary/media/illustrations/batch-ef/8.png",
+        "exists": true,
+        "sha256": "aa61df48fde5be7d53fde30b0f28a965d295152fb5daa589c40dd89ab9b4d721",
+        "bytes": 1483413,
+        "dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "thumbnail": {
+        "path": "content/dictionary/media/illustrations/batch-ef/8-qa.png",
+        "exists": true,
+        "sha256": "7a6e6cb26a41a2a21b387a93cf0a85e6887441dda8d78d795a31e7dea46b9a4a",
+        "bytes": 29471,
+        "dimensions": [
+          160,
+          160
+        ]
+      },
+      "recordedSourceFile": {
+        "path": "/Users/vsemashko/.codex/generated_images/01a096d0-cefa-7572-8c79-0e0fc94fe417/exec-e6639183-0eef-4edb-95be-ba89323e680e.png",
+        "exists": true,
+        "sha256": "7f08dc9dad8214c211e05b9165746d4d8987ac1efbe631a140c054558ee885ac",
+        "bytes": 2202523,
+        "dimensions": [
+          1536,
+          1024
+        ]
+      },
+      "sourceFileMatchesOwned": false,
+      "ownedHashMatchesMetadata": true,
+      "ownedDimensionsMatchMetadata": true,
+      "provenanceErrors": [
+        "recorded generated-source SHA256 does not match owned file SHA256"
+      ],
+      "originalActuallyViewed": true,
+      "thumbnailActuallyViewed": true,
+      "actualDepictedSubject": "full cratered moon above dark roof silhouettes",
+      "depictedSubjectConfidence": "HIGH",
+      "assignedWordSemanticStatus": "FAIL",
+      "suggestedCorrectWord": "księżyc",
+      "suggestedWordStatus": "NOT_A_REMAP_OR_PROMPT_PROVENANCE_APPROVAL",
+      "visualVerdict": {
+        "score": 0,
+        "verdict": "fail",
+        "category_match": false,
+        "differences": [
+          "Assigned drzewo / tree, but actual image depicts full cratered moon above dark roof silhouettes."
+        ],
+        "suggestions": [
+          "Keep quarantined. Recover the exact generation-call prompt/result/source association; only then issue a new reviewed manifest or generate a correctly associated replacement. Suggested word is a semantic clue, not remapping approval."
+        ],
+        "reasoning": "The actual original and thumbnail depict full cratered moon above dark roof silhouettes, not the assigned meaning. Readability/style quality cannot rescue an incorrect word association."
+      },
+      "thumbnailFindings": "Moon and roof silhouettes clear at160px.",
+      "styleFindings": "Large moon and subdued night palette; no mature tree as focal subject.",
+      "additionalFindings": "No actual soup image occurs among the10 owned EF candidates.",
+      "repairBrief": "Keep quarantined. Recover the exact generation-call prompt/result/source association; only then issue a new reviewed manifest or generate a correctly associated replacement. Suggested word is a semantic clue, not remapping approval.",
+      "adoptionStatus": "QUARANTINED_PENDING_VALID_ASSOCIATION_AND_REVIEW"
+    },
+    {
+      "batch": "ef",
+      "recordedMetadata": {
+        "lemma": "kwiat",
+        "selectionNumber": 329,
+        "prompt": "One pink flower with layered petals, stem and two green leaves in close view. Original scene; no text, numerals, logos or mascots.",
+        "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096d0-cefa-7572-8c79-0e0fc94fe417/exec-f452617f-c29f-4c54-87c1-4b108b07d184.png",
+        "ownedPath": "content/dictionary/media/illustrations/batch-ef/9.png",
+        "sha256": "9514f23049f82db13386c56bd253fa0c126c33997ba1672e680434a2490b0613",
+        "bytes": 1540684,
+        "dimensions": {
+          "width": 1254,
+          "height": 1254
+        },
+        "thumbnailPath": "content/dictionary/media/illustrations/batch-ef/9-qa.png",
+        "producerInspection": "Source and 160 px QA thumbnail created; pending detailed independent review.",
+        "qualityStatus": "PENDING_INDEPENDENT_REVIEW"
+      },
+      "recordedJob": {
+        "selectionNumber": 329,
+        "lemma": "kwiat",
+        "sense": "flower",
+        "meaning": {
+          "en": "flower",
+          "ru": "цветок"
+        },
+        "illustrationBrief": "One pink flower with layered petals, stem and two green leaves in close view. Original scene; no text, numerals, logos or mascots."
+      },
+      "original": {
+        "path": "content/dictionary/media/illustrations/batch-ef/9.png",
+        "exists": true,
+        "sha256": "9514f23049f82db13386c56bd253fa0c126c33997ba1672e680434a2490b0613",
+        "bytes": 1540684,
+        "dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "thumbnail": {
+        "path": "content/dictionary/media/illustrations/batch-ef/9-qa.png",
+        "exists": true,
+        "sha256": "9330195508c50a14a8eebac87ab6f1e909a07ee26f8a1d159bce56ffbd00d5f5",
+        "bytes": 32469,
+        "dimensions": [
+          160,
+          160
+        ]
+      },
+      "recordedSourceFile": {
+        "path": "/Users/vsemashko/.codex/generated_images/01a096d0-cefa-7572-8c79-0e0fc94fe417/exec-f452617f-c29f-4c54-87c1-4b108b07d184.png",
+        "exists": true,
+        "sha256": "140ba1c69706c5ec488826b358034309048c185fe275bfaf7b35ede5ad2bed9f",
+        "bytes": 1544706,
+        "dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "sourceFileMatchesOwned": false,
+      "ownedHashMatchesMetadata": true,
+      "ownedDimensionsMatchMetadata": true,
+      "provenanceErrors": [
+        "recorded generated-source SHA256 does not match owned file SHA256"
+      ],
+      "originalActuallyViewed": true,
+      "thumbnailActuallyViewed": true,
+      "actualDepictedSubject": "yellow cheese wedge and two slices on a board",
+      "depictedSubjectConfidence": "HIGH",
+      "assignedWordSemanticStatus": "FAIL",
+      "suggestedCorrectWord": "ser",
+      "suggestedWordStatus": "NOT_A_REMAP_OR_PROMPT_PROVENANCE_APPROVAL",
+      "visualVerdict": {
+        "score": 0,
+        "verdict": "fail",
+        "category_match": false,
+        "differences": [
+          "Assigned kwiat / flower, but actual image depicts yellow cheese wedge and two slices on a board."
+        ],
+        "suggestions": [
+          "Keep quarantined. Recover the exact generation-call prompt/result/source association; only then issue a new reviewed manifest or generate a correctly associated replacement. Suggested word is a semantic clue, not remapping approval."
+        ],
+        "reasoning": "The actual original and thumbnail depict yellow cheese wedge and two slices on a board, not the assigned meaning. Readability/style quality cannot rescue an incorrect word association."
+      },
+      "thumbnailFindings": "Wedge and slices immediately clear at160px.",
+      "styleFindings": "Naturalistic food surface; no flower.",
+      "additionalFindings": "No actual soup image occurs among the10 owned EF candidates.",
+      "repairBrief": "Keep quarantined. Recover the exact generation-call prompt/result/source association; only then issue a new reviewed manifest or generate a correctly associated replacement. Suggested word is a semantic clue, not remapping approval.",
+      "adoptionStatus": "QUARANTINED_PENDING_VALID_ASSOCIATION_AND_REVIEW"
+    },
+    {
+      "batch": "ef",
+      "recordedMetadata": {
+        "lemma": "księżyc",
+        "selectionNumber": 313,
+        "prompt": "A bright full moon with craters above dark roof silhouettes. Original scene; no text, numerals, logos or mascots.",
+        "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096d0-cefa-7572-8c79-0e0fc94fe417/exec-338cbd0c-6d3c-41d0-8fab-cc2fa3cee5f6.png",
+        "ownedPath": "content/dictionary/media/illustrations/batch-ef/10.png",
+        "sha256": "7f08dc9dad8214c211e05b9165746d4d8987ac1efbe631a140c054558ee885ac",
+        "bytes": 2202523,
+        "dimensions": {
+          "width": 1254,
+          "height": 1254
+        },
+        "thumbnailPath": "content/dictionary/media/illustrations/batch-ef/10-qa.png",
+        "producerInspection": "Source and 160 px QA thumbnail created; pending detailed independent review.",
+        "qualityStatus": "PENDING_INDEPENDENT_REVIEW"
+      },
+      "recordedJob": {
+        "selectionNumber": 313,
+        "lemma": "księżyc",
+        "sense": "moon",
+        "meaning": {
+          "en": "moon",
+          "ru": "луна"
+        },
+        "illustrationBrief": "A bright full moon with craters above dark roof silhouettes. Original scene; no text, numerals, logos or mascots."
+      },
+      "original": {
+        "path": "content/dictionary/media/illustrations/batch-ef/10.png",
+        "exists": true,
+        "sha256": "7f08dc9dad8214c211e05b9165746d4d8987ac1efbe631a140c054558ee885ac",
+        "bytes": 2202523,
+        "dimensions": [
+          1536,
+          1024
+        ]
+      },
+      "thumbnail": {
+        "path": "content/dictionary/media/illustrations/batch-ef/10-qa.png",
+        "exists": true,
+        "sha256": "d6aedbc3d32412a5b393a6e12ba216dc316308725fd19002a5e6fb9d55b95481",
+        "bytes": 25286,
+        "dimensions": [
+          160,
+          106
+        ]
+      },
+      "recordedSourceFile": {
+        "path": "/Users/vsemashko/.codex/generated_images/01a096d0-cefa-7572-8c79-0e0fc94fe417/exec-338cbd0c-6d3c-41d0-8fab-cc2fa3cee5f6.png",
+        "exists": true,
+        "sha256": "bbea474775b540fdfd6cac0dec56c5a38fd79867c47da4c0cbf67af494c07533",
+        "bytes": 2313522,
+        "dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "sourceFileMatchesOwned": false,
+      "ownedHashMatchesMetadata": true,
+      "ownedDimensionsMatchMetadata": false,
+      "provenanceErrors": [
+        "recorded generated-source SHA256 does not match owned file SHA256",
+        "declared original dimensions do not match actual PNG",
+        "QA is not160x160; actual dimensions preserved"
+      ],
+      "originalActuallyViewed": true,
+      "thumbnailActuallyViewed": true,
+      "actualDepictedSubject": "whole cooked fish on oval plate with lemon wedge",
+      "depictedSubjectConfidence": "HIGH",
+      "assignedWordSemanticStatus": "FAIL",
+      "suggestedCorrectWord": "ryba",
+      "suggestedWordStatus": "NOT_A_REMAP_OR_PROMPT_PROVENANCE_APPROVAL",
+      "visualVerdict": {
+        "score": 0,
+        "verdict": "fail",
+        "category_match": false,
+        "differences": [
+          "Assigned księżyc / moon, but actual image depicts whole cooked fish on oval plate with lemon wedge."
+        ],
+        "suggestions": [
+          "Keep quarantined. Recover the exact generation-call prompt/result/source association; only then issue a new reviewed manifest or generate a correctly associated replacement. Suggested word is a semantic clue, not remapping approval."
+        ],
+        "reasoning": "The actual original and thumbnail depict whole cooked fish on oval plate with lemon wedge, not the assigned meaning. Readability/style quality cannot rescue an incorrect word association."
+      },
+      "thumbnailFindings": "Fish head, tail and lemon remain clear in landscape thumbnail.",
+      "styleFindings": "Landscape aspect differs from declared square dimensions; food rendering more naturalistic than anchors.",
+      "additionalFindings": "No actual soup image occurs among the10 owned EF candidates.",
+      "repairBrief": "Keep quarantined. Recover the exact generation-call prompt/result/source association; only then issue a new reviewed manifest or generate a correctly associated replacement. Suggested word is a semantic clue, not remapping approval.",
+      "adoptionStatus": "QUARANTINED_PENDING_VALID_ASSOCIATION_AND_REVIEW"
+    },
+    {
+      "batch": "gh",
+      "recordedMetadata": {
+        "lemma": "szkoła",
+        "selectionNumber": 284,
+        "prompt": "School entrance at morning arrival with children carrying backpacks and a teacher greeting them; warm off-white educational illustration; no text, logos, mascot or branding.",
+        "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096da-35ee-7300-ad68-6e1a4ab222ef/exec-a500e5cf-5e9d-4407-9962-c12672c02387.png",
+        "ownedPath": "content/dictionary/media/illustrations/batch-gh/szkola-284.png",
+        "sha256": "310c7f90bfaed38bdb38b1792ab56667203afa4bb90767a98ce5e45492df71a6",
+        "bytes": 2043753,
+        "dimensions": {
+          "width": 1254,
+          "height": 1254
+        },
+        "thumbnailPath": "content/dictionary/media/illustrations/batch-gh/szkola-284-qa.png",
+        "producerInspection": "PASS: school entrance, children, backpacks, teacher; original and 160px thumbnail viewed",
+        "qualityStatus": "PENDING_INDEPENDENT_REVIEW"
+      },
+      "recordedJob": {
+        "selectionNumber": 284,
+        "lemma": "szkoła",
+        "sense": "school",
+        "meaning": {
+          "en": "school",
+          "ru": "школа"
+        },
+        "illustrationBrief": "Original scene: A school entrance at morning arrival with children carrying backpacks and a teacher greeting them. No mascot, readable text, labels, or logos."
+      },
+      "original": {
+        "path": "content/dictionary/media/illustrations/batch-gh/szkola-284.png",
+        "exists": true,
+        "sha256": "310c7f90bfaed38bdb38b1792ab56667203afa4bb90767a98ce5e45492df71a6",
+        "bytes": 2043753,
+        "dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "thumbnail": {
+        "path": "content/dictionary/media/illustrations/batch-gh/szkola-284-qa.png",
+        "exists": true,
+        "sha256": "196341be9943b36f6f84bc77c2b1ced797975c46df5e4c31cf142944f506274e",
+        "bytes": 51410,
+        "dimensions": [
+          160,
+          160
+        ]
+      },
+      "recordedSourceFile": {
+        "path": "/Users/vsemashko/.codex/generated_images/01a096da-35ee-7300-ad68-6e1a4ab222ef/exec-a500e5cf-5e9d-4407-9962-c12672c02387.png",
+        "exists": true,
+        "sha256": "310c7f90bfaed38bdb38b1792ab56667203afa4bb90767a98ce5e45492df71a6",
+        "bytes": 2043753,
+        "dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "sourceFileMatchesOwned": true,
+      "ownedHashMatchesMetadata": true,
+      "ownedDimensionsMatchMetadata": true,
+      "provenanceErrors": [],
+      "originalActuallyViewed": true,
+      "thumbnailActuallyViewed": true,
+      "actualDepictedSubject": "school arrival with children carrying backpacks and greeting teacher",
+      "depictedSubjectConfidence": "HIGH",
+      "assignedWordSemanticStatus": "PASS",
+      "suggestedCorrectWord": null,
+      "suggestedWordStatus": "NOT_APPLICABLE",
+      "visualVerdict": {
+        "score": 88,
+        "verdict": "revise",
+        "category_match": true,
+        "differences": [
+          "A capital-A-like classroom letter is visible on a yellow/green panel through the open entrance in the original.",
+          "Scene is more densely rendered and naturalistic than the simplified anchors."
+        ],
+        "suggestions": [
+          "Remove classroom lettering and verify no readable glyphs remain; keep school-entry activity."
+        ],
+        "reasoning": "Teacher, children and backpacks clearly establish school arrival at160px; semantic association PASS."
+      },
+      "thumbnailFindings": "PASS: assigned broad subject identifiable at actual160px.",
+      "styleFindings": "Warm educational rendering remains broadly compatible, with more naturalistic detail than anchors.",
+      "additionalFindings": "Letter observation is visual; only A-like character identified, not a transcription of unseen text.",
+      "repairBrief": "Remove classroom lettering and verify no readable glyphs remain; keep school-entry activity.",
+      "adoptionStatus": "QUARANTINED_PENDING_VALID_ASSOCIATION_AND_REVIEW"
+    },
+    {
+      "batch": "gh",
+      "recordedMetadata": {
+        "lemma": "sklep",
+        "selectionNumber": 276,
+        "prompt": "Small grocery shop interior with unlabelled shelves, checkout and customer carrying basket; warm off-white educational illustration; no text, logos, mascot or branding.",
+        "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096da-35ee-7300-ad68-6e1a4ab222ef/exec-e3e27518-5de1-4190-9adf-ee5a4cb43ee7.png",
+        "ownedPath": "content/dictionary/media/illustrations/batch-gh/sklep-276.png",
+        "sha256": "7f7619cc99004d5f054bb725e7dbaf37596225749ecc1c554c278f86a92dc265",
+        "bytes": 1906486,
+        "dimensions": {
+          "width": 1254,
+          "height": 1254
+        },
+        "thumbnailPath": "content/dictionary/media/illustrations/batch-gh/sklep-276-qa.png",
+        "producerInspection": "PASS: shop interior, shelves, checkout, basket; original and 160px thumbnail viewed",
+        "qualityStatus": "PENDING_INDEPENDENT_REVIEW"
+      },
+      "recordedJob": {
+        "selectionNumber": 276,
+        "lemma": "sklep",
+        "sense": "shop",
+        "meaning": {
+          "en": "shop; store",
+          "ru": "магазин"
+        },
+        "illustrationBrief": "Original scene: A small grocery shop interior with shelves of unlabelled products, a checkout and a customer carrying a basket. No mascot, readable text, labels, or logos."
+      },
+      "original": {
+        "path": "content/dictionary/media/illustrations/batch-gh/sklep-276.png",
+        "exists": true,
+        "sha256": "7f7619cc99004d5f054bb725e7dbaf37596225749ecc1c554c278f86a92dc265",
+        "bytes": 1906486,
+        "dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "thumbnail": {
+        "path": "content/dictionary/media/illustrations/batch-gh/sklep-276-qa.png",
+        "exists": true,
+        "sha256": "0cdc5d604bbfbd570a31129190a75a9a2a584078efe82e9c277c9045affa1195",
+        "bytes": 48096,
+        "dimensions": [
+          160,
+          160
+        ]
+      },
+      "recordedSourceFile": {
+        "path": "/Users/vsemashko/.codex/generated_images/01a096da-35ee-7300-ad68-6e1a4ab222ef/exec-e3e27518-5de1-4190-9adf-ee5a4cb43ee7.png",
+        "exists": true,
+        "sha256": "7f7619cc99004d5f054bb725e7dbaf37596225749ecc1c554c278f86a92dc265",
+        "bytes": 1906486,
+        "dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "sourceFileMatchesOwned": true,
+      "ownedHashMatchesMetadata": true,
+      "ownedDimensionsMatchMetadata": true,
+      "provenanceErrors": [],
+      "originalActuallyViewed": true,
+      "thumbnailActuallyViewed": true,
+      "actualDepictedSubject": "grocery shop checkout with cashier, shopper and filled basket",
+      "depictedSubjectConfidence": "HIGH",
+      "assignedWordSemanticStatus": "PASS",
+      "suggestedCorrectWord": null,
+      "suggestedWordStatus": "NOT_APPLICABLE",
+      "visualVerdict": {
+        "score": 91,
+        "verdict": "pass",
+        "category_match": true,
+        "differences": [
+          "Product packaging has label-shaped blank patches and scene is busier than anchors."
+        ],
+        "suggestions": [
+          "No required semantic repair; optionally simplify packaging/background and retain blank surfaces."
+        ],
+        "reasoning": "Checkout, stocked shelves and shopping basket clearly identify a shop at160px."
+      },
+      "thumbnailFindings": "PASS: assigned broad subject identifiable at actual160px.",
+      "styleFindings": "Warm educational rendering remains broadly compatible, with more naturalistic detail than anchors.",
+      "additionalFindings": "No confidently readable product lettering observed.",
+      "repairBrief": "No required semantic repair; optionally simplify packaging/background and retain blank surfaces.",
+      "adoptionStatus": "QUARANTINED_PENDING_VALID_ASSOCIATION_AND_REVIEW"
+    },
+    {
+      "batch": "gh",
+      "recordedMetadata": {
+        "lemma": "szpital",
+        "selectionNumber": 358,
+        "prompt": "Hospital ward with two beds, plain medical monitors, nurse beside patient; warm educational illustration; no text, numerals, logos, mascot or branding.",
+        "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096da-35ee-7300-ad68-6e1a4ab222ef/exec-c7a8a682-822b-4d2e-9102-ec9dc7ea53a4.png",
+        "ownedPath": "content/dictionary/media/illustrations/batch-gh/szpital-358.png",
+        "sha256": "f90531b24e65faa5a9a08a743fc7bb97dd2ba2b7c3b2cb1c2cce47fa2baf508e",
+        "bytes": 1828603,
+        "dimensions": {
+          "width": 1254,
+          "height": 1254
+        },
+        "thumbnailPath": "content/dictionary/media/illustrations/batch-gh/szpital-358-qa.png",
+        "producerInspection": "PASS: hospital ward, two beds, nurse and patient; original and 160px thumbnail viewed",
+        "qualityStatus": "PENDING_INDEPENDENT_REVIEW"
+      },
+      "recordedJob": {
+        "selectionNumber": 358,
+        "lemma": "szpital",
+        "sense": "hospital",
+        "meaning": {
+          "en": "hospital",
+          "ru": "больница"
+        },
+        "illustrationBrief": "A hospital ward with two beds, plain medical monitors and a nurse beside a patient. Original scene; no text, numerals, logos or mascots."
+      },
+      "original": {
+        "path": "content/dictionary/media/illustrations/batch-gh/szpital-358.png",
+        "exists": true,
+        "sha256": "f90531b24e65faa5a9a08a743fc7bb97dd2ba2b7c3b2cb1c2cce47fa2baf508e",
+        "bytes": 1828603,
+        "dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "thumbnail": {
+        "path": "content/dictionary/media/illustrations/batch-gh/szpital-358-qa.png",
+        "exists": true,
+        "sha256": "18c21091b3b32581103e4d0ab18b3af17b05e7b0a35cc07a8c452fe251fb542a",
+        "bytes": 45285,
+        "dimensions": [
+          160,
+          160
+        ]
+      },
+      "recordedSourceFile": {
+        "path": "/Users/vsemashko/.codex/generated_images/01a096da-35ee-7300-ad68-6e1a4ab222ef/exec-c7a8a682-822b-4d2e-9102-ec9dc7ea53a4.png",
+        "exists": true,
+        "sha256": "f90531b24e65faa5a9a08a743fc7bb97dd2ba2b7c3b2cb1c2cce47fa2baf508e",
+        "bytes": 1828603,
+        "dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "sourceFileMatchesOwned": true,
+      "ownedHashMatchesMetadata": true,
+      "ownedDimensionsMatchMetadata": true,
+      "provenanceErrors": [],
+      "originalActuallyViewed": true,
+      "thumbnailActuallyViewed": true,
+      "actualDepictedSubject": "hospital ward with nurse, patient and second bed",
+      "depictedSubjectConfidence": "HIGH",
+      "assignedWordSemanticStatus": "PASS",
+      "suggestedCorrectWord": null,
+      "suggestedWordStatus": "NOT_APPLICABLE",
+      "visualVerdict": {
+        "score": 87,
+        "verdict": "revise",
+        "category_match": true,
+        "differences": [
+          "Medical monitors contain tiny glyph/numeral-like marks; exact characters are not confidently readable in this view."
+        ],
+        "suggestions": [
+          "Blank the monitor glyph regions or verify and remove any numerals before clearing the no-text/no-numerals gate; retain waveform if allowed."
+        ],
+        "reasoning": "Medical beds, monitoring equipment and nurse make hospital meaning clear at160px; this is a text-clearance flag, not a wrong-subject finding."
+      },
+      "thumbnailFindings": "PASS: assigned broad subject identifiable at actual160px.",
+      "styleFindings": "Warm educational rendering remains broadly compatible, with more naturalistic detail than anchors.",
+      "additionalFindings": "No confident digit transcription; no assertion of a specific numeric value.",
+      "repairBrief": "Blank the monitor glyph regions or verify and remove any numerals before clearing the no-text/no-numerals gate; retain waveform if allowed.",
+      "adoptionStatus": "QUARANTINED_PENDING_VALID_ASSOCIATION_AND_REVIEW"
+    },
+    {
+      "batch": "gh",
+      "recordedMetadata": {
+        "lemma": "pociąg",
+        "selectionNumber": 266,
+        "prompt": "Passenger train with locomotive and several carriages waiting beside railway platform; warm educational illustration; no text, logos, mascot or branding.",
+        "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096da-35ee-7300-ad68-6e1a4ab222ef/exec-08d71ea9-dbbc-4b09-bc3d-4ff399b1beee.png",
+        "ownedPath": "content/dictionary/media/illustrations/batch-gh/pociag-266.png",
+        "sha256": "bc8d8d9ada40a0c8d10615aa48522aac8c108ca6efaaa933cdeaf33884850e1e",
+        "bytes": 2120492,
+        "dimensions": {
+          "width": 1254,
+          "height": 1254
+        },
+        "thumbnailPath": "content/dictionary/media/illustrations/batch-gh/pociag-266-qa.png",
+        "producerInspection": "PASS: locomotive, carriages, platform; original and 160px thumbnail viewed",
+        "qualityStatus": "PENDING_INDEPENDENT_REVIEW"
+      },
+      "recordedJob": {
+        "selectionNumber": 266,
+        "lemma": "pociąg",
+        "sense": "train",
+        "meaning": {
+          "en": "train",
+          "ru": "поезд"
+        },
+        "illustrationBrief": "Original scene: A passenger train with a locomotive and several carriages waiting beside a railway platform. No mascot, readable text, labels, or logos."
+      },
+      "original": {
+        "path": "content/dictionary/media/illustrations/batch-gh/pociag-266.png",
+        "exists": true,
+        "sha256": "bc8d8d9ada40a0c8d10615aa48522aac8c108ca6efaaa933cdeaf33884850e1e",
+        "bytes": 2120492,
+        "dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "thumbnail": {
+        "path": "content/dictionary/media/illustrations/batch-gh/pociag-266-qa.png",
+        "exists": true,
+        "sha256": "9b28494aadb98c80a1315b942bcee32ea46bebb48659a40105fd6b5a392f154c",
+        "bytes": 48332,
+        "dimensions": [
+          160,
+          160
+        ]
+      },
+      "recordedSourceFile": {
+        "path": "/Users/vsemashko/.codex/generated_images/01a096da-35ee-7300-ad68-6e1a4ab222ef/exec-08d71ea9-dbbc-4b09-bc3d-4ff399b1beee.png",
+        "exists": true,
+        "sha256": "bc8d8d9ada40a0c8d10615aa48522aac8c108ca6efaaa933cdeaf33884850e1e",
+        "bytes": 2120492,
+        "dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "sourceFileMatchesOwned": true,
+      "ownedHashMatchesMetadata": true,
+      "ownedDimensionsMatchMetadata": true,
+      "provenanceErrors": [],
+      "originalActuallyViewed": true,
+      "thumbnailActuallyViewed": true,
+      "actualDepictedSubject": "blue-white passenger train alongside railway platform",
+      "depictedSubjectConfidence": "HIGH",
+      "assignedWordSemanticStatus": "PASS",
+      "suggestedCorrectWord": null,
+      "suggestedWordStatus": "NOT_APPLICABLE",
+      "visualVerdict": {
+        "score": 91,
+        "verdict": "pass",
+        "category_match": true,
+        "differences": [
+          "Dense mechanical detail and full scene are more naturalistic than anchors."
+        ],
+        "suggestions": [
+          "No required semantic repair; optionally simplify background/mechanical detail."
+        ],
+        "reasoning": "Locomotive, linked carriages and rails unmistakably identify train at160px."
+      },
+      "thumbnailFindings": "PASS: assigned broad subject identifiable at actual160px.",
+      "styleFindings": "Warm educational rendering remains broadly compatible, with more naturalistic detail than anchors.",
+      "additionalFindings": "No readable markings or blocking structural artifact observed.",
+      "repairBrief": "No required semantic repair; optionally simplify background/mechanical detail.",
+      "adoptionStatus": "QUARANTINED_PENDING_VALID_ASSOCIATION_AND_REVIEW"
+    },
+    {
+      "batch": "gh",
+      "recordedMetadata": {
+        "lemma": "autobus",
+        "selectionNumber": 264,
+        "prompt": "Large city bus with rows of windows and rubber tires stopping beside pavement; warm educational illustration; no text, logos, mascot or branding.",
+        "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096da-35ee-7300-ad68-6e1a4ab222ef/exec-f689aea6-2789-4ad0-b625-3d7457b7b434.png",
+        "ownedPath": "content/dictionary/media/illustrations/batch-gh/autobus-264.png",
+        "sha256": "770ef5eef29c7e9cac5d2ec73b55e61dece8010eeec6a562b9118e8fe7436596",
+        "bytes": 2055822,
+        "dimensions": {
+          "width": 1254,
+          "height": 1254
+        },
+        "thumbnailPath": "content/dictionary/media/illustrations/batch-gh/autobus-264-qa.png",
+        "producerInspection": "PASS: city bus, windows, tires and pavement; original and 160px thumbnail viewed",
+        "qualityStatus": "PENDING_INDEPENDENT_REVIEW"
+      },
+      "recordedJob": {
+        "selectionNumber": 264,
+        "lemma": "autobus",
+        "sense": "bus",
+        "meaning": {
+          "en": "bus",
+          "ru": "автобус"
+        },
+        "illustrationBrief": "Original scene: A large city bus with several rows of windows and rubber tires stopping beside a pavement. No mascot, readable text, labels, or logos."
+      },
+      "original": {
+        "path": "content/dictionary/media/illustrations/batch-gh/autobus-264.png",
+        "exists": true,
+        "sha256": "770ef5eef29c7e9cac5d2ec73b55e61dece8010eeec6a562b9118e8fe7436596",
+        "bytes": 2055822,
+        "dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "thumbnail": {
+        "path": "content/dictionary/media/illustrations/batch-gh/autobus-264-qa.png",
+        "exists": true,
+        "sha256": "d4549aa33e487de8531c4c9b1be2cd8fe170a02dd00e80f0ad5de731f6d308e6",
+        "bytes": 46299,
+        "dimensions": [
+          160,
+          160
+        ]
+      },
+      "recordedSourceFile": {
+        "path": "/Users/vsemashko/.codex/generated_images/01a096da-35ee-7300-ad68-6e1a4ab222ef/exec-f689aea6-2789-4ad0-b625-3d7457b7b434.png",
+        "exists": true,
+        "sha256": "770ef5eef29c7e9cac5d2ec73b55e61dece8010eeec6a562b9118e8fe7436596",
+        "bytes": 2055822,
+        "dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "sourceFileMatchesOwned": true,
+      "ownedHashMatchesMetadata": true,
+      "ownedDimensionsMatchMetadata": true,
+      "provenanceErrors": [],
+      "originalActuallyViewed": true,
+      "thumbnailActuallyViewed": true,
+      "actualDepictedSubject": "blue-white city bus at pavement stop",
+      "depictedSubjectConfidence": "HIGH",
+      "assignedWordSemanticStatus": "PASS",
+      "suggestedCorrectWord": null,
+      "suggestedWordStatus": "NOT_APPLICABLE",
+      "visualVerdict": {
+        "score": 92,
+        "verdict": "pass",
+        "category_match": true,
+        "differences": [
+          "More realistic vehicle rendering than the softer object anchors."
+        ],
+        "suggestions": [
+          "No required semantic repair."
+        ],
+        "reasoning": "Rows of windows, boarding door and rubber tires identify a bus at160px."
+      },
+      "thumbnailFindings": "PASS: assigned broad subject identifiable at actual160px.",
+      "styleFindings": "Warm educational rendering remains broadly compatible, with more naturalistic detail than anchors.",
+      "additionalFindings": "Destination panel blank; no visible readable text or blocking vehicle artifact.",
+      "repairBrief": "No required semantic repair.",
+      "adoptionStatus": "QUARANTINED_PENDING_VALID_ASSOCIATION_AND_REVIEW"
+    },
+    {
+      "batch": "gh",
+      "recordedMetadata": {
+        "lemma": "samolot",
+        "selectionNumber": 267,
+        "prompt": "Passenger airplane with broad wings and two engines flying above distant city in clear daylight; warm educational illustration; no text, logos, mascot or branding.",
+        "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096da-35ee-7300-ad68-6e1a4ab222ef/exec-48ecc5b7-a3af-4ec1-9fc7-aafe6335f00b.png",
+        "ownedPath": "content/dictionary/media/illustrations/batch-gh/samolot-267.png",
+        "sha256": "93b819990dbec64c130d664d2c38d15e4dd37fa09f98801a15df27fb6710a14f",
+        "bytes": 1608709,
+        "dimensions": {
+          "width": 1254,
+          "height": 1254
+        },
+        "thumbnailPath": "content/dictionary/media/illustrations/batch-gh/samolot-267-qa.png",
+        "producerInspection": "PASS: airplane, wings, two engines, city; original and 160px thumbnail viewed",
+        "qualityStatus": "PENDING_INDEPENDENT_REVIEW"
+      },
+      "recordedJob": {
+        "selectionNumber": 267,
+        "lemma": "samolot",
+        "sense": "airplane",
+        "meaning": {
+          "en": "plane; airplane",
+          "ru": "самолёт"
+        },
+        "illustrationBrief": "Original scene: A passenger airplane with broad wings and two engines flying above a distant city in clear daylight. No mascot, readable text, labels, or logos."
+      },
+      "original": {
+        "path": "content/dictionary/media/illustrations/batch-gh/samolot-267.png",
+        "exists": true,
+        "sha256": "93b819990dbec64c130d664d2c38d15e4dd37fa09f98801a15df27fb6710a14f",
+        "bytes": 1608709,
+        "dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "thumbnail": {
+        "path": "content/dictionary/media/illustrations/batch-gh/samolot-267-qa.png",
+        "exists": true,
+        "sha256": "1bae492d12352ac262860b97d63f4a88dfaedfe431276f005f7ce604f995de22",
+        "bytes": 42693,
+        "dimensions": [
+          160,
+          160
+        ]
+      },
+      "recordedSourceFile": {
+        "path": "/Users/vsemashko/.codex/generated_images/01a096da-35ee-7300-ad68-6e1a4ab222ef/exec-48ecc5b7-a3af-4ec1-9fc7-aafe6335f00b.png",
+        "exists": true,
+        "sha256": "93b819990dbec64c130d664d2c38d15e4dd37fa09f98801a15df27fb6710a14f",
+        "bytes": 1608709,
+        "dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "sourceFileMatchesOwned": true,
+      "ownedHashMatchesMetadata": true,
+      "ownedDimensionsMatchMetadata": true,
+      "provenanceErrors": [],
+      "originalActuallyViewed": true,
+      "thumbnailActuallyViewed": true,
+      "actualDepictedSubject": "two-engine passenger airplane flying over city",
+      "depictedSubjectConfidence": "HIGH",
+      "assignedWordSemanticStatus": "PASS",
+      "suggestedCorrectWord": null,
+      "suggestedWordStatus": "NOT_APPLICABLE",
+      "visualVerdict": {
+        "score": 91,
+        "verdict": "pass",
+        "category_match": true,
+        "differences": [
+          "Full blue-sky city scene and smooth aircraft rendering differ from sparse cream-background anchors."
+        ],
+        "suggestions": [
+          "No required semantic repair; optionally simplify distant city."
+        ],
+        "reasoning": "Wings, fuselage, tail and two engines clearly show airplane at160px."
+      },
+      "thumbnailFindings": "PASS: assigned broad subject identifiable at actual160px.",
+      "styleFindings": "Warm educational rendering remains broadly compatible, with more naturalistic detail than anchors.",
+      "additionalFindings": "No visible brand, airline lettering or major structural error.",
+      "repairBrief": "No required semantic repair; optionally simplify distant city.",
+      "adoptionStatus": "QUARANTINED_PENDING_VALID_ASSOCIATION_AND_REVIEW"
+    },
+    {
+      "batch": "gh",
+      "recordedMetadata": {
+        "lemma": "plecak",
+        "selectionNumber": 282,
+        "prompt": "Sturdy fabric backpack from behind and slightly side, two shoulder straps and zipped pocket; warm educational illustration; no text, logos, mascot or branding.",
+        "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096da-35ee-7300-ad68-6e1a4ab222ef/exec-b9fa3587-fccd-49c4-81cd-4b475125a4d6.png",
+        "ownedPath": "content/dictionary/media/illustrations/batch-gh/plecak-282.png",
+        "sha256": "d8837a0b274342262b5b53006c67a83c4414af977bee65ff985be0e4e6065d59",
+        "bytes": 2281762,
+        "dimensions": {
+          "width": 1254,
+          "height": 1254
+        },
+        "thumbnailPath": "content/dictionary/media/illustrations/batch-gh/plecak-282-qa.png",
+        "producerInspection": "PASS: backpack, straps, zipped pocket; original and 160px thumbnail viewed",
+        "qualityStatus": "PENDING_INDEPENDENT_REVIEW"
+      },
+      "recordedJob": {
+        "selectionNumber": 282,
+        "lemma": "plecak",
+        "sense": "backpack",
+        "meaning": {
+          "en": "backpack; rucksack",
+          "ru": "рюкзак"
+        },
+        "illustrationBrief": "Original scene: A sturdy fabric backpack seen from behind and slightly to one side, with two shoulder straps and a zipped pocket. No mascot, readable text, labels, or logos."
+      },
+      "original": {
+        "path": "content/dictionary/media/illustrations/batch-gh/plecak-282.png",
+        "exists": true,
+        "sha256": "d8837a0b274342262b5b53006c67a83c4414af977bee65ff985be0e4e6065d59",
+        "bytes": 2281762,
+        "dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "thumbnail": {
+        "path": "content/dictionary/media/illustrations/batch-gh/plecak-282-qa.png",
+        "exists": true,
+        "sha256": "646710bdf2e712c697e17d1ed62b5cdecbc9f8a968d33f71f8a4f64474e50816",
+        "bytes": 37043,
+        "dimensions": [
+          160,
+          160
+        ]
+      },
+      "recordedSourceFile": {
+        "path": "/Users/vsemashko/.codex/generated_images/01a096da-35ee-7300-ad68-6e1a4ab222ef/exec-b9fa3587-fccd-49c4-81cd-4b475125a4d6.png",
+        "exists": true,
+        "sha256": "d8837a0b274342262b5b53006c67a83c4414af977bee65ff985be0e4e6065d59",
+        "bytes": 2281762,
+        "dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "sourceFileMatchesOwned": true,
+      "ownedHashMatchesMetadata": true,
+      "ownedDimensionsMatchMetadata": true,
+      "provenanceErrors": [],
+      "originalActuallyViewed": true,
+      "thumbnailActuallyViewed": true,
+      "actualDepictedSubject": "blue fabric backpack from rear with two straps",
+      "depictedSubjectConfidence": "HIGH",
+      "assignedWordSemanticStatus": "PASS",
+      "suggestedCorrectWord": null,
+      "suggestedWordStatus": "NOT_APPLICABLE",
+      "visualVerdict": {
+        "score": 92,
+        "verdict": "pass",
+        "category_match": true,
+        "differences": [
+          "Fabric texture is much finer than simplified anchor surfaces."
+        ],
+        "suggestions": [
+          "No required semantic repair; optionally simplify fabric texture."
+        ],
+        "reasoning": "Two shoulder straps, carrying loop and bag body make backpack immediately recognizable at160px."
+      },
+      "thumbnailFindings": "PASS: assigned broad subject identifiable at actual160px.",
+      "styleFindings": "Warm educational rendering remains broadly compatible, with more naturalistic detail than anchors.",
+      "additionalFindings": "No visible brand/text or disconnected strap.",
+      "repairBrief": "No required semantic repair; optionally simplify fabric texture.",
+      "adoptionStatus": "QUARANTINED_PENDING_VALID_ASSOCIATION_AND_REVIEW"
+    },
+    {
+      "batch": "gh",
+      "recordedMetadata": {
+        "lemma": "but",
+        "selectionNumber": 366,
+        "prompt": "Single brown lace-up shoe from side with sole and laces visible; warm educational illustration; no text, numerals, logos, mascot or branding.",
+        "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096da-35ee-7300-ad68-6e1a4ab222ef/exec-06054e12-4216-4fc9-90b4-4a026620f4e2.png",
+        "ownedPath": "content/dictionary/media/illustrations/batch-gh/but-366.png",
+        "sha256": "4693835be4ded0a363ce4c130be299d741a80106842b1e8b4f476b56a23ee5a2",
+        "bytes": 1739427,
+        "dimensions": {
+          "width": 1254,
+          "height": 1254
+        },
+        "thumbnailPath": "content/dictionary/media/illustrations/batch-gh/but-366-qa.png",
+        "producerInspection": "REVIEW FLAG: shoe is clear but generated green check/red X symbols violate no-symbol constraint; original and 160px thumbnail viewed",
+        "qualityStatus": "PENDING_INDEPENDENT_REVIEW"
+      },
+      "recordedJob": {
+        "selectionNumber": 366,
+        "lemma": "but",
+        "sense": "shoe",
+        "meaning": {
+          "en": "shoe",
+          "ru": "ботинок; туфля"
+        },
+        "illustrationBrief": "A single brown lace-up shoe viewed from the side with sole and laces visible. Original scene; no text, numerals, logos or mascots."
+      },
+      "original": {
+        "path": "content/dictionary/media/illustrations/batch-gh/but-366.png",
+        "exists": true,
+        "sha256": "4693835be4ded0a363ce4c130be299d741a80106842b1e8b4f476b56a23ee5a2",
+        "bytes": 1739427,
+        "dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "thumbnail": {
+        "path": "content/dictionary/media/illustrations/batch-gh/but-366-qa.png",
+        "exists": true,
+        "sha256": "3e674f55ca735e0dbccb6b01d241bceb46e7bd6afe1e3eabb2b502e6b7b4dff5",
+        "bytes": 34960,
+        "dimensions": [
+          160,
+          160
+        ]
+      },
+      "recordedSourceFile": {
+        "path": "/Users/vsemashko/.codex/generated_images/01a096da-35ee-7300-ad68-6e1a4ab222ef/exec-06054e12-4216-4fc9-90b4-4a026620f4e2.png",
+        "exists": true,
+        "sha256": "4693835be4ded0a363ce4c130be299d741a80106842b1e8b4f476b56a23ee5a2",
+        "bytes": 1739427,
+        "dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "sourceFileMatchesOwned": true,
+      "ownedHashMatchesMetadata": true,
+      "ownedDimensionsMatchMetadata": true,
+      "provenanceErrors": [],
+      "originalActuallyViewed": true,
+      "thumbnailActuallyViewed": true,
+      "actualDepictedSubject": "brown lace-up shoe shown as clean-front/damaged-cutaway-back comparison with green check and red X",
+      "depictedSubjectConfidence": "HIGH",
+      "assignedWordSemanticStatus": "PASS",
+      "suggestedCorrectWord": null,
+      "suggestedWordStatus": "NOT_APPLICABLE",
+      "visualVerdict": {
+        "score": 45,
+        "verdict": "fail",
+        "category_match": true,
+        "differences": [
+          "Large green check and red X plus radiating strokes dominate above the shoe.",
+          "Back half is cut away to reveal damaged lining, not an ordinary intact shoe."
+        ],
+        "suggestions": [
+          "Replace with one intact plain brown lace-up shoe in side view; no cutaway, damage comparison, check, X or rays."
+        ],
+        "reasoning": "Broad shoe category is recognizable, but comparison symbols and damaged cutaway materially violate the simple ordinary-shoe brief at both sizes."
+      },
+      "thumbnailFindings": "PASS: assigned broad subject identifiable at actual160px.",
+      "styleFindings": "Warm educational rendering remains broadly compatible, with more naturalistic detail than anchors.",
+      "additionalFindings": "This is more than a small symbol defect; removing marks alone would leave the wrong cutaway scene.",
+      "repairBrief": "Replace with one intact plain brown lace-up shoe in side view; no cutaway, damage comparison, check, X or rays.",
+      "adoptionStatus": "QUARANTINED_PENDING_VALID_ASSOCIATION_AND_REVIEW"
+    },
+    {
+      "batch": "gh",
+      "recordedMetadata": {
+        "lemma": "koszula",
+        "selectionNumber": 363,
+        "prompt": "White long-sleeved button-up shirt with collar hanging on wooden hanger; warm educational illustration; no text, logos, mascot or branding.",
+        "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096da-35ee-7300-ad68-6e1a4ab222ef/exec-a0e457b2-90f1-4b08-a934-96e04b3f0955.png",
+        "ownedPath": "content/dictionary/media/illustrations/batch-gh/koszula-363.png",
+        "sha256": "f5c51ef14f80c5115f21d982c857fd61137318aa674280e7fe529ab812fe61d8",
+        "bytes": 1431429,
+        "dimensions": {
+          "width": 1254,
+          "height": 1254
+        },
+        "thumbnailPath": "content/dictionary/media/illustrations/batch-gh/koszula-363-qa.png",
+        "producerInspection": "PASS: shirt, collar, buttons, hanger; original and 160px thumbnail viewed",
+        "qualityStatus": "PENDING_INDEPENDENT_REVIEW"
+      },
+      "recordedJob": {
+        "selectionNumber": 363,
+        "lemma": "koszula",
+        "sense": "shirt",
+        "meaning": {
+          "en": "shirt",
+          "ru": "рубашка"
+        },
+        "illustrationBrief": "A white long-sleeved button-up shirt with collar hanging on a wooden hanger. Original scene; no text, numerals, logos or mascots."
+      },
+      "original": {
+        "path": "content/dictionary/media/illustrations/batch-gh/koszula-363.png",
+        "exists": true,
+        "sha256": "f5c51ef14f80c5115f21d982c857fd61137318aa674280e7fe529ab812fe61d8",
+        "bytes": 1431429,
+        "dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "thumbnail": {
+        "path": "content/dictionary/media/illustrations/batch-gh/koszula-363-qa.png",
+        "exists": true,
+        "sha256": "76af0d084f2ae03613f6b370c235481d0f0a868158cb76f701976b7fe3d2a521",
+        "bytes": 29115,
+        "dimensions": [
+          160,
+          160
+        ]
+      },
+      "recordedSourceFile": {
+        "path": "/Users/vsemashko/.codex/generated_images/01a096da-35ee-7300-ad68-6e1a4ab222ef/exec-a0e457b2-90f1-4b08-a934-96e04b3f0955.png",
+        "exists": true,
+        "sha256": "f5c51ef14f80c5115f21d982c857fd61137318aa674280e7fe529ab812fe61d8",
+        "bytes": 1431429,
+        "dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "sourceFileMatchesOwned": true,
+      "ownedHashMatchesMetadata": true,
+      "ownedDimensionsMatchMetadata": true,
+      "provenanceErrors": [],
+      "originalActuallyViewed": true,
+      "thumbnailActuallyViewed": true,
+      "actualDepictedSubject": "white long-sleeve button-up shirt on wooden hanger",
+      "depictedSubjectConfidence": "HIGH",
+      "assignedWordSemanticStatus": "PASS",
+      "suggestedCorrectWord": null,
+      "suggestedWordStatus": "NOT_APPLICABLE",
+      "visualVerdict": {
+        "score": 93,
+        "verdict": "pass",
+        "category_match": true,
+        "differences": [
+          "White-on-cream is subtle; shirt edges and collar provide the necessary contrast."
+        ],
+        "suggestions": [
+          "No required semantic repair."
+        ],
+        "reasoning": "Collar, buttons and two sleeves clearly identify shirt at160px."
+      },
+      "thumbnailFindings": "PASS: assigned broad subject identifiable at actual160px.",
+      "styleFindings": "Warm educational rendering remains broadly compatible, with more naturalistic detail than anchors.",
+      "additionalFindings": "Coherent garment; no visible text or brand.",
+      "repairBrief": "No required semantic repair.",
+      "adoptionStatus": "QUARANTINED_PENDING_VALID_ASSOCIATION_AND_REVIEW"
+    },
+    {
+      "batch": "gh",
+      "recordedMetadata": {
+        "lemma": "spodnie",
+        "selectionNumber": 364,
+        "prompt": "Full-length navy trousers hanging straight from clip hanger; warm educational illustration; no text, numerals, logos, mascot or branding.",
+        "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096da-35ee-7300-ad68-6e1a4ab222ef/exec-ceb98b4d-dce0-4d06-a3e2-d4ecefcf6b16.png",
+        "ownedPath": "content/dictionary/media/illustrations/batch-gh/spodnie-364.png",
+        "sha256": "8e3f52d34ae5d1abf89155bd3b11ced3ed91ad30452b0edc667ced89fcddaae3",
+        "bytes": 1499726,
+        "dimensions": {
+          "width": 1254,
+          "height": 1254
+        },
+        "thumbnailPath": "content/dictionary/media/illustrations/batch-gh/spodnie-364-qa.png",
+        "producerInspection": "PASS: trousers and clip hanger; original and 160px thumbnail viewed",
+        "qualityStatus": "PENDING_INDEPENDENT_REVIEW"
+      },
+      "recordedJob": {
+        "selectionNumber": 364,
+        "lemma": "spodnie",
+        "sense": "trousers",
+        "meaning": {
+          "en": "trousers; pants",
+          "ru": "брюки"
+        },
+        "illustrationBrief": "Full-length navy trousers hanging straight from a clip hanger. Original scene; no text, numerals, logos or mascots."
+      },
+      "original": {
+        "path": "content/dictionary/media/illustrations/batch-gh/spodnie-364.png",
+        "exists": true,
+        "sha256": "8e3f52d34ae5d1abf89155bd3b11ced3ed91ad30452b0edc667ced89fcddaae3",
+        "bytes": 1499726,
+        "dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "thumbnail": {
+        "path": "content/dictionary/media/illustrations/batch-gh/spodnie-364-qa.png",
+        "exists": true,
+        "sha256": "2644732816478e38ec68ebcb39b49406c6b44faa99e523724ea2dc6e5bce94d5",
+        "bytes": 25964,
+        "dimensions": [
+          160,
+          160
+        ]
+      },
+      "recordedSourceFile": {
+        "path": "/Users/vsemashko/.codex/generated_images/01a096da-35ee-7300-ad68-6e1a4ab222ef/exec-ceb98b4d-dce0-4d06-a3e2-d4ecefcf6b16.png",
+        "exists": true,
+        "sha256": "8e3f52d34ae5d1abf89155bd3b11ced3ed91ad30452b0edc667ced89fcddaae3",
+        "bytes": 1499726,
+        "dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "sourceFileMatchesOwned": true,
+      "ownedHashMatchesMetadata": true,
+      "ownedDimensionsMatchMetadata": true,
+      "provenanceErrors": [],
+      "originalActuallyViewed": true,
+      "thumbnailActuallyViewed": true,
+      "actualDepictedSubject": "navy full-length trousers on clip hanger",
+      "depictedSubjectConfidence": "HIGH",
+      "assignedWordSemanticStatus": "PASS",
+      "suggestedCorrectWord": null,
+      "suggestedWordStatus": "NOT_APPLICABLE",
+      "visualVerdict": {
+        "score": 94,
+        "verdict": "pass",
+        "category_match": true,
+        "differences": [],
+        "suggestions": [
+          "No required semantic repair."
+        ],
+        "reasoning": "Two full-length legs, waistband and fly identify trousers at160px with strong background contrast."
+      },
+      "thumbnailFindings": "PASS: assigned broad subject identifiable at actual160px.",
+      "styleFindings": "Warm educational rendering remains broadly compatible, with more naturalistic detail than anchors.",
+      "additionalFindings": "No visible text, extra leg or malformed garment.",
+      "repairBrief": "No required semantic repair.",
+      "adoptionStatus": "QUARANTINED_PENDING_VALID_ASSOCIATION_AND_REVIEW"
+    }
+  ],
+  "sourceAssociationCrossMatches": [
+    {
+      "recordedOwnedPath": "content/dictionary/media/illustrations/batch-ef/1.png",
+      "recordedLemma": "ser",
+      "sourcePath": "/Users/vsemashko/.codex/generated_images/01a096d0-cefa-7572-8c79-0e0fc94fe417/exec-22a8806e-caff-4406-8df0-3f0df6bfe68f.png",
+      "sourceSha256": "050170d4f32cbf39fa1632ac84149a64e8f0607b42fc447a0ad1078f004c8a28",
+      "sourceHashMatchesOtherOwnedPaths": [
+        "content/dictionary/media/illustrations/batch-ef/4.png"
+      ]
+    },
+    {
+      "recordedOwnedPath": "content/dictionary/media/illustrations/batch-ef/2.png",
+      "recordedLemma": "jajko",
+      "sourcePath": "/Users/vsemashko/.codex/generated_images/01a096d0-cefa-7572-8c79-0e0fc94fe417/exec-82393df5-add6-419f-9069-2604ede71642.png",
+      "sourceSha256": "6796eb0e54701a488ec628490abe3759d0955ed296dc1af3f51fae2d67d4c115",
+      "sourceHashMatchesOtherOwnedPaths": [
+        "content/dictionary/media/illustrations/batch-ef/7.png"
+      ]
+    },
+    {
+      "recordedOwnedPath": "content/dictionary/media/illustrations/batch-ef/3.png",
+      "recordedLemma": "zupa",
+      "sourcePath": "/Users/vsemashko/.codex/generated_images/01a096d0-cefa-7572-8c79-0e0fc94fe417/exec-97d217f0-114a-4235-a169-d95b24f3b759.png",
+      "sourceSha256": "aa61df48fde5be7d53fde30b0f28a965d295152fb5daa589c40dd89ab9b4d721",
+      "sourceHashMatchesOtherOwnedPaths": [
+        "content/dictionary/media/illustrations/batch-ef/8.png"
+      ]
+    },
+    {
+      "recordedOwnedPath": "content/dictionary/media/illustrations/batch-ef/4.png",
+      "recordedLemma": "ryba",
+      "sourcePath": "/Users/vsemashko/.codex/generated_images/01a096d0-cefa-7572-8c79-0e0fc94fe417/exec-173eef46-6a18-48ba-96d6-271ad8724b3f.png",
+      "sourceSha256": "f154a0a53f46f1f424ba78a71909fafed13873d3ca6e6960148d7fba49fd3ca7",
+      "sourceHashMatchesOtherOwnedPaths": [
+        "content/dictionary/media/illustrations/batch-ef/1.png"
+      ]
+    },
+    {
+      "recordedOwnedPath": "content/dictionary/media/illustrations/batch-ef/5.png",
+      "recordedLemma": "banan",
+      "sourcePath": "/Users/vsemashko/.codex/generated_images/01a096d0-cefa-7572-8c79-0e0fc94fe417/exec-1dc9ed48-f789-4a00-8fcd-6cb827e7dd6a.png",
+      "sourceSha256": "5b0e24b9e6bde3a3bffc002a4fc5865cee29623e62d83868bb735ff1fb50e126",
+      "sourceHashMatchesOtherOwnedPaths": [
+        "content/dictionary/media/illustrations/batch-ef/2.png"
+      ]
+    },
+    {
+      "recordedOwnedPath": "content/dictionary/media/illustrations/batch-ef/7.png",
+      "recordedLemma": "deszcz",
+      "sourcePath": "/Users/vsemashko/.codex/generated_images/01a096d0-cefa-7572-8c79-0e0fc94fe417/exec-2028f301-3368-44db-a459-4ed260d7483d.png",
+      "sourceSha256": "215beb6db5454cb190ea402e68635d3077e72bb6f25dfcf0e6ab6c113db2d45a",
+      "sourceHashMatchesOtherOwnedPaths": [
+        "content/dictionary/media/illustrations/batch-ef/3.png"
+      ]
+    },
+    {
+      "recordedOwnedPath": "content/dictionary/media/illustrations/batch-ef/8.png",
+      "recordedLemma": "drzewo",
+      "sourcePath": "/Users/vsemashko/.codex/generated_images/01a096d0-cefa-7572-8c79-0e0fc94fe417/exec-e6639183-0eef-4edb-95be-ba89323e680e.png",
+      "sourceSha256": "7f08dc9dad8214c211e05b9165746d4d8987ac1efbe631a140c054558ee885ac",
+      "sourceHashMatchesOtherOwnedPaths": [
+        "content/dictionary/media/illustrations/batch-ef/10.png"
+      ]
+    },
+    {
+      "recordedOwnedPath": "content/dictionary/media/illustrations/batch-ef/9.png",
+      "recordedLemma": "kwiat",
+      "sourcePath": "/Users/vsemashko/.codex/generated_images/01a096d0-cefa-7572-8c79-0e0fc94fe417/exec-f452617f-c29f-4c54-87c1-4b108b07d184.png",
+      "sourceSha256": "140ba1c69706c5ec488826b358034309048c185fe275bfaf7b35ede5ad2bed9f",
+      "sourceHashMatchesOtherOwnedPaths": []
+    },
+    {
+      "recordedOwnedPath": "content/dictionary/media/illustrations/batch-ef/10.png",
+      "recordedLemma": "księżyc",
+      "sourcePath": "/Users/vsemashko/.codex/generated_images/01a096d0-cefa-7572-8c79-0e0fc94fe417/exec-338cbd0c-6d3c-41d0-8fab-cc2fa3cee5f6.png",
+      "sourceSha256": "bbea474775b540fdfd6cac0dec56c5a38fd79867c47da4c0cbf67af494c07533",
+      "sourceHashMatchesOtherOwnedPaths": [
+        "content/dictionary/media/illustrations/batch-ef/5.png"
+      ]
+    }
+  ],
+  "duplicateOwnedHashesWithinAudited20": [],
+  "existingApprovedAssetReuse": [
+    {
+      "ownedPath": "content/dictionary/media/illustrations/batch-ef/6.png",
+      "sha256": "c36a9e1db2f99a7fcbf5e33cf37eb5169b96706b12da90f2ef8add59be75bde6",
+      "existingAsset": "content/dictionary/media/illustrations/qualification-light/mleko.png",
+      "recordedLemma": "słońce"
+    }
+  ],
+  "criticalFindings": [
+    {
+      "id": "EF-association",
+      "severity": "P1",
+      "finding": "All10 EF owned assets show different subjects from assigned words. Nine recorded source files differ byte-for-byte from their stated owned assets. Metadata-owned hashes matching is insufficient to establish association."
+    },
+    {
+      "id": "EF-zupa-claim",
+      "severity": "P1",
+      "finding": "EF3 actually depicts a sun over a lake. Its preserved producer note calls it milk, while the assigned prompt calls it soup. All three descriptions are therefore inconsistent; actual milk is EF6."
+    },
+    {
+      "id": "EF-existing-reuse",
+      "severity": "P1",
+      "finding": "EF6 assigned słońce is byte-identical to prior milk qualification asset. The current sun-prompt field cannot establish provenance for an already-produced milk image."
+    },
+    {
+      "id": "GH-but",
+      "severity": "P1",
+      "finding": "Shoe asset is an intact/damaged cutaway comparison with giant check/X marks, not the requested ordinary single shoe. Full replacement is required."
+    },
+    {
+      "id": "GH-small-glyphs",
+      "severity": "P2",
+      "finding": "School contains an A-like classroom letter; hospital displays have tiny numeral-like glyphs with uncertain transcription. Record these as separate no-text gate issues; broad subject association remains correct."
+    }
+  ],
+  "diagnosis": {
+    "confirmed": "There is a source-to-owned association/metadata failure in EF, separate from any image-generation fidelity problem. GH source hashes match owned files, so that same copy mismatch is not demonstrated in GH.",
+    "notEstablished": "This bounded audit did not inspect imagegen call logs and cannot prove which prompt produced each source. Do not infer a corrected prompt history solely from depicted subject, source filenames or file-order permutations."
+  },
+  "repairPlan": [
+    "Keep allaffected candidates quarantined until source association and visual review are valid.",
+    "Recover exact request/result linkage for each EF image; preserve this original manifest and its contradictory fields as evidence.",
+    "Use suggested words only to aid recovery, not to silently relabel or certify original prompt provenance.",
+    "Correct dimensional metadata and regenerate a square QA/export only where the product contract requires it after association recovery.",
+    "Replace GH shoe scene; clear or remove school/hospital glyph findings before those image gates pass.",
+    "Retain independent per-asset review for lighter operator batches; one qualification success did not establish reliable batch association."
+  ],
+  "unchangedScope": "ExistingA-D and milk23 approved assets remain unchanged; no audio verification repeated.",
+  "limits": [
+    "Only word-media-review-05.json written. No product files, manifests, prompts or images changed.",
+    "No subagents, installs, quota/API calls, web research, synthesis or publication.",
+    "All20 remain private candidates; visual semantic PASS is not human acceptance or distribution approval."
+  ]
+}

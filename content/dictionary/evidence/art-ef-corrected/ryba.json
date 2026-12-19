@@ -1,0 +1,19 @@
+{
+  "lemma": "ryba",
+  "selectionNumber": 231,
+  "prompt": "Original scene: A whole cooked fish on an oval serving plate with a lemon wedge, its head and tail visible. No mascot, readable text, labels, or logos.",
+  "promptStatus": "intended job prompt; exact original call association not asserted",
+  "associationMethod": "Original-to-owned exact SHA256; word association reconstructed from independent actual-image audit05 and direct parent soup inspection; awaiting corrected association retest",
+  "priorFaultyManifest": "evidence/art-batch-ef-generation.json",
+  "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096d0-cefa-7572-8c79-0e0fc94fe417/exec-e6639183-0eef-4edb-95be-ba89323e680e.png",
+  "ownedPath": "content/dictionary/media/illustrations/batch-ef-corrected/ryba.png",
+  "SHA256": "7f08dc9dad8214c211e05b9165746d4d8987ac1efbe631a140c054558ee885ac",
+  "bytes": 2202523,
+  "dimensions": {
+    "width": 1536,
+    "height": 1024
+  },
+  "thumbnailPath": "content/dictionary/media/illustrations/batch-ef-corrected/ryba-160.png",
+  "sourceCopyHashMatch": true,
+  "qualityStatus": "PENDING_INDEPENDENT_REVIEW"
+}

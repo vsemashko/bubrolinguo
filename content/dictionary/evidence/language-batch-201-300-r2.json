@@ -1,0 +1,1611 @@
+{
+  "schemaVersion": 1,
+  "candidatePath": "content/dictionary/source/authoring/batch-201-300.json",
+  "candidateSHA": "6217ef7165aa02d27322610c524d93453d37163b3c7c70ff075e88f4e0e12e94",
+  "fileSHA256": "6217ef7165aa02d27322610c524d93453d37163b3c7c70ff075e88f4e0e12e94",
+  "UTC": "2026-09-12T17:45:40.146143+00:00",
+  "evaluator": {
+    "id": "codex-native-independent-language-repairs-retest-r2",
+    "agentTask": "language_repairs_retest",
+    "freshLanguageRetest": true,
+    "authoringModified": false,
+    "ollamaUsed": false,
+    "human": false
+  },
+  "scope": {
+    "selectionRange": [
+      201,
+      300
+    ],
+    "records": 100,
+    "retestedChangedRecords": 10,
+    "exactCarryforwardRecords": 90,
+    "comparison": "Exact recursive equality of every parsed JSON field against SHA-verified immutable r1 candidate snapshot; no subset comparison or repair-status inference. Per-record hashes use sorted-key compact UTF-8 JSON. File hashes use original bytes.",
+    "language": "Polish/English/Russian lexical fields, every changed record in full; existing unchanged prior-pass evidence carried forward only after exact equality. Synonym coverage is not claimed exhaustive.",
+    "limits": [
+      "written illustration briefs only; no images inspected",
+      "no audio listening",
+      "no human acceptance",
+      "shared editorial answer policy inspected; app runtime/mastery behavior not certified"
+    ]
+  },
+  "originalSnapshotHashes": {
+    "r1CandidateSHA256": "a5d6d6a5ead89b86a34f1c5065c2fa85952991b60fcb517b126056dfd55cfbcd",
+    "verifiedSnapshotFileSHA256": "a5d6d6a5ead89b86a34f1c5065c2fa85952991b60fcb517b126056dfd55cfbcd",
+    "r1ReviewFileSHA256": "ca490f0b9d87ff9d702bf1b8aff3a12e500901ec42063745a5ee576ab902fe6a",
+    "repairManifestFileSHA256": "7e6934aa2f9edd573fcb6d4526a1e83d6c8bdf759261c97f6697364d3fb490d6"
+  },
+  "originalSnapshotPath": "content/dictionary/evidence/candidate-snapshots/a5d6d6a5ead89b86a34f1c5065c2fa85952991b60fcb517b126056dfd55cfbcd.json",
+  "priorReviewPath": "content/dictionary/evidence/language-batch-201-300-r1.json",
+  "sharedAnswerEvidencePolicy": {
+    "verified": true,
+    "sourceSHA256": {
+      "tools/content/dictionary/assemble_authoring.py": "adc748126f5788f6eb76217ce719727ad07a19df0adec7b2c221c6c5fbca7b49",
+      "tools/content/dictionary/test_authoring.py": "917051e49b0cb3ec593e3d0e5983aa9e9a7d2d652d7332b7f85be51fa630a1c2",
+      "content/dictionary/source/catalogue-500.editorial.json": "2c0eecfccb9d0c71229a7ff71845446956457865b26abac58e3730c781762ef1"
+    },
+    "appliesToAll100CandidateRecords": true,
+    "equivalentIsLinguisticallyCorrect": true,
+    "equivalentDemonstratesTargetRecall": false,
+    "storeActualAnswer": true,
+    "note": "Entry-level answerEvidenceNote duplication is optional because inspected assembled metadata records this editorial evidence distinction for every candidate record; runtime enforcement is outside scope."
+  },
+  "calibration": [
+    {
+      "prompt": "to go on foot (dictionary infinitive)",
+      "target": "iść",
+      "answer": "idę",
+      "languageVerdict": "FAIL",
+      "targetRecallVerdict": "FAIL",
+      "repair": "Use iść as dictionary target; idę is first-person singular present and does not answer an infinitive prompt."
+    },
+    {
+      "prompt": "today / сегодня",
+      "target": "dzisiaj",
+      "answer": "dziś",
+      "languageVerdict": "PASS",
+      "targetRecallProven": false,
+      "explanation": "Valid equivalent accepted without claiming recall of the particular target lemma."
+    }
+  ],
+  "entries": [
+    {
+      "selectionNumber": 201,
+      "lemma": "okno",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "554c41f665ac857c227090f018b49f4b41c4a44e4525ccf74ce85eb71e718213",
+      "originalRecordSHA256": "554c41f665ac857c227090f018b49f4b41c4a44e4525ccf74ce85eb71e718213",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 202,
+      "lemma": "ściana",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "faa15133c7105b21560cb762e722ba8d9f73ea00a02756392792f52c2f0fa39f",
+      "originalRecordSHA256": "faa15133c7105b21560cb762e722ba8d9f73ea00a02756392792f52c2f0fa39f",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 203,
+      "lemma": "podłoga",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "3d994f4361eff10b8c14072f69dc87bbe786c660838622732efed7f27f578302",
+      "originalRecordSHA256": "3d994f4361eff10b8c14072f69dc87bbe786c660838622732efed7f27f578302",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 204,
+      "lemma": "stół",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "0c3cbf935316cb1fbb56cccc619fc0908f75ee5b78591297e93e5ff69524663a",
+      "originalRecordSHA256": "0c3cbf935316cb1fbb56cccc619fc0908f75ee5b78591297e93e5ff69524663a",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 205,
+      "lemma": "krzesło",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "fcd86b0fcad7a3c1f4b34eb8e87fbfb29bcb17e9be7a8da9a7a6dbeae18dea17",
+      "originalRecordSHA256": "fcd86b0fcad7a3c1f4b34eb8e87fbfb29bcb17e9be7a8da9a7a6dbeae18dea17",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 206,
+      "lemma": "łóżko",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "d74a6b9c1a00fc21b5fc68aa449f1614cf0b67f6f3c90c9d4f6d5859e402090a",
+      "originalRecordSHA256": "d74a6b9c1a00fc21b5fc68aa449f1614cf0b67f6f3c90c9d4f6d5859e402090a",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 207,
+      "lemma": "kanapa",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "c09d47a33ccb6c23f2acd28407f5555670be19ec10f5d3ace75d0e2c147ec623",
+      "originalRecordSHA256": "c09d47a33ccb6c23f2acd28407f5555670be19ec10f5d3ace75d0e2c147ec623",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 208,
+      "lemma": "szafa",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "a3e6fc22ab31dbfabf1fbf913e5b3439e8aeac6bbc707e450324852f96318f9f",
+      "originalRecordSHA256": "a3e6fc22ab31dbfabf1fbf913e5b3439e8aeac6bbc707e450324852f96318f9f",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 209,
+      "lemma": "półka",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "3921dd6bd520d65825edfad6c11583368691d425a120d8fd90bee68c3dfbf5fb",
+      "originalRecordSHA256": "3921dd6bd520d65825edfad6c11583368691d425a120d8fd90bee68c3dfbf5fb",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 210,
+      "lemma": "lampa",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "b09fffcb748aba6d856fc5a3af6af1bc94016cec1a91de020de8a132dde273c0",
+      "originalRecordSHA256": "b09fffcb748aba6d856fc5a3af6af1bc94016cec1a91de020de8a132dde273c0",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 211,
+      "lemma": "klucz",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "488b70507e3dc89e9436892c76ce0cb97f18ccdbbfb437f8d0f81c905eba367f",
+      "originalRecordSHA256": "488b70507e3dc89e9436892c76ce0cb97f18ccdbbfb437f8d0f81c905eba367f",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 212,
+      "lemma": "lodówka",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "d47fecebfe065f0b0cfba18c3db9b9785ac93ae1c321be7a4a9e0b7056d4b739",
+      "originalRecordSHA256": "d47fecebfe065f0b0cfba18c3db9b9785ac93ae1c321be7a4a9e0b7056d4b739",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 213,
+      "lemma": "kubek",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "73ccc9fbe6dab82ae0cbef5ee964bd173359cd1b082d800371e7b47bb728b776",
+      "originalRecordSHA256": "73ccc9fbe6dab82ae0cbef5ee964bd173359cd1b082d800371e7b47bb728b776",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 214,
+      "lemma": "szklanka",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "d849072da39284f194ca63857085b2f5457a623273bad9bb6b5504bba60f79d8",
+      "originalRecordSHA256": "d849072da39284f194ca63857085b2f5457a623273bad9bb6b5504bba60f79d8",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 215,
+      "lemma": "talerz",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "3691ea688bbc5d260cf5ab096c87ad1869ff223a44f890fc13f23f79b202f75f",
+      "originalRecordSHA256": "3691ea688bbc5d260cf5ab096c87ad1869ff223a44f890fc13f23f79b202f75f",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 216,
+      "lemma": "nóż",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "2bc5400acd37428ad39c0050fcd204b2d936dd88d1482c3a514a5a528abae5a4",
+      "originalRecordSHA256": "2bc5400acd37428ad39c0050fcd204b2d936dd88d1482c3a514a5a528abae5a4",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 217,
+      "lemma": "łyżka",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "5a5f6734766ce59004b849f4f4bd1d93210d3b5ae5d1103a1fee807406931f87",
+      "originalRecordSHA256": "5a5f6734766ce59004b849f4f4bd1d93210d3b5ae5d1103a1fee807406931f87",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 218,
+      "lemma": "ręcznik",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "37e1457a78a859fc0a50c616db7b533da14cb21c6c3a1e0fff172cd092ac8ea7",
+      "originalRecordSHA256": "37e1457a78a859fc0a50c616db7b533da14cb21c6c3a1e0fff172cd092ac8ea7",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 219,
+      "lemma": "mydło",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "fb719c69adae455e25a28744906ab9af4beb940df767b5223e1d39ab04b1575f",
+      "originalRecordSHA256": "fb719c69adae455e25a28744906ab9af4beb940df767b5223e1d39ab04b1575f",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 220,
+      "lemma": "woda",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "654f30324117a5c33b69c789f557dfc3862efae71473e8a3a581b8c6cb2f17a4",
+      "originalRecordSHA256": "654f30324117a5c33b69c789f557dfc3862efae71473e8a3a581b8c6cb2f17a4",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 221,
+      "lemma": "kawa",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "0b7b28b40433caa871031debb094eab193fff9417c53747131e11bc3d6514538",
+      "originalRecordSHA256": "0b7b28b40433caa871031debb094eab193fff9417c53747131e11bc3d6514538",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 222,
+      "lemma": "herbata",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "71ce0a75030ab589bf66d60fea1066ed65e9d230fbb4c2c7f55f676beb5589ba",
+      "originalRecordSHA256": "71ce0a75030ab589bf66d60fea1066ed65e9d230fbb4c2c7f55f676beb5589ba",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 223,
+      "lemma": "mleko",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "4b02d81dd2ed65342deea1070cedb6a9e0cd6fe59c04507182342def90ea257e",
+      "originalRecordSHA256": "4b02d81dd2ed65342deea1070cedb6a9e0cd6fe59c04507182342def90ea257e",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 224,
+      "lemma": "sok",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "fa647b8ab0f48e90c22c4b24e4c36e76a51cd047abeea59e13e74cad2323a69e",
+      "originalRecordSHA256": "fa647b8ab0f48e90c22c4b24e4c36e76a51cd047abeea59e13e74cad2323a69e",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 225,
+      "lemma": "chleb",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "8bda94cee4b43f76554f700915597515a7bbf2f39f08ec0751f8fc493ec5272e",
+      "originalRecordSHA256": "8bda94cee4b43f76554f700915597515a7bbf2f39f08ec0751f8fc493ec5272e",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 226,
+      "lemma": "bułka",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "392aa252b51ff779e64717411d4983453da0e15b3070fd0faad06b46302db68a",
+      "originalRecordSHA256": "392aa252b51ff779e64717411d4983453da0e15b3070fd0faad06b46302db68a",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 227,
+      "lemma": "masło",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "9911a12c32735fc5cad3e639e212da9538079f9a4fd8ed467caf6b2cc99c0319",
+      "originalRecordSHA256": "9911a12c32735fc5cad3e639e212da9538079f9a4fd8ed467caf6b2cc99c0319",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 228,
+      "lemma": "ser",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "65c06f4d729f2617419aff37427d8194498b7aaca12dfae428dbf56fc4314f91",
+      "originalRecordSHA256": "65c06f4d729f2617419aff37427d8194498b7aaca12dfae428dbf56fc4314f91",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 229,
+      "lemma": "jajko",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "retested",
+      "candidateRecordSHA256": "844cbc86057c141d74c0bca91014eac6f13a5fef7d76296a4ace06626fc393b5",
+      "originalRecordSHA256": "31ee31fd3bb2222214a7a8b75683e72572e5681ce3819466bc3b46bac8710616",
+      "priorVerdict": "FAIL",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Jajo is a valid singular dictionary equivalent of egg/яйцо; jajka forms and boiling example remain correct. Register note is acceptable. Shared evidence policy separates jajo from recall of jajko.",
+      "changedFields": [
+        "acceptedAnswers",
+        "usageNote"
+      ],
+      "priorFindingsDisposition": "Resolved by inspected candidate language, explicit sense qualification and/or verified shared answer-evidence metadata.",
+      "inspectedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms: every supplied row",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers: every retained value",
+        "usageNote: every supplied language",
+        "answerEvidenceNote: every supplied language",
+        "recognitionDistractors: all three",
+        "illustrationBrief: text semantics only",
+        "uncertaintyFlags"
+      ],
+      "answerEvidenceReview": {
+        "acceptedVariantsFitSourcePrompt": true,
+        "sharedPolicyVerified": true,
+        "equivalentDemonstratesTargetRecall": false,
+        "runtimeEnforcementVerified": false
+      }
+    },
+    {
+      "selectionNumber": 230,
+      "lemma": "mięso",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "d695cbd517ead548395525461eb7afa4560c820f375aef37c6dcd7a1f7ec9140",
+      "originalRecordSHA256": "d695cbd517ead548395525461eb7afa4560c820f375aef37c6dcd7a1f7ec9140",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 231,
+      "lemma": "ryba",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "5d5edaf7b25448a3a0bf0e756c0276c248402becc0d88f895368cab662b44b0f",
+      "originalRecordSHA256": "5d5edaf7b25448a3a0bf0e756c0276c248402becc0d88f895368cab662b44b0f",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 232,
+      "lemma": "kurczak",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "6ab086a0a5148195883df1f8775778e4c1a3dc3a6a285b817e54deba5ae6c54e",
+      "originalRecordSHA256": "6ab086a0a5148195883df1f8775778e4c1a3dc3a6a285b817e54deba5ae6c54e",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 233,
+      "lemma": "zupa",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "02d38b797e3412050dd34095a2ec1a834ed02d1e0e88f64e584012c22aabd1ba",
+      "originalRecordSHA256": "02d38b797e3412050dd34095a2ec1a834ed02d1e0e88f64e584012c22aabd1ba",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 234,
+      "lemma": "ziemniak",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "688a4656a92263a1663c76bae73a06a552a8de4f33dc0efd4a2e1b6ab9b57ca1",
+      "originalRecordSHA256": "688a4656a92263a1663c76bae73a06a552a8de4f33dc0efd4a2e1b6ab9b57ca1",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 235,
+      "lemma": "ryż",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "dc1157623c40c80c41d3ff654c7859db6051d35210b3246af2112269227c31a8",
+      "originalRecordSHA256": "dc1157623c40c80c41d3ff654c7859db6051d35210b3246af2112269227c31a8",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 236,
+      "lemma": "makaron",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "3a3912ba9627c10f4b00cc44e1cb337cc024d7d94681e1f1221c6ca67d7466f5",
+      "originalRecordSHA256": "3a3912ba9627c10f4b00cc44e1cb337cc024d7d94681e1f1221c6ca67d7466f5",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 237,
+      "lemma": "warzywo",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "f533eab25708753a48e49cc84aedb50ed1270ebf5ede24614aac81690553f029",
+      "originalRecordSHA256": "f533eab25708753a48e49cc84aedb50ed1270ebf5ede24614aac81690553f029",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 238,
+      "lemma": "owoc",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "358678c22fa079f43ec848a6be90f7b9a9dc68de74f0191b83330d07d0a49b2e",
+      "originalRecordSHA256": "358678c22fa079f43ec848a6be90f7b9a9dc68de74f0191b83330d07d0a49b2e",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 239,
+      "lemma": "jabłko",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "f901650561e5b4c9127a02b9ab67b06427f9f44251c1d46e09db867f64288887",
+      "originalRecordSHA256": "f901650561e5b4c9127a02b9ab67b06427f9f44251c1d46e09db867f64288887",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 240,
+      "lemma": "banan",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "16f1582e4edf1f3ca6ded875506662b75ff0a0e9ac6b68f91fb686a18f9df505",
+      "originalRecordSHA256": "16f1582e4edf1f3ca6ded875506662b75ff0a0e9ac6b68f91fb686a18f9df505",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 241,
+      "lemma": "pomidor",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "b3797941597e57d302c22a3499acd193bae38a6c34df01c3de82d4ed0c56770a",
+      "originalRecordSHA256": "b3797941597e57d302c22a3499acd193bae38a6c34df01c3de82d4ed0c56770a",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 242,
+      "lemma": "ogórek",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "bf1eb262467b1fe873e0ac877131c5c9787f73c788b670884caeada1f5881246",
+      "originalRecordSHA256": "bf1eb262467b1fe873e0ac877131c5c9787f73c788b670884caeada1f5881246",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 243,
+      "lemma": "cebula",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "3f494f9b227ab1db7aa9ed7043edbf197c78a33cdfc43a2bfd81c5dd0513c65b",
+      "originalRecordSHA256": "3f494f9b227ab1db7aa9ed7043edbf197c78a33cdfc43a2bfd81c5dd0513c65b",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 244,
+      "lemma": "marchew",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "8b489319edef4da6df521c95e9d6b736d59a7e0dbc6475ab7dbc0d255fbe8166",
+      "originalRecordSHA256": "8b489319edef4da6df521c95e9d6b736d59a7e0dbc6475ab7dbc0d255fbe8166",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 245,
+      "lemma": "cukier",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "def8516d19f2672f896c8af61018a1a4681023fd5801b9448eea94adcd072e1a",
+      "originalRecordSHA256": "def8516d19f2672f896c8af61018a1a4681023fd5801b9448eea94adcd072e1a",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 246,
+      "lemma": "sól",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "43436b9caf623cd8be13d390bc5fef1929c0b013b1225963407725dc6e1199c7",
+      "originalRecordSHA256": "43436b9caf623cd8be13d390bc5fef1929c0b013b1225963407725dc6e1199c7",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 247,
+      "lemma": "pieprz",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "5dc321baed7601e9e8533f238548eeb3a59ec7bda188d6a8dc1437d80f961864",
+      "originalRecordSHA256": "5dc321baed7601e9e8533f238548eeb3a59ec7bda188d6a8dc1437d80f961864",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 248,
+      "lemma": "śniadanie",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "0afc36f99ac33c697b06ba7d30b55050a76748911e27434eb2cee2743f1374e5",
+      "originalRecordSHA256": "0afc36f99ac33c697b06ba7d30b55050a76748911e27434eb2cee2743f1374e5",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [
+        "Meal identity is contextual; the text-free scene alone cannot reliably establish the time or meal name."
+      ],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 249,
+      "lemma": "obiad",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "d3b56d0e5e34429cd2a697e700ae9f28e6c8585aa333df8467dc19453370e165",
+      "originalRecordSHA256": "d3b56d0e5e34429cd2a697e700ae9f28e6c8585aa333df8467dc19453370e165",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [
+        "Meal identity is contextual; the text-free scene alone cannot reliably establish the time or meal name."
+      ],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 250,
+      "lemma": "kolacja",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "016b443b97abf016d644a661fa3d5379b4ce14f897446951f5c212d57f8ca0f9",
+      "originalRecordSHA256": "016b443b97abf016d644a661fa3d5379b4ce14f897446951f5c212d57f8ca0f9",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [
+        "Meal identity is contextual; the text-free scene alone cannot reliably establish the time or meal name."
+      ],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 251,
+      "lemma": "jedzenie",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "retested",
+      "candidateRecordSHA256": "bff2a2dd6c7d76ea5fa85261442dd8b5f9123e01978da370c38bd5258a6c5ace",
+      "originalRecordSHA256": "b19576f70df2653deaa4670456873aa61ea1a12ab4b639c9e65f31f5249abfd3",
+      "priorVerdict": "FAIL",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Pożywienie and pokarm fit general food/еда; register and mass-noun notes are reasonable. Rare plural jedzenia remains qualified. Shared evidence policy prevents synonym answers from proving jedzenie recall.",
+      "changedFields": [
+        "acceptedAnswers",
+        "usageNote"
+      ],
+      "priorFindingsDisposition": "Resolved by inspected candidate language, explicit sense qualification and/or verified shared answer-evidence metadata.",
+      "inspectedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms: every supplied row",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers: every retained value",
+        "usageNote: every supplied language",
+        "answerEvidenceNote: every supplied language",
+        "recognitionDistractors: all three",
+        "illustrationBrief: text semantics only",
+        "uncertaintyFlags"
+      ],
+      "answerEvidenceReview": {
+        "acceptedVariantsFitSourcePrompt": true,
+        "sharedPolicyVerified": true,
+        "equivalentDemonstratesTargetRecall": false,
+        "runtimeEnforcementVerified": false
+      }
+    },
+    {
+      "selectionNumber": 252,
+      "lemma": "napój",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "f263b092039a2490cf5a0c3b79dea182f74a9f3e5fb8dcd6ec8d31c5037fe0b3",
+      "originalRecordSHA256": "f263b092039a2490cf5a0c3b79dea182f74a9f3e5fb8dcd6ec8d31c5037fe0b3",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 253,
+      "lemma": "piwo",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "be692358184d9df383bee29ab7aeb8e3fd4011b59f407882134af3d961a18e50",
+      "originalRecordSHA256": "be692358184d9df383bee29ab7aeb8e3fd4011b59f407882134af3d961a18e50",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 254,
+      "lemma": "ciasto",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "retested",
+      "candidateRecordSHA256": "a9f1dd4da810c3a05b482354ab022015cad5adbf1307656237d67627cb13ce3c",
+      "originalRecordSHA256": "16b0999c227238a5074aff63f4a20e23a1a0ed9b03e9c836d507580aaf2e184f",
+      "priorVerdict": "FAIL",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Russian gloss now selects sweet baked cake/pie; apple-cake example and brief align. Usage note distinguishes layered celebration tort and raw dough senses.",
+      "changedFields": [
+        "meaning",
+        "usageNote"
+      ],
+      "priorFindingsDisposition": "Resolved by inspected candidate language, explicit sense qualification and/or verified shared answer-evidence metadata.",
+      "inspectedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms: every supplied row",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers: every retained value",
+        "usageNote: every supplied language",
+        "answerEvidenceNote: every supplied language",
+        "recognitionDistractors: all three",
+        "illustrationBrief: text semantics only",
+        "uncertaintyFlags"
+      ],
+      "answerEvidenceReview": {
+        "acceptedVariantsFitSourcePrompt": true,
+        "sharedPolicyVerified": true,
+        "equivalentDemonstratesTargetRecall": false,
+        "runtimeEnforcementVerified": false
+      }
+    },
+    {
+      "selectionNumber": 255,
+      "lemma": "miasto",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "a36198426b1ee9974ab6e7379cd530b26f4712a947fb3a76b1696327cfda5e0c",
+      "originalRecordSHA256": "a36198426b1ee9974ab6e7379cd530b26f4712a947fb3a76b1696327cfda5e0c",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 256,
+      "lemma": "wieś",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "f532011a25fe23b3b0c74ef041ead60601c0e248f78d86c2e4a5839a79685023",
+      "originalRecordSHA256": "f532011a25fe23b3b0c74ef041ead60601c0e248f78d86c2e4a5839a79685023",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 257,
+      "lemma": "ulica",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "6698ed0fed85dedf12732391013691bc5a2b62980c02ada51923ce94a11aac71",
+      "originalRecordSHA256": "6698ed0fed85dedf12732391013691bc5a2b62980c02ada51923ce94a11aac71",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 258,
+      "lemma": "droga",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "a70d8115fe23428b8990d7ea04fc91742128b050f53acdcf47bfdbe0fc0f2451",
+      "originalRecordSHA256": "a70d8115fe23428b8990d7ea04fc91742128b050f53acdcf47bfdbe0fc0f2451",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 259,
+      "lemma": "adres",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "2df93868c6d567f88003b0adf0db4a373a500d22fb75a6378b975c39ebb6cbbf",
+      "originalRecordSHA256": "2df93868c6d567f88003b0adf0db4a373a500d22fb75a6378b975c39ebb6cbbf",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [
+        "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+      ],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 260,
+      "lemma": "miejsce",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "c525412d847a74ab8b49f4c2f44233ee40ecf4207e3eefca88aa87d5c152581c",
+      "originalRecordSHA256": "c525412d847a74ab8b49f4c2f44233ee40ecf4207e3eefca88aa87d5c152581c",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [
+        "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+      ],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 261,
+      "lemma": "kraj",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "retested",
+      "candidateRecordSHA256": "ccdd84c52a95ae082ab939ef6700f558032d31c8e713bf15a8287b293470c341",
+      "originalRecordSHA256": "649652977abb2cd77d8578f4104fc2a0bdaef027c0fa0db8c352f521ac8727b3",
+      "priorVerdict": "FAIL",
+      "preservedUncertaintyFlags": [
+        "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+      ],
+      "assessment": "Państwo fits Poland as a sovereign country; broader kraj usage is explained. Contextual image limitation remains. Shared evidence policy distinguishes synonym correctness from target recall.",
+      "changedFields": [
+        "acceptedAnswers",
+        "usageNote"
+      ],
+      "priorFindingsDisposition": "Resolved by inspected candidate language, explicit sense qualification and/or verified shared answer-evidence metadata.",
+      "inspectedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms: every supplied row",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers: every retained value",
+        "usageNote: every supplied language",
+        "answerEvidenceNote: every supplied language",
+        "recognitionDistractors: all three",
+        "illustrationBrief: text semantics only",
+        "uncertaintyFlags"
+      ],
+      "answerEvidenceReview": {
+        "acceptedVariantsFitSourcePrompt": true,
+        "sharedPolicyVerified": true,
+        "equivalentDemonstratesTargetRecall": false,
+        "runtimeEnforcementVerified": false
+      }
+    },
+    {
+      "selectionNumber": 262,
+      "lemma": "świat",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "c77a9d260f7ea9d361b5b3f19f64be7107f94451e07e17607acfd7d2bc3a335c",
+      "originalRecordSHA256": "c77a9d260f7ea9d361b5b3f19f64be7107f94451e07e17607acfd7d2bc3a335c",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [
+        "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+      ],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 263,
+      "lemma": "samochód",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "1aab07daa8f1011e3683aea81933e73c79944106772ea1ca17ada187b40e0352",
+      "originalRecordSHA256": "1aab07daa8f1011e3683aea81933e73c79944106772ea1ca17ada187b40e0352",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 264,
+      "lemma": "autobus",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "retested",
+      "candidateRecordSHA256": "50e5db5680a5c0537833abc64383aa8e6a8362e1d331a255f9337917f0f1542c",
+      "originalRecordSHA256": "2dfb0d47a49f43cac69d9afb115cd8a90609af6c1d06340d93c58e2208c2d48c",
+      "priorVerdict": "FAIL",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Jadę autobusem now matches current directed trip in both I am going and Я еду. Morphology and brief unchanged and correct.",
+      "changedFields": [
+        "example"
+      ],
+      "priorFindingsDisposition": "Resolved by inspected candidate language, explicit sense qualification and/or verified shared answer-evidence metadata.",
+      "inspectedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms: every supplied row",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers: every retained value",
+        "usageNote: every supplied language",
+        "answerEvidenceNote: every supplied language",
+        "recognitionDistractors: all three",
+        "illustrationBrief: text semantics only",
+        "uncertaintyFlags"
+      ],
+      "answerEvidenceReview": {
+        "acceptedVariantsFitSourcePrompt": true,
+        "sharedPolicyVerified": true,
+        "equivalentDemonstratesTargetRecall": false,
+        "runtimeEnforcementVerified": false
+      }
+    },
+    {
+      "selectionNumber": 265,
+      "lemma": "tramwaj",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "448e974f1d6ce0b271a07c71322b793712450be9bfc12465305e7b3b9e2fa026",
+      "originalRecordSHA256": "448e974f1d6ce0b271a07c71322b793712450be9bfc12465305e7b3b9e2fa026",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 266,
+      "lemma": "pociąg",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "d8145c7bc2b76ccb5f57a50ae746178fdcc7720648bee81da1d8f5cdf324eb89",
+      "originalRecordSHA256": "d8145c7bc2b76ccb5f57a50ae746178fdcc7720648bee81da1d8f5cdf324eb89",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 267,
+      "lemma": "samolot",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "e5e69222eaa5225227b30cf8b2eb1de90f5054d0cdbc3d12758fba8318caf8c4",
+      "originalRecordSHA256": "e5e69222eaa5225227b30cf8b2eb1de90f5054d0cdbc3d12758fba8318caf8c4",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 268,
+      "lemma": "rower",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "f3ec4ae2d8206c497080729fd6dad1cab9369f3ffea874d256fd69022854ba5c",
+      "originalRecordSHA256": "f3ec4ae2d8206c497080729fd6dad1cab9369f3ffea874d256fd69022854ba5c",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 269,
+      "lemma": "bilet",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "286aa1e151a0345f14f3d49afbf441567533d9b8b02acfd68abe217ff6eb2f09",
+      "originalRecordSHA256": "286aa1e151a0345f14f3d49afbf441567533d9b8b02acfd68abe217ff6eb2f09",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 270,
+      "lemma": "dworzec",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "retested",
+      "candidateRecordSHA256": "1536ffebedf4b48b182b42cbb9ace5121911c6c66a6649498ee27c48ff7603fc",
+      "originalRecordSHA256": "ac59bdfdadd5246ed39ad5430c16f8a55acaa1848a7d14750c1e718914410ce8",
+      "priorVerdict": "FAIL",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Narrowed equipped passenger-station prompt and dworzec/stacja distinction resolve the earlier broad English prompt concern. Forms dworca/dworce and translations align.",
+      "changedFields": [
+        "meaning",
+        "usageNote"
+      ],
+      "priorFindingsDisposition": "Resolved by inspected candidate language, explicit sense qualification and/or verified shared answer-evidence metadata.",
+      "inspectedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms: every supplied row",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers: every retained value",
+        "usageNote: every supplied language",
+        "answerEvidenceNote: every supplied language",
+        "recognitionDistractors: all three",
+        "illustrationBrief: text semantics only",
+        "uncertaintyFlags"
+      ],
+      "answerEvidenceReview": {
+        "acceptedVariantsFitSourcePrompt": true,
+        "sharedPolicyVerified": true,
+        "equivalentDemonstratesTargetRecall": false,
+        "runtimeEnforcementVerified": false
+      }
+    },
+    {
+      "selectionNumber": 271,
+      "lemma": "lotnisko",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "9c954a5627fc16efe6a9a99274692bd46166772f0c0957a002166fde2d29525d",
+      "originalRecordSHA256": "9c954a5627fc16efe6a9a99274692bd46166772f0c0957a002166fde2d29525d",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 272,
+      "lemma": "przystanek",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "b9d46d60ddc51012e135d9b22683768439fcf530635e1888e03776f64fd2030a",
+      "originalRecordSHA256": "b9d46d60ddc51012e135d9b22683768439fcf530635e1888e03776f64fd2030a",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 273,
+      "lemma": "podróż",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "66a55b4645035fcd6841d9301052c225415223f3be2a7157dcdd0e642ca03419",
+      "originalRecordSHA256": "66a55b4645035fcd6841d9301052c225415223f3be2a7157dcdd0e642ca03419",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [
+        "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+      ],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 274,
+      "lemma": "wakacje",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "retested",
+      "candidateRecordSHA256": "e4737e02b0891a3f60c3a0ceea2b531d4dd13543103819dd197ad50348853aa8",
+      "originalRecordSHA256": "1da00dd52da7fafdbf4ee40b98d6203bd66e2e19abb11dfb68ee57a42ed98c0b",
+      "priorVerdict": "FAIL",
+      "preservedUncertaintyFlags": [
+        "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+      ],
+      "assessment": "Russian gloss now selects summer holidays, with urlop distinguished in the note. Plural-only forms and holiday-trip example align.",
+      "changedFields": [
+        "meaning"
+      ],
+      "priorFindingsDisposition": "Resolved by inspected candidate language, explicit sense qualification and/or verified shared answer-evidence metadata.",
+      "inspectedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms: every supplied row",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers: every retained value",
+        "usageNote: every supplied language",
+        "answerEvidenceNote: every supplied language",
+        "recognitionDistractors: all three",
+        "illustrationBrief: text semantics only",
+        "uncertaintyFlags"
+      ],
+      "answerEvidenceReview": {
+        "acceptedVariantsFitSourcePrompt": true,
+        "sharedPolicyVerified": true,
+        "equivalentDemonstratesTargetRecall": false,
+        "runtimeEnforcementVerified": false
+      }
+    },
+    {
+      "selectionNumber": 275,
+      "lemma": "hotel",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "fde8b7cc04fb578da715c7e46bb4eca2d9df5b4b532c80f4b218b257a195a6c9",
+      "originalRecordSHA256": "fde8b7cc04fb578da715c7e46bb4eca2d9df5b4b532c80f4b218b257a195a6c9",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 276,
+      "lemma": "sklep",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "7659853b1c487a9356a3ab638c91c4363341e9146a8750cc5d5a2147055e08b3",
+      "originalRecordSHA256": "7659853b1c487a9356a3ab638c91c4363341e9146a8750cc5d5a2147055e08b3",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 277,
+      "lemma": "restauracja",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "3ad2e2d59ac282639815c10e888173fe2146f5f4cbc889652f39b9059719d4bf",
+      "originalRecordSHA256": "3ad2e2d59ac282639815c10e888173fe2146f5f4cbc889652f39b9059719d4bf",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 278,
+      "lemma": "kawiarnia",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "2bd740c99c4d92949f710fcdc3d53b7561d04d1d9210d4b5ea40c93a2ac0d25e",
+      "originalRecordSHA256": "2bd740c99c4d92949f710fcdc3d53b7561d04d1d9210d4b5ea40c93a2ac0d25e",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 279,
+      "lemma": "park",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "3611f69ab143ef44765c9fa11bc487d58c22f4fc4a8e286a7e370d64cfc4ca25",
+      "originalRecordSHA256": "3611f69ab143ef44765c9fa11bc487d58c22f4fc4a8e286a7e370d64cfc4ca25",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 280,
+      "lemma": "most",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "cee8411973cc572dcdca0227c92f2ccc944d0844c0eed54eeedf59d88a3e3e69",
+      "originalRecordSHA256": "cee8411973cc572dcdca0227c92f2ccc944d0844c0eed54eeedf59d88a3e3e69",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 281,
+      "lemma": "mapa",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "05534d3f0d91c3db0c357e24a1c0d1cdffdbd60067f93115851e5217271c0ba1",
+      "originalRecordSHA256": "05534d3f0d91c3db0c357e24a1c0d1cdffdbd60067f93115851e5217271c0ba1",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 282,
+      "lemma": "plecak",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "c71bb430b5f62714f17493067f2cbed8c7ceffcc77f4fcdb69aa80329f8cd596",
+      "originalRecordSHA256": "c71bb430b5f62714f17493067f2cbed8c7ceffcc77f4fcdb69aa80329f8cd596",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 283,
+      "lemma": "praca",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "ff9f58a3f15f798592181064666b8433615800e831c6adf963c5378a40d59f97",
+      "originalRecordSHA256": "ff9f58a3f15f798592181064666b8433615800e831c6adf963c5378a40d59f97",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [
+        "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+      ],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 284,
+      "lemma": "szkoła",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "58cf4e89b3fc3432a3b50e2dec6a5582a5bfbeefb08e2f2b86125daa6a1eaab5",
+      "originalRecordSHA256": "58cf4e89b3fc3432a3b50e2dec6a5582a5bfbeefb08e2f2b86125daa6a1eaab5",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 285,
+      "lemma": "lekcja",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "ae11b14ffe5a6ee50c76b610fa7d542414aa3a5ec57aff0f331a7bb2c058e7af",
+      "originalRecordSHA256": "ae11b14ffe5a6ee50c76b610fa7d542414aa3a5ec57aff0f331a7bb2c058e7af",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [
+        "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+      ],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 286,
+      "lemma": "kurs",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "1aa827ed3b89e235a313b7e58e029b777c996bdae7ad891c5b62d05f74cb8264",
+      "originalRecordSHA256": "1aa827ed3b89e235a313b7e58e029b777c996bdae7ad891c5b62d05f74cb8264",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [
+        "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+      ],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 287,
+      "lemma": "język",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "7775ff27afa6eced49956627590b8b03189cf2e7313e00025364602f4e0c388a",
+      "originalRecordSHA256": "7775ff27afa6eced49956627590b8b03189cf2e7313e00025364602f4e0c388a",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [
+        "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+      ],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 288,
+      "lemma": "słowo",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "retested",
+      "candidateRecordSHA256": "84e78c4952b2e1957db3f059eef89d7f23144017f07916b3ec4c04320b4e9ba5",
+      "originalRecordSHA256": "996056b96425ef0fb43c19d631b93a86945f5bcfd3e565e560ba490573bc22f1",
+      "priorVerdict": "FAIL",
+      "preservedUncertaintyFlags": [
+        "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+      ],
+      "assessment": "Wyraz fits the linguistic word sense; promise sense is excluded by the note. Shared evidence policy distinguishes it from recall of słowo.",
+      "changedFields": [
+        "acceptedAnswers",
+        "usageNote"
+      ],
+      "priorFindingsDisposition": "Resolved by inspected candidate language, explicit sense qualification and/or verified shared answer-evidence metadata.",
+      "inspectedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms: every supplied row",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers: every retained value",
+        "usageNote: every supplied language",
+        "answerEvidenceNote: every supplied language",
+        "recognitionDistractors: all three",
+        "illustrationBrief: text semantics only",
+        "uncertaintyFlags"
+      ],
+      "answerEvidenceReview": {
+        "acceptedVariantsFitSourcePrompt": true,
+        "sharedPolicyVerified": true,
+        "equivalentDemonstratesTargetRecall": false,
+        "runtimeEnforcementVerified": false
+      }
+    },
+    {
+      "selectionNumber": 289,
+      "lemma": "zdanie",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "4182cfa8a2ed54095a38dd638c217b4467af46a715bee2a599613980ba663c82",
+      "originalRecordSHA256": "4182cfa8a2ed54095a38dd638c217b4467af46a715bee2a599613980ba663c82",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [
+        "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+      ],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 290,
+      "lemma": "pytanie",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "b81ef1295bf73e72b5cc06fe60e4be9da0c69ff14b00e3f2227d46d6a22f311a",
+      "originalRecordSHA256": "b81ef1295bf73e72b5cc06fe60e4be9da0c69ff14b00e3f2227d46d6a22f311a",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [
+        "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+      ],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 291,
+      "lemma": "odpowiedź",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "74552f3eb2b3e174aae504d1c4a4260a18fbd4a74c89368ecac7284fcb1b96c9",
+      "originalRecordSHA256": "74552f3eb2b3e174aae504d1c4a4260a18fbd4a74c89368ecac7284fcb1b96c9",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [
+        "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+      ],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 292,
+      "lemma": "książka",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "8d3a11cf2591080c7a5df94e002b069b177a571005bdd0b99b77606a7171d297",
+      "originalRecordSHA256": "8d3a11cf2591080c7a5df94e002b069b177a571005bdd0b99b77606a7171d297",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 293,
+      "lemma": "zeszyt",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "retested",
+      "candidateRecordSHA256": "77c2a86166e841c7c72ce611a5b1c9f4e213af4a8debbdc2f602c94c144edab1",
+      "originalRecordSHA256": "af8264c1e9a442e7a0cccb69f000cf6c8107b11257dd4785da3346b146741c91",
+      "priorVerdict": "FAIL",
+      "preservedUncertaintyFlags": [],
+      "assessment": "School notebook/exercise book and Russian тетрадь fit zeszyt; personal notatnik distinction is explained. Supplied forms and example remain correct.",
+      "changedFields": [
+        "meaning",
+        "usageNote"
+      ],
+      "priorFindingsDisposition": "Resolved by inspected candidate language, explicit sense qualification and/or verified shared answer-evidence metadata.",
+      "inspectedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms: every supplied row",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers: every retained value",
+        "usageNote: every supplied language",
+        "answerEvidenceNote: every supplied language",
+        "recognitionDistractors: all three",
+        "illustrationBrief: text semantics only",
+        "uncertaintyFlags"
+      ],
+      "answerEvidenceReview": {
+        "acceptedVariantsFitSourcePrompt": true,
+        "sharedPolicyVerified": true,
+        "equivalentDemonstratesTargetRecall": false,
+        "runtimeEnforcementVerified": false
+      }
+    },
+    {
+      "selectionNumber": 294,
+      "lemma": "długopis",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "5429c73cb9b8cd10c1e5e4b545f8b7b0b89bdd51839367fed43ef95722b552a9",
+      "originalRecordSHA256": "5429c73cb9b8cd10c1e5e4b545f8b7b0b89bdd51839367fed43ef95722b552a9",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 295,
+      "lemma": "papier",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "f8a8755abffe406a97e65c7652e0206397e3836679cb35f537d86f876dd4b3e4",
+      "originalRecordSHA256": "f8a8755abffe406a97e65c7652e0206397e3836679cb35f537d86f876dd4b3e4",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 296,
+      "lemma": "biuro",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "a3a45cef6847ab8685fa161a63d5e464e9fb9a68deb3c82fd3ebf8289a6e8c3c",
+      "originalRecordSHA256": "a3a45cef6847ab8685fa161a63d5e464e9fb9a68deb3c82fd3ebf8289a6e8c3c",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 297,
+      "lemma": "firma",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "retested",
+      "candidateRecordSHA256": "ea08570e8cb49c031fb28c164eb1b07f66556e0a3df630f3cf6dcdae92fe4c2a",
+      "originalRecordSHA256": "9c761a402486a221d3796cc0f01fedc5eab33d573df7cb441c28fe7bcf927d82",
+      "priorVerdict": "FAIL",
+      "preservedUncertaintyFlags": [
+        "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+      ],
+      "assessment": "Przedsiębiorstwo fits business entity; more formal register is explained. Shared evidence policy distinguishes it from recall of firma.",
+      "changedFields": [
+        "acceptedAnswers",
+        "usageNote"
+      ],
+      "priorFindingsDisposition": "Resolved by inspected candidate language, explicit sense qualification and/or verified shared answer-evidence metadata.",
+      "inspectedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms: every supplied row",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers: every retained value",
+        "usageNote: every supplied language",
+        "answerEvidenceNote: every supplied language",
+        "recognitionDistractors: all three",
+        "illustrationBrief: text semantics only",
+        "uncertaintyFlags"
+      ],
+      "answerEvidenceReview": {
+        "acceptedVariantsFitSourcePrompt": true,
+        "sharedPolicyVerified": true,
+        "equivalentDemonstratesTargetRecall": false,
+        "runtimeEnforcementVerified": false
+      }
+    },
+    {
+      "selectionNumber": 298,
+      "lemma": "pracownik",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "a0b4a5bd6c40e03703686677dca6b18a6da933dcb9b336059abae637fc8e08bb",
+      "originalRecordSHA256": "a0b4a5bd6c40e03703686677dca6b18a6da933dcb9b336059abae637fc8e08bb",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 299,
+      "lemma": "nauczyciel",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "f7487946dc5f1ed51ba3cf5b320a9c9c03ce93d56bc7bec4a8858cb5d3c064ad",
+      "originalRecordSHA256": "f7487946dc5f1ed51ba3cf5b320a9c9c03ce93d56bc7bec4a8858cb5d3c064ad",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    },
+    {
+      "selectionNumber": 300,
+      "lemma": "student",
+      "verdict": "PASS",
+      "findings": [],
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "5e666334e85ba9c1a3afad0f57ab507a9dce0fe87977154382fcfdaaa02b5558",
+      "originalRecordSHA256": "5e666334e85ba9c1a3afad0f57ab507a9dce0fe87977154382fcfdaaa02b5558",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "All fields compare exactly equal to the immutable r1 snapshot as complete parsed JSON objects; prior verdict, findings and uncertainty flags carried forward."
+    }
+  ],
+  "summary": {
+    "PASS": 100,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "changedSelectionNumbers": [
+      229,
+      251,
+      254,
+      261,
+      264,
+      270,
+      274,
+      288,
+      293,
+      297
+    ],
+    "retested": 10,
+    "unchangedExactCarryforward": 90,
+    "unresolvedFailureSelectionNumbers": [],
+    "preservedAdvisorySelectionNumbers": [],
+    "recordsWithPreservedUncertaintyFlags": 18,
+    "mediaReviewed": false,
+    "humanAcceptanceGranted": false
+  }
+}

@@ -1,0 +1,4393 @@
+[
+  {
+    "selectionNumber": 201,
+    "lemma": "okno",
+    "partOfSpeech": "noun",
+    "sense": "window",
+    "meaning": {
+      "en": "window",
+      "ru": "окно"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "neuter"
+      },
+      {
+        "label": "genitive singular",
+        "value": "okna"
+      },
+      {
+        "label": "nominative plural",
+        "value": "okna"
+      }
+    ],
+    "example": {
+      "pl": "Otwieram okno w kuchni.",
+      "en": "I am opening the kitchen window.",
+      "ru": "Я открываю окно на кухне."
+    },
+    "acceptedAnswers": [
+      "okno"
+    ],
+    "topic": "home",
+    "illustrationBrief": "Original scene: An open kitchen window with its handle and panes clearly visible, a light curtain moving beside it. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "stół",
+      "szafa",
+      "dywan"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 202,
+    "lemma": "ściana",
+    "partOfSpeech": "noun",
+    "sense": "wall",
+    "meaning": {
+      "en": "wall",
+      "ru": "стена"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "feminine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "ściany"
+      },
+      {
+        "label": "nominative plural",
+        "value": "ściany"
+      }
+    ],
+    "example": {
+      "pl": "Na ścianie wisi obraz.",
+      "en": "A picture is hanging on the wall.",
+      "ru": "На стене висит картина."
+    },
+    "acceptedAnswers": [
+      "ściana"
+    ],
+    "topic": "home",
+    "illustrationBrief": "Original scene: A broad interior wall with one framed landscape hanging in its center and the floor visible below. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "podłoga",
+      "sufit",
+      "okno"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 203,
+    "lemma": "podłoga",
+    "partOfSpeech": "noun",
+    "sense": "floor-surface",
+    "meaning": {
+      "en": "floor",
+      "ru": "пол"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "feminine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "podłogi"
+      },
+      {
+        "label": "nominative plural",
+        "value": "podłogi"
+      }
+    ],
+    "example": {
+      "pl": "Torba leży na podłodze.",
+      "en": "The bag is lying on the floor.",
+      "ru": "Сумка лежит на полу."
+    },
+    "acceptedAnswers": [
+      "podłoga"
+    ],
+    "topic": "home",
+    "illustrationBrief": "Original scene: A canvas bag resting on the wooden floor of a room, with floorboards filling most of the scene. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "ściana",
+      "sufit",
+      "drzwi"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "The surface inside a room is podłoga. A floor or storey of a building is piętro.",
+      "ru": "Podłoga — поверхность пола в помещении. Этаж здания — piętro."
+    }
+  },
+  {
+    "selectionNumber": 204,
+    "lemma": "stół",
+    "partOfSpeech": "noun",
+    "sense": "table",
+    "meaning": {
+      "en": "table",
+      "ru": "стол"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "masculine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "stołu"
+      },
+      {
+        "label": "nominative plural",
+        "value": "stoły"
+      }
+    ],
+    "example": {
+      "pl": "Stawiam talerz na stole.",
+      "en": "I am putting a plate on the table.",
+      "ru": "Я ставлю тарелку на стол."
+    },
+    "acceptedAnswers": [
+      "stół"
+    ],
+    "topic": "home",
+    "illustrationBrief": "Original scene: A plain dining table with four legs and a single plate on its tabletop, viewed at an angle. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "krzesło",
+      "szafa",
+      "lampa"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 205,
+    "lemma": "krzesło",
+    "partOfSpeech": "noun",
+    "sense": "chair",
+    "meaning": {
+      "en": "chair",
+      "ru": "стул"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "neuter"
+      },
+      {
+        "label": "genitive singular",
+        "value": "krzesła"
+      },
+      {
+        "label": "nominative plural",
+        "value": "krzesła"
+      }
+    ],
+    "example": {
+      "pl": "To krzesło jest wygodne.",
+      "en": "This chair is comfortable.",
+      "ru": "Этот стул удобный."
+    },
+    "acceptedAnswers": [
+      "krzesło"
+    ],
+    "topic": "home",
+    "illustrationBrief": "Original scene: One wooden dining chair with a backrest, four legs and a soft seat cushion against a plain wall. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "stół",
+      "lampa",
+      "półka"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 206,
+    "lemma": "łóżko",
+    "partOfSpeech": "noun",
+    "sense": "bed",
+    "meaning": {
+      "en": "bed",
+      "ru": "кровать"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "neuter"
+      },
+      {
+        "label": "genitive singular",
+        "value": "łóżka"
+      },
+      {
+        "label": "nominative plural",
+        "value": "łóżka"
+      }
+    ],
+    "example": {
+      "pl": "Kot śpi na łóżku.",
+      "en": "The cat is sleeping on the bed.",
+      "ru": "Кот спит на кровати."
+    },
+    "acceptedAnswers": [
+      "łóżko"
+    ],
+    "topic": "home",
+    "illustrationBrief": "Original scene: A made bed with a pillow, blanket and visible bedframe, with a small domestic cat asleep near the foot. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "szafa",
+      "stół",
+      "krzesło"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 207,
+    "lemma": "kanapa",
+    "partOfSpeech": "noun",
+    "sense": "sofa",
+    "meaning": {
+      "en": "sofa",
+      "ru": "диван"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "feminine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "kanapy"
+      },
+      {
+        "label": "nominative plural",
+        "value": "kanapy"
+      }
+    ],
+    "example": {
+      "pl": "Siedzimy razem na kanapie.",
+      "en": "We are sitting together on the sofa.",
+      "ru": "Мы сидим вместе на диване."
+    },
+    "acceptedAnswers": [
+      "kanapa",
+      "sofa"
+    ],
+    "topic": "home",
+    "illustrationBrief": "Original scene: Two adults sitting on a broad upholstered sofa with armrests and three seat cushions in a simple living room. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "szafa",
+      "lampa",
+      "stół"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "Sofa is also accepted for this upholstered seat for several people.",
+      "ru": "Sofa также принимается как название мягкого сиденья для нескольких человек — дивана."
+    }
+  },
+  {
+    "selectionNumber": 208,
+    "lemma": "szafa",
+    "partOfSpeech": "noun",
+    "sense": "wardrobe",
+    "meaning": {
+      "en": "wardrobe",
+      "ru": "платяной шкаф"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "feminine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "szafy"
+      },
+      {
+        "label": "nominative plural",
+        "value": "szafy"
+      }
+    ],
+    "example": {
+      "pl": "W szafie wiszą kurtki.",
+      "en": "There are jackets hanging in the wardrobe.",
+      "ru": "В шкафу висят куртки."
+    },
+    "acceptedAnswers": [
+      "szafa"
+    ],
+    "topic": "home",
+    "illustrationBrief": "Original scene: A tall freestanding wardrobe with one door open, revealing jackets on a rail and folded clothes below. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "kanapa",
+      "lampa",
+      "krzesło"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "Here this is a tall cupboard for clothes. A small cabinet is usually szafka.",
+      "ru": "Здесь имеется в виду высокий шкаф для одежды. Небольшой шкафчик обычно называется szafka."
+    }
+  },
+  {
+    "selectionNumber": 209,
+    "lemma": "półka",
+    "partOfSpeech": "noun",
+    "sense": "shelf",
+    "meaning": {
+      "en": "shelf",
+      "ru": "полка"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "feminine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "półki"
+      },
+      {
+        "label": "nominative plural",
+        "value": "półki"
+      }
+    ],
+    "example": {
+      "pl": "Książki stoją na półce.",
+      "en": "The books are on the shelf.",
+      "ru": "Книги стоят на полке."
+    },
+    "acceptedAnswers": [
+      "półka"
+    ],
+    "topic": "home",
+    "illustrationBrief": "Original scene: One horizontal wooden shelf attached to a wall, holding several closed books with unmarked spines. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "poduszka",
+      "dywan",
+      "drzwi"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 210,
+    "lemma": "lampa",
+    "partOfSpeech": "noun",
+    "sense": "lamp",
+    "meaning": {
+      "en": "lamp",
+      "ru": "лампа"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "feminine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "lampy"
+      },
+      {
+        "label": "nominative plural",
+        "value": "lampy"
+      }
+    ],
+    "example": {
+      "pl": "Ta lampa daje dużo światła.",
+      "en": "This lamp gives a lot of light.",
+      "ru": "Эта лампа даёт много света."
+    },
+    "acceptedAnswers": [
+      "lampa"
+    ],
+    "topic": "home",
+    "illustrationBrief": "Original scene: A switched-on table lamp with a fabric shade casting a warm pool of light on a dark side table. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "lustro",
+      "krzesło",
+      "szafa"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 211,
+    "lemma": "klucz",
+    "partOfSpeech": "noun",
+    "sense": "door-key",
+    "meaning": {
+      "en": "key",
+      "ru": "ключ"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "masculine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "klucza"
+      },
+      {
+        "label": "nominative plural",
+        "value": "klucze"
+      }
+    ],
+    "example": {
+      "pl": "Nie mogę znaleźć klucza.",
+      "en": "I cannot find the key.",
+      "ru": "Я не могу найти ключ."
+    },
+    "acceptedAnswers": [
+      "klucz"
+    ],
+    "topic": "home",
+    "illustrationBrief": "Original scene: A single metal door key with a clearly visible toothed blade resting on a small entrance tray. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "nóż",
+      "łyżka",
+      "ołówek"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "Here klucz is a physical key for a lock; its other senses include an answer key and a musical clef.",
+      "ru": "Здесь klucz — физический ключ от замка; есть и другие значения, например ключ с ответами или музыкальный ключ."
+    }
+  },
+  {
+    "selectionNumber": 212,
+    "lemma": "lodówka",
+    "partOfSpeech": "noun",
+    "sense": "refrigerator",
+    "meaning": {
+      "en": "fridge; refrigerator",
+      "ru": "холодильник"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "feminine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "lodówki"
+      },
+      {
+        "label": "nominative plural",
+        "value": "lodówki"
+      }
+    ],
+    "example": {
+      "pl": "Mleko jest w lodówce.",
+      "en": "The milk is in the fridge.",
+      "ru": "Молоко в холодильнике."
+    },
+    "acceptedAnswers": [
+      "lodówka"
+    ],
+    "topic": "home",
+    "illustrationBrief": "Original scene: An open household refrigerator with shelves holding a plain milk jug, vegetables and a bowl. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "piekarnik",
+      "pralka",
+      "szafa"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 213,
+    "lemma": "kubek",
+    "partOfSpeech": "noun",
+    "sense": "mug",
+    "meaning": {
+      "en": "mug",
+      "ru": "кружка"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "masculine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "kubka"
+      },
+      {
+        "label": "nominative plural",
+        "value": "kubki"
+      }
+    ],
+    "example": {
+      "pl": "Piję herbatę z kubka.",
+      "en": "I am drinking tea from a mug.",
+      "ru": "Я пью чай из кружки."
+    },
+    "acceptedAnswers": [
+      "kubek"
+    ],
+    "topic": "home",
+    "illustrationBrief": "Original scene: A large ceramic mug with one handle filled with amber tea on a kitchen counter. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "talerz",
+      "nóż",
+      "butelka"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "A kubek is a mug, typically with a handle. A small teacup is usually filiżanka, and a handleless drinking glass is szklanka.",
+      "ru": "Kubek — кружка, обычно с ручкой. Небольшая чашка обычно называется filiżanka, а стакан без ручки — szklanka."
+    }
+  },
+  {
+    "selectionNumber": 214,
+    "lemma": "szklanka",
+    "partOfSpeech": "noun",
+    "sense": "drinking-glass",
+    "meaning": {
+      "en": "drinking glass",
+      "ru": "стакан"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "feminine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "szklanki"
+      },
+      {
+        "label": "nominative plural",
+        "value": "szklanki"
+      }
+    ],
+    "example": {
+      "pl": "Poproszę szklankę wody.",
+      "en": "A glass of water, please.",
+      "ru": "Можно стакан воды, пожалуйста."
+    },
+    "acceptedAnswers": [
+      "szklanka"
+    ],
+    "topic": "home",
+    "illustrationBrief": "Original scene: A clear straight-sided drinking glass without a handle, half filled with water on a plain table. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "łyżka",
+      "talerz",
+      "garnek"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "Szklanka is a drinking vessel or the amount it holds; szkło means glass as a material.",
+      "ru": "Szklanka — стакан или его объём; стекло как материал называется szkło."
+    }
+  },
+  {
+    "selectionNumber": 215,
+    "lemma": "talerz",
+    "partOfSpeech": "noun",
+    "sense": "plate",
+    "meaning": {
+      "en": "plate",
+      "ru": "тарелка"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "masculine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "talerza"
+      },
+      {
+        "label": "nominative plural",
+        "value": "talerze"
+      }
+    ],
+    "example": {
+      "pl": "Na talerzu leży kanapka.",
+      "en": "There is a sandwich on the plate.",
+      "ru": "На тарелке лежит бутерброд."
+    },
+    "acceptedAnswers": [
+      "talerz"
+    ],
+    "topic": "home",
+    "illustrationBrief": "Original scene: A round white dinner plate seen from above, with a small open-faced sandwich in its center. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "kubek",
+      "widelec",
+      "szklanka"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 216,
+    "lemma": "nóż",
+    "partOfSpeech": "noun",
+    "sense": "knife",
+    "meaning": {
+      "en": "knife",
+      "ru": "нож"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "masculine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "noża"
+      },
+      {
+        "label": "nominative plural",
+        "value": "noże"
+      }
+    ],
+    "example": {
+      "pl": "Kroję chleb nożem.",
+      "en": "I am cutting bread with a knife.",
+      "ru": "Я режу хлеб ножом."
+    },
+    "acceptedAnswers": [
+      "nóż"
+    ],
+    "topic": "home",
+    "illustrationBrief": "Original scene: An adult hand using a bread knife on a loaf on a cutting board, with the blade clearly visible. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "łyżka",
+      "talerz",
+      "kubek"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 217,
+    "lemma": "łyżka",
+    "partOfSpeech": "noun",
+    "sense": "spoon",
+    "meaning": {
+      "en": "spoon",
+      "ru": "ложка"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "feminine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "łyżki"
+      },
+      {
+        "label": "nominative plural",
+        "value": "łyżki"
+      }
+    ],
+    "example": {
+      "pl": "Jem zupę łyżką.",
+      "en": "I am eating soup with a spoon.",
+      "ru": "Я ем суп ложкой."
+    },
+    "acceptedAnswers": [
+      "łyżka"
+    ],
+    "topic": "home",
+    "illustrationBrief": "Original scene: A large soup spoon held above a bowl of vegetable soup, its rounded bowl facing the viewer. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "nóż",
+      "widelec",
+      "talerz"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 218,
+    "lemma": "ręcznik",
+    "partOfSpeech": "noun",
+    "sense": "towel",
+    "meaning": {
+      "en": "towel",
+      "ru": "полотенце"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "masculine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "ręcznika"
+      },
+      {
+        "label": "nominative plural",
+        "value": "ręczniki"
+      }
+    ],
+    "example": {
+      "pl": "Wieszam mokry ręcznik.",
+      "en": "I am hanging up the wet towel.",
+      "ru": "Я вешаю мокрое полотенце."
+    },
+    "acceptedAnswers": [
+      "ręcznik"
+    ],
+    "topic": "home",
+    "illustrationBrief": "Original scene: An adult hanging a thick cotton bath towel over a rail beside a sink. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "mydło",
+      "koc",
+      "koszula"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 219,
+    "lemma": "mydło",
+    "partOfSpeech": "noun",
+    "sense": "soap",
+    "meaning": {
+      "en": "soap",
+      "ru": "мыло"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "neuter"
+      },
+      {
+        "label": "genitive singular",
+        "value": "mydła"
+      },
+      {
+        "label": "nominative plural",
+        "value": "mydła"
+      }
+    ],
+    "example": {
+      "pl": "Myję ręce mydłem.",
+      "en": "I wash my hands with soap.",
+      "ru": "Я мою руки мылом."
+    },
+    "acceptedAnswers": [
+      "mydło"
+    ],
+    "topic": "home",
+    "illustrationBrief": "Original scene: Two hands lathering a bar of soap over a bathroom sink, with small soap bubbles visible. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "ręcznik",
+      "szampon",
+      "pasta"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "Normally a mass noun for the substance. The plural mydła is used for types or separate soaps.",
+      "ru": "Обычно вещественное существительное. Множественное mydła употребляется для видов или отдельных экземпляров мыла."
+    }
+  },
+  {
+    "selectionNumber": 220,
+    "lemma": "woda",
+    "partOfSpeech": "noun",
+    "sense": "water",
+    "meaning": {
+      "en": "water",
+      "ru": "вода"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "feminine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "wody"
+      },
+      {
+        "label": "nominative plural",
+        "value": "wody"
+      }
+    ],
+    "example": {
+      "pl": "Piję wodę po spacerze.",
+      "en": "I drink water after a walk.",
+      "ru": "После прогулки я пью воду."
+    },
+    "acceptedAnswers": [
+      "woda"
+    ],
+    "topic": "food",
+    "illustrationBrief": "Original scene: Clear water pouring from a plain glass jug into a transparent tumbler, without fruit or coloring. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "mleko",
+      "kawa",
+      "sok"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "Normally a mass noun. The plural wody can refer to types of water or bodies of water.",
+      "ru": "Обычно вещественное существительное. Множественное wody может обозначать виды воды или водные пространства."
+    }
+  },
+  {
+    "selectionNumber": 221,
+    "lemma": "kawa",
+    "partOfSpeech": "noun",
+    "sense": "coffee-drink",
+    "meaning": {
+      "en": "coffee",
+      "ru": "кофе"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "feminine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "kawy"
+      },
+      {
+        "label": "nominative plural",
+        "value": "kawy"
+      }
+    ],
+    "example": {
+      "pl": "Rano piję kawę bez cukru.",
+      "en": "In the morning I drink coffee without sugar.",
+      "ru": "Утром я пью кофе без сахара."
+    },
+    "acceptedAnswers": [
+      "kawa"
+    ],
+    "topic": "food",
+    "illustrationBrief": "Original scene: A small cup of dark coffee beside several roasted coffee beans on a breakfast table. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "herbata",
+      "mleko",
+      "woda"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "Normally a mass noun for the drink; dwie kawy means two servings of coffee.",
+      "ru": "Обычно вещественное название напитка; dwie kawy означает две порции кофе."
+    }
+  },
+  {
+    "selectionNumber": 222,
+    "lemma": "herbata",
+    "partOfSpeech": "noun",
+    "sense": "tea-drink",
+    "meaning": {
+      "en": "tea",
+      "ru": "чай"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "feminine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "herbaty"
+      },
+      {
+        "label": "nominative plural",
+        "value": "herbaty"
+      }
+    ],
+    "example": {
+      "pl": "Ta herbata jest gorąca.",
+      "en": "This tea is hot.",
+      "ru": "Этот чай горячий."
+    },
+    "acceptedAnswers": [
+      "herbata"
+    ],
+    "topic": "food",
+    "illustrationBrief": "Original scene: A clear cup of amber tea with an unlabelled tea bag beside a small teapot, steam rising above. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "kawa",
+      "sok",
+      "mleko"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "Normally a mass noun for the drink; the plural can describe servings or varieties of tea.",
+      "ru": "Обычно вещественное название напитка; множественное число может обозначать порции или сорта чая."
+    }
+  },
+  {
+    "selectionNumber": 223,
+    "lemma": "mleko",
+    "partOfSpeech": "noun",
+    "sense": "milk",
+    "meaning": {
+      "en": "milk",
+      "ru": "молоко"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "neuter"
+      },
+      {
+        "label": "genitive singular",
+        "value": "mleka"
+      },
+      {
+        "label": "nominative plural",
+        "value": "mleka"
+      }
+    ],
+    "example": {
+      "pl": "Dodaję mleko do kawy.",
+      "en": "I am adding milk to the coffee.",
+      "ru": "Я добавляю молоко в кофе."
+    },
+    "acceptedAnswers": [
+      "mleko"
+    ],
+    "topic": "food",
+    "illustrationBrief": "Original scene: White milk pouring from a plain small jug into a cup of coffee, with the pouring stream clearly visible. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "sok",
+      "woda",
+      "herbata"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "Normally a mass noun. The plural mleka is mainly used for different types of milk.",
+      "ru": "Обычно вещественное существительное. Множественное mleka употребляется прежде всего для разных видов молока."
+    }
+  },
+  {
+    "selectionNumber": 224,
+    "lemma": "sok",
+    "partOfSpeech": "noun",
+    "sense": "fruit-juice",
+    "meaning": {
+      "en": "juice",
+      "ru": "сок"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "masculine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "soku"
+      },
+      {
+        "label": "nominative plural",
+        "value": "soki"
+      }
+    ],
+    "example": {
+      "pl": "Pijemy sok jabłkowy.",
+      "en": "We are drinking apple juice.",
+      "ru": "Мы пьём яблочный сок."
+    },
+    "acceptedAnswers": [
+      "sok"
+    ],
+    "topic": "food",
+    "illustrationBrief": "Original scene: A glass of golden apple juice next to two apples and a simple hand juicer on a counter. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "mleko",
+      "kawa",
+      "herbata"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "Here this is a drink made from fruit. The plural soki is used for juices of different kinds or servings.",
+      "ru": "Здесь имеется в виду фруктовый напиток. Множественное soki обозначает соки разных видов или порции."
+    }
+  },
+  {
+    "selectionNumber": 225,
+    "lemma": "chleb",
+    "partOfSpeech": "noun",
+    "sense": "bread",
+    "meaning": {
+      "en": "bread",
+      "ru": "хлеб"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "masculine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "chleba"
+      },
+      {
+        "label": "nominative plural",
+        "value": "chleby"
+      }
+    ],
+    "example": {
+      "pl": "Kupuję świeży chleb.",
+      "en": "I am buying fresh bread.",
+      "ru": "Я покупаю свежий хлеб."
+    },
+    "acceptedAnswers": [
+      "chleb"
+    ],
+    "topic": "food",
+    "illustrationBrief": "Original scene: A crusty oval loaf of bread with two slices cut off on a wooden board. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "ser",
+      "ryż",
+      "ciasto"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "Used as a mass noun for bread; the countable plural chleby can mean loaves or kinds of bread.",
+      "ru": "Обозначает хлеб как продукт; счётное множественное chleby может означать буханки или виды хлеба."
+    }
+  },
+  {
+    "selectionNumber": 226,
+    "lemma": "bułka",
+    "partOfSpeech": "noun",
+    "sense": "bread-roll",
+    "meaning": {
+      "en": "bread roll",
+      "ru": "булочка"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "feminine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "bułki"
+      },
+      {
+        "label": "nominative plural",
+        "value": "bułki"
+      }
+    ],
+    "example": {
+      "pl": "Na śniadanie jem bułkę.",
+      "en": "I eat a bread roll for breakfast.",
+      "ru": "На завтрак я ем булочку."
+    },
+    "acceptedAnswers": [
+      "bułka"
+    ],
+    "topic": "food",
+    "illustrationBrief": "Original scene: One small round plain bread roll with a crisp pale-golden crust on a napkin. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "jabłko",
+      "jajko",
+      "ser"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "Here this is a plain bread roll, not necessarily a sweet bun.",
+      "ru": "Здесь это обычная хлебная булочка, не обязательно сладкая."
+    }
+  },
+  {
+    "selectionNumber": 227,
+    "lemma": "masło",
+    "partOfSpeech": "noun",
+    "sense": "butter",
+    "meaning": {
+      "en": "butter",
+      "ru": "сливочное масло"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "neuter"
+      },
+      {
+        "label": "genitive singular",
+        "value": "masła"
+      },
+      {
+        "label": "nominative plural",
+        "value": "masła"
+      }
+    ],
+    "example": {
+      "pl": "Smaruję chleb masłem.",
+      "en": "I am spreading butter on the bread.",
+      "ru": "Я намазываю хлеб сливочным маслом."
+    },
+    "acceptedAnswers": [
+      "masło"
+    ],
+    "topic": "food",
+    "illustrationBrief": "Original scene: A pale-yellow block of butter on a butter dish, with a knife spreading a little onto bread. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "ser",
+      "sól",
+      "miód"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "Normally a mass noun. The plural masła refers to varieties or separate butter products. Polish masło means butter; vegetable oil is olej.",
+      "ru": "Обычно вещественное существительное; множественное masła обозначает виды или отдельные продукты. Masło — сливочное масло; растительное масло — olej."
+    }
+  },
+  {
+    "selectionNumber": 228,
+    "lemma": "ser",
+    "partOfSpeech": "noun",
+    "sense": "cheese",
+    "meaning": {
+      "en": "cheese",
+      "ru": "сыр"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "masculine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "sera"
+      },
+      {
+        "label": "nominative plural",
+        "value": "sery"
+      }
+    ],
+    "example": {
+      "pl": "Ta kanapka jest z serem.",
+      "en": "This sandwich has cheese in it.",
+      "ru": "Этот бутерброд с сыром."
+    },
+    "acceptedAnswers": [
+      "ser"
+    ],
+    "topic": "food",
+    "illustrationBrief": "Original scene: A wedge of firm yellow cheese with two thin slices beside it on a board. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "masło",
+      "chleb",
+      "mięso"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "Normally a mass noun for the food; sery refers to kinds or whole cheeses.",
+      "ru": "Обычно вещественное название продукта; sery обозначает виды сыра или целые сыры."
+    }
+  },
+  {
+    "selectionNumber": 229,
+    "lemma": "jajko",
+    "partOfSpeech": "noun",
+    "sense": "egg-food",
+    "meaning": {
+      "en": "egg",
+      "ru": "яйцо"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "neuter"
+      },
+      {
+        "label": "genitive singular",
+        "value": "jajka"
+      },
+      {
+        "label": "nominative plural",
+        "value": "jajka"
+      }
+    ],
+    "example": {
+      "pl": "Gotuję dwa jajka.",
+      "en": "I am boiling two eggs.",
+      "ru": "Я варю два яйца."
+    },
+    "acceptedAnswers": [
+      "jajko",
+      "jajo"
+    ],
+    "topic": "food",
+    "illustrationBrief": "Original scene: Two hen eggs next to one halved boiled egg showing its yellow yolk and white. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "cebula",
+      "bułka",
+      "ziemniak"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "Jajko is the usual everyday word for an egg; jajo is also a valid dictionary form.",
+      "ru": "Jajko — обычное повседневное слово для яйца; словарная форма jajo также допустима."
+    }
+  },
+  {
+    "selectionNumber": 230,
+    "lemma": "mięso",
+    "partOfSpeech": "noun",
+    "sense": "meat",
+    "meaning": {
+      "en": "meat",
+      "ru": "мясо"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "neuter"
+      },
+      {
+        "label": "genitive singular",
+        "value": "mięsa"
+      },
+      {
+        "label": "nominative plural",
+        "value": "mięsa"
+      }
+    ],
+    "example": {
+      "pl": "Nie jem mięsa.",
+      "en": "I do not eat meat.",
+      "ru": "Я не ем мясо."
+    },
+    "acceptedAnswers": [
+      "mięso"
+    ],
+    "topic": "food",
+    "illustrationBrief": "Original scene: A cooked slice of roast beef on a plain plate, showing its brown outside and sliced interior. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "chleb",
+      "ser",
+      "ryż"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "Normally a mass noun. The plural mięsa is used for kinds of meat or meat dishes.",
+      "ru": "Обычно вещественное существительное. Множественное mięsa обозначает виды мяса или мясные блюда."
+    }
+  },
+  {
+    "selectionNumber": 231,
+    "lemma": "ryba",
+    "partOfSpeech": "noun",
+    "sense": "fish-food",
+    "meaning": {
+      "en": "fish",
+      "ru": "рыба"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "feminine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "ryby"
+      },
+      {
+        "label": "nominative plural",
+        "value": "ryby"
+      }
+    ],
+    "example": {
+      "pl": "Na obiad jemy rybę.",
+      "en": "We are having fish for lunch.",
+      "ru": "На обед мы едим рыбу."
+    },
+    "acceptedAnswers": [
+      "ryba"
+    ],
+    "topic": "food",
+    "illustrationBrief": "Original scene: A whole cooked fish on an oval serving plate with a lemon wedge, its head and tail visible. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "kurczak",
+      "jajko",
+      "chleb"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "Here fish is food. Ryba also names the living animal; ryby can mean several fish or fish dishes.",
+      "ru": "Здесь рыба рассматривается как еда. Ryba также обозначает живую рыбу; ryby — несколько рыб или рыбные блюда."
+    }
+  },
+  {
+    "selectionNumber": 232,
+    "lemma": "kurczak",
+    "partOfSpeech": "noun",
+    "sense": "chicken-food",
+    "meaning": {
+      "en": "chicken",
+      "ru": "курица; куриное мясо"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "masculine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "kurczaka"
+      },
+      {
+        "label": "nominative plural",
+        "value": "kurczaki"
+      }
+    ],
+    "example": {
+      "pl": "Piekę kurczaka z ziemniakami.",
+      "en": "I am roasting chicken with potatoes.",
+      "ru": "Я запекаю курицу с картофелем."
+    },
+    "acceptedAnswers": [
+      "kurczak"
+    ],
+    "topic": "food",
+    "illustrationBrief": "Original scene: A whole roast chicken in an oven dish surrounded by golden potato pieces. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "ryba",
+      "ser",
+      "jajko"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "Here kurczak means chicken as food, including a whole roast chicken. It also means a young chicken as a living bird.",
+      "ru": "Здесь kurczak означает курицу как еду, в том числе целую запечённую тушку. Это слово также обозначает цыплёнка как живую птицу."
+    }
+  },
+  {
+    "selectionNumber": 233,
+    "lemma": "zupa",
+    "partOfSpeech": "noun",
+    "sense": "soup",
+    "meaning": {
+      "en": "soup",
+      "ru": "суп"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "feminine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "zupy"
+      },
+      {
+        "label": "nominative plural",
+        "value": "zupy"
+      }
+    ],
+    "example": {
+      "pl": "Zupa jest już gotowa.",
+      "en": "The soup is ready now.",
+      "ru": "Суп уже готов."
+    },
+    "acceptedAnswers": [
+      "zupa"
+    ],
+    "topic": "food",
+    "illustrationBrief": "Original scene: A deep bowl of hot vegetable soup with broth, carrot rounds and potato pieces visible. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "kanapka",
+      "ciasto",
+      "ser"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 234,
+    "lemma": "ziemniak",
+    "partOfSpeech": "noun",
+    "sense": "potato",
+    "meaning": {
+      "en": "potato",
+      "ru": "картофелина"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "masculine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "ziemniaka"
+      },
+      {
+        "label": "nominative plural",
+        "value": "ziemniaki"
+      }
+    ],
+    "example": {
+      "pl": "Obieram ziemniaki na obiad.",
+      "en": "I am peeling potatoes for lunch.",
+      "ru": "Я чищу картошку на обед."
+    },
+    "acceptedAnswers": [
+      "ziemniak",
+      "kartofel"
+    ],
+    "topic": "food",
+    "illustrationBrief": "Original scene: A few whole brown potatoes beside one partly peeled potato and a vegetable peeler. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "pomidor",
+      "ogórek",
+      "cebula"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "One potato is ziemniak; the common food plural ziemniaki corresponds to Russian картофель or картошка. Kartofel is also an accepted noun for potato.",
+      "ru": "Одна картофелина — ziemniak; частое пищевое множественное ziemniaki соответствует словам картофель или картошка. Kartofel также принимается как название картофелины."
+    }
+  },
+  {
+    "selectionNumber": 235,
+    "lemma": "ryż",
+    "partOfSpeech": "noun",
+    "sense": "rice",
+    "meaning": {
+      "en": "rice",
+      "ru": "рис"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "masculine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "ryżu"
+      },
+      {
+        "label": "nominative plural",
+        "value": "ryże"
+      }
+    ],
+    "example": {
+      "pl": "Gotuję ryż do obiadu.",
+      "en": "I am cooking rice for lunch.",
+      "ru": "Я варю рис на обед."
+    },
+    "acceptedAnswers": [
+      "ryż"
+    ],
+    "topic": "food",
+    "illustrationBrief": "Original scene: A small bowl of cooked white rice with individual elongated grains clearly visible. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "makaron",
+      "chleb",
+      "ser"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "Normally a mass noun in the singular. The plural ryże is uncommon and can distinguish varieties; individual grains are ziarna ryżu.",
+      "ru": "Обычно вещественное существительное в единственном числе. Множественное ryże редко и может различать сорта; отдельные зёрна — ziarna ryżu."
+    },
+    "sources": [
+      "https://wsjp.pl/haslo/podglad/15975/ryz/2093416/ziarno"
+    ]
+  },
+  {
+    "selectionNumber": 236,
+    "lemma": "makaron",
+    "partOfSpeech": "noun",
+    "sense": "pasta",
+    "meaning": {
+      "en": "pasta",
+      "ru": "макароны"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "masculine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "makaronu"
+      },
+      {
+        "label": "nominative plural",
+        "value": "makarony"
+      }
+    ],
+    "example": {
+      "pl": "Jem makaron z pomidorami.",
+      "en": "I am eating pasta with tomatoes.",
+      "ru": "Я ем макароны с помидорами."
+    },
+    "acceptedAnswers": [
+      "makaron"
+    ],
+    "topic": "food",
+    "illustrationBrief": "Original scene: A plate of cooked penne pasta lightly covered with tomato sauce, the tubular shapes clearly visible. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "ryż",
+      "chleb",
+      "ziemniak"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "Normally a mass noun in Polish, unlike plural Russian макароны. Makarony can refer to types of pasta.",
+      "ru": "В польском обычно вещественное существительное в единственном числе, в отличие от русского макароны. Makarony может обозначать виды макаронных изделий."
+    }
+  },
+  {
+    "selectionNumber": 237,
+    "lemma": "warzywo",
+    "partOfSpeech": "noun",
+    "sense": "vegetable",
+    "meaning": {
+      "en": "vegetable",
+      "ru": "овощ"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "neuter"
+      },
+      {
+        "label": "genitive singular",
+        "value": "warzywa"
+      },
+      {
+        "label": "nominative plural",
+        "value": "warzywa"
+      }
+    ],
+    "example": {
+      "pl": "Do zupy dodaję różne warzywa.",
+      "en": "I add different vegetables to the soup.",
+      "ru": "Я добавляю в суп разные овощи."
+    },
+    "acceptedAnswers": [
+      "warzywo"
+    ],
+    "topic": "food",
+    "illustrationBrief": "Original scene: A basket containing carrots, broccoli, a cabbage and onions, arranged to suggest the everyday food category. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "owoc",
+      "mięso",
+      "pieczywo"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "This is the everyday culinary category, not a botanical classification. The plural warzywa means vegetables.",
+      "ru": "Это бытовая кулинарная категория, а не ботаническая классификация. Множественное warzywa означает овощи."
+    }
+  },
+  {
+    "selectionNumber": 238,
+    "lemma": "owoc",
+    "partOfSpeech": "noun",
+    "sense": "fruit-item",
+    "meaning": {
+      "en": "fruit; a piece of fruit",
+      "ru": "фрукт"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "masculine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "owocu"
+      },
+      {
+        "label": "nominative plural",
+        "value": "owoce"
+      }
+    ],
+    "example": {
+      "pl": "Na deser jem owoce.",
+      "en": "I eat fruit for dessert.",
+      "ru": "На десерт я ем фрукты."
+    },
+    "acceptedAnswers": [
+      "owoc"
+    ],
+    "topic": "food",
+    "illustrationBrief": "Original scene: An apple, a pear, a banana and an orange arranged together in a shallow fruit bowl. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "warzywo",
+      "mięso",
+      "nabiał"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "A countable fruit item is owoc; the category is commonly expressed by the plural owoce. Here the sense is culinary rather than botanical.",
+      "ru": "Отдельный фрукт — owoc; категория часто выражается множественным owoce. Здесь употребляется кулинарное, а не ботаническое значение."
+    }
+  },
+  {
+    "selectionNumber": 239,
+    "lemma": "jabłko",
+    "partOfSpeech": "noun",
+    "sense": "apple",
+    "meaning": {
+      "en": "apple",
+      "ru": "яблоко"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "neuter"
+      },
+      {
+        "label": "genitive singular",
+        "value": "jabłka"
+      },
+      {
+        "label": "nominative plural",
+        "value": "jabłka"
+      }
+    ],
+    "example": {
+      "pl": "Myję jabłko przed jedzeniem.",
+      "en": "I wash the apple before eating it.",
+      "ru": "Я мою яблоко перед едой."
+    },
+    "acceptedAnswers": [
+      "jabłko"
+    ],
+    "topic": "food",
+    "illustrationBrief": "Original scene: One red-and-green apple with a stem and leaf beside a cut half showing the seeds. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "banan",
+      "gruszka",
+      "pomidor"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 240,
+    "lemma": "banan",
+    "partOfSpeech": "noun",
+    "sense": "banana",
+    "meaning": {
+      "en": "banana",
+      "ru": "банан"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "masculine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "banana"
+      },
+      {
+        "label": "nominative plural",
+        "value": "banany"
+      }
+    ],
+    "example": {
+      "pl": "Biorę banana do szkoły.",
+      "en": "I am taking a banana to school.",
+      "ru": "Я беру банан в школу."
+    },
+    "acceptedAnswers": [
+      "banan"
+    ],
+    "topic": "food",
+    "illustrationBrief": "Original scene: A single ripe yellow banana, partly peeled to show the pale fruit inside. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "jabłko",
+      "ogórek",
+      "marchew"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 241,
+    "lemma": "pomidor",
+    "partOfSpeech": "noun",
+    "sense": "tomato",
+    "meaning": {
+      "en": "tomato",
+      "ru": "помидор"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "masculine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "pomidora"
+      },
+      {
+        "label": "nominative plural",
+        "value": "pomidory"
+      }
+    ],
+    "example": {
+      "pl": "Kroję pomidora do sałatki.",
+      "en": "I am cutting a tomato for the salad.",
+      "ru": "Я режу помидор для салата."
+    },
+    "acceptedAnswers": [
+      "pomidor"
+    ],
+    "topic": "food",
+    "illustrationBrief": "Original scene: A bright red tomato with a green stalk next to two cut slices showing the seed chambers. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "ogórek",
+      "ziemniak",
+      "jabłko"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 242,
+    "lemma": "ogórek",
+    "partOfSpeech": "noun",
+    "sense": "cucumber",
+    "meaning": {
+      "en": "cucumber",
+      "ru": "огурец"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "masculine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "ogórka"
+      },
+      {
+        "label": "nominative plural",
+        "value": "ogórki"
+      }
+    ],
+    "example": {
+      "pl": "Ten ogórek jest świeży.",
+      "en": "This cucumber is fresh.",
+      "ru": "Этот огурец свежий."
+    },
+    "acceptedAnswers": [
+      "ogórek"
+    ],
+    "topic": "food",
+    "illustrationBrief": "Original scene: One fresh long green cucumber with a few round slices beside it on a cutting board. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "pomidor",
+      "banan",
+      "cebula"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 243,
+    "lemma": "cebula",
+    "partOfSpeech": "noun",
+    "sense": "onion",
+    "meaning": {
+      "en": "onion",
+      "ru": "луковица; репчатый лук"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "feminine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "cebuli"
+      },
+      {
+        "label": "nominative plural",
+        "value": "cebule"
+      }
+    ],
+    "example": {
+      "pl": "Dodaję cebulę do zupy.",
+      "en": "I am adding onion to the soup.",
+      "ru": "Я добавляю лук в суп."
+    },
+    "acceptedAnswers": [
+      "cebula"
+    ],
+    "topic": "food",
+    "illustrationBrief": "Original scene: A golden-brown onion with papery skin beside a cut half revealing concentric layers. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "marchew",
+      "ziemniak",
+      "ogórek"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 244,
+    "lemma": "marchew",
+    "partOfSpeech": "noun",
+    "sense": "carrot",
+    "meaning": {
+      "en": "carrot",
+      "ru": "морковь"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "feminine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "marchwi"
+      },
+      {
+        "label": "nominative plural",
+        "value": "marchwie"
+      }
+    ],
+    "example": {
+      "pl": "Obieram marchew do zupy.",
+      "en": "I am peeling a carrot for the soup.",
+      "ru": "Я чищу морковь для супа."
+    },
+    "acceptedAnswers": [
+      "marchew",
+      "marchewka"
+    ],
+    "topic": "food",
+    "illustrationBrief": "Original scene: One long orange carrot with a leafy green top beside several sliced orange rounds. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "cebula",
+      "ogórek",
+      "ziemniak"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "Marchew can name a carrot root or carrots as produce. Marchewka is a common everyday equivalent accepted here.",
+      "ru": "Marchew может обозначать отдельный корнеплод или морковь как продукт. Marchewka — распространённый бытовой эквивалент, который здесь также принимается."
+    }
+  },
+  {
+    "selectionNumber": 245,
+    "lemma": "cukier",
+    "partOfSpeech": "noun",
+    "sense": "sugar",
+    "meaning": {
+      "en": "sugar",
+      "ru": "сахар"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "masculine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "cukru"
+      },
+      {
+        "label": "nominative plural",
+        "value": "cukry"
+      }
+    ],
+    "example": {
+      "pl": "Nie dodaję cukru do herbaty.",
+      "en": "I do not add sugar to tea.",
+      "ru": "Я не добавляю сахар в чай."
+    },
+    "acceptedAnswers": [
+      "cukier"
+    ],
+    "topic": "food",
+    "illustrationBrief": "Original scene: A small bowl of white sugar cubes with a few cubes stacked beside it and a cup of tea nearby. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "sól",
+      "pieprz",
+      "masło"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "Normally a mass noun for table sugar. Cukry refers mainly to kinds of sugars, especially in chemistry or nutrition, not individual sugar cubes.",
+      "ru": "Обычно вещественное название столового сахара. Cukry обозначает прежде всего виды сахаров, особенно в химии и питании, а не отдельные кубики сахара."
+    }
+  },
+  {
+    "selectionNumber": 246,
+    "lemma": "sól",
+    "partOfSpeech": "noun",
+    "sense": "salt",
+    "meaning": {
+      "en": "salt",
+      "ru": "соль"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "feminine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "soli"
+      },
+      {
+        "label": "nominative plural",
+        "value": "sole"
+      }
+    ],
+    "example": {
+      "pl": "Do zupy dodaję trochę soli.",
+      "en": "I add a little salt to the soup.",
+      "ru": "Я добавляю в суп немного соли."
+    },
+    "acceptedAnswers": [
+      "sól"
+    ],
+    "topic": "food",
+    "illustrationBrief": "Original scene: A hand sprinkling coarse white salt crystals from a pinch over a bowl of soup; a small salt cellar nearby. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "cukier",
+      "pieprz",
+      "olej"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "Normally a mass noun for table salt. Sole is mainly used for different salts, especially in chemistry, not grains of salt.",
+      "ru": "Обычно вещественное название поваренной соли. Sole обозначает главным образом разные соли, особенно в химии, а не отдельные крупинки."
+    }
+  },
+  {
+    "selectionNumber": 247,
+    "lemma": "pieprz",
+    "partOfSpeech": "noun",
+    "sense": "pepper-spice",
+    "meaning": {
+      "en": "pepper; black pepper",
+      "ru": "перец; чёрный перец"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "masculine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "pieprzu"
+      },
+      {
+        "label": "nominative plural",
+        "value": "pieprze"
+      }
+    ],
+    "example": {
+      "pl": "Dodaję pieprz do sałatki.",
+      "en": "I am adding pepper to the salad.",
+      "ru": "Я добавляю перец в салат."
+    },
+    "acceptedAnswers": [
+      "pieprz"
+    ],
+    "topic": "food",
+    "illustrationBrief": "Original scene: A wooden pepper mill beside scattered black peppercorns and a small mound of ground black pepper. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "sól",
+      "cukier",
+      "papryka"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "Normally a mass noun for the spice; the plural pieprze can distinguish kinds and is uncommon. A bell pepper is papryka, not pieprz.",
+      "ru": "Обычно вещественное название пряности; редкое множественное pieprze может различать виды. Сладкий перец — papryka, а не pieprz."
+    },
+    "sources": [
+      "https://wsjp.pl/haslo/podglad/16066/pieprz/2768600/przyprawa"
+    ]
+  },
+  {
+    "selectionNumber": 248,
+    "lemma": "śniadanie",
+    "partOfSpeech": "noun",
+    "sense": "breakfast",
+    "meaning": {
+      "en": "breakfast",
+      "ru": "завтрак"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "neuter"
+      },
+      {
+        "label": "genitive singular",
+        "value": "śniadania"
+      },
+      {
+        "label": "nominative plural",
+        "value": "śniadania"
+      }
+    ],
+    "example": {
+      "pl": "Jem śniadanie o siódmej.",
+      "en": "I eat breakfast at seven.",
+      "ru": "Я завтракаю в семь."
+    },
+    "acceptedAnswers": [
+      "śniadanie"
+    ],
+    "topic": "food",
+    "illustrationBrief": "Original scene: A morning table with a bowl of porridge, a boiled egg and toast, lit by low early sunlight. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "obiad",
+      "kolacja",
+      "deser"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [
+      "Meal identity is contextual; the text-free scene alone cannot reliably establish the time or meal name."
+    ]
+  },
+  {
+    "selectionNumber": 249,
+    "lemma": "obiad",
+    "partOfSpeech": "noun",
+    "sense": "main-midday-meal",
+    "meaning": {
+      "en": "lunch; main midday or afternoon meal",
+      "ru": "обед"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "masculine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "obiadu"
+      },
+      {
+        "label": "nominative plural",
+        "value": "obiady"
+      }
+    ],
+    "example": {
+      "pl": "Obiad będzie o drugiej.",
+      "en": "Lunch will be at two.",
+      "ru": "Обед будет в два."
+    },
+    "acceptedAnswers": [
+      "obiad"
+    ],
+    "topic": "food",
+    "illustrationBrief": "Original scene: A family eating a hot meal of soup and roast vegetables at a dining table in afternoon daylight. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "śniadanie",
+      "kolacja",
+      "deser"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [
+      "Meal identity is contextual; the text-free scene alone cannot reliably establish the time or meal name."
+    ],
+    "usageNote": {
+      "en": "Obiad is the main meal, traditionally at midday or in the afternoon. English lunch or dinner depends on the schedule; the example at two is translated as lunch.",
+      "ru": "Obiad — основной приём пищи, традиционно в середине дня или после полудня. Английское lunch или dinner выбирается по распорядку; пример с двумя часами переведён как lunch."
+    }
+  },
+  {
+    "selectionNumber": 250,
+    "lemma": "kolacja",
+    "partOfSpeech": "noun",
+    "sense": "evening-meal",
+    "meaning": {
+      "en": "dinner; supper; evening meal",
+      "ru": "ужин"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "feminine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "kolacji"
+      },
+      {
+        "label": "nominative plural",
+        "value": "kolacje"
+      }
+    ],
+    "example": {
+      "pl": "Jemy kolację razem.",
+      "en": "We eat dinner together.",
+      "ru": "Мы ужинаем вместе."
+    },
+    "acceptedAnswers": [
+      "kolacja"
+    ],
+    "topic": "food",
+    "illustrationBrief": "Original scene: Two people sharing an evening meal at a kitchen table with a darkening sky visible through the window. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "śniadanie",
+      "obiad",
+      "deser"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [
+      "Meal identity is contextual; the text-free scene alone cannot reliably establish the time or meal name."
+    ],
+    "usageNote": {
+      "en": "Kolacja is the evening meal. Both dinner and supper can translate it in English; dinner does not always correspond to the same Polish meal.",
+      "ru": "Kolacja — вечерний приём пищи, ужин. Английские dinner и supper могут передавать это значение; dinner не всегда соответствует одному и тому же польскому приёму пищи."
+    }
+  },
+  {
+    "selectionNumber": 251,
+    "lemma": "jedzenie",
+    "partOfSpeech": "noun",
+    "sense": "food",
+    "meaning": {
+      "en": "food",
+      "ru": "еда"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "neuter"
+      },
+      {
+        "label": "genitive singular",
+        "value": "jedzenia"
+      },
+      {
+        "label": "nominative plural",
+        "value": "jedzenia"
+      }
+    ],
+    "example": {
+      "pl": "Jedzenie jest na stole.",
+      "en": "The food is on the table.",
+      "ru": "Еда на столе."
+    },
+    "acceptedAnswers": [
+      "jedzenie",
+      "pożywienie",
+      "pokarm"
+    ],
+    "topic": "food",
+    "illustrationBrief": "Original scene: A dining table holding bowls of soup, bread and vegetables ready for a meal. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "napój",
+      "talerz",
+      "stół"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "Here jedzenie means food, not the action of eating. It is normally used as a mass noun in the singular; plural jedzenia is rare. Pożywienie and pokarm are also accepted for this general food sense; they are more formal or biological in tone than everyday jedzenie.",
+      "ru": "Здесь jedzenie означает еду, а не процесс приёма пищи. Обычно это вещественное существительное в единственном числе; множественное jedzenia редко. Для общего значения еды также принимаются pożywienie и pokarm; они звучат более книжно или относятся к питанию живых существ, чем повседневное jedzenie."
+    },
+    "sources": [
+      "https://wsjp.pl/haslo/podglad/1800/jedzenie/4882410"
+    ]
+  },
+  {
+    "selectionNumber": 252,
+    "lemma": "napój",
+    "partOfSpeech": "noun",
+    "sense": "drink",
+    "meaning": {
+      "en": "drink; beverage",
+      "ru": "напиток"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "masculine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "napoju"
+      },
+      {
+        "label": "nominative plural",
+        "value": "napoje"
+      }
+    ],
+    "example": {
+      "pl": "Wybieram zimny napój.",
+      "en": "I am choosing a cold drink.",
+      "ru": "Я выбираю холодный напиток."
+    },
+    "acceptedAnswers": [
+      "napój"
+    ],
+    "topic": "food",
+    "illustrationBrief": "Original scene: Three plain glasses containing water, orange juice and iced tea, arranged together on a tray. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "jedzenie",
+      "ciasto",
+      "kanapka"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 253,
+    "lemma": "piwo",
+    "partOfSpeech": "noun",
+    "sense": "beer",
+    "meaning": {
+      "en": "beer",
+      "ru": "пиво"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "neuter"
+      },
+      {
+        "label": "genitive singular",
+        "value": "piwa"
+      },
+      {
+        "label": "nominative plural",
+        "value": "piwa"
+      }
+    ],
+    "example": {
+      "pl": "Poproszę małe piwo.",
+      "en": "A small beer, please.",
+      "ru": "Маленькое пиво, пожалуйста."
+    },
+    "acceptedAnswers": [
+      "piwo"
+    ],
+    "topic": "food",
+    "illustrationBrief": "Original scene: A clear beer glass filled with amber beer and a white foam head beside hops and barley. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "wino",
+      "sok",
+      "mleko"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "Used as a mass noun for the drink or countably for servings and kinds: dwa piwa, two beers.",
+      "ru": "Употребляется как вещественное название напитка или счётно для порций и видов: dwa piwa — два пива."
+    }
+  },
+  {
+    "selectionNumber": 254,
+    "lemma": "ciasto",
+    "partOfSpeech": "noun",
+    "sense": "cake",
+    "meaning": {
+      "en": "cake",
+      "ru": "пирог; сладкая выпечка"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "neuter"
+      },
+      {
+        "label": "genitive singular",
+        "value": "ciasta"
+      },
+      {
+        "label": "nominative plural",
+        "value": "ciasta"
+      }
+    ],
+    "example": {
+      "pl": "Piekę ciasto z jabłkami.",
+      "en": "I am baking an apple cake.",
+      "ru": "Я пеку яблочный пирог."
+    },
+    "acceptedAnswers": [
+      "ciasto"
+    ],
+    "topic": "food",
+    "illustrationBrief": "Original scene: A round freshly baked apple cake with one slice removed, showing apple pieces in the crumb. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "chleb",
+      "zupa",
+      "ser"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "Here ciasto is a baked sweet cake or pie. It can also mean raw dough or batter, a separate sense. A layered celebration cake is tort. This example is an apple cake.",
+      "ru": "Здесь ciasto — сладкая выпечка: пирог или торт. Слово также может означать сырое тесто — это другое значение. Слоёный праздничный торт — tort. В этом примере речь о яблочном пироге."
+    }
+  },
+  {
+    "selectionNumber": 255,
+    "lemma": "miasto",
+    "partOfSpeech": "noun",
+    "sense": "city",
+    "meaning": {
+      "en": "city; town",
+      "ru": "город"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "neuter"
+      },
+      {
+        "label": "genitive singular",
+        "value": "miasta"
+      },
+      {
+        "label": "nominative plural",
+        "value": "miasta"
+      }
+    ],
+    "example": {
+      "pl": "To miasto ma duży park.",
+      "en": "This city has a large park.",
+      "ru": "В этом городе есть большой парк."
+    },
+    "acceptedAnswers": [
+      "miasto"
+    ],
+    "topic": "travel",
+    "illustrationBrief": "Original scene: An elevated view of an urban neighborhood with streets, apartment blocks, shops and a green park. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "wieś",
+      "las",
+      "jezioro"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "Polish miasto covers both a town and a city; it does not encode the English size distinction.",
+      "ru": "Miasto соответствует и английскому town, и city; польское слово не выражает это различие по размеру."
+    }
+  },
+  {
+    "selectionNumber": 256,
+    "lemma": "wieś",
+    "partOfSpeech": "noun",
+    "sense": "village",
+    "meaning": {
+      "en": "village",
+      "ru": "деревня"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "feminine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "wsi"
+      },
+      {
+        "label": "nominative plural",
+        "value": "wsie"
+      }
+    ],
+    "example": {
+      "pl": "Moi rodzice mieszkają na wsi.",
+      "en": "My parents live in the countryside.",
+      "ru": "Мои родители живут в деревне."
+    },
+    "acceptedAnswers": [
+      "wieś"
+    ],
+    "topic": "travel",
+    "illustrationBrief": "Original scene: A small rural settlement with a few houses, gardens and fields along a quiet lane. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "miasto",
+      "lotnisko",
+      "las"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "Wieś means a village; na wsi can also mean in the countryside. In the example the parents live in a rural setting.",
+      "ru": "Wieś означает деревню; na wsi также может означать в сельской местности. В примере родители живут в сельской местности."
+    }
+  },
+  {
+    "selectionNumber": 257,
+    "lemma": "ulica",
+    "partOfSpeech": "noun",
+    "sense": "street",
+    "meaning": {
+      "en": "street",
+      "ru": "улица"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "feminine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "ulicy"
+      },
+      {
+        "label": "nominative plural",
+        "value": "ulice"
+      }
+    ],
+    "example": {
+      "pl": "Mieszkam przy spokojnej ulicy.",
+      "en": "I live on a quiet street.",
+      "ru": "Я живу на тихой улице."
+    },
+    "acceptedAnswers": [
+      "ulica"
+    ],
+    "topic": "travel",
+    "illustrationBrief": "Original scene: A quiet residential street with houses and pavements on both sides and a clear roadway between. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "plac",
+      "most",
+      "park"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 258,
+    "lemma": "droga",
+    "partOfSpeech": "noun",
+    "sense": "road",
+    "meaning": {
+      "en": "road",
+      "ru": "дорога"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "feminine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "drogi"
+      },
+      {
+        "label": "nominative plural",
+        "value": "drogi"
+      }
+    ],
+    "example": {
+      "pl": "Ta droga prowadzi do lasu.",
+      "en": "This road leads to the forest.",
+      "ru": "Эта дорога ведёт к лесу."
+    },
+    "acceptedAnswers": [
+      "droga"
+    ],
+    "topic": "travel",
+    "illustrationBrief": "Original scene: A country road curving between fields toward a forest, with no buildings or junctions. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "rzeka",
+      "most",
+      "plac"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "Here droga means a physical road. Other senses include a route or a way of doing something; droga is also a feminine adjective form meaning expensive or dear.",
+      "ru": "Здесь droga — физическая дорога. Другие значения включают маршрут или способ действия; droga также бывает формой женского рода прилагательного дорогой."
+    }
+  },
+  {
+    "selectionNumber": 259,
+    "lemma": "adres",
+    "partOfSpeech": "noun",
+    "sense": "postal-address",
+    "meaning": {
+      "en": "address",
+      "ru": "адрес"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "masculine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "adresu"
+      },
+      {
+        "label": "nominative plural",
+        "value": "adresy"
+      }
+    ],
+    "example": {
+      "pl": "Zapisuję adres hotelu.",
+      "en": "I am writing down the hotel's address.",
+      "ru": "Я записываю адрес гостиницы."
+    },
+    "acceptedAnswers": [
+      "adres"
+    ],
+    "topic": "travel",
+    "illustrationBrief": "Original scene: A traveler noting details from a hotel entrance on a small card beside an unmarked envelope; no readable writing. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "telefon",
+      "nazwisko",
+      "bilet"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [
+      "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+    ]
+  },
+  {
+    "selectionNumber": 260,
+    "lemma": "miejsce",
+    "partOfSpeech": "noun",
+    "sense": "seat-spot",
+    "meaning": {
+      "en": "place; seat; available spot",
+      "ru": "место"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "neuter"
+      },
+      {
+        "label": "genitive singular",
+        "value": "miejsca"
+      },
+      {
+        "label": "nominative plural",
+        "value": "miejsca"
+      }
+    ],
+    "example": {
+      "pl": "Czy to miejsce jest wolne?",
+      "en": "Is this seat free?",
+      "ru": "Это место свободно?"
+    },
+    "acceptedAnswers": [
+      "miejsce"
+    ],
+    "topic": "travel",
+    "illustrationBrief": "Original scene: An empty seat on a bus between two occupied seats, with a standing passenger gesturing toward it. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "bilet",
+      "okno",
+      "plecak"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [
+      "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+    ],
+    "usageNote": {
+      "en": "Here miejsce is an available place to sit. It can also mean a location or space; it does not name the physical chair itself.",
+      "ru": "Здесь miejsce — место, где можно сесть. Слово также может означать местоположение или пространство; это не название самого стула."
+    }
+  },
+  {
+    "selectionNumber": 261,
+    "lemma": "kraj",
+    "partOfSpeech": "noun",
+    "sense": "country",
+    "meaning": {
+      "en": "country",
+      "ru": "страна"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "masculine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "kraju"
+      },
+      {
+        "label": "nominative plural",
+        "value": "kraje"
+      }
+    ],
+    "example": {
+      "pl": "Polska to piękny kraj.",
+      "en": "Poland is a beautiful country.",
+      "ru": "Польша — красивая страна."
+    },
+    "acceptedAnswers": [
+      "kraj",
+      "państwo"
+    ],
+    "topic": "travel",
+    "illustrationBrief": "Original scene: A simplified map of Europe with the area of Poland filled in a contrasting color and neighboring areas muted. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "miasto",
+      "wieś",
+      "kontynent"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [
+      "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+    ],
+    "usageNote": {
+      "en": "Państwo is accepted here for a sovereign country. Kraj can refer more broadly to a country or territory in other contexts.",
+      "ru": "Здесь państwo принимается в значении суверенного государства. В других контекстах kraj может обозначать страну или территорию шире."
+    }
+  },
+  {
+    "selectionNumber": 262,
+    "lemma": "świat",
+    "partOfSpeech": "noun",
+    "sense": "world",
+    "meaning": {
+      "en": "world",
+      "ru": "мир"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "masculine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "świata"
+      },
+      {
+        "label": "nominative plural",
+        "value": "światy"
+      }
+    ],
+    "example": {
+      "pl": "Chcę zobaczyć świat.",
+      "en": "I want to see the world.",
+      "ru": "Я хочу увидеть мир."
+    },
+    "acceptedAnswers": [
+      "świat"
+    ],
+    "topic": "travel",
+    "illustrationBrief": "Original scene: The Earth seen from space with blue oceans and green-brown continents, softly lit on one side. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "kraj",
+      "miasto",
+      "wyspa"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [
+      "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+    ],
+    "usageNote": {
+      "en": "Here świat is the world as a whole. The plural światy is used when discussing different worlds, for example in fiction.",
+      "ru": "Здесь świat — мир в целом. Множественное światy употребляется при разговоре о разных мирах, например в фантастике."
+    }
+  },
+  {
+    "selectionNumber": 263,
+    "lemma": "samochód",
+    "partOfSpeech": "noun",
+    "sense": "car",
+    "meaning": {
+      "en": "car",
+      "ru": "автомобиль; машина"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "masculine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "samochodu"
+      },
+      {
+        "label": "nominative plural",
+        "value": "samochody"
+      }
+    ],
+    "example": {
+      "pl": "Nasz samochód stoi przed domem.",
+      "en": "Our car is parked in front of the house.",
+      "ru": "Наша машина стоит перед домом."
+    },
+    "acceptedAnswers": [
+      "samochód",
+      "auto"
+    ],
+    "topic": "travel",
+    "illustrationBrief": "Original scene: An ordinary compact passenger car parked beside a house, with four wheels and cabin clearly visible. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "autobus",
+      "rower",
+      "pociąg"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "Auto is also accepted as a common Polish noun for a car.",
+      "ru": "Auto также принимается как распространённое польское название автомобиля."
+    }
+  },
+  {
+    "selectionNumber": 264,
+    "lemma": "autobus",
+    "partOfSpeech": "noun",
+    "sense": "bus",
+    "meaning": {
+      "en": "bus",
+      "ru": "автобус"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "masculine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "autobusu"
+      },
+      {
+        "label": "nominative plural",
+        "value": "autobusy"
+      }
+    ],
+    "example": {
+      "pl": "Jadę autobusem do pracy.",
+      "en": "I am going to work by bus.",
+      "ru": "Я еду на работу на автобусе."
+    },
+    "acceptedAnswers": [
+      "autobus"
+    ],
+    "topic": "travel",
+    "illustrationBrief": "Original scene: A large city bus with several rows of windows and rubber tires stopping beside a pavement. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "tramwaj",
+      "samochód",
+      "samolot"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 265,
+    "lemma": "tramwaj",
+    "partOfSpeech": "noun",
+    "sense": "tram",
+    "meaning": {
+      "en": "tram",
+      "ru": "трамвай"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "masculine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "tramwaju"
+      },
+      {
+        "label": "nominative plural",
+        "value": "tramwaje"
+      }
+    ],
+    "example": {
+      "pl": "Ten tramwaj jedzie do centrum.",
+      "en": "This tram goes to the city center.",
+      "ru": "Этот трамвай идёт в центр."
+    },
+    "acceptedAnswers": [
+      "tramwaj"
+    ],
+    "topic": "travel",
+    "illustrationBrief": "Original scene: An urban tram on street rails with its overhead current collector touching a wire, buildings on both sides. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "autobus",
+      "rower",
+      "samolot"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 266,
+    "lemma": "pociąg",
+    "partOfSpeech": "noun",
+    "sense": "train",
+    "meaning": {
+      "en": "train",
+      "ru": "поезд"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "masculine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "pociągu"
+      },
+      {
+        "label": "nominative plural",
+        "value": "pociągi"
+      }
+    ],
+    "example": {
+      "pl": "Pociąg odjeżdża za dziesięć minut.",
+      "en": "The train leaves in ten minutes.",
+      "ru": "Поезд отправляется через десять минут."
+    },
+    "acceptedAnswers": [
+      "pociąg"
+    ],
+    "topic": "travel",
+    "illustrationBrief": "Original scene: A passenger train with a locomotive and several carriages waiting beside a railway platform. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "samochód",
+      "autobus",
+      "samolot"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "Here this is the railway vehicle. Pociąg can also mean attraction or desire, a different sense.",
+      "ru": "Здесь это железнодорожный транспорт. Pociąg также может означать влечение — это другое значение."
+    }
+  },
+  {
+    "selectionNumber": 267,
+    "lemma": "samolot",
+    "partOfSpeech": "noun",
+    "sense": "airplane",
+    "meaning": {
+      "en": "plane; airplane",
+      "ru": "самолёт"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "masculine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "samolotu"
+      },
+      {
+        "label": "nominative plural",
+        "value": "samoloty"
+      }
+    ],
+    "example": {
+      "pl": "Samolot leci nad miastem.",
+      "en": "The plane is flying over the city.",
+      "ru": "Самолёт летит над городом."
+    },
+    "acceptedAnswers": [
+      "samolot"
+    ],
+    "topic": "travel",
+    "illustrationBrief": "Original scene: A passenger airplane with broad wings and two engines flying above a distant city in clear daylight. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "pociąg",
+      "tramwaj",
+      "rower"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 268,
+    "lemma": "rower",
+    "partOfSpeech": "noun",
+    "sense": "bicycle",
+    "meaning": {
+      "en": "bicycle; bike",
+      "ru": "велосипед"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "masculine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "roweru"
+      },
+      {
+        "label": "nominative plural",
+        "value": "rowery"
+      }
+    ],
+    "example": {
+      "pl": "Jadę rowerem do parku.",
+      "en": "I am cycling to the park.",
+      "ru": "Я еду на велосипеде в парк."
+    },
+    "acceptedAnswers": [
+      "rower"
+    ],
+    "topic": "travel",
+    "illustrationBrief": "Original scene: A simple bicycle in profile with two wheels, handlebars, pedals, chain and saddle clearly visible. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "samochód",
+      "motocykl",
+      "autobus"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 269,
+    "lemma": "bilet",
+    "partOfSpeech": "noun",
+    "sense": "travel-ticket",
+    "meaning": {
+      "en": "ticket",
+      "ru": "билет"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "masculine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "biletu"
+      },
+      {
+        "label": "nominative plural",
+        "value": "bilety"
+      }
+    ],
+    "example": {
+      "pl": "Kupuję bilet na pociąg.",
+      "en": "I am buying a train ticket.",
+      "ru": "Я покупаю билет на поезд."
+    },
+    "acceptedAnswers": [
+      "bilet"
+    ],
+    "topic": "travel",
+    "illustrationBrief": "Original scene: A traveler holding a small paper ticket with abstract non-letter marks beside a station ticket machine. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "paszport",
+      "paragon",
+      "klucz"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 270,
+    "lemma": "dworzec",
+    "partOfSpeech": "noun",
+    "sense": "railway-station",
+    "meaning": {
+      "en": "railway station with passenger buildings and platforms",
+      "ru": "железнодорожный вокзал"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "masculine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "dworca"
+      },
+      {
+        "label": "nominative plural",
+        "value": "dworce"
+      }
+    ],
+    "example": {
+      "pl": "Czekam na ciebie na dworcu.",
+      "en": "I am waiting for you at the station.",
+      "ru": "Я жду тебя на вокзале."
+    },
+    "acceptedAnswers": [
+      "dworzec"
+    ],
+    "topic": "travel",
+    "illustrationBrief": "Original scene: A railway station entrance opening onto platforms with a passenger train and travelers carrying luggage. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "lotnisko",
+      "hotel",
+      "sklep"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "The railway-station sense is selected here. Dworzec autobusowy is a bus station. A small roadside stop is przystanek. Dworzec refers to the equipped passenger station or terminal premises; stacja is a broader word for a station.",
+      "ru": "Здесь выбрано значение железнодорожного вокзала. Dworzec autobusowy — автовокзал. Небольшая остановка у дороги — przystanek. Dworzec обозначает оборудованный пассажирский вокзал; stacja — более широкое слово для станции."
+    }
+  },
+  {
+    "selectionNumber": 271,
+    "lemma": "lotnisko",
+    "partOfSpeech": "noun",
+    "sense": "airport",
+    "meaning": {
+      "en": "airport",
+      "ru": "аэропорт"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "neuter"
+      },
+      {
+        "label": "genitive singular",
+        "value": "lotniska"
+      },
+      {
+        "label": "nominative plural",
+        "value": "lotniska"
+      }
+    ],
+    "example": {
+      "pl": "Jedziemy na lotnisko taksówką.",
+      "en": "We are going to the airport by taxi.",
+      "ru": "Мы едем в аэропорт на такси."
+    },
+    "acceptedAnswers": [
+      "lotnisko"
+    ],
+    "topic": "travel",
+    "illustrationBrief": "Original scene: An airport terminal with large windows looking onto an airplane at a boarding bridge and a runway beyond. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "dworzec",
+      "hotel",
+      "port"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 272,
+    "lemma": "przystanek",
+    "partOfSpeech": "noun",
+    "sense": "public-transport-stop",
+    "meaning": {
+      "en": "stop; bus or tram stop",
+      "ru": "остановка"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "masculine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "przystanku"
+      },
+      {
+        "label": "nominative plural",
+        "value": "przystanki"
+      }
+    ],
+    "example": {
+      "pl": "Czekam na autobus na przystanku.",
+      "en": "I am waiting for the bus at the bus stop.",
+      "ru": "Я жду автобус на остановке."
+    },
+    "acceptedAnswers": [
+      "przystanek"
+    ],
+    "topic": "travel",
+    "illustrationBrief": "Original scene: A small roadside bus shelter with a bench and people waiting as a bus approaches. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "parking",
+      "lotnisko",
+      "most"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "This names a designated public-transport stop, not the act of stopping.",
+      "ru": "Это название установленной остановки общественного транспорта, а не самого действия остановки."
+    }
+  },
+  {
+    "selectionNumber": 273,
+    "lemma": "podróż",
+    "partOfSpeech": "noun",
+    "sense": "journey",
+    "meaning": {
+      "en": "journey; trip",
+      "ru": "путешествие; поездка"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "feminine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "podróży"
+      },
+      {
+        "label": "nominative plural",
+        "value": "podróże"
+      }
+    ],
+    "example": {
+      "pl": "Nasza podróż trwa trzy godziny.",
+      "en": "Our journey takes three hours.",
+      "ru": "Наша поездка длится три часа."
+    },
+    "acceptedAnswers": [
+      "podróż"
+    ],
+    "topic": "travel",
+    "illustrationBrief": "Original scene: A traveler with a packed suitcase seated by a train window, watching fields pass outside. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "przystanek",
+      "bilet",
+      "walizka"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [
+      "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+    ]
+  },
+  {
+    "selectionNumber": 274,
+    "lemma": "wakacje",
+    "partOfSpeech": "noun",
+    "sense": "summer-holidays",
+    "meaning": {
+      "en": "summer holidays; vacation",
+      "ru": "летние каникулы; отдых во время каникул"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "plural only (non-masculine-personal)"
+      },
+      {
+        "label": "genitive singular",
+        "value": "not applicable: plural-only noun"
+      },
+      {
+        "label": "nominative plural",
+        "value": "wakacje"
+      },
+      {
+        "label": "genitive plural",
+        "value": "wakacji"
+      }
+    ],
+    "example": {
+      "pl": "W wakacje jedziemy nad morze.",
+      "en": "We are going to the seaside for the summer holidays.",
+      "ru": "На летних каникулах мы едем на море."
+    },
+    "acceptedAnswers": [
+      "wakacje"
+    ],
+    "topic": "travel",
+    "illustrationBrief": "Original scene: A family relaxing on a sunny beach with a picnic bag and beach umbrella, away from daily routines. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "lekcja",
+      "egzamin",
+      "praca"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [
+      "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+    ],
+    "usageNote": {
+      "en": "Plural-only noun; genitive plural wakacji. It often means the summer school break or a holiday trip. An employee’s formally granted leave is urlop, so urlop is not treated as an exact equivalent here.",
+      "ru": "Существительное только множественного числа; родительный падеж — wakacji. Часто означает летние школьные каникулы или поездку на отдых. Официально предоставленный работнику отпуск — urlop, поэтому здесь это не точный эквивалент."
+    }
+  },
+  {
+    "selectionNumber": 275,
+    "lemma": "hotel",
+    "partOfSpeech": "noun",
+    "sense": "hotel",
+    "meaning": {
+      "en": "hotel",
+      "ru": "гостиница; отель"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "masculine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "hotelu"
+      },
+      {
+        "label": "nominative plural",
+        "value": "hotele"
+      }
+    ],
+    "example": {
+      "pl": "Nasz hotel jest blisko dworca.",
+      "en": "Our hotel is near the station.",
+      "ru": "Наша гостиница находится недалеко от вокзала."
+    },
+    "acceptedAnswers": [
+      "hotel"
+    ],
+    "topic": "travel",
+    "illustrationBrief": "Original scene: A hotel reception desk with room keys behind it and travelers checking in with suitcases. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "szkoła",
+      "sklep",
+      "szpital"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 276,
+    "lemma": "sklep",
+    "partOfSpeech": "noun",
+    "sense": "shop",
+    "meaning": {
+      "en": "shop; store",
+      "ru": "магазин"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "masculine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "sklepu"
+      },
+      {
+        "label": "nominative plural",
+        "value": "sklepy"
+      }
+    ],
+    "example": {
+      "pl": "Idę do sklepu po chleb.",
+      "en": "I am going to the shop to buy bread.",
+      "ru": "Я иду в магазин за хлебом."
+    },
+    "acceptedAnswers": [
+      "sklep"
+    ],
+    "topic": "travel",
+    "illustrationBrief": "Original scene: A small grocery shop interior with shelves of unlabelled products, a checkout and a customer carrying a basket. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "szkoła",
+      "hotel",
+      "dworzec"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 277,
+    "lemma": "restauracja",
+    "partOfSpeech": "noun",
+    "sense": "restaurant",
+    "meaning": {
+      "en": "restaurant",
+      "ru": "ресторан"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "feminine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "restauracji"
+      },
+      {
+        "label": "nominative plural",
+        "value": "restauracje"
+      }
+    ],
+    "example": {
+      "pl": "Jemy obiad w restauracji.",
+      "en": "We are having lunch at a restaurant.",
+      "ru": "Мы обедаем в ресторане."
+    },
+    "acceptedAnswers": [
+      "restauracja"
+    ],
+    "topic": "travel",
+    "illustrationBrief": "Original scene: A restaurant dining room with set tables and a waiter bringing plated meals to seated guests. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "sklep",
+      "hotel",
+      "szkoła"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 278,
+    "lemma": "kawiarnia",
+    "partOfSpeech": "noun",
+    "sense": "cafe",
+    "meaning": {
+      "en": "café; coffee shop",
+      "ru": "кафе; кофейня"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "feminine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "kawiarni"
+      },
+      {
+        "label": "nominative plural",
+        "value": "kawiarnie"
+      }
+    ],
+    "example": {
+      "pl": "Spotkamy się w kawiarni.",
+      "en": "We will meet at the café.",
+      "ru": "Мы встретимся в кафе."
+    },
+    "acceptedAnswers": [
+      "kawiarnia"
+    ],
+    "topic": "travel",
+    "illustrationBrief": "Original scene: A small café with an espresso machine, a pastry counter and people drinking coffee at little tables. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "biblioteka",
+      "apteka",
+      "piekarnia"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 279,
+    "lemma": "park",
+    "partOfSpeech": "noun",
+    "sense": "public-park",
+    "meaning": {
+      "en": "park",
+      "ru": "парк"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "masculine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "parku"
+      },
+      {
+        "label": "nominative plural",
+        "value": "parki"
+      }
+    ],
+    "example": {
+      "pl": "Spacerujemy po parku.",
+      "en": "We are walking in the park.",
+      "ru": "Мы гуляем по парку."
+    },
+    "acceptedAnswers": [
+      "park"
+    ],
+    "topic": "travel",
+    "illustrationBrief": "Original scene: A public green park with mature trees, flowerbeds, a winding footpath and a bench occupied by two people. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "parking",
+      "lotnisko",
+      "sklep"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "Here this is a green public recreation area. A car park is parking, a different Polish word.",
+      "ru": "Здесь это зелёная общественная зона отдыха. Автомобильная стоянка — parking, другое польское слово."
+    }
+  },
+  {
+    "selectionNumber": 280,
+    "lemma": "most",
+    "partOfSpeech": "noun",
+    "sense": "bridge",
+    "meaning": {
+      "en": "bridge",
+      "ru": "мост"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "masculine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "mostu"
+      },
+      {
+        "label": "nominative plural",
+        "value": "mosty"
+      }
+    ],
+    "example": {
+      "pl": "Przechodzimy przez most.",
+      "en": "We are crossing the bridge.",
+      "ru": "Мы переходим через мост."
+    },
+    "acceptedAnswers": [
+      "most"
+    ],
+    "topic": "travel",
+    "illustrationBrief": "Original scene: A pedestrian bridge spanning a river from one visible bank to the other, with two people crossing. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "tunel",
+      "ulica",
+      "plac"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 281,
+    "lemma": "mapa",
+    "partOfSpeech": "noun",
+    "sense": "map",
+    "meaning": {
+      "en": "map",
+      "ru": "карта"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "feminine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "mapy"
+      },
+      {
+        "label": "nominative plural",
+        "value": "mapy"
+      }
+    ],
+    "example": {
+      "pl": "Szukam hotelu na mapie.",
+      "en": "I am looking for the hotel on the map.",
+      "ru": "Я ищу гостиницу на карте."
+    },
+    "acceptedAnswers": [
+      "mapa"
+    ],
+    "topic": "travel",
+    "illustrationBrief": "Original scene: A folded paper street map showing colored roads, a river and blocks, held open by a traveler; no letters. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "bilet",
+      "książka",
+      "zdjęcie"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 282,
+    "lemma": "plecak",
+    "partOfSpeech": "noun",
+    "sense": "backpack",
+    "meaning": {
+      "en": "backpack; rucksack",
+      "ru": "рюкзак"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "masculine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "plecaka"
+      },
+      {
+        "label": "nominative plural",
+        "value": "plecaki"
+      }
+    ],
+    "example": {
+      "pl": "Mam wodę w plecaku.",
+      "en": "I have water in my backpack.",
+      "ru": "У меня в рюкзаке вода."
+    },
+    "acceptedAnswers": [
+      "plecak"
+    ],
+    "topic": "travel",
+    "illustrationBrief": "Original scene: A sturdy fabric backpack seen from behind and slightly to one side, with two shoulder straps and a zipped pocket. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "walizka",
+      "koszyk",
+      "portfel"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 283,
+    "lemma": "praca",
+    "partOfSpeech": "noun",
+    "sense": "employment",
+    "meaning": {
+      "en": "work; job",
+      "ru": "работа"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "feminine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "pracy"
+      },
+      {
+        "label": "nominative plural",
+        "value": "prace"
+      }
+    ],
+    "example": {
+      "pl": "Szukam pracy blisko domu.",
+      "en": "I am looking for a job near home.",
+      "ru": "Я ищу работу недалеко от дома."
+    },
+    "acceptedAnswers": [
+      "praca"
+    ],
+    "topic": "work-study",
+    "illustrationBrief": "Original scene: An adult working at an office desk with a laptop and a stack of papers, wearing ordinary workplace clothing. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "wakacje",
+      "odpoczynek",
+      "zabawa"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [
+      "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+    ],
+    "usageNote": {
+      "en": "Here praca means employment or a job and is usually singular. The plural prace more often means tasks, works or assignments; it should not be used automatically for multiple jobs.",
+      "ru": "Здесь praca означает работу или занятость и обычно стоит в единственном числе. Множественное prace чаще обозначает работы, труды или задания; его не следует автоматически использовать для нескольких мест работы."
+    }
+  },
+  {
+    "selectionNumber": 284,
+    "lemma": "szkoła",
+    "partOfSpeech": "noun",
+    "sense": "school",
+    "meaning": {
+      "en": "school",
+      "ru": "школа"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "feminine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "szkoły"
+      },
+      {
+        "label": "nominative plural",
+        "value": "szkoły"
+      }
+    ],
+    "example": {
+      "pl": "Moja córka chodzi do szkoły.",
+      "en": "My daughter goes to school.",
+      "ru": "Моя дочь ходит в школу."
+    },
+    "acceptedAnswers": [
+      "szkoła"
+    ],
+    "topic": "work-study",
+    "illustrationBrief": "Original scene: A school entrance at morning arrival with children carrying backpacks and a teacher greeting them. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "hotel",
+      "sklep",
+      "szpital"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 285,
+    "lemma": "lekcja",
+    "partOfSpeech": "noun",
+    "sense": "school-lesson",
+    "meaning": {
+      "en": "lesson; class",
+      "ru": "урок"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "feminine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "lekcji"
+      },
+      {
+        "label": "nominative plural",
+        "value": "lekcje"
+      }
+    ],
+    "example": {
+      "pl": "Lekcja zaczyna się o ósmej.",
+      "en": "The lesson starts at eight.",
+      "ru": "Урок начинается в восемь."
+    },
+    "acceptedAnswers": [
+      "lekcja"
+    ],
+    "topic": "work-study",
+    "illustrationBrief": "Original scene: A teacher guiding pupils through a classroom activity at desks, with blank learning materials and no writing. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "przerwa",
+      "wakacje",
+      "obiad"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [
+      "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+    ]
+  },
+  {
+    "selectionNumber": 286,
+    "lemma": "kurs",
+    "partOfSpeech": "noun",
+    "sense": "course-of-lessons",
+    "meaning": {
+      "en": "course",
+      "ru": "курс обучения"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "masculine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "kursu"
+      },
+      {
+        "label": "nominative plural",
+        "value": "kursy"
+      }
+    ],
+    "example": {
+      "pl": "Zapisałam się na kurs polskiego.",
+      "en": "I have enrolled in a Polish course.",
+      "ru": "Я записалась на курс польского языка."
+    },
+    "acceptedAnswers": [
+      "kurs"
+    ],
+    "topic": "work-study",
+    "illustrationBrief": "Original scene: A small group of adult learners attending a class around a table with textbooks and an instructor. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "egzamin",
+      "przerwa",
+      "praca"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [
+      "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+    ],
+    "usageNote": {
+      "en": "Here this is a sequence of lessons. Kurs also means an exchange rate or a vehicle’s run in other contexts.",
+      "ru": "Здесь это последовательность учебных занятий. В других контекстах kurs также означает валютный курс или рейс транспорта."
+    }
+  },
+  {
+    "selectionNumber": 287,
+    "lemma": "język",
+    "partOfSpeech": "noun",
+    "sense": "language",
+    "meaning": {
+      "en": "language",
+      "ru": "язык"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "masculine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "języka"
+      },
+      {
+        "label": "nominative plural",
+        "value": "języki"
+      }
+    ],
+    "example": {
+      "pl": "Uczę się nowego języka.",
+      "en": "I am learning a new language.",
+      "ru": "Я изучаю новый язык."
+    },
+    "acceptedAnswers": [
+      "język"
+    ],
+    "topic": "work-study",
+    "illustrationBrief": "Original scene: Two adults speaking face to face, with empty speech bubbles in different colors and a small globe nearby. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "książka",
+      "kraj",
+      "głos"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [
+      "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+    ],
+    "usageNote": {
+      "en": "Here język means a language. The same word also means the tongue as a body part.",
+      "ru": "Здесь język — язык как средство общения. То же слово обозначает язык как часть тела."
+    }
+  },
+  {
+    "selectionNumber": 288,
+    "lemma": "słowo",
+    "partOfSpeech": "noun",
+    "sense": "word",
+    "meaning": {
+      "en": "word",
+      "ru": "слово"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "neuter"
+      },
+      {
+        "label": "genitive singular",
+        "value": "słowa"
+      },
+      {
+        "label": "nominative plural",
+        "value": "słowa"
+      }
+    ],
+    "example": {
+      "pl": "Nie rozumiem tego słowa.",
+      "en": "I do not understand this word.",
+      "ru": "Я не понимаю этого слова."
+    },
+    "acceptedAnswers": [
+      "słowo",
+      "wyraz"
+    ],
+    "topic": "work-study",
+    "illustrationBrief": "Original scene: A learner pointing to one short group of abstract non-letter marks separated by spaces on an open page. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "zdanie",
+      "litera",
+      "książka"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [
+      "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+    ],
+    "usageNote": {
+      "en": "Wyraz is also accepted for a word as a unit of language. Other senses of słowo, such as a promise, are separate.",
+      "ru": "Wyraz также принимается для слова как единицы языка. Другие значения słowo, например обещание, рассматриваются отдельно."
+    }
+  },
+  {
+    "selectionNumber": 289,
+    "lemma": "zdanie",
+    "partOfSpeech": "noun",
+    "sense": "sentence",
+    "meaning": {
+      "en": "sentence",
+      "ru": "предложение"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "neuter"
+      },
+      {
+        "label": "genitive singular",
+        "value": "zdania"
+      },
+      {
+        "label": "nominative plural",
+        "value": "zdania"
+      }
+    ],
+    "example": {
+      "pl": "Napisz jedno krótkie zdanie.",
+      "en": "Write one short sentence.",
+      "ru": "Напиши одно короткое предложение."
+    },
+    "acceptedAnswers": [
+      "zdanie"
+    ],
+    "topic": "work-study",
+    "illustrationBrief": "Original scene: A hand following one complete row of grouped abstract non-letter marks on a notebook page, other rows muted. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "słowo",
+      "litera",
+      "rozdział"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [
+      "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+    ],
+    "usageNote": {
+      "en": "Here zdanie is a grammatical sentence. It can also mean an opinion: moim zdaniem, in my opinion.",
+      "ru": "Здесь zdanie — грамматическое предложение. Слово также означает мнение: moim zdaniem — по моему мнению."
+    }
+  },
+  {
+    "selectionNumber": 290,
+    "lemma": "pytanie",
+    "partOfSpeech": "noun",
+    "sense": "question",
+    "meaning": {
+      "en": "question",
+      "ru": "вопрос"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "neuter"
+      },
+      {
+        "label": "genitive singular",
+        "value": "pytania"
+      },
+      {
+        "label": "nominative plural",
+        "value": "pytania"
+      }
+    ],
+    "example": {
+      "pl": "Mam pytanie do nauczyciela.",
+      "en": "I have a question for the teacher.",
+      "ru": "У меня вопрос к учителю."
+    },
+    "acceptedAnswers": [
+      "pytanie"
+    ],
+    "topic": "work-study",
+    "illustrationBrief": "Original scene: A student raising a hand with an inquisitive expression while a teacher pauses to listen. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "odpowiedź",
+      "rozkaz",
+      "obietnica"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [
+      "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+    ]
+  },
+  {
+    "selectionNumber": 291,
+    "lemma": "odpowiedź",
+    "partOfSpeech": "noun",
+    "sense": "answer",
+    "meaning": {
+      "en": "answer; response",
+      "ru": "ответ"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "feminine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "odpowiedzi"
+      },
+      {
+        "label": "nominative plural",
+        "value": "odpowiedzi"
+      }
+    ],
+    "example": {
+      "pl": "Znam odpowiedź na to pytanie.",
+      "en": "I know the answer to this question.",
+      "ru": "Я знаю ответ на этот вопрос."
+    },
+    "acceptedAnswers": [
+      "odpowiedź"
+    ],
+    "topic": "work-study",
+    "illustrationBrief": "Original scene: A teacher responding to a student's raised hand, with the student listening attentively and nodding. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "pytanie",
+      "prośba",
+      "rozkaz"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [
+      "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+    ]
+  },
+  {
+    "selectionNumber": 292,
+    "lemma": "książka",
+    "partOfSpeech": "noun",
+    "sense": "book",
+    "meaning": {
+      "en": "book",
+      "ru": "книга"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "feminine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "książki"
+      },
+      {
+        "label": "nominative plural",
+        "value": "książki"
+      }
+    ],
+    "example": {
+      "pl": "Czytam ciekawą książkę.",
+      "en": "I am reading an interesting book.",
+      "ru": "Я читаю интересную книгу."
+    },
+    "acceptedAnswers": [
+      "książka"
+    ],
+    "topic": "work-study",
+    "illustrationBrief": "Original scene: An open hardcover book with a thick block of pages and a cloth bookmark, pages containing no readable text. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "zeszyt",
+      "gazeta",
+      "telefon"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 293,
+    "lemma": "zeszyt",
+    "partOfSpeech": "noun",
+    "sense": "exercise-book",
+    "meaning": {
+      "en": "school notebook; exercise book",
+      "ru": "тетрадь"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "masculine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "zeszytu"
+      },
+      {
+        "label": "nominative plural",
+        "value": "zeszyty"
+      }
+    ],
+    "example": {
+      "pl": "Piszę w zeszycie.",
+      "en": "I am writing in my notebook.",
+      "ru": "Я пишу в тетради."
+    },
+    "acceptedAnswers": [
+      "zeszyt"
+    ],
+    "topic": "work-study",
+    "illustrationBrief": "Original scene: An open thin school exercise book with ruled blank pages and a simple soft cover beside a pencil. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "książka",
+      "gazeta",
+      "kalendarz"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "Here this is a school exercise book (zeszyt); a notebook primarily for personal notes is notatnik.",
+      "ru": "Здесь школьная тетрадь — zeszyt; записная книжка для личных заметок — notatnik."
+    }
+  },
+  {
+    "selectionNumber": 294,
+    "lemma": "długopis",
+    "partOfSpeech": "noun",
+    "sense": "ballpoint-pen",
+    "meaning": {
+      "en": "ballpoint pen",
+      "ru": "шариковая ручка"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "masculine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "długopisu"
+      },
+      {
+        "label": "nominative plural",
+        "value": "długopisy"
+      }
+    ],
+    "example": {
+      "pl": "Pożyczysz mi długopis?",
+      "en": "Will you lend me a pen?",
+      "ru": "Одолжишь мне ручку?"
+    },
+    "acceptedAnswers": [
+      "długopis"
+    ],
+    "topic": "work-study",
+    "illustrationBrief": "Original scene: A simple ballpoint pen with its metal writing tip extended beside its cap on blank paper. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "ołówek",
+      "pędzel",
+      "gumka"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "Specifically a ballpoint pen. Pióro usually names a fountain pen, and ołówek is a pencil.",
+      "ru": "Именно шариковая ручка. Pióro обычно обозначает перьевую ручку, а ołówek — карандаш."
+    }
+  },
+  {
+    "selectionNumber": 295,
+    "lemma": "papier",
+    "partOfSpeech": "noun",
+    "sense": "paper-material",
+    "meaning": {
+      "en": "paper",
+      "ru": "бумага"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "masculine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "papieru"
+      },
+      {
+        "label": "nominative plural",
+        "value": "papiery"
+      }
+    ],
+    "example": {
+      "pl": "Potrzebuję kartki papieru.",
+      "en": "I need a sheet of paper.",
+      "ru": "Мне нужен лист бумаги."
+    },
+    "acceptedAnswers": [
+      "papier"
+    ],
+    "topic": "work-study",
+    "illustrationBrief": "Original scene: A small stack of clean white paper sheets with the top sheet curling upward, against a dark desk. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "karton",
+      "szkło",
+      "tkanina"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "Normally a mass noun for the material. Papiery can mean types of paper or documents; individual sheets are kartki papieru.",
+      "ru": "Обычно вещественное название материала. Papiery может означать виды бумаги или документы; отдельные листы — kartki papieru."
+    }
+  },
+  {
+    "selectionNumber": 296,
+    "lemma": "biuro",
+    "partOfSpeech": "noun",
+    "sense": "office",
+    "meaning": {
+      "en": "office",
+      "ru": "офис"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "neuter"
+      },
+      {
+        "label": "genitive singular",
+        "value": "biura"
+      },
+      {
+        "label": "nominative plural",
+        "value": "biura"
+      }
+    ],
+    "example": {
+      "pl": "Pracuję w małym biurze.",
+      "en": "I work in a small office.",
+      "ru": "Я работаю в маленьком офисе."
+    },
+    "acceptedAnswers": [
+      "biuro"
+    ],
+    "topic": "work-study",
+    "illustrationBrief": "Original scene: A small office room with two desks, computers, office chairs and a filing cabinet in daylight. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "kuchnia",
+      "klasa",
+      "sypialnia"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": []
+  },
+  {
+    "selectionNumber": 297,
+    "lemma": "firma",
+    "partOfSpeech": "noun",
+    "sense": "company",
+    "meaning": {
+      "en": "company; business",
+      "ru": "компания; фирма"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "feminine"
+      },
+      {
+        "label": "genitive singular",
+        "value": "firmy"
+      },
+      {
+        "label": "nominative plural",
+        "value": "firmy"
+      }
+    ],
+    "example": {
+      "pl": "Ta firma zatrudnia dziesięć osób.",
+      "en": "This company employs ten people.",
+      "ru": "В этой компании работают десять человек."
+    },
+    "acceptedAnswers": [
+      "firma",
+      "przedsiębiorstwo"
+    ],
+    "topic": "work-study",
+    "illustrationBrief": "Original scene: Several coworkers meeting around a table in a shared workplace, with shelves of unbranded products behind them. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "szkoła",
+      "rodzina",
+      "drużyna"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [
+      "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+    ],
+    "usageNote": {
+      "en": "Przedsiębiorstwo is also accepted; it is the more formal term for a business entity.",
+      "ru": "Przedsiębiorstwo также принимается; это более официальный термин для предприятия."
+    }
+  },
+  {
+    "selectionNumber": 298,
+    "lemma": "pracownik",
+    "partOfSpeech": "noun",
+    "sense": "employee",
+    "meaning": {
+      "en": "employee; worker",
+      "ru": "работник; сотрудник"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "masculine personal"
+      },
+      {
+        "label": "genitive singular",
+        "value": "pracownika"
+      },
+      {
+        "label": "nominative plural",
+        "value": "pracownicy"
+      }
+    ],
+    "example": {
+      "pl": "Nowy pracownik zaczyna jutro.",
+      "en": "The new employee starts tomorrow.",
+      "ru": "Новый сотрудник начинает работать завтра."
+    },
+    "acceptedAnswers": [
+      "pracownik"
+    ],
+    "topic": "work-study",
+    "illustrationBrief": "Original scene: An adult man in ordinary work clothes receiving a plain access badge from a colleague at a workplace entrance. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "klient",
+      "uczeń",
+      "turysta"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "The lemma is grammatically masculine; the corresponding feminine noun is pracownica. It refers to an employee or worker, not a customer.",
+      "ru": "Заголовочное слово мужского рода; соответствующее существительное женского рода — pracownica. Это работник или сотрудник, а не клиент."
+    }
+  },
+  {
+    "selectionNumber": 299,
+    "lemma": "nauczyciel",
+    "partOfSpeech": "noun",
+    "sense": "teacher",
+    "meaning": {
+      "en": "teacher",
+      "ru": "учитель"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "masculine personal"
+      },
+      {
+        "label": "genitive singular",
+        "value": "nauczyciela"
+      },
+      {
+        "label": "nominative plural",
+        "value": "nauczyciele"
+      }
+    ],
+    "example": {
+      "pl": "Nauczyciel wyjaśnia nowe słowo.",
+      "en": "The teacher explains a new word.",
+      "ru": "Учитель объясняет новое слово."
+    },
+    "acceptedAnswers": [
+      "nauczyciel"
+    ],
+    "topic": "work-study",
+    "illustrationBrief": "Original scene: An adult male teacher facing a group of pupils in a classroom, holding an open textbook and explaining. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "uczeń",
+      "lekarz",
+      "kierowca"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "The lemma is masculine; the corresponding feminine noun is nauczycielka.",
+      "ru": "Заголовочное слово мужского рода; соответствующее существительное женского рода — nauczycielka."
+    }
+  },
+  {
+    "selectionNumber": 300,
+    "lemma": "student",
+    "partOfSpeech": "noun",
+    "sense": "university-student",
+    "meaning": {
+      "en": "university student; college student",
+      "ru": "студент"
+    },
+    "forms": [
+      {
+        "label": "gender",
+        "value": "masculine personal"
+      },
+      {
+        "label": "genitive singular",
+        "value": "studenta"
+      },
+      {
+        "label": "nominative plural",
+        "value": "studenci"
+      }
+    ],
+    "example": {
+      "pl": "Ten student mieszka w akademiku.",
+      "en": "This student lives in a university residence hall.",
+      "ru": "Этот студент живёт в общежитии."
+    },
+    "acceptedAnswers": [
+      "student"
+    ],
+    "topic": "work-study",
+    "illustrationBrief": "Original scene: A young adult man with books and a backpack walking into a university lecture hall with tiered seating. No mascot, readable text, labels, or logos.",
+    "recognitionDistractors": [
+      "nauczyciel",
+      "pracownik",
+      "turysta"
+    ],
+    "status": "DRAFT",
+    "uncertaintyFlags": [],
+    "usageNote": {
+      "en": "Student normally means a higher-education student, not a school pupil (uczeń). The feminine noun is studentka.",
+      "ru": "Student обычно означает учащегося вуза, а не школьника (uczeń). Существительное женского рода — studentka."
+    }
+  }
+]

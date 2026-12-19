@@ -1,0 +1,2758 @@
+{
+  "schemaVersion": 1,
+  "candidatePath": "content/dictionary/source/authoring/batch-001-100.json",
+  "candidateSHA": "611fc0b87d99099073fb47e71ae77682a6e0de9d45b097bde45505772069407c",
+  "fileSHA256": "611fc0b87d99099073fb47e71ae77682a6e0de9d45b097bde45505772069407c",
+  "UTC": "2026-09-12T17:50:22.920733+00:00",
+  "evaluator": {
+    "id": "codex-native-independent-language-repairs-retest-r2",
+    "agentTask": "language_repairs_retest",
+    "round": "r2",
+    "authoringModified": false,
+    "human": false,
+    "ollamaUsed": false,
+    "subagentsUsed": false,
+    "usageAtDispatch": {
+      "codexUsedPercent": 31,
+      "ollamaUsedPercent": 5.45,
+      "basis": "Parent-reported fresh check; not independently re-read here."
+    }
+  },
+  "scope": {
+    "selectionRange": [
+      1,
+      100
+    ],
+    "records": 100,
+    "retestedChangedRecords": 2,
+    "exactCarryforwardRecords": 98,
+    "comparison": "Exact recursive equality of every parsed JSON field to immutable r1 candidate snapshot, whose original-byte SHA256 was verified. Per-record hashes use sorted-key compact UTF-8 JSON. No record carried by repair status alone.",
+    "language": "All lexical fields and notes of both changed records retested; the other98 carried only after exact equality and prior PASS verification. Prior observations and uncertainty flags preserved. Synonym coverage is not claimed exhaustive.",
+    "limits": [
+      "written illustration brief semantics only; no image inspection",
+      "no audio or pronunciation review",
+      "no runtime scoring/mastery certification",
+      "no human acceptance"
+    ]
+  },
+  "originalSnapshotHashes": {
+    "r1CandidateSHA256": "6191dab21df88fd501972da83900046b1f7bfac9d5a3ad3f0791a8f018b9d5db",
+    "verifiedSnapshotFileSHA256": "6191dab21df88fd501972da83900046b1f7bfac9d5a3ad3f0791a8f018b9d5db",
+    "r1ReviewFileSHA256": "d5af087e7df53fa60e7ab83f472538937fce350094da956e02eea68a69fff920",
+    "repairManifestFileSHA256": "107bd322d5df00d0ab60901bd33d7bf8f74bd3d2153679193d6a57951eef3caa"
+  },
+  "originalSnapshotPath": "content/dictionary/evidence/candidate-snapshots/6191dab21df88fd501972da83900046b1f7bfac9d5a3ad3f0791a8f018b9d5db.json",
+  "priorReviewPath": "content/dictionary/evidence/language-batch-001-100-r1.json",
+  "sharedAnswerEvidencePolicy": {
+    "verifiedForAll100": true,
+    "cataloguePath": "content/dictionary/source/catalogue-500.editorial.json",
+    "catalogueSHAAtInspection": "2c0eecfccb9d0c71229a7ff71845446956457865b26abac58e3730c781762ef1",
+    "canonicalMatchesCandidateLemma": true,
+    "acceptedMatchesCandidateAnswers": true,
+    "equivalentIsLinguisticallyCorrect": true,
+    "equivalentDemonstratesTargetRecall": false,
+    "storeActualAnswer": true,
+    "runtimeEnforcementVerified": false
+  },
+  "calibration": [
+    {
+      "prompt": "dictionary infinitive: to go on foot",
+      "target": "iść",
+      "answer": "idę",
+      "languageVerdict": "FAIL",
+      "repair": "Use iść; idę is a first-person singular present form."
+    },
+    {
+      "prompt": "today / сегодня",
+      "target": "dzisiaj",
+      "answer": "dziś",
+      "languageVerdict": "PASS",
+      "targetRecallProven": false,
+      "reason": "A valid equivalent does not prove recall of the particular target lemma."
+    }
+  ],
+  "entries": [
+    {
+      "selectionNumber": 1,
+      "lemma": "ja",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Speaker pronoun, mnie/mną and book accusative correct.",
+      "answerEvidence": {
+        "targetLemma": "ja",
+        "acceptedTargetForms": [
+          "ja"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "9ec24d1a0c15da336227391bf4064358d939f5c17f3d6e4ec463745a9f46c42d",
+      "originalRecordSHA256": "9ec24d1a0c15da336227391bf4064358d939f5c17f3d6e4ec463745a9f46c42d",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 2,
+      "lemma": "ty",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Informal singular addressee, ciebie/cię/tobą and przy oknie correct.",
+      "answerEvidence": {
+        "targetLemma": "ty",
+        "acceptedTargetForms": [
+          "ty"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "7e407be05479cb3cb9ee76b53feabc1bf4e8d217de597445bbb1d032fa742fe3",
+      "originalRecordSHA256": "7e407be05479cb3cb9ee76b53feabc1bf4e8d217de597445bbb1d032fa742fe3",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 3,
+      "lemma": "on",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Gender/number paradigm and on-only target correctly distinguished.",
+      "answerEvidence": {
+        "targetLemma": "on",
+        "acceptedTargetForms": [
+          "on"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "ecfb85c838c4aabfe26fde80b35650de9bd956857a9d52c90e755f5b4657de0b",
+      "originalRecordSHA256": "ecfb85c838c4aabfe26fde80b35650de9bd956857a9d52c90e755f5b4657de0b",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 4,
+      "lemma": "my",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "First-person plural nas/nami and plural verb correct.",
+      "answerEvidence": {
+        "targetLemma": "my",
+        "acceptedTargetForms": [
+          "my"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "9a522ebe3268dbbf1961fd77082fca866aaec1fdf209d37d29df1803df1f9c31",
+      "originalRecordSHA256": "9a522ebe3268dbbf1961fd77082fca866aaec1fdf209d37d29df1803df1f9c31",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 5,
+      "lemma": "wy",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Plural informal addressees, was/wami and macie correct.",
+      "answerEvidence": {
+        "targetLemma": "wy",
+        "acceptedTargetForms": [
+          "wy"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "4b31eedc15361f62b25f049074eb42d58a6aa33603c64c195501b8f967f0df42",
+      "originalRecordSHA256": "4b31eedc15361f62b25f049074eb42d58a6aa33603c64c195501b8f967f0df42",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 6,
+      "lemma": "kto",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Personal interrogative, masculine agreement and kogo/komu/kim correct.",
+      "answerEvidence": {
+        "targetLemma": "kto",
+        "acceptedTargetForms": [
+          "kto"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "a9e32b6a613d150f265d3f3f7b0f8d3ba429143c5541a3c6313477f6e50487f6",
+      "originalRecordSHA256": "a9e32b6a613d150f265d3f3f7b0f8d3ba429143c5541a3c6313477f6e50487f6",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 7,
+      "lemma": "co",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Thing interrogative, neuter agreement and czego/czemu/czym correct.",
+      "answerEvidence": {
+        "targetLemma": "co",
+        "acceptedTargetForms": [
+          "co"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "dfef7b9b4f111c2450948d3c6b01647bda39262c273e5273b3d892bcda61c05f",
+      "originalRecordSHA256": "dfef7b9b4f111c2450948d3c6b01647bda39262c273e5273b3d892bcda61c05f",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 8,
+      "lemma": "ktoś",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Indefinite personal pronoun and waiting example correct.",
+      "answerEvidence": {
+        "targetLemma": "ktoś",
+        "acceptedTargetForms": [
+          "ktoś"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "6c0b0175f83d3a8a9cd4f1d95919699bce509623f7d1ff48a6e9133a446db38a",
+      "originalRecordSHA256": "6c0b0175f83d3a8a9cd4f1d95919699bce509623f7d1ff48a6e9133a446db38a",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 9,
+      "lemma": "coś",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Indefinite thing pronoun and pod stołem correct.",
+      "answerEvidence": {
+        "targetLemma": "coś",
+        "acceptedTargetForms": [
+          "coś"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "2f20bef53fa5f0c9e43ef9c34b06e9d48cf4fdf8f4a003cd795424b47e2bac5e",
+      "originalRecordSHA256": "2f20bef53fa5f0c9e43ef9c34b06e9d48cf4fdf8f4a003cd795424b47e2bac5e",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 10,
+      "lemma": "nikt",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Negative personal pronoun and required nikt nie negation correct.",
+      "answerEvidence": {
+        "targetLemma": "nikt",
+        "acceptedTargetForms": [
+          "nikt"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "f9f4f82a75785b1b57221ba9301d2206a3a5fd681f2c588fca22d94763b323e8",
+      "originalRecordSHA256": "f9f4f82a75785b1b57221ba9301d2206a3a5fd681f2c588fca22d94763b323e8",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 11,
+      "lemma": "nic",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Negative thing pronoun and nic nie ma correct; listed genitive niczego valid.",
+      "answerEvidence": {
+        "targetLemma": "nic",
+        "acceptedTargetForms": [
+          "nic"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "a4ddbbeb412a819ac77d9fcf48cf19a733e49b8b61c83e28a77c563b7dc1bb46",
+      "originalRecordSHA256": "a4ddbbeb412a819ac77d9fcf48cf19a733e49b8b61c83e28a77c563b7dc1bb46",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 12,
+      "lemma": "każdy",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Distributive singular and restricted plural usage correctly qualified.",
+      "answerEvidence": {
+        "targetLemma": "każdy",
+        "acceptedTargetForms": [
+          "każdy"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "6ef18557b3df42e68440c932c18080f6d1031f7a31da95d4da466952173fa6c3",
+      "originalRecordSHA256": "6ef18557b3df42e68440c932c18080f6d1031f7a31da95d4da466952173fa6c3",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 13,
+      "lemma": "ten",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Proximal demonstrative gender paradigm and target ten correct.",
+      "answerEvidence": {
+        "targetLemma": "ten",
+        "acceptedTargetForms": [
+          "ten"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "f09774e64188f121ab42a52b6e22ded524f5b4993dc5f613a0af394c3361ebd2",
+      "originalRecordSHA256": "f09774e64188f121ab42a52b6e22ded524f5b4993dc5f613a0af394c3361ebd2",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 14,
+      "lemma": "tamten",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Distal demonstrative gender paradigm and roof example correct.",
+      "answerEvidence": {
+        "targetLemma": "tamten",
+        "acceptedTargetForms": [
+          "tamten"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "c43d24d8b295f9fab5d94e104f8242f9b08da3618eb1d684ebeafaee956627bf",
+      "originalRecordSHA256": "c43d24d8b295f9fab5d94e104f8242f9b08da3618eb1d684ebeafaee956627bf",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 15,
+      "lemma": "taki",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Taki paradigm and taki sam construction fit kind/similarity sense.",
+      "answerEvidence": {
+        "targetLemma": "taki",
+        "acceptedTargetForms": [
+          "taki"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "b6243f73da3e0151ff1954bae60ba49cd21d2fbb5a9526f86d76369c9743a15d",
+      "originalRecordSHA256": "b6243f73da3e0151ff1954bae60ba49cd21d2fbb5a9526f86d76369c9743a15d",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 16,
+      "lemma": "mój",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Possessive mój paradigm and nominative rower agreement correct.",
+      "answerEvidence": {
+        "targetLemma": "mój",
+        "acceptedTargetForms": [
+          "mój"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "4ad84dccc4cd7d4425bd4148f53a9131846e9f3d04202f8afa8b91130c8721e1",
+      "originalRecordSHA256": "4ad84dccc4cd7d4425bd4148f53a9131846e9f3d04202f8afa8b91130c8721e1",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 17,
+      "lemma": "twój",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Possessive twój paradigm and telephone example correct.",
+      "answerEvidence": {
+        "targetLemma": "twój",
+        "acceptedTargetForms": [
+          "twój"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "17cc922769cda107deb9b3c9ee1b9d55f8f123f5005f5c5142fb54016818c708",
+      "originalRecordSHA256": "17cc922769cda107deb9b3c9ee1b9d55f8f123f5005f5c5142fb54016818c708",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 18,
+      "lemma": "nasz",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Possessive nasz paradigm; Russian dog noun legitimately changes gender.",
+      "answerEvidence": {
+        "targetLemma": "nasz",
+        "acceptedTargetForms": [
+          "nasz"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "c38f000e33fe98539aac84721d401dde793ff7b5910f81e3e2c34578916d8110",
+      "originalRecordSHA256": "c38f000e33fe98539aac84721d401dde793ff7b5910f81e3e2c34578916d8110",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 19,
+      "lemma": "wasz",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Plural-addressee possessive wasz paradigm correct.",
+      "answerEvidence": {
+        "targetLemma": "wasz",
+        "acceptedTargetForms": [
+          "wasz"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "0e9d5ddbc3bf17ad25289664e54bb63f2c7da6dbc3c623c09b0311fd64ff333f",
+      "originalRecordSHA256": "0e9d5ddbc3bf17ad25289664e54bb63f2c7da6dbc3c623c09b0311fd64ff333f",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 20,
+      "lemma": "swój",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Reflexive possessive ties umbrella to subject Anna; jej contrast valid.",
+      "answerEvidence": {
+        "targetLemma": "swój",
+        "acceptedTargetForms": [
+          "swój"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "f4e603e2e6c2e89a471d828add313708b920b8b1bdad02d156228f5fb682dfef",
+      "originalRecordSHA256": "f4e603e2e6c2e89a471d828add313708b920b8b1bdad02d156228f5fb682dfef",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 21,
+      "lemma": "w",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Location w uses locative torbie; we is same-preposition contextual variant.",
+      "answerEvidence": {
+        "targetLemma": "w",
+        "acceptedTargetForms": [
+          "w"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false,
+        "contextualSameLemmaVariantNotInAcceptedAnswers": "we",
+        "variantAssessment": "Valid contextual allomorph already taught in forms; canonical dictionary target is correct. Treat variant acceptance separately from accepting an inflected verb or a different lemma; do not freely substitute into the example."
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "7ea7705ab30485eb2cb1c71286952e2764b8c79d6ea6669ca0e2ca55a26ee5f9",
+      "originalRecordSHA256": "7ea7705ab30485eb2cb1c71286952e2764b8c79d6ea6669ca0e2ca55a26ee5f9",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 22,
+      "lemma": "na",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Surface-location na uses locative stole.",
+      "answerEvidence": {
+        "targetLemma": "na",
+        "acceptedTargetForms": [
+          "na"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "d285cf390deedb27d6db42c4f44fda3ba228e58b1596cd71f4a1c35ff9f9acf8",
+      "originalRecordSHA256": "d285cf390deedb27d6db42c4f44fda3ba228e58b1596cd71f4a1c35ff9f9acf8",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 23,
+      "lemma": "z",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Companion z takes instrumental siostrą; source z plus genitive distinguished.",
+      "answerEvidence": {
+        "targetLemma": "z",
+        "acceptedTargetForms": [
+          "z"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false,
+        "contextualSameLemmaVariantNotInAcceptedAnswers": "ze",
+        "variantAssessment": "Valid contextual allomorph already taught in forms; canonical dictionary target is correct. Treat variant acceptance separately from accepting an inflected verb or a different lemma; do not freely substitute into the example."
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "b47becb556b70edf467eb0380ae7c341a9114822f83051c94877a6978ac1f1d5",
+      "originalRecordSHA256": "b47becb556b70edf467eb0380ae7c341a9114822f83051c94877a6978ac1f1d5",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 24,
+      "lemma": "do",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Destination do takes genitive sklepu; w sklepie location contrast correct.",
+      "answerEvidence": {
+        "targetLemma": "do",
+        "acceptedTargetForms": [
+          "do"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "e56e976fe6cc32aa88255889f447914c417f899b210720f5b78b2cd283355c0b",
+      "originalRecordSHA256": "e56e976fe6cc32aa88255889f447914c417f899b210720f5b78b2cd283355c0b",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 25,
+      "lemma": "od",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Person-source od takes genitive brata.",
+      "answerEvidence": {
+        "targetLemma": "od",
+        "acceptedTargetForms": [
+          "od"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false,
+        "contextualSameLemmaVariantNotInAcceptedAnswers": "ode",
+        "variantAssessment": "Valid contextual allomorph already taught in forms; canonical dictionary target is correct. Treat variant acceptance separately from accepting an inflected verb or a different lemma; do not freely substitute into the example."
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "7e026878c478fef468c636ba311924749aa8e9c40a46994dc2aab481b46387e1",
+      "originalRecordSHA256": "7e026878c478fef468c636ba311924749aa8e9c40a46994dc2aab481b46387e1",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 26,
+      "lemma": "dla",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Recipient dla takes genitive mamy.",
+      "answerEvidence": {
+        "targetLemma": "dla",
+        "acceptedTargetForms": [
+          "dla"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "b08caa4727b45c463232ff2cec8b21efcf3a4ba803712ff5d83b8bca4055c197",
+      "originalRecordSHA256": "b08caa4727b45c463232ff2cec8b21efcf3a4ba803712ff5d83b8bca4055c197",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 27,
+      "lemma": "o",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Topic o takes locative podróży; other case senses qualified.",
+      "answerEvidence": {
+        "targetLemma": "o",
+        "acceptedTargetForms": [
+          "o"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "75ef9d4abcf846b73990f595dade15a6974a6b0f7a79bfae923e61f4769d83bc",
+      "originalRecordSHA256": "75ef9d4abcf846b73990f595dade15a6974a6b0f7a79bfae923e61f4769d83bc",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 28,
+      "lemma": "po",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Temporal after-event po takes locative obiedzie.",
+      "answerEvidence": {
+        "targetLemma": "po",
+        "acceptedTargetForms": [
+          "po"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "efc18cf3496c97cbbf0c5f2e2dea812738a5ef20c093847897304d0ec274a53d",
+      "originalRecordSHA256": "efc18cf3496c97cbbf0c5f2e2dea812738a5ef20c093847897304d0ec274a53d",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 29,
+      "lemma": "pod",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Static under pod takes instrumental stołem; directional case distinction correct.",
+      "answerEvidence": {
+        "targetLemma": "pod",
+        "acceptedTargetForms": [
+          "pod"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false,
+        "contextualSameLemmaVariantNotInAcceptedAnswers": "pode",
+        "variantAssessment": "Valid contextual allomorph already taught in forms; canonical dictionary target is correct. Treat variant acceptance separately from accepting an inflected verb or a different lemma; do not freely substitute into the example."
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "0a697672a2c916b7b0f62ed0e2013350a9dd2506a68ba135c45a3bf974ba0586",
+      "originalRecordSHA256": "0a697672a2c916b7b0f62ed0e2013350a9dd2506a68ba135c45a3bf974ba0586",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 30,
+      "lemma": "nad",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Static above nad takes instrumental stołem.",
+      "answerEvidence": {
+        "targetLemma": "nad",
+        "acceptedTargetForms": [
+          "nad"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false,
+        "contextualSameLemmaVariantNotInAcceptedAnswers": "nade",
+        "variantAssessment": "Valid contextual allomorph already taught in forms; canonical dictionary target is correct. Treat variant acceptance separately from accepting an inflected verb or a different lemma; do not freely substitute into the example."
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "ea86bb590cf58e5f6b56ed563315b4cda312ef3c0a51146cdc415f706493f71b",
+      "originalRecordSHA256": "ea86bb590cf58e5f6b56ed563315b4cda312ef3c0a51146cdc415f706493f71b",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 31,
+      "lemma": "przed",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Static front-of przed takes instrumental domem.",
+      "answerEvidence": {
+        "targetLemma": "przed",
+        "acceptedTargetForms": [
+          "przed"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false,
+        "contextualSameLemmaVariantNotInAcceptedAnswers": "przede",
+        "variantAssessment": "Valid contextual allomorph already taught in forms; canonical dictionary target is correct. Treat variant acceptance separately from accepting an inflected verb or a different lemma; do not freely substitute into the example."
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "8307f6b42ff1da86a5e48d8a679b2f72dc419a593f9bec2ff34ca73c24987c9e",
+      "originalRecordSHA256": "8307f6b42ff1da86a5e48d8a679b2f72dc419a593f9bec2ff34ca73c24987c9e",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 32,
+      "lemma": "za",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Static behind za takes instrumental domem, correctly sense-limited.",
+      "answerEvidence": {
+        "targetLemma": "za",
+        "acceptedTargetForms": [
+          "za"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "6c5c02b4fe922651b5c606511b367799479644c8395033b6c90e816ca186670c",
+      "originalRecordSHA256": "6c5c02b4fe922651b5c606511b367799479644c8395033b6c90e816ca186670c",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 33,
+      "lemma": "między",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Między oknem a drzwiami uses instrumental and appropriate coordination.",
+      "answerEvidence": {
+        "targetLemma": "między",
+        "acceptedTargetForms": [
+          "między"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "a96e3524574515fdabc67bdc5f62be0d38e0157ddafef21b9739e4bdf0fe8888",
+      "originalRecordSHA256": "a96e3524574515fdabc67bdc5f62be0d38e0157ddafef21b9739e4bdf0fe8888",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 34,
+      "lemma": "przez",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Through-space przez takes accusative tunel; poprzez is a meaning equivalent.",
+      "answerEvidence": {
+        "targetLemma": "przez",
+        "acceptedTargetForms": [
+          "przez"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [
+          "poprzez"
+        ],
+        "targetRecallProvenByDifferentLemma": false,
+        "contextualSameLemmaVariantNotInAcceptedAnswers": "przeze",
+        "variantAssessment": "Valid contextual allomorph already taught in forms; canonical dictionary target is correct. Treat variant acceptance separately from accepting an inflected verb or a different lemma; do not freely substitute into the example."
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "682707049d823627efe6ae695ba54685f74cdaa9c077a049420bd5f45cf0ef5c",
+      "originalRecordSHA256": "682707049d823627efe6ae695ba54685f74cdaa9c077a049420bd5f45cf0ef5c",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 35,
+      "lemma": "bez",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Bez cukru uses genitive; example piję correctly first-person.",
+      "answerEvidence": {
+        "targetLemma": "bez",
+        "acceptedTargetForms": [
+          "bez"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false,
+        "contextualSameLemmaVariantNotInAcceptedAnswers": "beze",
+        "variantAssessment": "Valid contextual allomorph already taught in forms; canonical dictionary target is correct. Treat variant acceptance separately from accepting an inflected verb or a different lemma; do not freely substitute into the example."
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "97e373e82423481ed6d0650b94e108d440feeb95f609930114b93898fb85d3e4",
+      "originalRecordSHA256": "97e373e82423481ed6d0650b94e108d440feeb95f609930114b93898fb85d3e4",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 36,
+      "lemma": "przy",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Przy oknie uses locative; obok/koło are different-lemma spatial equivalents requiring genitive.",
+      "answerEvidence": {
+        "targetLemma": "przy",
+        "acceptedTargetForms": [
+          "przy"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [
+          "obok",
+          "koło"
+        ],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "6f86788881f5fbed2d00432bae078b0d2f34cbe186f1d95b93e6b5aa66f8effe",
+      "originalRecordSHA256": "6f86788881f5fbed2d00432bae078b0d2f34cbe186f1d95b93e6b5aa66f8effe",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 37,
+      "lemma": "u",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "U siostry uses genitive and home-of sense.",
+      "answerEvidence": {
+        "targetLemma": "u",
+        "acceptedTargetForms": [
+          "u"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "41be50a90db9e1d9fccf8c7bae9ea890bce168720c3b8e31056d8a2f92068548",
+      "originalRecordSHA256": "41be50a90db9e1d9fccf8c7bae9ea890bce168720c3b8e31056d8a2f92068548",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 38,
+      "lemma": "obok",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Obok piekarni uses genitive; przy changes government, koło is broader proximity.",
+      "answerEvidence": {
+        "targetLemma": "obok",
+        "acceptedTargetForms": [
+          "obok"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [
+          "przy",
+          "koło"
+        ],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "f76cf4d0bed4dc0382e37857e027e69769b5e424c35ad7b1070d3c900959f033",
+      "originalRecordSHA256": "f76cf4d0bed4dc0382e37857e027e69769b5e424c35ad7b1070d3c900959f033",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 39,
+      "lemma": "i",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "I coordinates nouns; oraz is a valid alternative connective.",
+      "answerEvidence": {
+        "targetLemma": "i",
+        "acceptedTargetForms": [
+          "i"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [
+          "oraz"
+        ],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "70003dd3d465f0de24f7d2a855ca89eaed5dc5a1d1ef33d7cb50b03d15591cad",
+      "originalRecordSHA256": "70003dd3d465f0de24f7d2a855ca89eaed5dc5a1d1ef33d7cb50b03d15591cad",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 40,
+      "lemma": "a",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Contrastive a and natomiast fit the tea/coffee example.",
+      "answerEvidence": {
+        "targetLemma": "a",
+        "acceptedTargetForms": [
+          "a"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [
+          "natomiast"
+        ],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "f13303a6a76955024e048a43a239260e2a43e13782e3216389e911862374a0c9",
+      "originalRecordSHA256": "f13303a6a76955024e048a43a239260e2a43e13782e3216389e911862374a0c9",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 41,
+      "lemma": "ale",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Contrastive ale, lecz, jednak fit the cold/sun example.",
+      "answerEvidence": {
+        "targetLemma": "ale",
+        "acceptedTargetForms": [
+          "ale"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [
+          "lecz",
+          "jednak"
+        ],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "20779327bc83747ba4933c381cbc3a1088a0a760b8b566bbafc3bb1b5db2cd11",
+      "originalRecordSHA256": "20779327bc83747ba4933c381cbc3a1088a0a760b8b566bbafc3bb1b5db2cd11",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 42,
+      "lemma": "lub",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Everyday alternatives lub/albo/bądź overlap; no false strict logical distinction.",
+      "answerEvidence": {
+        "targetLemma": "lub",
+        "acceptedTargetForms": [
+          "lub"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [
+          "albo",
+          "bądź"
+        ],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "75ed7153a7da2ed39ba6e8c33c28736a24c7d0c84815aa18eaff366e6ceea5b2",
+      "originalRecordSHA256": "75ed7153a7da2ed39ba6e8c33c28736a24c7d0c84815aa18eaff366e6ceea5b2",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 43,
+      "lemma": "albo",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Albo today/tomorrow alternatives and lub/bądź overlap correctly qualified.",
+      "answerEvidence": {
+        "targetLemma": "albo",
+        "acceptedTargetForms": [
+          "albo"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [
+          "lub",
+          "bądź"
+        ],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "85874c2e6ca5a1631902904e05819dc04ced6e0b29218da01f01d5a88d5fa116",
+      "originalRecordSHA256": "85874c2e6ca5a1631902904e05819dc04ced6e0b29218da01f01d5a88d5fa116",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 44,
+      "lemma": "bo",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Reason bo with ponieważ/gdyż equivalents; result więc is correctly a distractor.",
+      "answerEvidence": {
+        "targetLemma": "bo",
+        "acceptedTargetForms": [
+          "bo"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [
+          "ponieważ",
+          "gdyż"
+        ],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "a8b7b1727ecc46e5274766d38fa466df04ce0f3205029f2b385abac3618ceeb9",
+      "originalRecordSHA256": "a8b7b1727ecc46e5274766d38fa466df04ce0f3205029f2b385abac3618ceeb9",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 45,
+      "lemma": "ponieważ",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Reason ponieważ and missed-bus example correct.",
+      "answerEvidence": {
+        "targetLemma": "ponieważ",
+        "acceptedTargetForms": [
+          "ponieważ"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [
+          "bo",
+          "gdyż"
+        ],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "578e0e4db873b4f272b478fa9d29337d994933b03bcd1b1d6e62a8b3dce69ba6",
+      "originalRecordSHA256": "578e0e4db873b4f272b478fa9d29337d994933b03bcd1b1d6e62a8b3dce69ba6",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 46,
+      "lemma": "więc",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Result więc and zatem/dlatego/toteż equivalents fit rain/umbrella example.",
+      "answerEvidence": {
+        "targetLemma": "więc",
+        "acceptedTargetForms": [
+          "więc"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [
+          "zatem",
+          "dlatego",
+          "toteż"
+        ],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "76b6516ae5ebf71fc3f31e98e12563c702df0bfeb49ab8a8d7cbee2edd353f9e",
+      "originalRecordSHA256": "76b6516ae5ebf71fc3f31e98e12563c702df0bfeb49ab8a8d7cbee2edd353f9e",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 47,
+      "lemma": "jeśli",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Conditional jeśli/jeżeli with future Polish and present English condition correct.",
+      "answerEvidence": {
+        "targetLemma": "jeśli",
+        "acceptedTargetForms": [
+          "jeśli"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [
+          "jeżeli"
+        ],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "b49cc304fe4e47e87d3c8a05c1402ee0e13beefb95f00a0e407bdc0b6c3840d1",
+      "originalRecordSHA256": "b49cc304fe4e47e87d3c8a05c1402ee0e13beefb95f00a0e407bdc0b6c3840d1",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 48,
+      "lemma": "kiedy",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Time-clause kiedy/gdy and returning-home example correct.",
+      "answerEvidence": {
+        "targetLemma": "kiedy",
+        "acceptedTargetForms": [
+          "kiedy"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [
+          "gdy"
+        ],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "402589557dfc92c295e68e136a8fa5f175741fe5dfd984c8620cdcf04f921d1b",
+      "originalRecordSHA256": "402589557dfc92c295e68e136a8fa5f175741fe5dfd984c8620cdcf04f921d1b",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 49,
+      "lemma": "żeby",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Purpose żeby/aby/by/ażeby and negative infinitive obudzić correct.",
+      "answerEvidence": {
+        "targetLemma": "żeby",
+        "acceptedTargetForms": [
+          "żeby"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [
+          "aby",
+          "by",
+          "ażeby"
+        ],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "fa8981bb8c57857f134bec06aa75c41c0a7b82ad569107c5fbd53583e0cdf344",
+      "originalRecordSHA256": "fa8981bb8c57857f134bec06aa75c41c0a7b82ad569107c5fbd53583e0cdf344",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 50,
+      "lemma": "że",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Statement-clause że/iż; Wiem, że masz czas translations correct.",
+      "answerEvidence": {
+        "targetLemma": "że",
+        "acceptedTargetForms": [
+          "że"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [
+          "iż"
+        ],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "16e296be7c7fcd66a7ea4ddb3f40e6facb07b8885e3031c8bed3f4ef2ea2db1a",
+      "originalRecordSHA256": "16e296be7c7fcd66a7ea4ddb3f40e6facb07b8885e3031c8bed3f4ef2ea2db1a",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 51,
+      "lemma": "czy",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Indirect yes/no czy correctly distinguished from statement że.",
+      "answerEvidence": {
+        "targetLemma": "czy",
+        "acceptedTargetForms": [
+          "czy"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "a78e397a9467067370a1e785c14d15a20ff13d3bd907118cececc6e489f8d0ee",
+      "originalRecordSHA256": "a78e397a9467067370a1e785c14d15a20ff13d3bd907118cececc6e489f8d0ee",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 52,
+      "lemma": "choć",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Concession choć/chociaż/mimo że and cold-weather example correct.",
+      "answerEvidence": {
+        "targetLemma": "choć",
+        "acceptedTargetForms": [
+          "choć"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [
+          "chociaż",
+          "mimo że"
+        ],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "e7f91e38dbce0939ce74dbda124d636c3fde3a3845e66cd22727f2d6aee7e7b4",
+      "originalRecordSHA256": "e7f91e38dbce0939ce74dbda124d636c3fde3a3845e66cd22727f2d6aee7e7b4",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 53,
+      "lemma": "nie",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Negation nie correctly changes coffee object to genitive kawy.",
+      "answerEvidence": {
+        "targetLemma": "nie",
+        "acceptedTargetForms": [
+          "nie"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "401a4020bd258ba4cde18283050922b1ef0150de0b2e5c7155c3281e6cb8b2d2",
+      "originalRecordSHA256": "401a4020bd258ba4cde18283050922b1ef0150de0b2e5c7155c3281e6cb8b2d2",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 54,
+      "lemma": "tak",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Affirmative tak and ticket example correct.",
+      "answerEvidence": {
+        "targetLemma": "tak",
+        "acceptedTargetForms": [
+          "tak"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "f2f61799400d96b387b875fc703c4c7e104317d44ac50d1766ae659a7fa9350d",
+      "originalRecordSHA256": "f2f61799400d96b387b875fc703c4c7e104317d44ac50d1766ae659a7fa9350d",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 55,
+      "lemma": "też",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Additive też/także/również and soup example correct.",
+      "answerEvidence": {
+        "targetLemma": "też",
+        "acceptedTargetForms": [
+          "też"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [
+          "także",
+          "również"
+        ],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "f0b8d483c25f4ac356bc5d6c5776650096058d9119c1b253d2b180aa6d700fce",
+      "originalRecordSHA256": "f0b8d483c25f4ac356bc5d6c5776650096058d9119c1b253d2b180aa6d700fce",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 56,
+      "lemma": "tylko",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Exclusive tylko/jedynie/wyłącznie and one-key example correct.",
+      "answerEvidence": {
+        "targetLemma": "tylko",
+        "acceptedTargetForms": [
+          "tylko"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [
+          "jedynie",
+          "wyłącznie"
+        ],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "f0a45c1a8929da395301c561185aa13e8dfca9c43f9aa89472addb2201b5658f",
+      "originalRecordSHA256": "f0a45c1a8929da395301c561185aa13e8dfca9c43f9aa89472addb2201b5658f",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 57,
+      "lemma": "nawet",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Unexpected inclusion nawet and brother liking soup correct.",
+      "answerEvidence": {
+        "targetLemma": "nawet",
+        "acceptedTargetForms": [
+          "nawet"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "fd41df5400ebf045b5de373de5fd191d5aeda4037e5316a34ba66f8ab8d177ce",
+      "originalRecordSHA256": "fd41df5400ebf045b5de373de5fd191d5aeda4037e5316a34ba66f8ab8d177ce",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 58,
+      "lemma": "już",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Already już and ready-lunch example correct; distractors differ.",
+      "answerEvidence": {
+        "targetLemma": "już",
+        "acceptedTargetForms": [
+          "już"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "a91308f7845bc6457dbebb35fce93c9462fd764fa5d3bb6e5d71c9762675265b",
+      "originalRecordSHA256": "a91308f7845bc6457dbebb35fce93c9462fd764fa5d3bb6e5d71c9762675265b",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 59,
+      "lemma": "jeszcze",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Continuing jeszcze/nadal/wciąż distinguished from other jeszcze senses.",
+      "answerEvidence": {
+        "targetLemma": "jeszcze",
+        "acceptedTargetForms": [
+          "jeszcze"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [
+          "nadal",
+          "wciąż"
+        ],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "e83326d38fb9c65b9d33356da1a9079e4c695c29cd110953b14af6b178c24f08",
+      "originalRecordSHA256": "e83326d38fb9c65b9d33356da1a9079e4c695c29cd110953b14af6b178c24f08",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 60,
+      "lemma": "właśnie",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Current-moment właśnie and akurat fit lunch example; particle analysis defensible.",
+      "answerEvidence": {
+        "targetLemma": "właśnie",
+        "acceptedTargetForms": [
+          "właśnie"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [
+          "akurat"
+        ],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "02fb8732017d6230846aed3fdba1fbac7ef3799a695e9f5fc3ca562d8acd9d0c",
+      "originalRecordSHA256": "02fb8732017d6230846aed3fdba1fbac7ef3799a695e9f5fc3ca562d8acd9d0c",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 61,
+      "lemma": "chyba",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Tentative chyba/prawdopodobnie/przypuszczalnie and masculine zostawiłem correct.",
+      "answerEvidence": {
+        "targetLemma": "chyba",
+        "acceptedTargetForms": [
+          "chyba"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [
+          "prawdopodobnie",
+          "przypuszczalnie"
+        ],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "8272aa2217737b78194140c18d080271b17538af2d42f4c9ab13ddaa3c5a5a3a",
+      "originalRecordSHA256": "8272aa2217737b78194140c18d080271b17538af2d42f4c9ab13ddaa3c5a5a3a",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 62,
+      "lemma": "może",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Possibility może/być może/możliwe, że; last variant is a clause frame.",
+      "answerEvidence": {
+        "targetLemma": "może",
+        "acceptedTargetForms": [
+          "może"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [
+          "być może",
+          "możliwe, że"
+        ],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "99e37125b75b6745fe0c7cde1c31e549a45f95e5e79577ff9158a8164643a308",
+      "originalRecordSHA256": "99e37125b75b6745fe0c7cde1c31e549a45f95e5e79577ff9158a8164643a308",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 63,
+      "lemma": "cześć",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Informal greeting cześć/hej/witaj; Aniu is correct vocative.",
+      "answerEvidence": {
+        "targetLemma": "cześć",
+        "acceptedTargetForms": [
+          "cześć"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [
+          "hej",
+          "witaj"
+        ],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "ac83510c616ff0d7de7ba9ffffcfee7c6934cd051da8eea365672abb26351b03",
+      "originalRecordSHA256": "ac83510c616ff0d7de7ba9ffffcfee7c6934cd051da8eea365672abb26351b03",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 64,
+      "lemma": "prosić",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Request prosić, proszę/prosi, and accusative person plus o-accusative object correct.",
+      "answerEvidence": {
+        "targetLemma": "prosić",
+        "acceptedTargetForms": [
+          "prosić"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "b5c3b862e5b4c75bd2b59f50202cad95573bbc63eabe5bf0ab4748bc9c5cd99d",
+      "originalRecordSHA256": "b5c3b862e5b4c75bd2b59f50202cad95573bbc63eabe5bf0ab4748bc9c5cd99d",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 65,
+      "lemma": "dziękować",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Thanking dziękować, dziękuję/dziękuje, dative koleżance and za pomoc correct.",
+      "answerEvidence": {
+        "targetLemma": "dziękować",
+        "acceptedTargetForms": [
+          "dziękować"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "73c2e63d8a6b564e541dce24e71669f9d409202ae9236a40976fab78662b444d",
+      "originalRecordSHA256": "73c2e63d8a6b564e541dce24e71669f9d409202ae9236a40976fab78662b444d",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 66,
+      "lemma": "przepraszać",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Apology przepraszać, przepraszam/przeprasza and za spóźnienie correct.",
+      "answerEvidence": {
+        "targetLemma": "przepraszać",
+        "acceptedTargetForms": [
+          "przepraszać"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "e3fd312b3e90ffe7dc009b08495fc16c6c3ee6e6e482dfb340d64a0c2c1a1ef7",
+      "originalRecordSHA256": "e3fd312b3e90ffe7dc009b08495fc16c6c3ee6e6e482dfb340d64a0c2c1a1ef7",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 67,
+      "lemma": "być",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Być irregular present/past and Polish/Russian present-copula contrast correct.",
+      "answerEvidence": {
+        "targetLemma": "być",
+        "acceptedTargetForms": [
+          "być"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "175f8e552a519fcfdbf2662218ae8e92c633e0aa2fa7e7e45f7cc049d3d14af0",
+      "originalRecordSHA256": "175f8e552a519fcfdbf2662218ae8e92c633e0aa2fa7e7e45f7cc049d3d14af0",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 68,
+      "lemma": "mieć",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Possession mieć, mam/ma/miał/miała and backpack example correct.",
+      "answerEvidence": {
+        "targetLemma": "mieć",
+        "acceptedTargetForms": [
+          "mieć"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "fe4330969289dda3d6cf20b98ae13865f08fa576957167cbf00c47164659060a",
+      "originalRecordSHA256": "fe4330969289dda3d6cf20b98ae13865f08fa576957167cbf00c47164659060a",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 69,
+      "lemma": "robić",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Imperfective robić and present robię correctly represent ongoing making.",
+      "answerEvidence": {
+        "targetLemma": "robić",
+        "acceptedTargetForms": [
+          "robić"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "38f36349dc34a24fcc561b83f3914caffd6ff2a44df05317cbda0154ecd9eec4",
+      "originalRecordSHA256": "38f36349dc34a24fcc561b83f3914caffd6ff2a44df05317cbda0154ecd9eec4",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 70,
+      "lemma": "zrobić",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Perfective zrobić correctly labels zrobię/zrobi future and whole-event meaning.",
+      "answerEvidence": {
+        "targetLemma": "zrobić",
+        "acceptedTargetForms": [
+          "zrobić"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "52551083c112249a25331592cb3da62752150e42fd9586da19b7f1065d9b146b",
+      "originalRecordSHA256": "52551083c112249a25331592cb3da62752150e42fd9586da19b7f1065d9b146b",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 71,
+      "lemma": "mówić",
+      "verdict": "PASS",
+      "answerEvidence": {
+        "targetLemma": "mówić",
+        "acceptedTargetForms": [
+          "mówić"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "retested",
+      "candidateRecordSHA256": "d7a5a977cb1f5cce4b9b92d1d9865f2750c0e382ca2139d632d312e88c59b5eb",
+      "originalRecordSHA256": "414cc83d31abeddc73a9c1537a052f9d9d026a6779964f6fdf6c1e1d3b3106c0",
+      "priorVerdict": "FAIL",
+      "preservedUncertaintyFlags": [],
+      "assessment": "The repaired Russian note distinguishes imperfective говорить/process or repetition from perfective powiedzieć/сказать. The earlier misleading perfective gloss for ongoing mówić is removed. Mówię/mówi/mówił/mówiła, language-use meaning, po polsku example and both translations remain correct; all three distractors remain different activities.",
+      "resolvedPriorFindings": [
+        {
+          "field": "usageNote.ru",
+          "issue": "The note gives perfective Russian сказать as a gloss of imperfective mówić specifically described as a process or repetition. This blurs the aspect contrast that the paired powiedzieć entry teaches. The core lemma, forms and example are correct.",
+          "suggestedCorrection": "О языке: mówić po polsku. Mówić также обозначает передачу слов или сообщения как процесс или повторение («говорить»); powiedzieć — «сказать».",
+          "severity": "medium",
+          "sources": [
+            "https://wsjp.pl/haslo/podglad/8100/powiedziec/5157825/o-milosci",
+            "https://gramota.ru/poisk?mode=slovari&query=%D0%B3%D0%BE%D0%B2%D0%BE%D1%80%D0%B8%D1%82%D1%8C"
+          ]
+        }
+      ],
+      "findings": [],
+      "changedFields": [
+        "usageNote"
+      ],
+      "inspectedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "every forms label/value",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers: every retained value",
+        "usageNote.en/ru if supplied",
+        "answerEvidenceNote if supplied",
+        "all three recognitionDistractors",
+        "illustrationBrief: text semantics only",
+        "uncertaintyFlags"
+      ],
+      "observedRepair": {
+        "usageNote": {
+          "en": "For a language use mówić po polsku. Mówić also means to say in ongoing or repeated speech.",
+          "ru": "О языке: mówić po polsku. Mówić также обозначает передачу слов или сообщения как процесс или повторение («говорить»); powiedzieć — «сказать»."
+        }
+      },
+      "answerEvidenceReview": {
+        "acceptedVariantsFitPrompt": true,
+        "sharedEditorialPolicyVerified": true,
+        "equivalentDemonstratesTargetRecall": false,
+        "runtimeEnforcementVerified": false
+      }
+    },
+    {
+      "selectionNumber": 72,
+      "lemma": "powiedzieć",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Perfective powiedzieć powiem/powie correctly future; dative ci correct.",
+      "answerEvidence": {
+        "targetLemma": "powiedzieć",
+        "acceptedTargetForms": [
+          "powiedzieć"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "71233156f74bb18ede898b5d5355d58f6e5e0372249c72c85a4f48b1c905deb1",
+      "originalRecordSHA256": "71233156f74bb18ede898b5d5355d58f6e5e0372249c72c85a4f48b1c905deb1",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 73,
+      "lemma": "pytać",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Imperfective pytać and person/topic accusatives correct.",
+      "answerEvidence": {
+        "targetLemma": "pytać",
+        "acceptedTargetForms": [
+          "pytać"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "49dc9ddcce26f8d25f7adc6e375fab2eef8b943e41cad1f8521baaff878b65b7",
+      "originalRecordSHA256": "49dc9ddcce26f8d25f7adc6e375fab2eef8b943e41cad1f8521baaff878b65b7",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 74,
+      "lemma": "zapytać",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Perfective zapytać, future zapytam/zapyta and kierowcę/o przystanek correct.",
+      "answerEvidence": {
+        "targetLemma": "zapytać",
+        "acceptedTargetForms": [
+          "zapytać"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "ecb0d1513f1d173425e2327908f942401490afb0a0be21de830c6fd3586a1f9b",
+      "originalRecordSHA256": "ecb0d1513f1d173425e2327908f942401490afb0a0be21de830c6fd3586a1f9b",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 75,
+      "lemma": "odpowiadać",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Imperfective odpowiadać and na pytanie accusative correct.",
+      "answerEvidence": {
+        "targetLemma": "odpowiadać",
+        "acceptedTargetForms": [
+          "odpowiadać"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "79801e8a397951bfa9d984640278de8692f08c8e56aee453081ccf54f6b8b1e2",
+      "originalRecordSHA256": "79801e8a397951bfa9d984640278de8692f08c8e56aee453081ccf54f6b8b1e2",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 76,
+      "lemma": "odpowiedzieć",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Perfective odpowiedzieć, future odpowiem/odpowie and na wiadomość correct.",
+      "answerEvidence": {
+        "targetLemma": "odpowiedzieć",
+        "acceptedTargetForms": [
+          "odpowiedzieć"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "e86a20099f98271ecbef8442f31fa3e3538b724e1f94c00aa4c86a369921ad37",
+      "originalRecordSHA256": "e86a20099f98271ecbef8442f31fa3e3538b724e1f94c00aa4c86a369921ad37",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 77,
+      "lemma": "wiedzieć",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Factual wiedzieć, wiem/wie and indirect gdzie clause correct.",
+      "answerEvidence": {
+        "targetLemma": "wiedzieć",
+        "acceptedTargetForms": [
+          "wiedzieć"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "6029038a0fb5f3e2b8f5c0f5906ec8456282ddc84958f30f5302f437dd4be74d",
+      "originalRecordSHA256": "6029038a0fb5f3e2b8f5c0f5906ec8456282ddc84958f30f5302f437dd4be74d",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 78,
+      "lemma": "znać",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Familiarity znać, znam/zna and tę okolicę accusative correct.",
+      "answerEvidence": {
+        "targetLemma": "znać",
+        "acceptedTargetForms": [
+          "znać"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "c2cbd0b0f5982bda63bbdb7a88d1fca750b2b74acc4f5a1d24875709115ceee0",
+      "originalRecordSHA256": "c2cbd0b0f5982bda63bbdb7a88d1fca750b2b74acc4f5a1d24875709115ceee0",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 79,
+      "lemma": "myśleć",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Myśleć present myślę/myśli and o plus locative spotkaniu correct.",
+      "answerEvidence": {
+        "targetLemma": "myśleć",
+        "acceptedTargetForms": [
+          "myśleć"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "caecd443b5d1130259ec4f0386d9c965ce57a478669c850a246e36a6f8968072",
+      "originalRecordSHA256": "caecd443b5d1130259ec4f0386d9c965ce57a478669c850a246e36a6f8968072",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 80,
+      "lemma": "rozumieć",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Rozumieć forms rozumiem/rozumie correctly avoid intrusive j.",
+      "answerEvidence": {
+        "targetLemma": "rozumieć",
+        "acceptedTargetForms": [
+          "rozumieć"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "008ebbf6bf90d12417ea564579a01298adafa8490646ca30f157f436e0992f4a",
+      "originalRecordSHA256": "008ebbf6bf90d12417ea564579a01298adafa8490646ca30f157f436e0992f4a",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 81,
+      "lemma": "pamiętać",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Pamiętać retention sense and accusative adres correct.",
+      "answerEvidence": {
+        "targetLemma": "pamiętać",
+        "acceptedTargetForms": [
+          "pamiętać"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "c42f31e14156b9ed88b61b727ab2571622602e7abaa08e6b25c513d31fcc6f14",
+      "originalRecordSHA256": "c42f31e14156b9ed88b61b727ab2571622602e7abaa08e6b25c513d31fcc6f14",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 82,
+      "lemma": "zapomnieć",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Perfective zapomnieć forms and genitive numeru valid; English/Russian past matches first-person example.",
+      "answerEvidence": {
+        "targetLemma": "zapomnieć",
+        "acceptedTargetForms": [
+          "zapomnieć"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "394974368760e78ca500dd43d84318ff67580e9b7e3c5f5d3b3731f553598891",
+      "originalRecordSHA256": "394974368760e78ca500dd43d84318ff67580e9b7e3c5f5d3b3731f553598891",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 83,
+      "lemma": "chcieć",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Chcieć, chcę/chce/chciał/chciała and following infinitive correct.",
+      "answerEvidence": {
+        "targetLemma": "chcieć",
+        "acceptedTargetForms": [
+          "chcieć"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "d7a343e40071e251c6e9c1a0baed623f71c07eb4e82751a9dedae9ee5db743d9",
+      "originalRecordSHA256": "d7a343e40071e251c6e9c1a0baed623f71c07eb4e82751a9dedae9ee5db743d9",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 84,
+      "lemma": "móc",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Circumstantial móc forms and może verb/particle distinction correct.",
+      "answerEvidence": {
+        "targetLemma": "móc",
+        "acceptedTargetForms": [
+          "móc"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "8a7e9c3a3efcb72faac9acf279f56cdaa9a0405f0c51c337a2097d17b2bd1476",
+      "originalRecordSHA256": "8a7e9c3a3efcb72faac9acf279f56cdaa9a0405f0c51c337a2097d17b2bd1476",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 85,
+      "lemma": "musieć",
+      "verdict": "PASS",
+      "answerEvidence": {
+        "targetLemma": "musieć",
+        "acceptedTargetForms": [
+          "musieć"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "retested",
+      "candidateRecordSHA256": "80237958f567e2fb5d8486deb087ff63f3f7650c6cdda36126bcec1395fdc7ee",
+      "originalRecordSHA256": "d75375cb97c1fed4b761c36e4a61d41ab685c6b974a44068a838f1f86e704b26",
+      "priorVerdict": "FAIL",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Должен; нужно; приходиться (необходимость) idiomatically expresses the necessity modal, avoiding the former indebtedness reading of быть должным. The infinitive construction and lack-of-necessity versus prohibition note remain correct. Muszę/musi/musiał/musiała, working example and EN/RU translations align.",
+      "resolvedPriorFindings": [
+        {
+          "field": "meaning.ru",
+          "issue": "Быть должным is not an idiomatic infinitive equivalent for the intended necessity modal and can suggest indebtedness. The normal necessity predicate is должен with an infinitive, or нужно/приходится. Forms, Polish example and its translation are correct.",
+          "suggestedCorrection": "должен; нужно; приходиться (необходимость)",
+          "severity": "medium",
+          "sources": [
+            "https://gramota.ru/poisk?mode=all&query=%D0%B4%D0%BE%D0%BB%D0%B6%D0%B5%D0%BD"
+          ]
+        }
+      ],
+      "findings": [],
+      "changedFields": [
+        "meaning"
+      ],
+      "inspectedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "every forms label/value",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers: every retained value",
+        "usageNote.en/ru if supplied",
+        "answerEvidenceNote if supplied",
+        "all three recognitionDistractors",
+        "illustrationBrief: text semantics only",
+        "uncertaintyFlags"
+      ],
+      "observedRepair": {
+        "meaning": {
+          "en": "must; to have to (necessity)",
+          "ru": "должен; нужно; приходиться (необходимость)"
+        }
+      },
+      "answerEvidenceReview": {
+        "acceptedVariantsFitPrompt": true,
+        "sharedEditorialPolicyVerified": true,
+        "equivalentDemonstratesTargetRecall": false,
+        "runtimeEnforcementVerified": false
+      }
+    },
+    {
+      "selectionNumber": 86,
+      "lemma": "potrzebować",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Potrzebować takes genitive ciepłej kurtki; forms correct.",
+      "answerEvidence": {
+        "targetLemma": "potrzebować",
+        "acceptedTargetForms": [
+          "potrzebować"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "c7c722ff903569ebcd4255bccb909001d4286f71799541fed15d38a10929927c",
+      "originalRecordSHA256": "c7c722ff903569ebcd4255bccb909001d4286f71799541fed15d38a10929927c",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 87,
+      "lemma": "lubić",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Lubić liking sense and Russian любить contextual equivalence correctly qualified.",
+      "answerEvidence": {
+        "targetLemma": "lubić",
+        "acceptedTargetForms": [
+          "lubić"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "d31cb6cd870e3cb85dfacc9536370228c4aa1508c9f74a5739dabb97ab36b934",
+      "originalRecordSHA256": "d31cb6cd870e3cb85dfacc9536370228c4aa1508c9f74a5739dabb97ab36b934",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 88,
+      "lemma": "kochać",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Kochać deep affection and family example valid; Polish moją acceptable with first-person subject.",
+      "answerEvidence": {
+        "targetLemma": "kochać",
+        "acceptedTargetForms": [
+          "kochać"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "4cd5285d8b5e9a784aeb4909f101093445f3be948adcaeacc710f14010291587",
+      "originalRecordSHA256": "4cd5285d8b5e9a784aeb4909f101093445f3be948adcaeacc710f14010291587",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 89,
+      "lemma": "czuć",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Czuć sensation versus czuć się state distinguished; cool-air English is a natural contextual rendering.",
+      "answerEvidence": {
+        "targetLemma": "czuć",
+        "acceptedTargetForms": [
+          "czuć"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "8abcc0a4532f0ff6427a094554fa4f21c5dcc2f8eb68ae0b6d010af80f727136",
+      "originalRecordSHA256": "8abcc0a4532f0ff6427a094554fa4f21c5dcc2f8eb68ae0b6d010af80f727136",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 90,
+      "lemma": "bać się",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Bać się keeps obligatory się in lemma and all forms; burzy genitive correct.",
+      "answerEvidence": {
+        "targetLemma": "bać się",
+        "acceptedTargetForms": [
+          "bać się"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "96482126612849644efa50a004223571560446f41d6887544ee96908b84a054d",
+      "originalRecordSHA256": "96482126612849644efa50a004223571560446f41d6887544ee96908b84a054d",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 91,
+      "lemma": "cieszyć się",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Cieszyć się keeps obligatory się; z twojego sukcesu genitive correct.",
+      "answerEvidence": {
+        "targetLemma": "cieszyć się",
+        "acceptedTargetForms": [
+          "cieszyć się"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "0ac7dab75f0ec6a7570894dead924f3c3ca54c08b081b722ab55205a98df5081",
+      "originalRecordSHA256": "0ac7dab75f0ec6a7570894dead924f3c3ca54c08b081b722ab55205a98df5081",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 92,
+      "lemma": "jeść",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Jeść irregular jem/je/jadł/jadła and accusative zupę correct.",
+      "answerEvidence": {
+        "targetLemma": "jeść",
+        "acceptedTargetForms": [
+          "jeść"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "bec81baa75f1c364c4f8e4c7842d77d04b23581e46cd669f2ac2651a2526da77",
+      "originalRecordSHA256": "bec81baa75f1c364c4f8e4c7842d77d04b23581e46cd669f2ac2651a2526da77",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 93,
+      "lemma": "pić",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Pić first-person piję versus third-person pije correctly distinguished.",
+      "answerEvidence": {
+        "targetLemma": "pić",
+        "acceptedTargetForms": [
+          "pić"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "1fe75d6406a91c7aa304a56713ff044d09f82fd0aa8e4f5b9b3906296fea20ba",
+      "originalRecordSHA256": "1fe75d6406a91c7aa304a56713ff044d09f82fd0aa8e4f5b9b3906296fea20ba",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 94,
+      "lemma": "gotować",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Gotować cooking/boiling polysemy appropriately qualified; soup example and forms correct.",
+      "answerEvidence": {
+        "targetLemma": "gotować",
+        "acceptedTargetForms": [
+          "gotować"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "8415f842e37ffad5be2e52784a78ba5f1268159c056f3cfd52572e28279462bd",
+      "originalRecordSHA256": "8415f842e37ffad5be2e52784a78ba5f1268159c056f3cfd52572e28279462bd",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 95,
+      "lemma": "kupować",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Imperfective kupować habitual bread-buying matches codziennie and translations.",
+      "answerEvidence": {
+        "targetLemma": "kupować",
+        "acceptedTargetForms": [
+          "kupować"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "3def8ffd3fdfb4b7e9a2d5e07e8a67b5d0d82af0d0a9fae1e4959013eda07097",
+      "originalRecordSHA256": "3def8ffd3fdfb4b7e9a2d5e07e8a67b5d0d82af0d0a9fae1e4959013eda07097",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 96,
+      "lemma": "kupić",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Perfective kupić future kupię/kupi and purchase-completion sense correct.",
+      "answerEvidence": {
+        "targetLemma": "kupić",
+        "acceptedTargetForms": [
+          "kupić"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "a4124cf8bb26b1c942545ed8dfa85c95a27d8febb05ea28568599f07f77f34b5",
+      "originalRecordSHA256": "a4124cf8bb26b1c942545ed8dfa85c95a27d8febb05ea28568599f07f77f34b5",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 97,
+      "lemma": "płacić",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Płacić present płacę/płaci; instrumental means kartą and za-accusative note correct.",
+      "answerEvidence": {
+        "targetLemma": "płacić",
+        "acceptedTargetForms": [
+          "płacić"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "4fda51279598f743a36623902c200b201a51c8e999ba0e209604030d6e9caa9b",
+      "originalRecordSHA256": "4fda51279598f743a36623902c200b201a51c8e999ba0e209604030d6e9caa9b",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 98,
+      "lemma": "zapłacić",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Perfective zapłacić future zapłacę/zapłaci and za bilety accusative correct.",
+      "answerEvidence": {
+        "targetLemma": "zapłacić",
+        "acceptedTargetForms": [
+          "zapłacić"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "7dff50d2ccf1f9a23ea29dc048ab6398b1196c7d7729d5363d408205f99ca7a6",
+      "originalRecordSHA256": "7dff50d2ccf1f9a23ea29dc048ab6398b1196c7d7729d5363d408205f99ca7a6",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 99,
+      "lemma": "brać",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Imperfective brać irregular biorę/bierze and umbrella example correct.",
+      "answerEvidence": {
+        "targetLemma": "brać",
+        "acceptedTargetForms": [
+          "brać"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "ac695d0f266079c88ffe37e827166f4a57d17f8c9dd9ec082c1b60dfcd9225dd",
+      "originalRecordSHA256": "ac695d0f266079c88ffe37e827166f4a57d17f8c9dd9ec082c1b60dfcd9225dd",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    },
+    {
+      "selectionNumber": 100,
+      "lemma": "wziąć",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewObservation": "Perfective wziąć irregular wezmę/weźmie/wziął/wzięła; ze sobą and water accusative correct.",
+      "answerEvidence": {
+        "targetLemma": "wziąć",
+        "acceptedTargetForms": [
+          "wziąć"
+        ],
+        "linguisticallyAcceptedDifferentLemmaOrPhrase": [],
+        "targetRecallProvenByDifferentLemma": false
+      },
+      "distractorReview": {
+        "count": 3,
+        "allWrongForChosenSense": true
+      },
+      "method": "unchanged-exact-carryforward",
+      "candidateRecordSHA256": "1422fb3d6fad7fe423a8bdfa45b5efaf6077d0db94d5671fab0296d22c8da415",
+      "originalRecordSHA256": "1422fb3d6fad7fe423a8bdfa45b5efaf6077d0db94d5671fab0296d22c8da415",
+      "priorVerdict": "PASS",
+      "preservedUncertaintyFlags": [],
+      "assessment": "Complete candidate record is exactly equal to the SHA-verified immutable r1 snapshot as a parsed JSON object; only this exact match permits carrying forward the prior PASS and any observations."
+    }
+  ],
+  "summary": {
+    "PASS": 100,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "retested": 2,
+    "unchangedExactCarryforward": 98,
+    "changedSelectionNumbers": [
+      71,
+      85
+    ],
+    "unresolvedFailureSelectionNumbers": [],
+    "preservedAdvisorySelectionNumbers": [],
+    "recordsWithPreservedUncertaintyFlags": 0,
+    "mediaReviewed": false,
+    "runtimeCertified": false,
+    "humanAcceptanceGranted": false
+  }
+}

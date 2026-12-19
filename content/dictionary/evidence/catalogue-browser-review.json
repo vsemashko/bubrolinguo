@@ -1,0 +1,67 @@
+{
+  "observedAt": "2026-09-12T18:25:16.236184+00:00",
+  "url": "http://127.0.0.1:8873/review.html",
+  "browser": "Codex in-app browser (actualUI)",
+  "documentSha256": "39bb344ddc2d56aa410c02c819a185db968969eb82982d177c4d389d5afb5678",
+  "checks": [
+    {
+      "case": "initial catalogue",
+      "result": "PASS",
+      "observed": "500 matching words;25 pages"
+    },
+    {
+      "case": "missing Polish marks search",
+      "result": "PASS",
+      "query": "reka",
+      "match": "ręka"
+    },
+    {
+      "case": "Russian search",
+      "result": "PASS",
+      "query": "вода",
+      "match": "woda"
+    },
+    {
+      "case": "inflected-form search",
+      "result": "PASS",
+      "query": "piję",
+      "match": "pić"
+    },
+    {
+      "case": "English search",
+      "result": "PASS",
+      "query": "book",
+      "matches": [
+        "książka",
+        "zeszyt"
+      ]
+    },
+    {
+      "case": "actual word playback",
+      "result": "PASS",
+      "word": "woda",
+      "observed": [
+        "Playing",
+        "Playback finished"
+      ]
+    },
+    {
+      "case": "human review sample filter",
+      "result": "PASS",
+      "count": 50
+    },
+    {
+      "case": "illustration filter",
+      "result": "PASS",
+      "countAtSnapshot": 23
+    }
+  ],
+  "automationNote": "Empty fill did not clear search reliably in the automation surface; Ctrl/Meta+A plus Backspace cleared it and expected counts were then observed. No product change needed.",
+  "notProven": [
+    "human approval",
+    "Polish pronunciation",
+    "learner app behavior",
+    "native iPhone",
+    "distribution rights"
+  ]
+}

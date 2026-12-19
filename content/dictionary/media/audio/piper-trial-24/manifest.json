@@ -1,0 +1,10 @@
+{
+  "version": "piper-local-trial-0.1",
+  "status": "FAIL_RETAINED_FOR_REGRESSION",
+  "attemptedThrough": "i",
+  "producedFiles": 21,
+  "failure": "single-letter i lasted0.081 seconds, below0.1-second readability threshold",
+  "repair": "trial-v2 adds full-stop punctuation to input and lengthScale1.8 for one-letter targets, without padding fake speech",
+  "replacement": "../piper-trial-24-v2/manifest.json",
+  "publishable": false
+}

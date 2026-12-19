@@ -1,0 +1,8 @@
+{
+  "checkedAt": "2026-09-12T17:15:25.876866+00:00",
+  "primarySource": "https://huggingface.co/rhasspy/piper-voices/discussions/105",
+  "speaker": "synesthesiam, Rhasspy organization maintainer",
+  "statementSummary": "Model cards describe the directly used dataset license. The project leaves whether weights inherit dataset restrictions open; intended personal/research use does not itself exclude commercial use. Retraining away from lessac ancestry is planned.",
+  "interpretation": "No definitive downstream output-rights clearance established; this is not a claim that all output is prohibited. Local trial remains separate from distribution adoption.",
+  "status": "UNRESOLVED_FOR_DISTRIBUTION"
+}

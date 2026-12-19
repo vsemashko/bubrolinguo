@@ -1,0 +1,271 @@
+{
+  "reviewId": "pipeline-review-02",
+  "reviewer": "independent Codex child pipeline_evaluator",
+  "reviewedAtUtc": "2026-09-12T16:15:00.888615+00:00",
+  "retests": "pipeline-review-01 original failed probes and required rejection controls",
+  "localPipeline": "PASS",
+  "productionRelease": "BLOCKED",
+  "candidateUnchanged": true,
+  "hashes": {
+    "content/dictionary/sample/entries.json": "3707c8e12404ae6be0a3ebaafa83b6540e46b8875996f37525285bb4fcdcdc5d",
+    "content/dictionary/source/candidates-500.json": "369459ad3a9abeaa129da8c580bbffd35375e50f201edac946920ab8e85c5ccb",
+    "content/dictionary/sample/media-manifest.json": "3d3036ab9a91c86d26f5506ef98f6d41599ab78422e4abae88682c70dc009e4a",
+    "content/dictionary/media/audio/woda.wav": "ef7133246bc79b3b58e82a2566d9ce5f06a39f9f106cbdb5271f7c4294c6347f",
+    "content/dictionary/evidence/pipeline-review-01.json": "4528ee2b5a0193faf46f2f56a63d3447abe545d2d2d37494394bd6a170c36c56",
+    "tools/content/dictionary/validate.py": "e677fd3481217a080fbc301de5400d17b2bdd59317ec1bf1046283bd475564a7",
+    "tools/content/dictionary/practice.py": "310912b44797b9ccf187724ba325ad62658eb17232aca305ce8ac7a8760e5b42",
+    "tools/content/dictionary/test_pipeline.py": "b0131bcf42816e2419db51e4ab7086e2a41287f7d4a1e87aa03134d451feb26f",
+    "tools/content/dictionary/review_queue.py": "a48fa1d1e4543c619f8c1354de1d92249aba664f4a8e6f39a96fdcc7ceadc25e",
+    "tools/content/dictionary/prepare_frequency.py": "2d18674146c01ba4048b1da3e8ffdfa5076d8edb82cf134008e3681ddf0a4e3c"
+  },
+  "commands": [
+    {
+      "command": "python3 tools/content/dictionary/test_pipeline.py",
+      "exitCode": 0,
+      "result": "19 tests PASS",
+      "runtimeSecondsReportedByUnittest": 0.248
+    },
+    {
+      "command": "python3 tools/content/dictionary/validate.py --release",
+      "exitCode": 2,
+      "result": {
+        "structure": "PASS",
+        "release": "BLOCKED",
+        "authoredCount": 24,
+        "acceptedCount": 0,
+        "remainingToAcceptance": 500,
+        "errors": []
+      }
+    },
+    {
+      "command": "python3 stdin independent deepcopy/subprocess retest harness",
+      "result": "PASS",
+      "note": "Imports errors_for, fixture, validate_fixture and select. Original source artifacts never mutated; test payloads use deep copies and temporary files."
+    }
+  ],
+  "probeHarnessRuntimeSeconds": 0.228356,
+  "results": [
+    {
+      "probe": "duplicate meaningId",
+      "status": "PASS",
+      "errors": [
+        "meaningId: duplicate",
+        "pl-common: duplicate or dangling meaning IDs",
+        "pl-food: duplicate or dangling meaning IDs",
+        "common pack must contain every meaning once",
+        "pl-dom-noun-house: missing reciprocal pack pl-food",
+        "pl-dom-noun-house: extra reciprocal pack membership"
+      ],
+      "runtimeSeconds": 0.002673
+    },
+    {
+      "probe": "missing RU meaning",
+      "status": "PASS",
+      "errors": [
+        "pl-dom-noun-house: missing meaning.ru",
+        "pl-dom-noun-house: invalid practice metadata: 'ru'"
+      ],
+      "runtimeSeconds": 0.001682
+    },
+    {
+      "probe": "missing referenced audio file",
+      "status": "PASS",
+      "errors": [
+        "pl-woda-noun-water: media file absent"
+      ],
+      "runtimeSeconds": 0.001562
+    },
+    {
+      "probe": "checksum-correct non-audio WAV",
+      "status": "PASS",
+      "errors": [
+        "pl-woda-noun-water: invalid audio encoding"
+      ]
+    },
+    {
+      "probe": "front extra answer key",
+      "status": "PASS",
+      "errors": [
+        "recall front leaks extra content"
+      ]
+    },
+    {
+      "probe": "front prompt answer leak",
+      "status": "PASS",
+      "errors": [
+        "recall front prompt differs from source meaning"
+      ]
+    },
+    {
+      "probe": "front missing type/reveal actions",
+      "status": "PASS",
+      "errors": [
+        "recall requires type and reveal actions"
+      ]
+    },
+    {
+      "probe": "missing self-rating",
+      "status": "PASS",
+      "errors": [
+        "recall requires self-rating choices"
+      ]
+    },
+    {
+      "probe": "unreviewed inflected accepted answer",
+      "status": "PASS",
+      "errors": [
+        "pl-dom-noun-house: non-dictionary target or unreviewed variant",
+        "pl-dom-noun-house: dictionary recall must use reviewed dictionary targets",
+        "pl-dom-noun-house: dictionary recall must use reviewed dictionary targets"
+      ],
+      "runtimeSeconds": 0.001805
+    },
+    {
+      "probe": "form value non-string",
+      "status": "PASS",
+      "errors": [
+        "forms: labels and values must be nonempty strings"
+      ],
+      "runtimeSeconds": 9.3e-05
+    },
+    {
+      "probe": "malformed audio path null",
+      "status": "PASS",
+      "errors": [
+        "media path must be a nonempty string"
+      ],
+      "runtimeSeconds": 8.5e-05
+    },
+    {
+      "probe": "malformed audio duration string",
+      "status": "PASS",
+      "errors": [
+        "audio duration must be numeric and within bounds"
+      ],
+      "runtimeSeconds": 8.5e-05
+    },
+    {
+      "probe": "malformed media reference object",
+      "status": "PASS",
+      "errors": [
+        "media references must be string or null"
+      ],
+      "runtimeSeconds": 7.9e-05
+    },
+    {
+      "probe": "WAV assigned to illustration slot",
+      "status": "PASS",
+      "errors": [
+        "pl-dom-noun-house: media kind mismatch"
+      ],
+      "runtimeSeconds": 0.001733
+    },
+    {
+      "probe": "checksum-correct fake PNG with passing review labels",
+      "status": "PASS",
+      "errors": [
+        "pl-dom-noun-house: illustration import blocked pending approved format and decoder",
+        "pl-woda-noun-water: media file absent"
+      ],
+      "note": "Illustration imports deliberately unsupported, not decoded or accepted."
+    },
+    {
+      "probe": "top-level null",
+      "status": "PASS",
+      "exitCode": 1,
+      "errors": [
+        "catalogue must be an object"
+      ],
+      "stderr": "",
+      "runtimeSeconds": 0.06881
+    },
+    {
+      "probe": "top-level object without entries",
+      "status": "PASS",
+      "exitCode": 1,
+      "errors": [
+        "entries must not be empty"
+      ],
+      "stderr": "",
+      "runtimeSeconds": 0.060621
+    },
+    {
+      "probe": "invalid JSON",
+      "status": "PASS",
+      "exitCode": 1,
+      "errors": [
+        "invalid JSON"
+      ],
+      "stderr": "",
+      "runtimeSeconds": 0.062294
+    },
+    {
+      "probe": "review queue actual slate",
+      "status": "PASS",
+      "sampleCount": 50,
+      "uniqueSampleCount": 50,
+      "allFlaggedCount": 500,
+      "stableSampleReversed": true
+    },
+    {
+      "probe": "invalid queue size 501",
+      "status": "PASS",
+      "result": "sample size must be an integer from 1 to 500",
+      "runtimeSeconds": 7e-06
+    },
+    {
+      "probe": "invalid queue size 0",
+      "status": "PASS",
+      "result": "sample size must be an integer from 1 to 500",
+      "runtimeSeconds": 2e-06
+    },
+    {
+      "probe": "invalid queue size -1",
+      "status": "PASS",
+      "result": "sample size must be an integer from 1 to 500",
+      "runtimeSeconds": 1e-06
+    },
+    {
+      "probe": "invalid queue size True",
+      "status": "PASS",
+      "result": "sample size must be an integer from 1 to 500",
+      "runtimeSeconds": 1e-06
+    },
+    {
+      "probe": "invalid queue size 1.5",
+      "status": "PASS",
+      "result": "sample size must be an integer from 1 to 500",
+      "runtimeSeconds": 2e-06
+    },
+    {
+      "probe": "valid queue size 1",
+      "status": "PASS"
+    },
+    {
+      "probe": "valid queue size 500",
+      "status": "PASS"
+    }
+  ],
+  "resolvedFindings": {
+    "P1-recall": "Prompt equality rejects the original answer leak; both actions and all four self-ratings required.",
+    "P1-media": "WAV in image slot rejected by kind; fake PNG rejected because image imports remain explicitly unsupported.",
+    "P2-alias": "Unreviewed domu alias and numeric form values rejected; bounded sample whitelist includes independently reviewed dziś for dzisiaj.",
+    "P2-shapes": "Original malformed metadata returns structured errors; invalid JSON/null/{} CLI returns FAIL exit1 without traceback.",
+    "P2-queue": "Invalid sizes reject promptly; valid endpoint sizes1 and500 terminate with unique samples."
+  },
+  "contractAssessment": {
+    "stablePackIdentity": "PASS existing test suite",
+    "lettersDuplicateDiacriticReflexiveSpace": "PASS existing test suite",
+    "fourUniqueChoices": "PASS existing fixture tests; semantic acceptance remains independent language gate",
+    "translationRecall": "PASS bounded original-probe retest",
+    "sourceSlateQueue": "PASS deterministic selection-only queue; human review not completed",
+    "full500Catalogue": "BLOCKED"
+  },
+  "limits": [
+    "PASS applies to tested local draft pipeline and original failure repairs; this is not exhaustive malformed-input fuzzing or production-readiness approval.",
+    "500 source lemmas are a research slate;24 enriched textual entries have zero accepted entries, zero illustrations and one unreviewed audio asset.",
+    "Image import decoder and approved format contract remain unimplemented; deliberate fail-closed behavior is verified, image support is not.",
+    "No actual illustration viewing, pronunciation listening, mock/device acceptance, human approval, app persistence or scheduler test performed.",
+    "No Ollama dispatched, subagents spawned or tool/content source files edited. First report preserved."
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "execution": "Functions V8; mocked provider/image/capture tools only, zero real generation requests",
+  "checks": [
+    "reverse_filename_job_binding",
+    "missing_date",
+    "stale_date",
+    "future_date",
+    "missing_ollama",
+    "ollama80",
+    "codex80",
+    "secondary80",
+    "unknown_codex"
+  ]
+}

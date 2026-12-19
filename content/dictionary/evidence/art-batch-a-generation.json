@@ -1,0 +1,88 @@
+{
+  "tool": "built-in image_gen",
+  "imageCalls": 5,
+  "styleVersion": "dictionary-neutral-illustration-0.1",
+  "entries": [
+    {
+      "lemma": "kot",
+      "selectionNumber": 333,
+      "prompt": "Use case: illustration-story. Asset type: original Polish dictionary raster illustration, square, readable at 160px. Create one distinct image of a striped domestic cat on a sunny windowsill, sitting naturally with its tail curled around its paws. The cat is the large unmistakable focal subject. Input images are STYLE REFERENCES ONLY: match their warm offwhite background, restrained educational editorial illustration family, softly shaded clean shapes and warm muted colors. Keep the window setting minimal and generous clean margins. Ordinary realistic pet, no anthropomorphic character or mascot. No text, letters, numerals, labels, logos, watermark, branding, collage or spritesheet.",
+      "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096bd-05d9-7971-a77d-78a1d85da915/exec-8aa2184c-e36a-46c3-9605-e67baafa8cab.png",
+      "ownedPath": "content/dictionary/media/illustrations/batch-a/kot.png",
+      "qualityStatus": "PENDING_INDEPENDENT_REVIEW",
+      "SHA256": "e1b7a5838a9a763c721f50697dcdc40a2f6a177df226a6b31fd4809836807b1f",
+      "bytes": 1664426,
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "thumbnailPath": "content/dictionary/media/illustrations/batch-a/qa/kot.png",
+      "producerInspection": "Inspected full generated output and 160px actual thumbnail. Striped domestic cat with curled tail clearly legible; no visible text or branding. Extra potted plant and garden detail remain secondary. Fur more detailed than reference house."
+    },
+    {
+      "lemma": "pies",
+      "selectionNumber": 332,
+      "prompt": "Use case: illustration-story. Asset type: original Polish dictionary raster illustration, square, readable at 160px. Create one distinct image of a brown pet dog with floppy ears sleeping on a round mat by a doorway. Natural canine anatomy, head resting on paws and obvious relaxed sleeping pose; dog fills most of the composition. Input image is STYLE REFERENCE ONLY: match its warm offwhite background, restrained educational editorial illustration family, softly shaded clean shapes and warm muted colors. Minimal doorway detail, generous clean margins. Ordinary pet, no anthropomorphic character or mascot. No text, letters, numerals, labels, logos, watermark, branding, collage or spritesheet.",
+      "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096bd-05d9-7971-a77d-78a1d85da915/exec-594fc41b-08b3-4702-abcd-b0d387503d99.png",
+      "ownedPath": "content/dictionary/media/illustrations/batch-a/pies.png",
+      "qualityStatus": "PENDING_INDEPENDENT_REVIEW",
+      "SHA256": "b3d1adca007bb82abd85e7a9a66a401655df90836444861ca2c24f35fa99074b",
+      "bytes": 1599712,
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "thumbnailPath": "content/dictionary/media/illustrations/batch-a/qa/pies.png",
+      "producerInspection": "Inspected full generated output and 160px actual thumbnail. Brown floppy-eared sleeping dog on round mat by doorway clearly legible; no visible text or branding. Rounded pet styling, no anthropomorphic clothing or mascot character."
+    },
+    {
+      "lemma": "dziecko",
+      "selectionNumber": 171,
+      "prompt": "Use case: illustration-story. Asset type: original Polish dictionary raster illustration for CHILD, square, readable at 160px. Create one distinct image of a young human child stacking colorful blank wooden blocks on a playroom floor. Make the clearly young child the large central focal subject, natural child proportions, simple everyday clothes, seated pose with plausible hands arranging a short block tower. Input image is STYLE REFERENCE ONLY: match its warm offwhite background, restrained educational editorial illustration family, softly shaded clean shapes and warm muted colors. Sparse playroom setting, generous clean margins. No mascot or anthropomorphic objects. No text, letters, numerals, labels, logos, watermark, branding, collage or spritesheet. Blocks must have plain colored faces without symbols.",
+      "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096bd-05d9-7971-a77d-78a1d85da915/exec-a76c688d-b325-4071-9525-e6bbf464837e.png",
+      "ownedPath": "content/dictionary/media/illustrations/batch-a/dziecko.png",
+      "qualityStatus": "PENDING_INDEPENDENT_REVIEW",
+      "SHA256": "8c9e68364cffc31bcb146d5b0715fe28d87d96dabca9ee402a3276b3435adbce",
+      "bytes": 1793679,
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "thumbnailPath": "content/dictionary/media/illustrations/batch-a/qa/dziecko.png",
+      "producerInspection": "Inspected full generated output and 160px actual thumbnail. Child stacking plain colored blocks clearly legible. Additional teddy bear and shelf are secondary; teddy is an ordinary toy, not recurring mascot. Hands plausibly contact blocks; simplified facial proportions are more cartoonlike than object references."
+    },
+    {
+      "lemma": "ręka",
+      "selectionNumber": 345,
+      "prompt": "Use case: scientific-educational. Asset type: original Polish dictionary raster illustration for ARM (ręka), square, readable at 160px. Create one distinct image of an ordinary adult person from waist upward, raising one whole arm beside the head. The entire raised arm MUST be visible continuously from shoulder through upper arm, bent elbow, forearm, wrist to all five fingertips. Emphasize that complete limb with warm terracotta-orange color, while the person's torso, shirt, face and other lowered arm are softly desaturated pale gray-blue. Clearly depict ARM rather than an isolated hand. Natural anatomy, no arrows or annotation. Input image is STYLE REFERENCE ONLY: match its warm offwhite background, restrained educational editorial illustration family, softly shaded clean shapes. Plain background, large central subject, clean margins. No mascot. No text, letters, numerals, labels, logos, watermark, branding, collage or spritesheet.",
+      "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096bd-05d9-7971-a77d-78a1d85da915/exec-833281c6-b9e1-4d50-81c6-c8f144f7a82b.png",
+      "ownedPath": "content/dictionary/media/illustrations/batch-a/reka.png",
+      "qualityStatus": "PENDING_INDEPENDENT_REVIEW",
+      "SHA256": "60a02f96e2321dc3620da4fcfe2f4d9fa8e42aaeafaf1f1a572e40824c1da76b",
+      "bytes": 1325831,
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "thumbnailPath": "content/dictionary/media/illustrations/batch-a/qa/reka.png",
+      "producerInspection": "Inspected full generated output and 160px actual thumbnail. Warm-colored raised arm is distinct against desaturated person, with five digits visible. Upper shoulder is partly covered by short sleeve, so independent reviewer should assess whether whole-arm semantic emphasis is adequate. No visible labels or arrows."
+    },
+    {
+      "lemma": "kawa",
+      "selectionNumber": 221,
+      "prompt": "Use case: illustration-story. Asset type: original Polish dictionary raster illustration for COFFEE as a drink, square, readable at 160px. Create one distinct image of a small ceramic cup filled with dark black coffee, a little rising steam, on a saucer beside several unmistakable roasted brown coffee beans on a breakfast table. Cup and visible dark drink are the large central focal subject; sparse beans identify coffee rather than tea. Input image is STYLE REFERENCE ONLY: match its warm offwhite background, restrained educational editorial illustration family, softly shaded clean shapes and warm muted colors. Minimal table suggestion and generous clean margins. No faces or mascots. No text, letters, numerals, labels, logos, watermark, branding, collage or spritesheet.",
+      "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a096bd-05d9-7971-a77d-78a1d85da915/exec-17378119-7ba4-415e-869b-6c9ab1f8f395.png",
+      "ownedPath": "content/dictionary/media/illustrations/batch-a/kawa.png",
+      "qualityStatus": "PENDING_INDEPENDENT_REVIEW",
+      "SHA256": "c70ffa851304851c4ac6a51e4868c930010578cec620acc3cacfc95aa205e88c",
+      "bytes": 1412538,
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "thumbnailPath": "content/dictionary/media/illustrations/batch-a/qa/kawa.png",
+      "producerInspection": "Inspected full generated output and 160px actual thumbnail. Dark coffee surface and roasted beans identify beverage; cup/saucer large and clear. Steam is intentionally pale and less distinct at 160px. No visible text or branding."
+    }
+  ],
+  "producerInspectionScope": "Producer visual inspection only; no independent acceptance claim."
+}

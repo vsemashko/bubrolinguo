@@ -1,0 +1,4840 @@
+{
+  "schemaVersion": 1,
+  "sourceFile": "content/dictionary/source/authoring/batch-201-300.json",
+  "fileSHA256": "a5d6d6a5ead89b86a34f1c5065c2fa85952991b60fcb517b126056dfd55cfbcd",
+  "reviewedAtUTC": "2026-09-12T16:59:39.859882+00:00",
+  "evaluator": {
+    "id": "codex-native-fresh-language-batch-201-300-r1",
+    "role": "independent Polish/English/Russian language evaluator",
+    "human": false,
+    "sourceAuthoringModified": false,
+    "ollamaUsed": false,
+    "privateExportsUsed": false
+  },
+  "scope": {
+    "requestedRecords": 100,
+    "assessedRecords": 100,
+    "selectionRange": [
+      201,
+      300
+    ],
+    "sampling": false,
+    "limits": "Language and semantic alignment of written illustration briefs only. No actual visual inspection, audio listening, or human acceptance certification. PASS is scoped to these reviewed text fields and preserves all existing uncertainty flags. Synonym findings concern meaning-to-Polish prompts that accept dictionary lemmas; prompt-specific narrowing is offered when wholesale alias expansion would blur a sense."
+  },
+  "calibration": [
+    {
+      "input": {
+        "pl": "Mam jeden bilet.",
+        "en": "I have one ticket.",
+        "ru": "У меня один билет."
+      },
+      "verdict": "PASS",
+      "explanation": "Bilet is masculine inanimate: accusative jeden bilet equals nominative. No change needed."
+    },
+    {
+      "input": {
+        "pl": "Mam jeden kot.",
+        "en": "I have one cat."
+      },
+      "verdict": "FAIL",
+      "correction": {
+        "pl": "Mam jednego kota.",
+        "en": "I have one cat.",
+        "ru": "У меня один кот."
+      },
+      "explanation": "Masculine animate accusative requires jednego kota."
+    },
+    {
+      "input": {
+        "pl": "Pije wodę.",
+        "en": "I drink water."
+      },
+      "verdict": "FAIL",
+      "correction": {
+        "pl": "Piję wodę.",
+        "en": "I drink water.",
+        "ru": "Я пью воду."
+      },
+      "explanation": "Pije is third-person singular, whereas Piję is first-person singular. Alternatively retain Pije and translate He/She drinks water."
+    },
+    {
+      "input": {
+        "prompt": "to go on foot (infinitive)",
+        "acceptedAnswer": "idę"
+      },
+      "verdict": "FAIL",
+      "correction": {
+        "dictionaryLemma": "iść",
+        "rejectAsInfinitiveAnswer": "idę"
+      },
+      "explanation": "Idę is first-person singular present, not a dictionary infinitive. Habitual chodzić needs a separately disambiguated prompt."
+    },
+    {
+      "input": {
+        "lemma": "uczyć się",
+        "meaning": "to learn"
+      },
+      "verdict": "PASS",
+      "explanation": "Reflexive się is essential: uczyć się means to learn/study; bare uczyć means to teach. No correction needed."
+    }
+  ],
+  "summary": {
+    "PASS": 90,
+    "FAIL": 10,
+    "BLOCKED": 0,
+    "findingCount": 11,
+    "failedSelectionNumbers": [
+      229,
+      251,
+      254,
+      261,
+      264,
+      270,
+      274,
+      288,
+      293,
+      297
+    ],
+    "recordsWithPreservedUncertaintyFlags": 18,
+    "allRecordsHaveExactlyThreeDistinctWrongDistractors": true,
+    "massCountReview": "All supplied mass/count usage notes and plural keyforms assessed. Uncommon ryże, pieprze, jedzenia verified in WSJP; no blanket singular-only replacement warranted.",
+    "notCertified": [
+      "image quality",
+      "image-only recognition suitability",
+      "audio pronunciation or quality",
+      "human acceptance",
+      "plagiarism-free originality against all published texts"
+    ]
+  },
+  "primarySourcesChecked": [
+    {
+      "url": "https://wsjp.pl/haslo/podglad/15975/ryz/2093416/ziarno",
+      "supports": "ryżu / ryże in grain/food sense"
+    },
+    {
+      "url": "https://wsjp.pl/haslo/podglad/16066/pieprz/2768600/przyprawa",
+      "supports": "pieprzu / pieprze; usually singular; spice sense"
+    },
+    {
+      "url": "https://wsjp.pl/haslo/podglad/1800/jedzenie/4882410",
+      "supports": "jedzenia plural paradigm, usually singular, pokarm and pożywienie synonyms"
+    },
+    {
+      "url": "https://rjp.pan.pl/slowo-a-wyraz/",
+      "supports": "Field-level finding above"
+    },
+    {
+      "url": "https://wsjp.pl/haslo/podglad/19013/jechac/5048584/samochodem",
+      "supports": "Field-level finding above"
+    },
+    {
+      "url": "https://wsjp.pl/haslo/podglad/20719/jajo/4855860/do-jedzenia",
+      "supports": "Field-level finding above"
+    },
+    {
+      "url": "https://wsjp.pl/haslo/podglad/23077/tort/4311703/czekoladowy",
+      "supports": "Field-level finding above"
+    },
+    {
+      "url": "https://wsjp.pl/haslo/podglad/35546/notatnik/3939967/zeszyt",
+      "supports": "Field-level finding above"
+    },
+    {
+      "url": "https://wsjp.pl/haslo/podglad/3953/ciasto/2449275/wypiek",
+      "supports": "Field-level finding above"
+    },
+    {
+      "url": "https://wsjp.pl/haslo/podglad/4247/przedsiebiorstwo",
+      "supports": "Field-level finding above"
+    },
+    {
+      "url": "https://wsjp.pl/haslo/podglad/581/polska/4771769/kraj",
+      "supports": "Field-level finding above"
+    },
+    {
+      "url": "https://wsjp.pl/haslo/podglad/7055/stacja/5052685/kolejowa",
+      "supports": "Field-level finding above"
+    },
+    {
+      "url": "https://wsjp.pl/haslo/podglad/7889/dworzec/2029239/miejsce",
+      "supports": "Field-level finding above"
+    },
+    {
+      "url": "https://wsjp.pl/haslo/podglad/9053/kraj",
+      "supports": "Field-level finding above"
+    }
+  ],
+  "entries": [
+    {
+      "selectionNumber": 201,
+      "lemma": "okno",
+      "verdict": "PASS",
+      "assessment": "Window sense, neuter okna/okna, natural kitchen-window example and focused brief.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "neuter"
+        },
+        {
+          "label": "genitive singular",
+          "value": "okna"
+        },
+        {
+          "label": "nominative plural",
+          "value": "okna"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": []
+    },
+    {
+      "selectionNumber": 202,
+      "lemma": "ściana",
+      "verdict": "PASS",
+      "assessment": "Wall sense, ściany/ściany; picture-on-wall example and brief align.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "feminine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "ściany"
+        },
+        {
+          "label": "nominative plural",
+          "value": "ściany"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": []
+    },
+    {
+      "selectionNumber": 203,
+      "lemma": "podłoga",
+      "verdict": "PASS",
+      "assessment": "Surface sense is correctly separated from piętro; podłogi/ podłogi and floor example align.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "feminine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "podłogi"
+        },
+        {
+          "label": "nominative plural",
+          "value": "podłogi"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": []
+    },
+    {
+      "selectionNumber": 204,
+      "lemma": "stół",
+      "verdict": "PASS",
+      "assessment": "Stołu/stoły correct; stawiam ... na stole is natural Polish and translations preserve placing a plate.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "masculine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "stołu"
+        },
+        {
+          "label": "nominative plural",
+          "value": "stoły"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": []
+    },
+    {
+      "selectionNumber": 205,
+      "lemma": "krzesło",
+      "verdict": "PASS",
+      "assessment": "Krzesła/krzesła correct; comfortable-chair predicate and chair brief align.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "neuter"
+        },
+        {
+          "label": "genitive singular",
+          "value": "krzesła"
+        },
+        {
+          "label": "nominative plural",
+          "value": "krzesła"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": []
+    },
+    {
+      "selectionNumber": 206,
+      "lemma": "łóżko",
+      "verdict": "PASS",
+      "assessment": "Łóżka/łóżka correct; locative łóżku and sleeping-cat translations align.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "neuter"
+        },
+        {
+          "label": "genitive singular",
+          "value": "łóżka"
+        },
+        {
+          "label": "nominative plural",
+          "value": "łóżka"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": []
+    },
+    {
+      "selectionNumber": 207,
+      "lemma": "kanapa",
+      "verdict": "PASS",
+      "assessment": "Kanapy/kanapy correct; sofa is a valid separate-lemma alias and distractors exclude it.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "feminine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "kanapy"
+        },
+        {
+          "label": "nominative plural",
+          "value": "kanapy"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": []
+    },
+    {
+      "selectionNumber": 208,
+      "lemma": "szafa",
+      "verdict": "PASS",
+      "assessment": "Szafy/szafy correct; clothing-wardrobe sense distinguished from szafka.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "feminine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "szafy"
+        },
+        {
+          "label": "nominative plural",
+          "value": "szafy"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": []
+    },
+    {
+      "selectionNumber": 209,
+      "lemma": "półka",
+      "verdict": "PASS",
+      "assessment": "Półki/półki correct; stoją books translates naturally as are on in English.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "feminine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "półki"
+        },
+        {
+          "label": "nominative plural",
+          "value": "półki"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": []
+    },
+    {
+      "selectionNumber": 210,
+      "lemma": "lampa",
+      "verdict": "PASS",
+      "assessment": "Lampy/lampy correct; light-emission example and table-lamp brief align.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "feminine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "lampy"
+        },
+        {
+          "label": "nominative plural",
+          "value": "lampy"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": []
+    },
+    {
+      "selectionNumber": 211,
+      "lemma": "klucz",
+      "verdict": "PASS",
+      "assessment": "Klucza/klucze correct; physical-key sense explicitly separated from clef/answer key.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "masculine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "klucza"
+        },
+        {
+          "label": "nominative plural",
+          "value": "klucze"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": []
+    },
+    {
+      "selectionNumber": 212,
+      "lemma": "lodówka",
+      "verdict": "PASS",
+      "assessment": "Lodówki/lodówki correct; fridge/refrigerator equivalent glosses and milk location align.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "feminine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "lodówki"
+        },
+        {
+          "label": "nominative plural",
+          "value": "lodówki"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": []
+    },
+    {
+      "selectionNumber": 213,
+      "lemma": "kubek",
+      "verdict": "PASS",
+      "assessment": "Kubka/kubki correct; drinking-vessel distinctions are sensibly qualified as typical.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "masculine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "kubka"
+        },
+        {
+          "label": "nominative plural",
+          "value": "kubki"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": []
+    },
+    {
+      "selectionNumber": 214,
+      "lemma": "szklanka",
+      "verdict": "PASS",
+      "assessment": "Szklanki/szklanki correct; request translation is natural and note distinguishes szkło material.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "feminine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "szklanki"
+        },
+        {
+          "label": "nominative plural",
+          "value": "szklanki"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": []
+    },
+    {
+      "selectionNumber": 215,
+      "lemma": "talerz",
+      "verdict": "PASS",
+      "assessment": "Talerza/talerze correct; open-faced sandwich is compatible with kanapka and бутерброд.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "masculine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "talerza"
+        },
+        {
+          "label": "nominative plural",
+          "value": "talerze"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": []
+    },
+    {
+      "selectionNumber": 216,
+      "lemma": "nóż",
+      "verdict": "PASS",
+      "assessment": "Noża/noże correct; instrumental nożem faithfully translated.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "masculine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "noża"
+        },
+        {
+          "label": "nominative plural",
+          "value": "noże"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": []
+    },
+    {
+      "selectionNumber": 217,
+      "lemma": "łyżka",
+      "verdict": "PASS",
+      "assessment": "Łyżki/łyżki correct; instrumental łyżką and soup-spoon scene align.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "feminine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "łyżki"
+        },
+        {
+          "label": "nominative plural",
+          "value": "łyżki"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": []
+    },
+    {
+      "selectionNumber": 218,
+      "lemma": "ręcznik",
+      "verdict": "PASS",
+      "assessment": "Ręcznika/ręczniki correct; hanging wet towel translates naturally.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "masculine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "ręcznika"
+        },
+        {
+          "label": "nominative plural",
+          "value": "ręczniki"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": []
+    },
+    {
+      "selectionNumber": 219,
+      "lemma": "mydło",
+      "verdict": "PASS",
+      "assessment": "Mydła/mydła correct; substance/type distinction does not falsely prohibit plural.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "neuter"
+        },
+        {
+          "label": "genitive singular",
+          "value": "mydła"
+        },
+        {
+          "label": "nominative plural",
+          "value": "mydła"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": []
+    },
+    {
+      "selectionNumber": 220,
+      "lemma": "woda",
+      "verdict": "PASS",
+      "assessment": "Wody/wody correct; Piję retains the first-person diacritic; mass/type note is accurate.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "feminine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "wody"
+        },
+        {
+          "label": "nominative plural",
+          "value": "wody"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": []
+    },
+    {
+      "selectionNumber": 221,
+      "lemma": "kawa",
+      "verdict": "PASS",
+      "assessment": "Kawy/kawy correct; sugar-free morning coffee example and countable servings note align.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "feminine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "kawy"
+        },
+        {
+          "label": "nominative plural",
+          "value": "kawy"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": []
+    },
+    {
+      "selectionNumber": 222,
+      "lemma": "herbata",
+      "verdict": "PASS",
+      "assessment": "Herbaty/herbaty correct; hot-tea example and varieties/servings plural note align.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "feminine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "herbaty"
+        },
+        {
+          "label": "nominative plural",
+          "value": "herbaty"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": []
+    },
+    {
+      "selectionNumber": 223,
+      "lemma": "mleko",
+      "verdict": "PASS",
+      "assessment": "Mleka/mleka correct; milk stream and adding-to-coffee example align; type plural qualified.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "neuter"
+        },
+        {
+          "label": "genitive singular",
+          "value": "mleka"
+        },
+        {
+          "label": "nominative plural",
+          "value": "mleka"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": []
+    },
+    {
+      "selectionNumber": 224,
+      "lemma": "sok",
+      "verdict": "PASS",
+      "assessment": "Soku/soki correct; apple-juice selected sense and servings/types note align.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "masculine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "soku"
+        },
+        {
+          "label": "nominative plural",
+          "value": "soki"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": []
+    },
+    {
+      "selectionNumber": 225,
+      "lemma": "chleb",
+      "verdict": "PASS",
+      "assessment": "Chleba/chleby correct; mass food versus countable loaves distinction is accurate.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "masculine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "chleba"
+        },
+        {
+          "label": "nominative plural",
+          "value": "chleby"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": []
+    },
+    {
+      "selectionNumber": 226,
+      "lemma": "bułka",
+      "verdict": "PASS",
+      "assessment": "Bułki/bułki correct; plain bread roll is sensibly distinguished from necessarily sweet buns.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "feminine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "bułki"
+        },
+        {
+          "label": "nominative plural",
+          "value": "bułki"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": []
+    },
+    {
+      "selectionNumber": 227,
+      "lemma": "masło",
+      "verdict": "PASS",
+      "assessment": "Masła/masła correct; butter versus vegetable oil note handles Russian масло ambiguity.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "neuter"
+        },
+        {
+          "label": "genitive singular",
+          "value": "masła"
+        },
+        {
+          "label": "nominative plural",
+          "value": "masła"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": []
+    },
+    {
+      "selectionNumber": 228,
+      "lemma": "ser",
+      "verdict": "PASS",
+      "assessment": "Sera/sery correct; cheese sandwich example is natural; type/whole-cheese plurals accurate.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "masculine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "sera"
+        },
+        {
+          "label": "nominative plural",
+          "value": "sery"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": []
+    },
+    {
+      "selectionNumber": 229,
+      "lemma": "jajko",
+      "verdict": "FAIL",
+      "assessment": "Jajka/jajka and two-eggs example correct; missing valid jajo alias is recorded.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "neuter"
+        },
+        {
+          "label": "genitive singular",
+          "value": "jajka"
+        },
+        {
+          "label": "nominative plural",
+          "value": "jajka"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": [
+        {
+          "field": "acceptedAnswers",
+          "original": [
+            "jajko"
+          ],
+          "issue": "The English egg / Russian яйцо food prompt also has the valid dictionary lemma jajo; the current answer list rejects it.",
+          "suggestedCorrection": "Accept [\"jajko\", \"jajo\"]. Add a note that jajko is the usual everyday form and jajo is also valid; do not accept plural jaja as a singular dictionary answer.",
+          "sources": [
+            "https://wsjp.pl/haslo/podglad/20719/jajo/4855860/do-jedzenia"
+          ],
+          "severity": "medium"
+        }
+      ]
+    },
+    {
+      "selectionNumber": 230,
+      "lemma": "mięso",
+      "verdict": "PASS",
+      "assessment": "Mięsa/mięsa correct; negative jem with genitive is grammatical, translations faithful.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "neuter"
+        },
+        {
+          "label": "genitive singular",
+          "value": "mięsa"
+        },
+        {
+          "label": "nominative plural",
+          "value": "mięsa"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": []
+    },
+    {
+      "selectionNumber": 231,
+      "lemma": "ryba",
+      "verdict": "PASS",
+      "assessment": "Ryby/ryby correct; cooked-fish food sense separated from living animal.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "feminine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "ryby"
+        },
+        {
+          "label": "nominative plural",
+          "value": "ryby"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": []
+    },
+    {
+      "selectionNumber": 232,
+      "lemma": "kurczak",
+      "verdict": "PASS",
+      "assessment": "Kurczaka/kurczaki correct; food versus living young bird distinction avoids kura confusion.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "masculine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "kurczaka"
+        },
+        {
+          "label": "nominative plural",
+          "value": "kurczaki"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": []
+    },
+    {
+      "selectionNumber": 233,
+      "lemma": "zupa",
+      "verdict": "PASS",
+      "assessment": "Zupy/zupy correct; ready-soup predicate and vegetable-soup brief align.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "feminine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "zupy"
+        },
+        {
+          "label": "nominative plural",
+          "value": "zupy"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": []
+    },
+    {
+      "selectionNumber": 234,
+      "lemma": "ziemniak",
+      "verdict": "PASS",
+      "assessment": "Ziemniaka/ziemniaki correct; kartofel alias valid; Russian count/produce distinction explained.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "masculine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "ziemniaka"
+        },
+        {
+          "label": "nominative plural",
+          "value": "ziemniaki"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": []
+    },
+    {
+      "selectionNumber": 235,
+      "lemma": "ryż",
+      "verdict": "PASS",
+      "assessment": "Ryżu/ryże verified in WSJP food sense; unusual plural is correctly qualified, not rejected mechanically.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "masculine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "ryżu"
+        },
+        {
+          "label": "nominative plural",
+          "value": "ryże"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": []
+    },
+    {
+      "selectionNumber": 236,
+      "lemma": "makaron",
+      "verdict": "PASS",
+      "assessment": "Makaronu/makarony correct; Polish singular versus Russian plural food noun explained accurately.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "masculine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "makaronu"
+        },
+        {
+          "label": "nominative plural",
+          "value": "makarony"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": []
+    },
+    {
+      "selectionNumber": 237,
+      "lemma": "warzywo",
+      "verdict": "PASS",
+      "assessment": "Warzywa/warzywa correct; culinary category explicitly selected, no botanical overclaim.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "neuter"
+        },
+        {
+          "label": "genitive singular",
+          "value": "warzywa"
+        },
+        {
+          "label": "nominative plural",
+          "value": "warzywa"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": []
+    },
+    {
+      "selectionNumber": 238,
+      "lemma": "owoc",
+      "verdict": "PASS",
+      "assessment": "Owocu/owoce correct; countable item versus common plural category explained.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "masculine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "owocu"
+        },
+        {
+          "label": "nominative plural",
+          "value": "owoce"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": []
+    },
+    {
+      "selectionNumber": 239,
+      "lemma": "jabłko",
+      "verdict": "PASS",
+      "assessment": "Jabłka/jabłka correct; before-eating example naturally translated in both languages.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "neuter"
+        },
+        {
+          "label": "genitive singular",
+          "value": "jabłka"
+        },
+        {
+          "label": "nominative plural",
+          "value": "jabłka"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": []
+    },
+    {
+      "selectionNumber": 240,
+      "lemma": "banan",
+      "verdict": "PASS",
+      "assessment": "Banana/banany correct; accusative banana in example is correct and not used as a lemma alias.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "masculine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "banana"
+        },
+        {
+          "label": "nominative plural",
+          "value": "banany"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": []
+    },
+    {
+      "selectionNumber": 241,
+      "lemma": "pomidor",
+      "verdict": "PASS",
+      "assessment": "Pomidora/pomidory correct; accusative pomidora in example is legitimate.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "masculine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "pomidora"
+        },
+        {
+          "label": "nominative plural",
+          "value": "pomidory"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": []
+    },
+    {
+      "selectionNumber": 242,
+      "lemma": "ogórek",
+      "verdict": "PASS",
+      "assessment": "Ogórka/ogórki correct; freshness predicate and cucumber slices align.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "masculine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "ogórka"
+        },
+        {
+          "label": "nominative plural",
+          "value": "ogórki"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": []
+    },
+    {
+      "selectionNumber": 243,
+      "lemma": "cebula",
+      "verdict": "PASS",
+      "assessment": "Cebuli/cebule correct; individual bulb/food-produce Russian glosses are both appropriate.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "feminine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "cebuli"
+        },
+        {
+          "label": "nominative plural",
+          "value": "cebule"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": []
+    },
+    {
+      "selectionNumber": 244,
+      "lemma": "marchew",
+      "verdict": "PASS",
+      "assessment": "Marchwi/marchwie correct; marchewka valid separate-lemma alias; count/produce note adequate.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "feminine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "marchwi"
+        },
+        {
+          "label": "nominative plural",
+          "value": "marchwie"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": []
+    },
+    {
+      "selectionNumber": 245,
+      "lemma": "cukier",
+      "verdict": "PASS",
+      "assessment": "Cukru/cukry correct; plural chemical kinds is distinguished from individual cubes.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "masculine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "cukru"
+        },
+        {
+          "label": "nominative plural",
+          "value": "cukry"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": []
+    },
+    {
+      "selectionNumber": 246,
+      "lemma": "sól",
+      "verdict": "PASS",
+      "assessment": "Soli/sole correct; chemical kinds versus grains distinction is appropriate.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "feminine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "soli"
+        },
+        {
+          "label": "nominative plural",
+          "value": "sole"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": []
+    },
+    {
+      "selectionNumber": 247,
+      "lemma": "pieprz",
+      "verdict": "PASS",
+      "assessment": "Pieprzu/pieprze verified in WSJP spice sense; papryka is a wrong distractor only under the explicit spice/black-pepper sense. Keep that disambiguation visible.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "masculine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "pieprzu"
+        },
+        {
+          "label": "nominative plural",
+          "value": "pieprze"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": []
+    },
+    {
+      "selectionNumber": 248,
+      "lemma": "śniadanie",
+      "verdict": "PASS",
+      "assessment": "Śniadania/śniadania correct; meal example faithful; contextual image limitation is preserved.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "neuter"
+        },
+        {
+          "label": "genitive singular",
+          "value": "śniadania"
+        },
+        {
+          "label": "nominative plural",
+          "value": "śniadania"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS_WITH_PRESERVED_CONTEXT_LIMITATION",
+      "preservedUncertaintyFlags": [
+        "Meal identity is contextual; the text-free scene alone cannot reliably establish the time or meal name."
+      ],
+      "findings": []
+    },
+    {
+      "selectionNumber": 249,
+      "lemma": "obiad",
+      "verdict": "PASS",
+      "assessment": "Obiadu/obiady correct; main meal timing and English lunch/dinner variability appropriately explained.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "masculine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "obiadu"
+        },
+        {
+          "label": "nominative plural",
+          "value": "obiady"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS_WITH_PRESERVED_CONTEXT_LIMITATION",
+      "preservedUncertaintyFlags": [
+        "Meal identity is contextual; the text-free scene alone cannot reliably establish the time or meal name."
+      ],
+      "findings": []
+    },
+    {
+      "selectionNumber": 250,
+      "lemma": "kolacja",
+      "verdict": "PASS",
+      "assessment": "Kolacji/kolacje correct; evening meal note handles dinner/supper and preserved contextual flag.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "feminine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "kolacji"
+        },
+        {
+          "label": "nominative plural",
+          "value": "kolacje"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS_WITH_PRESERVED_CONTEXT_LIMITATION",
+      "preservedUncertaintyFlags": [
+        "Meal identity is contextual; the text-free scene alone cannot reliably establish the time or meal name."
+      ],
+      "findings": []
+    },
+    {
+      "selectionNumber": 251,
+      "lemma": "jedzenie",
+      "verdict": "FAIL",
+      "assessment": "Jedzenia/jedzenia verified in WSJP food sense; rare plural note accurate. Missing food synonyms recorded.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "neuter"
+        },
+        {
+          "label": "genitive singular",
+          "value": "jedzenia"
+        },
+        {
+          "label": "nominative plural",
+          "value": "jedzenia"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": [
+        {
+          "field": "acceptedAnswers",
+          "original": [
+            "jedzenie"
+          ],
+          "issue": "The general food / еда prompt also permits pożywienie and pokarm in the selected edible-things sense. These are lemmas, not inflections.",
+          "suggestedCorrection": "Accept at least [\"jedzenie\", \"pożywienie\", \"pokarm\"], or explicitly constrain a lemma-recall prompt so it does not mark these correct translations wrong. Explain register differences if exposed.",
+          "sources": [
+            "https://wsjp.pl/haslo/podglad/1800/jedzenie/4882410"
+          ],
+          "severity": "medium"
+        }
+      ]
+    },
+    {
+      "selectionNumber": 252,
+      "lemma": "napój",
+      "verdict": "PASS",
+      "assessment": "Napoju/napoje correct; drink/beverage gloss and glasses-of-drinks category scene align.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "masculine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "napoju"
+        },
+        {
+          "label": "nominative plural",
+          "value": "napoje"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": []
+    },
+    {
+      "selectionNumber": 253,
+      "lemma": "piwo",
+      "verdict": "PASS",
+      "assessment": "Piwa/piwa correct; serving interpretation makes małe piwo and Russian маленькое пиво valid.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "neuter"
+        },
+        {
+          "label": "genitive singular",
+          "value": "piwa"
+        },
+        {
+          "label": "nominative plural",
+          "value": "piwa"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": []
+    },
+    {
+      "selectionNumber": 254,
+      "lemma": "ciasto",
+      "verdict": "FAIL",
+      "assessment": "Ciasta/ciasta correct; apple-cake example faithful; standalone Russian торт prompt is too narrow for sole accepted ciasto.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "neuter"
+        },
+        {
+          "label": "genitive singular",
+          "value": "ciasta"
+        },
+        {
+          "label": "nominative plural",
+          "value": "ciasta"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": [
+        {
+          "field": "meaning.ru",
+          "original": "пирог; торт",
+          "issue": "The standalone торт gloss elicits Polish tort, a narrower layered/decorated cake subtype absent from acceptedAnswers. The apple-cake example and brief do not depict that subtype.",
+          "suggestedCorrection": "For this apple-cake/general baked-sweet sense use \"пирог; сладкая выпечка\" and add \"A layered celebration cake is tort / Слоёный праздничный торт — tort\" to usageNote. If retaining the торт prompt, accept tort for that prompt instead of treating it as wrong.",
+          "sources": [
+            "https://wsjp.pl/haslo/podglad/23077/tort/4311703/czekoladowy",
+            "https://wsjp.pl/haslo/podglad/3953/ciasto/2449275/wypiek"
+          ],
+          "severity": "medium"
+        }
+      ]
+    },
+    {
+      "selectionNumber": 255,
+      "lemma": "miasto",
+      "verdict": "PASS",
+      "assessment": "Miasta/miasta correct; town/city distinction is simplified but Polish broad category and urban brief align.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "neuter"
+        },
+        {
+          "label": "genitive singular",
+          "value": "miasta"
+        },
+        {
+          "label": "nominative plural",
+          "value": "miasta"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": []
+    },
+    {
+      "selectionNumber": 256,
+      "lemma": "wieś",
+      "verdict": "PASS",
+      "assessment": "Wsi/wsie correct; na wsi translated as countryside is justified by explicit usage note.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "feminine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "wsi"
+        },
+        {
+          "label": "nominative plural",
+          "value": "wsie"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": []
+    },
+    {
+      "selectionNumber": 257,
+      "lemma": "ulica",
+      "verdict": "PASS",
+      "assessment": "Ulicy/ulice correct; przy spokojnej ulicy and English on a quiet street are idiomatic equivalents.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "feminine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "ulicy"
+        },
+        {
+          "label": "nominative plural",
+          "value": "ulice"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": []
+    },
+    {
+      "selectionNumber": 258,
+      "lemma": "droga",
+      "verdict": "PASS",
+      "assessment": "Drogi/drogi correct; road versus other noun senses and adjective homograph explained.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "feminine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "drogi"
+        },
+        {
+          "label": "nominative plural",
+          "value": "drogi"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": []
+    },
+    {
+      "selectionNumber": 259,
+      "lemma": "adres",
+      "verdict": "PASS",
+      "assessment": "Adresu/adresy correct; hotel-address example faithful; existing text-free encoding warning retained.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "masculine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "adresu"
+        },
+        {
+          "label": "nominative plural",
+          "value": "adresy"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS_WITH_PRESERVED_CONTEXT_LIMITATION",
+      "preservedUncertaintyFlags": [
+        "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+      ],
+      "findings": []
+    },
+    {
+      "selectionNumber": 260,
+      "lemma": "miejsce",
+      "verdict": "PASS",
+      "assessment": "Miejsca/miejsca correct; available seat meaning distinguished from physical chair; flag retained.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "neuter"
+        },
+        {
+          "label": "genitive singular",
+          "value": "miejsca"
+        },
+        {
+          "label": "nominative plural",
+          "value": "miejsca"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS_WITH_PRESERVED_CONTEXT_LIMITATION",
+      "preservedUncertaintyFlags": [
+        "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+      ],
+      "findings": []
+    },
+    {
+      "selectionNumber": 261,
+      "lemma": "kraj",
+      "verdict": "FAIL",
+      "assessment": "Kraju/kraje and Poland example correct; missing państwo alias recorded and image flag retained.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "masculine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "kraju"
+        },
+        {
+          "label": "nominative plural",
+          "value": "kraje"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS_WITH_PRESERVED_CONTEXT_LIMITATION",
+      "preservedUncertaintyFlags": [
+        "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+      ],
+      "findings": [
+        {
+          "field": "acceptedAnswers",
+          "original": [
+            "kraj"
+          ],
+          "issue": "Country / страна, with Poland as the example, also permits państwo. The current list rejects a valid lemma in the selected country sense.",
+          "suggestedCorrection": "Accept [\"kraj\", \"państwo\"] for this sovereign-country prompt; explain that kraj can be broader in other contexts. Preserve the contextual-illustration flag.",
+          "sources": [
+            "https://wsjp.pl/haslo/podglad/9053/kraj",
+            "https://wsjp.pl/haslo/podglad/581/polska/4771769/kraj"
+          ],
+          "severity": "medium"
+        }
+      ]
+    },
+    {
+      "selectionNumber": 262,
+      "lemma": "świat",
+      "verdict": "PASS",
+      "assessment": "Świata/światy correct; world/fictional worlds distinction sensible; contextual flag retained.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "masculine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "świata"
+        },
+        {
+          "label": "nominative plural",
+          "value": "światy"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS_WITH_PRESERVED_CONTEXT_LIMITATION",
+      "preservedUncertaintyFlags": [
+        "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+      ],
+      "findings": []
+    },
+    {
+      "selectionNumber": 263,
+      "lemma": "samochód",
+      "verdict": "PASS",
+      "assessment": "Samochodu/samochody correct; auto alias is a valid lemma and parked-car example aligns.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "masculine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "samochodu"
+        },
+        {
+          "label": "nominative plural",
+          "value": "samochody"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": []
+    },
+    {
+      "selectionNumber": 264,
+      "lemma": "autobus",
+      "verdict": "FAIL",
+      "assessment": "Autobusu/autobusy correct; directed-trip translation error recorded in EN and RU.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "masculine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "autobusu"
+        },
+        {
+          "label": "nominative plural",
+          "value": "autobusy"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": [
+        {
+          "field": "example.en",
+          "original": "I take the bus to work.",
+          "issue": "Jadę describes a directed trip; the English simple-present translation defaults to a commuting habit rather than the current trip.",
+          "suggestedCorrection": "I am going to work by bus.",
+          "sources": [
+            "https://wsjp.pl/haslo/podglad/19013/jechac/5048584/samochodem"
+          ],
+          "severity": "medium"
+        },
+        {
+          "field": "example.ru",
+          "original": "Я езжу на работу на автобусе.",
+          "issue": "Езжу denotes repeated/multidirectional travel; Polish Jadę is the current directed trip. This is a real motion-verb mismatch.",
+          "suggestedCorrection": "Я еду на работу на автобусе.",
+          "sources": [
+            "https://wsjp.pl/haslo/podglad/19013/jechac/5048584/samochodem"
+          ],
+          "severity": "medium"
+        }
+      ]
+    },
+    {
+      "selectionNumber": 265,
+      "lemma": "tramwaj",
+      "verdict": "PASS",
+      "assessment": "Tramwaju/tramwaje correct; Russian tram идёт is idiomatic route usage, not an error.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "masculine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "tramwaju"
+        },
+        {
+          "label": "nominative plural",
+          "value": "tramwaje"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": []
+    },
+    {
+      "selectionNumber": 266,
+      "lemma": "pociąg",
+      "verdict": "PASS",
+      "assessment": "Pociągu/pociągi correct; departure-in-ten-minutes translations faithful; alternate attraction sense noted.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "masculine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "pociągu"
+        },
+        {
+          "label": "nominative plural",
+          "value": "pociągi"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": []
+    },
+    {
+      "selectionNumber": 267,
+      "lemma": "samolot",
+      "verdict": "PASS",
+      "assessment": "Samolotu/samoloty correct; plane/airplane aliases are English gloss variants, Polish lemma remains samolot.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "masculine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "samolotu"
+        },
+        {
+          "label": "nominative plural",
+          "value": "samoloty"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": []
+    },
+    {
+      "selectionNumber": 268,
+      "lemma": "rower",
+      "verdict": "PASS",
+      "assessment": "Roweru/rowery correct; directed cycling-trip translations faithfully preserve movement.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "masculine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "roweru"
+        },
+        {
+          "label": "nominative plural",
+          "value": "rowery"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": []
+    },
+    {
+      "selectionNumber": 269,
+      "lemma": "bilet",
+      "verdict": "PASS",
+      "assessment": "Biletu/bilety correct; buying train ticket is natural, accepted lemma not an oblique form.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "masculine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "biletu"
+        },
+        {
+          "label": "nominative plural",
+          "value": "bilety"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": []
+    },
+    {
+      "selectionNumber": 270,
+      "lemma": "dworzec",
+      "verdict": "FAIL",
+      "assessment": "Dworca/dworce correct; railway-station English answer ambiguity recorded.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "masculine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "dworca"
+        },
+        {
+          "label": "nominative plural",
+          "value": "dworce"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": [
+        {
+          "field": "meaning.en / acceptedAnswers",
+          "original": "railway station / [\"dworzec\"]",
+          "issue": "English railway station also naturally elicits stacja or stacja kolejowa. Dworzec specifically evokes the equipped station/terminal premises; the current gloss does not convey that distinction.",
+          "suggestedCorrection": "Either accept [\"dworzec\", \"stacja\", \"stacja kolejowa\"] for the broad English prompt, or narrow the prompt to \"railway station with passenger buildings and platforms\" and explain the distinction from stacja in usageNote.",
+          "sources": [
+            "https://wsjp.pl/haslo/podglad/7889/dworzec/2029239/miejsce",
+            "https://wsjp.pl/haslo/podglad/7055/stacja/5052685/kolejowa"
+          ],
+          "severity": "medium"
+        }
+      ]
+    },
+    {
+      "selectionNumber": 271,
+      "lemma": "lotnisko",
+      "verdict": "PASS",
+      "assessment": "Lotniska/lotniska correct; destination na lotnisko naturally translates в аэропорт.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "neuter"
+        },
+        {
+          "label": "genitive singular",
+          "value": "lotniska"
+        },
+        {
+          "label": "nominative plural",
+          "value": "lotniska"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": []
+    },
+    {
+      "selectionNumber": 272,
+      "lemma": "przystanek",
+      "verdict": "PASS",
+      "assessment": "Przystanku/przystanki correct; designated public transport stop sense explicitly separated from action.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "masculine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "przystanku"
+        },
+        {
+          "label": "nominative plural",
+          "value": "przystanki"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": []
+    },
+    {
+      "selectionNumber": 273,
+      "lemma": "podróż",
+      "verdict": "PASS",
+      "assessment": "Podróży/podróże correct; duration example aligns with journey/trip; contextual flag retained.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "feminine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "podróży"
+        },
+        {
+          "label": "nominative plural",
+          "value": "podróże"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS_WITH_PRESERVED_CONTEXT_LIMITATION",
+      "preservedUncertaintyFlags": [
+        "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+      ],
+      "findings": []
+    },
+    {
+      "selectionNumber": 274,
+      "lemma": "wakacje",
+      "verdict": "FAIL",
+      "assessment": "Plural-only wakacje, genitive wakacji correct; Russian отпуск ambiguity recorded despite existing note.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "plural only (non-masculine-personal)"
+        },
+        {
+          "label": "genitive singular",
+          "value": "not applicable: plural-only noun"
+        },
+        {
+          "label": "nominative plural",
+          "value": "wakacje"
+        },
+        {
+          "label": "genitive plural",
+          "value": "wakacji"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS_WITH_PRESERVED_CONTEXT_LIMITATION",
+      "preservedUncertaintyFlags": [
+        "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+      ],
+      "findings": [
+        {
+          "field": "meaning.ru",
+          "original": "летние каникулы; отпуск",
+          "issue": "The standalone отпуск gloss directly elicits urlop, while usageNote explicitly refuses urlop as an exact equivalent. The summer-holidays selected sense should not advertise formally granted leave as an unqualified equivalent.",
+          "suggestedCorrection": "Use \"летние каникулы; отдых во время каникул\" for the selected sense. Preserve the existing explanation distinguishing urlop and the contextual-illustration flag.",
+          "sources": [],
+          "severity": "medium"
+        }
+      ]
+    },
+    {
+      "selectionNumber": 275,
+      "lemma": "hotel",
+      "verdict": "PASS",
+      "assessment": "Hotelu/hotele correct; гостиница/отель both faithful; station proximity translations align.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "masculine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "hotelu"
+        },
+        {
+          "label": "nominative plural",
+          "value": "hotele"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": []
+    },
+    {
+      "selectionNumber": 276,
+      "lemma": "sklep",
+      "verdict": "PASS",
+      "assessment": "Sklepu/sklepy correct; po chleb rendered naturally as to buy bread/за хлебом.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "masculine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "sklepu"
+        },
+        {
+          "label": "nominative plural",
+          "value": "sklepy"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": []
+    },
+    {
+      "selectionNumber": 277,
+      "lemma": "restauracja",
+      "verdict": "PASS",
+      "assessment": "Restauracji/restauracje correct; eating obiad rendered naturally as lunch/обедать.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "feminine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "restauracji"
+        },
+        {
+          "label": "nominative plural",
+          "value": "restauracje"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": []
+    },
+    {
+      "selectionNumber": 278,
+      "lemma": "kawiarnia",
+      "verdict": "PASS",
+      "assessment": "Kawiarni/kawiarnie correct; café/coffee shop and future meeting example align.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "feminine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "kawiarni"
+        },
+        {
+          "label": "nominative plural",
+          "value": "kawiarnie"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": []
+    },
+    {
+      "selectionNumber": 279,
+      "lemma": "park",
+      "verdict": "PASS",
+      "assessment": "Parku/parki correct; public recreation area distinguished from parking; walking translations faithful.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "masculine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "parku"
+        },
+        {
+          "label": "nominative plural",
+          "value": "parki"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": []
+    },
+    {
+      "selectionNumber": 280,
+      "lemma": "most",
+      "verdict": "PASS",
+      "assessment": "Mostu/mosty correct; crossing example and bank-to-bank bridge description align.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "masculine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "mostu"
+        },
+        {
+          "label": "nominative plural",
+          "value": "mosty"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": []
+    },
+    {
+      "selectionNumber": 281,
+      "lemma": "mapa",
+      "verdict": "PASS",
+      "assessment": "Mapy/mapy correct; map versus Russian карта other senses anchored by travel example.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "feminine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "mapy"
+        },
+        {
+          "label": "nominative plural",
+          "value": "mapy"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": []
+    },
+    {
+      "selectionNumber": 282,
+      "lemma": "plecak",
+      "verdict": "PASS",
+      "assessment": "Plecaka/plecaki correct; water-in-backpack example and two-strap backpack brief align.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "masculine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "plecaka"
+        },
+        {
+          "label": "nominative plural",
+          "value": "plecaki"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": []
+    },
+    {
+      "selectionNumber": 283,
+      "lemma": "praca",
+      "verdict": "PASS",
+      "assessment": "Pracy/prace correct; employment singular versus tasks/works plural note prevents false multiple-jobs inference.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "feminine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "pracy"
+        },
+        {
+          "label": "nominative plural",
+          "value": "prace"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS_WITH_PRESERVED_CONTEXT_LIMITATION",
+      "preservedUncertaintyFlags": [
+        "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+      ],
+      "findings": []
+    },
+    {
+      "selectionNumber": 284,
+      "lemma": "szkoła",
+      "verdict": "PASS",
+      "assessment": "Szkoły/szkoły correct; daughter attends school naturally translated with habitual motion.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "feminine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "szkoły"
+        },
+        {
+          "label": "nominative plural",
+          "value": "szkoły"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": []
+    },
+    {
+      "selectionNumber": 285,
+      "lemma": "lekcja",
+      "verdict": "PASS",
+      "assessment": "Lekcji/lekcje correct; school-lesson sense and starts-at-eight example align; contextual flag retained.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "feminine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "lekcji"
+        },
+        {
+          "label": "nominative plural",
+          "value": "lekcje"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS_WITH_PRESERVED_CONTEXT_LIMITATION",
+      "preservedUncertaintyFlags": [
+        "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+      ],
+      "findings": []
+    },
+    {
+      "selectionNumber": 286,
+      "lemma": "kurs",
+      "verdict": "PASS",
+      "assessment": "Kursu/kursy correct; female Polish past tense faithfully reflected in Russian записалась.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "masculine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "kursu"
+        },
+        {
+          "label": "nominative plural",
+          "value": "kursy"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS_WITH_PRESERVED_CONTEXT_LIMITATION",
+      "preservedUncertaintyFlags": [
+        "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+      ],
+      "findings": []
+    },
+    {
+      "selectionNumber": 287,
+      "lemma": "język",
+      "verdict": "PASS",
+      "assessment": "Języka/języki correct; Uczę się + genitive new-language example correct; tongue sense separated.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "masculine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "języka"
+        },
+        {
+          "label": "nominative plural",
+          "value": "języki"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS_WITH_PRESERVED_CONTEXT_LIMITATION",
+      "preservedUncertaintyFlags": [
+        "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+      ],
+      "findings": []
+    },
+    {
+      "selectionNumber": 288,
+      "lemma": "słowo",
+      "verdict": "FAIL",
+      "assessment": "Słowa/słowa correct; missing synonymous lemma wyraz recorded; contextual flag retained.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "neuter"
+        },
+        {
+          "label": "genitive singular",
+          "value": "słowa"
+        },
+        {
+          "label": "nominative plural",
+          "value": "słowa"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS_WITH_PRESERVED_CONTEXT_LIMITATION",
+      "preservedUncertaintyFlags": [
+        "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+      ],
+      "findings": [
+        {
+          "field": "acceptedAnswers",
+          "original": [
+            "słowo"
+          ],
+          "issue": "For word / слово in this linguistic example, wyraz is a valid synonymous lemma and would be rejected.",
+          "suggestedCorrection": "Accept [\"słowo\", \"wyraz\"]; keep the distinction from other senses such as an expression or a promise in a usage note if needed.",
+          "sources": [
+            "https://rjp.pan.pl/slowo-a-wyraz/"
+          ],
+          "severity": "medium"
+        }
+      ]
+    },
+    {
+      "selectionNumber": 289,
+      "lemma": "zdanie",
+      "verdict": "PASS",
+      "assessment": "Zdania/zdania correct; imperative one short sentence translates accurately; opinion sense note correct.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "neuter"
+        },
+        {
+          "label": "genitive singular",
+          "value": "zdania"
+        },
+        {
+          "label": "nominative plural",
+          "value": "zdania"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS_WITH_PRESERVED_CONTEXT_LIMITATION",
+      "preservedUncertaintyFlags": [
+        "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+      ],
+      "findings": []
+    },
+    {
+      "selectionNumber": 290,
+      "lemma": "pytanie",
+      "verdict": "PASS",
+      "assessment": "Pytania/pytania correct; question for/to teacher is natural cross-language equivalence.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "neuter"
+        },
+        {
+          "label": "genitive singular",
+          "value": "pytania"
+        },
+        {
+          "label": "nominative plural",
+          "value": "pytania"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS_WITH_PRESERVED_CONTEXT_LIMITATION",
+      "preservedUncertaintyFlags": [
+        "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+      ],
+      "findings": []
+    },
+    {
+      "selectionNumber": 291,
+      "lemma": "odpowiedź",
+      "verdict": "PASS",
+      "assessment": "Odpowiedzi/odpowiedzi correct; answer-to-question government and translations align.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "feminine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "odpowiedzi"
+        },
+        {
+          "label": "nominative plural",
+          "value": "odpowiedzi"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS_WITH_PRESERVED_CONTEXT_LIMITATION",
+      "preservedUncertaintyFlags": [
+        "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+      ],
+      "findings": []
+    },
+    {
+      "selectionNumber": 292,
+      "lemma": "książka",
+      "verdict": "PASS",
+      "assessment": "Książki/książki correct; interesting-book example and hardcover-book brief align.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "feminine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "książki"
+        },
+        {
+          "label": "nominative plural",
+          "value": "książki"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": []
+    },
+    {
+      "selectionNumber": 293,
+      "lemma": "zeszyt",
+      "verdict": "FAIL",
+      "assessment": "Zeszytu/zeszyty correct; English my notebook is a reasonable contextual possessive, but notebook prompt needs narrower school sense or alias handling.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "masculine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "zeszytu"
+        },
+        {
+          "label": "nominative plural",
+          "value": "zeszyty"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": [
+        {
+          "field": "meaning.en / usageNote",
+          "original": "notebook; exercise book / absent",
+          "issue": "The broad notebook gloss also permits notatnik. The selected thin school exercise-book sense can be taught precisely, but the current English prompt is broader and no note distinguishes it.",
+          "suggestedCorrection": "Use \"school notebook; exercise book\" and add \"Here this is a school exercise book (zeszyt); a notebook primarily for personal notes is notatnik / Здесь школьная тетрадь — zeszyt; записная книжка — notatnik.\" Alternatively accept notatnik for a broad notebook-only prompt.",
+          "sources": [
+            "https://wsjp.pl/haslo/podglad/35546/notatnik/3939967/zeszyt"
+          ],
+          "severity": "medium"
+        }
+      ]
+    },
+    {
+      "selectionNumber": 294,
+      "lemma": "długopis",
+      "verdict": "PASS",
+      "assessment": "Długopisu/długopisy correct; polite future question equivalent in EN/RU; ballpoint versus fountain pen note useful.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "masculine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "długopisu"
+        },
+        {
+          "label": "nominative plural",
+          "value": "długopisy"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": []
+    },
+    {
+      "selectionNumber": 295,
+      "lemma": "papier",
+      "verdict": "PASS",
+      "assessment": "Papieru/papiery correct; material/type/documents and individual sheets distinction accurate.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "masculine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "papieru"
+        },
+        {
+          "label": "nominative plural",
+          "value": "papiery"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": []
+    },
+    {
+      "selectionNumber": 296,
+      "lemma": "biuro",
+      "verdict": "PASS",
+      "assessment": "Biura/biura correct; locative biurze and office-space translations align.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "neuter"
+        },
+        {
+          "label": "genitive singular",
+          "value": "biura"
+        },
+        {
+          "label": "nominative plural",
+          "value": "biura"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": []
+    },
+    {
+      "selectionNumber": 297,
+      "lemma": "firma",
+      "verdict": "FAIL",
+      "assessment": "Firmy/firmy correct; employment count translates naturally; missing przedsiębiorstwo alias recorded.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "feminine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "firmy"
+        },
+        {
+          "label": "nominative plural",
+          "value": "firmy"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS_WITH_PRESERVED_CONTEXT_LIMITATION",
+      "preservedUncertaintyFlags": [
+        "Illustration is contextual and cannot uniquely encode this sense without the written meaning and example; review before any image-only recognition task."
+      ],
+      "findings": [
+        {
+          "field": "acceptedAnswers",
+          "original": [
+            "firma"
+          ],
+          "issue": "Company / business / компания / фирма also permits the dictionary synonym przedsiębiorstwo; the current answer list rejects it.",
+          "suggestedCorrection": "Accept [\"firma\", \"przedsiębiorstwo\"]. A short note may identify przedsiębiorstwo as the more formal business-entity term.",
+          "sources": [
+            "https://wsjp.pl/haslo/podglad/4247/przedsiebiorstwo"
+          ],
+          "severity": "medium"
+        }
+      ]
+    },
+    {
+      "selectionNumber": 298,
+      "lemma": "pracownik",
+      "verdict": "PASS",
+      "assessment": "Pracownika/pracownicy masculine-personal forms correct; feminine counterpart is explicitly taught.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "masculine personal"
+        },
+        {
+          "label": "genitive singular",
+          "value": "pracownika"
+        },
+        {
+          "label": "nominative plural",
+          "value": "pracownicy"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": []
+    },
+    {
+      "selectionNumber": 299,
+      "lemma": "nauczyciel",
+      "verdict": "PASS",
+      "assessment": "Nauczyciela/nauczyciele masculine-personal forms correct; feminine counterpart explicit; teacher example faithful.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "masculine personal"
+        },
+        {
+          "label": "genitive singular",
+          "value": "nauczyciela"
+        },
+        {
+          "label": "nominative plural",
+          "value": "nauczyciele"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": []
+    },
+    {
+      "selectionNumber": 300,
+      "lemma": "student",
+      "verdict": "PASS",
+      "assessment": "Studenta/studenci masculine-personal forms correct; higher education versus school pupil explicitly separated.",
+      "checkedFields": [
+        "lemma",
+        "partOfSpeech",
+        "sense",
+        "meaning.en",
+        "meaning.ru",
+        "forms (every supplied item)",
+        "example.pl",
+        "example.en",
+        "example.ru",
+        "acceptedAnswers",
+        "recognitionDistractors (all three)",
+        "illustrationBrief (semantic text only)",
+        "usageNote (present or needed)",
+        "uncertaintyFlags"
+      ],
+      "formsReviewed": [
+        {
+          "label": "gender",
+          "value": "masculine personal"
+        },
+        {
+          "label": "genitive singular",
+          "value": "studenta"
+        },
+        {
+          "label": "nominative plural",
+          "value": "studenci"
+        }
+      ],
+      "recognition": {
+        "verdict": "PASS",
+        "distractorCount": 3,
+        "optionsIncludingTarget": 4,
+        "allThreeWrongForSelectedSense": true
+      },
+      "illustrationBriefSemanticAlignment": "PASS",
+      "preservedUncertaintyFlags": [],
+      "findings": []
+    }
+  ]
+}

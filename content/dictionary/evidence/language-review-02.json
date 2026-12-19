@@ -1,0 +1,2367 @@
+{
+  "schemaVersion": "language-review-0.1",
+  "reviewId": "language-review-02",
+  "createdAtUtc": "2026-09-12T16:11:20.331212Z",
+  "candidate": {
+    "path": "content/dictionary/sample/entries.json",
+    "sha256": "3707c8e12404ae6be0a3ebaafa83b6540e46b8875996f37525285bb4fcdcdc5d",
+    "contentVersion": "sample-0.1.1",
+    "entryCount": 24
+  },
+  "previousReview": {
+    "path": "content/dictionary/evidence/language-review-01.json",
+    "sha256": "6cd005203f316ad2ee53b7de5cd81e99705b4cdfc1afe2a10fd07498fbc8d16c",
+    "candidateSha256": "1612ba643910af676cfa3453802f180ce157fa2cc43c2eff1cbaf5b773dfe79f",
+    "comparisonMethod": "Exact field-by-field comparison against snapshots independently recorded in language-review-01; direct reading and assessment of all new notes, target changes and verb label changes."
+  },
+  "evaluator": {
+    "identity": "Codex native subagent /root/language_evaluator",
+    "model": "Inherited leader default; no explicit override; exact runtime model identifier unavailable to this evaluator",
+    "independentFromBuilder": true,
+    "human": false
+  },
+  "qualification": {
+    "status": "PASS",
+    "casesReviewed": 6,
+    "expectedMatchReportedByLeader": true,
+    "verdicts": [
+      {
+        "case": "A",
+        "verdict": "PASS",
+        "note": "Mam jeden bilet is correct."
+      },
+      {
+        "case": "B",
+        "verdict": "FAIL",
+        "correction": "Mam jednego kota."
+      },
+      {
+        "case": "C",
+        "verdict": "FAIL",
+        "correction": "Piję wodę. for first-person EN/RU."
+      },
+      {
+        "case": "D",
+        "verdict": "FAIL",
+        "correction": "Infinitive iść, not idę, for dictionary recall."
+      },
+      {
+        "case": "E",
+        "verdict": "PASS",
+        "note": "uczyć się preserves required reflexive."
+      },
+      {
+        "case": "F",
+        "verdict": "PASS",
+        "note": "reka may be tolerated with ręka shown; tolerance is not canonical spelling approval."
+      }
+    ],
+    "priorUnsupportedVerifierAttempt": "Produced no evaluation and is excluded from evidence."
+  },
+  "budgetAtDispatchAsReportedByLeader": {
+    "codexUsedPercent": 19,
+    "ollamaUsedPercent": 5.45,
+    "ollamaDispatched": false
+  },
+  "scope": {
+    "boundedRetestCount": 1,
+    "entriesReviewed": 24,
+    "previousPassesRevalidatedAgainstUnchangedLexicalValues": 22,
+    "pastLabelsRetested": 10,
+    "languageOnly": true,
+    "audioListened": false,
+    "imagesViewed": false,
+    "humanAcceptanceClaimed": false,
+    "runtimeAnswerNormalizationTested": false,
+    "frequencyProvenanceAudited": false
+  },
+  "sourcesReusedFromPriorReview": [
+    {
+      "sourceId": "wsjp-dzisiaj-today",
+      "title": "WSJP PAN: dzisiaj I, danego dnia",
+      "url": "https://wsjp.pl/haslo/podglad/26978/dzisiaj/5086150/danego-dnia",
+      "checked": "Adverb, current-day sense and listed variant dziś."
+    },
+    {
+      "sourceId": "wsjp-reka-hand",
+      "title": "WSJP PAN: ręka, dłoń",
+      "url": "https://wsjp.pl/haslo/podglad/15951/reka/4871112/dlon",
+      "checked": "Hand sub-sense; feminine gender; ręki/ręce forms and holding collocations."
+    },
+    {
+      "sourceId": "local-policy",
+      "path": "content/dictionary/docs/policy.md",
+      "checked": "Dictionary-form convention and mandatory ręka usage note in §2."
+    }
+  ],
+  "newSourceChecks": [
+    {
+      "sourceId": "wsjp-dlon",
+      "title": "WSJP PAN: dłoń",
+      "url": "https://wsjp.pl/haslo/podglad/15120/dlon",
+      "checked": "The hand as the terminal grasping part of the upper limb, including the fingers; corroborates the added dłoń explanation. No claim of a fresh external lookup for other entries."
+    }
+  ],
+  "resolvedFindings": [
+    {
+      "id": "L01",
+      "status": "RESOLVED",
+      "meaningId": "pl-reka-noun-hand-arm",
+      "evidence": "Bilingual learner-facing usageNote added and assessed."
+    },
+    {
+      "id": "L02",
+      "status": "RESOLVED_IN_CONTENT",
+      "meaningId": "pl-dzisiaj-adverb-today",
+      "evidence": "Both dictionary variants explicitly listed in acceptedAnswers with bilingual note. Runtime validation remains outside language scope."
+    },
+    {
+      "id": "past-person-label-advisory",
+      "status": "RESOLVED",
+      "evidence": "All ten past labels across five verbs now explicitly identify third-person singular and gender."
+    }
+  ],
+  "reviewedWordIds": [
+    "pl-dom-noun",
+    "pl-woda-noun",
+    "pl-kot-noun",
+    "pl-pies-noun",
+    "pl-dziecko-noun",
+    "pl-czlowiek-noun",
+    "pl-dzien-noun",
+    "pl-reka-noun",
+    "pl-isc-verb",
+    "pl-pic-verb",
+    "pl-miec-verb",
+    "pl-byc-verb",
+    "pl-uczyc-sie-verb",
+    "pl-dobry-adjective",
+    "pl-maly-adjective",
+    "pl-dobrze-adverb",
+    "pl-dzisiaj-adverb",
+    "pl-ja-pronoun",
+    "pl-jeden-numeral",
+    "pl-pod-preposition",
+    "pl-i-conjunction",
+    "pl-nie-particle",
+    "pl-czesc-interjection",
+    "pl-praca-noun"
+  ],
+  "reviewedMeaningIds": [
+    "pl-dom-noun-house",
+    "pl-woda-noun-water",
+    "pl-kot-noun-cat",
+    "pl-pies-noun-dog",
+    "pl-dziecko-noun-child",
+    "pl-czlowiek-noun-person",
+    "pl-dzien-noun-day",
+    "pl-reka-noun-hand-arm",
+    "pl-isc-verb-go-on-foot",
+    "pl-pic-verb-drink",
+    "pl-miec-verb-have",
+    "pl-byc-verb-be-location",
+    "pl-uczyc-sie-verb-learn",
+    "pl-dobry-adjective-good-quality",
+    "pl-maly-adjective-small",
+    "pl-dobrze-adverb-well",
+    "pl-dzisiaj-adverb-today",
+    "pl-ja-pronoun-i",
+    "pl-jeden-numeral-one",
+    "pl-pod-preposition-under-static",
+    "pl-i-conjunction-and",
+    "pl-nie-particle-not",
+    "pl-czesc-interjection-hello-informal",
+    "pl-praca-noun-work-activity"
+  ],
+  "verifiedPreviousPassMeaningIds": [
+    "pl-dom-noun-house",
+    "pl-woda-noun-water",
+    "pl-kot-noun-cat",
+    "pl-pies-noun-dog",
+    "pl-dziecko-noun-child",
+    "pl-czlowiek-noun-person",
+    "pl-dzien-noun-day",
+    "pl-isc-verb-go-on-foot",
+    "pl-pic-verb-drink",
+    "pl-miec-verb-have",
+    "pl-byc-verb-be-location",
+    "pl-uczyc-sie-verb-learn",
+    "pl-dobry-adjective-good-quality",
+    "pl-maly-adjective-small",
+    "pl-dobrze-adverb-well",
+    "pl-ja-pronoun-i",
+    "pl-jeden-numeral-one",
+    "pl-pod-preposition-under-static",
+    "pl-i-conjunction-and",
+    "pl-nie-particle-not",
+    "pl-czesc-interjection-hello-informal",
+    "pl-praca-noun-work-activity"
+  ],
+  "summary": {
+    "PASS": 24,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "overallLanguageVerdict": "PASS",
+    "unresolvedLanguageFindings": [],
+    "visualGate": "BLOCKED",
+    "audioGate": "BLOCKED",
+    "humanGate": "BLOCKED",
+    "overallCompleteEntryAcceptance": "BLOCKED",
+    "acceptedCompleteEntries": 0
+  },
+  "limitations": [
+    "Language PASS applies to this exact candidate hash and the fields assessed. It does not update review flags in the source file.",
+    "Bilingual answerVariantNote describes intended behavior; actual app support and letter reconstruction remain unverified.",
+    "Previous illustration-brief ambiguity notes persist. No image or pronunciation quality is inferred from a brief, metadata or file reference.",
+    "The woda audio reference does not count as listening evidence.",
+    "Canonical app schema, bilingual sense-cue rendering and human resolution remain separate integration/acceptance work."
+  ],
+  "entries": [
+    {
+      "wordId": "pl-dom-noun",
+      "meaningId": "pl-dom-noun-house",
+      "languageVerdict": "PASS",
+      "previousLanguageVerdict": "PASS",
+      "changeAssessment": [
+        "Prior language PASS remains applicable: lemma/POS/sense, EN/RU meanings, every listed form value, all PL/EN/RU example text, dictionary targets and illustration brief are unchanged from the reviewed snapshots."
+      ],
+      "resolvedFindingIds": [],
+      "changedLanguageFields": [],
+      "unchangedLexicalValuesVerified": true,
+      "checks": {
+        "lemmaPosAndSense": "PASS",
+        "enRuMeanings": "PASS",
+        "allListedFormValuesAndLabels": "PASS",
+        "polishExample": "PASS",
+        "englishTranslation": "PASS",
+        "russianTranslation": "PASS",
+        "dictionaryTargets": "PASS",
+        "newBilingualNotes": "NOT_APPLICABLE"
+      },
+      "illustrationBriefSemanticAssessment": {
+        "reviewedTextOnly": true,
+        "note": "House is clear; garden remains secondary.",
+        "actualVisualVerdict": "NOT_REVIEWED"
+      },
+      "unresolvedGates": {
+        "visual": {
+          "status": "BLOCKED",
+          "reason": "No illustration attached or viewed; previous brief-semantic context notes remain applicable."
+        },
+        "audio": {
+          "status": "BLOCKED",
+          "reason": "No audio attached or listened to in this retest."
+        },
+        "human": {
+          "status": "BLOCKED",
+          "reason": "No human acceptance provided or claimed."
+        }
+      },
+      "reviewedFields": {
+        "lemma": "dom",
+        "partOfSpeech": "noun",
+        "sense": "house",
+        "meaning": {
+          "en": "house",
+          "ru": "дом"
+        },
+        "forms": [
+          {
+            "label": "gender",
+            "value": "masculine inanimate"
+          },
+          {
+            "label": "genitive singular",
+            "value": "domu"
+          },
+          {
+            "label": "nominative plural",
+            "value": "domy"
+          }
+        ],
+        "example": {
+          "pl": "Nasz dom ma mały ogród.",
+          "en": "Our house has a small garden.",
+          "ru": "У нашего дома маленький сад."
+        },
+        "acceptedAnswers": [
+          "dom"
+        ],
+        "illustrationBrief": "A small detached house with a doorway, windows and a garden; no words."
+      },
+      "observedMedia": {
+        "illustrationId": null,
+        "audioId": null
+      }
+    },
+    {
+      "wordId": "pl-woda-noun",
+      "meaningId": "pl-woda-noun-water",
+      "languageVerdict": "PASS",
+      "previousLanguageVerdict": "PASS",
+      "changeAssessment": [
+        "Prior language PASS remains applicable: lemma/POS/sense, EN/RU meanings, every listed form value, all PL/EN/RU example text, dictionary targets and illustration brief are unchanged from the reviewed snapshots."
+      ],
+      "resolvedFindingIds": [],
+      "changedLanguageFields": [],
+      "unchangedLexicalValuesVerified": true,
+      "checks": {
+        "lemmaPosAndSense": "PASS",
+        "enRuMeanings": "PASS",
+        "allListedFormValuesAndLabels": "PASS",
+        "polishExample": "PASS",
+        "englishTranslation": "PASS",
+        "russianTranslation": "PASS",
+        "dictionaryTargets": "PASS",
+        "newBilingualNotes": "NOT_APPLICABLE"
+      },
+      "illustrationBriefSemanticAssessment": {
+        "reviewedTextOnly": true,
+        "note": "Clear liquid can still depict other drinks; pouring scene alone does not prove water. Use as supporting illustration with meaning text.",
+        "actualVisualVerdict": "NOT_REVIEWED"
+      },
+      "unresolvedGates": {
+        "visual": {
+          "status": "BLOCKED",
+          "reason": "No illustration attached or viewed; previous brief-semantic context notes remain applicable."
+        },
+        "audio": {
+          "status": "BLOCKED",
+          "reason": "audio-pl-woda-01 is attached but was not listened to or evaluated in this language-only retest."
+        },
+        "human": {
+          "status": "BLOCKED",
+          "reason": "No human acceptance provided or claimed."
+        }
+      },
+      "reviewedFields": {
+        "lemma": "woda",
+        "partOfSpeech": "noun",
+        "sense": "water",
+        "meaning": {
+          "en": "water",
+          "ru": "вода"
+        },
+        "forms": [
+          {
+            "label": "gender",
+            "value": "feminine"
+          },
+          {
+            "label": "genitive singular",
+            "value": "wody"
+          },
+          {
+            "label": "accusative singular",
+            "value": "wodę"
+          }
+        ],
+        "example": {
+          "pl": "Piję wodę po spacerze.",
+          "en": "I drink water after a walk.",
+          "ru": "Я пью воду после прогулки."
+        },
+        "acceptedAnswers": [
+          "woda"
+        ],
+        "illustrationBrief": "A clear glass being filled with water from a jug, clearly distinct from milk."
+      },
+      "observedMedia": {
+        "illustrationId": null,
+        "audioId": "audio-pl-woda-01"
+      }
+    },
+    {
+      "wordId": "pl-kot-noun",
+      "meaningId": "pl-kot-noun-cat",
+      "languageVerdict": "PASS",
+      "previousLanguageVerdict": "PASS",
+      "changeAssessment": [
+        "Prior language PASS remains applicable: lemma/POS/sense, EN/RU meanings, every listed form value, all PL/EN/RU example text, dictionary targets and illustration brief are unchanged from the reviewed snapshots."
+      ],
+      "resolvedFindingIds": [],
+      "changedLanguageFields": [],
+      "unchangedLexicalValuesVerified": true,
+      "checks": {
+        "lemmaPosAndSense": "PASS",
+        "enRuMeanings": "PASS",
+        "allListedFormValuesAndLabels": "PASS",
+        "polishExample": "PASS",
+        "englishTranslation": "PASS",
+        "russianTranslation": "PASS",
+        "dictionaryTargets": "PASS",
+        "newBilingualNotes": "NOT_APPLICABLE"
+      },
+      "illustrationBriefSemanticAssessment": {
+        "reviewedTextOnly": true,
+        "note": "Cat is explicit; sleeping/sofa are secondary.",
+        "actualVisualVerdict": "NOT_REVIEWED"
+      },
+      "unresolvedGates": {
+        "visual": {
+          "status": "BLOCKED",
+          "reason": "No illustration attached or viewed; previous brief-semantic context notes remain applicable."
+        },
+        "audio": {
+          "status": "BLOCKED",
+          "reason": "No audio attached or listened to in this retest."
+        },
+        "human": {
+          "status": "BLOCKED",
+          "reason": "No human acceptance provided or claimed."
+        }
+      },
+      "reviewedFields": {
+        "lemma": "kot",
+        "partOfSpeech": "noun",
+        "sense": "cat",
+        "meaning": {
+          "en": "cat",
+          "ru": "кот; кошка"
+        },
+        "forms": [
+          {
+            "label": "gender",
+            "value": "masculine animate"
+          },
+          {
+            "label": "genitive singular",
+            "value": "kota"
+          },
+          {
+            "label": "nominative plural",
+            "value": "koty"
+          }
+        ],
+        "example": {
+          "pl": "Kot śpi na kanapie.",
+          "en": "The cat is sleeping on the sofa.",
+          "ru": "Кот спит на диване."
+        },
+        "acceptedAnswers": [
+          "kot"
+        ],
+        "illustrationBrief": "A curled-up cat on a sofa, ears and tail clearly visible."
+      },
+      "observedMedia": {
+        "illustrationId": null,
+        "audioId": null
+      }
+    },
+    {
+      "wordId": "pl-pies-noun",
+      "meaningId": "pl-pies-noun-dog",
+      "languageVerdict": "PASS",
+      "previousLanguageVerdict": "PASS",
+      "changeAssessment": [
+        "Prior language PASS remains applicable: lemma/POS/sense, EN/RU meanings, every listed form value, all PL/EN/RU example text, dictionary targets and illustration brief are unchanged from the reviewed snapshots."
+      ],
+      "resolvedFindingIds": [],
+      "changedLanguageFields": [],
+      "unchangedLexicalValuesVerified": true,
+      "checks": {
+        "lemmaPosAndSense": "PASS",
+        "enRuMeanings": "PASS",
+        "allListedFormValuesAndLabels": "PASS",
+        "polishExample": "PASS",
+        "englishTranslation": "PASS",
+        "russianTranslation": "PASS",
+        "dictionaryTargets": "PASS",
+        "newBilingualNotes": "NOT_APPLICABLE"
+      },
+      "illustrationBriefSemanticAssessment": {
+        "reviewedTextOnly": true,
+        "note": "Dog is explicit; waiting remains contextual.",
+        "actualVisualVerdict": "NOT_REVIEWED"
+      },
+      "unresolvedGates": {
+        "visual": {
+          "status": "BLOCKED",
+          "reason": "No illustration attached or viewed; previous brief-semantic context notes remain applicable."
+        },
+        "audio": {
+          "status": "BLOCKED",
+          "reason": "No audio attached or listened to in this retest."
+        },
+        "human": {
+          "status": "BLOCKED",
+          "reason": "No human acceptance provided or claimed."
+        }
+      },
+      "reviewedFields": {
+        "lemma": "pies",
+        "partOfSpeech": "noun",
+        "sense": "dog",
+        "meaning": {
+          "en": "dog",
+          "ru": "собака"
+        },
+        "forms": [
+          {
+            "label": "gender",
+            "value": "masculine animate"
+          },
+          {
+            "label": "genitive singular",
+            "value": "psa"
+          },
+          {
+            "label": "nominative plural",
+            "value": "psy"
+          }
+        ],
+        "example": {
+          "pl": "Pies czeka przy drzwiach.",
+          "en": "The dog is waiting by the door.",
+          "ru": "Собака ждёт у двери."
+        },
+        "acceptedAnswers": [
+          "pies"
+        ],
+        "illustrationBrief": "A friendly dog waiting beside a closed door."
+      },
+      "observedMedia": {
+        "illustrationId": null,
+        "audioId": null
+      }
+    },
+    {
+      "wordId": "pl-dziecko-noun",
+      "meaningId": "pl-dziecko-noun-child",
+      "languageVerdict": "PASS",
+      "previousLanguageVerdict": "PASS",
+      "changeAssessment": [
+        "Prior language PASS remains applicable: lemma/POS/sense, EN/RU meanings, every listed form value, all PL/EN/RU example text, dictionary targets and illustration brief are unchanged from the reviewed snapshots."
+      ],
+      "resolvedFindingIds": [],
+      "changedLanguageFields": [],
+      "unchangedLexicalValuesVerified": true,
+      "checks": {
+        "lemmaPosAndSense": "PASS",
+        "enRuMeanings": "PASS",
+        "allListedFormValuesAndLabels": "PASS",
+        "polishExample": "PASS",
+        "englishTranslation": "PASS",
+        "russianTranslation": "PASS",
+        "dictionaryTargets": "PASS",
+        "newBilingualNotes": "NOT_APPLICABLE"
+      },
+      "illustrationBriefSemanticAssessment": {
+        "reviewedTextOnly": true,
+        "note": "Child and house may compete for attention; foreground child for this noun.",
+        "actualVisualVerdict": "NOT_REVIEWED"
+      },
+      "unresolvedGates": {
+        "visual": {
+          "status": "BLOCKED",
+          "reason": "No illustration attached or viewed; previous brief-semantic context notes remain applicable."
+        },
+        "audio": {
+          "status": "BLOCKED",
+          "reason": "No audio attached or listened to in this retest."
+        },
+        "human": {
+          "status": "BLOCKED",
+          "reason": "No human acceptance provided or claimed."
+        }
+      },
+      "reviewedFields": {
+        "lemma": "dziecko",
+        "partOfSpeech": "noun",
+        "sense": "child",
+        "meaning": {
+          "en": "child",
+          "ru": "ребёнок"
+        },
+        "forms": [
+          {
+            "label": "gender",
+            "value": "neuter"
+          },
+          {
+            "label": "genitive singular",
+            "value": "dziecka"
+          },
+          {
+            "label": "nominative plural",
+            "value": "dzieci"
+          }
+        ],
+        "example": {
+          "pl": "Dziecko rysuje dom.",
+          "en": "The child is drawing a house.",
+          "ru": "Ребёнок рисует дом."
+        },
+        "acceptedAnswers": [
+          "dziecko"
+        ],
+        "illustrationBrief": "A child with crayons drawing a simple house on paper."
+      },
+      "observedMedia": {
+        "illustrationId": null,
+        "audioId": null
+      }
+    },
+    {
+      "wordId": "pl-czlowiek-noun",
+      "meaningId": "pl-czlowiek-noun-person",
+      "languageVerdict": "PASS",
+      "previousLanguageVerdict": "PASS",
+      "changeAssessment": [
+        "Prior language PASS remains applicable: lemma/POS/sense, EN/RU meanings, every listed form value, all PL/EN/RU example text, dictionary targets and illustration brief are unchanged from the reviewed snapshots."
+      ],
+      "resolvedFindingIds": [],
+      "changedLanguageFields": [],
+      "unchangedLexicalValuesVerified": true,
+      "checks": {
+        "lemmaPosAndSense": "PASS",
+        "enRuMeanings": "PASS",
+        "allListedFormValuesAndLabels": "PASS",
+        "polishExample": "PASS",
+        "englishTranslation": "PASS",
+        "russianTranslation": "PASS",
+        "dictionaryTargets": "PASS",
+        "newBilingualNotes": "NOT_APPLICABLE"
+      },
+      "illustrationBriefSemanticAssessment": {
+        "reviewedTextOnly": true,
+        "note": "Several people suggest plural ludzie, group or rest more readily than singular człowiek. Supporting context is needed; diversity itself is not an error.",
+        "actualVisualVerdict": "NOT_REVIEWED"
+      },
+      "unresolvedGates": {
+        "visual": {
+          "status": "BLOCKED",
+          "reason": "No illustration attached or viewed; previous brief-semantic context notes remain applicable."
+        },
+        "audio": {
+          "status": "BLOCKED",
+          "reason": "No audio attached or listened to in this retest."
+        },
+        "human": {
+          "status": "BLOCKED",
+          "reason": "No human acceptance provided or claimed."
+        }
+      },
+      "reviewedFields": {
+        "lemma": "człowiek",
+        "partOfSpeech": "noun",
+        "sense": "person",
+        "meaning": {
+          "en": "person; human being",
+          "ru": "человек"
+        },
+        "forms": [
+          {
+            "label": "gender",
+            "value": "masculine personal"
+          },
+          {
+            "label": "genitive singular",
+            "value": "człowieka"
+          },
+          {
+            "label": "nominative plural",
+            "value": "ludzie"
+          }
+        ],
+        "example": {
+          "pl": "Każdy człowiek potrzebuje odpoczynku.",
+          "en": "Every person needs rest.",
+          "ru": "Каждому человеку нужен отдых."
+        },
+        "acceptedAnswers": [
+          "człowiek"
+        ],
+        "illustrationBrief": "Several diverse adult people taking a rest in a park; no one singled out as the default human."
+      },
+      "observedMedia": {
+        "illustrationId": null,
+        "audioId": null
+      }
+    },
+    {
+      "wordId": "pl-dzien-noun",
+      "meaningId": "pl-dzien-noun-day",
+      "languageVerdict": "PASS",
+      "previousLanguageVerdict": "PASS",
+      "changeAssessment": [
+        "Prior language PASS remains applicable: lemma/POS/sense, EN/RU meanings, every listed form value, all PL/EN/RU example text, dictionary targets and illustration brief are unchanged from the reviewed snapshots."
+      ],
+      "resolvedFindingIds": [],
+      "changedLanguageFields": [],
+      "unchangedLexicalValuesVerified": true,
+      "checks": {
+        "lemmaPosAndSense": "PASS",
+        "enRuMeanings": "PASS",
+        "allListedFormValuesAndLabels": "PASS",
+        "polishExample": "PASS",
+        "englishTranslation": "PASS",
+        "russianTranslation": "PASS",
+        "dictionaryTargets": "PASS",
+        "newBilingualNotes": "NOT_APPLICABLE"
+      },
+      "illustrationBriefSemanticAssessment": {
+        "reviewedTextOnly": true,
+        "note": "Daytime scene supports daylight/day but can suggest sunny weather or noon; broad day sense remains acceptable with text.",
+        "actualVisualVerdict": "NOT_REVIEWED"
+      },
+      "unresolvedGates": {
+        "visual": {
+          "status": "BLOCKED",
+          "reason": "No illustration attached or viewed; previous brief-semantic context notes remain applicable."
+        },
+        "audio": {
+          "status": "BLOCKED",
+          "reason": "No audio attached or listened to in this retest."
+        },
+        "human": {
+          "status": "BLOCKED",
+          "reason": "No human acceptance provided or claimed."
+        }
+      },
+      "reviewedFields": {
+        "lemma": "dzień",
+        "partOfSpeech": "noun",
+        "sense": "day",
+        "meaning": {
+          "en": "day",
+          "ru": "день"
+        },
+        "forms": [
+          {
+            "label": "gender",
+            "value": "masculine inanimate"
+          },
+          {
+            "label": "genitive singular",
+            "value": "dnia"
+          },
+          {
+            "label": "nominative plural",
+            "value": "dni"
+          }
+        ],
+        "example": {
+          "pl": "Dziś jest piękny dzień.",
+          "en": "Today is a beautiful day.",
+          "ru": "Сегодня прекрасный день."
+        },
+        "acceptedAnswers": [
+          "dzień"
+        ],
+        "illustrationBrief": "A bright outdoor daytime scene with high sun and open shop, no clock text."
+      },
+      "observedMedia": {
+        "illustrationId": null,
+        "audioId": null
+      }
+    },
+    {
+      "wordId": "pl-reka-noun",
+      "meaningId": "pl-reka-noun-hand-arm",
+      "languageVerdict": "PASS",
+      "previousLanguageVerdict": "FAIL",
+      "changeAssessment": [
+        "PASS: bilingual usageNote now distinguishes hand from the broader arm/upper-limb use, identifies the hand sub-sense in the mug example, and explains dłoń. Both EN and RU are grammatical and convey the same practical distinction. The related bodily meanings remain one counted lemma. L01 is resolved."
+      ],
+      "resolvedFindingIds": [
+        "L01"
+      ],
+      "changedLanguageFields": [
+        {
+          "field": "usageNote",
+          "before": null,
+          "after": {
+            "en": "Polish ręka can mean the hand or the arm. In this example it means the hand holding the mug. Use dłoń when you specifically mean the hand, especially the palm.",
+            "ru": "Польское ręka обозначает руку целиком или кисть. В этом примере речь о кисти, держащей кружку. Слово dłoń обозначает кисть, в частности ладонь."
+          }
+        }
+      ],
+      "unchangedLexicalValuesVerified": true,
+      "checks": {
+        "lemmaPosAndSense": "PASS",
+        "enRuMeanings": "PASS",
+        "allListedFormValuesAndLabels": "PASS",
+        "polishExample": "PASS",
+        "englishTranslation": "PASS",
+        "russianTranslation": "PASS",
+        "dictionaryTargets": "PASS",
+        "newBilingualNotes": "PASS"
+      },
+      "illustrationBriefSemanticAssessment": {
+        "reviewedTextOnly": true,
+        "note": "A visible forearm cannot explain the English hand/arm lexical boundary. The brief is not a learner-facing usage note.",
+        "actualVisualVerdict": "NOT_REVIEWED"
+      },
+      "unresolvedGates": {
+        "visual": {
+          "status": "BLOCKED",
+          "reason": "No illustration attached or viewed; previous brief-semantic context notes remain applicable."
+        },
+        "audio": {
+          "status": "BLOCKED",
+          "reason": "No audio attached or listened to in this retest."
+        },
+        "human": {
+          "status": "BLOCKED",
+          "reason": "No human acceptance provided or claimed."
+        }
+      },
+      "reviewedFields": {
+        "lemma": "ręka",
+        "partOfSpeech": "noun",
+        "sense": "hand-arm",
+        "meaning": {
+          "en": "hand; arm",
+          "ru": "рука"
+        },
+        "forms": [
+          {
+            "label": "gender",
+            "value": "feminine"
+          },
+          {
+            "label": "genitive singular",
+            "value": "ręki"
+          },
+          {
+            "label": "nominative plural",
+            "value": "ręce"
+          }
+        ],
+        "example": {
+          "pl": "Trzymam kubek w prawej ręce.",
+          "en": "I am holding a mug in my right hand.",
+          "ru": "Я держу кружку в правой руке."
+        },
+        "acceptedAnswers": [
+          "ręka"
+        ],
+        "illustrationBrief": "A right hand holding a mug; show forearm to signal Polish ręka covers hand and arm.",
+        "usageNote": {
+          "en": "Polish ręka can mean the hand or the arm. In this example it means the hand holding the mug. Use dłoń when you specifically mean the hand, especially the palm.",
+          "ru": "Польское ręka обозначает руку целиком или кисть. В этом примере речь о кисти, держащей кружку. Слово dłoń обозначает кисть, в частности ладонь."
+        }
+      },
+      "observedMedia": {
+        "illustrationId": null,
+        "audioId": null
+      }
+    },
+    {
+      "wordId": "pl-isc-verb",
+      "meaningId": "pl-isc-verb-go-on-foot",
+      "languageVerdict": "PASS",
+      "previousLanguageVerdict": "PASS",
+      "changeAssessment": [
+        "Prior language PASS remains applicable: lemma/POS/sense, EN/RU meanings, every listed form value, all PL/EN/RU example text, dictionary targets and illustration brief are unchanged from the reviewed snapshots.",
+        "PASS: both past labels now explicitly specify third person, matching the unchanged masculine and feminine singular surface forms. No reflexive się was lost."
+      ],
+      "resolvedFindingIds": [],
+      "changedLanguageFields": [
+        {
+          "field": "forms",
+          "before": [
+            {
+              "label": "aspect",
+              "value": "imperfective"
+            },
+            {
+              "label": "present first singular",
+              "value": "idę"
+            },
+            {
+              "label": "present third singular",
+              "value": "idzie"
+            },
+            {
+              "label": "past masculine singular",
+              "value": "szedł"
+            },
+            {
+              "label": "past feminine singular",
+              "value": "szła"
+            }
+          ],
+          "after": [
+            {
+              "label": "aspect",
+              "value": "imperfective"
+            },
+            {
+              "label": "present first singular",
+              "value": "idę"
+            },
+            {
+              "label": "present third singular",
+              "value": "idzie"
+            },
+            {
+              "label": "past third-person masculine singular",
+              "value": "szedł"
+            },
+            {
+              "label": "past third-person feminine singular",
+              "value": "szła"
+            }
+          ]
+        }
+      ],
+      "unchangedLexicalValuesVerified": true,
+      "checks": {
+        "lemmaPosAndSense": "PASS",
+        "enRuMeanings": "PASS",
+        "allListedFormValuesAndLabels": "PASS",
+        "polishExample": "PASS",
+        "englishTranslation": "PASS",
+        "russianTranslation": "PASS",
+        "dictionaryTargets": "PASS",
+        "newBilingualNotes": "NOT_APPLICABLE"
+      },
+      "illustrationBriefSemanticAssessment": {
+        "reviewedTextOnly": true,
+        "note": "A person moving toward a shop supports directed on-foot motion; image alone cannot distinguish iść from habitual chodzić.",
+        "actualVisualVerdict": "NOT_REVIEWED"
+      },
+      "unresolvedGates": {
+        "visual": {
+          "status": "BLOCKED",
+          "reason": "No illustration attached or viewed; previous brief-semantic context notes remain applicable."
+        },
+        "audio": {
+          "status": "BLOCKED",
+          "reason": "No audio attached or listened to in this retest."
+        },
+        "human": {
+          "status": "BLOCKED",
+          "reason": "No human acceptance provided or claimed."
+        }
+      },
+      "reviewedFields": {
+        "lemma": "iść",
+        "partOfSpeech": "verb",
+        "sense": "go-on-foot",
+        "meaning": {
+          "en": "to go on foot",
+          "ru": "идти"
+        },
+        "forms": [
+          {
+            "label": "aspect",
+            "value": "imperfective"
+          },
+          {
+            "label": "present first singular",
+            "value": "idę"
+          },
+          {
+            "label": "present third singular",
+            "value": "idzie"
+          },
+          {
+            "label": "past third-person masculine singular",
+            "value": "szedł"
+          },
+          {
+            "label": "past third-person feminine singular",
+            "value": "szła"
+          }
+        ],
+        "example": {
+          "pl": "Idę do sklepu.",
+          "en": "I am walking to the shop.",
+          "ru": "Я иду в магазин."
+        },
+        "acceptedAnswers": [
+          "iść"
+        ],
+        "illustrationBrief": "A person walking toward a shop, one foot visibly forward; no vehicle."
+      },
+      "observedMedia": {
+        "illustrationId": null,
+        "audioId": null
+      }
+    },
+    {
+      "wordId": "pl-pic-verb",
+      "meaningId": "pl-pic-verb-drink",
+      "languageVerdict": "PASS",
+      "previousLanguageVerdict": "PASS",
+      "changeAssessment": [
+        "Prior language PASS remains applicable: lemma/POS/sense, EN/RU meanings, every listed form value, all PL/EN/RU example text, dictionary targets and illustration brief are unchanged from the reviewed snapshots.",
+        "PASS: both past labels now explicitly specify third person, matching the unchanged masculine and feminine singular surface forms. No reflexive się was lost."
+      ],
+      "resolvedFindingIds": [],
+      "changedLanguageFields": [
+        {
+          "field": "forms",
+          "before": [
+            {
+              "label": "aspect",
+              "value": "imperfective"
+            },
+            {
+              "label": "present first singular",
+              "value": "piję"
+            },
+            {
+              "label": "present third singular",
+              "value": "pije"
+            },
+            {
+              "label": "past masculine singular",
+              "value": "pił"
+            },
+            {
+              "label": "past feminine singular",
+              "value": "piła"
+            }
+          ],
+          "after": [
+            {
+              "label": "aspect",
+              "value": "imperfective"
+            },
+            {
+              "label": "present first singular",
+              "value": "piję"
+            },
+            {
+              "label": "present third singular",
+              "value": "pije"
+            },
+            {
+              "label": "past third-person masculine singular",
+              "value": "pił"
+            },
+            {
+              "label": "past third-person feminine singular",
+              "value": "piła"
+            }
+          ]
+        }
+      ],
+      "unchangedLexicalValuesVerified": true,
+      "checks": {
+        "lemmaPosAndSense": "PASS",
+        "enRuMeanings": "PASS",
+        "allListedFormValuesAndLabels": "PASS",
+        "polishExample": "PASS",
+        "englishTranslation": "PASS",
+        "russianTranslation": "PASS",
+        "dictionaryTargets": "PASS",
+        "newBilingualNotes": "NOT_APPLICABLE"
+      },
+      "illustrationBriefSemanticAssessment": {
+        "reviewedTextOnly": true,
+        "note": "Glass raised to mouth supports drinking; lifting alone can precede rather than depict drinking.",
+        "actualVisualVerdict": "NOT_REVIEWED"
+      },
+      "unresolvedGates": {
+        "visual": {
+          "status": "BLOCKED",
+          "reason": "No illustration attached or viewed; previous brief-semantic context notes remain applicable."
+        },
+        "audio": {
+          "status": "BLOCKED",
+          "reason": "No audio attached or listened to in this retest."
+        },
+        "human": {
+          "status": "BLOCKED",
+          "reason": "No human acceptance provided or claimed."
+        }
+      },
+      "reviewedFields": {
+        "lemma": "pić",
+        "partOfSpeech": "verb",
+        "sense": "drink",
+        "meaning": {
+          "en": "to drink",
+          "ru": "пить"
+        },
+        "forms": [
+          {
+            "label": "aspect",
+            "value": "imperfective"
+          },
+          {
+            "label": "present first singular",
+            "value": "piję"
+          },
+          {
+            "label": "present third singular",
+            "value": "pije"
+          },
+          {
+            "label": "past third-person masculine singular",
+            "value": "pił"
+          },
+          {
+            "label": "past third-person feminine singular",
+            "value": "piła"
+          }
+        ],
+        "example": {
+          "pl": "Lubię pić wodę.",
+          "en": "I like drinking water.",
+          "ru": "Я люблю пить воду."
+        },
+        "acceptedAnswers": [
+          "pić"
+        ],
+        "illustrationBrief": "A person lifting a glass of water to their mouth."
+      },
+      "observedMedia": {
+        "illustrationId": null,
+        "audioId": null
+      }
+    },
+    {
+      "wordId": "pl-miec-verb",
+      "meaningId": "pl-miec-verb-have",
+      "languageVerdict": "PASS",
+      "previousLanguageVerdict": "PASS",
+      "changeAssessment": [
+        "Prior language PASS remains applicable: lemma/POS/sense, EN/RU meanings, every listed form value, all PL/EN/RU example text, dictionary targets and illustration brief are unchanged from the reviewed snapshots.",
+        "PASS: both past labels now explicitly specify third person, matching the unchanged masculine and feminine singular surface forms. No reflexive się was lost."
+      ],
+      "resolvedFindingIds": [],
+      "changedLanguageFields": [
+        {
+          "field": "forms",
+          "before": [
+            {
+              "label": "aspect",
+              "value": "imperfective"
+            },
+            {
+              "label": "present first singular",
+              "value": "mam"
+            },
+            {
+              "label": "present third singular",
+              "value": "ma"
+            },
+            {
+              "label": "past masculine singular",
+              "value": "miał"
+            },
+            {
+              "label": "past feminine singular",
+              "value": "miała"
+            }
+          ],
+          "after": [
+            {
+              "label": "aspect",
+              "value": "imperfective"
+            },
+            {
+              "label": "present first singular",
+              "value": "mam"
+            },
+            {
+              "label": "present third singular",
+              "value": "ma"
+            },
+            {
+              "label": "past third-person masculine singular",
+              "value": "miał"
+            },
+            {
+              "label": "past third-person feminine singular",
+              "value": "miała"
+            }
+          ]
+        }
+      ],
+      "unchangedLexicalValuesVerified": true,
+      "checks": {
+        "lemmaPosAndSense": "PASS",
+        "enRuMeanings": "PASS",
+        "allListedFormValuesAndLabels": "PASS",
+        "polishExample": "PASS",
+        "englishTranslation": "PASS",
+        "russianTranslation": "PASS",
+        "dictionaryTargets": "PASS",
+        "newBilingualNotes": "NOT_APPLICABLE"
+      },
+      "illustrationBriefSemanticAssessment": {
+        "reviewedTextOnly": true,
+        "note": "Holding tickets is a contextual possession cue; it may also suggest holding or buying.",
+        "actualVisualVerdict": "NOT_REVIEWED"
+      },
+      "unresolvedGates": {
+        "visual": {
+          "status": "BLOCKED",
+          "reason": "No illustration attached or viewed; previous brief-semantic context notes remain applicable."
+        },
+        "audio": {
+          "status": "BLOCKED",
+          "reason": "No audio attached or listened to in this retest."
+        },
+        "human": {
+          "status": "BLOCKED",
+          "reason": "No human acceptance provided or claimed."
+        }
+      },
+      "reviewedFields": {
+        "lemma": "mieć",
+        "partOfSpeech": "verb",
+        "sense": "have",
+        "meaning": {
+          "en": "to have",
+          "ru": "иметь"
+        },
+        "forms": [
+          {
+            "label": "aspect",
+            "value": "imperfective"
+          },
+          {
+            "label": "present first singular",
+            "value": "mam"
+          },
+          {
+            "label": "present third singular",
+            "value": "ma"
+          },
+          {
+            "label": "past third-person masculine singular",
+            "value": "miał"
+          },
+          {
+            "label": "past third-person feminine singular",
+            "value": "miała"
+          }
+        ],
+        "example": {
+          "pl": "Mam dwa bilety.",
+          "en": "I have two tickets.",
+          "ru": "У меня два билета."
+        },
+        "acceptedAnswers": [
+          "mieć"
+        ],
+        "illustrationBrief": "A person holding two tickets in their own hand, tickets without writing."
+      },
+      "observedMedia": {
+        "illustrationId": null,
+        "audioId": null
+      }
+    },
+    {
+      "wordId": "pl-byc-verb",
+      "meaningId": "pl-byc-verb-be-location",
+      "languageVerdict": "PASS",
+      "previousLanguageVerdict": "PASS",
+      "changeAssessment": [
+        "Prior language PASS remains applicable: lemma/POS/sense, EN/RU meanings, every listed form value, all PL/EN/RU example text, dictionary targets and illustration brief are unchanged from the reviewed snapshots.",
+        "PASS: both past labels now explicitly specify third person, matching the unchanged masculine and feminine singular surface forms. No reflexive się was lost."
+      ],
+      "resolvedFindingIds": [],
+      "changedLanguageFields": [
+        {
+          "field": "forms",
+          "before": [
+            {
+              "label": "aspect",
+              "value": "imperfective"
+            },
+            {
+              "label": "present first singular",
+              "value": "jestem"
+            },
+            {
+              "label": "present third singular",
+              "value": "jest"
+            },
+            {
+              "label": "past masculine singular",
+              "value": "był"
+            },
+            {
+              "label": "past feminine singular",
+              "value": "była"
+            }
+          ],
+          "after": [
+            {
+              "label": "aspect",
+              "value": "imperfective"
+            },
+            {
+              "label": "present first singular",
+              "value": "jestem"
+            },
+            {
+              "label": "present third singular",
+              "value": "jest"
+            },
+            {
+              "label": "past third-person masculine singular",
+              "value": "był"
+            },
+            {
+              "label": "past third-person feminine singular",
+              "value": "była"
+            }
+          ]
+        }
+      ],
+      "unchangedLexicalValuesVerified": true,
+      "checks": {
+        "lemmaPosAndSense": "PASS",
+        "enRuMeanings": "PASS",
+        "allListedFormValuesAndLabels": "PASS",
+        "polishExample": "PASS",
+        "englishTranslation": "PASS",
+        "russianTranslation": "PASS",
+        "dictionaryTargets": "PASS",
+        "newBilingualNotes": "NOT_APPLICABLE"
+      },
+      "illustrationBriefSemanticAssessment": {
+        "reviewedTextOnly": true,
+        "note": "House cutaway can suggest home or relaxing; it cannot independently encode the verb to be.",
+        "actualVisualVerdict": "NOT_REVIEWED"
+      },
+      "unresolvedGates": {
+        "visual": {
+          "status": "BLOCKED",
+          "reason": "No illustration attached or viewed; previous brief-semantic context notes remain applicable."
+        },
+        "audio": {
+          "status": "BLOCKED",
+          "reason": "No audio attached or listened to in this retest."
+        },
+        "human": {
+          "status": "BLOCKED",
+          "reason": "No human acceptance provided or claimed."
+        }
+      },
+      "reviewedFields": {
+        "lemma": "być",
+        "partOfSpeech": "verb",
+        "sense": "be-location",
+        "meaning": {
+          "en": "to be",
+          "ru": "быть"
+        },
+        "forms": [
+          {
+            "label": "aspect",
+            "value": "imperfective"
+          },
+          {
+            "label": "present first singular",
+            "value": "jestem"
+          },
+          {
+            "label": "present third singular",
+            "value": "jest"
+          },
+          {
+            "label": "past third-person masculine singular",
+            "value": "był"
+          },
+          {
+            "label": "past third-person feminine singular",
+            "value": "była"
+          }
+        ],
+        "example": {
+          "pl": "Jestem w domu.",
+          "en": "I am at home.",
+          "ru": "Я дома."
+        },
+        "acceptedAnswers": [
+          "być"
+        ],
+        "illustrationBrief": "A person relaxing inside a house cutaway; contextual location cue rather than a literal object label."
+      },
+      "observedMedia": {
+        "illustrationId": null,
+        "audioId": null
+      }
+    },
+    {
+      "wordId": "pl-uczyc-sie-verb",
+      "meaningId": "pl-uczyc-sie-verb-learn",
+      "languageVerdict": "PASS",
+      "previousLanguageVerdict": "PASS",
+      "changeAssessment": [
+        "Prior language PASS remains applicable: lemma/POS/sense, EN/RU meanings, every listed form value, all PL/EN/RU example text, dictionary targets and illustration brief are unchanged from the reviewed snapshots.",
+        "PASS: both past labels now explicitly specify third person, matching the unchanged masculine and feminine singular surface forms. No reflexive się was lost."
+      ],
+      "resolvedFindingIds": [],
+      "changedLanguageFields": [
+        {
+          "field": "forms",
+          "before": [
+            {
+              "label": "aspect",
+              "value": "imperfective"
+            },
+            {
+              "label": "present first singular",
+              "value": "uczę się"
+            },
+            {
+              "label": "present third singular",
+              "value": "uczy się"
+            },
+            {
+              "label": "past masculine singular",
+              "value": "uczył się"
+            },
+            {
+              "label": "past feminine singular",
+              "value": "uczyła się"
+            }
+          ],
+          "after": [
+            {
+              "label": "aspect",
+              "value": "imperfective"
+            },
+            {
+              "label": "present first singular",
+              "value": "uczę się"
+            },
+            {
+              "label": "present third singular",
+              "value": "uczy się"
+            },
+            {
+              "label": "past third-person masculine singular",
+              "value": "uczył się"
+            },
+            {
+              "label": "past third-person feminine singular",
+              "value": "uczyła się"
+            }
+          ]
+        }
+      ],
+      "unchangedLexicalValuesVerified": true,
+      "checks": {
+        "lemmaPosAndSense": "PASS",
+        "enRuMeanings": "PASS",
+        "allListedFormValuesAndLabels": "PASS",
+        "polishExample": "PASS",
+        "englishTranslation": "PASS",
+        "russianTranslation": "PASS",
+        "dictionaryTargets": "PASS",
+        "newBilingualNotes": "NOT_APPLICABLE"
+      },
+      "illustrationBriefSemanticAssessment": {
+        "reviewedTextOnly": true,
+        "note": "Picture-card learning supports study; ensure the person is studying rather than teaching someone else.",
+        "actualVisualVerdict": "NOT_REVIEWED"
+      },
+      "unresolvedGates": {
+        "visual": {
+          "status": "BLOCKED",
+          "reason": "No illustration attached or viewed; previous brief-semantic context notes remain applicable."
+        },
+        "audio": {
+          "status": "BLOCKED",
+          "reason": "No audio attached or listened to in this retest."
+        },
+        "human": {
+          "status": "BLOCKED",
+          "reason": "No human acceptance provided or claimed."
+        }
+      },
+      "reviewedFields": {
+        "lemma": "uczyć się",
+        "partOfSpeech": "verb",
+        "sense": "learn",
+        "meaning": {
+          "en": "to learn; to study",
+          "ru": "учиться"
+        },
+        "forms": [
+          {
+            "label": "aspect",
+            "value": "imperfective"
+          },
+          {
+            "label": "present first singular",
+            "value": "uczę się"
+          },
+          {
+            "label": "present third singular",
+            "value": "uczy się"
+          },
+          {
+            "label": "past third-person masculine singular",
+            "value": "uczył się"
+          },
+          {
+            "label": "past third-person feminine singular",
+            "value": "uczyła się"
+          }
+        ],
+        "example": {
+          "pl": "Uczę się polskiego.",
+          "en": "I am learning Polish.",
+          "ru": "Я учу польский язык."
+        },
+        "acceptedAnswers": [
+          "uczyć się"
+        ],
+        "illustrationBrief": "A learner using picture cards at a desk; no visible answer text."
+      },
+      "observedMedia": {
+        "illustrationId": null,
+        "audioId": null
+      }
+    },
+    {
+      "wordId": "pl-dobry-adjective",
+      "meaningId": "pl-dobry-adjective-good-quality",
+      "languageVerdict": "PASS",
+      "previousLanguageVerdict": "PASS",
+      "changeAssessment": [
+        "Prior language PASS remains applicable: lemma/POS/sense, EN/RU meanings, every listed form value, all PL/EN/RU example text, dictionary targets and illustration brief are unchanged from the reviewed snapshots."
+      ],
+      "resolvedFindingIds": [],
+      "changedLanguageFields": [],
+      "unchangedLexicalValuesVerified": true,
+      "checks": {
+        "lemmaPosAndSense": "PASS",
+        "enRuMeanings": "PASS",
+        "allListedFormValuesAndLabels": "PASS",
+        "polishExample": "PASS",
+        "englishTranslation": "PASS",
+        "russianTranslation": "PASS",
+        "dictionaryTargets": "PASS",
+        "newBilingualNotes": "NOT_APPLICABLE"
+      },
+      "illustrationBriefSemanticAssessment": {
+        "reviewedTextOnly": true,
+        "note": "Positive evaluation must be visible in context; umbrella itself may dominate. Scene does not independently prove good.",
+        "actualVisualVerdict": "NOT_REVIEWED"
+      },
+      "unresolvedGates": {
+        "visual": {
+          "status": "BLOCKED",
+          "reason": "No illustration attached or viewed; previous brief-semantic context notes remain applicable."
+        },
+        "audio": {
+          "status": "BLOCKED",
+          "reason": "No audio attached or listened to in this retest."
+        },
+        "human": {
+          "status": "BLOCKED",
+          "reason": "No human acceptance provided or claimed."
+        }
+      },
+      "reviewedFields": {
+        "lemma": "dobry",
+        "partOfSpeech": "adjective",
+        "sense": "good-quality",
+        "meaning": {
+          "en": "good",
+          "ru": "хороший"
+        },
+        "forms": [
+          {
+            "label": "feminine",
+            "value": "dobra"
+          },
+          {
+            "label": "neuter",
+            "value": "dobre"
+          },
+          {
+            "label": "masculine personal plural",
+            "value": "dobrzy"
+          },
+          {
+            "label": "comparative",
+            "value": "lepszy"
+          }
+        ],
+        "example": {
+          "pl": "To dobry pomysł.",
+          "en": "That is a good idea.",
+          "ru": "Это хорошая идея."
+        },
+        "acceptedAnswers": [
+          "dobry"
+        ],
+        "illustrationBrief": "A person suggests using an umbrella in rain and a companion responds positively; avoid thumbs-only filler."
+      },
+      "observedMedia": {
+        "illustrationId": null,
+        "audioId": null
+      }
+    },
+    {
+      "wordId": "pl-maly-adjective",
+      "meaningId": "pl-maly-adjective-small",
+      "languageVerdict": "PASS",
+      "previousLanguageVerdict": "PASS",
+      "changeAssessment": [
+        "Prior language PASS remains applicable: lemma/POS/sense, EN/RU meanings, every listed form value, all PL/EN/RU example text, dictionary targets and illustration brief are unchanged from the reviewed snapshots."
+      ],
+      "resolvedFindingIds": [],
+      "changedLanguageFields": [],
+      "unchangedLexicalValuesVerified": true,
+      "checks": {
+        "lemmaPosAndSense": "PASS",
+        "enRuMeanings": "PASS",
+        "allListedFormValuesAndLabels": "PASS",
+        "polishExample": "PASS",
+        "englishTranslation": "PASS",
+        "russianTranslation": "PASS",
+        "dictionaryTargets": "PASS",
+        "newBilingualNotes": "NOT_APPLICABLE"
+      },
+      "illustrationBriefSemanticAssessment": {
+        "reviewedTextOnly": true,
+        "note": "Matched backpack comparison supports size; emphasizing the smaller item is essential.",
+        "actualVisualVerdict": "NOT_REVIEWED"
+      },
+      "unresolvedGates": {
+        "visual": {
+          "status": "BLOCKED",
+          "reason": "No illustration attached or viewed; previous brief-semantic context notes remain applicable."
+        },
+        "audio": {
+          "status": "BLOCKED",
+          "reason": "No audio attached or listened to in this retest."
+        },
+        "human": {
+          "status": "BLOCKED",
+          "reason": "No human acceptance provided or claimed."
+        }
+      },
+      "reviewedFields": {
+        "lemma": "mały",
+        "partOfSpeech": "adjective",
+        "sense": "small",
+        "meaning": {
+          "en": "small",
+          "ru": "маленький"
+        },
+        "forms": [
+          {
+            "label": "feminine",
+            "value": "mała"
+          },
+          {
+            "label": "neuter",
+            "value": "małe"
+          },
+          {
+            "label": "masculine personal plural",
+            "value": "mali"
+          },
+          {
+            "label": "comparative",
+            "value": "mniejszy"
+          }
+        ],
+        "example": {
+          "pl": "Mam mały plecak.",
+          "en": "I have a small backpack.",
+          "ru": "У меня маленький рюкзак."
+        },
+        "acceptedAnswers": [
+          "mały"
+        ],
+        "illustrationBrief": "A small backpack beside a larger backpack of the same design; emphasize the small one."
+      },
+      "observedMedia": {
+        "illustrationId": null,
+        "audioId": null
+      }
+    },
+    {
+      "wordId": "pl-dobrze-adverb",
+      "meaningId": "pl-dobrze-adverb-well",
+      "languageVerdict": "PASS",
+      "previousLanguageVerdict": "PASS",
+      "changeAssessment": [
+        "Prior language PASS remains applicable: lemma/POS/sense, EN/RU meanings, every listed form value, all PL/EN/RU example text, dictionary targets and illustration brief are unchanged from the reviewed snapshots."
+      ],
+      "resolvedFindingIds": [],
+      "changedLanguageFields": [],
+      "unchangedLexicalValuesVerified": true,
+      "checks": {
+        "lemmaPosAndSense": "PASS",
+        "enRuMeanings": "PASS",
+        "allListedFormValuesAndLabels": "PASS",
+        "polishExample": "PASS",
+        "englishTranslation": "PASS",
+        "russianTranslation": "PASS",
+        "dictionaryTargets": "PASS",
+        "newBilingualNotes": "NOT_APPLICABLE"
+      },
+      "illustrationBriefSemanticAssessment": {
+        "reviewedTextOnly": true,
+        "note": "Correct response is only a contextual manner cue; a still image cannot demonstrate understanding well without context.",
+        "actualVisualVerdict": "NOT_REVIEWED"
+      },
+      "unresolvedGates": {
+        "visual": {
+          "status": "BLOCKED",
+          "reason": "No illustration attached or viewed; previous brief-semantic context notes remain applicable."
+        },
+        "audio": {
+          "status": "BLOCKED",
+          "reason": "No audio attached or listened to in this retest."
+        },
+        "human": {
+          "status": "BLOCKED",
+          "reason": "No human acceptance provided or claimed."
+        }
+      },
+      "reviewedFields": {
+        "lemma": "dobrze",
+        "partOfSpeech": "adverb",
+        "sense": "well",
+        "meaning": {
+          "en": "well",
+          "ru": "хорошо"
+        },
+        "forms": [
+          {
+            "label": "comparative",
+            "value": "lepiej"
+          },
+          {
+            "label": "superlative",
+            "value": "najlepiej"
+          }
+        ],
+        "example": {
+          "pl": "Dobrze rozumiem to pytanie.",
+          "en": "I understand this question well.",
+          "ru": "Я хорошо понимаю этот вопрос."
+        },
+        "acceptedAnswers": [
+          "dobrze"
+        ],
+        "illustrationBrief": "A listener confidently matching a spoken request to the right object; contextual cue only."
+      },
+      "observedMedia": {
+        "illustrationId": null,
+        "audioId": null
+      }
+    },
+    {
+      "wordId": "pl-dzisiaj-adverb",
+      "meaningId": "pl-dzisiaj-adverb-today",
+      "languageVerdict": "PASS",
+      "previousLanguageVerdict": "BLOCKED",
+      "changeAssessment": [
+        "PASS: dzisiaj and dziś are both standard invariable dictionary variants for this current-day sense. Both are now explicitly listed targets. Bilingual variant note is accurate and internally consistent: free typing may accept either while tile reconstruction follows its supplied letters. L02 is resolved at the content level; actual app handling is not tested."
+      ],
+      "resolvedFindingIds": [
+        "L02"
+      ],
+      "changedLanguageFields": [
+        {
+          "field": "acceptedAnswers",
+          "before": [
+            "dzisiaj"
+          ],
+          "after": [
+            "dzisiaj",
+            "dziś"
+          ]
+        },
+        {
+          "field": "answerVariantNote",
+          "before": null,
+          "after": {
+            "en": "Dziś and dzisiaj are both standard dictionary forms meaning today. Typed recall accepts either; letter reconstruction uses the displayed tile set.",
+            "ru": "Dziś и dzisiaj — нормативные словарные формы со значением «сегодня». При вводе принимаются обе; при сборке слова используются показанные буквы."
+          }
+        }
+      ],
+      "unchangedLexicalValuesVerified": true,
+      "checks": {
+        "lemmaPosAndSense": "PASS",
+        "enRuMeanings": "PASS",
+        "allListedFormValuesAndLabels": "PASS",
+        "polishExample": "PASS",
+        "englishTranslation": "PASS",
+        "russianTranslation": "PASS",
+        "dictionaryTargets": "PASS",
+        "newBilingualNotes": "PASS"
+      },
+      "illustrationBriefSemanticAssessment": {
+        "reviewedTextOnly": true,
+        "note": "An arbitrary highlighted calendar cell could mean an appointment or another day; current-day meaning needs supporting context.",
+        "actualVisualVerdict": "NOT_REVIEWED"
+      },
+      "unresolvedGates": {
+        "visual": {
+          "status": "BLOCKED",
+          "reason": "No illustration attached or viewed; previous brief-semantic context notes remain applicable."
+        },
+        "audio": {
+          "status": "BLOCKED",
+          "reason": "No audio attached or listened to in this retest."
+        },
+        "human": {
+          "status": "BLOCKED",
+          "reason": "No human acceptance provided or claimed."
+        }
+      },
+      "reviewedFields": {
+        "lemma": "dzisiaj",
+        "partOfSpeech": "adverb",
+        "sense": "today",
+        "meaning": {
+          "en": "today",
+          "ru": "сегодня"
+        },
+        "forms": [
+          {
+            "label": "inflection",
+            "value": "invariable"
+          }
+        ],
+        "example": {
+          "pl": "Dzisiaj pracuję w domu.",
+          "en": "Today I am working at home.",
+          "ru": "Сегодня я работаю дома."
+        },
+        "acceptedAnswers": [
+          "dzisiaj",
+          "dziś"
+        ],
+        "illustrationBrief": "A calendar with one current-day cell highlighted beside a person working; no numerals or words.",
+        "answerVariantNote": {
+          "en": "Dziś and dzisiaj are both standard dictionary forms meaning today. Typed recall accepts either; letter reconstruction uses the displayed tile set.",
+          "ru": "Dziś и dzisiaj — нормативные словарные формы со значением «сегодня». При вводе принимаются обе; при сборке слова используются показанные буквы."
+        }
+      },
+      "observedMedia": {
+        "illustrationId": null,
+        "audioId": null
+      }
+    },
+    {
+      "wordId": "pl-ja-pronoun",
+      "meaningId": "pl-ja-pronoun-i",
+      "languageVerdict": "PASS",
+      "previousLanguageVerdict": "PASS",
+      "changeAssessment": [
+        "Prior language PASS remains applicable: lemma/POS/sense, EN/RU meanings, every listed form value, all PL/EN/RU example text, dictionary targets and illustration brief are unchanged from the reviewed snapshots."
+      ],
+      "resolvedFindingIds": [],
+      "changedLanguageFields": [],
+      "unchangedLexicalValuesVerified": true,
+      "checks": {
+        "lemmaPosAndSense": "PASS",
+        "enRuMeanings": "PASS",
+        "allListedFormValuesAndLabels": "PASS",
+        "polishExample": "PASS",
+        "englishTranslation": "PASS",
+        "russianTranslation": "PASS",
+        "dictionaryTargets": "PASS",
+        "newBilingualNotes": "NOT_APPLICABLE"
+      },
+      "illustrationBriefSemanticAssessment": {
+        "reviewedTextOnly": true,
+        "note": "Self-pointing supports first person but also me/my/self; contextual use is necessary.",
+        "actualVisualVerdict": "NOT_REVIEWED"
+      },
+      "unresolvedGates": {
+        "visual": {
+          "status": "BLOCKED",
+          "reason": "No illustration attached or viewed; previous brief-semantic context notes remain applicable."
+        },
+        "audio": {
+          "status": "BLOCKED",
+          "reason": "No audio attached or listened to in this retest."
+        },
+        "human": {
+          "status": "BLOCKED",
+          "reason": "No human acceptance provided or claimed."
+        }
+      },
+      "reviewedFields": {
+        "lemma": "ja",
+        "partOfSpeech": "pronoun",
+        "sense": "i",
+        "meaning": {
+          "en": "I",
+          "ru": "я"
+        },
+        "forms": [
+          {
+            "label": "genitive",
+            "value": "mnie"
+          },
+          {
+            "label": "dative",
+            "value": "mi / mnie"
+          },
+          {
+            "label": "accusative",
+            "value": "mnie"
+          },
+          {
+            "label": "instrumental",
+            "value": "mną"
+          }
+        ],
+        "example": {
+          "pl": "Ja lubię kawę, a ty lubisz herbatę.",
+          "en": "I like coffee, and you like tea.",
+          "ru": "Я люблю кофе, а ты любишь чай."
+        },
+        "acceptedAnswers": [
+          "ja"
+        ],
+        "illustrationBrief": "A speaker pointing gently to their own chest; no text bubble."
+      },
+      "observedMedia": {
+        "illustrationId": null,
+        "audioId": null
+      }
+    },
+    {
+      "wordId": "pl-jeden-numeral",
+      "meaningId": "pl-jeden-numeral-one",
+      "languageVerdict": "PASS",
+      "previousLanguageVerdict": "PASS",
+      "changeAssessment": [
+        "Prior language PASS remains applicable: lemma/POS/sense, EN/RU meanings, every listed form value, all PL/EN/RU example text, dictionary targets and illustration brief are unchanged from the reviewed snapshots."
+      ],
+      "resolvedFindingIds": [],
+      "changedLanguageFields": [],
+      "unchangedLexicalValuesVerified": true,
+      "checks": {
+        "lemmaPosAndSense": "PASS",
+        "enRuMeanings": "PASS",
+        "allListedFormValuesAndLabels": "PASS",
+        "polishExample": "PASS",
+        "englishTranslation": "PASS",
+        "russianTranslation": "PASS",
+        "dictionaryTargets": "PASS",
+        "newBilingualNotes": "NOT_APPLICABLE"
+      },
+      "illustrationBriefSemanticAssessment": {
+        "reviewedTextOnly": true,
+        "note": "Exactly one item supports count but can be read as ticket. Supplement with the numeral meaning context.",
+        "actualVisualVerdict": "NOT_REVIEWED"
+      },
+      "unresolvedGates": {
+        "visual": {
+          "status": "BLOCKED",
+          "reason": "No illustration attached or viewed; previous brief-semantic context notes remain applicable."
+        },
+        "audio": {
+          "status": "BLOCKED",
+          "reason": "No audio attached or listened to in this retest."
+        },
+        "human": {
+          "status": "BLOCKED",
+          "reason": "No human acceptance provided or claimed."
+        }
+      },
+      "reviewedFields": {
+        "lemma": "jeden",
+        "partOfSpeech": "numeral",
+        "sense": "one",
+        "meaning": {
+          "en": "one",
+          "ru": "один"
+        },
+        "forms": [
+          {
+            "label": "feminine",
+            "value": "jedna"
+          },
+          {
+            "label": "neuter",
+            "value": "jedno"
+          },
+          {
+            "label": "genitive masculine",
+            "value": "jednego"
+          }
+        ],
+        "example": {
+          "pl": "Mam jeden bilet.",
+          "en": "I have one ticket.",
+          "ru": "У меня один билет."
+        },
+        "acceptedAnswers": [
+          "jeden"
+        ],
+        "illustrationBrief": "Exactly one ticket on a plain surface; no numbers or writing."
+      },
+      "observedMedia": {
+        "illustrationId": null,
+        "audioId": null
+      }
+    },
+    {
+      "wordId": "pl-pod-preposition",
+      "meaningId": "pl-pod-preposition-under-static",
+      "languageVerdict": "PASS",
+      "previousLanguageVerdict": "PASS",
+      "changeAssessment": [
+        "Prior language PASS remains applicable: lemma/POS/sense, EN/RU meanings, every listed form value, all PL/EN/RU example text, dictionary targets and illustration brief are unchanged from the reviewed snapshots."
+      ],
+      "resolvedFindingIds": [],
+      "changedLanguageFields": [],
+      "unchangedLexicalValuesVerified": true,
+      "checks": {
+        "lemmaPosAndSense": "PASS",
+        "enRuMeanings": "PASS",
+        "allListedFormValuesAndLabels": "PASS",
+        "polishExample": "PASS",
+        "englishTranslation": "PASS",
+        "russianTranslation": "PASS",
+        "dictionaryTargets": "PASS",
+        "newBilingualNotes": "NOT_APPLICABLE"
+      },
+      "illustrationBriefSemanticAssessment": {
+        "reviewedTextOnly": true,
+        "note": "Cat wholly under a table supports the intended spatial relationship; keep the relationship focal.",
+        "actualVisualVerdict": "NOT_REVIEWED"
+      },
+      "unresolvedGates": {
+        "visual": {
+          "status": "BLOCKED",
+          "reason": "No illustration attached or viewed; previous brief-semantic context notes remain applicable."
+        },
+        "audio": {
+          "status": "BLOCKED",
+          "reason": "No audio attached or listened to in this retest."
+        },
+        "human": {
+          "status": "BLOCKED",
+          "reason": "No human acceptance provided or claimed."
+        }
+      },
+      "reviewedFields": {
+        "lemma": "pod",
+        "partOfSpeech": "preposition",
+        "sense": "under-static",
+        "meaning": {
+          "en": "under; beneath",
+          "ru": "под"
+        },
+        "forms": [
+          {
+            "label": "inflection",
+            "value": "invariable"
+          },
+          {
+            "label": "case in this sense",
+            "value": "instrumental"
+          }
+        ],
+        "example": {
+          "pl": "Kot śpi pod stołem.",
+          "en": "The cat is sleeping under the table.",
+          "ru": "Кот спит под столом."
+        },
+        "acceptedAnswers": [
+          "pod"
+        ],
+        "illustrationBrief": "A cat wholly beneath a table with all table legs visible; no arrow to another location."
+      },
+      "observedMedia": {
+        "illustrationId": null,
+        "audioId": null
+      }
+    },
+    {
+      "wordId": "pl-i-conjunction",
+      "meaningId": "pl-i-conjunction-and",
+      "languageVerdict": "PASS",
+      "previousLanguageVerdict": "PASS",
+      "changeAssessment": [
+        "Prior language PASS remains applicable: lemma/POS/sense, EN/RU meanings, every listed form value, all PL/EN/RU example text, dictionary targets and illustration brief are unchanged from the reviewed snapshots."
+      ],
+      "resolvedFindingIds": [],
+      "changedLanguageFields": [],
+      "unchangedLexicalValuesVerified": true,
+      "checks": {
+        "lemmaPosAndSense": "PASS",
+        "enRuMeanings": "PASS",
+        "allListedFormValuesAndLabels": "PASS",
+        "polishExample": "PASS",
+        "englishTranslation": "PASS",
+        "russianTranslation": "PASS",
+        "dictionaryTargets": "PASS",
+        "newBilingualNotes": "NOT_APPLICABLE"
+      },
+      "illustrationBriefSemanticAssessment": {
+        "reviewedTextOnly": true,
+        "note": "Two items together cue combination but can primarily denote bread/milk or shopping; supporting sentence needed.",
+        "actualVisualVerdict": "NOT_REVIEWED"
+      },
+      "unresolvedGates": {
+        "visual": {
+          "status": "BLOCKED",
+          "reason": "No illustration attached or viewed; previous brief-semantic context notes remain applicable."
+        },
+        "audio": {
+          "status": "BLOCKED",
+          "reason": "No audio attached or listened to in this retest."
+        },
+        "human": {
+          "status": "BLOCKED",
+          "reason": "No human acceptance provided or claimed."
+        }
+      },
+      "reviewedFields": {
+        "lemma": "i",
+        "partOfSpeech": "conjunction",
+        "sense": "and",
+        "meaning": {
+          "en": "and",
+          "ru": "и"
+        },
+        "forms": [
+          {
+            "label": "inflection",
+            "value": "invariable"
+          }
+        ],
+        "example": {
+          "pl": "Kupuję chleb i mleko.",
+          "en": "I am buying bread and milk.",
+          "ru": "Я покупаю хлеб и молоко."
+        },
+        "acceptedAnswers": [
+          "i"
+        ],
+        "illustrationBrief": "Bread and a milk bottle placed together in a basket; contextual conjunction cue."
+      },
+      "observedMedia": {
+        "illustrationId": null,
+        "audioId": null
+      }
+    },
+    {
+      "wordId": "pl-nie-particle",
+      "meaningId": "pl-nie-particle-not",
+      "languageVerdict": "PASS",
+      "previousLanguageVerdict": "PASS",
+      "changeAssessment": [
+        "Prior language PASS remains applicable: lemma/POS/sense, EN/RU meanings, every listed form value, all PL/EN/RU example text, dictionary targets and illustration brief are unchanged from the reviewed snapshots."
+      ],
+      "resolvedFindingIds": [],
+      "changedLanguageFields": [],
+      "unchangedLexicalValuesVerified": true,
+      "checks": {
+        "lemmaPosAndSense": "PASS",
+        "enRuMeanings": "PASS",
+        "allListedFormValuesAndLabels": "PASS",
+        "polishExample": "PASS",
+        "englishTranslation": "PASS",
+        "russianTranslation": "PASS",
+        "dictionaryTargets": "PASS",
+        "newBilingualNotes": "NOT_APPLICABLE"
+      },
+      "illustrationBriefSemanticAssessment": {
+        "reviewedTextOnly": true,
+        "note": "Declining coffee may encode standalone no rather than grammatical not; retain the negated sentence context. Moon can suggest night rather than evening.",
+        "actualVisualVerdict": "NOT_REVIEWED"
+      },
+      "unresolvedGates": {
+        "visual": {
+          "status": "BLOCKED",
+          "reason": "No illustration attached or viewed; previous brief-semantic context notes remain applicable."
+        },
+        "audio": {
+          "status": "BLOCKED",
+          "reason": "No audio attached or listened to in this retest."
+        },
+        "human": {
+          "status": "BLOCKED",
+          "reason": "No human acceptance provided or claimed."
+        }
+      },
+      "reviewedFields": {
+        "lemma": "nie",
+        "partOfSpeech": "particle",
+        "sense": "not",
+        "meaning": {
+          "en": "not",
+          "ru": "не"
+        },
+        "forms": [
+          {
+            "label": "inflection",
+            "value": "invariable"
+          }
+        ],
+        "example": {
+          "pl": "Nie piję kawy wieczorem.",
+          "en": "I do not drink coffee in the evening.",
+          "ru": "Я не пью кофе вечером."
+        },
+        "acceptedAnswers": [
+          "nie"
+        ],
+        "illustrationBrief": "A person politely declining coffee under a moon symbol; no stop-sign text."
+      },
+      "observedMedia": {
+        "illustrationId": null,
+        "audioId": null
+      }
+    },
+    {
+      "wordId": "pl-czesc-interjection",
+      "meaningId": "pl-czesc-interjection-hello-informal",
+      "languageVerdict": "PASS",
+      "previousLanguageVerdict": "PASS",
+      "changeAssessment": [
+        "Prior language PASS remains applicable: lemma/POS/sense, EN/RU meanings, every listed form value, all PL/EN/RU example text, dictionary targets and illustration brief are unchanged from the reviewed snapshots."
+      ],
+      "resolvedFindingIds": [],
+      "changedLanguageFields": [],
+      "unchangedLexicalValuesVerified": true,
+      "checks": {
+        "lemmaPosAndSense": "PASS",
+        "enRuMeanings": "PASS",
+        "allListedFormValuesAndLabels": "PASS",
+        "polishExample": "PASS",
+        "englishTranslation": "PASS",
+        "russianTranslation": "PASS",
+        "dictionaryTargets": "PASS",
+        "newBilingualNotes": "NOT_APPLICABLE"
+      },
+      "illustrationBriefSemanticAssessment": {
+        "reviewedTextOnly": true,
+        "note": "Approach direction supports greeting; waving alone also means goodbye, so contextual direction must survive artwork.",
+        "actualVisualVerdict": "NOT_REVIEWED"
+      },
+      "unresolvedGates": {
+        "visual": {
+          "status": "BLOCKED",
+          "reason": "No illustration attached or viewed; previous brief-semantic context notes remain applicable."
+        },
+        "audio": {
+          "status": "BLOCKED",
+          "reason": "No audio attached or listened to in this retest."
+        },
+        "human": {
+          "status": "BLOCKED",
+          "reason": "No human acceptance provided or claimed."
+        }
+      },
+      "reviewedFields": {
+        "lemma": "cześć",
+        "partOfSpeech": "interjection",
+        "sense": "hello-informal",
+        "meaning": {
+          "en": "hi; hello (informal)",
+          "ru": "привет"
+        },
+        "forms": [
+          {
+            "label": "inflection",
+            "value": "invariable"
+          }
+        ],
+        "example": {
+          "pl": "Cześć, Aniu!",
+          "en": "Hi, Ania!",
+          "ru": "Привет, Аня!"
+        },
+        "acceptedAnswers": [
+          "cześć"
+        ],
+        "illustrationBrief": "Two peers waving as they approach each other; greeting context, no departure luggage."
+      },
+      "observedMedia": {
+        "illustrationId": null,
+        "audioId": null
+      }
+    },
+    {
+      "wordId": "pl-praca-noun",
+      "meaningId": "pl-praca-noun-work-activity",
+      "languageVerdict": "PASS",
+      "previousLanguageVerdict": "PASS",
+      "changeAssessment": [
+        "Prior language PASS remains applicable: lemma/POS/sense, EN/RU meanings, every listed form value, all PL/EN/RU example text, dictionary targets and illustration brief are unchanged from the reviewed snapshots."
+      ],
+      "resolvedFindingIds": [],
+      "changedLanguageFields": [],
+      "unchangedLexicalValuesVerified": true,
+      "checks": {
+        "lemmaPosAndSense": "PASS",
+        "enRuMeanings": "PASS",
+        "allListedFormValuesAndLabels": "PASS",
+        "polishExample": "PASS",
+        "englishTranslation": "PASS",
+        "russianTranslation": "PASS",
+        "dictionaryTargets": "PASS",
+        "newBilingualNotes": "NOT_APPLICABLE"
+      },
+      "illustrationBriefSemanticAssessment": {
+        "reviewedTextOnly": true,
+        "note": "Closing laptop suggests finishing office work, a suitable contextual instance; it should not redefine all work as computer work.",
+        "actualVisualVerdict": "NOT_REVIEWED"
+      },
+      "unresolvedGates": {
+        "visual": {
+          "status": "BLOCKED",
+          "reason": "No illustration attached or viewed; previous brief-semantic context notes remain applicable."
+        },
+        "audio": {
+          "status": "BLOCKED",
+          "reason": "No audio attached or listened to in this retest."
+        },
+        "human": {
+          "status": "BLOCKED",
+          "reason": "No human acceptance provided or claimed."
+        }
+      },
+      "reviewedFields": {
+        "lemma": "praca",
+        "partOfSpeech": "noun",
+        "sense": "work-activity",
+        "meaning": {
+          "en": "work",
+          "ru": "работа"
+        },
+        "forms": [
+          {
+            "label": "gender",
+            "value": "feminine"
+          },
+          {
+            "label": "genitive singular",
+            "value": "pracy"
+          },
+          {
+            "label": "instrumental singular",
+            "value": "pracą"
+          }
+        ],
+        "example": {
+          "pl": "Kończę pracę o piątej.",
+          "en": "I finish work at five.",
+          "ru": "Я заканчиваю работу в пять."
+        },
+        "acceptedAnswers": [
+          "praca"
+        ],
+        "illustrationBrief": "An adult closing a laptop at a work desk, no clock numerals."
+      },
+      "observedMedia": {
+        "illustrationId": null,
+        "audioId": null
+      }
+    }
+  ]
+}

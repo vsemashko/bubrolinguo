@@ -1,0 +1,23 @@
+{
+  "selectionNumber": 323,
+  "lemma": "rzeka",
+  "sense": "river",
+  "meaning": {
+    "en": "river",
+    "ru": "река"
+  },
+  "illustrationBrief": "A winding river passing through a small town under a stone bridge. Original scene; no text, numerals, logos or mascots.",
+  "prompt": "Create ONE NEW original square Polish vocabulary illustration. Target word: rzeka. Exact sense: river. Scene: A winding river passing through a small town under a stone bridge. Original scene; no text, numerals, logos or mascots. Style: restrained warm educational editorial illustration, softly shaded clean shapes, generous warm off-white margin and clear160px silhouette. No text, letters, numerals, labels, logos or mascot characters. Depict only this target scene, never objects from previous images. No collage or comparison unless the stated meaning needs it.",
+  "captureMethod": "explicit result path immediately following generation",
+  "sourceGeneratedPath": "/Users/vsemashko/.codex/generated_images/01a09653-de3d-7fa0-b4be-9fa912340f75/exec-98666625-84f6-464b-a5f2-bc9b21695c2d.png",
+  "ownedPath": "content/dictionary/media/illustrations/direct-01/word-323.png",
+  "SHA256": "a7324df4bb0c1809cc4a496a1ee845b75f167e2c4994c82ef0c765db28e982b6",
+  "bytes": 2193138,
+  "dimensions": {
+    "width": 1254,
+    "height": 1254
+  },
+  "thumbnailPath": "content/dictionary/media/illustrations/direct-01/word-323-160.png",
+  "sourceCopyHashMatch": true,
+  "qualityStatus": "PENDING_INDEPENDENT_REVIEW"
+}

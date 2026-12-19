@@ -1,0 +1,4246 @@
+{
+  "status": "DRAFT_AUTHORING_NOT_APP_IMPORT",
+  "selectionVersion": "lexical-selection-0.3",
+  "reviewRequirement": "Independent lexical evaluation and human review required before import.",
+  "entries": [
+    {
+      "selectionNumber": 401,
+      "lemma": "siedem",
+      "partOfSpeech": "numeral",
+      "sense": "seven",
+      "meaning": {
+        "en": "seven",
+        "ru": "семь"
+      },
+      "forms": [
+        {
+          "label": "genitive",
+          "value": "siedmiu"
+        }
+      ],
+      "example": {
+        "pl": "Na stole leży siedem jabłek.",
+        "en": "There are seven apples on the table.",
+        "ru": "На столе лежит семь яблок."
+      },
+      "acceptedAnswers": [
+        "siedem"
+      ],
+      "usageNote": {
+        "en": "A cardinal numeral; in this counting pattern the noun takes the genitive plural.",
+        "ru": "Количественное числительное; в такой конструкции существительное стоит в родительном падеже множественного числа."
+      },
+      "topic": "numbers",
+      "illustrationBrief": "Exactly seven green apples arranged clearly on a kitchen table. Original scene; no text, numbers, logos, or mascot.",
+      "recognitionDistractors": [
+        "sześć",
+        "osiem",
+        "dziewięć"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 402,
+      "lemma": "osiem",
+      "partOfSpeech": "numeral",
+      "sense": "eight",
+      "meaning": {
+        "en": "eight",
+        "ru": "восемь"
+      },
+      "forms": [
+        {
+          "label": "genitive",
+          "value": "ośmiu"
+        }
+      ],
+      "example": {
+        "pl": "W pudełku jest osiem kredek.",
+        "en": "There are eight colored pencils in the box.",
+        "ru": "В коробке восемь карандашей."
+      },
+      "acceptedAnswers": [
+        "osiem"
+      ],
+      "usageNote": {
+        "en": "A cardinal numeral; in this counting pattern the noun takes the genitive plural.",
+        "ru": "Количественное числительное; в такой конструкции существительное стоит в родительном падеже множественного числа."
+      },
+      "topic": "numbers",
+      "illustrationBrief": "An open flat box holding exactly eight separate colored pencils. Original scene; no text, numbers, logos, or mascot.",
+      "recognitionDistractors": [
+        "siedem",
+        "dziewięć",
+        "dziesięć"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 403,
+      "lemma": "dziewięć",
+      "partOfSpeech": "numeral",
+      "sense": "nine",
+      "meaning": {
+        "en": "nine",
+        "ru": "девять"
+      },
+      "forms": [
+        {
+          "label": "genitive",
+          "value": "dziewięciu"
+        }
+      ],
+      "example": {
+        "pl": "Mam dziewięć zdjęć z wakacji.",
+        "en": "I have nine holiday photos.",
+        "ru": "У меня девять фотографий из отпуска."
+      },
+      "acceptedAnswers": [
+        "dziewięć"
+      ],
+      "usageNote": {
+        "en": "A cardinal numeral; in this counting pattern the noun takes the genitive plural.",
+        "ru": "Количественное числительное; в такой конструкции существительное стоит в родительном падеже множественного числа."
+      },
+      "topic": "numbers",
+      "illustrationBrief": "Exactly nine small holiday photos laid out in a three by three grid. Original scene; no text, numbers, logos, or mascot.",
+      "recognitionDistractors": [
+        "osiem",
+        "dziesięć",
+        "pięć"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 404,
+      "lemma": "dziesięć",
+      "partOfSpeech": "numeral",
+      "sense": "ten",
+      "meaning": {
+        "en": "ten",
+        "ru": "десять"
+      },
+      "forms": [
+        {
+          "label": "genitive",
+          "value": "dziesięciu"
+        }
+      ],
+      "example": {
+        "pl": "Na półce stoi dziesięć kubków.",
+        "en": "There are ten mugs on the shelf.",
+        "ru": "На полке стоит десять кружек."
+      },
+      "acceptedAnswers": [
+        "dziesięć"
+      ],
+      "usageNote": {
+        "en": "A cardinal numeral; in this counting pattern the noun takes the genitive plural.",
+        "ru": "Количественное числительное; в такой конструкции существительное стоит в родительном падеже множественного числа."
+      },
+      "topic": "numbers",
+      "illustrationBrief": "Exactly ten mugs evenly spaced on two shelves, five on each. Original scene; no text, numbers, logos, or mascot.",
+      "recognitionDistractors": [
+        "dziewięć",
+        "siedem",
+        "sto"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 405,
+      "lemma": "sto",
+      "partOfSpeech": "numeral",
+      "sense": "hundred",
+      "meaning": {
+        "en": "one hundred",
+        "ru": "сто"
+      },
+      "forms": [
+        {
+          "label": "genitive",
+          "value": "stu"
+        }
+      ],
+      "example": {
+        "pl": "W tej książce jest sto stron.",
+        "en": "This book has one hundred pages.",
+        "ru": "В этой книге сто страниц."
+      },
+      "acceptedAnswers": [
+        "sto"
+      ],
+      "usageNote": {
+        "en": "A cardinal numeral; in this counting pattern the noun takes the genitive plural.",
+        "ru": "Количественное числительное; в такой конструкции существительное стоит в родительном падеже множественного числа."
+      },
+      "topic": "numbers",
+      "illustrationBrief": "One hundred tiny blue beads neatly placed in ten rows of ten on a tray. Original scene; no text, numbers, logos, or mascot.",
+      "recognitionDistractors": [
+        "dziesięć",
+        "pięćdziesiąt",
+        "tysiąc"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 406,
+      "lemma": "dobry",
+      "partOfSpeech": "adjective",
+      "sense": "good-quality",
+      "meaning": {
+        "en": "good (of quality)",
+        "ru": "хороший (о качестве)"
+      },
+      "forms": [
+        {
+          "label": "feminine nominative singular",
+          "value": "dobra"
+        },
+        {
+          "label": "neuter nominative singular",
+          "value": "dobre"
+        },
+        {
+          "label": "comparative masculine nominative singular",
+          "value": "lepszy"
+        },
+        {
+          "label": "superlative masculine nominative singular",
+          "value": "najlepszy"
+        }
+      ],
+      "example": {
+        "pl": "To dobry rower na codzienne dojazdy.",
+        "en": "This is a good bicycle for everyday commuting.",
+        "ru": "Это хороший велосипед для ежедневных поездок."
+      },
+      "acceptedAnswers": [
+        "dobry"
+      ],
+      "topic": "qualities",
+      "illustrationBrief": "A commuter happily riding a sturdy well-maintained bicycle along a smooth path. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "zły",
+        "brudny",
+        "pusty"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 407,
+      "lemma": "zły",
+      "partOfSpeech": "adjective",
+      "sense": "bad-quality",
+      "meaning": {
+        "en": "bad (of quality)",
+        "ru": "плохой (о качестве)"
+      },
+      "forms": [
+        {
+          "label": "feminine nominative singular",
+          "value": "zła"
+        },
+        {
+          "label": "neuter nominative singular",
+          "value": "złe"
+        },
+        {
+          "label": "comparative masculine nominative singular",
+          "value": "gorszy"
+        },
+        {
+          "label": "superlative masculine nominative singular",
+          "value": "najgorszy"
+        }
+      ],
+      "example": {
+        "pl": "To był zły film, więc wyszliśmy wcześniej.",
+        "en": "It was a bad film, so we left early.",
+        "ru": "Это был плохой фильм, поэтому мы ушли раньше."
+      },
+      "acceptedAnswers": [
+        "zły"
+      ],
+      "topic": "qualities",
+      "illustrationBrief": "Two disappointed adults leaving a small cinema while a dull scene plays on a distant screen. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "dobry",
+        "nowy",
+        "krótki"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": [],
+      "usageNote": {
+        "en": "Selected sense: bad in quality or evaluation. When describing a person’s mood, zły can also mean angry.",
+        "ru": "Выбранное значение — «плохой» при оценке качества. О настроении человека zły также может означать «злой, сердитый»."
+      }
+    },
+    {
+      "selectionNumber": 408,
+      "lemma": "duży",
+      "partOfSpeech": "adjective",
+      "sense": "large-size",
+      "meaning": {
+        "en": "big; large",
+        "ru": "большой"
+      },
+      "forms": [
+        {
+          "label": "feminine nominative singular",
+          "value": "duża"
+        },
+        {
+          "label": "neuter nominative singular",
+          "value": "duże"
+        },
+        {
+          "label": "comparative masculine nominative singular",
+          "value": "większy"
+        },
+        {
+          "label": "superlative masculine nominative singular",
+          "value": "największy"
+        }
+      ],
+      "example": {
+        "pl": "Ten duży stół zajmuje pół kuchni.",
+        "en": "This large table takes up half the kitchen.",
+        "ru": "Этот большой стол занимает половину кухни."
+      },
+      "acceptedAnswers": [
+        "duży"
+      ],
+      "topic": "qualities",
+      "illustrationBrief": "An enormous table filling half a compact kitchen beside a tiny stool. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "mały",
+        "niski",
+        "wąski"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 409,
+      "lemma": "mały",
+      "partOfSpeech": "adjective",
+      "sense": "small-size",
+      "meaning": {
+        "en": "small",
+        "ru": "маленький"
+      },
+      "forms": [
+        {
+          "label": "feminine nominative singular",
+          "value": "mała"
+        },
+        {
+          "label": "neuter nominative singular",
+          "value": "małe"
+        },
+        {
+          "label": "comparative masculine nominative singular",
+          "value": "mniejszy"
+        },
+        {
+          "label": "superlative masculine nominative singular",
+          "value": "najmniejszy"
+        }
+      ],
+      "example": {
+        "pl": "Ten mały plecak mieści się pod krzesłem.",
+        "en": "This small backpack fits under the chair.",
+        "ru": "Этот маленький рюкзак помещается под стулом."
+      },
+      "acceptedAnswers": [
+        "mały"
+      ],
+      "topic": "qualities",
+      "illustrationBrief": "A compact backpack tucked neatly beneath an ordinary chair. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "duży",
+        "długi",
+        "ciężki"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 410,
+      "lemma": "nowy",
+      "partOfSpeech": "adjective",
+      "sense": "new-object",
+      "meaning": {
+        "en": "new",
+        "ru": "новый"
+      },
+      "forms": [
+        {
+          "label": "feminine nominative singular",
+          "value": "nowa"
+        },
+        {
+          "label": "neuter nominative singular",
+          "value": "nowe"
+        },
+        {
+          "label": "comparative masculine nominative singular",
+          "value": "nowszy"
+        },
+        {
+          "label": "superlative masculine nominative singular",
+          "value": "najnowszy"
+        }
+      ],
+      "example": {
+        "pl": "Mój nowy telefon ma bardzo dobry aparat.",
+        "en": "My new phone has a very good camera.",
+        "ru": "У моего нового телефона очень хорошая камера."
+      },
+      "acceptedAnswers": [
+        "nowy"
+      ],
+      "topic": "qualities",
+      "illustrationBrief": "A hand lifting a pristine smartphone from an open plain box. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "stary",
+        "brudny",
+        "zepsuty"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 411,
+      "lemma": "stary",
+      "partOfSpeech": "adjective",
+      "sense": "old-object",
+      "meaning": {
+        "en": "old (of an object)",
+        "ru": "старый (о предмете)"
+      },
+      "forms": [
+        {
+          "label": "feminine nominative singular",
+          "value": "stara"
+        },
+        {
+          "label": "neuter nominative singular",
+          "value": "stare"
+        },
+        {
+          "label": "comparative masculine nominative singular",
+          "value": "starszy"
+        },
+        {
+          "label": "superlative masculine nominative singular",
+          "value": "najstarszy"
+        }
+      ],
+      "example": {
+        "pl": "Ten stary most ma ponad sto lat.",
+        "en": "This old bridge is over one hundred years old.",
+        "ru": "Этому старому мосту больше ста лет."
+      },
+      "acceptedAnswers": [
+        "stary"
+      ],
+      "topic": "qualities",
+      "illustrationBrief": "An aged stone bridge with weathered arches and moss beside a modern footpath. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "nowy",
+        "mały",
+        "lekki"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 412,
+      "lemma": "młody",
+      "partOfSpeech": "adjective",
+      "sense": "young-age",
+      "meaning": {
+        "en": "young",
+        "ru": "молодой"
+      },
+      "forms": [
+        {
+          "label": "feminine nominative singular",
+          "value": "młoda"
+        },
+        {
+          "label": "neuter nominative singular",
+          "value": "młode"
+        },
+        {
+          "label": "comparative masculine nominative singular",
+          "value": "młodszy"
+        },
+        {
+          "label": "superlative masculine nominative singular",
+          "value": "najmłodszy"
+        }
+      ],
+      "example": {
+        "pl": "Młody pies uczy się chodzić na smyczy.",
+        "en": "The young dog is learning to walk on a leash.",
+        "ru": "Молодая собака учится ходить на поводке."
+      },
+      "acceptedAnswers": [
+        "młody"
+      ],
+      "topic": "qualities",
+      "illustrationBrief": "A lanky young dog learning to follow its owner on a leash in a park. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "stary",
+        "wysoki",
+        "brudny"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 413,
+      "lemma": "piękny",
+      "partOfSpeech": "adjective",
+      "sense": "beautiful-appearance",
+      "meaning": {
+        "en": "beautiful",
+        "ru": "красивый"
+      },
+      "forms": [
+        {
+          "label": "feminine nominative singular",
+          "value": "piękna"
+        },
+        {
+          "label": "neuter nominative singular",
+          "value": "piękne"
+        },
+        {
+          "label": "comparative masculine nominative singular",
+          "value": "piękniejszy"
+        },
+        {
+          "label": "superlative masculine nominative singular",
+          "value": "najpiękniejszy"
+        }
+      ],
+      "example": {
+        "pl": "Z okna widać piękny ogród.",
+        "en": "A beautiful garden is visible from the window.",
+        "ru": "Из окна виден красивый сад."
+      },
+      "acceptedAnswers": [
+        "piękny"
+      ],
+      "topic": "qualities",
+      "illustrationBrief": "A window framing a lush garden with colorful flowers around a curved pond. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "brzydki",
+        "pusty",
+        "zimny"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 414,
+      "lemma": "brzydki",
+      "partOfSpeech": "adjective",
+      "sense": "ugly-appearance",
+      "meaning": {
+        "en": "ugly",
+        "ru": "некрасивый"
+      },
+      "forms": [
+        {
+          "label": "feminine nominative singular",
+          "value": "brzydka"
+        },
+        {
+          "label": "neuter nominative singular",
+          "value": "brzydkie"
+        },
+        {
+          "label": "comparative masculine nominative singular",
+          "value": "brzydszy"
+        },
+        {
+          "label": "superlative masculine nominative singular",
+          "value": "najbrzydszy"
+        }
+      ],
+      "example": {
+        "pl": "Ten brzydki wazon nie pasuje do pokoju.",
+        "en": "This ugly vase does not suit the room.",
+        "ru": "Эта некрасивая ваза не подходит к комнате."
+      },
+      "acceptedAnswers": [
+        "brzydki"
+      ],
+      "topic": "qualities",
+      "illustrationBrief": "An awkward lumpy vase in clashing colors on an otherwise harmonious shelf. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "piękny",
+        "czysty",
+        "lekki"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 415,
+      "lemma": "łatwy",
+      "partOfSpeech": "adjective",
+      "sense": "easy-task",
+      "meaning": {
+        "en": "easy",
+        "ru": "лёгкий (несложный)"
+      },
+      "forms": [
+        {
+          "label": "feminine nominative singular",
+          "value": "łatwa"
+        },
+        {
+          "label": "neuter nominative singular",
+          "value": "łatwe"
+        },
+        {
+          "label": "comparative masculine nominative singular",
+          "value": "łatwiejszy"
+        },
+        {
+          "label": "superlative masculine nominative singular",
+          "value": "najłatwiejszy"
+        }
+      ],
+      "example": {
+        "pl": "Ten test był łatwy i skończyłam go szybko.",
+        "en": "This test was easy, and I finished it quickly.",
+        "ru": "Этот тест был лёгким, и я быстро его закончила."
+      },
+      "acceptedAnswers": [
+        "łatwy"
+      ],
+      "topic": "qualities",
+      "illustrationBrief": "A relaxed learner quickly fitting a few large pieces into a simple shape puzzle. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "trudny",
+        "długi",
+        "drogi"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 416,
+      "lemma": "trudny",
+      "partOfSpeech": "adjective",
+      "sense": "difficult-task",
+      "meaning": {
+        "en": "difficult",
+        "ru": "трудный"
+      },
+      "forms": [
+        {
+          "label": "feminine nominative singular",
+          "value": "trudna"
+        },
+        {
+          "label": "neuter nominative singular",
+          "value": "trudne"
+        },
+        {
+          "label": "comparative masculine nominative singular",
+          "value": "trudniejszy"
+        },
+        {
+          "label": "superlative masculine nominative singular",
+          "value": "najtrudniejszy"
+        }
+      ],
+      "example": {
+        "pl": "To trudny przepis, więc gotujemy razem.",
+        "en": "This is a difficult recipe, so we are cooking together.",
+        "ru": "Это трудный рецепт, поэтому мы готовим вместе."
+      },
+      "acceptedAnswers": [
+        "trudny"
+      ],
+      "topic": "qualities",
+      "illustrationBrief": "Two cooks concentrating on a complicated pastry with many layers and tools. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "łatwy",
+        "krótki",
+        "tani"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 417,
+      "lemma": "ważny",
+      "partOfSpeech": "adjective",
+      "sense": "important",
+      "meaning": {
+        "en": "important",
+        "ru": "важный"
+      },
+      "forms": [
+        {
+          "label": "feminine nominative singular",
+          "value": "ważna"
+        },
+        {
+          "label": "neuter nominative singular",
+          "value": "ważne"
+        },
+        {
+          "label": "comparative masculine nominative singular",
+          "value": "ważniejszy"
+        },
+        {
+          "label": "superlative masculine nominative singular",
+          "value": "najważniejszy"
+        }
+      ],
+      "example": {
+        "pl": "Jutro mam ważny egzamin.",
+        "en": "I have an important exam tomorrow.",
+        "ru": "Завтра у меня важный экзамен."
+      },
+      "acceptedAnswers": [
+        "ważny"
+      ],
+      "topic": "qualities",
+      "illustrationBrief": "A student carefully preparing pens and study materials for an exam beside neatly packed clothes. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "nieważny",
+        "przypadkowy",
+        "zabawny"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": [],
+      "usageNote": {
+        "en": "Selected sense: important. With documents and tickets, ważny can also mean valid.",
+        "ru": "Выбранное значение — «важный». О документах и билетах ważny также может означать «действительный»."
+      }
+    },
+    {
+      "selectionNumber": 418,
+      "lemma": "prosty",
+      "partOfSpeech": "adjective",
+      "sense": "simple-uncomplicated",
+      "meaning": {
+        "en": "simple; uncomplicated",
+        "ru": "простой (несложный)"
+      },
+      "forms": [
+        {
+          "label": "feminine nominative singular",
+          "value": "prosta"
+        },
+        {
+          "label": "neuter nominative singular",
+          "value": "proste"
+        },
+        {
+          "label": "comparative masculine nominative singular",
+          "value": "prostszy"
+        },
+        {
+          "label": "superlative masculine nominative singular",
+          "value": "najprostszy"
+        }
+      ],
+      "example": {
+        "pl": "To prosty przepis na zupę z trzech składników.",
+        "en": "This is a simple recipe for soup with three ingredients.",
+        "ru": "Это простой рецепт супа из трёх ингредиентов."
+      },
+      "acceptedAnswers": [
+        "prosty"
+      ],
+      "topic": "qualities",
+      "illustrationBrief": "A pot of soup next to just a carrot, a potato, and an onion on a clear worktop. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "skomplikowany",
+        "drogi",
+        "zimny"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": [],
+      "usageNote": {
+        "en": "Selected sense: uncomplicated. Prosty can also describe a straight shape or line.",
+        "ru": "Выбранное значение — «несложный». Prosty также может описывать прямую форму или линию."
+      }
+    },
+    {
+      "selectionNumber": 419,
+      "lemma": "drogi",
+      "partOfSpeech": "adjective",
+      "sense": "expensive",
+      "meaning": {
+        "en": "expensive",
+        "ru": "дорогой (о цене)"
+      },
+      "forms": [
+        {
+          "label": "feminine nominative singular",
+          "value": "droga"
+        },
+        {
+          "label": "neuter nominative singular",
+          "value": "drogie"
+        },
+        {
+          "label": "comparative masculine nominative singular",
+          "value": "droższy"
+        },
+        {
+          "label": "superlative masculine nominative singular",
+          "value": "najdroższy"
+        }
+      ],
+      "example": {
+        "pl": "Ten płaszcz jest za drogi dla mnie.",
+        "en": "This coat is too expensive for me.",
+        "ru": "Это пальто слишком дорогое для меня."
+      },
+      "acceptedAnswers": [
+        "drogi"
+      ],
+      "topic": "qualities",
+      "illustrationBrief": "A shopper holding a coat and comparing a nearly empty purse with a large pile of coins required at the counter. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "tani",
+        "brudny",
+        "krótki"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": [],
+      "usageNote": {
+        "en": "Selected sense: expensive, referring to price. Drogi also means dear in affectionate address.",
+        "ru": "Выбранное значение — «дорогой по цене». Drogi также значит «дорогой, милый» в обращении."
+      }
+    },
+    {
+      "selectionNumber": 420,
+      "lemma": "tani",
+      "partOfSpeech": "adjective",
+      "sense": "inexpensive",
+      "meaning": {
+        "en": "cheap; inexpensive",
+        "ru": "дешёвый"
+      },
+      "forms": [
+        {
+          "label": "feminine nominative singular",
+          "value": "tania"
+        },
+        {
+          "label": "neuter nominative singular",
+          "value": "tanie"
+        },
+        {
+          "label": "comparative masculine nominative singular",
+          "value": "tańszy"
+        },
+        {
+          "label": "superlative masculine nominative singular",
+          "value": "najtańszy"
+        }
+      ],
+      "example": {
+        "pl": "Ten tani bilet pozwala jechać przez całe miasto.",
+        "en": "This inexpensive ticket lets you travel across the whole city.",
+        "ru": "Этот дешёвый билет позволяет проехать через весь город."
+      },
+      "acceptedAnswers": [
+        "tani"
+      ],
+      "topic": "qualities",
+      "illustrationBrief": "A smiling passenger exchanging a single small coin for a plain ticket beside a city tram. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "drogi",
+        "nowy",
+        "ciężki"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 421,
+      "lemma": "szybki",
+      "partOfSpeech": "adjective",
+      "sense": "fast-speed",
+      "meaning": {
+        "en": "fast",
+        "ru": "быстрый"
+      },
+      "forms": [
+        {
+          "label": "feminine nominative singular",
+          "value": "szybka"
+        },
+        {
+          "label": "neuter nominative singular",
+          "value": "szybkie"
+        },
+        {
+          "label": "comparative masculine nominative singular",
+          "value": "szybszy"
+        },
+        {
+          "label": "superlative masculine nominative singular",
+          "value": "najszybszy"
+        }
+      ],
+      "example": {
+        "pl": "Ten szybki pociąg jedzie do Krakowa.",
+        "en": "This fast train is going to Kraków.",
+        "ru": "Этот быстрый поезд едет в Краков."
+      },
+      "acceptedAnswers": [
+        "szybki"
+      ],
+      "topic": "qualities",
+      "illustrationBrief": "A sleek passenger train speeding through open countryside with clear motion streaks. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "wolny",
+        "krótki",
+        "stary"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 422,
+      "lemma": "wolny",
+      "partOfSpeech": "adjective",
+      "sense": "slow-speed",
+      "meaning": {
+        "en": "slow (moving at low speed)",
+        "ru": "медленный (о скорости)"
+      },
+      "forms": [
+        {
+          "label": "feminine nominative singular",
+          "value": "wolna"
+        },
+        {
+          "label": "neuter nominative singular",
+          "value": "wolne"
+        },
+        {
+          "label": "comparative masculine nominative singular",
+          "value": "wolniejszy"
+        },
+        {
+          "label": "superlative masculine nominative singular",
+          "value": "najwolniejszy"
+        }
+      ],
+      "example": {
+        "pl": "Ten pociąg jest bardzo wolny i ciągle się zatrzymuje.",
+        "en": "This train is very slow and keeps stopping.",
+        "ru": "Этот поезд очень медленный и постоянно останавливается."
+      },
+      "acceptedAnswers": [
+        "wolny"
+      ],
+      "topic": "qualities",
+      "illustrationBrief": "An old passenger train creeping along a track while a cyclist on a parallel path overtakes it. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "szybki",
+        "ciężki",
+        "głośny"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": [],
+      "usageNote": {
+        "en": "Selected sense: slow, referring to speed. Other uses include free, available, or unoccupied.",
+        "ru": "Выбранное значение — «медленный», о скорости. В других контекстах слово означает «свободный, доступный, незанятый»."
+      }
+    },
+    {
+      "selectionNumber": 423,
+      "lemma": "długi",
+      "partOfSpeech": "adjective",
+      "sense": "long-length",
+      "meaning": {
+        "en": "long (in length)",
+        "ru": "длинный"
+      },
+      "forms": [
+        {
+          "label": "feminine nominative singular",
+          "value": "długa"
+        },
+        {
+          "label": "neuter nominative singular",
+          "value": "długie"
+        },
+        {
+          "label": "comparative masculine nominative singular",
+          "value": "dłuższy"
+        },
+        {
+          "label": "superlative masculine nominative singular",
+          "value": "najdłuższy"
+        }
+      ],
+      "example": {
+        "pl": "Ten długi szalik sięga mi do kolan.",
+        "en": "This long scarf reaches my knees.",
+        "ru": "Этот длинный шарф доходит мне до колен."
+      },
+      "acceptedAnswers": [
+        "długi"
+      ],
+      "topic": "qualities",
+      "illustrationBrief": "A person wearing a scarf whose ends reach their knees beside a short scarf on a hook. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "krótki",
+        "szeroki",
+        "ciężki"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 424,
+      "lemma": "krótki",
+      "partOfSpeech": "adjective",
+      "sense": "short-length",
+      "meaning": {
+        "en": "short (in length)",
+        "ru": "короткий"
+      },
+      "forms": [
+        {
+          "label": "feminine nominative singular",
+          "value": "krótka"
+        },
+        {
+          "label": "neuter nominative singular",
+          "value": "krótkie"
+        },
+        {
+          "label": "comparative masculine nominative singular",
+          "value": "krótszy"
+        },
+        {
+          "label": "superlative masculine nominative singular",
+          "value": "najkrótszy"
+        }
+      ],
+      "example": {
+        "pl": "Ten krótki kabel nie sięga do gniazdka.",
+        "en": "This short cable does not reach the socket.",
+        "ru": "Этот короткий кабель не достаёт до розетки."
+      },
+      "acceptedAnswers": [
+        "krótki"
+      ],
+      "topic": "qualities",
+      "illustrationBrief": "A short loose power cable ending well before a wall socket. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "długi",
+        "szeroki",
+        "gruby"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 425,
+      "lemma": "wysoki",
+      "partOfSpeech": "adjective",
+      "sense": "tall-height",
+      "meaning": {
+        "en": "tall; high (in physical height)",
+        "ru": "высокий (о высоте)"
+      },
+      "forms": [
+        {
+          "label": "feminine nominative singular",
+          "value": "wysoka"
+        },
+        {
+          "label": "neuter nominative singular",
+          "value": "wysokie"
+        },
+        {
+          "label": "comparative masculine nominative singular",
+          "value": "wyższy"
+        },
+        {
+          "label": "superlative masculine nominative singular",
+          "value": "najwyższy"
+        }
+      ],
+      "example": {
+        "pl": "Ten wysoki budynek ma dwadzieścia pięter.",
+        "en": "This tall building has twenty floors.",
+        "ru": "В этом высоком здании двадцать этажей."
+      },
+      "acceptedAnswers": [
+        "wysoki"
+      ],
+      "topic": "qualities",
+      "illustrationBrief": "A very tall apartment tower rising above neighboring low houses. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "niski",
+        "wąski",
+        "krótki"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 426,
+      "lemma": "niski",
+      "partOfSpeech": "adjective",
+      "sense": "low-height",
+      "meaning": {
+        "en": "low (in physical height)",
+        "ru": "низкий (о высоте)"
+      },
+      "forms": [
+        {
+          "label": "feminine nominative singular",
+          "value": "niska"
+        },
+        {
+          "label": "neuter nominative singular",
+          "value": "niskie"
+        },
+        {
+          "label": "comparative masculine nominative singular",
+          "value": "niższy"
+        },
+        {
+          "label": "superlative masculine nominative singular",
+          "value": "najniższy"
+        }
+      ],
+      "example": {
+        "pl": "Ten niski płot sięga mi do kolan.",
+        "en": "This low fence reaches my knees.",
+        "ru": "Этот низкий забор доходит мне до колен."
+      },
+      "acceptedAnswers": [
+        "niski"
+      ],
+      "topic": "qualities",
+      "illustrationBrief": "An adult standing next to a knee-high garden fence. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "wysoki",
+        "długi",
+        "szeroki"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 427,
+      "lemma": "ciepły",
+      "partOfSpeech": "adjective",
+      "sense": "warm-temperature",
+      "meaning": {
+        "en": "warm",
+        "ru": "тёплый"
+      },
+      "forms": [
+        {
+          "label": "feminine nominative singular",
+          "value": "ciepła"
+        },
+        {
+          "label": "neuter nominative singular",
+          "value": "ciepłe"
+        },
+        {
+          "label": "comparative masculine nominative singular",
+          "value": "cieplejszy"
+        },
+        {
+          "label": "superlative masculine nominative singular",
+          "value": "najcieplejszy"
+        }
+      ],
+      "example": {
+        "pl": "Ten ciepły chleb jest prosto z piekarni.",
+        "en": "This warm bread is fresh from the bakery.",
+        "ru": "Этот тёплый хлеб только что из пекарни."
+      },
+      "acceptedAnswers": [
+        "ciepły"
+      ],
+      "topic": "qualities",
+      "illustrationBrief": "Hands comfortably holding a freshly baked loaf wrapped in a cloth. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "zimny",
+        "suchy",
+        "twardy"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 428,
+      "lemma": "zimny",
+      "partOfSpeech": "adjective",
+      "sense": "cold-temperature",
+      "meaning": {
+        "en": "cold",
+        "ru": "холодный"
+      },
+      "forms": [
+        {
+          "label": "feminine nominative singular",
+          "value": "zimna"
+        },
+        {
+          "label": "neuter nominative singular",
+          "value": "zimne"
+        },
+        {
+          "label": "comparative masculine nominative singular",
+          "value": "zimniejszy"
+        },
+        {
+          "label": "superlative masculine nominative singular",
+          "value": "najzimniejszy"
+        }
+      ],
+      "example": {
+        "pl": "Ten zimny sok dobrze smakuje w upał.",
+        "en": "This cold juice tastes good in hot weather.",
+        "ru": "Этот холодный сок приятно пить в жару."
+      },
+      "acceptedAnswers": [
+        "zimny"
+      ],
+      "topic": "qualities",
+      "illustrationBrief": "A glass of juice with ice cubes and cold condensation on a sunny terrace. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "gorący",
+        "słodki",
+        "gęsty"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 429,
+      "lemma": "gorący",
+      "partOfSpeech": "adjective",
+      "sense": "hot-temperature",
+      "meaning": {
+        "en": "hot (high temperature)",
+        "ru": "горячий"
+      },
+      "forms": [
+        {
+          "label": "feminine nominative singular",
+          "value": "gorąca"
+        },
+        {
+          "label": "neuter nominative singular",
+          "value": "gorące"
+        },
+        {
+          "label": "comparative masculine nominative singular",
+          "value": "gorętszy"
+        },
+        {
+          "label": "superlative masculine nominative singular",
+          "value": "najgorętszy"
+        }
+      ],
+      "example": {
+        "pl": "Uważaj, ten garnek jest gorący.",
+        "en": "Be careful, this pot is hot.",
+        "ru": "Осторожно, эта кастрюля горячая."
+      },
+      "acceptedAnswers": [
+        "gorący"
+      ],
+      "topic": "qualities",
+      "illustrationBrief": "An adult using thick oven mitts to lift a steaming pot from a stove. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "zimny",
+        "brudny",
+        "pusty"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 430,
+      "lemma": "czysty",
+      "partOfSpeech": "adjective",
+      "sense": "clean",
+      "meaning": {
+        "en": "clean",
+        "ru": "чистый"
+      },
+      "forms": [
+        {
+          "label": "feminine nominative singular",
+          "value": "czysta"
+        },
+        {
+          "label": "neuter nominative singular",
+          "value": "czyste"
+        },
+        {
+          "label": "comparative masculine nominative singular",
+          "value": "czystszy"
+        },
+        {
+          "label": "superlative masculine nominative singular",
+          "value": "najczystszy"
+        }
+      ],
+      "example": {
+        "pl": "Ten czysty ręcznik jest dla ciebie.",
+        "en": "This clean towel is for you.",
+        "ru": "Это чистое полотенце для тебя."
+      },
+      "acceptedAnswers": [
+        "czysty"
+      ],
+      "topic": "qualities",
+      "illustrationBrief": "A freshly washed white towel folded on a bathroom shelf beside laundry supplies. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "brudny",
+        "mokry",
+        "stary"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 431,
+      "lemma": "brudny",
+      "partOfSpeech": "adjective",
+      "sense": "dirty",
+      "meaning": {
+        "en": "dirty",
+        "ru": "грязный"
+      },
+      "forms": [
+        {
+          "label": "feminine nominative singular",
+          "value": "brudna"
+        },
+        {
+          "label": "neuter nominative singular",
+          "value": "brudne"
+        },
+        {
+          "label": "comparative masculine nominative singular",
+          "value": "brudniejszy"
+        },
+        {
+          "label": "superlative masculine nominative singular",
+          "value": "najbrudniejszy"
+        }
+      ],
+      "example": {
+        "pl": "Mój plecak jest brudny po wycieczce.",
+        "en": "My backpack is dirty after the trip.",
+        "ru": "Мой рюкзак грязный после поездки."
+      },
+      "acceptedAnswers": [
+        "brudny"
+      ],
+      "topic": "qualities",
+      "illustrationBrief": "A backpack covered with distinct muddy splashes near the front door. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "czysty",
+        "nowy",
+        "suchy"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 432,
+      "lemma": "pełny",
+      "partOfSpeech": "adjective",
+      "sense": "full-container",
+      "meaning": {
+        "en": "full (containing as much as it can)",
+        "ru": "полный (о наполненности)"
+      },
+      "forms": [
+        {
+          "label": "feminine nominative singular",
+          "value": "pełna"
+        },
+        {
+          "label": "neuter nominative singular",
+          "value": "pełne"
+        },
+        {
+          "label": "comparative masculine nominative singular",
+          "value": "pełniejszy"
+        },
+        {
+          "label": "superlative masculine nominative singular",
+          "value": "najpełniejszy"
+        }
+      ],
+      "example": {
+        "pl": "Ten kosz jest pełny jabłek.",
+        "en": "This basket is full of apples.",
+        "ru": "Эта корзина полна яблок."
+      },
+      "acceptedAnswers": [
+        "pełny"
+      ],
+      "topic": "qualities",
+      "illustrationBrief": "A wicker basket filled to the brim with apples. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "pusty",
+        "lekki",
+        "zamknięty"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 433,
+      "lemma": "pusty",
+      "partOfSpeech": "adjective",
+      "sense": "empty-container",
+      "meaning": {
+        "en": "empty",
+        "ru": "пустой"
+      },
+      "forms": [
+        {
+          "label": "feminine nominative singular",
+          "value": "pusta"
+        },
+        {
+          "label": "neuter nominative singular",
+          "value": "puste"
+        },
+        {
+          "label": "comparative masculine nominative singular",
+          "value": "pustszy"
+        },
+        {
+          "label": "superlative masculine nominative singular",
+          "value": "najpustszy"
+        }
+      ],
+      "example": {
+        "pl": "Ten kubek jest pusty, możesz nalać herbaty.",
+        "en": "This mug is empty; you can pour some tea.",
+        "ru": "Эта кружка пустая, можешь налить чай."
+      },
+      "acceptedAnswers": [
+        "pusty"
+      ],
+      "topic": "qualities",
+      "illustrationBrief": "A clearly empty mug viewed from above beside a full teapot. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "pełny",
+        "brudny",
+        "gorący"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 434,
+      "lemma": "otwarty",
+      "partOfSpeech": "adjective",
+      "sense": "open-physical",
+      "meaning": {
+        "en": "open (not shut)",
+        "ru": "открытый (не закрытый)"
+      },
+      "forms": [
+        {
+          "label": "feminine nominative singular",
+          "value": "otwarta"
+        },
+        {
+          "label": "neuter nominative singular",
+          "value": "otwarte"
+        },
+        {
+          "label": "comparison",
+          "value": "No ordinary degree comparison in this selected sense."
+        }
+      ],
+      "example": {
+        "pl": "Sklep jest otwarty, więc kupimy chleb.",
+        "en": "The shop is open, so we will buy bread.",
+        "ru": "Магазин открыт, поэтому мы купим хлеб."
+      },
+      "acceptedAnswers": [
+        "otwarty"
+      ],
+      "topic": "qualities",
+      "illustrationBrief": "A small bakery with its door wide open and a baker welcoming a customer. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "zamknięty",
+        "pusty",
+        "nowy"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 435,
+      "lemma": "zamknięty",
+      "partOfSpeech": "adjective",
+      "sense": "closed-physical",
+      "meaning": {
+        "en": "closed; shut",
+        "ru": "закрытый"
+      },
+      "forms": [
+        {
+          "label": "feminine nominative singular",
+          "value": "zamknięta"
+        },
+        {
+          "label": "neuter nominative singular",
+          "value": "zamknięte"
+        },
+        {
+          "label": "comparison",
+          "value": "No ordinary degree comparison in this selected sense."
+        }
+      ],
+      "example": {
+        "pl": "Sklep jest już zamknięty i w środku jest ciemno.",
+        "en": "The shop is already closed, and it is dark inside.",
+        "ru": "Магазин уже закрыт, и внутри темно."
+      },
+      "acceptedAnswers": [
+        "zamknięty"
+      ],
+      "topic": "qualities",
+      "illustrationBrief": "A shop with a closed locked door and dark interior at night. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "otwarty",
+        "pełny",
+        "jasny"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 436,
+      "lemma": "gotowy",
+      "partOfSpeech": "adjective",
+      "sense": "ready",
+      "meaning": {
+        "en": "ready",
+        "ru": "готовый"
+      },
+      "forms": [
+        {
+          "label": "feminine nominative singular",
+          "value": "gotowa"
+        },
+        {
+          "label": "neuter nominative singular",
+          "value": "gotowe"
+        },
+        {
+          "label": "comparison",
+          "value": "No ordinary degree comparison in this selected sense."
+        }
+      ],
+      "example": {
+        "pl": "Obiad jest gotowy, chodź do stołu.",
+        "en": "Lunch is ready; come to the table.",
+        "ru": "Обед готов, иди к столу."
+      },
+      "acceptedAnswers": [
+        "gotowy"
+      ],
+      "topic": "qualities",
+      "illustrationBrief": "A steaming completed meal served on plates at a neatly set table. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "surowy",
+        "zepsuty",
+        "zimny"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 437,
+      "lemma": "możliwy",
+      "partOfSpeech": "adjective",
+      "sense": "possible",
+      "meaning": {
+        "en": "possible",
+        "ru": "возможный"
+      },
+      "forms": [
+        {
+          "label": "feminine nominative singular",
+          "value": "możliwa"
+        },
+        {
+          "label": "neuter nominative singular",
+          "value": "możliwe"
+        },
+        {
+          "label": "comparison",
+          "value": "No ordinary degree comparison in this selected sense."
+        }
+      ],
+      "example": {
+        "pl": "Odbiór paczki jest możliwy jutro rano.",
+        "en": "It is possible to collect the parcel tomorrow morning.",
+        "ru": "Получить посылку можно завтра утром."
+      },
+      "acceptedAnswers": [
+        "możliwy"
+      ],
+      "topic": "qualities",
+      "illustrationBrief": "A courier holding a parcel beside an accessible open collection locker. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "niemożliwy",
+        "obowiązkowy",
+        "przypadkowy"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 438,
+      "lemma": "potrzebny",
+      "partOfSpeech": "adjective",
+      "sense": "needed",
+      "meaning": {
+        "en": "needed; necessary",
+        "ru": "нужный; необходимый"
+      },
+      "forms": [
+        {
+          "label": "feminine nominative singular",
+          "value": "potrzebna"
+        },
+        {
+          "label": "neuter nominative singular",
+          "value": "potrzebne"
+        },
+        {
+          "label": "comparative masculine nominative singular",
+          "value": "bardziej potrzebny"
+        },
+        {
+          "label": "superlative masculine nominative singular",
+          "value": "najbardziej potrzebny"
+        }
+      ],
+      "example": {
+        "pl": "Do naprawy jest potrzebny śrubokręt.",
+        "en": "A screwdriver is needed for the repair.",
+        "ru": "Для ремонта нужна отвёртка."
+      },
+      "acceptedAnswers": [
+        "potrzebny"
+      ],
+      "topic": "qualities",
+      "illustrationBrief": "A loose screw in a chair beside the exact screwdriver required to tighten it. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "zbędny",
+        "zepsuty",
+        "brudny"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 439,
+      "lemma": "różny",
+      "partOfSpeech": "adjective",
+      "sense": "different",
+      "meaning": {
+        "en": "different",
+        "ru": "разный; различный"
+      },
+      "forms": [
+        {
+          "label": "feminine nominative singular",
+          "value": "różna"
+        },
+        {
+          "label": "neuter nominative singular",
+          "value": "różne"
+        },
+        {
+          "label": "comparison",
+          "value": "No ordinary degree comparison in this selected sense."
+        }
+      ],
+      "example": {
+        "pl": "Każdy kubek ma różny kolor.",
+        "en": "Each mug has a different color.",
+        "ru": "У каждой кружки свой цвет."
+      },
+      "acceptedAnswers": [
+        "różny"
+      ],
+      "topic": "qualities",
+      "illustrationBrief": "Three identical mugs side by side, one red, one blue, and one yellow. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "jednakowy",
+        "pusty",
+        "okrągły"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 440,
+      "lemma": "cały",
+      "partOfSpeech": "adjective",
+      "sense": "whole-entire",
+      "meaning": {
+        "en": "whole; entire",
+        "ru": "целый; весь"
+      },
+      "forms": [
+        {
+          "label": "feminine nominative singular",
+          "value": "cała"
+        },
+        {
+          "label": "neuter nominative singular",
+          "value": "całe"
+        },
+        {
+          "label": "comparison",
+          "value": "No ordinary degree comparison in this selected sense."
+        }
+      ],
+      "example": {
+        "pl": "Zjadłam cały pomidor.",
+        "en": "I ate the whole tomato.",
+        "ru": "Я съела весь помидор."
+      },
+      "acceptedAnswers": [
+        "cały"
+      ],
+      "topic": "qualities",
+      "illustrationBrief": "An intact tomato beside a plate showing only its removed green stem, in a simple two-stage scene. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "częściowy",
+        "mały",
+        "zielony"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 441,
+      "lemma": "pierwszy",
+      "partOfSpeech": "adjective",
+      "sense": "first-order",
+      "meaning": {
+        "en": "first",
+        "ru": "первый"
+      },
+      "forms": [
+        {
+          "label": "feminine nominative singular",
+          "value": "pierwsza"
+        },
+        {
+          "label": "neuter nominative singular",
+          "value": "pierwsze"
+        },
+        {
+          "label": "comparison",
+          "value": "No ordinary degree comparison in this selected sense."
+        }
+      ],
+      "example": {
+        "pl": "To mój pierwszy dzień w nowej pracy.",
+        "en": "This is my first day in the new job.",
+        "ru": "Это мой первый день на новой работе."
+      },
+      "acceptedAnswers": [
+        "pierwszy"
+      ],
+      "topic": "qualities",
+      "illustrationBrief": "A newcomer being welcomed into an office by a colleague, carrying a fresh work bag. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "drugi",
+        "ostatni",
+        "następny"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 442,
+      "lemma": "ostatni",
+      "partOfSpeech": "adjective",
+      "sense": "last-order",
+      "meaning": {
+        "en": "last",
+        "ru": "последний"
+      },
+      "forms": [
+        {
+          "label": "feminine nominative singular",
+          "value": "ostatnia"
+        },
+        {
+          "label": "neuter nominative singular",
+          "value": "ostatnie"
+        },
+        {
+          "label": "comparison",
+          "value": "No ordinary degree comparison in this selected sense."
+        }
+      ],
+      "example": {
+        "pl": "To ostatni autobus dzisiaj.",
+        "en": "This is the last bus today.",
+        "ru": "Это последний автобус на сегодня."
+      },
+      "acceptedAnswers": [
+        "ostatni"
+      ],
+      "topic": "qualities",
+      "illustrationBrief": "A single bus departing a dark bus station while all other bays stand empty. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "pierwszy",
+        "drugi",
+        "poprzedni"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 443,
+      "lemma": "następny",
+      "partOfSpeech": "adjective",
+      "sense": "next-order",
+      "meaning": {
+        "en": "next",
+        "ru": "следующий"
+      },
+      "forms": [
+        {
+          "label": "feminine nominative singular",
+          "value": "następna"
+        },
+        {
+          "label": "neuter nominative singular",
+          "value": "następne"
+        },
+        {
+          "label": "comparison",
+          "value": "No ordinary degree comparison in this selected sense."
+        }
+      ],
+      "example": {
+        "pl": "Następny przystanek jest przy szkole.",
+        "en": "The next stop is by the school.",
+        "ru": "Следующая остановка у школы."
+      },
+      "acceptedAnswers": [
+        "następny"
+      ],
+      "topic": "qualities",
+      "illustrationBrief": "A bus approaching the immediately upcoming stop beside a school building. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "poprzedni",
+        "pierwszy",
+        "ostatni"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 444,
+      "lemma": "własny",
+      "partOfSpeech": "adjective",
+      "sense": "ones-own",
+      "meaning": {
+        "en": "one's own",
+        "ru": "собственный"
+      },
+      "forms": [
+        {
+          "label": "feminine nominative singular",
+          "value": "własna"
+        },
+        {
+          "label": "neuter nominative singular",
+          "value": "własne"
+        },
+        {
+          "label": "comparison",
+          "value": "No ordinary degree comparison in this selected sense."
+        }
+      ],
+      "example": {
+        "pl": "Mam własny rower i nie muszę go pożyczać.",
+        "en": "I have my own bicycle and do not have to borrow one.",
+        "ru": "У меня есть собственный велосипед, и мне не нужно его одалживать."
+      },
+      "acceptedAnswers": [
+        "własny"
+      ],
+      "topic": "qualities",
+      "illustrationBrief": "A person proudly unlocking their bicycle with their own key outside their home. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "cudzy",
+        "wspólny",
+        "pożyczony"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": [],
+      "usageNote": {
+        "en": "Usually used with a possessor, as in mój własny rower, or with possession clear from context.",
+        "ru": "Обычно употребляется с указанием владельца, например mój własny rower, либо при ясной из контекста принадлежности."
+      }
+    },
+    {
+      "selectionNumber": 445,
+      "lemma": "polski",
+      "partOfSpeech": "adjective",
+      "sense": "polish-origin",
+      "meaning": {
+        "en": "Polish",
+        "ru": "польский"
+      },
+      "forms": [
+        {
+          "label": "feminine nominative singular",
+          "value": "polska"
+        },
+        {
+          "label": "neuter nominative singular",
+          "value": "polskie"
+        },
+        {
+          "label": "comparison",
+          "value": "No ordinary degree comparison in this selected sense."
+        }
+      ],
+      "example": {
+        "pl": "To polski film z polskimi aktorami.",
+        "en": "This is a Polish film with Polish actors.",
+        "ru": "Это польский фильм с польскими актёрами."
+      },
+      "acceptedAnswers": [
+        "polski"
+      ],
+      "topic": "qualities",
+      "illustrationBrief": "A film camera beside an accurate white-over-red Polish flag and a cinema screen without writing. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "niemiecki",
+        "francuski",
+        "włoski"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 446,
+      "lemma": "biały",
+      "partOfSpeech": "adjective",
+      "sense": "white-color",
+      "meaning": {
+        "en": "white",
+        "ru": "белый"
+      },
+      "forms": [
+        {
+          "label": "feminine nominative singular",
+          "value": "biała"
+        },
+        {
+          "label": "neuter nominative singular",
+          "value": "białe"
+        },
+        {
+          "label": "comparative masculine nominative singular",
+          "value": "bielszy"
+        },
+        {
+          "label": "superlative masculine nominative singular",
+          "value": "najbielszy"
+        }
+      ],
+      "example": {
+        "pl": "Na stole leży biały obrus.",
+        "en": "There is a white tablecloth on the table.",
+        "ru": "На столе лежит белая скатерть."
+      },
+      "acceptedAnswers": [
+        "biały"
+      ],
+      "topic": "qualities",
+      "illustrationBrief": "A bright white tablecloth draped over a wooden table against a neutral gray wall. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "czarny",
+        "czerwony",
+        "zielony"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 447,
+      "lemma": "czarny",
+      "partOfSpeech": "adjective",
+      "sense": "black-color",
+      "meaning": {
+        "en": "black",
+        "ru": "чёрный"
+      },
+      "forms": [
+        {
+          "label": "feminine nominative singular",
+          "value": "czarna"
+        },
+        {
+          "label": "neuter nominative singular",
+          "value": "czarne"
+        },
+        {
+          "label": "comparative masculine nominative singular",
+          "value": "czarniejszy"
+        },
+        {
+          "label": "superlative masculine nominative singular",
+          "value": "najczarniejszy"
+        }
+      ],
+      "example": {
+        "pl": "Mój czarny kot śpi na kanapie.",
+        "en": "My black cat is sleeping on the sofa.",
+        "ru": "Мой чёрный кот спит на диване."
+      },
+      "acceptedAnswers": [
+        "czarny"
+      ],
+      "topic": "qualities",
+      "illustrationBrief": "A solid black ordinary cat sleeping on a pale cream sofa. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "biały",
+        "żółty",
+        "niebieski"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 448,
+      "lemma": "czerwony",
+      "partOfSpeech": "adjective",
+      "sense": "red-color",
+      "meaning": {
+        "en": "red",
+        "ru": "красный"
+      },
+      "forms": [
+        {
+          "label": "feminine nominative singular",
+          "value": "czerwona"
+        },
+        {
+          "label": "neuter nominative singular",
+          "value": "czerwone"
+        },
+        {
+          "label": "comparative masculine nominative singular",
+          "value": "bardziej czerwony"
+        },
+        {
+          "label": "superlative masculine nominative singular",
+          "value": "najbardziej czerwony"
+        }
+      ],
+      "example": {
+        "pl": "Na krześle wisi czerwony szalik.",
+        "en": "A red scarf is hanging on the chair.",
+        "ru": "На стуле висит красный шарф."
+      },
+      "acceptedAnswers": [
+        "czerwony"
+      ],
+      "topic": "qualities",
+      "illustrationBrief": "A vivid red scarf draped over a plain light wooden chair. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "zielony",
+        "niebieski",
+        "żółty"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 449,
+      "lemma": "niebieski",
+      "partOfSpeech": "adjective",
+      "sense": "blue-color",
+      "meaning": {
+        "en": "blue",
+        "ru": "синий; голубой"
+      },
+      "forms": [
+        {
+          "label": "feminine nominative singular",
+          "value": "niebieska"
+        },
+        {
+          "label": "neuter nominative singular",
+          "value": "niebieskie"
+        },
+        {
+          "label": "comparative masculine nominative singular",
+          "value": "bardziej niebieski"
+        },
+        {
+          "label": "superlative masculine nominative singular",
+          "value": "najbardziej niebieski"
+        }
+      ],
+      "example": {
+        "pl": "Ten niebieski kubek jest mój.",
+        "en": "This blue mug is mine.",
+        "ru": "Эта синяя кружка моя."
+      },
+      "acceptedAnswers": [
+        "niebieski"
+      ],
+      "topic": "qualities",
+      "illustrationBrief": "A saturated medium blue ceramic mug alone on a pale tabletop. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "czerwony",
+        "zielony",
+        "żółty"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": [],
+      "usageNote": {
+        "en": "Niebieski covers blue shades that Russian often distinguishes as синий and голубой. Selected sense: color.",
+        "ru": "Niebieski охватывает оттенки, для которых в русском часто используются отдельные слова «синий» и «голубой». Выбранное значение — цвет."
+      }
+    },
+    {
+      "selectionNumber": 450,
+      "lemma": "zielony",
+      "partOfSpeech": "adjective",
+      "sense": "green-color",
+      "meaning": {
+        "en": "green",
+        "ru": "зелёный"
+      },
+      "forms": [
+        {
+          "label": "feminine nominative singular",
+          "value": "zielona"
+        },
+        {
+          "label": "neuter nominative singular",
+          "value": "zielone"
+        },
+        {
+          "label": "comparative masculine nominative singular",
+          "value": "bardziej zielony"
+        },
+        {
+          "label": "superlative masculine nominative singular",
+          "value": "najbardziej zielony"
+        }
+      ],
+      "example": {
+        "pl": "Kupiłam zielony plecak na wycieczkę.",
+        "en": "I bought a green backpack for the trip.",
+        "ru": "Я купила зелёный рюкзак для поездки."
+      },
+      "acceptedAnswers": [
+        "zielony"
+      ],
+      "topic": "qualities",
+      "illustrationBrief": "A vivid green backpack leaning against a neutral stone bench. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "czerwony",
+        "niebieski",
+        "czarny"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 451,
+      "lemma": "żółty",
+      "partOfSpeech": "adjective",
+      "sense": "yellow-color",
+      "meaning": {
+        "en": "yellow",
+        "ru": "жёлтый"
+      },
+      "forms": [
+        {
+          "label": "feminine nominative singular",
+          "value": "żółta"
+        },
+        {
+          "label": "neuter nominative singular",
+          "value": "żółte"
+        },
+        {
+          "label": "comparative masculine nominative singular",
+          "value": "bardziej żółty"
+        },
+        {
+          "label": "superlative masculine nominative singular",
+          "value": "najbardziej żółty"
+        }
+      ],
+      "example": {
+        "pl": "Żółty autobus zatrzymał się przed szkołą.",
+        "en": "The yellow bus stopped in front of the school.",
+        "ru": "Жёлтый автобус остановился перед школой."
+      },
+      "acceptedAnswers": [
+        "żółty"
+      ],
+      "topic": "qualities",
+      "illustrationBrief": "A bright yellow bus parked in front of a plain school entrance. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "czerwony",
+        "niebieski",
+        "szary"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 452,
+      "lemma": "szary",
+      "partOfSpeech": "adjective",
+      "sense": "gray-color",
+      "meaning": {
+        "en": "gray",
+        "ru": "серый"
+      },
+      "forms": [
+        {
+          "label": "feminine nominative singular",
+          "value": "szara"
+        },
+        {
+          "label": "neuter nominative singular",
+          "value": "szare"
+        },
+        {
+          "label": "comparative masculine nominative singular",
+          "value": "bardziej szary"
+        },
+        {
+          "label": "superlative masculine nominative singular",
+          "value": "najbardziej szary"
+        }
+      ],
+      "example": {
+        "pl": "Mam szary sweter na chłodne dni.",
+        "en": "I have a gray sweater for chilly days.",
+        "ru": "У меня есть серый свитер для прохладных дней."
+      },
+      "acceptedAnswers": [
+        "szary"
+      ],
+      "topic": "qualities",
+      "illustrationBrief": "A medium gray knitted sweater folded on a cream-colored chair. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "żółty",
+        "czerwony",
+        "zielony"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 453,
+      "lemma": "szczęśliwy",
+      "partOfSpeech": "adjective",
+      "sense": "happy-feeling",
+      "meaning": {
+        "en": "happy",
+        "ru": "счастливый"
+      },
+      "forms": [
+        {
+          "label": "feminine nominative singular",
+          "value": "szczęśliwa"
+        },
+        {
+          "label": "neuter nominative singular",
+          "value": "szczęśliwe"
+        },
+        {
+          "label": "comparative masculine nominative singular",
+          "value": "szczęśliwszy"
+        },
+        {
+          "label": "superlative masculine nominative singular",
+          "value": "najszczęśliwszy"
+        }
+      ],
+      "example": {
+        "pl": "Jestem szczęśliwa, bo znów widzę siostrę.",
+        "en": "I am happy because I am seeing my sister again.",
+        "ru": "Я счастлива, потому что снова вижу сестру."
+      },
+      "acceptedAnswers": [
+        "szczęśliwy"
+      ],
+      "topic": "qualities",
+      "illustrationBrief": "Two adult sisters embracing joyfully after a reunion at a station. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "smutny",
+        "zmęczony",
+        "zły"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 454,
+      "lemma": "smutny",
+      "partOfSpeech": "adjective",
+      "sense": "sad-feeling",
+      "meaning": {
+        "en": "sad",
+        "ru": "грустный; печальный"
+      },
+      "forms": [
+        {
+          "label": "feminine nominative singular",
+          "value": "smutna"
+        },
+        {
+          "label": "neuter nominative singular",
+          "value": "smutne"
+        },
+        {
+          "label": "comparative masculine nominative singular",
+          "value": "smutniejszy"
+        },
+        {
+          "label": "superlative masculine nominative singular",
+          "value": "najsmutniejszy"
+        }
+      ],
+      "example": {
+        "pl": "Jestem smutny, bo mój przyjaciel wyjechał.",
+        "en": "I am sad because my friend has left.",
+        "ru": "Мне грустно, потому что мой друг уехал."
+      },
+      "acceptedAnswers": [
+        "smutny"
+      ],
+      "topic": "qualities",
+      "illustrationBrief": "A person with a downcast expression waving goodbye to a friend on a departing train. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "szczęśliwy",
+        "spokojny",
+        "zdziwiony"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 455,
+      "lemma": "zmęczony",
+      "partOfSpeech": "adjective",
+      "sense": "tired",
+      "meaning": {
+        "en": "tired",
+        "ru": "уставший"
+      },
+      "forms": [
+        {
+          "label": "feminine nominative singular",
+          "value": "zmęczona"
+        },
+        {
+          "label": "neuter nominative singular",
+          "value": "zmęczone"
+        },
+        {
+          "label": "comparative masculine nominative singular",
+          "value": "bardziej zmęczony"
+        },
+        {
+          "label": "superlative masculine nominative singular",
+          "value": "najbardziej zmęczony"
+        }
+      ],
+      "example": {
+        "pl": "Po długim spacerze jestem zmęczona.",
+        "en": "I am tired after a long walk.",
+        "ru": "После долгой прогулки я устала."
+      },
+      "acceptedAnswers": [
+        "zmęczony"
+      ],
+      "topic": "qualities",
+      "illustrationBrief": "A weary adult resting on a bench with hiking shoes and a water bottle after a walk. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "wypoczęty",
+        "szczęśliwy",
+        "głodny"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 456,
+      "lemma": "rano",
+      "partOfSpeech": "adverb",
+      "sense": "in-the-morning",
+      "meaning": {
+        "en": "in the morning",
+        "ru": "утром"
+      },
+      "forms": [
+        {
+          "label": "inflection",
+          "value": "invariable"
+        }
+      ],
+      "example": {
+        "pl": "Rano piję herbatę i jem śniadanie.",
+        "en": "In the morning I drink tea and eat breakfast.",
+        "ru": "Утром я пью чай и завтракаю."
+      },
+      "acceptedAnswers": [
+        "rano"
+      ],
+      "topic": "adverbs",
+      "illustrationBrief": "A person eating breakfast beside a window showing a low rising sun. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "wieczorem",
+        "nocą",
+        "potem"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": [],
+      "usageNote": {
+        "en": "Selected sense: in the morning, a time of day. Wcześnie expresses early relative to an expected time.",
+        "ru": "Выбранное значение — «утром», время суток. Wcześnie означает «рано» относительно ожидаемого времени."
+      }
+    },
+    {
+      "selectionNumber": 457,
+      "lemma": "dobrze",
+      "partOfSpeech": "adverb",
+      "sense": "well-manner",
+      "meaning": {
+        "en": "well",
+        "ru": "хорошо"
+      },
+      "forms": [
+        {
+          "label": "inflection",
+          "value": "invariable"
+        },
+        {
+          "label": "comparative",
+          "value": "lepiej"
+        },
+        {
+          "label": "superlative",
+          "value": "najlepiej"
+        }
+      ],
+      "example": {
+        "pl": "Ona dobrze mówi po polsku.",
+        "en": "She speaks Polish well.",
+        "ru": "Она хорошо говорит по-польски."
+      },
+      "acceptedAnswers": [
+        "dobrze"
+      ],
+      "topic": "adverbs",
+      "illustrationBrief": "An adult speaking confidently with a smiling attentive conversation partner. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "źle",
+        "głośno",
+        "powoli"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 458,
+      "lemma": "źle",
+      "partOfSpeech": "adverb",
+      "sense": "badly-manner",
+      "meaning": {
+        "en": "badly",
+        "ru": "плохо"
+      },
+      "forms": [
+        {
+          "label": "inflection",
+          "value": "invariable"
+        },
+        {
+          "label": "comparative",
+          "value": "gorzej"
+        },
+        {
+          "label": "superlative",
+          "value": "najgorzej"
+        }
+      ],
+      "example": {
+        "pl": "Źle zaparkowałem i muszę przestawić samochód.",
+        "en": "I parked badly and have to move the car.",
+        "ru": "Я плохо припарковался и должен переставить машину."
+      },
+      "acceptedAnswers": [
+        "źle"
+      ],
+      "topic": "adverbs",
+      "illustrationBrief": "A car awkwardly straddling two parking spaces while its driver looks concerned. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "dobrze",
+        "szybko",
+        "cicho"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 459,
+      "lemma": "dużo",
+      "partOfSpeech": "adverb",
+      "sense": "large-quantity",
+      "meaning": {
+        "en": "a lot; much",
+        "ru": "много"
+      },
+      "forms": [
+        {
+          "label": "inflection",
+          "value": "invariable"
+        },
+        {
+          "label": "comparative",
+          "value": "więcej"
+        },
+        {
+          "label": "superlative",
+          "value": "najwięcej"
+        }
+      ],
+      "example": {
+        "pl": "Dzisiaj mam dużo pracy.",
+        "en": "I have a lot of work today.",
+        "ru": "Сегодня у меня много работы."
+      },
+      "acceptedAnswers": [
+        "dużo"
+      ],
+      "topic": "adverbs",
+      "illustrationBrief": "A person at a desk surrounded by many orderly stacks of tasks and tools. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "mało",
+        "trochę",
+        "wcale"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": [],
+      "usageNote": {
+        "en": "With countable nouns, use genitive plural; with mass nouns, genitive singular: dużo książek, dużo wody.",
+        "ru": "С исчисляемыми существительными употребляется родительный множественного числа, с неисчисляемыми — родительный единственного: dużo książek, dużo wody."
+      }
+    },
+    {
+      "selectionNumber": 460,
+      "lemma": "mało",
+      "partOfSpeech": "adverb",
+      "sense": "small-quantity",
+      "meaning": {
+        "en": "little; not much",
+        "ru": "мало"
+      },
+      "forms": [
+        {
+          "label": "inflection",
+          "value": "invariable"
+        },
+        {
+          "label": "comparative",
+          "value": "mniej"
+        },
+        {
+          "label": "superlative",
+          "value": "najmniej"
+        }
+      ],
+      "example": {
+        "pl": "W lodówce zostało mało mleka.",
+        "en": "There is little milk left in the fridge.",
+        "ru": "В холодильнике осталось мало молока."
+      },
+      "acceptedAnswers": [
+        "mało"
+      ],
+      "topic": "adverbs",
+      "illustrationBrief": "A transparent milk bottle with only a shallow amount at the bottom inside a fridge. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "dużo",
+        "mnóstwo",
+        "więcej"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": [],
+      "usageNote": {
+        "en": "With a noun expressing the quantity, use the genitive: mało mleka, mało książek.",
+        "ru": "Существительное, обозначающее количество, ставится в родительном падеже: mało mleka, mało książek."
+      }
+    },
+    {
+      "selectionNumber": 461,
+      "lemma": "bardzo",
+      "partOfSpeech": "adverb",
+      "sense": "high-degree",
+      "meaning": {
+        "en": "very",
+        "ru": "очень"
+      },
+      "forms": [
+        {
+          "label": "inflection",
+          "value": "invariable"
+        },
+        {
+          "label": "comparative",
+          "value": "bardziej"
+        },
+        {
+          "label": "superlative",
+          "value": "najbardziej"
+        }
+      ],
+      "example": {
+        "pl": "Ten plecak jest bardzo ciężki.",
+        "en": "This backpack is very heavy.",
+        "ru": "Этот рюкзак очень тяжёлый."
+      },
+      "acceptedAnswers": [
+        "bardzo"
+      ],
+      "topic": "adverbs",
+      "illustrationBrief": "An adult visibly struggling to lift an extremely heavy backpack with both hands. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "trochę",
+        "niezbyt",
+        "wcale"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 462,
+      "lemma": "trochę",
+      "partOfSpeech": "adverb",
+      "sense": "some-quantity",
+      "meaning": {
+        "en": "a little; some",
+        "ru": "немного"
+      },
+      "forms": [
+        {
+          "label": "inflection",
+          "value": "invariable"
+        }
+      ],
+      "example": {
+        "pl": "Dodaj trochę wody do zupy.",
+        "en": "Add a little water to the soup.",
+        "ru": "Добавь немного воды в суп."
+      },
+      "acceptedAnswers": [
+        "trochę"
+      ],
+      "topic": "adverbs",
+      "illustrationBrief": "A cook pouring a small splash of water from a cup into a soup pot. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "dużo",
+        "mnóstwo",
+        "wcale"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": [],
+      "usageNote": {
+        "en": "Selected sense: a small quantity. Before a noun it takes the genitive, as in trochę wody.",
+        "ru": "Выбранное значение — небольшое количество. Перед существительным требует родительного падежа, например trochę wody."
+      }
+    },
+    {
+      "selectionNumber": 463,
+      "lemma": "tutaj",
+      "partOfSpeech": "adverb",
+      "sense": "here-location",
+      "meaning": {
+        "en": "here",
+        "ru": "здесь"
+      },
+      "forms": [
+        {
+          "label": "inflection",
+          "value": "invariable"
+        }
+      ],
+      "example": {
+        "pl": "Usiądź tutaj, obok mnie.",
+        "en": "Sit here, next to me.",
+        "ru": "Сядь здесь, рядом со мной."
+      },
+      "acceptedAnswers": [
+        "tutaj"
+      ],
+      "topic": "adverbs",
+      "illustrationBrief": "A seated adult pointing to the immediately adjacent empty chair. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "tam",
+        "daleko",
+        "wszędzie"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 464,
+      "lemma": "tam",
+      "partOfSpeech": "adverb",
+      "sense": "there-location",
+      "meaning": {
+        "en": "there",
+        "ru": "там"
+      },
+      "forms": [
+        {
+          "label": "inflection",
+          "value": "invariable"
+        }
+      ],
+      "example": {
+        "pl": "Tam, za drzewem, stoi mój rower.",
+        "en": "My bicycle is there, behind the tree.",
+        "ru": "Там, за деревом, стоит мой велосипед."
+      },
+      "acceptedAnswers": [
+        "tam"
+      ],
+      "topic": "adverbs",
+      "illustrationBrief": "A person pointing toward their bicycle behind a tree some distance away. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "tutaj",
+        "wszędzie",
+        "nigdzie"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 465,
+      "lemma": "gdzie",
+      "partOfSpeech": "adverb",
+      "sense": "where-location",
+      "meaning": {
+        "en": "where (asking about location)",
+        "ru": "где"
+      },
+      "forms": [
+        {
+          "label": "inflection",
+          "value": "invariable"
+        }
+      ],
+      "example": {
+        "pl": "Gdzie jest najbliższa apteka?",
+        "en": "Where is the nearest pharmacy?",
+        "ru": "Где находится ближайшая аптека?"
+      },
+      "acceptedAnswers": [
+        "gdzie"
+      ],
+      "topic": "adverbs",
+      "illustrationBrief": "A traveler asking a passerby for a location while holding an unfolded map without writing. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "kiedy",
+        "dlaczego",
+        "jak"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 466,
+      "lemma": "dokąd",
+      "partOfSpeech": "adverb",
+      "sense": "where-to",
+      "meaning": {
+        "en": "where to (asking about destination)",
+        "ru": "куда"
+      },
+      "forms": [
+        {
+          "label": "inflection",
+          "value": "invariable"
+        }
+      ],
+      "example": {
+        "pl": "Dokąd jedziesz po pracy?",
+        "en": "Where are you going after work?",
+        "ru": "Куда ты едешь после работы?"
+      },
+      "acceptedAnswers": [
+        "dokąd"
+      ],
+      "topic": "adverbs",
+      "illustrationBrief": "A traveler with a suitcase looking toward two possible roads leading to different destinations. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "skąd",
+        "kiedy",
+        "dlaczego"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 467,
+      "lemma": "skąd",
+      "partOfSpeech": "adverb",
+      "sense": "where-from",
+      "meaning": {
+        "en": "where from (asking about origin)",
+        "ru": "откуда"
+      },
+      "forms": [
+        {
+          "label": "inflection",
+          "value": "invariable"
+        }
+      ],
+      "example": {
+        "pl": "Skąd przyjechał ten pociąg?",
+        "en": "Where did this train come from?",
+        "ru": "Откуда приехал этот поезд?"
+      },
+      "acceptedAnswers": [
+        "skąd"
+      ],
+      "topic": "adverbs",
+      "illustrationBrief": "A newly arrived train at a platform with a faint path tracing back toward distant mountains. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "dokąd",
+        "kiedy",
+        "dlaczego"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 468,
+      "lemma": "teraz",
+      "partOfSpeech": "adverb",
+      "sense": "now-time",
+      "meaning": {
+        "en": "now",
+        "ru": "сейчас"
+      },
+      "forms": [
+        {
+          "label": "inflection",
+          "value": "invariable"
+        }
+      ],
+      "example": {
+        "pl": "Teraz jem obiad, zadzwonię później.",
+        "en": "I am eating lunch now; I will call later.",
+        "ru": "Сейчас я обедаю, позвоню позже."
+      },
+      "acceptedAnswers": [
+        "teraz"
+      ],
+      "topic": "adverbs",
+      "illustrationBrief": "A person currently eating lunch while placing a phone aside. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "potem",
+        "wczoraj",
+        "jutro"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 469,
+      "lemma": "dzisiaj",
+      "partOfSpeech": "adverb",
+      "sense": "today",
+      "meaning": {
+        "en": "today",
+        "ru": "сегодня"
+      },
+      "forms": [
+        {
+          "label": "inflection",
+          "value": "invariable"
+        }
+      ],
+      "example": {
+        "pl": "Dzisiaj pracuję w domu.",
+        "en": "I am working at home today.",
+        "ru": "Сегодня я работаю дома."
+      },
+      "acceptedAnswers": [
+        "dzisiaj"
+      ],
+      "topic": "adverbs",
+      "illustrationBrief": "A person at a home desk in daylight with a blank current-day calendar page highlighted by a colored frame. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "wczoraj",
+        "jutro",
+        "pojutrze"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 470,
+      "lemma": "wczoraj",
+      "partOfSpeech": "adverb",
+      "sense": "yesterday",
+      "meaning": {
+        "en": "yesterday",
+        "ru": "вчера"
+      },
+      "forms": [
+        {
+          "label": "inflection",
+          "value": "invariable"
+        }
+      ],
+      "example": {
+        "pl": "Wczoraj kupiłam świeży chleb.",
+        "en": "Yesterday I bought fresh bread.",
+        "ru": "Вчера я купила свежий хлеб."
+      },
+      "acceptedAnswers": [
+        "wczoraj"
+      ],
+      "topic": "adverbs",
+      "illustrationBrief": "A person holding a loaf with a small memory vignette of buying it on the preceding day. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "dzisiaj",
+        "jutro",
+        "pojutrze"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 471,
+      "lemma": "jutro",
+      "partOfSpeech": "adverb",
+      "sense": "tomorrow",
+      "meaning": {
+        "en": "tomorrow",
+        "ru": "завтра"
+      },
+      "forms": [
+        {
+          "label": "inflection",
+          "value": "invariable"
+        }
+      ],
+      "example": {
+        "pl": "Jutro odwiedzę babcię.",
+        "en": "I will visit my grandmother tomorrow.",
+        "ru": "Завтра я навещу бабушку."
+      },
+      "acceptedAnswers": [
+        "jutro"
+      ],
+      "topic": "adverbs",
+      "illustrationBrief": "A person packing a small gift in the evening with a thought vignette of visiting an older woman after sunrise. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "wczoraj",
+        "dzisiaj",
+        "przedwczoraj"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 472,
+      "lemma": "zawsze",
+      "partOfSpeech": "adverb",
+      "sense": "always-frequency",
+      "meaning": {
+        "en": "always",
+        "ru": "всегда"
+      },
+      "forms": [
+        {
+          "label": "inflection",
+          "value": "invariable"
+        }
+      ],
+      "example": {
+        "pl": "Zawsze myję ręce przed jedzeniem.",
+        "en": "I always wash my hands before eating.",
+        "ru": "Я всегда мою руки перед едой."
+      },
+      "acceptedAnswers": [
+        "zawsze"
+      ],
+      "topic": "adverbs",
+      "illustrationBrief": "Three daily meal scenes, each preceded by the same person washing their hands. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "czasem",
+        "nigdy",
+        "rzadko"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 473,
+      "lemma": "często",
+      "partOfSpeech": "adverb",
+      "sense": "often-frequency",
+      "meaning": {
+        "en": "often",
+        "ru": "часто"
+      },
+      "forms": [
+        {
+          "label": "inflection",
+          "value": "invariable"
+        },
+        {
+          "label": "comparative",
+          "value": "częściej"
+        },
+        {
+          "label": "superlative",
+          "value": "najczęściej"
+        }
+      ],
+      "example": {
+        "pl": "Często chodzimy razem na spacer.",
+        "en": "We often go for walks together.",
+        "ru": "Мы часто гуляем вместе."
+      },
+      "acceptedAnswers": [
+        "często"
+      ],
+      "topic": "adverbs",
+      "illustrationBrief": "A week-like row of seven blank day squares showing a couple walking in five of them. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "rzadko",
+        "nigdy",
+        "zawsze"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 474,
+      "lemma": "czasem",
+      "partOfSpeech": "adverb",
+      "sense": "sometimes-frequency",
+      "meaning": {
+        "en": "sometimes",
+        "ru": "иногда"
+      },
+      "forms": [
+        {
+          "label": "inflection",
+          "value": "invariable"
+        }
+      ],
+      "example": {
+        "pl": "Czasem jem śniadanie na balkonie.",
+        "en": "Sometimes I eat breakfast on the balcony.",
+        "ru": "Иногда я завтракаю на балконе."
+      },
+      "acceptedAnswers": [
+        "czasem",
+        "czasami"
+      ],
+      "topic": "adverbs",
+      "illustrationBrief": "A row of several daily breakfast scenes with only a few set on a balcony. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "zawsze",
+        "nigdy",
+        "codziennie"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": [],
+      "usageNote": {
+        "en": "Czasami is an ordinary synonym of czasem in this frequency sense; both mean sometimes.",
+        "ru": "Czasami — обычный синоним czasem в значении частотности; оба слова означают «иногда»."
+      }
+    },
+    {
+      "selectionNumber": 475,
+      "lemma": "nigdy",
+      "partOfSpeech": "adverb",
+      "sense": "never-frequency",
+      "meaning": {
+        "en": "never",
+        "ru": "никогда"
+      },
+      "forms": [
+        {
+          "label": "inflection",
+          "value": "invariable"
+        }
+      ],
+      "example": {
+        "pl": "Nigdy nie piję kawy wieczorem.",
+        "en": "I never drink coffee in the evening.",
+        "ru": "Я никогда не пью кофе вечером."
+      },
+      "acceptedAnswers": [
+        "nigdy"
+      ],
+      "topic": "adverbs",
+      "illustrationBrief": "Several evening scenes with a person choosing water and leaving coffee untouched each time. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "zawsze",
+        "często",
+        "czasem"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": [],
+      "usageNote": {
+        "en": "In ordinary negative sentences, nigdy is used with nie before the verb.",
+        "ru": "В обычном отрицательном предложении nigdy употребляется вместе с nie перед глаголом."
+      }
+    },
+    {
+      "selectionNumber": 476,
+      "lemma": "późno",
+      "partOfSpeech": "adverb",
+      "sense": "late-time",
+      "meaning": {
+        "en": "late",
+        "ru": "поздно"
+      },
+      "forms": [
+        {
+          "label": "inflection",
+          "value": "invariable"
+        },
+        {
+          "label": "comparative",
+          "value": "później"
+        },
+        {
+          "label": "superlative",
+          "value": "najpóźniej"
+        }
+      ],
+      "example": {
+        "pl": "Wczoraj wróciłem do domu późno.",
+        "en": "Yesterday I got home late.",
+        "ru": "Вчера я вернулся домой поздно."
+      },
+      "acceptedAnswers": [
+        "późno"
+      ],
+      "topic": "adverbs",
+      "illustrationBrief": "A tired adult quietly arriving home under a dark night sky while the household sleeps. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "wcześnie",
+        "rano",
+        "punktualnie"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 477,
+      "lemma": "wcześnie",
+      "partOfSpeech": "adverb",
+      "sense": "early-time",
+      "meaning": {
+        "en": "early",
+        "ru": "рано"
+      },
+      "forms": [
+        {
+          "label": "inflection",
+          "value": "invariable"
+        },
+        {
+          "label": "comparative",
+          "value": "wcześniej"
+        },
+        {
+          "label": "superlative",
+          "value": "najwcześniej"
+        }
+      ],
+      "example": {
+        "pl": "Wstaję wcześnie, zanim zadzwoni budzik.",
+        "en": "I get up early, before the alarm rings.",
+        "ru": "Я встаю рано, прежде чем прозвенит будильник."
+      },
+      "acceptedAnswers": [
+        "wcześnie"
+      ],
+      "topic": "adverbs",
+      "illustrationBrief": "An adult getting out of bed before sunrise beside a still-silent alarm clock without numerals. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "późno",
+        "potem",
+        "wieczorem"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 478,
+      "lemma": "szybko",
+      "partOfSpeech": "adverb",
+      "sense": "quickly-speed",
+      "meaning": {
+        "en": "quickly; fast",
+        "ru": "быстро"
+      },
+      "forms": [
+        {
+          "label": "inflection",
+          "value": "invariable"
+        },
+        {
+          "label": "comparative",
+          "value": "szybciej"
+        },
+        {
+          "label": "superlative",
+          "value": "najszybciej"
+        }
+      ],
+      "example": {
+        "pl": "Ten pies biega bardzo szybko.",
+        "en": "This dog runs very fast.",
+        "ru": "Эта собака бегает очень быстро."
+      },
+      "acceptedAnswers": [
+        "szybko"
+      ],
+      "topic": "adverbs",
+      "illustrationBrief": "An ordinary dog sprinting across a field with clear motion streaks behind it. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "wolno",
+        "spokojnie",
+        "ostrożnie"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 479,
+      "lemma": "wolno",
+      "partOfSpeech": "adverb",
+      "sense": "slowly-speed",
+      "meaning": {
+        "en": "slowly (at low speed)",
+        "ru": "медленно"
+      },
+      "forms": [
+        {
+          "label": "inflection",
+          "value": "invariable"
+        },
+        {
+          "label": "comparative",
+          "value": "wolniej"
+        },
+        {
+          "label": "superlative",
+          "value": "najwolniej"
+        }
+      ],
+      "example": {
+        "pl": "Babcia idzie wolno, więc na nią czekamy.",
+        "en": "Grandma walks slowly, so we wait for her.",
+        "ru": "Бабушка идёт медленно, поэтому мы её ждём."
+      },
+      "acceptedAnswers": [
+        "wolno"
+      ],
+      "topic": "adverbs",
+      "illustrationBrief": "An older woman moving slowly along a path while family members wait a short distance ahead. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "szybko",
+        "głośno",
+        "daleko"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": [],
+      "usageNote": {
+        "en": "Selected sense: slowly. The separate impersonal use wolno + infinitive means that something is permitted.",
+        "ru": "Выбранное значение — «медленно». В отдельном безличном употреблении wolno + инфинитив означает «можно, разрешено»."
+      }
+    },
+    {
+      "selectionNumber": 480,
+      "lemma": "razem",
+      "partOfSpeech": "adverb",
+      "sense": "together",
+      "meaning": {
+        "en": "together",
+        "ru": "вместе"
+      },
+      "forms": [
+        {
+          "label": "inflection",
+          "value": "invariable"
+        }
+      ],
+      "example": {
+        "pl": "Razem przygotujemy kolację.",
+        "en": "We will prepare dinner together.",
+        "ru": "Мы вместе приготовим ужин."
+      },
+      "acceptedAnswers": [
+        "razem"
+      ],
+      "topic": "adverbs",
+      "illustrationBrief": "Two adults side by side chopping vegetables and stirring a pot in the same kitchen. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "osobno",
+        "samotnie",
+        "oddzielnie"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 481,
+      "lemma": "blisko",
+      "partOfSpeech": "adverb",
+      "sense": "near-distance",
+      "meaning": {
+        "en": "near; nearby",
+        "ru": "близко"
+      },
+      "forms": [
+        {
+          "label": "inflection",
+          "value": "invariable"
+        },
+        {
+          "label": "comparative",
+          "value": "bliżej"
+        },
+        {
+          "label": "superlative",
+          "value": "najbliżej"
+        }
+      ],
+      "example": {
+        "pl": "Szkoła jest blisko, więc idziemy pieszo.",
+        "en": "The school is nearby, so we are walking.",
+        "ru": "Школа близко, поэтому мы идём пешком."
+      },
+      "acceptedAnswers": [
+        "blisko"
+      ],
+      "topic": "adverbs",
+      "illustrationBrief": "A home and school separated by just a short visible footpath. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "daleko",
+        "wysoko",
+        "głęboko"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 482,
+      "lemma": "daleko",
+      "partOfSpeech": "adverb",
+      "sense": "far-distance",
+      "meaning": {
+        "en": "far; far away",
+        "ru": "далеко"
+      },
+      "forms": [
+        {
+          "label": "inflection",
+          "value": "invariable"
+        },
+        {
+          "label": "comparative",
+          "value": "dalej"
+        },
+        {
+          "label": "superlative",
+          "value": "najdalej"
+        }
+      ],
+      "example": {
+        "pl": "Do morza jest daleko, trzeba jechać pociągiem.",
+        "en": "The sea is far away; you need to go by train.",
+        "ru": "До моря далеко, нужно ехать поездом."
+      },
+      "acceptedAnswers": [
+        "daleko"
+      ],
+      "topic": "adverbs",
+      "illustrationBrief": "A town in the foreground and a distant coastline beyond hills linked by a long railway. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "blisko",
+        "tutaj",
+        "obok"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 483,
+      "lemma": "potem",
+      "partOfSpeech": "adverb",
+      "sense": "afterwards-time",
+      "meaning": {
+        "en": "afterwards; then",
+        "ru": "потом; затем"
+      },
+      "forms": [
+        {
+          "label": "inflection",
+          "value": "invariable"
+        }
+      ],
+      "example": {
+        "pl": "Najpierw zjem obiad, a potem pójdę na spacer.",
+        "en": "First I will eat lunch, and then I will go for a walk.",
+        "ru": "Сначала я пообедаю, а потом пойду гулять."
+      },
+      "acceptedAnswers": [
+        "potem"
+      ],
+      "topic": "adverbs",
+      "illustrationBrief": "A simple two-stage scene showing the same person finishing lunch and subsequently walking outside. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "wcześniej",
+        "teraz",
+        "przedtem"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 484,
+      "lemma": "pieniądz",
+      "partOfSpeech": "noun",
+      "sense": "money",
+      "meaning": {
+        "en": "money",
+        "ru": "деньги"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "masculine inanimate"
+        },
+        {
+          "label": "genitive singular",
+          "value": "pieniądza"
+        },
+        {
+          "label": "nominative plural",
+          "value": "pieniądze"
+        },
+        {
+          "label": "genitive plural",
+          "value": "pieniędzy"
+        }
+      ],
+      "example": {
+        "pl": "Potrzebuję pieniędzy na bilet.",
+        "en": "I need money for a ticket.",
+        "ru": "Мне нужны деньги на билет."
+      },
+      "acceptedAnswers": [
+        "pieniądz"
+      ],
+      "topic": "society",
+      "illustrationBrief": "A hand taking coins and plain banknotes from a wallet beside a ticket machine without writing. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "bilet",
+        "portfel",
+        "rachunek"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": [],
+      "usageNote": {
+        "en": "Dictionary headword: pieniądz. Everyday money is usually expressed by the plural pieniądze; genitive plural pieniędzy. Singular can refer to an individual piece of money or money as an economic concept.",
+        "ru": "Словарная форма — pieniądz. В повседневной речи «деньги» обычно передаётся множественным числом pieniądze; родительный множественного — pieniędzy. Единственное число может обозначать отдельный денежный знак или деньги как экономическое понятие."
+      }
+    },
+    {
+      "selectionNumber": 485,
+      "lemma": "cena",
+      "partOfSpeech": "noun",
+      "sense": "price",
+      "meaning": {
+        "en": "price",
+        "ru": "цена"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "feminine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "ceny"
+        },
+        {
+          "label": "nominative plural",
+          "value": "ceny"
+        }
+      ],
+      "example": {
+        "pl": "Cena tego roweru jest za wysoka.",
+        "en": "The price of this bicycle is too high.",
+        "ru": "Цена этого велосипеда слишком высокая."
+      },
+      "acceptedAnswers": [
+        "cena"
+      ],
+      "topic": "society",
+      "illustrationBrief": "A bicycle at a shop with a large pile of coins beside it and a shopper counting a smaller pile. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "waga",
+        "kolor",
+        "rozmiar"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 486,
+      "lemma": "rachunek",
+      "partOfSpeech": "noun",
+      "sense": "bill-to-pay",
+      "meaning": {
+        "en": "bill (amount to pay)",
+        "ru": "счёт (к оплате)"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "masculine inanimate"
+        },
+        {
+          "label": "genitive singular",
+          "value": "rachunku"
+        },
+        {
+          "label": "nominative plural",
+          "value": "rachunki"
+        }
+      ],
+      "example": {
+        "pl": "Poproszę rachunek za obiad.",
+        "en": "Could I have the bill for lunch, please?",
+        "ru": "Принесите, пожалуйста, счёт за обед."
+      },
+      "acceptedAnswers": [
+        "rachunek"
+      ],
+      "topic": "society",
+      "illustrationBrief": "A waiter placing a small bill folder beside empty lunch plates at a restaurant table. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "bilet",
+        "menu",
+        "napiwek"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": [],
+      "usageNote": {
+        "en": "Selected sense: a bill to pay, for example in a restaurant. Other senses include a calculation and a bank account.",
+        "ru": "Выбранное значение — счёт к оплате, например в ресторане. Другие значения включают вычисление и банковский счёт."
+      }
+    },
+    {
+      "selectionNumber": 487,
+      "lemma": "karta",
+      "partOfSpeech": "noun",
+      "sense": "payment-card",
+      "meaning": {
+        "en": "payment card",
+        "ru": "платёжная карта"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "feminine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "karty"
+        },
+        {
+          "label": "nominative plural",
+          "value": "karty"
+        }
+      ],
+      "example": {
+        "pl": "Za zakupy zapłacę kartą.",
+        "en": "I will pay for the shopping by card.",
+        "ru": "Я заплачу за покупки картой."
+      },
+      "acceptedAnswers": [
+        "karta"
+      ],
+      "topic": "society",
+      "illustrationBrief": "A hand tapping a plain bank card with a chip against a payment terminal. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "gotówka",
+        "portfel",
+        "paragon"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": [],
+      "usageNote": {
+        "en": "Selected sense: a payment card, often called karta płatnicza. Karta has other card and sheet senses.",
+        "ru": "Выбранное значение — платёжная карта, часто karta płatnicza. У karta есть и другие значения карты или листа."
+      }
+    },
+    {
+      "selectionNumber": 488,
+      "lemma": "konto",
+      "partOfSpeech": "noun",
+      "sense": "bank-account",
+      "meaning": {
+        "en": "bank account",
+        "ru": "банковский счёт"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "neuter"
+        },
+        {
+          "label": "genitive singular",
+          "value": "konta"
+        },
+        {
+          "label": "nominative plural",
+          "value": "konta"
+        }
+      ],
+      "example": {
+        "pl": "Przeleję pieniądze na twoje konto.",
+        "en": "I will transfer money to your account.",
+        "ru": "Я переведу деньги на твой счёт."
+      },
+      "acceptedAnswers": [
+        "konto"
+      ],
+      "topic": "society",
+      "illustrationBrief": "Two people beside a bank building with a simple visual flow of coins from one personal bank container to another. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "portfel",
+        "moneta",
+        "banknot"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": [],
+      "usageNote": {
+        "en": "Selected sense: a bank account. Konto can also mean an account in an online service.",
+        "ru": "Выбранное значение — банковский счёт. Konto также может обозначать учётную запись в онлайн-сервисе."
+      }
+    },
+    {
+      "selectionNumber": 489,
+      "lemma": "dokument",
+      "partOfSpeech": "noun",
+      "sense": "official-document",
+      "meaning": {
+        "en": "document (an official record)",
+        "ru": "документ (официальная бумага)"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "masculine inanimate"
+        },
+        {
+          "label": "genitive singular",
+          "value": "dokumentu"
+        },
+        {
+          "label": "nominative plural",
+          "value": "dokumenty"
+        }
+      ],
+      "example": {
+        "pl": "Podpisz ten dokument na dole strony.",
+        "en": "Sign this document at the bottom of the page.",
+        "ru": "Подпиши этот документ внизу страницы."
+      },
+      "acceptedAnswers": [
+        "dokument"
+      ],
+      "topic": "society",
+      "illustrationBrief": "An official-looking blank paper with an embossed seal, a pen poised near its bottom edge. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "koperta",
+        "książka",
+        "gazeta"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 490,
+      "lemma": "problem",
+      "partOfSpeech": "noun",
+      "sense": "difficulty",
+      "meaning": {
+        "en": "problem; difficulty",
+        "ru": "проблема; затруднение"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "masculine inanimate"
+        },
+        {
+          "label": "genitive singular",
+          "value": "problemu"
+        },
+        {
+          "label": "nominative plural",
+          "value": "problemy"
+        }
+      ],
+      "example": {
+        "pl": "Mam problem z otwarciem tego pliku.",
+        "en": "I have a problem opening this file.",
+        "ru": "У меня проблема с открытием этого файла."
+      },
+      "acceptedAnswers": [
+        "problem"
+      ],
+      "topic": "society",
+      "illustrationBrief": "A frustrated person unable to open a file represented by a closed folder icon on a laptop. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "rozwiązanie",
+        "sukces",
+        "pomoc"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 491,
+      "lemma": "sprawa",
+      "partOfSpeech": "noun",
+      "sense": "matter-to-handle",
+      "meaning": {
+        "en": "matter; issue to deal with",
+        "ru": "дело; вопрос, требующий внимания"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "feminine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "sprawy"
+        },
+        {
+          "label": "nominative plural",
+          "value": "sprawy"
+        }
+      ],
+      "example": {
+        "pl": "Mam ważną sprawę do omówienia.",
+        "en": "I have an important matter to discuss.",
+        "ru": "У меня есть важный вопрос для обсуждения."
+      },
+      "acceptedAnswers": [
+        "sprawa"
+      ],
+      "topic": "society",
+      "illustrationBrief": "Two colleagues sitting down with one folder between them for a focused discussion. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "przedmiot",
+        "kolor",
+        "miejsce"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 492,
+      "lemma": "rzecz",
+      "partOfSpeech": "noun",
+      "sense": "physical-thing",
+      "meaning": {
+        "en": "thing; object",
+        "ru": "вещь; предмет"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "feminine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "rzeczy"
+        },
+        {
+          "label": "nominative plural",
+          "value": "rzeczy"
+        }
+      ],
+      "example": {
+        "pl": "Zabierz swoje rzeczy z krzesła.",
+        "en": "Take your things off the chair.",
+        "ru": "Убери свои вещи со стула."
+      },
+      "acceptedAnswers": [
+        "rzecz"
+      ],
+      "topic": "society",
+      "illustrationBrief": "A scarf, book, and small bag left together on a chair with a hand collecting them. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "osoba",
+        "zwierzę",
+        "miejsce"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": [],
+      "usageNote": {
+        "en": "Selected sense: a physical thing. The plural rzeczy is frequent when referring to personal belongings.",
+        "ru": "Выбранное значение — физический предмет. Множественное число rzeczy часто обозначает личные вещи."
+      }
+    },
+    {
+      "selectionNumber": 493,
+      "lemma": "powód",
+      "partOfSpeech": "noun",
+      "sense": "reason",
+      "meaning": {
+        "en": "reason",
+        "ru": "причина"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "masculine inanimate"
+        },
+        {
+          "label": "genitive singular",
+          "value": "powodu"
+        },
+        {
+          "label": "nominative plural",
+          "value": "powody"
+        }
+      ],
+      "example": {
+        "pl": "Jaki jest powód twojego spóźnienia?",
+        "en": "What is the reason for your lateness?",
+        "ru": "В чём причина твоего опоздания?"
+      },
+      "acceptedAnswers": [
+        "powód"
+      ],
+      "topic": "society",
+      "illustrationBrief": "A late arrival explaining a delayed bus using a thought vignette showing a traffic jam. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "skutek",
+        "wynik",
+        "cel"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": [],
+      "usageNote": {
+        "en": "Selected sense: a reason why something happens. In legal language powód can instead mean a plaintiff.",
+        "ru": "Выбранное значение — причина происходящего. В юридическом языке powód также означает истца."
+      }
+    },
+    {
+      "selectionNumber": 494,
+      "lemma": "pomysł",
+      "partOfSpeech": "noun",
+      "sense": "idea",
+      "meaning": {
+        "en": "idea",
+        "ru": "идея; замысел"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "masculine inanimate"
+        },
+        {
+          "label": "genitive singular",
+          "value": "pomysłu"
+        },
+        {
+          "label": "nominative plural",
+          "value": "pomysły"
+        }
+      ],
+      "example": {
+        "pl": "Mam pomysł na wspólny weekend.",
+        "en": "I have an idea for a weekend together.",
+        "ru": "У меня есть идея для совместных выходных."
+      },
+      "acceptedAnswers": [
+        "pomysł"
+      ],
+      "topic": "society",
+      "illustrationBrief": "A person excitedly proposing a picnic, with an imagined blanket and basket above the table. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "problem",
+        "przypadek",
+        "wspomnienie"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 495,
+      "lemma": "przykład",
+      "partOfSpeech": "noun",
+      "sense": "example",
+      "meaning": {
+        "en": "example",
+        "ru": "пример"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "masculine inanimate"
+        },
+        {
+          "label": "genitive singular",
+          "value": "przykładu"
+        },
+        {
+          "label": "nominative plural",
+          "value": "przykłady"
+        }
+      ],
+      "example": {
+        "pl": "Podaj przykład zwierzęcia, które żyje w wodzie.",
+        "en": "Give an example of an animal that lives in water.",
+        "ru": "Приведи пример животного, которое живёт в воде."
+      },
+      "acceptedAnswers": [
+        "przykład"
+      ],
+      "topic": "society",
+      "illustrationBrief": "A teacher holding a picture of a fish as one example among several water-animal pictures. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "reguła",
+        "pytanie",
+        "wyjątek"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 496,
+      "lemma": "życie",
+      "partOfSpeech": "noun",
+      "sense": "life",
+      "meaning": {
+        "en": "life",
+        "ru": "жизнь"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "neuter"
+        },
+        {
+          "label": "genitive singular",
+          "value": "życia"
+        },
+        {
+          "label": "nominative plural",
+          "value": "życia"
+        }
+      ],
+      "example": {
+        "pl": "Życie na wsi bardzo mi się podoba.",
+        "en": "I really like life in the countryside.",
+        "ru": "Мне очень нравится жизнь в деревне."
+      },
+      "acceptedAnswers": [
+        "życie"
+      ],
+      "topic": "society",
+      "illustrationBrief": "A village resident tending a garden, greeting a neighbor, and eating outdoors in a cohesive daily-life scene. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "śmierć",
+        "sen",
+        "przerwa"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": []
+    },
+    {
+      "selectionNumber": 497,
+      "lemma": "miłość",
+      "partOfSpeech": "noun",
+      "sense": "love-feeling",
+      "meaning": {
+        "en": "love",
+        "ru": "любовь"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "feminine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "miłości"
+        },
+        {
+          "label": "nominative plural",
+          "value": "miłości"
+        }
+      ],
+      "example": {
+        "pl": "Miłość do rodziny jest dla mnie ważna.",
+        "en": "Love for my family is important to me.",
+        "ru": "Любовь к семье важна для меня."
+      },
+      "acceptedAnswers": [
+        "miłość"
+      ],
+      "topic": "society",
+      "illustrationBrief": "An adult warmly embracing their partner and child in a quiet home. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "nienawiść",
+        "strach",
+        "złość"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": [],
+      "usageNote": {
+        "en": "As an abstract feeling, normally used in the singular. The plural miłości occurs in countable or particularized uses.",
+        "ru": "Как абстрактное чувство обычно употребляется в единственном числе. Множественное miłości встречается при обозначении отдельных привязанностей или конкретных случаев."
+      }
+    },
+    {
+      "selectionNumber": 498,
+      "lemma": "szczęście",
+      "partOfSpeech": "noun",
+      "sense": "happiness-feeling",
+      "meaning": {
+        "en": "happiness (feeling)",
+        "ru": "счастье (чувство)"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "neuter"
+        },
+        {
+          "label": "genitive singular",
+          "value": "szczęścia"
+        },
+        {
+          "label": "nominative plural",
+          "value": "szczęścia"
+        }
+      ],
+      "example": {
+        "pl": "Czuję szczęście, kiedy spędzam czas z rodziną.",
+        "en": "I feel happiness when I spend time with my family.",
+        "ru": "Я чувствую счастье, когда провожу время с семьёй."
+      },
+      "acceptedAnswers": [
+        "szczęście"
+      ],
+      "topic": "society",
+      "illustrationBrief": "A relaxed family laughing together around a picnic blanket in warm sunlight. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "smutek",
+        "strach",
+        "złość"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": [],
+      "usageNote": {
+        "en": "Selected sense: the feeling of happiness, normally singular. It can also mean good luck. The plural szczęścia is uncommon for the selected abstract sense.",
+        "ru": "Выбранное значение — чувство счастья, обычно в единственном числе. Слово также может означать удачу. Множественное szczęścia редко в выбранном абстрактном значении."
+      }
+    },
+    {
+      "selectionNumber": 499,
+      "lemma": "strach",
+      "partOfSpeech": "noun",
+      "sense": "fear-feeling",
+      "meaning": {
+        "en": "fear",
+        "ru": "страх"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "masculine inanimate"
+        },
+        {
+          "label": "genitive singular",
+          "value": "strachu"
+        },
+        {
+          "label": "nominative plural",
+          "value": "strachy"
+        }
+      ],
+      "example": {
+        "pl": "Czułem strach przed pierwszym lotem.",
+        "en": "I felt fear before my first flight.",
+        "ru": "Я испытывал страх перед первым полётом."
+      },
+      "acceptedAnswers": [
+        "strach"
+      ],
+      "topic": "society",
+      "illustrationBrief": "An anxious adult clutching an armrest while seated in an airplane before takeoff. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "odwaga",
+        "radość",
+        "spokój"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": [],
+      "usageNote": {
+        "en": "As a general feeling, normally singular; strach przed + instrumental names what causes the fear. The plural strachy can refer to particular fears.",
+        "ru": "Как общее чувство обычно употребляется в единственном числе; strach przed + творительный падеж обозначает предмет страха. Множественное strachy может обозначать отдельные страхи."
+      }
+    },
+    {
+      "selectionNumber": 500,
+      "lemma": "nadzieja",
+      "partOfSpeech": "noun",
+      "sense": "hope-feeling",
+      "meaning": {
+        "en": "hope",
+        "ru": "надежда"
+      },
+      "forms": [
+        {
+          "label": "gender",
+          "value": "feminine"
+        },
+        {
+          "label": "genitive singular",
+          "value": "nadziei"
+        },
+        {
+          "label": "nominative plural",
+          "value": "nadzieje"
+        }
+      ],
+      "example": {
+        "pl": "Mam nadzieję, że jutro będzie lepsza pogoda.",
+        "en": "I hope the weather will be better tomorrow.",
+        "ru": "Я надеюсь, что завтра погода будет лучше."
+      },
+      "acceptedAnswers": [
+        "nadzieja"
+      ],
+      "topic": "society",
+      "illustrationBrief": "A person looking hopefully through a rain-covered window toward a small break in the clouds. Original scene; no text, logos, or mascot.",
+      "recognitionDistractors": [
+        "rozpacz",
+        "pewność",
+        "strach"
+      ],
+      "status": "DRAFT",
+      "uncertaintyFlags": [],
+      "usageNote": {
+        "en": "Mam nadzieję, że… is the usual way to say I hope that…. The plural nadzieje means particular hopes.",
+        "ru": "Mam nadzieję, że… — обычный способ сказать «Я надеюсь, что…». Множественное nadzieje обозначает конкретные надежды."
+      }
+    }
+  ],
+  "sourceLookups": [
+    {
+      "lemmas": [
+        "pieniądz"
+      ],
+      "url": "https://wsjp.pl/haslo/podglad/7555/pieniadz/5016387/w-portmonetce",
+      "checked": "Gender and irregular singular/plural forms."
+    },
+    {
+      "lemmas": [
+        "miłość"
+      ],
+      "url": "https://wsjp.pl/haslo/podglad/482/milosc/5059718/do-boga-ojczyzny",
+      "checked": "Inflection and normally singular use."
+    },
+    {
+      "lemmas": [
+        "szczęście"
+      ],
+      "url": "https://wsjp.pl/haslo/podglad/2928/szczescie/5156283/stan",
+      "checked": "Selected feeling sense, inflection, and normally singular use."
+    },
+    {
+      "lemmas": [
+        "strach"
+      ],
+      "url": "https://wsjp.pl/haslo/podglad/24549/strach/4510630/stan-psychiczny",
+      "checked": "Feeling sense, inflection, and normally singular use."
+    }
+  ]
+}

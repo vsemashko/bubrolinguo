@@ -1,0 +1,105 @@
+{
+  "styleVersion": "dictionary-neutral-illustration-0.1",
+  "jobs": [
+    {
+      "selectionNumber": 228,
+      "lemma": "ser",
+      "sense": "cheese",
+      "meaning": {
+        "en": "cheese",
+        "ru": "сыр"
+      },
+      "illustrationBrief": "Original scene: A wedge of firm yellow cheese with two thin slices beside it on a board. No mascot, readable text, labels, or logos."
+    },
+    {
+      "selectionNumber": 229,
+      "lemma": "jajko",
+      "sense": "egg-food",
+      "meaning": {
+        "en": "egg",
+        "ru": "яйцо"
+      },
+      "illustrationBrief": "Original scene: Two hen eggs next to one halved boiled egg showing its yellow yolk and white. No mascot, readable text, labels, or logos."
+    },
+    {
+      "selectionNumber": 233,
+      "lemma": "zupa",
+      "sense": "soup",
+      "meaning": {
+        "en": "soup",
+        "ru": "суп"
+      },
+      "illustrationBrief": "Original scene: A deep bowl of hot vegetable soup with broth, carrot rounds and potato pieces visible. No mascot, readable text, labels, or logos."
+    },
+    {
+      "selectionNumber": 231,
+      "lemma": "ryba",
+      "sense": "fish-food",
+      "meaning": {
+        "en": "fish",
+        "ru": "рыба"
+      },
+      "illustrationBrief": "Original scene: A whole cooked fish on an oval serving plate with a lemon wedge, its head and tail visible. No mascot, readable text, labels, or logos."
+    },
+    {
+      "selectionNumber": 240,
+      "lemma": "banan",
+      "sense": "banana",
+      "meaning": {
+        "en": "banana",
+        "ru": "банан"
+      },
+      "illustrationBrief": "Original scene: A single ripe yellow banana, partly peeled to show the pale fruit inside. No mascot, readable text, labels, or logos."
+    },
+    {
+      "selectionNumber": 312,
+      "lemma": "słońce",
+      "sense": "sun",
+      "meaning": {
+        "en": "sun",
+        "ru": "солнце"
+      },
+      "illustrationBrief": "A bright yellow sun over a blue lake reflected as a golden path on water. Original scene; no text, numerals, logos or mascots."
+    },
+    {
+      "selectionNumber": 316,
+      "lemma": "deszcz",
+      "sense": "rain",
+      "meaning": {
+        "en": "rain",
+        "ru": "дождь"
+      },
+      "illustrationBrief": "Distinct raindrops running down a window with wet paving outside. Original scene; no text, numerals, logos or mascots."
+    },
+    {
+      "selectionNumber": 328,
+      "lemma": "drzewo",
+      "sense": "tree",
+      "meaning": {
+        "en": "tree",
+        "ru": "дерево"
+      },
+      "illustrationBrief": "One mature tree with thick trunk, spreading branches and a green crown on a lawn. Original scene; no text, numerals, logos or mascots."
+    },
+    {
+      "selectionNumber": 329,
+      "lemma": "kwiat",
+      "sense": "flower",
+      "meaning": {
+        "en": "flower",
+        "ru": "цветок"
+      },
+      "illustrationBrief": "One pink flower with layered petals, stem and two green leaves in close view. Original scene; no text, numerals, logos or mascots."
+    },
+    {
+      "selectionNumber": 313,
+      "lemma": "księżyc",
+      "sense": "moon",
+      "meaning": {
+        "en": "moon",
+        "ru": "луна"
+      },
+      "illustrationBrief": "A bright full moon with craters above dark roof silhouettes. Original scene; no text, numerals, logos or mascots."
+    }
+  ]
+}
