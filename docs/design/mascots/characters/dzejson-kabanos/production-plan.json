@@ -1,0 +1,129 @@
+{
+  "version": "0.2-planning-only",
+  "status": "CANDIDATE_PRODUCED",
+  "characterId": "dzejson-kabanos",
+  "reason": "User explicitly authorized continuation without regular quota checks. All 14 variants exported; see manifest and evidence.",
+  "source": {
+    "path": "avatar-source-v1.png",
+    "bytes": 1960423,
+    "sha256": "0daeb81333677e5954e67bcea843f46326107423fb5964253c050f3c9f48a5a2",
+    "width": 1254,
+    "height": 1254,
+    "status": "reference-only"
+  },
+  "deliveredAnimations": 14,
+  "plannedVariants": [
+    {
+      "id": "dzejson-kabanos.correct.01",
+      "event": "correct",
+      "appReaction": "correct",
+      "durationMs": 900,
+      "gesture": "Уверенный кивок",
+      "status": "EXPORTED_CANDIDATE"
+    },
+    {
+      "id": "dzejson-kabanos.correct.02",
+      "event": "correct",
+      "appReaction": "correct",
+      "durationMs": 1000,
+      "gesture": "Вот это ход",
+      "status": "EXPORTED_CANDIDATE"
+    },
+    {
+      "id": "dzejson-kabanos.correct.03",
+      "event": "correct",
+      "appReaction": "correct",
+      "durationMs": 1100,
+      "gesture": "Двойное одобрение",
+      "status": "EXPORTED_CANDIDATE"
+    },
+    {
+      "id": "dzejson-kabanos.try_again.01",
+      "event": "try_again",
+      "appReaction": "try_again",
+      "durationMs": 1000,
+      "gesture": "Попробуем ещё",
+      "status": "EXPORTED_CANDIDATE"
+    },
+    {
+      "id": "dzejson-kabanos.try_again.02",
+      "event": "try_again",
+      "appReaction": "try_again",
+      "durationMs": 1200,
+      "gesture": "Есть над чем подумать",
+      "status": "EXPORTED_CANDIDATE"
+    },
+    {
+      "id": "dzejson-kabanos.try_again.03",
+      "event": "try_again",
+      "appReaction": "try_again",
+      "durationMs": 1100,
+      "gesture": "Спокойно, разберёмся",
+      "status": "EXPORTED_CANDIDATE"
+    },
+    {
+      "id": "dzejson-kabanos.lesson_complete.01",
+      "event": "lesson_complete",
+      "appReaction": "lesson_complete",
+      "durationMs": 1600,
+      "gesture": "Победная стойка",
+      "status": "EXPORTED_CANDIDATE"
+    },
+    {
+      "id": "dzejson-kabanos.lesson_complete.02",
+      "event": "lesson_complete",
+      "appReaction": "lesson_complete",
+      "durationMs": 1800,
+      "gesture": "Два победных жеста",
+      "status": "EXPORTED_CANDIDATE"
+    },
+    {
+      "id": "dzejson-kabanos.lesson_complete.03",
+      "event": "lesson_complete",
+      "appReaction": "lesson_complete",
+      "durationMs": 1900,
+      "gesture": "Фирменный шаг",
+      "status": "EXPORTED_CANDIDATE"
+    },
+    {
+      "id": "dzejson-kabanos.idle.01",
+      "event": "idle",
+      "appReaction": "idle",
+      "durationMs": 2400,
+      "gesture": "Спокойный вдох",
+      "status": "EXPORTED_CANDIDATE"
+    },
+    {
+      "id": "dzejson-kabanos.idle.02",
+      "event": "idle",
+      "appReaction": "idle",
+      "durationMs": 2600,
+      "gesture": "Взгляд в сторону",
+      "status": "EXPORTED_CANDIDATE"
+    },
+    {
+      "id": "dzejson-kabanos.idle.03",
+      "event": "idle",
+      "appReaction": "idle",
+      "durationMs": 2800,
+      "gesture": "Поправить манжету",
+      "status": "EXPORTED_CANDIDATE"
+    },
+    {
+      "id": "dzejson-kabanos.welcome.01",
+      "event": "welcome",
+      "appReaction": "welcome",
+      "durationMs": 1100,
+      "gesture": "Приветственный взмах",
+      "status": "EXPORTED_CANDIDATE"
+    },
+    {
+      "id": "dzejson-kabanos.encourage.01",
+      "event": "encourage",
+      "appReaction": "try_again",
+      "durationMs": 1300,
+      "gesture": "Я с тобой",
+      "status": "EXPORTED_CANDIDATE"
+    }
+  ]
+}

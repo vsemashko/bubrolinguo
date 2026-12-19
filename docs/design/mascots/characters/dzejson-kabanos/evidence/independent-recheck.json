@@ -1,0 +1,20 @@
+{
+  "scope": "Targeted recheck of previously failed shoulder silhouette only; same independent evaluator",
+  "status": "PASS",
+  "shoulderVisualScore": 90,
+  "previousEvaluation": "independent-evaluation.json remains unchanged; historical FAIL",
+  "evidence": {
+    "image": "shoulder-repair.png",
+    "sha256": "3044afeabf7577b5e4f6f6d353149812ab8bb69168324a341f1865bde9846907",
+    "exporterSha256": "63e8fa50caf2237520c4a1af221bedb26e4d8ff07686e74b3e82f74f28383030"
+  },
+  "finding": "Stationary oval shoulder/sleeve caps are absent in neutral, lesson_complete.01 peak and welcome peak. Torso contour now joins raised articulated sleeves without the extra disconnected shoulder shape. Jacket, face and arms remain visually coherent. Minor cutout-style angularity at bent elbows is non-blocking at this scale.",
+  "sourceCheck": "extract() explicitly uses rig-sheet-v4.png only when name==torso; all other extracted layers use rig-sheet-v3.png.",
+  "limitations": [
+    "Targeted three-pose visual check only.",
+    "Parent is rebuilding and verifying all450frames; no assertion about new final manifest or completed export audit.",
+    "No browser playback or actual iPhone testing."
+  ],
+  "iphoneAcceptance": "BLOCKED: not integrated/tested on actual device",
+  "requiredAdditionalShoulderFix": null
+}

@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "surface": "Codex in-app browser, http://127.0.0.1:8769/preview.html",
+  "nativeAcceptance": "BLOCKED: no iPhone app integration or device run",
+  "observations": [
+    "Actual PNG atlas playback advanced to playing:4 then complete for correct.01.",
+    "Final page displays all14 static cards with distinct IDs and durations.",
+    "Clicking lesson_complete.01 then New gesture during playback changed active ID to lesson_complete.02 with a new frame sequence.",
+    "Repeating the event displayed duplicate ignored while the current frame sequence continued.",
+    "Reduced motion switched to reduced-static and showed the matching exported static pose.",
+    "Hide stage removed the canvas from visible accessibility state; showing it restored a static pose.",
+    "Character observed at240px and160px canvas widths, with64px portrait in page header.",
+    "Opt-in idle selected idle.02 after the long pause and completed once; source enforces at least25000ms between events.",
+    "After torso repair and mobile preview fix: final lesson_complete.01 visibly advanced playing:2/playing:3 to complete in a720px-wide browser; manual gesture selection brings the stage into view."
+  ],
+  "repairedDuringQA": "Initial requestAnimationFrame binding caused Illegal invocation; wrapped native callbacks, then actual frame progression and unit tests passed.",
+  "complementaryAutomatedTests": "9/9 controller tests: frame progression, completion, interrupt, duplicate, stale async load, reduced motion, offscreen stop, missing media, disposal.",
+  "limits": "Browser observation and deterministic controller tests do not establish native rendering, device memory, or final visual approval.",
+  "finalManifestSha256": "7f8c09469dcf2d9882907ace5c06601d5b9149af916e1ed54592330876b90b65",
+  "latestConsoleReview": "Only the earlier fixed Illegal invocation at18:39:03Z remained in historical logs; no new errors on final playback."
+}

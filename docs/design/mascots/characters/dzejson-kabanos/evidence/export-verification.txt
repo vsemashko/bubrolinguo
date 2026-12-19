@@ -1,0 +1,126 @@
+{
+  "status": "PASS",
+  "variants": 14,
+  "framesChecked": 450,
+  "uniqueStatics": 14,
+  "realAtlasPixelsMatchRigRender": true,
+  "hashesVerified": true,
+  "bounds": {
+    "dzejson-kabanos.correct.01": 19,
+    "dzejson-kabanos.correct.02": 18,
+    "dzejson-kabanos.correct.03": 19,
+    "dzejson-kabanos.try_again.01": 16,
+    "dzejson-kabanos.try_again.02": 20,
+    "dzejson-kabanos.try_again.03": 19,
+    "dzejson-kabanos.lesson_complete.01": 8,
+    "dzejson-kabanos.lesson_complete.02": 9,
+    "dzejson-kabanos.lesson_complete.03": 11,
+    "dzejson-kabanos.idle.01": 20,
+    "dzejson-kabanos.idle.02": 18,
+    "dzejson-kabanos.idle.03": 20,
+    "dzejson-kabanos.welcome.01": 6,
+    "dzejson-kabanos.encourage.01": 18
+  },
+  "records": [
+    {
+      "id": "dzejson-kabanos.correct.01",
+      "frames": 19,
+      "distinctFrames": 18,
+      "minimumPaddingPx": 19,
+      "staticEquivalent": true
+    },
+    {
+      "id": "dzejson-kabanos.correct.02",
+      "frames": 21,
+      "distinctFrames": 20,
+      "minimumPaddingPx": 18,
+      "staticEquivalent": true
+    },
+    {
+      "id": "dzejson-kabanos.correct.03",
+      "frames": 23,
+      "distinctFrames": 22,
+      "minimumPaddingPx": 19,
+      "staticEquivalent": true
+    },
+    {
+      "id": "dzejson-kabanos.try_again.01",
+      "frames": 21,
+      "distinctFrames": 20,
+      "minimumPaddingPx": 16,
+      "staticEquivalent": true
+    },
+    {
+      "id": "dzejson-kabanos.try_again.02",
+      "frames": 25,
+      "distinctFrames": 19,
+      "minimumPaddingPx": 20,
+      "staticEquivalent": true
+    },
+    {
+      "id": "dzejson-kabanos.try_again.03",
+      "frames": 23,
+      "distinctFrames": 22,
+      "minimumPaddingPx": 19,
+      "staticEquivalent": true
+    },
+    {
+      "id": "dzejson-kabanos.lesson_complete.01",
+      "frames": 33,
+      "distinctFrames": 32,
+      "minimumPaddingPx": 8,
+      "staticEquivalent": true
+    },
+    {
+      "id": "dzejson-kabanos.lesson_complete.02",
+      "frames": 37,
+      "distinctFrames": 36,
+      "minimumPaddingPx": 9,
+      "staticEquivalent": true
+    },
+    {
+      "id": "dzejson-kabanos.lesson_complete.03",
+      "frames": 39,
+      "distinctFrames": 38,
+      "minimumPaddingPx": 11,
+      "staticEquivalent": true
+    },
+    {
+      "id": "dzejson-kabanos.idle.01",
+      "frames": 49,
+      "distinctFrames": 39,
+      "minimumPaddingPx": 20,
+      "staticEquivalent": true
+    },
+    {
+      "id": "dzejson-kabanos.idle.02",
+      "frames": 53,
+      "distinctFrames": 27,
+      "minimumPaddingPx": 18,
+      "staticEquivalent": true
+    },
+    {
+      "id": "dzejson-kabanos.idle.03",
+      "frames": 57,
+      "distinctFrames": 56,
+      "minimumPaddingPx": 20,
+      "staticEquivalent": true
+    },
+    {
+      "id": "dzejson-kabanos.welcome.01",
+      "frames": 23,
+      "distinctFrames": 22,
+      "minimumPaddingPx": 6,
+      "staticEquivalent": true
+    },
+    {
+      "id": "dzejson-kabanos.encourage.01",
+      "frames": 27,
+      "distinctFrames": 26,
+      "minimumPaddingPx": 18,
+      "staticEquivalent": true
+    }
+  ],
+  "errors": [],
+  "nativeAcceptance": "BLOCKED: no actual iPhone integration"
+}

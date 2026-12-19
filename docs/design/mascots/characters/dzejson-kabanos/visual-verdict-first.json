@@ -1,0 +1,13 @@
+{
+  "score": 82,
+  "verdict": "revise",
+  "category_match": true,
+  "differences": ["Full-body PNG has RGB only: checkerboard is baked in, not transparency.", "Body direction preserves the boar identity but is not yet separated into editable joints."],
+  "suggestions": ["Generate a clean rig source with isolated pieces on a flat chroma background for alpha export.", "Preserve the existing head and eyes while preparing overlapping joint artwork."],
+  "reasoning": "Portrait identity and full-body direction are usable candidates. The first render fails the export transparency requirement and cannot yet animate.",
+  "next_actions": ["Prepare separated artwork and verify exported alpha before animation expansion."],
+  "threshold": 90,
+  "avatarScore": 93,
+  "avatarVerdict": "pass",
+  "userApproved": false
+}

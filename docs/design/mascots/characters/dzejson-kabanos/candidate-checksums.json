@@ -1,0 +1,242 @@
+{
+  "README.md": {
+    "bytes": 4086,
+    "sha256": "12d90b3bdc2da5802e81da0e1955d907e19162fd4615ce400138908a253d6f8f"
+  },
+  "avatar-source-v1.png": {
+    "bytes": 1960423,
+    "sha256": "0daeb81333677e5954e67bcea843f46326107423fb5964253c050f3c9f48a5a2"
+  },
+  "avatar-v2.png": {
+    "bytes": 1922518,
+    "sha256": "9ee1afdfcd2174eefbf05f9fbb855495c4986b276f73d0fd3241ad10a436cdce"
+  },
+  "exports/dzejson-kabanos.correct.01.atlas.png": {
+    "bytes": 1146556,
+    "sha256": "6cac5f084b67799dbc3a354f2c2e0c365bb9d4401d73f35357b13f2fced03420"
+  },
+  "exports/dzejson-kabanos.correct.01.static.png": {
+    "bytes": 112286,
+    "sha256": "55dc758332277b6c8b2729db341896953a153b11ea030427a183329f797a5919"
+  },
+  "exports/dzejson-kabanos.correct.02.atlas.png": {
+    "bytes": 1273327,
+    "sha256": "883dd7b6de7edd5deebe05ed211ef25ea0e8f50f9539d0219d16f6393d1f8330"
+  },
+  "exports/dzejson-kabanos.correct.02.static.png": {
+    "bytes": 113710,
+    "sha256": "7e6090d6e5ea1ec5de032dde14e9009645050c0dc1d44d06fea078449d7e9938"
+  },
+  "exports/dzejson-kabanos.correct.03.atlas.png": {
+    "bytes": 1579624,
+    "sha256": "47cb0248ab0ac21ce0223cd77701459e972b5ad1500e55f22b4c9beebb855944"
+  },
+  "exports/dzejson-kabanos.correct.03.static.png": {
+    "bytes": 115845,
+    "sha256": "c7cd7b6e2ad6c277957138734089b8c07f30bf82584901152214bc7e95ed92a3"
+  },
+  "exports/dzejson-kabanos.encourage.01.atlas.png": {
+    "bytes": 1945507,
+    "sha256": "d13fa51431a3c6e91c98be3dd6d0ace395ed8834fff1e81aa1f613a6464cb6a6"
+  },
+  "exports/dzejson-kabanos.encourage.01.static.png": {
+    "bytes": 116296,
+    "sha256": "0ccda18c3ea03743e9b101063251abfb4ee0cde175f56400e7aa0e6c18194007"
+  },
+  "exports/dzejson-kabanos.idle.01.atlas.png": {
+    "bytes": 4191012,
+    "sha256": "3022d918de9ef30c6979681c3f3af61f128117c2169080645bb3969e02eac1a1"
+  },
+  "exports/dzejson-kabanos.idle.01.static.png": {
+    "bytes": 112359,
+    "sha256": "f27a0497b99bc563571f7a98fc9364df8075fa2dc7f761ff205f1f2f6ab45c8b"
+  },
+  "exports/dzejson-kabanos.idle.02.atlas.png": {
+    "bytes": 2495134,
+    "sha256": "075b935ba987adf19997f2bb0268aa2fc4ab585e8747bfaa6d75f890335ac560"
+  },
+  "exports/dzejson-kabanos.idle.02.static.png": {
+    "bytes": 112088,
+    "sha256": "64a9b7fe64f37ece9d0b0001fb3cabc100c3d32b47445f0ade1ae62763453b1d"
+  },
+  "exports/dzejson-kabanos.idle.03.atlas.png": {
+    "bytes": 3680723,
+    "sha256": "b4e477cb52300c74f5b20cba92c6275aedb0f44dddfeee880e24c2d7dd5e2ac3"
+  },
+  "exports/dzejson-kabanos.idle.03.static.png": {
+    "bytes": 104521,
+    "sha256": "75be0f30dd08c5910091919cf78b11a6bb77926d024e6d5e9dd04d880ed8ca43"
+  },
+  "exports/dzejson-kabanos.lesson_complete.01.atlas.png": {
+    "bytes": 2885738,
+    "sha256": "ec07fb61be24a8ca2bfc8b0cb7f6764d6e033bc9112ed6eb272e22b84e27fda6"
+  },
+  "exports/dzejson-kabanos.lesson_complete.01.static.png": {
+    "bytes": 115956,
+    "sha256": "87238fb6322373e9cedbbb345f143389bcb9695a71764db217dfd4481aba7469"
+  },
+  "exports/dzejson-kabanos.lesson_complete.02.atlas.png": {
+    "bytes": 4174263,
+    "sha256": "a642a32f910159206a8ee479c68508fb5786d17d21a1fe10af04f42aadec743c"
+  },
+  "exports/dzejson-kabanos.lesson_complete.02.static.png": {
+    "bytes": 116234,
+    "sha256": "9a5b082549e6e83d22d4e432bea21299c619724af93d8ac2e006fb0ff5609894"
+  },
+  "exports/dzejson-kabanos.lesson_complete.03.atlas.png": {
+    "bytes": 3435565,
+    "sha256": "52828d148861f00d7d974f0adfcb18eebd271613720b2cfa8eb8ae20de7dad29"
+  },
+  "exports/dzejson-kabanos.lesson_complete.03.static.png": {
+    "bytes": 116793,
+    "sha256": "68222ae4f95415de159cde993181e6b0ccd8eb1af9b6ad3e0858edb7b8c51861"
+  },
+  "exports/dzejson-kabanos.try_again.01.atlas.png": {
+    "bytes": 1115807,
+    "sha256": "ce1e3b2a5a4e6d4dbdaf683806549745e63fc9f4c6edcd5baecc558f670979f7"
+  },
+  "exports/dzejson-kabanos.try_again.01.static.png": {
+    "bytes": 113069,
+    "sha256": "e7a59b8e6d015cf8c482088a2ca51ead8862c5332ef105179fbc2a69d3126716"
+  },
+  "exports/dzejson-kabanos.try_again.02.atlas.png": {
+    "bytes": 1275501,
+    "sha256": "f984c439179d043a872303ef2c9d276c1f6279ecabc40173740f8b8b31fbb9b5"
+  },
+  "exports/dzejson-kabanos.try_again.02.static.png": {
+    "bytes": 108344,
+    "sha256": "fc4806c8ba0cabb4cd8ead3efa42728d4aab67b154364339b3f1d8d352a3271a"
+  },
+  "exports/dzejson-kabanos.try_again.03.atlas.png": {
+    "bytes": 1530601,
+    "sha256": "4f9c510a1ca54b72640897538c04806bbc896ed55a73a101501f949034c3568d"
+  },
+  "exports/dzejson-kabanos.try_again.03.static.png": {
+    "bytes": 116748,
+    "sha256": "44a34277f7be36b568b61e104b96a0939702f3ee3905348efb109a7dcbf1801f"
+  },
+  "exports/dzejson-kabanos.welcome.01.atlas.png": {
+    "bytes": 1356356,
+    "sha256": "b0198d730692668a219307bc1c95d0e2da2cadc7b452f5fc3af0b90518d560eb"
+  },
+  "exports/dzejson-kabanos.welcome.01.static.png": {
+    "bytes": 115784,
+    "sha256": "228f53113365e8ad58d4e37a45e484d943c655fb12c147f7e4107fd3f144388c"
+  },
+  "full-body-rig-neutral.png": {
+    "bytes": 270110,
+    "sha256": "eabbb425d94e782a4e445f8a2607b65c77422daa0d902221deb1500ac43d802c"
+  },
+  "full-body-v2.png": {
+    "bytes": 2279594,
+    "sha256": "dad57c26ec791e767c13d549d6f2f05f95de7cf99f9608c39f2fb657a36250fc"
+  },
+  "layers/armL.png": {
+    "bytes": 112046,
+    "sha256": "a3f24d224e914171aa7815a169e9266324696e83200e00543ac3325f0afb5fb8"
+  },
+  "layers/armR.png": {
+    "bytes": 111253,
+    "sha256": "8961d5401a9d6940870f0d10b3f044f5490dd55896765eeaad395921b3669acf"
+  },
+  "layers/foreL.png": {
+    "bytes": 111551,
+    "sha256": "28aa008cf0fb5c176a6017bd91aac516a2a97e3219a88deaf3cba8bb990972fc"
+  },
+  "layers/foreR.png": {
+    "bytes": 110763,
+    "sha256": "2058009f275a04fd605e62f880d82c5280e95ae480dc7fe208ec1a1e85df1aa9"
+  },
+  "layers/head.png": {
+    "bytes": 242610,
+    "sha256": "2c482d527144c7063da01c7eee7dab57866015bbd0df184c2f86c9e2cce49c67"
+  },
+  "layers/legL.png": {
+    "bytes": 158060,
+    "sha256": "4c851c38920549616fc1c2933a83aff7f23423ef4dfce58589888e96b203c428"
+  },
+  "layers/legR.png": {
+    "bytes": 162133,
+    "sha256": "553ca2677b81a378ecbca100636ac4cb5a09def091596b20c26873b4e8b8da6d"
+  },
+  "layers/palmL.png": {
+    "bytes": 112197,
+    "sha256": "bb27dc93b4a5acbfb80133e7cd85209876c49784629fb164acbedea25e3e84ab"
+  },
+  "layers/palmR.png": {
+    "bytes": 110524,
+    "sha256": "e93d1528c15fd0f47cbbb31fe736be1787d3dbdb85a6ee7c78705828f4012fdb"
+  },
+  "layers/torso.png": {
+    "bytes": 230282,
+    "sha256": "4aeddcde45abc5b0fe9a6b9bfe164cdd277ea5467ba7c40ec783269ef369e08d"
+  },
+  "layers/upperL.png": {
+    "bytes": 111418,
+    "sha256": "0a6c96ee5a09e9a7a7b4e9760ab7f65220c85f288bad6dcc20b0543e31878d5f"
+  },
+  "layers/upperR.png": {
+    "bytes": 110665,
+    "sha256": "c987cac40211acf7e627c90202a7fbe5ac26a14307591e434b6f679ccecc82f6"
+  },
+  "manifest.json": {
+    "bytes": 25942,
+    "sha256": "7f8c09469dcf2d9882907ace5c06601d5b9149af916e1ed54592330876b90b65"
+  },
+  "player.mjs": {
+    "bytes": 3151,
+    "sha256": "73f0ef7bfc44386c1e22c21813e81b8d2d5917c55c6df3618d00508562514a52"
+  },
+  "preview.html": {
+    "bytes": 7848,
+    "sha256": "f02e53f901c8e907e8d6f0a281b38287411278cfe3cc497a710828cbb6bf8e31"
+  },
+  "rig-sheet-v2.png": {
+    "bytes": 1963663,
+    "sha256": "5fbb184e51be1f5968391af79150afee5f5b695ddd0a18d12e5a6c833307f032"
+  },
+  "rig-sheet-v3.png": {
+    "bytes": 1912102,
+    "sha256": "63278c0b8dc614d43fa8e532ac0bfa104e2fd5965fcb39f2f593d0fe56b5eee3"
+  },
+  "rig-sheet-v4.png": {
+    "bytes": 1881830,
+    "sha256": "7a1d664c7c54bf3aec2ddc5226ddcb28142799a1b7e3fed0b2435f1283c626d4"
+  },
+  "source/.gitignore": {
+    "bytes": 19,
+    "sha256": "862263fa1f46c20f0d1e4dac5ffcc75abd55c08211b2c3864c5f8764b9d87793"
+  },
+  "source/animations.json": {
+    "bytes": 25000,
+    "sha256": "283f23509f4f4c88df9e785d1ebe4e748af95777bf5dac695706c5334bcba87a"
+  },
+  "source/build.py": {
+    "bytes": 2705,
+    "sha256": "77bc494c29e5c7cb1e899f1f3197b01d90499dac1519d4eefe0ea65fc973293a"
+  },
+  "source/character-rig.svg": {
+    "bytes": 1651428,
+    "sha256": "44dfd9267d9d836e03f2c29cc808e12605350bec72e88010e998e85c69b1dacd"
+  },
+  "source/choreography.py": {
+    "bytes": 4932,
+    "sha256": "987e5c35917aef0e419757f123fb44cebdb072e9c4942c5cfafedf2ac82b0d1a"
+  },
+  "source/export.py": {
+    "bytes": 6581,
+    "sha256": "63e8fa50caf2237520c4a1af221bedb26e4d8ff07686e74b3e82f74f28383030"
+  },
+  "source/player.test.mjs": {
+    "bytes": 3697,
+    "sha256": "95d1491af5a2e79caac86f522a94a3d9ddf94e343c4c9d28068388cb2d9a58ba"
+  },
+  "source/rig.json": {
+    "bytes": 2731,
+    "sha256": "810fd4a0cf2f4daeddbcfc94bedfabe5f8312d61e237b9571eec7dc14cd5fd9f"
+  },
+  "source/verify.py": {
+    "bytes": 4593,
+    "sha256": "318cabcccb67d1fd79f520a65578394e727c25a80aeeed25faef7a09e437b93a"
+  }
+}
