@@ -1,0 +1,159 @@
+{
+  "status": "PASS",
+  "variants": [
+    {
+      "id": "profesor-zubrowski.correct.01",
+      "status": "PASS",
+      "frames": 20,
+      "distinctFrames": 17,
+      "durationMs": 1000,
+      "minimumPaddingPx": 14,
+      "staticMatchesSvg": true,
+      "lastFrameMatchesStatic": true
+    },
+    {
+      "id": "profesor-zubrowski.correct.02",
+      "status": "PASS",
+      "frames": 18,
+      "distinctFrames": 14,
+      "durationMs": 900,
+      "minimumPaddingPx": 12,
+      "staticMatchesSvg": true,
+      "lastFrameMatchesStatic": true
+    },
+    {
+      "id": "profesor-zubrowski.correct.03",
+      "status": "PASS",
+      "frames": 24,
+      "distinctFrames": 21,
+      "durationMs": 1200,
+      "minimumPaddingPx": 14,
+      "staticMatchesSvg": true,
+      "lastFrameMatchesStatic": true
+    },
+    {
+      "id": "profesor-zubrowski.try_again.01",
+      "status": "PASS",
+      "frames": 24,
+      "distinctFrames": 11,
+      "durationMs": 1200,
+      "minimumPaddingPx": 14,
+      "staticMatchesSvg": true,
+      "lastFrameMatchesStatic": true
+    },
+    {
+      "id": "profesor-zubrowski.try_again.02",
+      "status": "PASS",
+      "frames": 22,
+      "distinctFrames": 19,
+      "durationMs": 1100,
+      "minimumPaddingPx": 13,
+      "staticMatchesSvg": true,
+      "lastFrameMatchesStatic": true
+    },
+    {
+      "id": "profesor-zubrowski.try_again.03",
+      "status": "PASS",
+      "frames": 26,
+      "distinctFrames": 19,
+      "durationMs": 1300,
+      "minimumPaddingPx": 15,
+      "staticMatchesSvg": true,
+      "lastFrameMatchesStatic": true
+    },
+    {
+      "id": "profesor-zubrowski.lesson_complete.01",
+      "status": "PASS",
+      "frames": 34,
+      "distinctFrames": 31,
+      "durationMs": 1700,
+      "minimumPaddingPx": 9,
+      "staticMatchesSvg": true,
+      "lastFrameMatchesStatic": true
+    },
+    {
+      "id": "profesor-zubrowski.lesson_complete.02",
+      "status": "PASS",
+      "frames": 36,
+      "distinctFrames": 33,
+      "durationMs": 1800,
+      "minimumPaddingPx": 12,
+      "staticMatchesSvg": true,
+      "lastFrameMatchesStatic": true
+    },
+    {
+      "id": "profesor-zubrowski.lesson_complete.03",
+      "status": "PASS",
+      "frames": 30,
+      "distinctFrames": 27,
+      "durationMs": 1500,
+      "minimumPaddingPx": 15,
+      "staticMatchesSvg": true,
+      "lastFrameMatchesStatic": true
+    },
+    {
+      "id": "profesor-zubrowski.idle.01",
+      "status": "PASS",
+      "frames": 50,
+      "distinctFrames": 23,
+      "durationMs": 2500,
+      "minimumPaddingPx": 15,
+      "staticMatchesSvg": true,
+      "lastFrameMatchesStatic": true
+    },
+    {
+      "id": "profesor-zubrowski.idle.02",
+      "status": "PASS",
+      "frames": 44,
+      "distinctFrames": 23,
+      "durationMs": 2200,
+      "minimumPaddingPx": 15,
+      "staticMatchesSvg": true,
+      "lastFrameMatchesStatic": true
+    },
+    {
+      "id": "profesor-zubrowski.idle.03",
+      "status": "PASS",
+      "frames": 56,
+      "distinctFrames": 29,
+      "durationMs": 2800,
+      "minimumPaddingPx": 12,
+      "staticMatchesSvg": true,
+      "lastFrameMatchesStatic": true
+    },
+    {
+      "id": "profesor-zubrowski.welcome.01",
+      "status": "PASS",
+      "frames": 22,
+      "distinctFrames": 19,
+      "durationMs": 1100,
+      "minimumPaddingPx": 15,
+      "staticMatchesSvg": true,
+      "lastFrameMatchesStatic": true
+    },
+    {
+      "id": "profesor-zubrowski.encourage.01",
+      "status": "PASS",
+      "frames": 28,
+      "distinctFrames": 21,
+      "durationMs": 1400,
+      "minimumPaddingPx": 15,
+      "staticMatchesSvg": true,
+      "lastFrameMatchesStatic": true
+    }
+  ],
+  "distinctStatics": 14,
+  "hashesVerified": 73,
+  "scheduler": {
+    "interrupt": true,
+    "deduplicate": true,
+    "reducedStaticImmediate": true,
+    "stopHidden": true,
+    "noResumeStale": true,
+    "oneShot": true
+  },
+  "nativeIPhone": "BLOCKED: not integrated or run on a physical iPhone",
+  "timestamp": "2026-09-12T18:48:16.566Z",
+  "visualAcceptance": "FAIL: independent evaluator 86/100; see independent-evaluation.json",
+  "landingTolerance": "identical transforms within 1e-10; at most 2/255 premultiplied PNG channel rounding"
+}

@@ -1,0 +1,8 @@
+{
+  "score": 78,
+  "verdict": "revise",
+  "category_match": true,
+  "differences": ["Full-body candidate has a checkerboard baked into RGB; hasAlpha=false", "Full-body horns remain prominent, following avatar silhouette rather than the shorter-horn brief"],
+  "suggestions": ["Generate genuine isolated transparent rig parts before export", "Preserve the accepted head identity; retain horn-size refinement as a user-review point"],
+  "reasoning": "Olive irises, facial identity, clothing and full-body anatomy are coherent. The apparent transparency is not real, so the full-body PNG cannot ship as production media."
+}
