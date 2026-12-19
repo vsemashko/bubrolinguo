@@ -108,7 +108,9 @@ describe('Utility Functions', () => {
   });
 
   describe('debounce', () => {
-    jest.useFakeTimers();
+    beforeEach(() => {
+      jest.useFakeTimers();
+    });
 
     it('should delay function execution', () => {
       const mockFn = jest.fn();
@@ -139,7 +141,9 @@ describe('Utility Functions', () => {
   });
 
   describe('throttle', () => {
-    jest.useFakeTimers();
+    beforeEach(() => {
+      jest.useFakeTimers();
+    });
 
     it('should limit function calls', () => {
       const mockFn = jest.fn();
@@ -235,7 +239,9 @@ describe('Utility Functions', () => {
   });
 
   describe('sleep', () => {
-    jest.useFakeTimers();
+    beforeEach(() => {
+      jest.useFakeTimers();
+    });
 
     it('should delay execution', async () => {
       const promise = sleep(1000);

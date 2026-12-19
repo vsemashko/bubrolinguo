@@ -19,7 +19,7 @@ interface Achievement {
   progressMax?: number;
 }
 
-type AchievementCategory = 'all' | 'lessons' | 'vocabulary' | 'streak' | 'social' | 'special';
+type AchievementCategory = 'all' | Achievement['category'];
 
 export default function AchievementsPage() {
   const { user } = useAuth();
@@ -41,12 +41,12 @@ export default function AchievementsPage() {
     setError(null);
 
     try {
-      const response = await getUserAchievements(user.id);
+      const response: any = await getUserAchievements(user.id);
 
       if (response.success && response.data) {
         // Convert API response to component format
         const allAchievements: Achievement[] = [
-          ...response.data.unlocked.map(a => ({
+          ...response.data.unlocked.map((a: any) => ({
             id: a.id,
             name: a.titleEn,
             description: a.descriptionEn || '',
@@ -57,7 +57,7 @@ export default function AchievementsPage() {
             unlocked: true,
             unlockedAt: a.unlockedAt,
           })),
-          ...response.data.locked.map(a => ({
+          ...response.data.locked.map((a: any) => ({
             id: a.id,
             name: a.titleEn,
             description: a.descriptionEn || '',
@@ -83,9 +83,9 @@ export default function AchievementsPage() {
   };
 
   // Helper function to map category strings
-  const mapCategory = (category: string): AchievementCategory => {
+  const mapCategory = (category: string): Achievement['category'] => {
     const validCategories = ['lessons', 'vocabulary', 'streak', 'social', 'special'];
-    return validCategories.includes(category) ? category as AchievementCategory : 'special';
+    return validCategories.includes(category) ? category as Achievement['category'] : 'special';
   };
 
   // Helper function to get icon based on category
@@ -443,7 +443,7 @@ export default function AchievementsPage() {
         </Card>
       )}
 
-      <style jsx>{`
+      <style>{`
         @keyframes bounce-slow {
           0%,
           100% {

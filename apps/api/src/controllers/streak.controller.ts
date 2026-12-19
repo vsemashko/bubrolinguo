@@ -16,7 +16,7 @@ import { AppError } from '../middleware/errorHandler';
  */
 export async function getStreakStats(req: Request, res: Response) {
   try {
-    const { userId } = req.params;
+    const userId = String(req.params.userId);
     const authenticatedUserId = (req as any).userId;
 
     // Verify user is requesting their own data
@@ -45,7 +45,7 @@ export async function getStreakStats(req: Request, res: Response) {
  */
 export async function recordActivity(req: Request, res: Response) {
   try {
-    const { userId } = req.params;
+    const userId = String(req.params.userId);
     const authenticatedUserId = (req as any).userId;
 
     // Verify user is updating their own data
@@ -83,7 +83,7 @@ export async function recordActivity(req: Request, res: Response) {
  */
 export async function activateStreakFreeze(req: Request, res: Response) {
   try {
-    const { userId } = req.params;
+    const userId = String(req.params.userId);
     const authenticatedUserId = (req as any).userId;
 
     // Verify user is updating their own data
@@ -120,7 +120,7 @@ export async function activateStreakFreeze(req: Request, res: Response) {
  */
 export async function repairBrokenStreak(req: Request, res: Response) {
   try {
-    const { userId } = req.params;
+    const userId = String(req.params.userId);
     const authenticatedUserId = (req as any).userId;
 
     // Verify user is updating their own data
@@ -157,7 +157,7 @@ export async function repairBrokenStreak(req: Request, res: Response) {
  */
 export async function getStreakRawData(req: Request, res: Response) {
   try {
-    const { userId } = req.params;
+    const userId = String(req.params.userId);
     const authenticatedUserId = (req as any).userId;
 
     // Verify user is requesting their own data

@@ -15,10 +15,10 @@ export async function getCurrentUser() {
       email: mockUser.email,
       displayName: mockUser.displayName,
       interfaceLanguage: mockUser.interfaceLanguage,
-      currentLevel: mockUser.currentLevel,
+      currentLevel: mockUser.currentLevel as User['currentLevel'],
       totalXp: mockUser.totalXp,
-      streak: mockUser.streak,
-      createdAt: mockUser.createdAt,
+      streakCount: mockUser.streak,
+      subscriptionTier: 'free',
     };
     return mockApiResponse({ user });
   }

@@ -175,12 +175,13 @@ export async function startExamAttempt(req: Request, res: Response) {
         [id]
       );
 
+      const examId = String(id);
       const expiresAt = new Date(startedAt);
       expiresAt.setMinutes(expiresAt.getMinutes() + examData.rows[0].total_time_minutes);
 
       return {
         attempt_id: attemptId,
-        exam_id: parseInt(id),
+        exam_id: parseInt(examId),
         status: 'in_progress',
         started_at: startedAt,
         expires_at: expiresAt,
@@ -418,7 +419,7 @@ export async function completeExamAttempt(req: Request, res: Response) {
       });
 
       return {
-        attempt_id: parseInt(attemptId),
+        attempt_id: parseInt(String(attemptId)),
         status: 'completed',
         completed_at: new Date(),
         total_points_earned: parseFloat(scores.total_earned),

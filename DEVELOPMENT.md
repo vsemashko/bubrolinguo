@@ -21,10 +21,10 @@ Complete guide for setting up and developing Bubrolinguo locally.
 
 ### Required Software
 
-- **Node.js 20+** and npm 10+
+- **Node.js 24 LTS** and npm 11+
   ```bash
-  node --version  # Should be v20.x or higher
-  npm --version   # Should be 10.x or higher
+  node --version  # Should be v24.x
+  npm --version   # Should be 11.x or higher
   ```
 
 - **Docker Desktop** (recommended) OR manually installed:
@@ -58,24 +58,24 @@ Complete guide for setting up and developing Bubrolinguo locally.
 git clone https://github.com/vsemashko/bubrolinguo.git
 cd bubrolinguo
 
-# 2. Start database services
-docker-compose up -d
+# 2. Install the project runtime
+mise install
 
-# 3. Install dependencies
-cd apps/api && npm install && cd ../..
-cd apps/web && npm install && cd ../..
+# 3. Start database services
+docker-compose up -d postgres redis
 
-# 4. Set up environment variables
+# 4. Install dependencies and initialize the database
+mise run setup
+
+# 5. Set up environment variables
 cp apps/api/.env.example apps/api/.env
 cp apps/web/.env.example apps/web/.env.local
 
-# 5. Initialize database
-cd apps/api
-npm run db:init
+# Use the real local API from the web app
+printf "NEXT_PUBLIC_USE_MOCK_DATA=false\nNEXT_PUBLIC_API_URL=http://localhost:3001\n" > apps/web/.env.local
 
 # 6. Start development servers
-cd ../..
-npm run dev
+mise run dev
 ```
 
 The app is now running:

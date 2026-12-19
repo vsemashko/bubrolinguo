@@ -3,12 +3,16 @@ import { logger } from '../utils/logger';
 
 // Database configuration from environment variables
 const dbConfig = {
-  host: process.env.DB_HOST || 'localhost',
-  port: parseInt(process.env.DB_PORT || '5432'),
-  database: process.env.DB_NAME || 'bubrolinguo',
-  user: process.env.DB_USER || 'postgres',
-  password: process.env.DB_PASSWORD || 'postgres',
-  max: parseInt(process.env.DB_POOL_SIZE || '20'), // Maximum number of clients in the pool
+  ...(process.env.DATABASE_URL
+    ? { connectionString: process.env.DATABASE_URL }
+    : {
+        host: process.env.DB_HOST || 'localhost',
+        port: parseInt(process.env.DB_PORT || '5432'),
+        database: process.env.DB_NAME || 'bubrolinguo',
+        user: process.env.DB_USER || 'postgres',
+        password: process.env.DB_PASSWORD || 'postgres',
+      }),
+  max: parseInt(process.env.DB_POOL_SIZE || '20'),
   idleTimeoutMillis: 30000,
   connectionTimeoutMillis: 2000,
 };
@@ -106,15 +110,15 @@ export async function testConnection(): Promise<boolean> {
     const result = await query('SELECT NOW() as now');
     logger.info('Database connection successful', {
       timestamp: result.rows[0].now,
-      database: dbConfig.database,
-      host: dbConfig.host,
+      database: process.env.DATABASE_URL ? 'DATABASE_URL' : process.env.DB_NAME || 'bubrolinguo',
+      host: process.env.DATABASE_URL ? 'connection-string' : process.env.DB_HOST || 'localhost',
     });
     return true;
   } catch (error) {
     logger.error('Database connection failed', {
       error: error instanceof Error ? error.message : 'Unknown error',
-      database: dbConfig.database,
-      host: dbConfig.host,
+      database: process.env.DATABASE_URL ? 'DATABASE_URL' : process.env.DB_NAME || 'bubrolinguo',
+      host: process.env.DATABASE_URL ? 'connection-string' : process.env.DB_HOST || 'localhost',
     });
     return false;
   }

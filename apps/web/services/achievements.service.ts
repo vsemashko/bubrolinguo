@@ -1,7 +1,7 @@
 // Achievements Service - Achievement system API integration
 
 import { get, post } from '@/lib/api';
-import { mockAchievements, mockUserProgress, useMockData, mockDelay, mockApiResponse } from '@/lib/mockData';
+import { mockAchievements, useMockData, mockDelay, mockApiResponse } from '@/lib/mockData';
 
 /**
  * Achievement interface
@@ -47,7 +47,7 @@ export async function getUserAchievements(userId: string) {
     });
   }
 
-  return get<{ unlocked: Achievement[]; locked: Achievement[] }>(`/api/v1/users/${userId}/achievements`);
+  return get<{ unlocked: Achievement[]; locked: Achievement[] }>(`/users/${userId}/achievements`);
 }
 
 /**
@@ -62,7 +62,7 @@ export async function checkAchievements(userId: string) {
     });
   }
 
-  return post<{ newAchievements: Achievement[]; count: number }>(`/api/v1/users/${userId}/achievements/check`);
+  return post<{ newAchievements: Achievement[]; count: number }>(`/users/${userId}/achievements/check`);
 }
 
 /**
@@ -81,5 +81,5 @@ export async function getAchievementStats(userId: string) {
     return mockApiResponse({ stats });
   }
 
-  return get<{ stats: AchievementStats }>(`/api/v1/users/${userId}/achievements/stats`);
+  return get<{ stats: AchievementStats }>(`/users/${userId}/achievements/stats`);
 }

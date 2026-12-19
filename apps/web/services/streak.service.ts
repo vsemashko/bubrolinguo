@@ -55,7 +55,7 @@ export async function getStreakStats(userId: string) {
     return mockApiResponse({ stats });
   }
 
-  return get<{ stats: StreakStats }>(`/api/v1/users/${userId}/streak`);
+  return get<{ stats: StreakStats }>(`/users/${userId}/streak`);
 }
 
 /**
@@ -82,7 +82,7 @@ export async function recordActivity(userId: string) {
     return mockApiResponse(response);
   }
 
-  return post<ActivityResponse>(`/api/v1/users/${userId}/activity`);
+  return post<ActivityResponse>(`/users/${userId}/activity`);
 }
 
 /**
@@ -110,7 +110,7 @@ export async function activateStreakFreeze(userId: string) {
     return mockApiResponse(response);
   }
 
-  return post<StreakActionResponse>(`/api/v1/users/${userId}/streak/freeze`);
+  return post<StreakActionResponse>(`/users/${userId}/streak/freeze`);
 }
 
 /**
@@ -138,7 +138,7 @@ export async function repairStreak(userId: string) {
     return mockApiResponse(response);
   }
 
-  return post<StreakActionResponse>(`/api/v1/users/${userId}/streak/repair`);
+  return post<StreakActionResponse>(`/users/${userId}/streak/repair`);
 }
 
 /**
@@ -157,5 +157,5 @@ export async function getStreakRawData(userId: string) {
     });
   }
 
-  return get(`/api/v1/users/${userId}/streak/raw`);
+  return get(`/users/${userId}/streak/raw`);
 }

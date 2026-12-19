@@ -1,8 +1,6 @@
 # Docker Compose for Bubrolinguo Local Development
 # This sets up PostgreSQL, Redis, and PgAdmin for local development
 
-version: '3.8'
-
 services:
   # PostgreSQL Database
   postgres:

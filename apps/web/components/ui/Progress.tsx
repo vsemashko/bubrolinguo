@@ -8,6 +8,7 @@ export interface ProgressProps {
   showLabel?: boolean;
   label?: string;
   className?: string;
+  indicatorClassName?: string;
 }
 
 export const Progress: React.FC<ProgressProps> = ({
@@ -18,6 +19,7 @@ export const Progress: React.FC<ProgressProps> = ({
   showLabel = false,
   label,
   className = '',
+  indicatorClassName = '',
 }) => {
   const percentage = Math.min(Math.max((value / max) * 100, 0), 100);
 
@@ -49,7 +51,7 @@ export const Progress: React.FC<ProgressProps> = ({
       )}
       <div className={`w-full bg-gray-200 rounded-full overflow-hidden ${sizeStyles[size]}`}>
         <div
-          className={`${sizeStyles[size]} ${colorStyles[color]} rounded-full transition-all duration-300 ease-out`}
+          className={`${sizeStyles[size]} ${indicatorClassName || colorStyles[color]} rounded-full transition-all duration-300 ease-out`}
           style={{ width: `${percentage}%` }}
           role="progressbar"
           aria-valuenow={value}

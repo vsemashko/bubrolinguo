@@ -44,20 +44,17 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '24'
           cache: 'npm'
-          cache-dependency-path: 'apps/api/package-lock.json'
+          cache-dependency-path: 'package-lock.json'
 
       - name: Install dependencies
-        working-directory: apps/api
         run: npm ci
 
       - name: Build API
-        working-directory: apps/api
-        run: npm run build
+        run: npm run build --workspace @bubrolinguo/api
 
       - name: Run migrations
-        working-directory: apps/api
         env:
           DB_HOST: localhost
           DB_PORT: 5432
@@ -69,10 +66,9 @@ jobs:
           JWT_EXPIRES_IN: 1h
           JWT_REFRESH_EXPIRES_IN: 7d
           NODE_ENV: test
-        run: npm run db:migrate
+        run: npm run db:migrate --workspace @bubrolinguo/api
 
       - name: Seed database
-        working-directory: apps/api
         env:
           DB_HOST: localhost
           DB_PORT: 5432
@@ -84,10 +80,9 @@ jobs:
           JWT_EXPIRES_IN: 1h
           JWT_REFRESH_EXPIRES_IN: 7d
           NODE_ENV: test
-        run: npm run db:seed
+        run: npm run db:seed --workspace @bubrolinguo/api
 
       - name: Run API tests
-        working-directory: apps/api
         env:
           DB_HOST: localhost
           DB_PORT: 5432
@@ -102,7 +97,7 @@ jobs:
           JWT_REFRESH_EXPIRES_IN: 7d
           CORS_ORIGIN: http://localhost:3000
           NODE_ENV: test
-        run: npm run test:api
+        run: npm run test:api --workspace @bubrolinguo/api
 
   # Web App Build
   build-web:
@@ -116,23 +111,21 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '24'
           cache: 'npm'
-          cache-dependency-path: 'apps/web/package-lock.json'
+          cache-dependency-path: 'package-lock.json'
 
       - name: Install dependencies
-        working-directory: apps/web
         run: npm ci
 
       - name: Build web app
-        working-directory: apps/web
         env:
           NEXT_PUBLIC_API_URL: http://localhost:3001
-        run: npm run build
+          NEXT_PUBLIC_USE_MOCK_DATA: 'false'
+        run: npm run build --workspace @bubrolinguo/web
 
       - name: Lint
-        working-directory: apps/web
-        run: npm run lint
+        run: npm run lint --workspace @bubrolinguo/web
 
   # Lint check
   lint:
@@ -146,16 +139,12 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '24'
 
       - name: Lint API
-        working-directory: apps/api
         run: |
           npm ci
-          npm run lint
+          npm run lint --workspace @bubrolinguo/api
 
       - name: Lint Web
-        working-directory: apps/web
-        run: |
-          npm ci
-          npm run lint
+        run: npm run lint --workspace @bubrolinguo/web

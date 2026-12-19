@@ -4,8 +4,8 @@
  * Handles achievement detection, awarding, and retrieval logic
  */
 
-import { pool } from '../config/database';
-import { logger } from '../config/logger';
+import { pool } from '../db/connection';
+import { logger } from '../utils/logger';
 
 export interface Achievement {
   id: string;
@@ -47,8 +47,8 @@ export async function getUserAchievements(userId: string): Promise<{
       a.requirement_type as "requirementType",
       a.requirement_value as "requirementValue",
       a.xp_reward as "xpReward",
-      a.category,
-      a.rarity,
+      a.requirement_type as "category",
+      'common' as "rarity",
       ua.unlocked_at as "unlockedAt"
     FROM achievements a
     LEFT JOIN user_achievements ua
@@ -104,7 +104,7 @@ export async function awardAchievement(userId: string, achievementCode: string):
       description_en as "descriptionEn", description_ru as "descriptionRu",
       icon_url as "iconUrl", badge_color as "badgeColor",
       requirement_type as "requirementType", requirement_value as "requirementValue",
-      xp_reward as "xpReward", category, rarity
+      xp_reward as "xpReward", requirement_type as "category", 'common' as "rarity"
     FROM achievements
     WHERE code = $1
   `;
@@ -152,7 +152,7 @@ export async function checkAndAwardAchievements(userId: string): Promise<Achieve
       streak_count,
       (SELECT COUNT(*) FROM user_progress WHERE user_id = $1 AND completed_at IS NOT NULL) as lessons_completed,
       (SELECT COUNT(*) FROM user_vocabulary WHERE user_id = $1) as words_learned,
-      (SELECT COUNT(*) FROM user_vocabulary WHERE user_id = $1 AND mastery_level >= 5) as words_mastered,
+      (SELECT COUNT(*) FROM user_vocabulary WHERE user_id = $1 AND proficiency_level >= 5) as words_mastered,
       (SELECT COUNT(*) FROM user_vocabulary WHERE user_id = $1 AND last_reviewed_at IS NOT NULL) as words_reviewed
     FROM users
     WHERE id = $1

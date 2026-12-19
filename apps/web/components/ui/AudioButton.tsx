@@ -41,7 +41,7 @@ export function AudioButton({
     try {
       await playPolishAudio(text, speed);
     } catch (_err) {
-      console.error('Audio playback failed:', err);
+      console.error('Audio playback failed:', _err);
       setError('Failed to play audio');
     } finally {
       setIsPlaying(false);

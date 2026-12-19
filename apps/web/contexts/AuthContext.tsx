@@ -53,7 +53,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         setUser(null);
       }
     } catch (_error) {
-      console.error('Failed to load user:', error);
+      console.error('Failed to load user:', _error);
       setUser(null);
     } finally {
       setLoading(false);

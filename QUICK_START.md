@@ -1,19 +1,67 @@
 # 🚀 Quick Start Guide
-## Get Bubrolinguo Running in 2 Minutes
+## Get Bubrolinguo Running Locally
 
 ---
 
 ## Choose Your Path
 
-### Path 1: Frontend Only (Fastest - No Backend Needed)
-**Perfect for**: UI development, component testing, frontend work
+### Path 1: Full Stack (Recommended)
+**Perfect for**: local product testing, API integration, production-like development
 
-### Path 2: Full Stack (Backend + Frontend)
-**Perfect for**: Full feature testing, API integration, production setup
+### Path 2: Frontend Only
+**Perfect for**: isolated UI work when the backend is intentionally unavailable
 
 ---
 
-## 🎨 Path 1: Frontend Only (2 Minutes)
+## 🔧 Path 1: Full Stack (10 Minutes)
+
+### Prerequisites
+- Docker (for PostgreSQL and Redis)
+- Node.js 24 LTS
+- npm 11+
+- Mise
+
+### Step 1: Install Runtime
+```bash
+mise install
+```
+
+### Step 2: Setup Dependencies and Data
+```bash
+mise run setup
+```
+
+### Step 3: Configure Web for Real API
+```bash
+cat > apps/web/.env.local << EOF
+NEXT_PUBLIC_USE_MOCK_DATA=false
+NEXT_PUBLIC_API_URL=http://localhost:3001
+EOF
+```
+
+### Step 4: Start API and Web
+```bash
+mise run dev
+```
+
+### Step 5: Open Browser
+```
+http://localhost:3000
+```
+
+**🎉 Done! You now have access to:**
+- Full backend API running at `http://localhost:3001`
+- Web app running at `http://localhost:3000`
+- PostgreSQL and Redis from Docker Compose
+- Seeded lessons, vocabulary, achievements, and leaderboard data
+
+---
+
+## 🎨 Path 2: Frontend Only
+
+### Prerequisites
+- Node.js 24 LTS
+- npm 11+
 
 ### Step 1: Navigate to Web App
 ```bash
@@ -40,93 +88,10 @@ npm run dev
 http://localhost:3000
 ```
 
-**🎉 Done! You now have access to:**
-- 11 realistic lessons
-- 10 vocabulary words with spaced repetition
-- Complete user dashboard
-- All features working with mock data
-
----
-
-## 🔧 Path 2: Full Stack (10 Minutes)
-
-### Prerequisites
-- Docker (for PostgreSQL)
-- Node.js 20+
-- npm 9+
-
-### Backend Setup
-
-#### 1. Start PostgreSQL
-```bash
-# From project root
-docker-compose up -d postgres
-```
-
-#### 2. Navigate to API
-```bash
-cd apps/api
-```
-
-#### 3. Install Dependencies
-```bash
-npm install
-```
-
-#### 4. Setup Environment
-```bash
-cp .env.example .env
-# Edit .env if needed (defaults work for local development)
-```
-
-#### 5: Initialize Database
-```bash
-npm run db:init      # Run migrations
-npm run db:seed      # Seed with data
-```
-
-#### 6. Start API Server
-```bash
-npm run dev
-```
-
-API now running at `http://localhost:3001`
-
-### Frontend Setup
-
-#### 7. Open New Terminal
-```bash
-cd apps/web
-```
-
-#### 8. Install Dependencies
-```bash
-npm install
-```
-
-#### 9. Configure for Real API
-```bash
-cat > .env.local << EOF
-NEXT_PUBLIC_USE_MOCK_DATA=false
-NEXT_PUBLIC_API_URL=http://localhost:3001
-EOF
-```
-
-#### 10. Start Dev Server
-```bash
-npm run dev
-```
-
-#### 11. Open Browser
-```
-http://localhost:3000
-```
-
 **🎉 Done! You now have:**
-- Full backend API running
-- Frontend connected to real data
-- Database with seed data
-- Complete Polish learning platform
+- Web app running without the backend
+- Mock lessons, vocabulary, dashboard, and progress data
+- A fast UI-only loop for component work
 
 ---
 

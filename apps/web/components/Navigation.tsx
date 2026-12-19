@@ -132,7 +132,7 @@ export default function Navigation() {
         </>
       )}
 
-      <style jsx>{`
+      <style>{`
         @keyframes slide-down {
           from {
             opacity: 0;

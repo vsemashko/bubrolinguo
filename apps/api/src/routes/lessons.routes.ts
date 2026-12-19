@@ -16,5 +16,6 @@ router.get('/:id', getLessonById);
 
 // Protected routes (require authentication)
 router.post('/:id/submit', authenticateToken, submitLessonResult);
+router.post('/:id/complete', authenticateToken, submitLessonResult);
 
 export default router;

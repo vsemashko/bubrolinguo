@@ -40,18 +40,18 @@ bubrolinguo/
 ## 🛠️ Tech Stack
 
 ### Frontend (Web App)
-- **Framework:** Next.js 14 (React 18)
-- **Language:** TypeScript 5
-- **Styling:** Tailwind CSS 3
+- **Framework:** Next.js 16 (React 19)
+- **Language:** TypeScript 6
+- **Styling:** Tailwind CSS 4
 - **State Management:** React Context API + Custom Hooks
 - **UI Components:** Custom component library with accessibility
 - **Testing:** Jest + React Testing Library (85% coverage target)
 - **Runtime Manager:** Mise (asdf alternative)
 
 ### Backend (API)
-- **Runtime:** Node.js 20.11.0
-- **Framework:** Express.js
-- **Language:** TypeScript 5
+- **Runtime:** Node.js 24 LTS
+- **Framework:** Express.js 5
+- **Language:** TypeScript 6
 - **Database:** PostgreSQL 16
 - **Cache:** Redis 7.0.15
 - **Authentication:** JWT with refresh tokens
@@ -68,8 +68,8 @@ bubrolinguo/
 
 ### Prerequisites
 
-- **Node.js 20.11.0** (use Mise or install manually)
-- **npm 10+**
+- **Node.js 24 LTS** (use Mise or install manually)
+- **npm 11+**
 - **Docker Desktop** (recommended) OR PostgreSQL 16+ and Redis 7+
 - **Git**
 
@@ -104,7 +104,7 @@ docker-compose up -d postgres redis
 
 4. **Setup project (installs dependencies + initializes database):**
 ```bash
-mise task setup
+mise run setup
 ```
 
 This will populate:
@@ -115,13 +115,15 @@ This will populate:
 
 5. **Run development servers:**
 ```bash
-mise task dev
+mise run dev
 ```
 
 **You're ready!** 🎉
 - **Web App:** http://localhost:3000
 - **API Server:** http://localhost:3001
 - **Database UI:** http://localhost:5050 (run with `docker-compose --profile tools up -d`)
+
+Local web development defaults to the real API path. Keep `NEXT_PUBLIC_USE_MOCK_DATA=false` and `NEXT_PUBLIC_API_URL=http://localhost:3001` for full-stack testing.
 
 #### Option 2: Manual Setup (Without Docker)
 
@@ -330,4 +332,3 @@ Built with passion for helping people learn Polish!
 ---
 
 **Ready to build your Polish? Let's go! 🚀**
-

@@ -1,0 +1,33 @@
+{
+  "status": "four-worktrees-created; startup handoffs observed",
+  "projectId": "local-b39d75e3cb641ab858b643efbeead1c2",
+  "coordinatorThreadId": "01a095e6-d1af-74c3-8b51-95f7394e2ce8",
+  "tasks": [
+    {
+      "lane": "app",
+      "clientThreadId": "client-new-thread:8dd54695-de4e-46d0-86a7-98d182e13485",
+      "hostId": "local"
+    },
+    {
+      "lane": "dictionary",
+      "clientThreadId": "client-new-thread:6fb38d58-1a5a-4021-8c5a-f529bc3bef68",
+      "hostId": "local"
+    },
+    {
+      "lane": "course",
+      "clientThreadId": "client-new-thread:7aaf2288-09b4-4c54-8497-39ddfea246b3",
+      "hostId": "local"
+    },
+    {
+      "lane": "mascots",
+      "clientThreadId": "client-new-thread:af2549ed-ff4b-4927-b069-ae6556824261",
+      "hostId": "local"
+    }
+  ],
+  "observed_handoffs": [
+    "handoffs/dictionary/01-interface-proposal.md",
+    "handoffs/course/interface-proposal.md",
+    "handoffs/course/status.md"
+  ],
+  "thread_id_resolution": "Creation returned clientThreadId values; new tasks are not yet present in list_threads. Use the created-task cards; do not pass client IDs to wait_threads."
+}

@@ -3,6 +3,8 @@
 import React, { useState, useEffect } from 'react';
 import { Card, Avatar, Badge } from '@/components/ui';
 import { SkeletonLeaderboard } from '@/components/ui/Skeleton';
+import { getLeaderboard } from '@/services/progress.service';
+import { useAuth } from '@/contexts/AuthContext';
 
 interface LeaderboardEntry {
   rank: number;
@@ -21,10 +23,12 @@ type LeaderboardPeriod = 'all-time' | 'weekly' | 'monthly';
 type LeaderboardScope = 'global' | 'friends';
 
 export default function LeaderboardPage() {
+  const { user } = useAuth();
   const [period, setPeriod] = useState<LeaderboardPeriod>('all-time');
   const [scope, setScope] = useState<LeaderboardScope>('global');
   const [loading, setLoading] = useState(true);
   const [leaderboard, setLeaderboard] = useState<LeaderboardEntry[]>([]);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     loadLeaderboard();
@@ -32,69 +36,29 @@ export default function LeaderboardPage() {
 
   const loadLeaderboard = async () => {
     setLoading(true);
-    // TODO: Replace with actual API call
-    await new Promise((resolve) => setTimeout(resolve, 1000));
+    setError(null);
 
-    // Mock data
-    const mockData: LeaderboardEntry[] = [
-      {
-        rank: 1,
-        userId: '1',
-        displayName: 'Zofia Wiśniewska',
-        totalXp: 15420,
-        weeklyXp: 890,
-        currentLevel: 'B2',
-        streakCount: 45,
-        isFriend: false,
-        isCurrentUser: false,
-      },
-      {
-        rank: 2,
-        userId: '2',
-        displayName: 'Jakub Kowalski',
-        totalXp: 14850,
-        weeklyXp: 720,
-        currentLevel: 'B1',
-        streakCount: 32,
-        isFriend: true,
-        isCurrentUser: false,
-      },
-      {
-        rank: 3,
-        userId: '3',
-        displayName: 'Ania Nowak',
-        totalXp: 13290,
-        weeklyXp: 650,
-        currentLevel: 'B2',
-        streakCount: 28,
-        isFriend: true,
-        isCurrentUser: false,
-      },
-      {
-        rank: 4,
-        userId: '4',
-        displayName: 'You',
-        totalXp: 12540,
-        weeklyXp: 580,
-        currentLevel: 'A2',
-        streakCount: 21,
-        isFriend: false,
-        isCurrentUser: true,
-      },
-      {
-        rank: 5,
-        userId: '5',
-        displayName: 'Piotr Zieliński',
-        totalXp: 11890,
-        weeklyXp: 510,
-        currentLevel: 'B1',
-        streakCount: 18,
-        isFriend: false,
-        isCurrentUser: false,
-      },
-    ];
+    const response: any = await getLeaderboard({
+      timeframe: period === 'all-time' ? 'alltime' : period,
+      limit: 50,
+    });
 
-    setLeaderboard(mockData);
+    if (response.success && response.data) {
+      setLeaderboard(response.data.leaderboard.map((entry: any) => ({
+        rank: entry.rank,
+        userId: entry.userId,
+        displayName: entry.displayName,
+        totalXp: entry.totalXp,
+        weeklyXp: entry.totalXp,
+        currentLevel: entry.level ?? (entry as any).currentLevel ?? 'A1',
+        streakCount: entry.streakCount ?? 0,
+        isFriend: false,
+        isCurrentUser: entry.userId === user?.id,
+      })));
+    } else {
+      setError(response.error?.message || 'Failed to load leaderboard');
+    }
+
     setLoading(false);
   };
 
@@ -116,6 +80,14 @@ export default function LeaderboardPage() {
     return (
       <div className="container mx-auto px-4 py-8 max-w-4xl">
         <SkeletonLeaderboard />
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="container mx-auto px-4 py-8 max-w-4xl">
+        <Card className="border-red-200 bg-red-50 text-red-700">{error}</Card>
       </div>
     );
   }
@@ -265,7 +237,7 @@ export default function LeaderboardPage() {
       {/* Footer Info */}
       <div className="mt-6 text-center">
         <p className="text-sm text-gray-600">
-          Rankings update every hour. Keep learning to climb higher! 🚀
+          Rankings are loaded from the local API. Keep learning to climb higher.
         </p>
       </div>
     </div>

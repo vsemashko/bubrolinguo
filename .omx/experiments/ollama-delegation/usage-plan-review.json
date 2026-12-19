@@ -1,0 +1,22 @@
+{
+  "codex": {
+    "observed_at": "2026-09-12T15:39:28.731359+00:00",
+    "source": "live account tool",
+    "windows": [
+      {
+        "name": "weekly",
+        "used_percent": 16
+      }
+    ]
+  },
+  "ollama": {
+    "observed_at": "2026-09-12T15:39:28.731359+00:00",
+    "source": "refreshed signed-in settings",
+    "windows": [
+      {
+        "name": "monthly included usage",
+        "used_percent": 5.45
+      }
+    ]
+  }
+}

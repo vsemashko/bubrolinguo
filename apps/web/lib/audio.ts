@@ -21,7 +21,7 @@ export async function playPolishAudio(text: string, speed: number = 1.0): Promis
     // Fallback to Google TTS API (requires internet)
     return playWithGoogleTTS(text, speed);
   } catch (_error) {
-    console.error('Failed to play audio:', error);
+    console.error('Failed to play audio:', _error);
     throw new Error('Audio playback failed');
   }
 }
@@ -195,7 +195,7 @@ export function useAudioPlayer() {
       await playPolishAudio(text, speed);
       return { success: true };
     } catch (_error) {
-      console.error('Audio playback error:', error);
+      console.error('Audio playback error:', _error);
       return {
         success: false,
         error: 'Failed to play audio. Please check your browser settings.',

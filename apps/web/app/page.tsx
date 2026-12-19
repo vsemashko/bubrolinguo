@@ -26,11 +26,11 @@ export default function Home() {
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-              <Link href="/signup" className="btn-primary text-center">
+              <Link href="/register" className="btn-primary text-center">
                 Start Learning Free →
               </Link>
               <Link
-                href="/about"
+                href="/login"
                 className="bg-white hover:bg-gray-50 text-brand-secondary font-semibold py-3 px-6 rounded-lg transition-colors duration-200 shadow-md border-2 border-brand-secondary text-center"
               >
                 How It Works
@@ -180,7 +180,7 @@ export default function Home() {
           <p className="text-xl mb-8 opacity-90">
             Join thousands of learners mastering Polish from A1 to C1
           </p>
-          <Link href="/signup" className="inline-block bg-white text-brand-primary hover:bg-gray-100 font-bold py-4 px-8 rounded-lg text-lg transition-colors shadow-lg">
+          <Link href="/register" className="inline-block bg-white text-brand-primary hover:bg-gray-100 font-bold py-4 px-8 rounded-lg text-lg transition-colors shadow-lg">
             Start Free Today →
           </Link>
         </div>

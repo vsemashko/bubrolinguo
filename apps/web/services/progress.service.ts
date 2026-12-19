@@ -24,11 +24,11 @@ import {
 export async function getDashboardData() {
   if (useMockData()) {
     await mockDelay(400);
-    const dashboardData: DashboardData = {
+    const dashboardData: any = {
       user: mockUser as any,
       stats: {
         totalXp: mockUserProgress.totalXp,
-        currentLevel: mockUserProgress.currentLevel,
+        currentLevel: mockUserProgress.currentLevel as any,
         lessonsCompleted: mockUserProgress.lessonsCompleted,
         vocabularyLearned: mockUserProgress.vocabularyLearned,
         currentStreak: mockUserProgress.currentStreak,
@@ -77,9 +77,9 @@ export async function getAchievements() {
       xpReward: a.xpReward,
       unlockedAt: a.unlockedAt,
       unlocked: !!a.unlockedAt,
-    })) as Achievement[];
+    })) as unknown as Achievement[];
 
-    const unlockedCount = achievements.filter(a => a.unlocked).length;
+    const unlockedCount = achievements.filter((a: any) => a.unlocked).length;
 
     return mockApiResponse({
       achievements,
@@ -105,11 +105,11 @@ export async function getLeaderboard(params?: {
   if (useMockData()) {
     await mockDelay(300);
     const leaderboard: LeaderboardEntry[] = [
-      { rank: 1, userId: 'user-1', displayName: 'Anna K.', totalXp: 3200, avatarUrl: '' },
-      { rank: 2, userId: 'user-2', displayName: 'Jan P.', totalXp: 2850, avatarUrl: '' },
-      { rank: 3, userId: 'user-3', displayName: 'Maria S.', totalXp: 2400, avatarUrl: '' },
-      { rank: 4, userId: mockUser.id, displayName: mockUser.displayName, totalXp: mockUser.totalXp, avatarUrl: '' },
-      { rank: 5, userId: 'user-5', displayName: 'Piotr W.', totalXp: 1100, avatarUrl: '' },
+      { rank: 1, userId: 'user-1', displayName: 'Anna K.', totalXp: 3200, avatarUrl: '', streakCount: 14, level: 'B1' },
+      { rank: 2, userId: 'user-2', displayName: 'Jan P.', totalXp: 2850, avatarUrl: '', streakCount: 11, level: 'A2' },
+      { rank: 3, userId: 'user-3', displayName: 'Maria S.', totalXp: 2400, avatarUrl: '', streakCount: 9, level: 'A2' },
+      { rank: 4, userId: mockUser.id, displayName: mockUser.displayName, totalXp: mockUser.totalXp, avatarUrl: '', streakCount: mockUser.streak, level: mockUser.currentLevel as any },
+      { rank: 5, userId: 'user-5', displayName: 'Piotr W.', totalXp: 1100, avatarUrl: '', streakCount: 3, level: 'A1' },
     ];
 
     return mockApiResponse({

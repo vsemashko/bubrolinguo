@@ -50,7 +50,7 @@ export function useApi<T>(
         onError(error);
       }
 
-      throw error;
+      return undefined as T;
     }
   }, [apiFunc, onSuccess, onError]);
 

@@ -31,7 +31,7 @@ services:
         value: https://bubrolinguo.vercel.app
       - key: LOG_LEVEL
         value: info
-    healthCheckPath: /
+    healthCheckPath: /health
     autoDeploy: true
 
 databases:

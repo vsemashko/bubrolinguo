@@ -167,7 +167,7 @@ export function AchievementUnlockModal({
         </div>
       </div>
 
-      <style jsx>{`
+      <style>{`
         @keyframes confetti {
           0% {
             transform: translateY(0) rotateZ(0deg);

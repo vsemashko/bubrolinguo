@@ -1,0 +1,24 @@
+{
+  "codex": {
+    "observed_at": "2026-09-12T14:58:20.484110+00:00",
+    "source": "Codex get_usage_limits, live account window",
+    "windows": [
+      {
+        "name": "weekly",
+        "used_percent": 11
+      }
+    ]
+  },
+  "ollama": {
+    "observed_at": "2026-09-12T14:58:20.484110+00:00",
+    "source": "Signed-in Ollama settings in Safari, refreshed",
+    "windows": [
+      {
+        "name": "monthly included credits",
+        "used_percent": 5.450000000000001,
+        "used_usd": 16.35,
+        "included_usd": 300
+      }
+    ]
+  }
+}

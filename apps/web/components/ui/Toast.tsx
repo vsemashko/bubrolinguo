@@ -9,9 +9,9 @@
 
 import React, { createContext, useContext, useState, useCallback } from 'react';
 
-type ToastType = 'success' | 'error' | 'warning' | 'info';
+export type ToastType = 'success' | 'error' | 'warning' | 'info';
 
-interface Toast {
+export interface ToastMessage {
   id: string;
   type: ToastType;
   message: string;
@@ -29,7 +29,7 @@ interface ToastContextType {
 const ToastContext = createContext<ToastContextType | undefined>(undefined);
 
 export function ToastProvider({ children }: { children: React.ReactNode }) {
-  const [toasts, setToasts] = useState<Toast[]>([]);
+  const [toasts, setToasts] = useState<ToastMessage[]>([]);
 
   const removeToast = useCallback((id: string) => {
     setToasts((prev) => prev.filter((toast) => toast.id !== id));
@@ -38,7 +38,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
   const showToast = useCallback(
     (message: string, type: ToastType = 'info', duration: number = 3000) => {
       const id = Math.random().toString(36).substring(7);
-      const toast: Toast = { id, type, message, duration };
+      const toast: ToastMessage = { id, type, message, duration };
 
       setToasts((prev) => [...prev, toast]);
 
@@ -89,7 +89,7 @@ function ToastContainer({
   toasts,
   onRemove,
 }: {
-  toasts: Toast[];
+  toasts: ToastMessage[];
   onRemove: (id: string) => void;
 }) {
   return (
@@ -105,7 +105,7 @@ function ToastItem({
   toast,
   onRemove,
 }: {
-  toast: Toast;
+  toast: ToastMessage;
   onRemove: (id: string) => void;
 }) {
   const icons = {
@@ -176,4 +176,14 @@ function ToastItem({
       </button>
     </div>
   );
+}
+
+export default function LegacyToast({
+  message,
+  onClose,
+}: {
+  message: ToastMessage;
+  onClose: (id: string) => void;
+}) {
+  return <ToastItem toast={message} onRemove={onClose} />;
 }

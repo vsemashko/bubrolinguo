@@ -2,7 +2,7 @@
 # https://mise.jdx.dev/configuration.html
 
 [tools]
-node = "20.11.0"
+node = "24"
 python = "3.11.7"
 
 [env]
@@ -11,6 +11,14 @@ _.file = [".env"]
 [tasks.dev]
 description = "Start development servers"
 run = "npm run dev"
+
+[tasks."dev:api"]
+description = "Start the API server"
+run = "npm run dev --workspace @bubrolinguo/api"
+
+[tasks."dev:web"]
+description = "Start the web application with the local API"
+run = "npm run dev --workspace @bubrolinguo/web"
 
 [tasks.build]
 description = "Build all applications"
@@ -32,10 +40,27 @@ run = "cd apps/api && npm run db:init"
 description = "Seed database with data"
 run = "cd apps/api && npm run db:seed"
 
+[tasks."db:reset"]
+description = "Reset and seed the local database"
+run = "npm run db:reset --workspace @bubrolinguo/api"
+
+[tasks."db:check"]
+description = "Check local database state"
+run = "npm run db:check --workspace @bubrolinguo/api"
+
+[tasks.infra]
+description = "Start local PostgreSQL and Redis"
+run = "docker-compose up -d postgres redis"
+
+[tasks.smoke]
+description = "Run local full-stack smoke checks"
+run = "npm run smoke"
+
 [tasks.setup]
 description = "Setup project for development"
 run = """
 npm install
-mise task db-init
-mise task db-seed
+docker-compose up -d postgres redis
+npm run db:init --workspace @bubrolinguo/api
+npm run db:seed --workspace @bubrolinguo/api
 """

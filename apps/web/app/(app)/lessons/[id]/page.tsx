@@ -9,7 +9,7 @@ import { LessonPlayer, LessonComplete } from '@/components/lesson';
 import { LessonResult } from '@/types/lesson';
 import { isAuthenticated } from '@/lib/auth';
 import { useAuth } from '@/contexts/AuthContext';
-import { recordActivity } from '@/services/streak.service';
+import { getLessonById, submitLessonResult } from '@/services/lessons.service';
 import { AchievementPopup } from '@/components/achievements/AchievementPopup';
 
 export default function LessonDetailPage() {
@@ -33,61 +33,19 @@ export default function LessonDetailPage() {
     }
 
     loadLesson();
-  }, [lessonId]);
+  }, [lessonId, router]);
 
   const loadLesson = async () => {
-    // Mock data - matches the seed data structure
-    const mockLesson: Lesson = {
-      id: lessonId,
-      lesson_number: 1,
-      level: 'A1',
-      unit_number: 1,
-      order_in_unit: 1,
-      title_en: 'Greetings and Basic Phrases',
-      title_ru: 'Приветствия и основные фразы',
-      description_en:
-        'Learn how to greet people and use basic courtesy phrases in Polish.',
-      description_ru:
-        'Научитесь приветствовать людей и использовать основные вежливые фразы на польском.',
-      exercises: [
-        {
-          id: 'ex1',
-          type: 'multiple_choice',
-          question_en: 'How do you say "hello" in Polish?',
-          question_ru: 'Как сказать "привет" по-польски?',
-          options: ['cześć', 'dziękuję', 'proszę', 'tak'],
-          correct_answer: 'cześć',
-          explanation_en:
-            '"Cześć" is the most common informal greeting in Polish.',
-          explanation_ru:
-            '"Cześć" - самое распространённое неформальное приветствие в польском языке.',
-        },
-        {
-          id: 'ex2',
-          type: 'translation',
-          prompt_en: 'Translate to Polish: Thank you',
-          prompt_ru: 'Переведите на польский: Спасибо',
-          correct_answer: 'dziękuję',
-          accept_typos: true,
-          hint_en: 'It starts with "dz"',
-          hint_ru: 'Начинается с "dz"',
-        },
-        {
-          id: 'ex3',
-          type: 'fill_blank',
-          sentence: '___, jak się masz?',
-          sentence_en: '___, how are you?',
-          sentence_ru: '___, как дела?',
-          correct_answer: 'Cześć',
-          options: ['Cześć', 'Dziękuję', 'Proszę'],
-        },
-      ],
-      xp_reward: 10,
-      estimated_duration: 15,
-    };
+    setIsLoading(true);
+    const response = await getLessonById(lessonId);
 
-    setLesson(mockLesson);
-    setLanguage('en');
+    if (response.success && response.data) {
+      setLesson(response.data.lesson);
+      setLanguage(user?.interfaceLanguage || 'en');
+    } else {
+      setLesson(null);
+    }
+
     setIsLoading(false);
   };
 
@@ -99,29 +57,19 @@ export default function LessonDetailPage() {
     setLessonResult(result);
     setIsPlaying(false);
 
-    // Record activity to update streak
-    if (user?.id) {
-      try {
-        const response = await recordActivity(user.id);
+    const response: any = await submitLessonResult(lessonId, result);
 
-        if (response.success && response.data) {
-          console.log('Activity recorded, streak updated:', response.data.stats);
-
-          // Check if any new achievements were unlocked
-          if (response.data.newAchievements && response.data.newAchievements.length > 0) {
-            console.log('New achievements unlocked:', response.data.newAchievements);
-
-            // Queue achievements to show one at a time
-            setAchievementQueue(response.data.newAchievements);
-
-            // Show first achievement immediately
-            setCurrentAchievement(response.data.newAchievements[0]);
-          }
-        }
-      } catch (error) {
-        console.error('Failed to record activity:', error);
-        // Don't block the user flow if streak update fails
-      }
+    if (response.success && response.data?.achievements_unlocked?.length) {
+      const unlocked = response.data.achievements_unlocked.map((code: string) => ({
+        id: code,
+        name: code.replace(/_/g, ' '),
+        description: 'Achievement unlocked',
+        icon: '🏆',
+        xpReward: 0,
+        rarity: 'common' as const,
+      }));
+      setAchievementQueue(unlocked);
+      setCurrentAchievement(unlocked[0]);
     }
   };
 

@@ -18,7 +18,7 @@ import { AppError } from '../middleware/errorHandler';
  */
 export async function getAchievements(req: Request, res: Response) {
   try {
-    const { userId } = req.params;
+    const userId = String(req.params.userId);
     const authenticatedUserId = (req as any).userId;
 
     // Verify user is requesting their own data
@@ -49,7 +49,7 @@ export async function getAchievements(req: Request, res: Response) {
  */
 export async function checkAchievements(req: Request, res: Response) {
   try {
-    const { userId } = req.params;
+    const userId = String(req.params.userId);
     const authenticatedUserId = (req as any).userId;
 
     // Verify user is updating their own data
@@ -80,7 +80,7 @@ export async function checkAchievements(req: Request, res: Response) {
  */
 export async function getStats(req: Request, res: Response) {
   try {
-    const { userId } = req.params;
+    const userId = String(req.params.userId);
     const authenticatedUserId = (req as any).userId;
 
     // Verify user is requesting their own data

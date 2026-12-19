@@ -1,0 +1,83 @@
+{
+  "model": "glm-5.3-flash:cloud",
+  "evaluator_model": "deepseek-v4.1-flash:cloud",
+  "budget_receipt": {
+    "codex": {
+      "observed_at": "2026-09-12T14:58:20.484110+00:00",
+      "source": "Codex get_usage_limits, live account window",
+      "windows": [
+        {
+          "name": "weekly",
+          "used_percent": 11
+        }
+      ]
+    },
+    "ollama": {
+      "observed_at": "2026-09-12T14:58:20.484110+00:00",
+      "source": "Signed-in Ollama settings in Safari, refreshed",
+      "windows": [
+        {
+          "name": "monthly included credits",
+          "used_percent": 5.450000000000001,
+          "used_usd": 16.35,
+          "included_usd": 300
+        }
+      ]
+    }
+  },
+  "calls": [
+    {
+      "model": "glm-5.3-flash",
+      "seconds": 0.826,
+      "prompt_tokens": 198,
+      "output_tokens": 8,
+      "done_reason": "stop",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_pqg5fc9b",
+          "function": {
+            "index": 0,
+            "name": "read_word_packs",
+            "arguments": {}
+          }
+        }
+      ]
+    },
+    {
+      "model": "glm-5.3-flash",
+      "seconds": 0.79,
+      "prompt_tokens": 139,
+      "output_tokens": 15,
+      "done_reason": "stop",
+      "content": "{\"word_ids\":[\"w1\",\"w2\",\"w3\"]}",
+      "tool_calls": []
+    },
+    {
+      "model": "deepseek-v4.1-flash",
+      "seconds": 0.975,
+      "prompt_tokens": 165,
+      "output_tokens": 152,
+      "done_reason": "stop",
+      "content": "{\"verdict\":\"FAIL\"}",
+      "tool_calls": []
+    },
+    {
+      "model": "deepseek-v4.1-flash",
+      "seconds": 0.852,
+      "prompt_tokens": 161,
+      "output_tokens": 127,
+      "done_reason": "stop",
+      "content": "{\"verdict\":\"PASS\"}",
+      "tool_calls": []
+    }
+  ],
+  "checks": {
+    "worker_tool_and_deduplication": "PASS",
+    "reject_duplicate": "PASS",
+    "accept_correct": "PASS"
+  },
+  "started_at": "2026-09-12T14:58:24.934869+00:00",
+  "status": "PASS",
+  "finished_at": "2026-09-12T14:58:28.378644+00:00"
+}

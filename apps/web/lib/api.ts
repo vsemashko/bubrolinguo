@@ -3,6 +3,7 @@
 import { getAuthToken, refreshToken } from './auth';
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
+const API_BASE_URL = `${API_URL.replace(/\/$/, '')}/api/v1`;
 
 export interface ApiResponse<T = any> {
   success: boolean;
@@ -26,9 +27,9 @@ export async function apiRequest<T = any>(
 ): Promise<ApiResponse<T>> {
   const token = getAuthToken();
 
-  const headers: HeadersInit = {
+  const headers: Record<string, string> = {
     'Content-Type': 'application/json',
-    ...options.headers,
+    ...(options.headers as Record<string, string> | undefined),
   };
 
   if (token) {
@@ -36,7 +37,7 @@ export async function apiRequest<T = any>(
   }
 
   try {
-    let response = await fetch(`${API_URL}${endpoint}`, {
+    let response = await fetch(`${API_BASE_URL}${endpoint}`, {
       ...options,
       headers,
     });
@@ -48,7 +49,7 @@ export async function apiRequest<T = any>(
       if (newToken) {
         // Retry request with new token
         headers['Authorization'] = `Bearer ${newToken}`;
-        response = await fetch(`${API_URL}${endpoint}`, {
+        response = await fetch(`${API_BASE_URL}${endpoint}`, {
           ...options,
           headers,
         });

@@ -3,7 +3,7 @@
 import { get, post } from '@/lib/api';
 import {
   VocabularyWithUserProgress,
-  ReviewResult as _ReviewResult,
+  ReviewResult,
   VocabularyStats,
   VocabularyFilters as _VocabularyFilters,
 } from '@/types/vocabulary';
@@ -78,10 +78,27 @@ export async function getReviewQueue(limit?: number) {
     return mockApiResponse({ reviewQueue, total: reviewQueue.length });
   }
 
-  return get<{ reviewQueue: VocabularyWithUserProgress[]; total: number }>(
+  const response = await get<{
+    reviewQueue?: VocabularyWithUserProgress[];
+    words?: VocabularyWithUserProgress[];
+    total?: number;
+    totalDue?: number;
+  }>(
     '/vocabulary/review',
     { limit }
   );
+
+  if (response.success && response.data) {
+    return {
+      ...response,
+      data: {
+        reviewQueue: response.data.reviewQueue ?? response.data.words ?? [],
+        total: response.data.total ?? response.data.totalDue ?? 0,
+      },
+    };
+  }
+
+  return response as any;
 }
 
 /**
@@ -89,7 +106,7 @@ export async function getReviewQueue(limit?: number) {
  */
 export async function submitReviewResult(
   vocabularyId: string,
-  result: { correct: boolean; timeSpent: number }
+  result: { correct: boolean; timeSpent: number; quality?: number }
 ) {
   if (useMockData()) {
     await mockDelay(400);
@@ -114,13 +131,37 @@ export async function submitReviewResult(
   }
 
   return post<{
-    vocabulary: {
-      id: string;
-      nextReview: string;
-      mastery: number;
-      reviewCount: number;
-    };
-  }>(`/vocabulary/${vocabularyId}/review`, result);
+    words_reviewed: number;
+    xp_earned: number;
+    next_review_count: number;
+  }>('/vocabulary/review/submit', {
+    results: [{
+      vocabularyId,
+      quality: result.quality ?? (result.correct ? 5 : 1),
+      timeSpent: result.timeSpent,
+      correct: result.correct,
+    }],
+  });
+}
+
+/**
+ * Submit vocabulary review results as a batch.
+ */
+export async function submitReviewResults(results: ReviewResult[]) {
+  if (useMockData()) {
+    await mockDelay(400);
+    return mockApiResponse({
+      words_reviewed: results.length,
+      xp_earned: results.reduce((sum, result) => sum + Math.max(1, result.quality), 0),
+      next_review_count: 0,
+    });
+  }
+
+  return post<{
+    words_reviewed: number;
+    xp_earned: number;
+    next_review_count: number;
+  }>('/vocabulary/review/submit', { results });
 }
 
 /**
@@ -170,7 +211,14 @@ export async function getVocabularyStats() {
     });
   }
 
-  return get<{ stats: VocabularyStats }>('/vocabulary/stats');
+  const response = await get<VocabularyStats | { stats: VocabularyStats }>('/vocabulary/stats');
+  if (response.success && response.data && !('stats' in response.data)) {
+    return {
+      ...response,
+      data: { stats: response.data },
+    };
+  }
+  return response as any;
 }
 
 /**

@@ -72,7 +72,7 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
 
   const completeLesson = () => {
     const totalTimeSpent = Math.floor((Date.now() - startTime) / 1000);
-    const correctCount = exerciseResults.filter((r) => r.correct).length + 1; // +1 for current
+    const correctCount = exerciseResults.filter((r) => r.correct).length;
     const totalExercises = lesson.exercises.length;
     const score = Math.round((correctCount / totalExercises) * 100);
     const mistakesCount = totalExercises - correctCount;

@@ -575,7 +575,23 @@ export const mockDelay = (ms: number = 500): Promise<void> => {
 };
 
 // Mock API response wrapper
-export const mockApiResponse = <T>(data: T, success: boolean = true): { success: boolean; data: T } => {
+export const mockApiResponse = <T>(
+  data: T,
+  success: boolean = true
+): { success: boolean; data?: T; error?: { code: string; message: string } } => {
+  if (!success) {
+    return {
+      success: false,
+      data,
+      error: {
+        code: 'MOCK_ERROR',
+        message: typeof data === 'object' && data && 'message' in data
+          ? String((data as { message: unknown }).message)
+          : 'Mock request failed',
+      },
+    };
+  }
+
   return {
     success,
     data,

@@ -15,7 +15,7 @@ export function ProtectedRoute({
   requireAuth = true,
   redirectTo,
 }: ProtectedRouteProps) {
-  const { isAuthenticated, isLoading } = useAuth();
+  const { isAuthenticated, loading: isLoading } = useAuth();
   const router = useRouter();
 
   useEffect(() => {

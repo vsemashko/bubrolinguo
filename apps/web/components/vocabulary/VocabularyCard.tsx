@@ -3,6 +3,7 @@
 import React, { useState, useRef } from 'react';
 import { VocabularyWithUserProgress } from '@/types/vocabulary';
 import { Card, Badge } from '@/components/ui';
+import type { BadgeProps } from '@/components/ui';
 
 interface VocabularyCardProps {
   vocabulary: VocabularyWithUserProgress;
@@ -47,8 +48,8 @@ export const VocabularyCard: React.FC<VocabularyCardProps> = ({
     setIsPlayingAudio(false);
   };
 
-  const getLevelColor = (level: string) => {
-    const colors: Record<string, string> = {
+  const getLevelColor = (level: string): BadgeProps['variant'] => {
+    const colors: Record<string, BadgeProps['variant']> = {
       A1: 'success',
       A2: 'success',
       B1: 'warning',
@@ -58,8 +59,8 @@ export const VocabularyCard: React.FC<VocabularyCardProps> = ({
     return colors[level] || 'default';
   };
 
-  const getStatusColor = (status?: string) => {
-    const colors: Record<string, string> = {
+  const getStatusColor = (status?: string): BadgeProps['variant'] => {
+    const colors: Record<string, BadgeProps['variant']> = {
       new: 'info',
       learning: 'warning',
       mastered: 'success',
