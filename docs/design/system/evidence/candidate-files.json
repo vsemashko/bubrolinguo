@@ -1,0 +1,87 @@
+[
+  {
+    "path": "packages/design-system/src/primitives.tsx",
+    "bytes": 16797,
+    "sha256": "e6974613998f230535639d6c65e0d5bbcf9ac77c7bc2b3c174a612599d549a6f"
+  },
+  {
+    "path": "packages/design-system/src/tokens.ts",
+    "bytes": 1410,
+    "sha256": "8c86dd3106b442daf7677be8187d44c1bd379c1b23544b45abcddf80bd34ed20"
+  },
+  {
+    "path": "packages/design-system/src/path-model.ts",
+    "bytes": 1203,
+    "sha256": "9c1750db831cde9cd7f84ef586259a00b54a6e70931cc8a4ce84bec6f6e50086"
+  },
+  {
+    "path": "packages/design-system/src/CoursePath.tsx",
+    "bytes": 8509,
+    "sha256": "278d3bbe08c783a29445a1690265f514a56ffe0bf53ffc3db840900a08705f13"
+  },
+  {
+    "path": "packages/design-system/src/index.ts",
+    "bytes": 125,
+    "sha256": "f9b83722e789c2507cb356b866d55c54b09abdf02916873d78c79dd7a33ad817"
+  },
+  {
+    "path": "packages/design-system/tests/presentation.test.mjs",
+    "bytes": 2089,
+    "sha256": "d303be38afd631b9e1047188ff92d0a938f69e0f35c6e98691432e74db375f9a"
+  },
+  {
+    "path": "apps/design-system-preview/App.tsx",
+    "bytes": 25658,
+    "sha256": "b9c5c3918409d62e3982d421d69eb7400b3d16fc6f89051e1ddeda18ff57c9db"
+  },
+  {
+    "path": "apps/design-system-preview/metro.config.cjs",
+    "bytes": 680,
+    "sha256": "4bb1e89dafd688544d69bcad9f98a358e7f4ed5d185cf28d55ba08639b887924"
+  },
+  {
+    "path": "apps/design-system-preview/app.json",
+    "bytes": 287,
+    "sha256": "61473e6c1957220ab050ea616c1930ac004eb63f213cd9f1916a2040c7fd1a76"
+  },
+  {
+    "path": "apps/design-system-preview/.eslintrc.cjs",
+    "bytes": 411,
+    "sha256": "ae4046d0eade6f98a4e8dcdedadc2e065d7b3e30dd4a7970cdeeed2dda383b9f"
+  },
+  {
+    "path": "apps/design-system-preview/README.md",
+    "bytes": 2544,
+    "sha256": "2ec96fb5e5cd386dd72f714bf080e4c7e7762e2552c90ce089a5f8869b249142"
+  },
+  {
+    "path": "apps/design-system-preview/.gitignore",
+    "bytes": 33,
+    "sha256": "fd885f9203f37dd79223988b375a704ae6d47463e67df7d1116ef66896592d6a"
+  },
+  {
+    "path": "apps/design-system-preview/package.json",
+    "bytes": 460,
+    "sha256": "177e7154b221743f2948cbf34aca421d0672e76c94d4fc7c0da66cc2698bf6e5"
+  },
+  {
+    "path": "apps/design-system-preview/tsconfig.json",
+    "bytes": 235,
+    "sha256": "c8db679dedad83eab50d79954a86ee78fc3efee49f9b7b7bee88c88ab99f36b6"
+  },
+  {
+    "path": "apps/design-system-preview/index.ts",
+    "bytes": 99,
+    "sha256": "af10e01cf5fa6d399a83829926cc80d935c1dca8fb01313ab7cb54aab84c028b"
+  },
+  {
+    "path": "apps/design-system-preview/scripts/link-runtime.py",
+    "bytes": 1248,
+    "sha256": "7be2b6835bdfa4a01eba5479c79a1425c26ccb29c1298431d2f52bcdde280114"
+  },
+  {
+    "path": "apps/design-system-preview/assets/teodor.png",
+    "bytes": 1871642,
+    "sha256": "1f40d3c80f5cc488a84726cfde953bdacf67ce413319270e09ffa95cdd46fa9e"
+  }
+]
