@@ -1,0 +1,10 @@
+{
+  "eventId":"sample.bociana.correct.01",
+  "sessionId":"sample.session",
+  "attemptId":"sample.attempt.1",
+  "characterRoleId":"bociana",
+  "reaction":"correct",
+  "intensity":"small",
+  "text":{"en":"Well done!","ru":"Отлично!"},
+  "reducedMotion":false
+}

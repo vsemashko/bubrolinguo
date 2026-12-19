@@ -1,0 +1,10 @@
+{
+  "date":"2026-09-12",
+  "surface":"Real Chrome via CUA, localhost:8875",
+  "playback":{"status":"PASS","observed":"correct.01 frame 6/22 then completed; welcome.01 frame 4/27"},
+  "deduplication":{"status":"PASS","observed":"Duplicate event-2 skipped"},
+  "reducedMotion":{"status":"PASS","observed":"Checkbox enabled; subsequent try_again.02 immediately STATIC"},
+  "presentation":{"status":"PASS","observed":"64px avatar; full-body 240px light stage and 160px dark stage, transparent silhouette"},
+  "interruptAndIdlePolicy":{"status":"PASS","evidence":"Deterministic tests of actual player.js; welcome replaced current event in Chrome"},
+  "iphone":{"status":"BLOCKED","reason":"No application integration or physical iPhone run performed"}
+}
