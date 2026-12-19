@@ -1,0 +1,42 @@
+{
+  "version": "concept-review/0.1.0",
+  "selectedDirection": null,
+  "assets": [
+    {
+      "id": "01-river-shapes",
+      "path": "assets/mascots/concepts/01-river-shapes.png",
+      "sha256": "9067e5c518913a54edd1859cf77874dd846e17ad75d0c64745faecf93f6e60da",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 1607740,
+      "kind": "concept-only",
+      "durationMs": null,
+      "productionReady": false,
+      "generationTool": "built-in image_gen"
+    },
+    {
+      "id": "02-paper-neighbours",
+      "path": "assets/mascots/concepts/02-paper-neighbours.png",
+      "sha256": "866a81d7c794fbb061f5ca434c80e24bc74d68bc6791875cafd6a27e0c38c6f5",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2022898,
+      "kind": "concept-only",
+      "durationMs": null,
+      "productionReady": false,
+      "generationTool": "built-in image_gen"
+    },
+    {
+      "id": "03-soft-companions",
+      "path": "assets/mascots/concepts/03-soft-companions.png",
+      "sha256": "83e689c707c12c729f316534cdb41f68770a4258afa6485b95a5a3eae76e26dc",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 1910821,
+      "kind": "concept-only",
+      "durationMs": null,
+      "productionReady": false,
+      "generationTool": "built-in image_gen"
+    }
+  ]
+}
