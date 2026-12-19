@@ -1,0 +1,175 @@
+{
+  "schema": "pan-rudek.independent-evaluation.v1",
+  "evaluatedAt": "2026-09-12T18:56:12.578Z",
+  "version": "0.3.0-candidate",
+  "evaluator": "Bounded independent native Codex evaluator; inherited current model",
+  "iteration": 2,
+  "overallStatus": "FAIL",
+  "meaning": "Revision required against visual pass threshold 90, not a technical export failure",
+  "productionAcceptance": false,
+  "visualVerdict": {
+    "score": 87,
+    "verdict": "revise",
+    "category_match": true,
+    "differences": [
+      "The former checkerboard wedges and large waist/shoulder holes are no longer visible in inspected poses.",
+      "At raised forearm poses the sleeve bends still have angular contour changes and dark joint patches rather than a continuous cloth fold.",
+      "Closed eyes retain a strong straight upper line plus a second curved line over a comparatively flat ochre patch; the painted closure looks more graphic than the textured face.",
+      "correct, try_again and lesson_complete rely on closely related small lateral forearm rotations, nods and tail swings; lesson_complete.01 does not clearly read as an ovation at the presented size."
+    ],
+    "suggestions": [
+      "Improve sleeve overlap silhouettes and paint fold continuity at peak elbow angles.",
+      "Integrate eyelid texture and line hierarchy; review transition frames where the closed-eye image fades over the open eye.",
+      "Give lesson completion one clearer distinctive beat, such as a readable paw contact or a deliberate wider celebratory gesture, while keeping the lazy character.",
+      "Compare clips without their labels at 120–240 px height to verify that their emotional purpose remains legible."
+    ],
+    "reasoning": "v0.3 removes the major compositing defects and delivers a usable technical animation set. Remaining limitations concern joint finish, eyelid integration and the visual distinction of the performances."
+  },
+  "components": {
+    "artwork": {
+      "status": "PASS",
+      "score": 91,
+      "findings": [
+        "Viewed fullbody-v03 and all 14 static equivalents on the contact sheet.",
+        "Identity, green irises, clothing, relaxed posture and tail are retained.",
+        "No old checkerboard wedges, broad white leg strips or open pelvis gaps were visible in this inspection."
+      ],
+      "limits": [
+        "This is acceptance of the general artwork, not every animated contour."
+      ]
+    },
+    "jointFinish": {
+      "status": "FAIL",
+      "score": 88,
+      "findings": [
+        "No gross disconnection or exposed transparent joint hole was observed in sampled poses.",
+        "Raised elbows remain visibly cutout-like with angular contour transitions; dark infill lacks the continuous textured sleeve fold."
+      ],
+      "severity": "Polish defect, substantially smaller than v0.2 defects"
+    },
+    "eyelids": {
+      "status": "FAIL",
+      "score": 86,
+      "findings": [
+        "Closed-eye browser frame and static/blink-inspect.png viewed directly.",
+        "Closure reads as calm; glasses, eyebrows and face identity remain intact.",
+        "Strong parallel eyelid lines and flatter ochre fill are visibly less integrated than surrounding fur.",
+        "Source uses opacity blending of the closed head; no geometric progressive lid closure is present."
+      ],
+      "limits": [
+        "No claim of a severe flicker; all transition frames were not visually inspected individually."
+      ]
+    },
+    "plasticityAndExpression": {
+      "status": "FAIL",
+      "score": 82,
+      "findings": [
+        "Real playback changes separate head, forearms, hands and tail while feet remain planted.",
+        "Preparation, staggered timing and neutral return improve the original sample.",
+        "The three inspected event families still have similar small outward arm gestures.",
+        "lesson_complete.01 has repeated forearm beats but the paws remain apart and low; the promised ovation is weakly legible."
+      ],
+      "limits": [
+        "Only correct.01, try_again.02 and lesson_complete.01 were played in browser; all remaining static poses were viewed."
+      ]
+    },
+    "supportiveTone": {
+      "status": "PASS",
+      "findings": [
+        "Viewed try_again.02 as a restrained open-arm reassurance.",
+        "No aggressive pointing, shaming face, disgust or hostile action observed."
+      ]
+    },
+    "coverage14": {
+      "status": "PASS",
+      "exported": 14,
+      "expected": 14,
+      "frames": 667,
+      "findings": [
+        "Manifest includes 3 correct, 3 try_again, 3 lesson_complete, 3 idle, 1 welcome and 1 encourage.",
+        "All 14 have exported atlas and static fallback metadata; no remaining unexported variant found."
+      ]
+    },
+    "technicalExports": {
+      "status": "PASS",
+      "findings": [
+        "Bundled Node source/verify.mjs completed with exit code 0.",
+        "Independently ran read-only Python raster audit, without running the file-writing verify-frames.py.",
+        "All 667 frame alpha bounds remain inside canvas margin; every clip has pixel-identical start/end and actual changing intermediate pixels.",
+        "SHA-256, sizes, dimensions, RGBA format, atlas limits and required family counts passed."
+      ]
+    },
+    "browserPlayback": {
+      "status": "PASS",
+      "url": "http://127.0.0.1:8793/preview/index.html",
+      "browser": "Chrome through CUA; fresh v0.3 tab because previous in-app browser was unavailable",
+      "findings": [
+        "Played correct.01, try_again.02 and lesson_complete.01 with slow inspection enabled.",
+        "Observed advancing frames and independently scrubbed peak poses.",
+        "Inspected these clips across light and dark stage backgrounds.",
+        "correct.01 closed-eye frame 13, try_again.02 peak frame 20 and lesson_complete.01 peak frame 24 inspected."
+      ],
+      "limits": [
+        "No frame-rate benchmark or continuous video recording."
+      ]
+    },
+    "reducedMotion": {
+      "status": "PASS",
+      "findings": [
+        "Enabled reduced motion during lesson_complete.01 playback; static fallback displayed.",
+        "New play event with reduced motion enabled remained static.",
+        "Read-only DOM confirmed sprite hidden/display none and fallback visible/display block."
+      ],
+      "limits": [
+        "System-level prefers-reduced-motion change was not exercised."
+      ]
+    },
+    "completionAndIdle": {
+      "status": "PASS",
+      "findings": [
+        "Automated player checks confirm final neutral frame retention, no loop, and 18-second minimum idle cadence.",
+        "Independent raster audit confirms each final frame equals its initial frame."
+      ],
+      "limits": [
+        "Idle cadence was tested in harness, not by waiting through repeated browser idle events."
+      ]
+    },
+    "iPhoneExpo": {
+      "status": "BLOCKED",
+      "findings": [
+        "No native iPhone or Expo playback/performance test; browser results cannot establish native acceptance."
+      ]
+    }
+  },
+  "nextActions": [
+    "Polish elbow contours and painted closed eyelids.",
+    "Differentiate at least the lesson_complete performance from correct and try_again at small display sizes.",
+    "Repeat one bounded visual check after these artistic changes.",
+    "Validate the selected export adapter and playback on an actual iPhone/Expo build before release."
+  ],
+  "referenceEvidence": [
+    "docs/design/mascots/characters/pan-rudek/evidence/v03-contact-sheet.png",
+    "docs/design/mascots/characters/pan-rudek/evidence/v03-frame-verification.json"
+  ],
+  "sha256": {
+    "assets/mascots/characters/pan-rudek/manifest.json": "3d481cd9ef4f89568c771c364ec489618cdf65bda4abe53703d932291185ffa7",
+    "assets/mascots/characters/pan-rudek/fullbody-v03.png": "a04aacf142780fa5726aac508180adca3eab5806601ee843945c9d5d6acb9fad",
+    "assets/mascots/characters/pan-rudek/source/build.mjs": "2f7534ed0b1f976c88837918118d41ad32f5afeeb52d0e3428056f5319c3ef47",
+    "assets/mascots/characters/pan-rudek/source/additional-variants.mjs": "0a17e5b84dfa25515a6d6f0c4747cb976a80a950de6c55a1a3cd1147c8872ba8",
+    "assets/mascots/characters/pan-rudek/source/verify.mjs": "e0dbbdd39bc68fb77711fbf6f327cdcf3e39b82eca5a70664c12d3edd1a70a92",
+    "assets/mascots/characters/pan-rudek/source/verify-frames.py": "43fadd9c9e46500cd565274b52440f6ac18b8a86acceca8bf841545dcba1dd97",
+    "assets/mascots/characters/pan-rudek/preview/player.mjs": "26311d7dce9d669b0f1a3a8542c069e0686730bded9e4fe95619c505480318c2",
+    "assets/mascots/characters/pan-rudek/preview/index.html": "48033569a6de16f0ccaa6d85a492580a4c69e8d307ef933831c70409d7643dd4",
+    "assets/mascots/characters/pan-rudek/static/blink-inspect.png": "07569c805e1ed695ed0ea04101ced7172bb0541d37b8b02142209675f0c78448"
+  },
+  "scopeCompliance": {
+    "cloudCalls": false,
+    "imagegenCalls": false,
+    "childAgents": false,
+    "artworkEdits": false,
+    "previousReportModified": false,
+    "writtenFiles": [
+      "docs/design/mascots/characters/pan-rudek/evidence/independent-evaluation-v03.json"
+    ]
+  }
+}
