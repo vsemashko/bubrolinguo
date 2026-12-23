@@ -2,9 +2,9 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../../.." && pwd)"
 cd "$ROOT"
-export ASDF_NODEJS_VERSION=24.9.0
+export ASDF_NODEJS_VERSION=24.24.0
 export EXPO_NO_TELEMETRY=1
-[[ "$(node --version)" == v24.9.0 ]] || { echo 'Install/select Node 24.9.0; existing prototype runtimes are not changed.' >&2; exit 1; }
+[[ "$(node --version)" == v24.24.0 ]] || { echo 'Install/select Node 24.24.0; existing prototype runtimes are not changed.' >&2; exit 1; }
 command -v docker >/dev/null && docker info >/dev/null 2>&1 || { echo 'Start Docker before bootstrap.' >&2; exit 1; }
 npm ci --ignore-scripts --no-audit --no-fund
 npm rebuild supabase

@@ -4,7 +4,7 @@ import concurrent.futures, datetime, hashlib, html, json, os, pathlib, re, subpr
 ROOT=pathlib.Path(__file__).resolve().parents[2]
 assert 'project_id = "bubrolinguo-learner-7550"' in (ROOT/'supabase/config.toml').read_text()
 assert not (ROOT/'supabase/.temp/project-ref').exists(), 'Remote-linked project forbidden'
-status=json.loads(subprocess.check_output([str(ROOT/'node_modules/.bin/supabase'),'status','-o','json'],cwd=ROOT,env={**os.environ,'ASDF_NODEJS_VERSION':'24.9.0'},stderr=subprocess.DEVNULL))
+status=json.loads(subprocess.check_output([str(ROOT/'node_modules/.bin/supabase'),'status','-o','json'],cwd=ROOT,env={**os.environ,'ASDF_NODEJS_VERSION':'24.24.0'},stderr=subprocess.DEVNULL))
 assert status['API_URL']=='http://127.0.0.1:55431'
 KEY=status['ANON_KEY']; API=status['API_URL']; MAIL='http://127.0.0.1:55434'
 checks=[]

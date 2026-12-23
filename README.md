@@ -2,7 +2,7 @@
 
 ## Run the learner and design preview
 
-Use Node 24.9.0, npm 11, Docker and Python 3 from the repository root.
+Use Node 24.24.0, npm 11, Docker and Python 3 from the repository root.
 Run the learner first. Its bootstrap installs the shared lockfile and starts the
 local Supabase project. It preserves existing learner data.
 

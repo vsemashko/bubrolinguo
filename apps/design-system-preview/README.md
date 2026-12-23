@@ -4,7 +4,7 @@ Local Expo/React Native presentation gallery. Warm continuous course path, Words
 
 ## Run the preview
 
-Use Node 24.9.0, npm 11 and Python 3 at the repository root. Install the shared
+Use Node 24.24.0, npm 11 and Python 3 at the repository root. Install the shared
 dependencies once with `npm ci --ignore-scripts` or the learner bootstrap.
 
 ```sh

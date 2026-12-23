@@ -2,7 +2,7 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 cd "$ROOT"
-export ASDF_NODEJS_VERSION=24.9.0
+export ASDF_NODEJS_VERSION=24.24.0
 CLI="$ROOT/node_modules/.bin/supabase"
 [[ -f supabase/config.toml ]] || { echo 'Missing local config' >&2; exit 1; }
 [[ "$(sed -n 's/^project_id = "\(.*\)"$/\1/p' supabase/config.toml)" == 'bubrolinguo-learner-7550' ]] || { echo 'Refusing non-disposable project' >&2; exit 1; }

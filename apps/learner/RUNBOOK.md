@@ -4,7 +4,7 @@ This is an isolated Expo/Supabase engineering skeleton, not the finished MVP. Th
 
 ## Start the web candidate
 
-Prerequisites: Node **24.9.0**, npm lockfile, Docker engine (tested29.3.1), Python3. Use `ASDF_NODEJS_VERSION=24.9.0` when invoking commands here. The bootstrap selects it for asdf automatically.
+Prerequisites: Node **24.24.0**, npm lockfile, Docker engine (tested29.3.1), Python3. Use `ASDF_NODEJS_VERSION=24.24.0` when invoking commands here. The bootstrap selects it for asdf automatically.
 
 ```sh
 bash apps/learner/scripts/bootstrap.sh
@@ -15,7 +15,7 @@ This installs from the lockfile, initializes only the pinned Supabase CLI2.117.0
 If the stack and dependencies already exist:
 
 ```sh
-export ASDF_NODEJS_VERSION=24.9.0 EXPO_NO_TELEMETRY=1
+export ASDF_NODEJS_VERSION=24.24.0 EXPO_NO_TELEMETRY=1
 bash supabase/scripts/local.sh start
 node apps/learner/scripts/configure-local.mjs
 npm run learner:export
@@ -32,7 +32,7 @@ Create a local test account in the UI, open its confirmation email in [Mailpit](
 ## Verify and reset deliberately
 
 ```sh
-export ASDF_NODEJS_VERSION=24.9.0
+export ASDF_NODEJS_VERSION=24.24.0
 npm run learner:check
 npm run test --workspace @bubrolinguo/learner
 npm run lint --workspace @bubrolinguo/learner
@@ -54,7 +54,7 @@ The reset wrapper rejects linked/remote projects, an unexpected project ID, extr
 Selected compatible set: Expo 55.0.31, React 19.2.0 (19.2.5 in the combined workspace), React Native 0.83.10, Xcode26.2, CocoaPods1.17.0. iOS runtime26.3.1 was downloaded from Apple because26.2 was unavailable. Expo55 supports iOS15.1+, but this lane has not verified all supported OS/device versions. Actual user's phone model/OS remains required evidence.
 
 ```sh
-export ASDF_NODEJS_VERSION=24.9.0 EXPO_NO_TELEMETRY=1
+export ASDF_NODEJS_VERSION=24.24.0 EXPO_NO_TELEMETRY=1
 export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
 cd apps/learner
 npx expo prebuild --platform ios --no-install

@@ -4,7 +4,7 @@ A bounded real-provider backend for lesson and word-session persistence feasibil
 
 ## Setup and repeatable verification
 
-Requires Docker engine, Node 24.9.0, Python 3 and the repository's pinned Supabase CLI **2.117.0**. Run from the repository:
+Requires Docker engine, Node 24.24.0, Python 3 and the repository's pinned Supabase CLI **2.117.0**. Run from the repository:
 
 ```sh
 supabase/scripts/local.sh start
