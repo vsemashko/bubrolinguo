@@ -1,23 +1,50 @@
 import type { Label, Lesson, Task } from '../concert/schema.ts';
+import type { Words } from '../concert/words.ts';
 
 export type Unit = {
   id: string;
   title: Label;
   goal: Label;
-  /** Lesson, story, lesson, radio, review, unit test. The review is filled when it opens. */
+  /**
+   * Eight short lessons: new words and their practice, a story, the second pair of lessons, radio,
+   * a review and the unit test. The review is filled when it opens.
+   */
   lessons: Lesson[];
   /** Other sentences with the same difficulty, for reviews and repeated mistakes. */
   reserve: Task[];
   /** An optional task in the learner's own words. It never blocks the path. */
   extra?: Lesson;
 };
-export type Topic = { id: string; title: Label; units: Unit[] };
+export type Topic = {
+  id: string;
+  title: Label;
+  units: Unit[];
+  /** A translation for every Polish word that can be tapped. */
+  words: Words;
+};
 
 export const path = (topics: Topic[]) =>
   topics.flatMap((t) => t.units).flatMap((unit) => unit.lessons);
 
-export const nextLesson = (topics: Topic[], completed: string[]) =>
-  path(topics).find((l) => !completed.includes(l.id));
+/** Lessons the learner cannot do right now wait without holding up the path. */
+type Later = (l: Lesson) => boolean;
+const never: Later = () => false;
+
+export function nextLesson(topics: Topic[], completed: string[], later = never) {
+  const left = path(topics).filter((l) => !completed.includes(l.id));
+  return left.find((l) => !later(l)) ?? left[0];
+}
+
+/** Done, or everything before it is done or waits. */
+export function isOpen(topics: Topic[], completed: string[], l: Lesson, later = never) {
+  const lessons = path(topics);
+  const done = (x: Lesson) => completed.includes(x.id);
+  const before = lessons.slice(
+    0,
+    lessons.findIndex((x) => x.id === l.id)
+  );
+  return done(l) || before.every((x) => done(x) || later(x));
+}
 
 export const unitOf = (topics: Topic[], lessonId: string) =>
   topics.flatMap((t) => t.units).find((unit) => unit.lessons.some((l) => l.id === lessonId));

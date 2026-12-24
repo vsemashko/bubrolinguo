@@ -42,7 +42,7 @@ test('a question without lines is asked straight away', () => {
 
 test('every story of the course can be read to the end one line at a time', () => {
   for (const unit of topic01.units) {
-    const story = unit.lessons[1];
+    const story = unit.lessons.find((l) => l.kind === 'story')!;
     let read = 0;
     story.tasks.forEach((_, i) => {
       let shown = 1;

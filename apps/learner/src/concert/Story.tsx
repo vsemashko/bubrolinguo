@@ -23,6 +23,7 @@ export function Story({
   lang,
   clips,
   reduced,
+  quiet,
   onExit,
   advance,
 }: {
@@ -31,6 +32,8 @@ export function Story({
   lang: Lang;
   clips: Record<string, string>;
   reduced?: boolean;
+  /** The learner cannot listen now, so a line is read aloud only on a tap. */
+  quiet?: boolean;
   onExit: () => void;
   advance: (r: Verdict) => void;
 }) {
@@ -45,7 +48,12 @@ export function Story({
   const [why, setWhy] = useState(false);
   const scroll = useRef<ScrollView>(null);
   const voice = useVoice(ignore, clips);
-  const { frame, gloss, tooltip, open, hide } = useGloss(lesson, task, lang, sounds.word);
+  const { frame, gloss, tooltip, open, hide } = useGloss(
+    lesson,
+    solved ? { ...task, noGloss: undefined } : task,
+    lang,
+    sounds.word
+  );
   const { past, current, ready } = reveal(lesson.tasks, index, shown);
   const { setBusy } = sounds;
   React.useLayoutEffect(() => setBusy(voice.speaking), [setBusy, voice.speaking, voice.error]);
@@ -54,7 +62,7 @@ export function Story({
     setBusy(true);
     voice.speak([line]);
   }
-  const first = task.lines?.[0];
+  const first = quiet ? undefined : task.lines?.[0];
   const opening = useRef(speak);
   useEffect(() => {
     opening.current = speak;
@@ -72,7 +80,7 @@ export function Story({
   function step() {
     if (!ready) {
       setShown(shown + 1);
-      speak(task.lines![shown]);
+      if (!quiet) speak(task.lines![shown]);
       return;
     }
     if (!solved) return;
@@ -135,7 +143,9 @@ export function Story({
           ))}
           {ready ? (
             <>
-              <Text style={s.title}>{local(task.prompt, lang)}</Text>
+              <Text style={s.title}>
+                {typeof task.prompt === 'string' ? gloss(task.prompt) : local(task.prompt, lang)}
+              </Text>
               <Choices
                 task={task}
                 picks={solved && 'correct' in task ? task.correct : []}

@@ -8,12 +8,13 @@ import { Meter, Tap, gold, green, icons, ink, line, muted, s, type Glyph } from 
 import { path, type Topic, type Unit } from './course';
 
 /** The path winds, and the unit's host stands in the bend. */
-const bends = [0, 46, 70, 46, 0, -38];
+const bends = [0, 46, 70, 46, 0, -46, -60, -24];
 
 export function PathView({
   topics,
   profile,
   next,
+  canOpen,
   recall,
   onOpen,
   onConcert,
@@ -23,6 +24,7 @@ export function PathView({
   topics: Topic[];
   profile: Profile;
   next?: Lesson;
+  canOpen: (l: Lesson) => boolean;
   /** Ten expressions from memory, a week after a topic. */
   recall?: Lesson;
   onOpen: (l: Lesson) => void;
@@ -36,18 +38,20 @@ export function PathView({
   const lessons = path(topics);
   const done = lessons.filter((l) => completed.includes(l.id)).length;
 
-  function step(l: Lesson, i: number) {
+  function step(l: Lesson, i: number, all: Lesson[]) {
     const passed = completed.includes(l.id);
     const current = l.id === next?.id;
-    const locked = !passed && !current;
-    const icon: Glyph = passed ? 'checkmark' : i === 5 ? 'trophy' : icons[l.kind];
+    const locked = !canOpen(l);
+    const icon: Glyph = passed ? 'checkmark' : i === all.length - 1 ? 'trophy' : icons[l.kind];
     const action = current
       ? sessions[l.id]
         ? tr('Продолжить', 'Continue')
         : tr('Начать', 'Start')
       : passed
         ? tr('Повторить', 'Review')
-        : tr('Посмотреть', 'Preview');
+        : locked
+          ? tr('Посмотреть', 'Preview')
+          : tr('Пройти', 'Play');
     return (
       <Pressable
         key={l.id}

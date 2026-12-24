@@ -28,18 +28,21 @@ function lesson(id: string, kind: LessonKind, parts: Part[], once = false): Less
 }
 
 export function unit(id: string): Unit {
-  const plain = spread({ meaning: 4, tiles: 7, form: 2, context: 2 });
+  const first = spread({ meaning: 4, tiles: 4, form: 1, context: 1 });
+  const second = spread({ tiles: 5, form: 3, context: 2 });
   return {
     id,
     title: id,
     goal: 'Kiedy?',
     lessons: [
-      lesson(id + 'l1', 'mixed', plain),
+      lesson(id + 'l1', 'mixed', first),
+      lesson(id + 'l1b', 'mixed', second),
       lesson(id + 'l2', 'story', spread({ context: 5 }), true),
-      lesson(id + 'l3', 'mixed', plain),
+      lesson(id + 'l3', 'mixed', first),
+      lesson(id + 'l3b', 'mixed', second),
       lesson(id + 'l4', 'radio', spread({ context: 6 }), true),
       lesson(id + 'l5', 'review', []),
-      lesson(id + 'l6', 'mixed', spread({ tiles: 7, form: 3, context: 3, own: 2 })),
+      lesson(id + 'l6', 'mixed', spread({ tiles: 5, form: 1, context: 2, own: 2 })),
     ],
     reserve: spread({ tiles: 4, form: 2, own: 4 }).map((part, i) =>
       task(id + 'r.' + String(i + 1).padStart(2, '0'), part)
@@ -51,4 +54,5 @@ export const topic = (id: string): Topic => ({
   id,
   title: id,
   units: [1, 2, 3, 4, 5].map((n) => unit(id + 'u' + n)),
+  words: {},
 });

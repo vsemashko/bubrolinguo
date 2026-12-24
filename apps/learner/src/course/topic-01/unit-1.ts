@@ -134,6 +134,16 @@ const words = lesson(
         'Wcisnąć is literally “to squeeze in”, and it works the same way for a busy schedule.',
       ]
     ),
+  ]
+);
+
+const busy = lesson(
+  id + 'l1b',
+  'mixed',
+  'dzejson',
+  ['Втиснешь меня?', 'Can you fit me in?'],
+  ['Договорись с тем, у кого мало времени.', 'Arrange a time with someone who’s very busy.'],
+  [
     tiles(
       ['Рудек занят до двенадцати.', 'Rudek is busy until twelve.'],
       [
@@ -159,6 +169,57 @@ const words = lesson(
       ]
     ),
     scene(
+      'Do której pan Rudek ma czas?',
+      {
+        listen: 'Może być w piątek. Mam czas od trzeciej, ale tylko przez godzinę.',
+        actor: 'rudek',
+      },
+      ['Do trzeciej.', 'Do późnego wieczora.', 'Do czwartej.'],
+      2,
+      ['Когда начинается этот час?', 'When does that hour start?'],
+      ['С трёх на один час – значит, до четырёх.', 'An hour starting at three ends at four.']
+    ),
+    gap(
+      'Skończę ___ o ósmej, bo mam jeszcze zebranie.',
+      ['wcześnie', 'wcześniejszy', 'najwcześniej'],
+      2,
+      ['Обрати внимание на причину после bo.', 'Look at the reason after bo.'],
+      [
+        'Из-за собрания раньше восьми не закончить: najwcześniej o ósmej.',
+        'The meeting makes it impossible to finish before eight: najwcześniej o ósmej.',
+      ]
+    ),
+    tiles(
+      ['Тебе подходит пятница вечером?', 'Does Friday evening work for you?'],
+      'Pasuje ci piątek wieczorem?',
+      'cię piątku wieczoru',
+      ['Подходит кому? Ci или cię?', 'Works for whom? Ci or cię?'],
+      [
+        'Pasuje komu? – ci. Cię отвечает на вопрос «кого?»: widzę cię.',
+        'Pasuje takes ci, “to you”. Cię is a direct object: widzę cię.',
+      ]
+    ),
+    gap(
+      'Wcisnę pana między ___ a obiad.',
+      ['zebraniem', 'zebranie', 'zebraniu'],
+      1,
+      ['Obiad стоит в той же форме.', 'Obiad is in the same form.'],
+      [
+        'Wcisnąć między co a co? – zebranie a obiad, винительный падеж.',
+        'You squeeze him in between two things: zebranie a obiad, both accusative.',
+      ]
+    ),
+    tiles(
+      ['Сможешь прийти к семи?', 'Can you come for seven?'],
+      ['Dasz radę przyjść na siódmą?', 'Dasz radę na siódmą przyjść?', 'Dasz radę na siódmą?'],
+      'rady siódmej przyjdziesz',
+      ['Прийти к какому времени? Na + винительный.', 'By what time? Na plus the accusative.'],
+      [
+        'Przyjść na siódmą – прийти к семи. Без отрицания dać radę, а не rady.',
+        'Przyjść na siódmą: to come for seven. Without nie, it’s radę, not rady.',
+      ]
+    ),
+    scene(
       'Kiedy Bociana ma czas?',
       {
         listen:
@@ -173,41 +234,35 @@ const words = lesson(
         'She can fit you in at twelve on Friday. Here she means noon.',
       ]
     ),
+    sort(
+      [
+        'Dlaczego sobota ci nie pasuje?',
+        'Dlaczego nie pasuje ci sobota?',
+        'Dlaczego ci nie pasuje sobota?',
+        'Dlaczego ci sobota nie pasuje?',
+      ],
+      ['Начни с вопросительного слова.', 'Start with the question word.'],
+      [
+        'Безударное ci ставят после первого слова или рядом с глаголом. В начале фразы говорят tobie.',
+        'Unstressed ci follows the first word or stays close to the verb. At the start of a sentence, use tobie.',
+      ]
+    ),
     tiles(
-      ['Тебе подходит пятница вечером?', 'Does Friday evening work for you?'],
-      'Pasuje ci piątek wieczorem?',
-      'cię piątku wieczoru',
-      ['Подходит кому? Ci или cię?', 'Works for whom? Ci or cię?'],
+      ['Врач втиснет вас в понедельник.', 'The doctor will squeeze you in on Monday.'],
       [
-        'Pasuje komu? – ci. Cię отвечает на вопрос «кого?»: widzę cię.',
-        'Pasuje takes ci, “to you”. Cię is a direct object: widzę cię.',
+        'Lekarz wciśnie panią w poniedziałek.',
+        'Lekarz w poniedziałek wciśnie panią.',
+        'Lekarz panią wciśnie w poniedziałek.',
+        'Lekarz w poniedziałek panią wciśnie.',
+      ],
+      'pani wcisnąć poniedziałku',
+      ['«Вас» к женщине: винительный падеж.', '“You” to a woman, in the accusative.'],
+      [
+        'Wcisnąć kogo? – panią. К мужчине: wciśnie pana.',
+        'Wcisnąć takes the accusative: panią. To a man it would be pana.',
       ]
     ),
-    gap(
-      'Skończę ___ o ósmej, bo mam jeszcze zebranie.',
-      ['wcześnie', 'wcześniejszy', 'najwcześniej'],
-      2,
-      ['Обрати внимание на причину после bo.', 'Look at the reason after bo.'],
-      [
-        'Из-за собрания раньше восьми не закончить: najwcześniej o ósmej.',
-        'The meeting makes it impossible to finish before eight: najwcześniej o ósmej.',
-      ]
-    ),
-  ],
-  {
-    glossary: {
-      środę: bi('среду', 'Wednesday'),
-      'między drugą a trzecią': bi('между двумя и тремя', 'between two and three'),
-      dziś: bi('сегодня', 'today'),
-      przyjść: bi('прийти', 'to come'),
-      'w domu': bi('дома', 'at home'),
-      'pasuje ci': bi('тебе подходит', 'works for you'),
-      'między dwa spotkania': bi('между двумя встречами', 'between two meetings'),
-      'w tym tygodniu': bi('на этой неделе', 'this week'),
-      zajęta: bi('занята', 'busy'),
-      zebranie: bi('собрание', 'a meeting'),
-    },
-  }
+  ]
 );
 
 const story = lesson(
@@ -324,26 +379,6 @@ const story = lesson(
   ],
   {
     once: true,
-    glossary: {
-      'szukam terminu': bi('ищу время', 'I’m looking for a date'),
-      próbę: bi('репетицию', 'rehearsal'),
-      kończę: bi('заканчиваю', 'I finish'),
-      'na siłowni': bi('в спортзале', 'at the gym'),
-      mięśnie: bi('мышцы', 'muscles'),
-      'robię nogi': bi('качаю ноги', 'it’s leg day'),
-      głos: bi('голос', 'voice'),
-      odpocząć: bi('отдохнуть', 'to rest'),
-      'nie podłączymy': bi('не подключим', 'we won’t connect'),
-      przeszkadza: bi('мешает', 'disturbs'),
-      dokładnie: bi('ровно', 'exactly'),
-      'wizyta u dentysty': bi('приём у зубного', 'a dentist’s appointment'),
-      'w pociągu': bi('в поезде', 'on the train'),
-      cudownie: bi('чудесно', 'wonderful'),
-      chwileczkę: bi('минуточку', 'just a moment'),
-      przecież: bi('ведь', 'after all'),
-      'no właśnie': bi('вот именно', 'exactly'),
-      'po prostu': bi('просто', 'simply'),
-    },
   }
 );
 
@@ -480,6 +515,26 @@ const already = lesson(
         'Już nie pracuję: not any more. Jeszcze nie pracuję would mean “not yet”.',
       ]
     ),
+  ]
+);
+
+const yet = lesson(
+  id + 'l3b',
+  'grammar',
+  'teodor',
+  ['Ещё нет или уже нет?', 'Not yet or not any more?'],
+  ['Скажи, что продолжается, а что закончилось.', 'Say what’s still going on and what’s over.'],
+  [
+    tiles(
+      ['Сейчас только три часа!', 'It’s only three o’clock!'],
+      ['Jest dopiero trzecia!', 'Jest trzecia dopiero!'],
+      'trzeciej tylko jeszcze',
+      ['Рано: до встречи ещё далеко.', 'It’s early, there’s plenty of time left.'],
+      [
+        'Jest dopiero trzecia: кажется, что рано. Час стоит в именительном падеже.',
+        'Jest dopiero trzecia: it feels early. The hour stays in the nominative.',
+      ]
+    ),
     gap(
       'Spokojnie, mamy dużo czasu. Jest ___ druga!',
       ['już', 'jeszcze', 'dopiero'],
@@ -488,6 +543,16 @@ const already = lesson(
       [
         'Dopiero druga – всего два часа, ещё рано. Już druga – уже два, позже, чем ожидалось.',
         'Dopiero druga means “only two”, still early. Już druga means “two already”, later than expected.',
+      ]
+    ),
+    tiles(
+      ['Я ещё не знаю, когда закончу.', 'I don’t know yet when I’ll finish.'],
+      ['Jeszcze nie wiem, kiedy skończę.', 'Nie wiem jeszcze, kiedy skończę.'],
+      'już kończę wie',
+      ['Ответа пока нет, но он будет.', 'There’s no answer yet, but there will be.'],
+      [
+        'Jeszcze nie – ещё не: это пока не произошло. Już nie – больше не. Skończę – закончу, один раз.',
+        'Jeszcze nie means “not yet”. Już nie means “not any more”. Skończę is one finished action.',
       ]
     ),
     scene(
@@ -504,6 +569,45 @@ const already = lesson(
         'His work is still going on at five: jeszcze pracuję.',
       ]
     ),
+    tiles(
+      ['Фильм уже начался?', 'Has the film started yet?'],
+      [
+        'Czy film już się zaczął?',
+        'Czy film się już zaczął?',
+        'Czy już się zaczął film?',
+        'Film już się zaczął?',
+        'Film się już zaczął?',
+      ],
+      'zaczęła jeszcze zacznie',
+      ['Film – мужской род.', 'Film is masculine.'],
+      [
+        'Już się zaczął – уже начался. Если нет, ответ: jeszcze nie.',
+        'Już się zaczął: it has already started. If it hasn’t, the answer is jeszcze nie.',
+      ]
+    ),
+    gap(
+      'Obiad ___ nie jest gotowy. Będzie za dziesięć minut.',
+      ['jeszcze', 'dopiero', 'już'],
+      0,
+      ['Обед будет чуть позже.', 'Lunch will be ready a bit later.'],
+      [
+        'Jeszcze nie jest gotowy – ещё не готов. Już nie значило бы, что готов он был раньше.',
+        'Jeszcze nie jest gotowy: it isn’t ready yet. Już nie would mean it used to be ready.',
+      ]
+    ),
+    tiles(
+      ['Поезд только в десять, у нас есть время.', 'The train isn’t until ten, so we have time.'],
+      [
+        'Pociąg jest dopiero o dziesiątej, mamy czas.',
+        'Pociąg jest o dziesiątej dopiero, mamy czas.',
+      ],
+      'tylko dziesiąta czasu',
+      ['Поезд будет не раньше десяти.', 'The train won’t come before ten.'],
+      [
+        'Dopiero o dziesiątej – не раньше десяти. Tylko o dziesiątej значило бы, что других поездов нет.',
+        'Dopiero o dziesiątej: not until ten. Tylko o dziesiątej would mean there are no other trains.',
+      ]
+    ),
     sort(
       ['Wrócę dopiero w przyszłym tygodniu.', 'Wrócę w przyszłym tygodniu dopiero.'],
       ['Что подчёркивает dopiero?', 'What does dopiero stress?'],
@@ -513,13 +617,18 @@ const already = lesson(
       ]
     ),
     tiles(
-      ['Сейчас только три часа!', 'It’s only three o’clock!'],
-      ['Jest dopiero trzecia!', 'Jest trzecia dopiero!'],
-      'trzeciej tylko jeszcze',
-      ['Рано: до встречи ещё далеко.', 'It’s early, there’s plenty of time left.'],
+      ['Ты ещё работаешь или уже дома?', 'Are you still working or already at home?'],
       [
-        'Jest dopiero trzecia: кажется, что рано. Час стоит в именительном падеже.',
-        'Jest dopiero trzecia: it feels early. The hour stays in the nominative.',
+        'Jeszcze pracujesz czy już jesteś w domu?',
+        'Jeszcze pracujesz czy jesteś już w domu?',
+        'Pracujesz jeszcze czy już jesteś w domu?',
+        'Pracujesz jeszcze czy jesteś już w domu?',
+      ],
+      'albo dom pracuje',
+      ['Какое «или» ставят в вопросе с выбором?', 'Which “or” asks you to choose?'],
+      [
+        'В вопросе с выбором говорят czy: kawa czy herbata? Albo подходит для утверждения.',
+        'A question with a choice takes czy: kawa czy herbata? Albo belongs in statements.',
       ]
     ),
     scene(
@@ -537,22 +646,7 @@ const already = lesson(
         'On Monday his lecture ends at twelve. On Thursday he isn’t free until three.',
       ]
     ),
-  ],
-  {
-    glossary: {
-      wracam: bi('возвращаюсь', 'I come back'),
-      więc: bi('поэтому', 'so'),
-      zamknięty: bi('закрыт', 'closed'),
-      otwierają: bi('открывают', 'they open'),
-      'nie dzwoń': bi('не звони', 'don’t call'),
-      ćwiczę: bi('тренируюсь', 'I’m working out'),
-      odjechał: bi('отправился', 'left'),
-      'nie zdążysz': bi('не успеешь', 'you won’t make it'),
-      śpiewam: bi('пою', 'I sing'),
-      spokojnie: bi('спокойно', 'relax'),
-      wykład: bi('лекция', 'a lecture'),
-    },
-  }
+  ]
 );
 
 const radio = lesson(
@@ -686,21 +780,6 @@ const radio = lesson(
   ],
   {
     once: true,
-    glossary: {
-      gościem: bi('гостем', 'a guest'),
-      fryzjer: bi('парикмахер', 'a hairdresser'),
-      jedyny: bi('единственный', 'the only one'),
-      strzygę: bi('стригу', 'I’m cutting hair'),
-      'na budowie': bi('на стройке', 'at the building site'),
-      premierę: bi('премьеру', 'the opening night'),
-      remont: bi('ремонт', 'a renovation'),
-      'ile to trwa': bi('сколько это длится', 'how long does it take'),
-      'za długo': bi('слишком долго', 'too long'),
-      dawno: bi('давно', 'long since'),
-      basen: bi('бассейн', 'a swim'),
-      'dla siebie': bi('для себя', 'for yourself'),
-      lustro: bi('зеркало', 'the mirror'),
-    },
   }
 );
 
@@ -770,36 +849,6 @@ const warmup = lesson(
         'Winda nieczynna: the lift is out of order for repairs, so it’s the stairs.',
       ]
     ),
-    translate(
-      ['Я живу здесь уже три года.', 'I’ve been living here for three years.'],
-      [
-        'Mieszkam tu już trzy lata',
-        'Mieszkam tutaj już trzy lata',
-        'Już trzy lata tu mieszkam',
-        'Już trzy lata tutaj mieszkam',
-        'Mieszkam tu od trzech lat',
-        'Mieszkam tutaj od trzech lat',
-        'Mieszkam tu już od trzech lat',
-        'Mieszkam tutaj już od trzech lat',
-        'Od trzech lat tu mieszkam',
-        'Od trzech lat mieszkam tutaj',
-      ],
-      ['Действие продолжается, время настоящее.', 'It’s still true, so use the present tense.'],
-      [
-        'Mieszkam już trzy lata или mieszkam od trzech lat. Верно и то и другое.',
-        'Mieszkam już trzy lata and mieszkam od trzech lat are both right.',
-      ]
-    ),
-    tiles(
-      ['Этот суп вкуснее вчерашнего.', 'This soup is tastier than yesterday’s.'],
-      'Ta zupa jest smaczniejsza niż wczorajsza.',
-      'smaczne wczoraj bardziej',
-      ['С каким словом согласуется прилагательное?', 'Which noun decides the adjective ending?'],
-      [
-        'Smaczniejsza уже значит «вкуснее». Не сочетай её с bardziej.',
-        'Smaczniejsza already means “tastier”. Don’t combine it with bardziej.',
-      ]
-    ),
     gap(
       'Marta ma gorączkę, ___ dziś nie przyjdzie.',
       ['chociaż', 'ponieważ', 'więc'],
@@ -808,16 +857,6 @@ const warmup = lesson(
       [
         'Więc вводит следствие: у неё температура, поэтому она не придёт.',
         'Więc introduces the result: she has a fever, so she isn’t coming.',
-      ]
-    ),
-    tiles(
-      ['Попроси его, чтобы он перезвонил.', 'Ask him to call back.'],
-      'Poproś go, żeby oddzwonił.',
-      'oddzwoni jemu że',
-      ['Это просьба о том, чего ещё не произошло.', 'The requested action hasn’t happened yet.'],
-      [
-        'Poprosić, żeby + форма прошедшего времени: żeby oddzwonił.',
-        'Poprosić, żeby takes a past-tense form: żeby oddzwonił.',
       ]
     ),
     write(
@@ -833,22 +872,6 @@ const warmup = lesson(
         'Any activities are fine. Past-tense forms depend on who is speaking.',
       ]
     ),
-    scene(
-      'Czego chce sprzedawca?',
-      {
-        lines: [
-          ['karolina', 'Dzień dobry. Kupiłam wczoraj ten telefon i już się nie włącza.'],
-          ['dzejson', 'A ma pani paragon?'],
-        ],
-      },
-      ['Pieniędzy za naprawę.', 'Dowodu zakupu.', 'Starego telefonu.'],
-      1,
-      ['Что дают в магазине после оплаты?', 'What do you get when you pay in a shop?'],
-      [
-        'Paragon – чек, подтверждение покупки.',
-        'A paragon is a receipt, which serves as proof of purchase.',
-      ]
-    ),
     tiles(
       ['Мне нужны две новые подушки.', 'I need two new pillows.'],
       'Potrzebuję dwóch nowych poduszek.',
@@ -857,19 +880,6 @@ const warmup = lesson(
       [
         'Potrzebować kogo? czego? – dwóch nowych poduszek.',
         'Potrzebować takes the genitive, and all three words follow it.',
-      ]
-    ),
-    write(
-      [
-        'Почему ты учишь польский? Ответь одной-двумя фразами.',
-        'Why are you learning Polish? Answer in a sentence or two.',
-      ],
-      'Mieszkam w Polsce i chcę swobodnie rozmawiać z ludźmi.',
-      'Give any reason for learning Polish in one or two sentences.',
-      ['Начни с bo или żeby.', 'You can start with bo or żeby.'],
-      [
-        'Причину вводит bo, цель – żeby: uczę się, żeby zdać egzamin.',
-        'Bo gives a reason, żeby gives a purpose: uczę się, żeby zdać egzamin.',
       ]
     ),
     scene(
@@ -899,19 +909,7 @@ const warmup = lesson(
         'Gdybyśmy mieli…, pojechalibyśmy…: -śmy appears in both parts.',
       ]
     ),
-  ],
-  {
-    glossary: {
-      'uprzejmie informujemy': bi('вежливо сообщаем', 'we would like to inform you'),
-      winda: bi('лифт', 'the lift'),
-      'z powodu naprawy': bi('из-за ремонта', 'due to repairs'),
-      utrudnienia: bi('неудобства', 'the inconvenience'),
-      gorączkę: bi('температуру', 'a fever'),
-      'się nie włącza': bi('не включается', 'won’t switch on'),
-      mgłę: bi('туман', 'fog'),
-      odwołali: bi('отменили', 'they cancelled'),
-    },
-  }
+  ]
 );
 
 const final = lesson(
@@ -975,16 +973,6 @@ const final = lesson(
         'By eight in the evening she’s asleep, so she means the morning.',
       ]
     ),
-    tiles(
-      ['Сможешь прийти к семи?', 'Can you come for seven?'],
-      ['Dasz radę przyjść na siódmą?', 'Dasz radę na siódmą przyjść?', 'Dasz radę na siódmą?'],
-      'rady siódmej przyjdziesz',
-      ['Прийти к какому времени? Na + винительный.', 'By what time? Na plus the accusative.'],
-      [
-        'Przyjść na siódmą – прийти к семи. Без отрицания dać radę, а не rady.',
-        'Przyjść na siódmą: to come for seven. Without nie, it’s radę, not rady.',
-      ]
-    ),
     translate(
       ['В пять я ещё работаю.', 'I’m still working at five.'],
       [
@@ -1022,16 +1010,6 @@ const final = lesson(
         'Spotkamy się means “we’ll meet”. Spotykamy się is for regular or already arranged meetings: jutro spotykamy się o dziewiątej.',
       ]
     ),
-    gap(
-      'Wcisnę pana między ___ a obiad.',
-      ['zebraniem', 'zebranie', 'zebraniu'],
-      1,
-      ['Obiad стоит в той же форме.', 'Obiad is in the same form.'],
-      [
-        'Wcisnąć między co a co? – zebranie a obiad, винительный падеж.',
-        'You squeeze him in between two things: zebranie a obiad, both accusative.',
-      ]
-    ),
     scene(
       'Kiedy w środę Teodor ma okienko?',
       {
@@ -1048,45 +1026,6 @@ const final = lesson(
         'До пяти он занят, в семь кино. Свободно время между ними.',
         'He’s busy until five and has a film at seven. The time in between is free.',
       ]
-    ),
-    tiles(
-      ['Врач втиснет вас в понедельник.', 'The doctor will squeeze you in on Monday.'],
-      [
-        'Lekarz wciśnie panią w poniedziałek.',
-        'Lekarz w poniedziałek wciśnie panią.',
-        'Lekarz panią wciśnie w poniedziałek.',
-        'Lekarz w poniedziałek panią wciśnie.',
-      ],
-      'pani wcisnąć poniedziałku',
-      ['«Вас» к женщине: винительный падеж.', '“You” to a woman, in the accusative.'],
-      [
-        'Wcisnąć kogo? – panią. К мужчине: wciśnie pana.',
-        'Wcisnąć takes the accusative: panią. To a man it would be pana.',
-      ]
-    ),
-    sort(
-      [
-        'Dlaczego sobota ci nie pasuje?',
-        'Dlaczego nie pasuje ci sobota?',
-        'Dlaczego ci nie pasuje sobota?',
-        'Dlaczego ci sobota nie pasuje?',
-      ],
-      ['Начни с вопросительного слова.', 'Start with the question word.'],
-      [
-        'Безударное ci ставят после первого слова или рядом с глаголом. В начале фразы говорят tobie.',
-        'Unstressed ci follows the first word or stays close to the verb. At the start of a sentence, use tobie.',
-      ]
-    ),
-    scene(
-      'Do której pan Rudek ma czas?',
-      {
-        listen: 'Może być w piątek. Mam czas od trzeciej, ale tylko przez godzinę.',
-        actor: 'rudek',
-      },
-      ['Do trzeciej.', 'Do późnego wieczora.', 'Do czwartej.'],
-      2,
-      ['Когда начинается этот час?', 'When does that hour start?'],
-      ['С трёх на один час – значит, до четырёх.', 'An hour starting at three ends at four.']
     ),
     write(
       [
@@ -1115,19 +1054,7 @@ const final = lesson(
         'Już nie śpiewa: not any more. Jeszcze nie śpiewa would be “not yet”.',
       ]
     ),
-  ],
-  {
-    glossary: {
-      zajęta: bi('занята', 'busy'),
-      'od razu': bi('сразу', 'right away'),
-      'spotkajmy się': bi('давай встретимся', 'let’s meet'),
-      wieczorem: bi('вечером', 'in the evening'),
-      'do piątej': bi('до пяти', 'until five'),
-      'bilet do kina': bi('билет в кино', 'a cinema ticket'),
-      'może być': bi('можно', 'that’s fine'),
-      'przez godzinę': bi('в течение часа', 'for an hour'),
-    },
-  }
+  ]
 );
 
 export const unit1: Unit = {
@@ -1137,7 +1064,7 @@ export const unit1: Unit = {
     'Предложи время и объясни, почему другое не подходит.',
     'Suggest a time and explain why another one doesn’t work.'
   ),
-  lessons: [words, story, already, radio, warmup, final],
+  lessons: [words, busy, story, already, yet, radio, warmup, final],
   reserve: group(id + 'r', [
     tiles(
       ['Мне подходит любой день, кроме среды.', 'Any day but Wednesday works for me.'],
@@ -1269,13 +1196,83 @@ export const unit1: Unit = {
         'Między pierwszą a drugą: both hours are in the instrumental.',
       ]
     ),
+    // What the learner may already know, for the reviews of the next units.
+    translate(
+      ['Я живу здесь уже три года.', 'I’ve been living here for three years.'],
+      [
+        'Mieszkam tu już trzy lata',
+        'Mieszkam tutaj już trzy lata',
+        'Już trzy lata tu mieszkam',
+        'Już trzy lata tutaj mieszkam',
+        'Mieszkam tu od trzech lat',
+        'Mieszkam tutaj od trzech lat',
+        'Mieszkam tu już od trzech lat',
+        'Mieszkam tutaj już od trzech lat',
+        'Od trzech lat tu mieszkam',
+        'Od trzech lat mieszkam tutaj',
+      ],
+      ['Действие продолжается, время настоящее.', 'It’s still true, so use the present tense.'],
+      [
+        'Mieszkam już trzy lata или mieszkam od trzech lat. Верно и то и другое.',
+        'Mieszkam już trzy lata and mieszkam od trzech lat are both right.',
+      ]
+    ),
+    tiles(
+      ['Этот суп вкуснее вчерашнего.', 'This soup is tastier than yesterday’s.'],
+      'Ta zupa jest smaczniejsza niż wczorajsza.',
+      'smaczne wczoraj bardziej',
+      ['С каким словом согласуется прилагательное?', 'Which noun decides the adjective ending?'],
+      [
+        'Smaczniejsza уже значит «вкуснее». Не сочетай её с bardziej.',
+        'Smaczniejsza already means “tastier”. Don’t combine it with bardziej.',
+      ]
+    ),
+    tiles(
+      ['Попроси его, чтобы он перезвонил.', 'Ask him to call back.'],
+      'Poproś go, żeby oddzwonił.',
+      'oddzwoni jemu że',
+      ['Это просьба о том, чего ещё не произошло.', 'The requested action hasn’t happened yet.'],
+      [
+        'Poprosić, żeby + форма прошедшего времени: żeby oddzwonił.',
+        'Poprosić, żeby takes a past-tense form: żeby oddzwonił.',
+      ]
+    ),
+    scene(
+      'Czego chce sprzedawca?',
+      {
+        lines: [
+          ['karolina', 'Dzień dobry. Kupiłam wczoraj ten telefon i już się nie włącza.'],
+          ['dzejson', 'A ma pani paragon?'],
+        ],
+      },
+      ['Pieniędzy za naprawę.', 'Dowodu zakupu.', 'Starego telefonu.'],
+      1,
+      ['Что дают в магазине после оплаты?', 'What do you get when you pay in a shop?'],
+      [
+        'Paragon – чек, подтверждение покупки.',
+        'A paragon is a receipt, which serves as proof of purchase.',
+      ]
+    ),
+    write(
+      [
+        'Почему ты учишь польский? Ответь одной-двумя фразами.',
+        'Why are you learning Polish? Answer in a sentence or two.',
+      ],
+      'Mieszkam w Polsce i chcę swobodnie rozmawiać z ludźmi.',
+      'Give any reason for learning Polish in one or two sentences.',
+      ['Начни с bo или żeby.', 'You can start with bo or żeby.'],
+      [
+        'Причину вводит bo, цель – żeby: uczę się, żeby zdać egzamin.',
+        'Bo gives a reason, żeby gives a purpose: uczę się, żeby zdać egzamin.',
+      ]
+    ),
   ]),
   extra: lesson(
     id + 'x',
     'words',
     'szarlotka',
     ['Карточки', 'Word cards'],
-    ['Вспомни двенадцать выражений раздела.', 'Recall twelve expressions from the unit.'],
+    ['Вспомни десять выражений раздела.', 'Recall ten expressions from the unit.'],
     [
       card(
         ['Мне подходит', 'Works for me'],
@@ -1339,18 +1336,6 @@ export const unit1: Unit = {
         ['dasz radę', 'czy dasz radę'],
         ['Без отрицания: radę.', 'Without nie it’s radę.'],
         ['Dasz radę przyjść na siódmą?', 'Dasz radę przyjść na siódmą?']
-      ),
-      card(
-        ['После обеда, днём', 'In the afternoon'],
-        ['po południu'],
-        ['Po + południe.', 'Po + południe.'],
-        ['Spotkajmy się po południu.', 'Spotkajmy się po południu.']
-      ),
-      card(
-        ['Между двумя и тремя', 'Between two and three'],
-        ['między drugą a trzecią', 'między drugą i trzecią', 'między czternastą a piętnastą'],
-        ['Między … a …', 'Między … a …'],
-        ['Mam okienko między drugą a trzecią.', 'Mam okienko między drugą a trzecią.']
       ),
     ]
   ),

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { nextLesson, path, unitOf } from '../src/course/course.ts';
+import { isOpen, nextLesson, path, unitOf } from '../src/course/course.ts';
 import { advance, initial, start, type Profile } from '../src/concert/engine.ts';
 import type { Lesson } from '../src/concert/schema.ts';
 import { topic } from './course-fixtures.ts';
@@ -20,9 +20,9 @@ function wrong(lesson: Lesson, profile: Profile, preview = false) {
 }
 
 test('lessons follow one another across units and topics', () => {
-  assert.equal(lessons.length, 60);
+  assert.equal(lessons.length, 80);
   assert.equal(nextLesson([t01], [])?.id, 't01u1l1');
-  assert.equal(nextLesson([t01], ['t01u1l1', 't01u1l3'])?.id, 't01u1l2');
+  assert.equal(nextLesson([t01], ['t01u1l1', 't01u1l3'])?.id, 't01u1l1b');
   assert.equal(
     nextLesson(
       [t01, t02],
@@ -37,6 +37,26 @@ test('lessons follow one another across units and topics', () => {
     ),
     undefined
   );
+});
+
+test('a lesson that has to wait does not hold up the path', () => {
+  const radio = lessons.findIndex((l) => l.kind === 'radio');
+  const before = lessons.slice(0, radio).map((l) => l.id);
+  const later = (l: Lesson) => l.kind === 'radio';
+  const open = (i: number, completed: string[], wait?: typeof later) =>
+    isOpen([t01, t02], completed, lessons[i], wait);
+  assert.equal(nextLesson([t01, t02], before, later)?.id, lessons[radio + 1].id);
+  assert(open(radio, before, later), 'it can still be chosen');
+  assert(open(radio + 1, before, later));
+  assert(!open(radio + 2, before, later));
+  // The pause is over: radio is next again, and what was done meanwhile stays open.
+  const after = [...before, lessons[radio + 1].id];
+  assert.equal(nextLesson([t01, t02], after)?.id, lessons[radio].id);
+  assert(open(radio + 1, after));
+  assert(!open(radio + 2, after));
+  // With nothing else left it is offered anyway.
+  const all = path([t01]).flatMap((l) => (l.kind === 'radio' ? [] : l.id));
+  assert.equal(nextLesson([t01], all, later)?.kind, 'radio');
 });
 
 test('a unit is found by any of its lessons', () => {
@@ -59,7 +79,7 @@ test('finishing a course lesson completes it, a lesson outside the course does n
 });
 
 test('a mistake returns at the end of a lesson, but a story or radio only remembers it', () => {
-  const [plain, story] = lessons;
+  const [plain, , story] = lessons;
   const again = wrong(plain, initial('ru'));
   assert.equal(again.session.queue.at(-1), plain.tasks[0].id);
   const once = wrong(story, initial('ru'));
@@ -69,7 +89,7 @@ test('a mistake returns at the end of a lesson, but a story or radio only rememb
 
 test('looking ahead changes neither progress nor mistakes', () => {
   const before = initial('ru');
-  for (const lesson of lessons.slice(6, 8)) {
+  for (const lesson of lessons.slice(8, 10)) {
     const after = wrong(lesson, before, true);
     assert.deepEqual(after.profile.completed, before.completed);
     assert.deepEqual(after.profile.mistakes, before.mistakes);

@@ -9,8 +9,14 @@ the same player, checks and server as Cichy koncert and keeps its own progress
 on the device. The [course plan](../../docs/superpowers/specs/2026-12-24-course-plan-design.md)
 explains the levels and lesson types.
 
-- Lessons are data in [src/course](src/course/). `npm test` checks every unit:
+- Lessons are data in [src/course](src/course/). A unit has eight short ones, ten
+  exercises in each apart from the story and radio. `npm test` checks every unit:
   counts, the mix of exercises, buildable tiles, both languages and both genders.
+- Every Polish word in a question, text or line opens its translation. They are in
+  [words.ts](src/course/topic-01/words.ts), and `npm test` names the missing ones.
+- **Can't listen now** and **Can't speak now** put such exercises off for 15
+  minutes. Opening a lesson that has nothing else ends the pause. Radio does not
+  hold up the path meanwhile.
 - The review in a unit is put together when it opens: mistakes first, then new
   sentences, then whatever was met longest ago.
 - A week after a topic the path offers ten expressions from memory.

@@ -30,6 +30,7 @@ import {
   type Session,
   type Verdict,
 } from './engine';
+import { hasClips, isHeard, needs, type Skill } from './pause';
 import type { useSounds } from './useSounds';
 import { focus, hasKeys, useKeys } from './keys';
 import { Choices } from './Choices';
@@ -75,6 +76,9 @@ type Props = {
   advance: (r: Verdict, input?: Input) => void;
   /** Wordings already accepted for this task. */
   accepted?: string[];
+  /** The learner cannot listen now, so nothing starts by itself. */
+  quiet?: boolean;
+  cannot: (skill: Skill) => void;
   expire: () => void;
 };
 export function Player({
@@ -84,9 +88,11 @@ export function Player({
   clips,
   reduced,
   accepted,
+  quiet,
   onExit,
   update,
   advance,
+  cannot,
   expire,
 }: Props) {
   const { lesson, input, result, log, deadline, preview } = session;
@@ -117,7 +123,9 @@ export function Player({
     sounds.setBusy(true);
     voice.speak(lines, slow);
   }
-  const { frame, gloss, tooltip, open, hide } = useGloss(lesson, t, lang, sounds.word);
+  // The expression in question can be translated once the answer is in.
+  const asked = result ? { ...t, noGloss: undefined } : t;
+  const { frame, gloss, tooltip, open, hide } = useGloss(lesson, asked, lang, sounds.word);
   const [remaining, setRemaining] = useState(() =>
     deadline ? Math.max(0, Math.ceil((deadline - Date.now()) / 1000)) : 0
   );
@@ -140,23 +148,14 @@ export function Player({
   const speaker = actors[actor];
   const radioSpeaker = actors[voice.activeActor ?? actor];
   const tutor = t.actor ?? lesson.actor;
-  const isAudio =
-    lesson.kind === 'radio' ||
-    lesson.kind === 'listen' ||
-    t.id === '05.01' ||
-    t.id === '05.02' ||
-    t.id === '05.03' ||
-    t.id === '02.10' ||
-    t.id === '02.11';
+  const isAudio = isHeard(t, lesson.kind);
   const sound: Line[] | undefined = t.listen ? [[actor, t.listen]] : isAudio ? t.lines : undefined;
   const opening = useRef(() => {
-    if (sound && !result) speak(sound);
+    if (sound && !result && !quiet) speak(sound);
   });
   // A recording starts by itself. The player is mounted anew for every exercise.
   useEffect(() => opening.current(), []);
-  const hasAudioChoice = ('options' in t ? t.options : 'pairs' in t ? t.pairs.flat() : []).some(
-    (o) => typeof o === 'object' && 'audio' in o
-  );
+  const hasAudioChoice = hasClips(t);
   const speaking = ['speak', 'flash', 'respond', 'talk'].includes(t.kind);
   const isOpen = 'sample' in t;
   const dialogue = t.kind === 'talk';
@@ -290,7 +289,9 @@ export function Player({
               ? tr(' · Игрок ', ' · Player ') + (session.firstScore === undefined ? '1' : '2')
               : ''}
           </Text>
-          <Text style={s.title}>{local(t.prompt, lang)}</Text>
+          <Text style={s.title}>
+            {typeof t.prompt === 'string' ? gloss(t.prompt) : local(t.prompt, lang)}
+          </Text>
           {t.context ? (
             <View style={ui.context}>
               <Text selectable style={s.name}>
@@ -454,7 +455,7 @@ export function Player({
             />
           ) : null}
           {!result && !timed && !check && !master ? (
-            <View>
+            <View style={[s.flow, { justifyContent: 'center' }]}>
               {input.helped ? (
                 <Text style={[s.text, ui.hint]}>{local(t.hint, lang)}</Text>
               ) : (
@@ -465,6 +466,22 @@ export function Player({
                   disabled={waiting}
                 />
               )}
+              {needs(t, lesson.kind, 'listen') ? (
+                <Tap
+                  icon="volume-mute-outline"
+                  label={tr('Не могу слушать', 'Can’t listen now')}
+                  onPress={() => cannot('listen')}
+                  disabled={waiting}
+                />
+              ) : null}
+              {needs(t, lesson.kind, 'speak') ? (
+                <Tap
+                  icon="mic-off-outline"
+                  label={tr('Не могу говорить', 'Can’t speak now')}
+                  onPress={() => cannot('speak')}
+                  disabled={waiting}
+                />
+              ) : null}
             </View>
           ) : null}
         </View>
@@ -611,5 +628,5 @@ const ui = StyleSheet.create({
     borderRadius: 10,
     backgroundColor: '#fff5db',
   },
-  hint: { padding: 14, borderRadius: 15, color: muted, backgroundColor: '#eef4ee' },
+  hint: { width: '100%', padding: 14, borderRadius: 15, color: muted, backgroundColor: '#eef4ee' },
 });

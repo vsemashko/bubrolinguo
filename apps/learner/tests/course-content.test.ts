@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { problems } from '../src/course/check.ts';
+import { problems, wordProblems } from '../src/course/check.ts';
 import type { Unit } from '../src/course/course.ts';
 import { topic01 } from '../src/course/topic-01/index.ts';
 import { bi, type Lesson, type LessonKind, type Line, type Task } from '../src/concert/schema.ts';
@@ -51,12 +51,14 @@ function unit(): Unit {
     title: bi('Время', 'Time'),
     goal: bi('Предложи время.', 'Suggest a time.'),
     lessons: [
-      lesson('t01u2l1', 'mixed', 'mtmttcmtfmttctf'),
+      lesson('t01u2l1', 'mixed', 'mtmttcmtfm'),
+      lesson('t01u2l1b', 'mixed', 'ttcftftcft'),
       { ...story, once: true },
-      lesson('t01u2l3', 'grammar', 'mftmfttfmtfcftc'),
+      lesson('t01u2l3', 'grammar', 'mftmfttfmt'),
+      lesson('t01u2l3b', 'grammar', 'tftcfttftc'),
       { ...radio, once: true },
       lesson('t01u2l5', 'review', ''),
-      lesson('t01u2l6', 'review', 'tftctottfctctof'),
+      lesson('t01u2l6', 'review', 'tftctotcot'),
     ],
     reserve: lesson('t01u2r', 'review', 'tftttfoooo').tasks,
   };
@@ -83,10 +85,11 @@ test('a complete unit has no problems', () => {
 });
 
 test('counts every lesson and its mix', () => {
-  one((u) => u.lessons[0].tasks.pop(), 't01u2l1', /15/);
-  one((u) => (u.lessons[5].tasks[0].part = 'form'), 't01u2l6', /mix|kind/);
+  one((u) => u.lessons[0].tasks.pop(), 't01u2l1', /10/);
+  one((u) => u.lessons[4].tasks.pop(), 't01u2l3b', /10/);
+  one((u) => (u.lessons[7].tasks[0].part = 'form'), 't01u2l6', /mix|kind/);
   one((u) => u.reserve.pop(), 't01u2r', /10/);
-  one((u) => u.lessons.pop(), 't01u2', /six lessons/);
+  one((u) => u.lessons.pop(), 't01u2', /eight lessons/);
 });
 
 test('ids belong to their lesson and never repeat', () => {
@@ -127,7 +130,7 @@ test('tiles build every answer and carry a few forms that do not fit', () => {
 });
 
 test('the learner may be a man or a woman', () => {
-  const own = (u: Unit) => typed(u.lessons[5].tasks[5]);
+  const own = (u: Unit) => typed(u.lessons[7].tasks[5]);
   one((u) => (own(u).answers = ['Nie mogłem przyjść']), 't01u2l6.06', /gender/);
   one((u) => (own(u).answers = ['Chętnie poszłabym z wami']), 't01u2l6.06', /gender/);
   assert.deepEqual(
@@ -160,9 +163,9 @@ test('glossary entries are normalised and used in the lesson', () => {
 });
 
 test('a story has a real length and every question brings its own lines', () => {
-  one((u) => (u.lessons[1].tasks[0].lines = talk(2)), 't01u2l2', /lines/);
-  one((u) => (u.lessons[1].once = false), 't01u2l2', /once/);
-  one((u) => (u.lessons[3].tasks[2].lines = undefined), 't01u2l4.03', /lines/);
+  one((u) => (u.lessons[2].tasks[0].lines = talk(2)), 't01u2l2', /lines/);
+  one((u) => (u.lessons[2].once = false), 't01u2l2', /once/);
+  one((u) => (u.lessons[5].tasks[2].lines = undefined), 't01u2l4.03', /lines/);
 });
 
 test('optional tasks are checked too, but have no fixed mix', () => {
@@ -173,6 +176,35 @@ test('optional tasks are checked too, but have no fixed mix', () => {
   );
   one((u) => ((u.extra = extra()).tasks[1].why = 'w środę'), 't01u2x.02', /both languages/);
   one((u) => ((u.extra = extra()).tasks[1].id = 't01u2l1.01'), 't01u2l1.01', /id/);
+});
+
+test('every Polish word that can be tapped has a translation, and none is left over', () => {
+  const words = { pasuje: ['подходит', 'works'], mi: ['мне', 'for me'], środa: ['среда', 'Wed'] };
+  const rest = { umówmy: ['давай', 'let’s'], się: ['-ся', 'oneself'], środę: ['среду', 'Wed'] };
+  const topic = (dictionary: object) => ({
+    id: 't01',
+    title: bi('Время', 'Time'),
+    units: [unit()],
+    words: dictionary as Record<string, [string, string]>,
+  });
+  assert.deepEqual(wordProblems(topic({ ...words, ...rest })), []);
+  // The definition hides pasuje mi, but only until it is answered.
+  assert.deepEqual(wordProblems(topic({ środa: words.środa, ...rest })), [
+    't01: no translation for "mi", "pasuje"',
+  ]);
+  assert.deepEqual(wordProblems(topic({ ...words, ...rest, kot: ['кот', 'cat'] })), [
+    't01: "kot" is never used',
+  ]);
+  assert.deepEqual(wordProblems(topic({ ...words, ...rest, mi: ['мне', ''] })), [
+    't01: "mi" needs both languages',
+  ]);
+  assert.deepEqual(wordProblems(topic({ ...words, ...rest, Środa: ['среда', 'Wed'] })), [
+    't01: "Środa" is not normalised',
+  ]);
+});
+
+test('every word of the first topic is translated', () => {
+  assert.deepEqual(wordProblems(topic01), []);
 });
 
 test('every unit of the first topic is complete', () => {

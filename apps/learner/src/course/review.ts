@@ -5,8 +5,7 @@ import { path, type Topic, type Unit } from './course.ts';
 /** Easier and harder exercises alternate, and two answers in own words never meet. */
 const order: Part[] = [
   ...(['tiles', 'form', 'own', 'tiles', 'context'] as const),
-  ...(['own', 'tiles', 'form', 'tiles', 'own'] as const),
-  ...(['context', 'tiles', 'own', 'context', 'tiles'] as const),
+  ...(['tiles', 'own', 'form', 'tiles', 'context'] as const),
 ];
 export const REVIEW: Record<Part, number> = { meaning: 0, tiles: 0, form: 0, context: 0, own: 0 };
 for (const part of order) REVIEW[part]++;
@@ -14,13 +13,15 @@ for (const part of order) REVIEW[part]++;
 type Candidate = { task: Task; current: boolean; rank: number };
 
 /**
- * Fifteen exercises from finished units: mistakes, similar new sentences, other new sentences,
+ * Ten exercises from finished units: mistakes, similar new sentences, other new sentences,
  * then whatever was met longest ago. Every third one is from this topic when there are others.
  */
 export function reviewTasks(
   topics: Topic[],
   unitId: string,
-  p: Pick<Profile, 'completed' | 'mistakes' | 'seen'>
+  p: Pick<Profile, 'completed' | 'mistakes' | 'seen'>,
+  /** Leaves out what the learner cannot do now. */
+  fits: (t: Task) => boolean = () => true
 ): Task[] {
   const units = topics.flatMap((t) => t.units);
   const here = topics.find((t) => t.units.some((u) => u.id === unitId));
@@ -42,7 +43,7 @@ export function reviewTasks(
       ...lessons.map((t) => [t, false] as const),
       ...unit.reserve.map((t) => [t, true] as const),
     ]
-      .filter(([t]) => t.part && !t.branch && t.kind !== 'talk')
+      .filter(([t]) => t.part && !t.branch && t.kind !== 'talk' && fits(t))
       .map(([task, spare]) => ({
         task,
         current: !!here?.units.includes(unit),

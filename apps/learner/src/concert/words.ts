@@ -1,4 +1,7 @@
-import type { Lesson, Option, Task } from './schema.ts';
+import { bi, type Lesson, type Option, type Task } from './schema.ts';
+
+/** Translations for a whole course, Russian and English. A phrase has at most five words. */
+export type Words = Record<string, readonly [string, string]>;
 
 export const wordKey = (text: string) =>
   text
@@ -18,14 +21,19 @@ export function tileWord(option: Option, pair = false) {
 
 type Part = { text: string; key?: string };
 
+/** The lesson knows best what a word means in it, and the course knows the rest. */
+export function translation(key: string, { glossary }: Lesson, words: Words) {
+  if (glossary && Object.hasOwn(glossary, key)) return glossary[key];
+  if (Object.hasOwn(words, key)) return bi(...words[key]);
+}
+
 /** Preserve the original spacing and punctuation. Hidden spans also block overlapping phrases. */
-export function glossParts(text: string, lesson: Lesson, task: Task): Part[] {
-  const { glossary } = lesson;
-  if (!glossary || lesson.id === 'jump') return [{ text }];
+export function glossParts(text: string, lesson: Lesson, task: Task, words: Words = {}): Part[] {
+  if (lesson.id === 'jump') return [{ text }];
   const tokens = [...text.matchAll(/[\p{L}\p{M}\p{N}]+(?:-[\p{L}\p{M}\p{N}]+)*/gu)];
   const hidden = new Set(task.noGloss?.map(wordKey));
-  const keys = [...Object.keys(glossary), ...hidden];
-  const longest = Math.max(1, ...keys.map((k) => k.split(' ').length));
+  const keys = [...Object.keys(lesson.glossary ?? {}), ...hidden];
+  const longest = Math.max(5, ...keys.map((k) => k.split(' ').length));
   const blocked = tokens.map(() => false);
   const matches = new Map<number, { key: string; end: number }[]>();
   for (let i = 0; i < tokens.length; i++) {
@@ -34,7 +42,7 @@ export function glossParts(text: string, lesson: Lesson, task: Task): Part[] {
       const key = wordKey(text.slice(tokens[i].index, end));
       if (hidden.has(key)) {
         blocked.fill(true, i, j + 1);
-      } else if (Object.hasOwn(glossary, key)) {
+      } else if (translation(key, lesson, words)) {
         const list = matches.get(i) ?? [];
         list.unshift({ key, end: j });
         matches.set(i, list);

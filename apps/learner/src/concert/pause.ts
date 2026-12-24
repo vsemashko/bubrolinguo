@@ -1,0 +1,34 @@
+import type { Lesson, LessonKind, Option, Task } from './schema.ts';
+
+/** What the learner may be unable to do for a while, on a bus or late at night. */
+export type Skill = 'listen' | 'speak';
+/** When the exercises of each kind come back. */
+export type Paused = Partial<Record<Skill, number>>;
+export const PAUSE = 15 * 60 * 1000;
+
+const isClip = (o: Option) => typeof o === 'object' && 'audio' in o;
+export const hasClips = (t: Task) =>
+  ('options' in t ? t.options : 'pairs' in t ? t.pairs.flat() : []).some(isClip);
+/** The lines are heard first. Their text opens on request or after the answer. */
+export const isHeard = (t: Task, kind: LessonKind) =>
+  !!t.lines &&
+  (['radio', 'listen'].includes(kind) ||
+    ['05.01', '05.02', '05.03', '02.10', '02.11'].includes(t.id));
+
+export function needs(t: Task, kind: LessonKind, skill: Skill) {
+  if (skill === 'speak') return ['speak', 'respond', 'talk'].includes(t.kind);
+  return !!t.listen || isHeard(t, kind) || hasClips(t);
+}
+
+const skills = (paused?: Paused) => Object.keys(paused ?? {}) as Skill[];
+/** The pauses that are not over. A clock that was moved back ends them too. */
+export const still = (paused: Paused | undefined, now: number): Paused =>
+  Object.fromEntries(
+    Object.entries(paused ?? {}).filter(([, until]) => until > now && until <= now + PAUSE)
+  );
+
+export const blocked = (t: Task, kind: LessonKind, paused?: Paused) =>
+  skills(paused).some((skill) => needs(t, kind, skill));
+/** Nothing in the lesson can be done during the pause. */
+export const waits = ({ tasks, kind }: Lesson, paused?: Paused) =>
+  tasks.length > 0 && tasks.every((t) => blocked(t, kind, paused));

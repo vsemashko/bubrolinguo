@@ -2,7 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import { Platform } from 'react-native';
 import {
   advance,
+  enter,
   initial,
+  pause,
   restore,
   resume,
   start,
@@ -13,6 +15,7 @@ import {
 } from './engine';
 import type { Lang, Lesson } from './schema';
 import { log } from './log';
+import { still, type Skill } from './pause';
 import { answerTime, record } from './stats';
 import { load, save } from './store';
 import { useSounds } from './useSounds';
@@ -29,7 +32,8 @@ export function useSessions(
 ) {
   const [loaded] = useState(() => {
     try {
-      return { profile: restore(load(key), language), failed: false };
+      const profile = restore(load(key), language);
+      return { profile: { ...profile, paused: still(profile.paused, Date.now()) }, failed: false };
     } catch {
       return { profile: initial(language), failed: true };
     }
@@ -39,9 +43,21 @@ export function useSessions(
   const [failed, setFailed] = useState(loaded.failed);
   const [id, setId] = useState<string>();
   const [done, setDone] = useState<Session>();
+  /** The pause that has just begun. The lesson says so until the next answer. */
+  const [notice, setNotice] = useState<Skill>();
   const active = id ? profile.sessions[id] : undefined;
   const shown = useRef(0);
-  const place = active && active.lesson.id + '/' + active.log.length;
+  const place = active && active.lesson.id + '/' + active.log.length + '/' + active.queue[0];
+  const { paused } = profile;
+  useEffect(() => {
+    const ends = Object.values(paused ?? {});
+    if (!ends.length) return;
+    const timer = setTimeout(
+      () => setProfile((p) => ({ ...p, paused: still(p.paused, Date.now()) })),
+      Math.max(0, Math.min(...ends) - Date.now())
+    );
+    return () => clearTimeout(timer);
+  }, [paused]);
   useEffect(() => {
     shown.current = Date.now();
   }, [place]);
@@ -73,44 +89,64 @@ export function useSessions(
       last: sessions[lessonId] ? lessonId : Object.keys(sessions).at(-1),
     });
   }
+  /** Save a step of a lesson. Its first finish is measured. */
+  function settle(out: { profile: Profile; session: Session }, now: number) {
+    const measured = record(out.profile, out.session, now);
+    const lesson = out.session.lesson;
+    const stat = measured.stats?.[lesson.id];
+    if (stat && measured !== out.profile)
+      void log({
+        kind: 'lesson',
+        lesson: lesson.id,
+        ms: stat.ms,
+        tasks: lesson.tasks.length,
+        wrong: stat.wrong,
+      });
+    update(out.session, measured);
+  }
   return {
     profile,
     sounds,
     active,
     done,
     failed,
+    notice,
     update,
     open(l: Lesson, opts: Options = {}) {
       sounds.clear();
+      setNotice(undefined);
       const existing = profile.sessions[l.id];
       const inPath = path.some((lesson) => lesson.id === l.id);
       const preview = inPath && !canOpen(profile, l);
-      update(
-        existing ? { ...resume(existing, l), preview } : start(l, profile, { ...opts, preview })
-      );
+      const session = existing
+        ? { ...resume(existing, l), preview }
+        : start(l, profile, { ...opts, preview });
+      const out = enter(profile, session, Date.now());
+      update(out.session, out.profile);
     },
     answer(result: Verdict, input?: Input) {
       if (!active) return;
       const now = Date.now();
       const ms = (active.ms ?? 0) + answerTime(shown.current, now);
       const current = { ...active, ...(input && { input }), ms };
-      const out = advance(profile, current, result, path);
-      const measured = record(out.profile, out.session, now);
-      const lesson = active.lesson.id;
-      const stat = measured.stats?.[lesson];
-      if (stat && measured !== out.profile)
-        void log({
-          kind: 'lesson',
-          lesson,
-          ms,
-          tasks: active.lesson.tasks.length,
-          wrong: stat.wrong,
-        });
-      update(out.session, measured);
+      setNotice(undefined);
+      settle(advance(profile, current, result, path), now);
+    },
+    /** "I can't listen now" or "I can't speak now". */
+    cannot(skill: Skill) {
+      if (!active) return;
+      const now = Date.now();
+      const out = pause(profile, active, skill, now, path);
+      setNotice(skill);
+      if (!out.leave) return settle(out, now);
+      sounds.clear();
+      setProfile(out.profile);
+      setId(undefined);
     },
     /** Pause the open lesson, or close the result. */
     leave() {
       sounds.clear();
+      setNotice(undefined);
       setId(undefined);
       setDone(undefined);
     },

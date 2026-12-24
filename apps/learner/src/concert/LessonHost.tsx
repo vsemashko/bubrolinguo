@@ -7,6 +7,9 @@ import { currentTask, score, type Session } from './engine';
 import { Player } from './Player';
 import { Story } from './Story';
 import { s, Tap } from './design';
+import { Dictionary } from './Gloss';
+import type { Skill } from './pause';
+import type { Words } from './words';
 import type { Sessions } from './useSessions';
 
 function Summary({
@@ -115,69 +118,100 @@ function Summary({
   );
 }
 
+const none: Words = {};
+
 /** The open lesson, its result, or the list of lessons passed as children. */
 export function LessonHost({
   course,
   clips,
   reduced,
+  words = none,
   onNext,
   children,
 }: {
   course: Sessions;
   clips?: Record<string, string>;
   reduced?: boolean;
+  /** Translations for the words of every lesson. */
+  words?: Words;
   onNext?: () => void;
   children: ReactNode;
 }) {
-  const { profile, sounds, active, done, failed, open, update, answer, leave } = course;
-  const { lang } = profile;
-  const shared = { sounds, lang, reduced, onExit: leave };
+  const { profile, sounds, active, done, failed, notice, open, update, answer, leave } = course;
+  const { lang, paused = {} } = profile;
+  const shared = { sounds, lang, reduced, onExit: leave, quiet: !!paused.listen };
+  // On the path the pause explains why some lessons are passed over.
+  const pauses = active ? [notice] : done ? [] : (['listen', 'speak'] as const);
+  function until(skill: Skill, end: number) {
+    const time = new Date(end).toLocaleTimeString(lang === 'ru' ? 'ru' : 'en-GB', {
+      hour: '2-digit',
+      minute: '2-digit',
+    });
+    if (lang === 'ru')
+      return (
+        (skill === 'listen' ? 'Без заданий на слух до ' : 'Без заданий на говорение до ') + time
+      );
+    return (skill === 'listen' ? 'No listening until ' : 'No speaking until ') + time;
+  }
   return (
-    <SafeAreaView style={s.root}>
-      <KeyboardAvoidingView style={s.body} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-        {failed ? (
-          <Text accessibilityRole="alert" style={s.error}>
-            {lang === 'ru'
-              ? 'Не удалось сохранить прогресс на устройстве.'
-              : 'Unable to save progress on this device.'}
-          </Text>
-        ) : null}
-        {!clips && active ? (
-          <Text style={s.small}>{lang === 'ru' ? 'Загружаем голоса…' : 'Loading voices…'}</Text>
-        ) : active && clips ? (
-          active.lesson.kind === 'story' && active.lesson.once ? (
-            <Story
-              key={active.lesson.id}
-              {...shared}
-              session={active}
-              clips={clips}
-              advance={answer}
+    <Dictionary.Provider value={words}>
+      <SafeAreaView style={s.root}>
+        <KeyboardAvoidingView
+          style={s.body}
+          behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+        >
+          {failed ? (
+            <Text accessibilityRole="alert" style={s.error}>
+              {lang === 'ru'
+                ? 'Не удалось сохранить прогресс на устройстве.'
+                : 'Unable to save progress on this device.'}
+            </Text>
+          ) : null}
+          {pauses.map((skill) =>
+            skill && paused[skill] ? (
+              <Text key={skill} accessibilityLiveRegion="polite" style={s.notice}>
+                {until(skill, paused[skill])}
+              </Text>
+            ) : null
+          )}
+          {!clips && active ? (
+            <Text style={s.small}>{lang === 'ru' ? 'Загружаем голоса…' : 'Loading voices…'}</Text>
+          ) : active && clips ? (
+            active.lesson.kind === 'story' && active.lesson.once ? (
+              <Story
+                key={active.lesson.id}
+                {...shared}
+                session={active}
+                clips={clips}
+                advance={answer}
+              />
+            ) : (
+              <Player
+                key={active.lesson.id + '/' + active.log.length + '/' + active.queue[0]}
+                {...shared}
+                session={active}
+                clips={clips}
+                update={update}
+                accepted={profile.accepted?.[currentTask(active).id]}
+                advance={answer}
+                cannot={course.cannot}
+                expire={() => update({ ...active, expired: true })}
+              />
+            )
+          ) : done ? (
+            <Summary
+              session={done}
+              lang={lang}
+              reduced={reduced}
+              onClose={leave}
+              onNext={onNext}
+              onSecond={() => open(done.lesson, { firstScore: score(done) })}
             />
           ) : (
-            <Player
-              key={active.lesson.id + '/' + active.log.length}
-              {...shared}
-              session={active}
-              clips={clips}
-              update={update}
-              accepted={profile.accepted?.[currentTask(active).id]}
-              advance={answer}
-              expire={() => update({ ...active, expired: true })}
-            />
-          )
-        ) : done ? (
-          <Summary
-            session={done}
-            lang={lang}
-            reduced={reduced}
-            onClose={leave}
-            onNext={onNext}
-            onSecond={() => open(done.lesson, { firstScore: score(done) })}
-          />
-        ) : (
-          children
-        )}
-      </KeyboardAvoidingView>
-    </SafeAreaView>
+            children
+          )}
+        </KeyboardAvoidingView>
+      </SafeAreaView>
+    </Dictionary.Provider>
   );
 }

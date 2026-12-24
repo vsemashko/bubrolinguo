@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { lessons, placement } from '../src/concert/engine.ts';
 import { bi } from '../src/concert/schema.ts';
-import { glossParts, tileWord, wordKey } from '../src/concert/words.ts';
+import { glossParts, tileWord, translation, wordKey } from '../src/concert/words.ts';
 import { lessonSounds, type Clip } from '../src/concert/sounds.ts';
 
 const lesson = {
@@ -40,6 +40,23 @@ test('hidden expressions block shorter and longer matches, placement has no tran
   assert.deepEqual(
     lessons.filter((l) => l.glossary).map((l) => l.id),
     ['01a', '01b', '01c']
+  );
+});
+
+test('the course dictionary translates every other word, and the lesson has the last word', () => {
+  const words = { środa: ['среда', 'Wed'], 'mi się': ['мне', 'me'], czy: ['ли', 'if'] } as const;
+  const plain = { ...lesson, glossary: undefined };
+  const keys = (text: string, l: typeof plain | typeof lesson) =>
+    glossParts(text, l, pairs, words).flatMap((p) => p.key ?? []);
+  assert.deepEqual(keys('Czy środa mi się podoba?', plain), ['czy', 'środa', 'mi się']);
+  assert.deepEqual(keys('Czy pasuje mi środa?', lesson), ['czy', 'pasuje mi', 'środa']);
+  assert.deepEqual(keys('Czy toString pasuje?', plain), ['czy']);
+  assert.deepEqual(translation('środa', plain, words), { ru: 'среда', en: 'Wed' });
+  assert.deepEqual(translation('środa', lesson, words), lessons[0].glossary!['środa']);
+  const hidden = { ...pairs, noGloss: ['mi się'] };
+  assert.deepEqual(
+    glossParts('Czy mi się', plain, hidden, words).flatMap((p) => p.key ?? []),
+    ['czy']
   );
 });
 

@@ -11,9 +11,11 @@ import {
 } from '../src/concert/engine.ts';
 import { path } from '../src/course/course.ts';
 import { topic01 } from '../src/course/topic-01/index.ts';
+import type { Task } from '../src/concert/schema.ts';
 
-const lesson = path([topic01])[0];
-const task = lesson.tasks.find((t) => t.kind === 'order' && t.answers[0].startsWith('Rudek'))!;
+const isRudek = (t: Task) => t.kind === 'order' && t.answers[0].startsWith('Rudek');
+const lesson = path([topic01]).find((l) => l.tasks.some(isRudek))!;
+const task = lesson.tasks.find(isRudek)!;
 if (task.kind !== 'order') throw Error();
 const pick = (...words: string[]): Input => ({
   picks: words.map((w) => task.words.indexOf(w)),

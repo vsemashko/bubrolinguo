@@ -4,6 +4,7 @@ import { second } from './second.ts';
 import { third } from './third.ts';
 import { placement, practiceLessons, timers } from './practice.ts';
 import { bank, gradeAnswer, type Note } from './grade.ts';
+import { blocked, needs, PAUSE, still, waits, type Paused, type Skill } from './pause.ts';
 import { local, type Lang, type Lesson, type Task } from './schema.ts';
 
 export const lessons = [...first, ...second, ...third];
@@ -46,6 +47,8 @@ export type Profile = {
   seen?: Record<string, number>;
   /** The first finish of each lesson: when, how long, and which exercises went wrong. */
   stats?: Record<string, { at: number; ms: number; wrong: string[] }>;
+  /** Exercises the learner cannot do now, and until when. */
+  paused?: Paused;
   sessions: Record<string, Session>;
   last?: string;
 };
@@ -100,8 +103,10 @@ export function practice(p: Profile, day: string): Lesson[] {
 }
 export { placement, timers };
 
-function blank(): Input {
-  return { text: '', picks: [], helped: false };
+/** An empty answer. An unchecked one comes back with its text. */
+function blank(lesson: Lesson, queue: string[], { drafts }: Profile): Input {
+  const text = lesson.id === 'drafts' && queue.length ? (drafts[queue[0]] ?? '') : '';
+  return { text, picks: [], helped: false };
 }
 export function start(
   lesson: Lesson,
@@ -120,13 +125,12 @@ export function start(
             ] || t.id === '05.11'
       );
   }
-  const input = blank();
-  if (lesson.id === 'drafts') input.text = p.drafts[tasks[0].id] ?? '';
+  const queue = tasks.map((t) => t.id);
   return {
     lesson,
-    queue: tasks.map((t) => t.id),
+    queue,
     log: [],
-    input,
+    input: blank(lesson, queue, p),
     preview: opts.preview,
     firstScore: opts.firstScore,
     deadline:
@@ -136,8 +140,59 @@ export function start(
 
 /** Continue a paused lesson with corrected texts, unless its exercises were replaced meanwhile. */
 export function resume(s: Session, lesson: Lesson): Session {
-  const fits = s.queue.every((id) => lesson.tasks.some((t) => t.id === id));
-  return fits && lesson.glossary ? { ...s, lesson } : s;
+  const met = [...s.queue, ...s.log.map((a) => a.id)];
+  const fits = met.every((id) => lesson.tasks.some((t) => t.id === id));
+  return fits ? { ...s, lesson } : s;
+}
+
+/** A test and a timed game are the same for everyone. */
+const fixed = (s: Session) => s.lesson.id === 'jump' || !!s.deadline;
+function without(s: Session, p: Profile, paused: Paused): Session {
+  const { lesson } = s;
+  const queue = s.queue.filter((id) => {
+    const task = lesson.tasks.find((t) => t.id === id);
+    return !task || !blocked(task, lesson.kind, paused);
+  });
+  const same = queue[0] === s.queue[0];
+  return same
+    ? { ...s, queue }
+    : { ...s, queue, input: blank(lesson, queue, p), result: undefined };
+}
+
+/** Open a lesson without the exercises on pause. Choosing one that has no others ends the pause. */
+export function enter(p: Profile, s: Session, now: number): { profile: Profile; session: Session } {
+  const paused = still(p.paused, now);
+  if (fixed(s)) return { profile: { ...p, paused }, session: s };
+  const session = without(s, p, paused);
+  if (session.queue.length) return { profile: { ...p, paused }, session };
+  for (const skill of ['listen', 'speak'] as const)
+    if (s.lesson.tasks.some((t) => s.queue.includes(t.id) && needs(t, s.lesson.kind, skill)))
+      delete paused[skill];
+  return { profile: { ...p, paused }, session: s };
+}
+
+/** "I can't listen now": put off this kind of exercise, starting with the open one. */
+export function pause(
+  p: Profile,
+  s: Session,
+  skill: Skill,
+  now: number,
+  course: Lesson[] = lessons
+): { profile: Profile; session: Session; leave: boolean } {
+  const profile = { ...p, paused: { ...still(p.paused, now), [skill]: now + PAUSE } };
+  const session = without(s, p, profile.paused);
+  const leave = !session.queue.length && (!s.log.length || waits(s.lesson, profile.paused));
+  if (leave) return { profile, session: s, leave };
+  finish(profile, session, course);
+  return { profile, session, leave };
+}
+
+/** Credit a lesson when nothing is left in it. */
+function finish(profile: Profile, session: Session, course: Lesson[]) {
+  const { lesson, queue, preview } = session;
+  if (queue.length || preview) return;
+  if (lesson.id === 'jump' && score(session) >= 8) profile.skipped = true;
+  if (course.some((l) => l.id === lesson.id)) profile.completed = add(profile.completed, lesson.id);
 }
 
 export function currentTask(s: Session) {
@@ -303,13 +358,8 @@ export function advance(
     }
   } else if (!assessment && s.preview && !s.lesson.once && result.verdict === 'retry')
     queue.push(t.id);
-  const input = blank();
-  if (s.lesson.id === 'drafts' && queue.length) input.text = profile.drafts[queue[0]] ?? '';
-  const session = { ...s, queue, log, input, result: undefined };
-  if (!queue.length) {
-    if (assessment && !s.preview && score(session) >= 8) profile.skipped = true;
-    if (path && !s.preview) profile.completed = add(p.completed, s.lesson.id);
-  }
+  const session = { ...s, queue, log, input: blank(s.lesson, queue, profile), result: undefined };
+  finish(profile, session, course);
   return { profile, session };
 }
 export function score(s: Session) {

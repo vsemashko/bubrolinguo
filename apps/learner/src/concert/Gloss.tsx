@@ -1,12 +1,16 @@
-import React, { useRef, useState } from 'react';
+import React, { createContext, useContext, useRef, useState } from 'react';
 import { Platform, StyleSheet, Text, View, type GestureResponderEvent } from 'react-native';
-import { glossParts } from './words';
+import { glossParts, translation, type Words } from './words';
 import { release } from './keys';
 import { ink } from './design';
 import type { Lang, Lesson, Task } from './schema';
 
+/** The dictionary of the whole course. */
+export const Dictionary = createContext<Words>({});
+
 /** Words with a translation, and the one small bubble that shows it. */
 export function useGloss(lesson: Lesson, task: Task, lang: Lang, say: (word: string) => void) {
+  const words = useContext(Dictionary);
   const frame = useRef<View>(null);
   const [bubble, setBubble] = useState<{ label: string; left: number; top: number }>();
   function showWord(e: GestureResponderEvent, key: string) {
@@ -14,7 +18,7 @@ export function useGloss(lesson: Lesson, task: Task, lang: Lang, say: (word: str
     release();
     say(key);
     const { pageX, pageY } = e.nativeEvent;
-    const label = lesson.glossary![key][lang];
+    const label = translation(key, lesson, words)![lang];
     frame.current?.measureInWindow((x, y, width) => {
       const left = Math.max(8, Math.min(width - 216, pageX - x - 104));
       const top = pageY - y;
@@ -22,7 +26,7 @@ export function useGloss(lesson: Lesson, task: Task, lang: Lang, say: (word: str
     });
   }
   const gloss = (text: string) =>
-    glossParts(text, lesson, task).map(({ text: part, key }, i) =>
+    glossParts(text, lesson, task, words).map(({ text: part, key }, i) =>
       key ? (
         <Text key={i} accessibilityRole="button" style={ui.gloss} onPress={(e) => showWord(e, key)}>
           {part}

@@ -48,14 +48,14 @@ em.r{border-color:var(--c3)}.map em{display:inline-block;margin-top:4px}
 .arc{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:12px 0 0}.arc dt{color:var(--mut);font-size:14px;padding-top:1px}.arc dd{margin:0}
 .arc .cur{font-weight:650}
 /* дорожка */
-.path{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:18px 0 8px;padding:0;list-style:none;position:relative}
-.path:before{content:"";position:absolute;left:8%;right:8%;top:25px;border-top:2px dashed var(--line)}
+.path{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:18px 0 8px;padding:0;list-style:none;position:relative}
+.path:before{content:"";position:absolute;left:6%;right:6%;top:25px;border-top:2px dashed var(--line)}
 .path li{text-align:center;font-size:14px;line-height:1.3;position:relative}
 .path .dot{width:52px;height:52px;border-radius:50%;margin:0 auto 8px;display:grid;place-items:center;font-size:20px;font-weight:650;background:var(--soft);border:2px solid var(--line);color:var(--fg)}
 .path li.x .dot{background:var(--main);border-color:var(--main);color:var(--onmain)}
 .path small{display:block;color:var(--mut);font-size:13px}
-/* 15 заданий */
-.bar{display:grid;grid-template-columns:repeat(15,1fr);gap:4px;margin:6px 0 10px}
+/* 10 заданий */
+.bar{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:6px 0 10px}
 .bar span{height:30px;border-radius:6px}
 .leg{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:4px 18px;margin:0;padding:0;list-style:none;font-size:15px}
 .leg li{display:flex;gap:9px;align-items:baseline}.leg i{flex:none;width:12px;height:12px;border-radius:3px;transform:translateY(1px)}
@@ -82,7 +82,7 @@ em.r{border-color:var(--c3)}.map em{display:inline-block;margin-top:4px}
 @media(max-width:620px){
 .zoom{grid-template-columns:1fr 1fr}.zoom div{padding:10px 10px 10px 0}.zoom div:nth-child(odd){padding-left:0;border-left:0}.zoom div:nth-child(n+3){border-top:1px solid var(--line)}
 .three,.demo,.ex{grid-template-columns:1fr}.map{grid-template-columns:1fr 1fr}
-.path{grid-template-columns:repeat(3,1fr);row-gap:16px}.path:before{display:none}
+.path{grid-template-columns:repeat(4,1fr);row-gap:16px}.path:before{display:none}
 .bar{gap:3px}.bar span{height:26px;border-radius:4px}
 .ans li{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:no-preference){.path .dot,.map button{transition:background-color .15s,border-color .15s}}
@@ -95,7 +95,7 @@ em.r{border-color:var(--c3)}.map em{display:inline-block;margin-top:4px}
 <div><b>4 части</b><span>каждая чуть больше трёх месяцев</span></div>
 <div><b>20 тем в части</b><span>всего 80 мест, 60 разных тем</span></div>
 <div><b>5 разделов в теме</b><span>раздел – один день, примерно 25 минут</span></div>
-<div><b>6 уроков в разделе</b><span>в обычном 15 заданий, как в Duolingo</span></div>
+<div><b>8 уроков в разделе</b><span>короткие, в обычном 10 заданий</span></div>
 </div>
 <p>Например, тема «Дом и соседи» встретится трижды:</p>
 <div class="three">
@@ -116,15 +116,16 @@ em.r{border-color:var(--c3)}.map em{display:inline-block;margin-top:4px}
 </section>
 
 <section>
-<h2>Раздел – те же шесть уроков, что в Duolingo</h2>
+<h2>Раздел – восемь коротких уроков</h2>
+<p class="mut">В Duolingo уроков шесть, по 15 заданий. Тебе 15 оказалось много, поэтому объём прежний, а уроки по 10.</p>
 <ol class="path" id="path"></ol>
 <div class="opt"><b>По желанию: «Своими словами».</b> <span id="own"></span> Дорожку не закрывает, можно пропустить.
 <div class="seg" id="units" role="group" aria-label="Раздел темы"></div></div>
 </section>
 
 <section>
-<h2>Урок – 15 заданий, в обычном печатать не нужно</h2>
-<p class="mut">Обычный урок и повторение устроены как в твоём курсе B2. Новая конструкция появляется в двух разделах из пяти, остальные три закрепляют слова и фразы.</p>
+<h2>Урок – 10 заданий, в обычном печатать не нужно</h2>
+<p class="mut">Сначала урок с новыми словами, потом урок, где они закрепляются. Новая конструкция появляется в двух разделах из пяти, остальные три закрепляют слова и фразы.</p>
 <div class="seg" id="kinds" role="group" aria-label="Вид урока"></div>
 <div class="bar" id="bar" aria-hidden="true"></div>
 <ul class="leg" id="leg"></ul>
@@ -176,7 +177,7 @@ em.r{border-color:var(--c3)}.map em{display:inline-block;margin-top:4px}
 <section>
 <h2>Что дальше</h2>
 <ol class="steps">
-<li><span>Делаю целиком первую тему, «Встречи и планы»: 5 разделов, 30 уроков.</span></li>
+<li><span>Делаю целиком первую тему, «Встречи и планы»: 5 разделов, 40 уроков.</span></li>
 <li><span>Ты проходишь её. Смотрим, сколько занимает раздел и хочется ли открыть следующую тему.</span></li>
 <li><span>Делаю по одному пробному разделу из частей 2, 3 и 4. По ним видно, правда ли каждая часть труднее.</span></li>
 <li><span>Потом остальные темы первой части, по четыре-пять за раз.</span></li>
@@ -197,13 +198,13 @@ function detail(){const x=D[part][theme];let h='<h3>'+x.t+'</h3>';
  $('det').innerHTML=h}
 function map(){const P=PART[part];$('lead').innerHTML='<b>'+P[0]+'.</b> Уровень: '+P[1]+'. '+P[2];$('map').innerHTML='';D[part].forEach((x,k)=>{const b=document.createElement('button');b.type='button';if(x.m)b.className='m';b.setAttribute('aria-pressed',k===theme);b.innerHTML='<span class="no">'+(k+1)+'</span><span>'+x.t+(x.x?'<br>'+TAG[x.x]:'')+'</span>';b.onclick=()=>{theme=k;[...$('map').children].forEach((c,i)=>c.setAttribute('aria-pressed',i===theme));detail();if(innerWidth<620)$('det').scrollIntoView({block:'nearest'})};$('map').append(b)});detail()}
 seg($('parts'),PS.map(p=>[p,'Часть '+p]),()=>part,v=>{part=v;theme=0;map()});map();
-const P6=[['Урок','15 заданий'],['История','5 заданий'],['Урок','15 заданий'],['Радио','6 заданий'],['Повторение','15 из старых тем'],['Итог','15 заданий']];
-$('path').innerHTML=P6.map((p,k)=>'<li class="'+(k===1||k===3?'x':'')+'"><div class="dot">'+(k+1)+'</div>'+p[0]+'<small>'+p[1]+'</small></li>').join('');
+const P6=[['Слова','10 заданий'],['Закрепить','10 заданий'],['История','5 заданий'],['Слова','10 заданий'],['Закрепить','10 заданий'],['Радио','6 заданий'],['Повторить','10 заданий'],['Итог','10 заданий']];
+$('path').innerHTML=P6.map((p,k)=>'<li class="'+(k===2||k===5?'x':'')+'"><div class="dot">'+(k+1)+'</div>'+p[0]+'<small>'+p[1]+'</small></li>').join('');
 const OWN=['карточки со словами раздела','сказать вслух восемь коротких фраз','написать одно сообщение или отзыв','ролевая переписка на шесть реплик','разговор с героем'];
 let unit=1;const own=()=>{$('own').textContent='В разделе '+unit+' это '+OWN[unit-1]+'.'};
 seg($('units'),[1,2,3,4,5].map(n=>[n,'Раздел '+n]),()=>unit,v=>{unit=v;own()});own();
 const N=['понять по толкованию','собрать из плиток','выбрать форму или слово','диалог, текст, на слух','ответить самому'],C=['--c1','--c2','--c3','--c4','--c5'];
-const K={"a": ["Обычный", [4, 7, 2, 2, 0]], "b": ["С новой конструкцией", [3, 5, 5, 2, 0]], "c": ["Повторение", [0, 6, 2, 3, 4]], "d": ["Итог", [0, 7, 3, 3, 2]]};let kind='a';
+const K={"a": ["Новые слова", [4, 4, 1, 1, 0]], "b": ["Новая конструкция", [3, 4, 3, 0, 0]], "p": ["Закрепление", [0, 5, 3, 2, 0]], "c": ["Повторение", [0, 4, 2, 2, 2]], "d": ["Итог", [0, 5, 1, 2, 2]]};let kind='a';
 function bar(){const v=K[kind][1];$('bar').innerHTML=v.map((n,i)=>('<span style="background:var('+C[i]+')"></span>').repeat(n)).join('');$('leg').innerHTML=v.map((n,i)=>n?'<li><i style="background:var('+C[i]+')"></i><b>'+n+'</b><span>'+(kind==='b'&&i===0?'сравнить примеры':N[i])+'</span></li>':'').join('')}
 seg($('kinds'),Object.entries(K).map(([k,v])=>[k,v[0]]),()=>kind,v=>{kind=v;bar()});bar();
 </script>

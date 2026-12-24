@@ -1,19 +1,24 @@
 import type { Label, Lesson, Option, Part, Task } from '../concert/schema.ts';
-import { wordKey } from '../concert/words.ts';
-import type { Unit } from './course.ts';
+import { glossParts, wordKey } from '../concert/words.ts';
+import type { Topic, Unit } from './course.ts';
 
 type Mix = Record<Part, number>;
 const mix = (meaning: number, tiles: number, form: number, context: number, own: number): Mix => ({
   ...{ meaning, tiles, form, context, own },
 });
 /** Allowed mixes by the place of a lesson in its unit. An empty review is filled when it opens. */
+const opening = [mix(4, 4, 1, 1, 0), mix(3, 4, 3, 0, 0)];
+const practice = [mix(0, 5, 3, 2, 0)];
+const [STORY, RADIO, REVIEW] = [2, 5, 6];
 const plan: Mix[][] = [
-  [mix(4, 7, 2, 2, 0)],
+  opening,
+  practice,
   [mix(0, 0, 0, 5, 0)],
-  [mix(4, 7, 2, 2, 0), mix(3, 5, 5, 2, 0)],
+  opening,
+  practice,
   [mix(0, 0, 0, 6, 0)],
-  [mix(0, 0, 0, 0, 0), mix(0, 6, 2, 3, 4)],
-  [mix(0, 7, 3, 3, 2)],
+  [mix(0, 0, 0, 0, 0), mix(0, 4, 2, 2, 2)],
+  [mix(0, 5, 1, 2, 2)],
 ];
 const kinds: Record<Part, Task['kind'][]> = {
   meaning: ['choice'],
@@ -107,14 +112,15 @@ function taskProblems(t: Task): string[] {
 function lessonProblems(l: Lesson, i: number): string[] {
   const found: string[] = [];
   const n = counts(l.tasks);
-  const size = Object.values(plan[i][0]).reduce((a, b) => a + b, 0) || 15;
-  if (l.tasks.length !== size && !(i === 4 && !l.tasks.length))
+  const size = Object.values(plan[i][0]).reduce((a, b) => a + b, 0) || 10;
+  if (l.tasks.length !== size && !(i === REVIEW && !l.tasks.length))
     found.push('has ' + l.tasks.length + ' tasks instead of ' + size);
   else if (!plan[i].some((m) => same(m, n))) found.push('has the mix ' + show(n));
   if (!both(l.title) || !both(l.goal)) found.push('title and goal need both languages');
-  if ([1, 3].includes(i) !== !!l.once) found.push('only a story and radio run once');
+  if ([STORY, RADIO].includes(i) !== !!l.once) found.push('only a story and radio run once');
   const lines = l.tasks.reduce((sum, t) => sum + (t.lines?.length ?? 0), 0);
-  if (i === 1 && (lines < 24 || lines > 28)) found.push('has ' + lines + ' lines, 24-28 expected');
+  if (i === STORY && (lines < 24 || lines > 28))
+    found.push('has ' + lines + ' lines, 24-28 expected');
   const text = l.tasks.flatMap(spoken).map((s) => ' ' + words(s) + ' ');
   for (const key of Object.keys(l.glossary ?? {})) {
     if (key !== wordKey(key)) found.push('glossary key "' + key + '" is not normalised');
@@ -129,11 +135,11 @@ const words = (text: string) =>
 /** What keeps a unit from being playable and fair. Each line starts with the id to fix. */
 export function problems(unit: Unit): string[] {
   const { lessons, reserve } = unit;
-  if (lessons.length !== plan.length) return [unit.id + ': needs six lessons'];
+  if (lessons.length !== plan.length) return [unit.id + ': needs eight lessons'];
   const found = lessons.flatMap(lessonProblems);
   const spare = counts(reserve);
-  if (reserve.length !== 10 || spare.own !== 4 || spare.tiles + spare.form !== 6)
-    found.push(unit.id + 'r: needs 10 tasks, 4 of them own');
+  if (reserve.length < 10 || spare.own < 4 || spare.tiles + spare.form < 6)
+    found.push(unit.id + 'r: needs at least 10 tasks, 4 of them own');
 
   const seen = new Set<string>();
   const groups = [
@@ -150,7 +156,7 @@ export function problems(unit: Unit): string[] {
   }
   const all = groups.flatMap(([, tasks]) => tasks);
   found.push(...all.flatMap(taskProblems));
-  for (const i of [1, 3])
+  for (const i of [STORY, RADIO])
     for (const t of lessons[i].tasks)
       if (!t.lines?.length) found.push(t.id + ': has no lines of its own');
 
@@ -170,4 +176,51 @@ export function problems(unit: Unit): string[] {
   if (tricky.length < (tiles.length * 2) / 3)
     found.push(unit.id + ': too few spare tiles are another form of a word in the answer');
   return found;
+}
+
+/** What the learner can tap: questions in Polish, sentences, dialogues and transcripts. */
+const tappable = (t: Task) => [
+  ...[t.prompt, t.context].filter((l) => typeof l === 'string'),
+  ...(t.listen ? [t.listen] : []),
+  ...(t.lines ?? []).map(([, line]) => line),
+];
+
+/** Words without a translation, and translations nobody can open. */
+export function wordProblems({ id, units, words: dictionary }: Topic): string[] {
+  const found: string[] = [];
+  const missing = new Set<string>();
+  const used = new Set<string>();
+  const lessons = units.flatMap((u) => [
+    ...u.lessons,
+    { ...u.lessons[0], glossary: undefined, tasks: u.reserve },
+    ...(u.extra ? [u.extra] : []),
+  ]);
+  for (const l of lessons) {
+    for (const t of l.tasks) {
+      // The expression in question stays hidden only until the answer.
+      for (const task of [t, { ...t, noGloss: undefined }]) {
+        for (const text of tappable(t)) {
+          for (const part of glossParts(text, l, task, dictionary)) {
+            if (part.key) used.add(part.key);
+            else if (task !== t)
+              for (const word of words(part.text).split(' ')) if (word) missing.add(word);
+          }
+        }
+      }
+    }
+  }
+  if (missing.size)
+    found.push(
+      'no translation for ' +
+        [...missing]
+          .sort()
+          .map((w) => '"' + w + '"')
+          .join(', ')
+    );
+  for (const [key, pair] of Object.entries(dictionary)) {
+    if (key !== wordKey(key)) found.push('"' + key + '" is not normalised');
+    else if (!used.has(key)) found.push('"' + key + '" is never used');
+    if (!pair.every((s) => s.trim())) found.push('"' + key + '" needs both languages');
+  }
+  return found.map((p) => id + ': ' + p);
 }
