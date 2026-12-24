@@ -40,6 +40,8 @@ export type Profile = {
   drafts: Record<string, string>;
   draftTask?: Record<string, Task>;
   accepted?: Record<string, string[]>;
+  /** The order in which exercises were last met, so that reviews can start with the oldest. */
+  seen?: Record<string, number>;
   sessions: Record<string, Session>;
   last?: string;
 };
@@ -250,6 +252,8 @@ export function advance(
   const queue = s.queue.slice(1);
   const profile = { ...p, drafts: { ...p.drafts }, draftTask: { ...p.draftTask } };
   const text = s.input.text.trim();
+  if (!s.preview)
+    profile.seen = { ...p.seen, [t.id]: 1 + Math.max(0, ...Object.values(p.seen ?? {})) };
   if (result.learn && result.verdict === 'correct' && text && !s.preview)
     profile.accepted = {
       ...p.accepted,

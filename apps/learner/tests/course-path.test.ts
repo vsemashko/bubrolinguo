@@ -23,8 +23,20 @@ test('lessons follow one another across units and topics', () => {
   assert.equal(lessons.length, 60);
   assert.equal(nextLesson([t01], [])?.id, 't01u1l1');
   assert.equal(nextLesson([t01], ['t01u1l1', 't01u1l3'])?.id, 't01u1l2');
-  assert.equal(nextLesson([t01, t02], path([t01]).map((l) => l.id))?.id, 't02u1l1');
-  assert.equal(nextLesson([t01], path([t01]).map((l) => l.id)), undefined);
+  assert.equal(
+    nextLesson(
+      [t01, t02],
+      path([t01]).map((l) => l.id)
+    )?.id,
+    't02u1l1'
+  );
+  assert.equal(
+    nextLesson(
+      [t01],
+      path([t01]).map((l) => l.id)
+    ),
+    undefined
+  );
 });
 
 test('a unit is found by any of its lessons', () => {
@@ -34,7 +46,12 @@ test('a unit is found by any of its lessons', () => {
 
 test('finishing a course lesson completes it, a lesson outside the course does not count', () => {
   const lesson = { ...lessons[0], tasks: lessons[0].tasks.slice(0, 1) };
-  const done = advance(initial('ru'), start(lesson, initial('ru')), { verdict: 'correct' }, lessons);
+  const done = advance(
+    initial('ru'),
+    start(lesson, initial('ru')),
+    { verdict: 'correct' },
+    lessons
+  );
   assert.deepEqual(done.profile.completed, ['t01u1l1']);
   const other = { ...lesson, id: 'elsewhere' };
   const free = advance(initial('ru'), start(other, initial('ru')), { verdict: 'correct' }, lessons);

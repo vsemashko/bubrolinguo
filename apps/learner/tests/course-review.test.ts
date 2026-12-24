@@ -1,0 +1,107 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { REVIEW, reviewTasks } from '../src/course/review.ts';
+import { path, type Topic } from '../src/course/course.ts';
+import { advance, initial, start } from '../src/concert/engine.ts';
+import type { Task } from '../src/concert/schema.ts';
+import { topic } from './course-fixtures.ts';
+
+const t01 = topic('t01');
+const t02 = topic('t02');
+
+/** Everything before the unit is done, in order. */
+function progress(topics: Topic[], unitId: string, mistakes: string[] = []) {
+  const before = path(topics).filter((l) => l.id < unitId);
+  const ids = before.flatMap((l) => l.tasks.map((t) => t.id));
+  return {
+    completed: before.map((l) => l.id),
+    mistakes,
+    seen: Object.fromEntries(ids.map((id, i) => [id, i + 1])),
+  };
+}
+const ids = (tasks: Task[]) => tasks.map((t) => t.id);
+const parts = (tasks: Task[]) => {
+  const n = { meaning: 0, tiles: 0, form: 0, context: 0, own: 0 };
+  for (const t of tasks) n[t.part!]++;
+  return n;
+};
+
+test('a review has fifteen different exercises in the Duolingo mix', () => {
+  for (const unit of ['t01u2', 't01u5']) {
+    const tasks = reviewTasks([t01], unit, progress([t01], unit));
+    assert.equal(new Set(ids(tasks)).size, 15);
+    assert.deepEqual(parts(tasks), REVIEW);
+    assert.equal(tasks[0].part, 'tiles');
+    assert(tasks.every((t, i) => t.part !== 'own' || tasks[i + 1]?.part !== 'own'));
+    assert(tasks.every((t) => t.id < unit));
+  }
+});
+
+test('new sentences come before the ones already seen, and then the oldest', () => {
+  const tasks = ids(reviewTasks([t01], 't01u2', progress([t01], 't01u2')));
+  for (const t of t01.units[0].reserve) assert(tasks.includes(t.id), t.id);
+  // Four of the six tile exercises are new, the other two were met in the first lesson.
+  const old = tasks.filter((id) => id.startsWith('t01u1l1'));
+  assert(old.includes('t01u1l1.05') && old.includes('t01u1l1.06'));
+});
+
+test('a mistake always returns, together with a similar new sentence', () => {
+  const late = [...path([t01])].filter((l) => l.id.startsWith('t01u3l6'))[0].tasks[0].id;
+  const p = progress([t01], 't01u5', [late, 't01u1l1.01']);
+  const tasks = ids(reviewTasks([t01], 't01u5', p));
+  assert(tasks.includes(late));
+  assert(tasks.includes('t01u1l1.01'), 'a definition may take the place of tiles');
+  assert(tasks.includes('t01u3r.01'));
+  assert.equal(new Set(tasks).size, 15);
+});
+
+test('exercises removed from the course are skipped', () => {
+  const p = progress([t01], 't01u2', ['t01u9l9.99', 'gone']);
+  assert.equal(reviewTasks([t01], 't01u2', { ...p, seen: undefined }).length, 15);
+});
+
+test('five exercises come from this topic and ten from earlier ones', () => {
+  const tasks = ids(reviewTasks([t01, t02], 't02u3', progress([t01, t02], 't02u3')));
+  assert.equal(tasks.length, 15);
+  assert.equal(tasks.filter((id) => id.startsWith('t02')).length, 5);
+});
+
+test('the first unit of a topic reviews only earlier topics, the very first has nothing to review', () => {
+  const tasks = ids(reviewTasks([t01, t02], 't02u1', progress([t01, t02], 't02u1')));
+  assert(tasks.length === 15 && tasks.every((id) => id.startsWith('t01')));
+  assert.deepEqual(reviewTasks([t01], 't01u1', progress([t01], 't01u1')), []);
+});
+
+test('a look ahead still shows a review when nothing is finished', () => {
+  assert.equal(reviewTasks([t01], 't01u3', initial('ru')).length, 15);
+});
+
+test('conversations and scenes that depend on an earlier choice never enter a review', () => {
+  const unit = t01.units[0];
+  const talk: Task = {
+    id: 't01u1l6.98',
+    part: 'own',
+    kind: 'talk',
+    prompt: 'Co dalej?',
+    sample: 'Nie wiem.',
+    goal: 'Powiedz.',
+    hint: '…',
+    why: '…',
+  };
+  const lesson = { ...unit.lessons[5], tasks: [...unit.lessons[5].tasks, talk] };
+  const changed = { ...t01, units: [{ ...unit, lessons: [lesson] }, ...t01.units.slice(1)] };
+  const p = { ...initial('ru'), completed: [lesson.id], mistakes: [talk.id] };
+  assert.equal(ids(reviewTasks([changed], 't01u2', p)).includes(talk.id), false);
+});
+
+test('the profile remembers the order in which exercises were met, but not while looking ahead', () => {
+  const lesson = t01.units[0].lessons[0];
+  const course = path([t01]);
+  let p = initial('ru');
+  let s = start(lesson, p);
+  for (let i = 0; i < 2; i++)
+    ({ profile: p, session: s } = advance(p, s, { verdict: 'correct' }, course));
+  assert.deepEqual(p.seen, { 't01u1l1.01': 1, 't01u1l1.02': 2 });
+  const ahead = advance(p, start(lesson, p, { preview: true }), { verdict: 'correct' }, course);
+  assert.deepEqual(ahead.profile.seen, p.seen);
+});
