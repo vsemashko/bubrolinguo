@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { Text, View, ScrollView, Pressable, StyleSheet } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { Mascot } from '../mascots/Mascot';
+import { Performer } from '../mascots/Mascot';
+import { release } from './keys';
 import { cast } from '../mascots/cast';
 import { VoicePreview } from './VoicePreview';
 import { actors, local, type Lesson } from './schema';
@@ -195,7 +196,12 @@ export function Trail({
                 {node(visible[0], 0)}
                 <View style={ui.middle}>
                   <View style={ui.host}>
-                    <Mascot presenter={{ id: actor, reduced }} size={107} reaction="signature" />
+                    <Performer
+                      key={actor}
+                      presenter={{ id: actor, reduced }}
+                      size={107}
+                      onPoke={release}
+                    />
                     <Text style={s.small}>{cast[actor].short}</Text>
                   </View>
                   {node(visible[1], 1)}

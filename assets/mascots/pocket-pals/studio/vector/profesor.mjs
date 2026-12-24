@@ -1,5 +1,7 @@
 // Profesor Żubrowski. Coordinates follow the selected Pocket Pals drawing.
 // A shadowless 500 × 540 stage starts at (302, 482), with hooves at y=988.
+import { isPresence, presence } from './presence.mjs';
+
 const rad = Math.PI / 180;
 const tau = Math.PI * 2;
 const n = (v) => Math.round(v * 100) / 100;
@@ -128,7 +130,7 @@ const defs =
     .join('') +
   '</defs>';
 
-function acting(event, t) {
+function acting(event, t, gaze) {
   const h = (a, b, c, d) => ramp(t, a, b) * (1 - ramp(t, c, d));
   const pulse = (a, b, c) => h(a, b, b, c);
   const sine = (cycles, start = 0) => Math.sin(tau * (cycles * t + start));
@@ -340,6 +342,21 @@ function acting(event, t) {
     s.gazeY = -0.65 * air;
     s.brow = -6 * s.raise;
     s.open = s.raise;
+  } else if (isPresence(event)) {
+    const { mouth, stress, sway, hand, blink, glance, rise } = presence(event, t, gaze);
+    s.jaw = mouth(0, 0, 0.72);
+    s.smile = 0.25 * hand;
+    s.nod += 5 * stress - 5 * rise;
+    s.turn = 2.5 * sway + 3 * glance;
+    s.dx = 3 * sway;
+    s.yaw = 9 * glance;
+    s.blink = blink;
+    s.brow = -4 * stress;
+    s.gazeX = 1.2 * glance;
+    s.gazeY = -1.1 * rise;
+    s.beard += 5 * stress + 3 * sway;
+    s.flick = 5 * stress;
+    s.offer = 0.4 * hand;
   } else {
     // A small question followed by a thoughtful stroke of his beard.
     const ponder = h(0.092, 0.303, 0.694, 0.878);
@@ -804,8 +821,8 @@ function armPose(p, near) {
   return { a, e, hand, opening, near };
 }
 
-function layout(event, t) {
-  const s = acting(event, t);
+function layout(event, t, gaze) {
+  const s = acting(event, t, gaze);
   const suit = space([553 + s.dx, 910 + s.dy - s.lift], s.lean, 553, 910);
   const head = space(offset(suit.map(553, 772), 0, s.nod), s.lean + s.turn, 553, 772);
   const tie = space(suit.map(592, 844 + s.tieY), s.lean + s.tie);
@@ -1224,8 +1241,8 @@ export function profesorRetry(t) {
   };
 }
 /** A single looping performance with no scene background or floor. */
-export function profesor(event, t) {
-  const p = layout(event, t);
+export function profesor(event, t, take, gaze) {
+  const p = layout(event, t, gaze);
   const { s, left, right, book } = p;
   const figure = feet(p) + upper(right) + upper(left) + jacket(p) + p.head.show(head(s));
   const arms = fore(left, book) + fore(right, book);

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { lessons, placement } from '../src/concert/engine.ts';
 import { bi } from '../src/concert/schema.ts';
-import { glossParts, tileWord, translation, wordKey } from '../src/concert/words.ts';
+import { glossParts, joined, tileWord, translation, wordKey } from '../src/concert/words.ts';
 import { lessonSounds, type Clip } from '../src/concert/sounds.ts';
 
 const lesson = {
@@ -164,4 +164,23 @@ test('missing browser clips use Polish speech and ignore late playback errors', 
   assert.equal(spoken[1].text, 'nowy');
   spoken[1].onend();
   assert.equal(done, 2);
+});
+
+test('punctuation stays on the line of its word', () => {
+  const parts = joined([
+    { text: '„' },
+    { text: 'Tak', key: 'tak' },
+    { text: ', ' },
+    { text: 'wracam', key: 'wracam' },
+    { text: '”. A ' },
+    { text: 'ty', key: 'ty' },
+    { text: '?' },
+  ]);
+  assert.deepEqual(parts, [
+    { before: '„', text: 'Tak', key: 'tak', after: ',' },
+    { text: ' ' },
+    { before: '', text: 'wracam', key: 'wracam', after: '”.' },
+    { text: ' A ' },
+    { before: '', text: 'ty', key: 'ty', after: '?' },
+  ]);
 });

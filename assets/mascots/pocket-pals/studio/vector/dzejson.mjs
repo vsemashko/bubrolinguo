@@ -1,5 +1,7 @@
 // Dzejson Kabanos. The pose is constructed in the boar's own drawing
 // coordinates. His supporting hoof lands at (140, 434) before projection.
+import { presence } from './presence.mjs';
+
 const rad = Math.PI / 180;
 const tau = 2 * Math.PI;
 const scale = 1.1;
@@ -602,7 +604,7 @@ export function dzejsonContact(t) {
   };
 }
 
-function acting(event, t) {
+function acting(event, t, gaze) {
   const pulse = (a, b, c) => beat(t, a, b, c);
   const stay = (a, b, c, d) => hold(t, a, b, c, d);
   const wave = (rate, phi = 0) => Math.sin(tau * (t * rate + phi));
@@ -805,6 +807,24 @@ function acting(event, t) {
       s.flick += 7 * flex * wave(4);
       break;
     }
+    case 'rest':
+    case 'talk': {
+      const { mouth, stress, sway, blink, glance, rise } = presence(event, t, gaze);
+      s.smile = mouth(0, 0.04, 0.85);
+      s.nod = 5 * stress + 1.8 * breath - 3 * rise;
+      s.tilt = 2.5 * sway - 5 * rise;
+      s.x = 3 * sway;
+      s.yaw = 8 * glance;
+      s.lookX = 1.2 * glance;
+      s.lookY = -1.2 * rise;
+      s.blink = blink;
+      s.brow = -3 * stress;
+      s.arch = 3 * stress;
+      s.ear += 3 * rise + 4 * stress;
+      s.hair += 2 * stress;
+      s.tail += 4 * sway;
+      break;
+    }
     case 'idle': {
       const turn = stay(0.07, 0.241, 0.439, 0.759);
       const nose = pulse(0.215, 0.284, 0.347) + 0.8 * pulse(0.345, 0.406, 0.498);
@@ -831,8 +851,8 @@ function acting(event, t) {
   }
   return s;
 }
-function pose(event, t) {
-  const s = acting(event, t);
+function pose(event, t, gaze) {
+  const s = acting(event, t, gaze);
   const body = space([206 + s.x, 351 + s.dy - s.lift], s.lean, [206, 351]);
   const skull = space(body.map([191, 151 + s.nod]), s.tilt + s.lean, [191, 151]);
   const glass = event === 'signature' ? fitShades(s, body, skull) : null;
@@ -861,8 +881,8 @@ export function dzejsonRetry(t) {
     offer: s.offer,
   };
 }
-export function dzejson(event, t) {
-  const { s, body, skull, left, right, glass } = pose(event, t);
+export function dzejson(event, t, take, gaze) {
+  const { s, body, skull, left, right, glass } = pose(event, t, gaze);
   const lower =
     body.draw(tail(s)) +
     leg(body.map([254, 375]), [254 + s.step, 429 - s.lift - s.kickFar], -s.heel, true) +

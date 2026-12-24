@@ -1,14 +1,23 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, AppState } from 'react-native';
 import type { MascotId } from './assignment';
-import type { Reaction } from './cast';
+import type { Act } from './cast';
+import type { Gaze } from './show';
+
+export type Eyes = { current: Gaze };
 
 export type ArtworkProps = {
   id: MascotId;
-  reaction: Reaction;
+  reaction: Act;
   take: number;
   size: number;
   reduced: boolean | undefined;
+  /** The character's own eyes. They keep their place from one scene to the next. */
+  eyes?: Eyes;
+  /** How many scenes it has played, so that its look wanders on. */
+  turn: number;
+  /** The scene has been played to its end. */
+  onEnd?: () => void;
 };
 
 /** Leave motion off until the platform answers, and prefer live updates over a stale read. */
@@ -37,18 +46,36 @@ export function useReducedMotion() {
 }
 
 /** Play once in elapsed time, and settle immediately if the learner leaves the app. */
-export function usePlayback(durationMs: number, enabled: boolean, draw: (phase: number) => void) {
+export function usePlayback(
+  durationMs: number,
+  enabled: boolean,
+  draw: (phase: number) => void,
+  onEnd?: () => void,
+  /** Quiet scenes need fewer frames, and run for as long as the screen is open. */
+  gapMs = 0
+) {
+  const ended = useRef(onEnd);
   useEffect(() => {
+    ended.current = onEnd;
+  });
+  // Before the first paint, so a scene takes over exactly where the last one stopped.
+  useLayoutEffect(() => {
     if (!enabled) return;
     let request = 0;
     let started = false;
     function start() {
       started = true;
       const startTime = performance.now();
+      let drawn = -Infinity;
       const tick = () => {
-        const phase = Math.min(1, (performance.now() - startTime) / durationMs);
-        draw(phase);
+        const now = performance.now();
+        const phase = Math.min(1, (now - startTime) / durationMs);
+        if (phase === 1 || now - drawn >= gapMs) {
+          draw(phase);
+          drawn = now;
+        }
         if (phase < 1) request = requestAnimationFrame(tick);
+        else ended.current?.();
       };
       tick();
     }
@@ -59,11 +86,12 @@ export function usePlayback(durationMs: number, enabled: boolean, draw: (phase: 
       } else if (started) {
         cancelAnimationFrame(request);
         draw(1);
+        ended.current?.();
       }
     });
     return () => {
       cancelAnimationFrame(request);
       subscription?.remove();
     };
-  }, [durationMs, enabled, draw]);
+  }, [durationMs, enabled, draw, gapMs]);
 }

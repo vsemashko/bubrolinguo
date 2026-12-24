@@ -1,5 +1,7 @@
 // Karolina. The drawing is modeled in artwork coordinates, with x=105 at the
 // left edge of the 500 × 540 stage. All anchors below use those same units.
+import { isPresence, presence } from './presence.mjs';
+
 const origin = 105;
 const rad = Math.PI / 180;
 const tau = 2 * Math.PI;
@@ -983,7 +985,7 @@ export function karolinaLift(event, t) {
   return event === 'lesson_complete' ? 32 * bounce(t) : 0;
 }
 
-function poseAt(event, t) {
+function poseAt(event, t, gaze) {
   const u = bound(t),
     early = hold(u, 0, 0.13, 0.86, 1);
   const H = (a, b, c, d) => hold(u, a, b, c, d);
@@ -1230,6 +1232,26 @@ function poseAt(event, t) {
     farAngle += 39 * reach + 55 * glide;
     farUpperLength += 8 * reach - 4 * glide;
     farLowerLength += 17 * reach + 8 * glide;
+  } else if (isPresence(event)) {
+    const { mouth, stress, sway, hand, blink, glance, rise } = presence(event, u, gaze);
+    s.open = mouth(0.88, 0.1, 0.95);
+    s.o = 0.3 * hand * (1 - s.open);
+    s.nod = 5 * stress - 5 * rise;
+    s.roll = 1.6 * sway;
+    s.hip = P(3 * sway, 1.5 * stress);
+    s.blink = blink;
+    s.brow = 4 * stress;
+    s.lookX = glance;
+    s.lookY = -rise;
+    s.turn = 0.3 * sway + 0.5 * glance;
+    s.tail = 0.5 * sway;
+    s.tailRoot = 0.3 * sway;
+    follow = 0.7 * sway - 0.5 * stress;
+    upper += 16 * hand;
+    lower += 96 * hand + 14 * stress;
+    lowerLength += 12 * hand;
+    open = 0.8 * hand;
+    angle += 14 * hand;
   } else {
     const sway = B(0, 0.36, 0.91),
       side = B(0.38, 0.69, 0.97);
@@ -1288,8 +1310,8 @@ export function karolinaContact(t) {
 }
 
 /** One continuous drawing of Karolina, with normalized scene time in [0,1]. */
-export function karolina(event, t) {
-  const s = poseAt(event, t);
+export function karolina(event, t, take, gaze) {
+  const s = poseAt(event, t, gaze);
   const behind = arm(s, false) + (s.farPawVisible ? '' : paw(s.back, false));
   const body = offset(s.hip.x, s.hip.y, rotate(s.roll, 380, 413, shirt(s)));
   const face = at(s.head.pivot, s.head.angle, offset(-371, -253, head(s)));

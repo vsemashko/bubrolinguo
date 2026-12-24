@@ -10,6 +10,7 @@ import { useGloss } from './Gloss';
 import { Spoken } from './Spoken';
 import { LessonHead, Tap, green, pale, s } from './design';
 import { focus, useKeys } from './keys';
+import type { Cue } from '../mascots/show';
 import { reveal } from './reveal';
 import type { useSounds } from './useSounds';
 import { useVoice } from './voice';
@@ -101,6 +102,12 @@ export function Story({
     return true;
   });
   const total = lesson.tasks.length;
+  const cue: Cue | undefined = solved
+    ? { act: 'correct', id: 'right' + index }
+    : misses.length
+      ? { act: 'try_again', id: index + '-' + misses.length }
+      : undefined;
+  const last = past.length + current.length - 1;
   // A new line grows the text, and the answer panel takes room from it.
   const toEnd = () => scroll.current?.scrollToEnd({ animated: !reduced });
   return (
@@ -134,8 +141,11 @@ export function Story({
             <Spoken
               key={i}
               line={line}
-              size={i === past.length + current.length - 1 ? 65 : undefined}
+              size={i === last ? 92 : undefined}
               reduced={reduced}
+              talking={voice.speaking && voice.activeActor === line[0] && i >= past.length}
+              cue={i === last ? cue : undefined}
+              start={i * 3}
               onPlay={() => speak(line)}
             >
               {gloss(line[1])}

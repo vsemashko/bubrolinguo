@@ -12,10 +12,11 @@ import {
 } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Button } from '../Button';
-import { Mascot } from '../mascots/Mascot';
+import { Mascot, Performer } from '../mascots/Mascot';
+import type { Cue } from '../mascots/show';
 import { cast } from '../mascots/cast';
 import { actors, local, type Lang, type Line, type Task, type Option } from './schema';
-import { taskActor } from './voice-profiles';
+import { companion, taskActor } from './voice-profiles';
 import {
   arguable,
   currentTask,
@@ -32,7 +33,7 @@ import {
 } from './engine';
 import { hasClips, isHeard, needs, type Skill } from './pause';
 import type { useSounds } from './useSounds';
-import { focus, hasKeys, useKeys } from './keys';
+import { focus, hasKeys, release, useKeys } from './keys';
 import { Choices } from './Choices';
 import { Flaw } from './Flaw';
 import { localServer } from './log';
@@ -144,10 +145,11 @@ export function Player({
     },
     []
   );
-  const actor = taskActor(t, lesson);
+  // The one the learner sees is the one who reads.
+  const alone = !t.listen && !t.lines && !hasClips(t);
+  const actor = alone ? companion(t) : taskActor(t, lesson);
   const speaker = actors[actor];
   const radioSpeaker = actors[voice.activeActor ?? actor];
-  const tutor = t.actor ?? lesson.actor;
   const isAudio = isHeard(t, lesson.kind);
   const sound: Line[] | undefined = t.listen ? [[actor, t.listen]] : isAudio ? t.lines : undefined;
   const opening = useRef(() => {
@@ -258,6 +260,23 @@ export function Player({
   const total = log.length + session.queue.length;
   const feedbackColor = retry ? '#fff1dc' : compare ? '#eef2fc' : pale;
   const withText = !!result || transcript;
+  // Every fourth right answer in a row is worth a leap.
+  const run = log.length - 1 - log.findLastIndex((a) => a.verdict !== 'correct');
+  const cue: Cue | undefined =
+    !result || compare
+      ? undefined
+      : { act: retry ? 'try_again' : run % 4 === 3 ? 'lesson_complete' : 'correct', id: 'answer' };
+  const mood = { cue, start: log.length * 3 };
+  const friend =
+    sound || t.lines ? null : (
+      <Performer
+        presenter={{ id: speaker, reduced }}
+        size={t.context ? 104 : 88}
+        talking={voice.speaking}
+        {...mood}
+        onPoke={release}
+      />
+    );
   const play = (text: string) => speak([[actor, text]]);
   const master = lesson.id === '09c' && t.id === '09.11';
   return (
@@ -289,14 +308,21 @@ export function Player({
               ? tr(' · Игрок ', ' · Player ') + (session.firstScore === undefined ? '1' : '2')
               : ''}
           </Text>
-          <Text style={s.title}>
-            {typeof t.prompt === 'string' ? gloss(t.prompt) : local(t.prompt, lang)}
-          </Text>
+          <View style={s.row}>
+            {t.context ? null : friend}
+            <Text style={[s.title, { flex: 1 }]}>
+              {typeof t.prompt === 'string' ? gloss(t.prompt) : local(t.prompt, lang)}
+            </Text>
+          </View>
           {t.context ? (
-            <View style={ui.context}>
-              <Text selectable style={s.name}>
-                {typeof t.context === 'string' ? gloss(t.context) : local(t.context, lang)}
-              </Text>
+            <View style={s.row}>
+              {friend}
+              <View style={[ui.context, friend && ui.said]}>
+                {friend ? <View style={ui.tail} /> : null}
+                <Text selectable style={s.name}>
+                  {typeof t.context === 'string' ? gloss(t.context) : local(t.context, lang)}
+                </Text>
+              </View>
             </View>
           ) : null}
           {t.picture ? (
@@ -309,7 +335,14 @@ export function Player({
           ) : null}
           {sound ? (
             <View style={[s.card, s.row]}>
-              <Mascot presenter={{ id: radioSpeaker, reduced }} size={82} reaction="idle" />
+              <Performer
+                key={radioSpeaker}
+                presenter={{ id: radioSpeaker, reduced }}
+                size={108}
+                talking={voice.speaking}
+                {...mood}
+                onPoke={release}
+              />
               <View style={{ flex: 1, gap: 5 }}>
                 <Text style={s.tag}>{cast[radioSpeaker].short}</Text>
                 <View style={s.flow}>
@@ -339,8 +372,10 @@ export function Player({
                 <Spoken
                   key={i}
                   line={line}
-                  size={i ? undefined : dialogue ? 97 : t.lines!.length === 1 ? 89 : 65}
+                  size={i ? undefined : dialogue || t.lines!.length === 1 ? 108 : 76}
                   reduced={reduced}
+                  talking={voice.speaking && voice.activeActor === line[0]}
+                  {...mood}
                   onPlay={() => speak([line])}
                 >
                   {gloss(line[1])}
@@ -522,7 +557,7 @@ export function Player({
                     {result.reply ? (
                       <Pressable
                         accessibilityRole="button"
-                        onPress={() => speak([[tutor, result.reply!]])}
+                        onPress={() => speak([[actor, result.reply!]])}
                         style={s.row}
                       >
                         <Mascot presenter={{ id: speaker, reduced }} size={52} reaction="correct" />
@@ -621,7 +656,28 @@ const ui = StyleSheet.create({
     backgroundColor: pale,
   },
   image: { width: '100%', height: 175, borderRadius: 20 },
+  said: {
+    borderWidth: 1.5,
+    borderLeftWidth: 1.5,
+    borderRadius: 18,
+    borderColor: line,
+    backgroundColor: 'white',
+  },
+  tail: {
+    position: 'absolute',
+    left: -7,
+    top: '50%',
+    marginTop: -6,
+    width: 12,
+    height: 12,
+    transform: [{ rotate: '45deg' }],
+    backgroundColor: 'white',
+    borderLeftWidth: 1.5,
+    borderBottomWidth: 1.5,
+    borderColor: line,
+  },
   context: {
+    flex: 1,
     padding: 16,
     borderLeftWidth: 4,
     borderColor: '#efb33d',

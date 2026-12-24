@@ -6,12 +6,12 @@ const source = (name) => readFileSync(join(studio, name + '.mjs'), 'utf8');
 
 // Package the same renderers as the playground in a standalone player.
 // Local file URLs cannot load a graph of ES modules in every browser.
-function bundle() {
-  // Follow the scene's named imports so the player and gallery share a cast.
-  return source('index')
+function bundle(file = 'index') {
+  // Follow the named imports so the player and gallery share a cast and its timing.
+  return source(file)
     .replace(
       /^import\s*\{([^}]+)\}\s*from ['"]\.\/(\w+)\.mjs['"];/gm,
-      (_, keys, name) => `const {${keys}}=(()=>{\n${source(name)}\nreturn {${keys}}})();`
+      (_, keys, name) => `const {${keys}}=(()=>{\n${bundle(name)}\nreturn {${keys}}})();`
     )
     .replace(/^export /gm, '');
 }

@@ -1,7 +1,8 @@
 import React, { type ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { Mascot } from '../mascots/Mascot';
+import { Mascot, Performer } from '../mascots/Mascot';
+import type { Cue } from '../mascots/show';
 import { cast } from '../mascots/cast';
 import { actors, type Line } from './schema';
 import { green, line as border, s } from './design';
@@ -11,6 +12,9 @@ export function Spoken({
   line: [actor, text],
   size,
   reduced,
+  talking = false,
+  cue,
+  start,
   onPlay,
   children,
 }: {
@@ -18,6 +22,11 @@ export function Spoken({
   /** Shows the moving character. Other lines get a small still portrait. */
   size?: number;
   reduced?: boolean;
+  /** The line is being read aloud. */
+  talking?: boolean;
+  /** What the character makes of the answer. */
+  cue?: Cue;
+  start?: number;
   onPlay: () => void;
   children: ReactNode;
 }) {
@@ -30,10 +39,14 @@ export function Spoken({
       onPress={onPlay}
     >
       {size ? (
-        <Mascot presenter={{ id, reduced }} size={size} reaction="idle" />
+        <Performer presenter={{ id, reduced }} {...{ size, talking, cue, start }} />
       ) : (
         <View style={[ui.face, { backgroundColor: cast[id].color }]}>
-          <Mascot presenter={{ id, reduced: true }} size={56} reaction="welcome" />
+          {talking ? (
+            <Performer presenter={{ id, reduced }} size={56} talking />
+          ) : (
+            <Mascot presenter={{ id, reduced: true }} size={56} reaction="welcome" />
+          )}
         </View>
       )}
       <View style={ui.bubble}>

@@ -63,3 +63,19 @@ export function glossParts(text: string, lesson: Lesson, task: Task, words: Word
   if (cursor < text.length) parts.push({ text: text.slice(cursor) });
   return parts;
 }
+
+type Joined = Part & { before?: string; after?: string };
+
+/** A word one can tap is a box, and a line may break beside a box. Punctuation goes with its word. */
+export function joined(parts: Part[]): Joined[] {
+  const rest = parts.map((p) => p.text);
+  const words = parts.map((part, i) => {
+    if (!part.key) return undefined;
+    const before = parts[i - 1]?.key ? '' : (rest[i - 1]?.match(/[^\s]*$/)?.[0] ?? '');
+    if (before) rest[i - 1] = rest[i - 1].slice(0, -before.length);
+    const after = parts[i + 1]?.key ? '' : (rest[i + 1]?.match(/^[^\s\p{L}\p{N}_]*/u)?.[0] ?? '');
+    if (after) rest[i + 1] = rest[i + 1].slice(after.length);
+    return { before, text: part.text, key: part.key, after };
+  });
+  return parts.flatMap<Joined>((_, i) => words[i] ?? (rest[i] ? { text: rest[i] } : []));
+}

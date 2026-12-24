@@ -2,6 +2,8 @@
 // space until the final translation to the stage. Positive angles turn right.
 /** @typedef {number[]} Point A coordinate pair in drawing or stage space. */
 /** @typedef {ReturnType<typeof performance>} Pose */
+import { presence } from './presence.mjs';
+
 const rad = Math.PI / 180;
 const stage = [30, 33];
 /** @type {(x: number) => number} */
@@ -74,7 +76,7 @@ const shoulderLeft = [174, 249],
   shoulderRight = [222, 247];
 
 /** @param {string} event @param {number} t */
-function performance(event, t) {
+function performance(event, t, gaze) {
   t = clamp(t);
   /** @param {number} a @param {number} b */
   const ramp = (a, b) => step((t - a) / (b - a));
@@ -294,6 +296,25 @@ function performance(event, t) {
       m.toeX = 9 * prep + 82 * split + 20 * land - 154 * extension;
       m.toeY += 6 * prep - 27 * split + 3 * land - 23 * extension;
       m.toeAngle = -22 * split + 76 * extension;
+      break;
+    }
+    case 'rest':
+    case 'talk': {
+      const { mouth, stress, sway, hand, blink, glance, rise } = presence(event, t, gaze);
+      m.jaw = mouth(0.57, 0.08, 1);
+      m.pitch = 6 * stress - 8 * rise;
+      m.headX = 2.5 * sway + 8 * glance;
+      m.dx = 2 * sway;
+      m.gazeX = 0.8 * glance;
+      m.gazeY = -0.9 * rise;
+      m.turn = 0.6 * Math.max(0, -glance);
+      m.blink = blink;
+      m.brow = 0.6 * stress;
+      m.joy = 0.4 * hand;
+      m.left += 13 * hand;
+      m.right += 20 * hand;
+      m.tipR += 9 * hand;
+      m.silk += 6 * sway + 4 * stress;
       break;
     }
     case 'idle': {
@@ -838,8 +859,8 @@ function notes(t) {
 /** Contents of the shared 500 × 540 stage, with no background or cast shadow.
  * @param {string} event @param {number} t
  */
-export function bociana(event, t) {
-  const m = performance(event, t);
+export function bociana(event, t, take, gaze) {
+  const m = performance(event, t, gaze);
   const frame = headFrame(m);
   const art =
     feathers(m, false) +

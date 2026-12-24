@@ -373,9 +373,9 @@ export function stillPhase(actor, event) {
 }
 
 /** Return the contents of a 500 × 540 stage, with unique paint IDs per instance. */
-export function pose(actor, event, t, { scope = '', shadow = true, take = 1 } = {}) {
+export function pose(actor, event, t, { scope = '', shadow = true, take = 1, gaze } = {}) {
   const phase = Math.max(0, Math.min(1, t));
-  const art = actor.draw(event, phase, take);
+  const art = actor.draw(event, phase, take, gaze);
   const height = actor.lift?.(event, phase, take) ?? 0;
   const [x, width] = actor.floor;
   const floor = shadow

@@ -1,5 +1,5 @@
 import { lessons } from './engine.ts';
-import type { Actor, Lesson, Task, Line } from './schema.ts';
+import { actors, type Actor, type Lesson, type Task, type Line } from './schema.ts';
 
 // Only used for browser speech when a recording is unavailable, including new AI replies.
 // Pre-recorded dialogue retains its original voice, pitch and delivery.
@@ -22,6 +22,13 @@ const originalHosts = new Map(
 
 export function taskActor(task: Task, lesson: Lesson): Actor {
   return task.actor ?? task.lines?.[0]?.[0] ?? originalHosts.get(task.id) ?? lesson.actor;
+}
+
+const everyone = Object.keys(actors) as Actor[];
+/** Who keeps the learner company in an exercise. It is always the same one. */
+export function companion({ id, actor }: { id: string; actor?: Actor }): Actor {
+  const sum = [...id].reduce((a, c) => a * 31 + c.charCodeAt(0), 7) % 9973;
+  return actor ?? originalHosts.get(id) ?? everyone[sum % everyone.length];
 }
 
 // Use actual lines from the lessons so the sampler never drifts from playback.

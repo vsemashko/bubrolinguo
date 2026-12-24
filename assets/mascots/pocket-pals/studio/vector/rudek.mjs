@@ -1,5 +1,7 @@
 // Pan Rudek. All moving objects and limbs share the character's local space.
 // Positive y points down. Positive rotation is clockwise, in degrees.
+import { presence } from './presence.mjs';
+
 const rad = Math.PI / 180;
 const tau = 2 * Math.PI;
 const root = { x: 85, y: 93.7, scale: 0.95 };
@@ -60,7 +62,7 @@ const defs = [
   dye('coffee', ['#361909', '#62351a', '#884e25']),
 ].join('');
 
-function acting(event, t) {
+function acting(event, t, gaze) {
   t = clamp(t);
   const ramp = (a, b) => {
     const x = clamp((t - a) / (b - a));
@@ -240,6 +242,23 @@ function acting(event, t) {
       m.tip += 12 * beat(0.293, 0.51, 0.689) - 14 * beat(0.685, 0.813, 0.963);
       break;
     }
+    case 'rest':
+    case 'talk': {
+      const { mouth, stress, sway, blink, glance, rise } = presence(event, t, gaze);
+      m.jaw = mouth(0, 0, 0.62);
+      m.nod = 3.5 * stress - 4 * rise;
+      m.turn = 3 * sway + 4 * glance;
+      m.dx = 2 * sway;
+      m.dy += 1.5 * stress;
+      m.blink = blink;
+      m.brow = 2.4 * stress;
+      m.lookX = 7 * glance;
+      m.lookY = -6 * rise;
+      m.flick = 0.4 * stress;
+      m.tail += 6 * sway;
+      m.tip += 8 * sway;
+      break;
+    }
     case 'idle': {
       const yawn = hold(0.24, 0.441, 0.535, 0.709),
         sigh = beat(0.58, 0.735, 0.901);
@@ -264,8 +283,8 @@ function acting(event, t) {
 
 // The head pivots at the neck. Every location used for a physical contact
 // is computed in the same frame that draws the feature.
-function pose(event, t) {
-  const m = acting(event, t);
+function pose(event, t, gaze) {
+  const m = acting(event, t, gaze);
   const chest = pivot([149 + m.dx, 350 + m.dy], [149, 350], m.lean);
   const head = pivot(point(chest, [157 + 7 * m.shake, 219 + m.nod]), [157, 219], m.turn + m.lean);
   return { m, chest, head };
@@ -882,8 +901,8 @@ function gripFront({ left, right }) {
 }
 
 /** Full-body vector performance. One normalized cycle; no baked stage or shadow. */
-export function rudek(event, t) {
-  const p = pose(event, t),
+export function rudek(event, t, take, gaze) {
+  const p = pose(event, t, gaze),
     { m } = p;
   const drink = event === 'signature' ? mugPose(p) : null;
   const left = armPose(p, true, drink),

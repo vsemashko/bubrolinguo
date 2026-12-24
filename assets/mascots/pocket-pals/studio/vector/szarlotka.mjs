@@ -1,5 +1,7 @@
 // Szarlotka. Draw in the coordinate system of the approved spaniel, then
 // place the whole rig once on the same 500 × 540 stage as the other actors.
+import { isPresence, presence } from './presence.mjs';
+
 const scale = 1.125;
 const ground = 389;
 const left = 37;
@@ -629,7 +631,7 @@ export function szarlotkaLift(event, t) {
   return scale * lift(event, t);
 }
 
-function pose(event, t) {
+function pose(event, t, gaze) {
   const u = clamp(t);
   const s = {
     hip: P(0, 0),
@@ -918,6 +920,24 @@ function pose(event, t) {
     d += 22 * reach + 48 * tuck + 109 * bow;
     backAngle += 36 * reach + 27 * bow;
     backOpen = reach;
+  } else if (isPresence(event)) {
+    const { mouth, stress, sway, hand, blink, glance, rise } = presence(event, u, gaze);
+    s.open = mouth(0.96, 0.12, 1);
+    s.nod = 7 * stress - 6 * rise;
+    s.roll = 2 * sway;
+    s.hip = P(4 * sway, 2 * stress);
+    s.blink = blink;
+    s.brow = 4 * stress;
+    s.gazeX = 0.9 * glance;
+    s.gazeY = -0.9 * rise;
+    s.turn = 0.3 * sway + 0.55 * glance;
+    s.earL += 6 * stress + 5 * rise;
+    s.earR += 5 * stress + 3 * rise;
+    s.wag += 6 * sway;
+    a += 14 * hand;
+    b -= 74 * hand + 12 * stress;
+    frontAngle -= 60 * hand;
+    frontOpen = 0.8 * hand;
   } else {
     // A sound catches one ear, then two sniffs lead her nose to the source.
     const perk = B(0.032, 0.16, 0.297);
@@ -980,8 +1000,8 @@ export function szarlotkaRetry(t) {
   };
 }
 
-export function szarlotka(event, t) {
-  const s = pose(event, t);
+export function szarlotka(event, t, take, gaze) {
+  const s = pose(event, t, gaze);
   const cranial = (art) => at(s.pivot, s.angle, offset(-207, -141, art));
   const innerEar = offset(
     0,

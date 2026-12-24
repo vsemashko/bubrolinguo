@@ -4,9 +4,13 @@ import { nativeArt } from '../../../../assets/mascots/pocket-pals/studio/learner
 import { durations, grids } from './cast';
 import { type ArtworkProps, usePlayback } from './motion';
 
+const hold = () => undefined;
+
 /** Load just the selected sheet. The parent clips it to a single square cell. */
-export function Artwork({ id, reaction, take, reduced, size }: ArtworkProps) {
+export function Artwork({ id, reaction: act, take, reduced, size, onEnd }: ArtworkProps) {
   const member = nativeArt[id];
+  // The sheets have no speaking or resting scenes yet.
+  const reaction = act === 'rest' || act === 'talk' ? 'idle' : act;
   const { still, atlases } = member[reaction];
   const first = reaction === 'signature' ? member.intro : member.rest;
   const grid = grids[reaction];
@@ -20,7 +24,8 @@ export function Artwork({ id, reaction, take, reduced, size }: ArtworkProps) {
     [grid]
   );
   const ready = reduced === false && loaded && !failed;
-  usePlayback(durations[reaction], ready, draw);
+  usePlayback(durations[act], ready && act !== 'rest', draw, onEnd);
+  usePlayback(durations.rest, reduced === false && act === 'rest', hold, onEnd);
 
   return (
     <>

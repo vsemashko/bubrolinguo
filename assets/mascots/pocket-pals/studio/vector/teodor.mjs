@@ -1,6 +1,8 @@
 // Teodor Mostowski. All distances use the same 500 x 540 stage, feet at y=506.
 // The head is drawn level, then turns about its own pivot. The sheet, the pencil
 // and each grip have independent local coordinate systems.
+import { isPresence, presence } from './presence.mjs';
+
 const rad = Math.PI / 180;
 const tau = Math.PI * 2;
 const mix = (a, b, t) => a + (b - a) * t;
@@ -823,7 +825,7 @@ function pencilGrip(p) {
 }
 
 const scale = 0.925;
-function acting(event, t, take) {
+function acting(event, t, take, gaze) {
   const pulse = (a, b, c) => arch(t, a, b, c);
   const stay = (a, b, c, d) => hold(t, a, b, c, d);
   const sin = (freq = 1, phase = 0) => Math.sin((t * freq + phase) * tau);
@@ -1045,6 +1047,22 @@ function acting(event, t, take) {
       s.blink = Math.max(pulse(0.145, 0.208, 0.282), cheer);
       s.leftWink = stay(0.736, 0.766, 0.809, 0.872);
     }
+  } else if (isPresence(event)) {
+    const { mouth, stress, sway, hand, blink, glance, rise } = presence(event, t, gaze);
+    s.open = mouth(0.23, 0.05, 1);
+    s.nod = 5 * stress + 1.5 * breath - 3 * rise;
+    s.tilt += 3 * sway + 2 * glance;
+    s.x = 3 * sway;
+    s.turn = 1.2 * sway;
+    s.blink = blink;
+    s.brow = -4 * stress;
+    s.lookX = glance;
+    s.lookY = -0.9 * rise;
+    s.pitch = -6 * rise;
+    s.yaw = 9 * glance;
+    s.tail += 5 * sway;
+    s.tie += 3 * sway;
+    s.rightLift = 0.34 * hand;
   } else {
     const scan = stay(0.06, 0.274, 0.427, 0.75);
     s.blink = Math.max(pulse(0.193, 0.221, 0.263), pulse(0.636, 0.66, 0.702));
@@ -1060,8 +1078,8 @@ function acting(event, t, take) {
   return s;
 }
 
-function layout(event, t, take) {
-  const s = acting(event, t, take);
+function layout(event, t, take, gaze) {
+  const s = acting(event, t, take, gaze);
   const suit = space(276 + s.x, 429 + s.dip - s.lift, s.turn, 276, 429);
   const skull = space(253 + s.x + s.turn * 1.65, 180 + s.dip + s.nod - s.lift, s.tilt, 255, 180);
   const draftingPose = event === 'signature' ? drafting(t, s) : null;
@@ -1159,7 +1177,7 @@ export function teodorContact(t) {
   };
 }
 
-export function teodor(event, t, take = 1) {
+export function teodor(event, t, take = 1, gaze = undefined) {
   const {
     s,
     suit,
@@ -1171,7 +1189,7 @@ export function teodor(event, t, take = 1) {
     draftingPose: p,
     near,
     far,
-  } = layout(event, t, take);
+  } = layout(event, t, take, gaze);
   const L = arm(leftShoulder, left, -1, s, event, !!p);
   const R = arm(rightShoulder, right, 1, s, event, !!p);
   const footL = foot(

@@ -8,5 +8,5 @@ export function pose(
   actor: Performer,
   event: string,
   phase: number,
-  options?: { scope?: string; shadow?: boolean; take?: number }
+  options?: { scope?: string; shadow?: boolean; take?: number; gaze?: { x: number; y: number } }
 ): string;

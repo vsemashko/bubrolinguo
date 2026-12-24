@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Image, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import type { SourceLanguage } from '@bubrolinguo/content-contracts';
@@ -6,7 +6,9 @@ import { copy } from '../copy';
 import { takeCount } from '../reaction-takes';
 import { Artwork } from './Artwork';
 import type { MascotId } from './assignment';
-import { cast, type Reaction } from './cast';
+import { cast, type Act } from './cast';
+import type { Eyes } from './motion';
+import { friendsOf, onEnd, onNews, opening, type Cue } from './show';
 
 export type Presenter = {
   id: MascotId;
@@ -20,12 +22,16 @@ export function Mascot({
   take = 0,
   replay = 0,
   size = 72,
+  eyes,
+  onEnd,
 }: {
   presenter: Presenter;
-  reaction: Reaction;
+  reaction: Act;
   take?: number;
   replay?: number;
   size?: number;
+  eyes?: Eyes;
+  onEnd?: () => void;
 }) {
   const { id, reduced } = presenter;
   return (
@@ -42,8 +48,64 @@ export function Mascot({
         take={take}
         size={size}
         reduced={reduced}
+        eyes={eyes}
+        turn={replay}
+        onEnd={onEnd}
       />
     </View>
+  );
+}
+
+/**
+ * A character that lives beside the exercise. It speaks with the voice, reacts to answers and
+ * plays its own scenes in between. A tap makes it greet you.
+ */
+export function Performer({
+  presenter,
+  size = 96,
+  talking = false,
+  cue,
+  start = 0,
+  onPoke,
+}: {
+  presenter: Presenter;
+  size?: number;
+  talking?: boolean;
+  cue?: Cue;
+  /** Where in its round the character begins. */
+  start?: number;
+  /** Without it the character does not take taps, so a bubble around it can. */
+  onPoke?: () => void;
+}) {
+  const [show, setShow] = useState(() => opening(start));
+  const [pokes, setPokes] = useState(0);
+  const eyes = useRef({ x: 0, y: 0 });
+  const current = onNews(show, { talking, cue, pokes });
+  if (current !== show) setShow(current);
+  const figure = (
+    <Mascot
+      presenter={presenter}
+      reaction={current.act}
+      take={current.n % takeCount}
+      replay={current.n}
+      size={size}
+      eyes={eyes}
+      onEnd={() => setShow(onEnd)}
+    />
+  );
+  if (!onPoke) return figure;
+  return (
+    <Pressable
+      accessible={false}
+      aria-hidden
+      focusable={false}
+      onPress={() => {
+        setPokes(pokes + 1);
+        onPoke();
+      }}
+    >
+      {figure}
+    </Pressable>
   );
 }
 
@@ -142,7 +204,17 @@ export function Celebration({
 }) {
   const [replay, setReplay] = useState(0);
   const { height, width } = useWindowDimensions();
-  const size = Math.floor(Math.min(164, height * 0.215, width * 0.44));
+  const size = Math.floor(Math.min(164, height * 0.215, width * 0.42));
+  const cue: Cue = { act: 'lesson_complete', id: 'done' + replay };
+  const [left, right] = friendsOf(presenter.id).map((id, i) => (
+    <Performer
+      key={id}
+      presenter={{ id, reduced: presenter.reduced }}
+      size={Math.floor(size * 0.64)}
+      cue={cue}
+      start={i + 1}
+    />
+  ));
   const active = presenter.reduced === false;
   const actor = cast[presenter.id];
   return (
@@ -153,27 +225,26 @@ export function Celebration({
       }
       disabled={!active}
       onPress={() => setReplay((n) => n + 1)}
-      style={[s.celebration, { backgroundColor: actor.color }]}
+      style={s.party}
     >
-      <Mascot
-        presenter={presenter}
-        size={size}
-        reaction="lesson_complete"
-        take={take}
-        replay={replay}
-      />
-      {active && (
-        <View style={s.replayMark}>
-          <Ionicons name="refresh" color="#35664a" size={18} accessible={false} aria-hidden />
-        </View>
-      )}
+      {left}
+      <View style={[s.celebration, { backgroundColor: actor.color }]}>
+        <Performer key={take} {...{ presenter, size, cue }} />
+        {active && (
+          <View style={s.replayMark}>
+            <Ionicons name="refresh" color="#35664a" size={18} accessible={false} aria-hidden />
+          </View>
+        )}
+      </View>
+      {right}
     </Pressable>
   );
 }
 
 const s = StyleSheet.create({
   strip: { width: '100%', aspectRatio: 1400 / 260, alignSelf: 'center' },
-  celebration: { alignSelf: 'center', borderRadius: 120, padding: 5 },
+  party: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'center' },
+  celebration: { borderRadius: 120, padding: 5 },
   replayMark: {
     position: 'absolute',
     bottom: 3,

@@ -49,6 +49,12 @@ defines durations, Polish lines and pose times. Each clip loops. The five
 lesson reactions share one resting pose for each character. Use durations
 in multiples of 100 ms so that both 60 fps and 50 fps exports use whole frames.
 
+Two more loops keep a character alive between its scenes. `rest` breathes, blinks
+and shifts its weight, and `talk` speaks. Both start and end in the resting pose.
+[Shared timing](studio/vector/presence.mjs) sets the rhythm, and each character
+decides what a nod or a turn of the head looks like. Pass `gaze` to `pose`, with
+`x` and `y` from -1 to 1, to choose where the character looks.
+
 ## In the learner
 
 The [learner](http://127.0.0.1:8086/) plays a greeting on Course and idle
@@ -58,10 +64,18 @@ returns for the celebration. Each question keeps its presenter across retries
 and offline resume. Teodor has three takes for greetings, correct answers,
 retries and completion. See the [casting rules](../../../apps/learner/RUNBOOK.md#lesson-characters).
 
+In the course, one character stands beside each exercise. It rests, plays an idle or
+signature scene every few seconds, speaks while a phrase is read aloud, and reacts
+to the answer. Its eyes follow the cursor, or the field while you type. Tap it to
+get a greeting. Every fourth right answer in a row gets the celebration, and three
+characters celebrate a finished lesson. [One file](../../../apps/learner/src/mascots/show.ts)
+decides what plays next.
+
 Web draws the local vectors. Native uses [bundled image sheets](studio/learner/),
 loading the current action on demand. A signature has 196 frames of 144 × 144
 pixels and other sheets have 144 frames of 168 × 168 pixels. Each texture is
-2016 × 2016 pixels. A matching opening pose covers loading. Reduced motion
+2016 × 2016 pixels. A matching opening pose covers loading. Native has no
+sheets for `rest` and `talk`, so the idle scene stands in for both. Reduced motion
 and image errors use an expressive still from the selected reaction.
 
 ## Export the animations

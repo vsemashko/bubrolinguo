@@ -5,6 +5,7 @@ import { Celebration } from '../mascots/Mascot';
 import { actors, local, type Lang } from './schema';
 import { currentTask, score, type Session } from './engine';
 import { Player } from './Player';
+import { companion } from './voice-profiles';
 import { Story } from './Story';
 import { s, Tap } from './design';
 import { Dictionary } from './Gloss';
@@ -39,7 +40,10 @@ function Summary({
   return (
     <ScrollView contentContainerStyle={[s.center, { justifyContent: 'center' }]}>
       <View style={[s.wrap, { paddingVertical: 16 }]}>
-        <Celebration presenter={{ id: actors[lesson.actor], reduced }} language={lang} />
+        <Celebration
+          presenter={{ id: actors[companion({ id: lesson.id })], reduced }}
+          language={lang}
+        />
         <Text style={[s.tag, { textAlign: 'center' }]}>{local(lesson.title, lang)}</Text>
         <Text style={[s.title, { textAlign: 'center' }]}>
           {jump

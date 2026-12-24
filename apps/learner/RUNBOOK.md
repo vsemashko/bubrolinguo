@@ -196,6 +196,9 @@ includes scenes where familiar pairs can appear with a guest. Those lessons
 remain unpublished. Match by scenario or lesson ID, independent of exercise
 format, translated prompts and grading.
 
+In the course, the exercise ID picks the character, so a repeated exercise brings back
+the same one. That character also reads the words aloud.
+
 The [animation guide](../../assets/mascots/pocket-pals/) covers the shared
 vector artwork and how to rebuild the bundled native sheets.
 

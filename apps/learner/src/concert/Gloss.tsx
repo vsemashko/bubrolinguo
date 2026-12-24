@@ -1,6 +1,13 @@
 import React, { createContext, useContext, useRef, useState } from 'react';
-import { Platform, StyleSheet, Text, View, type GestureResponderEvent } from 'react-native';
-import { glossParts, translation, type Words } from './words';
+import {
+  Platform,
+  StyleSheet,
+  Text,
+  View,
+  type GestureResponderEvent,
+  type TextStyle,
+} from 'react-native';
+import { glossParts, joined, translation, type Words } from './words';
 import { release } from './keys';
 import { ink } from './design';
 import type { Lang, Lesson, Task } from './schema';
@@ -26,10 +33,14 @@ export function useGloss(lesson: Lesson, task: Task, lang: Lang, say: (word: str
     });
   }
   const gloss = (text: string) =>
-    glossParts(text, lesson, task, words).map(({ text: part, key }, i) =>
+    joined(glossParts(text, lesson, task, words)).map(({ before, text: part, key, after }, i) =>
       key ? (
-        <Text key={i} accessibilityRole="button" style={ui.gloss} onPress={(e) => showWord(e, key)}>
-          {part}
+        <Text key={i} style={(before || after) && ui.together}>
+          {before}
+          <Text accessibilityRole="button" style={ui.gloss} onPress={(e) => showWord(e, key)}>
+            {part}
+          </Text>
+          {after}
         </Text>
       ) : (
         part
@@ -46,6 +57,7 @@ export function useGloss(lesson: Lesson, task: Task, lang: Lang, say: (word: str
 }
 
 const ui = StyleSheet.create({
+  together: Platform.select({ web: { whiteSpace: 'nowrap' }, default: {} }) as TextStyle,
   gloss: {
     textDecorationLine: 'underline',
     textDecorationStyle: 'dotted',

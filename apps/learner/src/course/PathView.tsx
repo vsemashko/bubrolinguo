@@ -1,7 +1,8 @@
 import React, { useRef } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { Mascot } from '../mascots/Mascot';
+import { Mascot, Performer } from '../mascots/Mascot';
+import { release } from '../concert/keys';
 import { actors, local, type Lesson } from '../concert/schema';
 import type { Profile } from '../concert/engine';
 import { Meter, Tap, gold, green, icons, ink, line, muted, s, type Glyph } from '../concert/design';
@@ -116,12 +117,20 @@ export function PathView({
           <Text style={[s.text, { color: '#f4fff5' }]}>{local(unit.goal, lang)}</Text>
         </View>
         <View style={ui.trail}>
-          <View style={ui.host} pointerEvents="none">
-            <Mascot
-              presenter={{ id: actors[host.actor], reduced: here ? reduced : true }}
-              size={112}
-              reaction={here ? 'signature' : 'idle'}
-            />
+          <View style={ui.host} pointerEvents="box-none">
+            {here ? (
+              <Performer
+                presenter={{ id: actors[host.actor], reduced }}
+                size={132}
+                onPoke={release}
+              />
+            ) : (
+              <Mascot
+                presenter={{ id: actors[host.actor], reduced: true }}
+                size={112}
+                reaction="idle"
+              />
+            )}
           </View>
           {unit.lessons.map(step)}
         </View>
