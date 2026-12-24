@@ -5,12 +5,12 @@ import { Performer } from '../mascots/Mascot';
 import { release } from '../concert/keys';
 import { actors, local, type Lang, type Lesson } from '../concert/schema';
 import { green, icons, line, muted, pale, s, type Glyph } from '../concert/design';
-import { counted } from './counted';
 import type { Practice } from './practice';
+import { WORDS } from './vocabulary';
 
 const glyphs: Record<string, Glyph> = {
   mistakes: 'construct',
-  recall: 'alarm',
+  words: 'layers',
   listen: 'headset',
   speak: 'mic',
 };
@@ -18,6 +18,8 @@ const glyphs: Record<string, Glyph> = {
 /** Practice at any time. It never moves the path. */
 export function PracticeView({
   sets,
+  counts,
+  onWords,
   replays,
   started,
   lang,
@@ -25,6 +27,10 @@ export function PracticeView({
   reduced,
 }: {
   sets: Practice[];
+  /** New words and words that are due. */
+  counts: { fresh: number; due: number };
+  /** The list of words opens first, and the lesson starts from it. */
+  onWords: () => void;
   /** Stories and broadcasts the learner has finished. */
   replays: Lesson[];
   started: (id: string) => boolean;
@@ -35,20 +41,13 @@ export function PracticeView({
   const tr = (ru: string, en: string) => (lang === 'ru' ? ru : en);
   const count = (id: string) => sets.find((set) => set.lesson.id === id)?.count ?? 0;
   const mistakes = count('mistakes');
-  const due = count('recall');
-  const words = counted(
-    due,
-    lang,
-    ['выражение', 'выражения', 'выражений'],
-    ['expression', 'expressions']
-  );
   const empty = sets.every((set) => !set.lesson.tasks.length);
   const greeting = empty
     ? tr('Пройди первый урок, и тут будет что повторить.', 'Finish a lesson and come back to me.')
     : mistakes
       ? tr('Накопились ошибки: ', 'Mistakes to fix: ') + mistakes + tr('. Разберём?', '. Shall we?')
-      : due
-        ? tr('Ошибок нет! Сегодня пора вспомнить ', 'No mistakes! Due today: ') + words + '.'
+      : counts.fresh + counts.due
+        ? tr('Ошибок нет! Выучим пять слов?', 'No mistakes! Shall we learn five words?')
         : tr('Ошибок нет! Послушаем или поговорим?', 'No mistakes! Shall we listen or talk?');
   const about: Record<string, string> = {
     mistakes: mistakes
@@ -57,21 +56,25 @@ export function PracticeView({
           'A mistake leaves the list once you get it right at the first try.'
         )
       : tr('Здесь появятся задания с ошибками.', 'Exercises you get wrong will show up here.'),
-    recall: due
-      ? words + tr(' на сегодня', ' for today')
-      : tr('На сегодня всё. Можно повторить пройденное.', 'Nothing is due. You can still review.'),
+    words: counts.fresh
+      ? tr('Новых: ', 'New: ') +
+        counts.fresh +
+        (counts.due ? tr(' · пора вспомнить: ', ' · due: ') + counts.due : '')
+      : counts.due
+        ? tr('Пора вспомнить: ', 'Due: ') + counts.due
+        : tr('Все слова знакомы.', 'You’ve met every word.'),
     listen: tr('Собери фразу на слух, пойми разговор.', 'Build what you hear, follow a talk.'),
     speak: tr('Скажи фразы по-польски.', 'Say the phrases in Polish.'),
   };
 
-  function row(l: Lesson, icon: Glyph, note: string, number = 0) {
+  function row(l: Lesson, icon: Glyph, note: string, number = 0, open = () => onOpen(l)) {
     const off = !l.tasks.length;
     return (
       <Pressable
         key={l.id}
         accessibilityRole="button"
         disabled={off}
-        onPress={() => onOpen(l)}
+        onPress={open}
         style={({ pressed }) => [ui.row, off && ui.off, pressed && { opacity: 0.7 }]}
       >
         <View style={ui.icon}>
@@ -104,8 +107,15 @@ export function PracticeView({
             <Text style={s.name}>{greeting}</Text>
           </View>
         </View>
+        <Text style={s.title}>{tr('Центр занятий', 'Practice hub')}</Text>
         {sets.map(({ lesson }) =>
-          row(lesson, glyphs[lesson.id], about[lesson.id], lesson.id === 'mistakes' ? mistakes : 0)
+          row(
+            lesson,
+            glyphs[lesson.id],
+            about[lesson.id],
+            lesson.id === 'mistakes' ? mistakes : 0,
+            lesson.id === WORDS ? onWords : undefined
+          )
         )}
         {replays.length ? (
           <>

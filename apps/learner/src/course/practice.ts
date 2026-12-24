@@ -1,9 +1,8 @@
 import type { Profile } from '../concert/engine.ts';
-import { isDue } from '../concert/memory.ts';
 import { blocked } from '../concert/pause.ts';
 import { bi, type Lesson, type LessonKind, type Task } from '../concert/schema.ts';
 import { finished, isWhole, type Topic } from './course.ts';
-import { reviewTasks } from './review.ts';
+import { courseWords, wordCounts, wordLesson } from './vocabulary.ts';
 
 const SIZE = 10;
 /** One exercise in two is a dictation, and the others are scenes. */
@@ -11,7 +10,7 @@ const DICTATIONS = SIZE / 2;
 
 export type Practice = {
   lesson: Lesson;
-  /** How many mistakes are left, or how many expressions are due. */
+  /** How many mistakes are left, or how many words are due. */
   count: number;
 };
 
@@ -60,6 +59,7 @@ export function practiceSets(topics: Topic[], p: Profile, now: number): Practice
         ...u.reserve,
         ...(u.extra?.tasks ?? []),
       ])
+      .concat(courseWords(topics).flatMap((w) => Object.values(w.tasks)))
       .map((t) => [t.id, t])
   );
   const missed = p.mistakes.flatMap((id) => every.get(id) ?? []);
@@ -87,7 +87,6 @@ export function practiceSets(topics: Topic[], p: Profile, now: number): Practice
     .flatMap((t, i) => [t, ...taken.slice(i, i + 1)])
     .concat(taken.slice(SIZE - taken.length));
 
-  const names = [...new Set(known.flatMap((t) => t.about ?? []))];
   const set = (
     id: string,
     kind: LessonKind,
@@ -108,14 +107,7 @@ export function practiceSets(topics: Topic[], p: Profile, now: number): Practice
       [...wrong, ...similar].slice(0, SIZE),
       missed.length
     ),
-    set(
-      'recall',
-      'review',
-      'szarlotka',
-      ['Пора вспомнить', 'Due today'],
-      reviewTasks(topics, undefined, p, now, (t) => !blocked(t, 'review', p.paused)),
-      names.filter((name) => isDue(p, name, now)).length
-    ),
+    { lesson: wordLesson(topics, p, now), count: wordCounts(topics, p, now).due },
     set('listen', 'listen', 'karolina', ['На слух', 'Listening'], listen),
     set(
       'speak',

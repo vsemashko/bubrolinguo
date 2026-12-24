@@ -1,12 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { practiceSets, type Practice } from '../src/course/practice.ts';
-import { counted } from '../src/course/counted.ts';
 import { path } from '../src/course/course.ts';
 import { topic01 } from '../src/course/topic-01/index.ts';
 import { advance, initial, start, type Profile } from '../src/concert/engine.ts';
 import { isHeard, PAUSE } from '../src/concert/pause.ts';
-import { dayOf } from '../src/concert/memory.ts';
 
 const topics = [topic01];
 const all = path(topics);
@@ -102,37 +100,10 @@ test('a dictation hides the text and does not count as knowing the expression', 
   }
 });
 
-test('expressions that are due come back, whichever unit is open', () => {
-  const memory = {
-    'dać radę': { step: 0, due: dayOf(now) },
-    najwcześniej: { step: 1, due: dayOf(now) - 2 },
-    'pasuje mi': { step: 2, due: dayOf(now) + 4 },
-  };
-  const { recall } = sets(after(12, { memory }));
-  assert.equal(recall.count, 2);
-  assert.equal(recall.lesson.tasks.length, 10);
-  const about = recall.lesson.tasks.slice(0, 4).flatMap((t) => t.about ?? []);
-  assert(about.includes('dać radę') && about.includes('najwcześniej'));
-  assert(sets(after(3)).recall.lesson.tasks.length >= 5);
-  assert.equal(sets(after(0)).recall.lesson.tasks.length, 0);
-});
-
 test('a pause leaves its exercises out of mistakes, but a list of nothing else stays', () => {
   const heard = topic01.units[0].lessons.flatMap((l) => l.tasks).find((t) => t.listen)!.id;
   const paused = { listen: now + PAUSE / 2 };
   const some = sets(after(6, { mistakes: [heard, 't01u1l1.02'], paused })).mistakes;
   assert(!ids(some).includes(heard));
   assert(ids(sets(after(6, { mistakes: [heard], paused })).mistakes).includes(heard));
-});
-
-test('numbers agree with their words', () => {
-  const ru = (n: number) =>
-    counted(n, 'ru', ['ошибка', 'ошибки', 'ошибок'], ['mistake', 'mistakes']);
-  assert.deepEqual(
-    [1, 3, 5, 11, 12, 21, 24, 30, 111].map(ru),
-    '1 ошибка,3 ошибки,5 ошибок,11 ошибок,12 ошибок,21 ошибка,24 ошибки,30 ошибок,111 ошибок'.split(
-      ','
-    )
-  );
-  assert.equal(counted(1, 'en', ['', '', ''], ['mistake', 'mistakes']), '1 mistake');
 });

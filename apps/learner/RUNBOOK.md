@@ -17,11 +17,15 @@ explains the levels and lesson types.
 - **Can't listen now** and **Can't speak now** put such exercises off for 15
   minutes. Opening a lesson that has nothing else ends the pause. Radio does not
   hold up the path meanwhile.
-- **Practice** is beside the path and never moves it: the learner’s mistakes,
-  expressions that are due, dictations and dialogues by ear, phrases aloud, and
+- The **Practice hub** (Центр занятий) is beside the path and never moves it: the
+  learner’s mistakes, words, dictations and dialogues by ear, phrases aloud, and
   finished stories and radio. A mistake leaves the list once it is solved at the
   first try without a hint. [practice.ts](src/course/practice.ts) builds the sets
-  from finished lessons, so a new unit needs nothing extra.
+  from finished lessons.
+- **Words** lists what the units met so far teach, 19 or 20 words in each. A
+  lesson takes five: at most three that are due, then new ones. A new word is
+  chosen from three, a familiar one is recalled. Words of a new unit go into its
+  [vocabulary.ts](src/course/topic-01/vocabulary.ts).
 - The review in a unit is put together when it opens: mistakes first, then the
   expressions that are due, then new sentences and whatever was met longest ago.
   An expression comes back after 1, 3, 7, 16 and 35 days, and the day after a mistake.

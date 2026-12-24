@@ -1,5 +1,6 @@
 import type { Label, Lesson, Task } from '../concert/schema.ts';
 import type { Words } from '../concert/words.ts';
+import type { Word } from './vocabulary.ts';
 
 export type Unit = {
   id: string;
@@ -14,6 +15,8 @@ export type Unit = {
   expressions: Record<string, string[]>;
   /** Other sentences with the same difficulty, for reviews and repeated mistakes. */
   reserve: Task[];
+  /** The words to keep from this unit, in their basic forms. */
+  vocabulary?: Word[];
   /** An optional task in the learner's own words. It never blocks the path. */
   extra?: Lesson;
 };

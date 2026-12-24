@@ -19,6 +19,7 @@ function Summary({
   reduced,
   onClose,
   onNext,
+  nextLabel,
   onSecond,
 }: {
   session: Session;
@@ -26,6 +27,7 @@ function Summary({
   reduced?: boolean;
   onClose: () => void;
   onNext?: () => void;
+  nextLabel?: string;
   onSecond: () => void;
 }) {
   const tr = (ru: string, en: string) => (lang === 'ru' ? ru : en);
@@ -115,7 +117,9 @@ function Summary({
         {handoff ? (
           <Button onPress={onSecond}>{tr('Начать второй раунд', 'Start round two')}</Button>
         ) : null}
-        {onNext ? <Button onPress={onNext}>{tr('Следующий урок', 'Next lesson')}</Button> : null}
+        {onNext ? (
+          <Button onPress={onNext}>{nextLabel ?? tr('Следующий урок', 'Next lesson')}</Button>
+        ) : null}
         <Tap icon="footsteps" onPress={onClose} label={tr('К занятиям', 'Back to lessons')} />
       </View>
     </ScrollView>
@@ -131,6 +135,7 @@ export function LessonHost({
   reduced,
   words = none,
   onNext,
+  nextLabel,
   children,
 }: {
   course: Sessions;
@@ -139,6 +144,7 @@ export function LessonHost({
   /** Translations for the words of every lesson. */
   words?: Words;
   onNext?: () => void;
+  nextLabel?: string;
   children: ReactNode;
 }) {
   const { profile, sounds, active, done, failed, notice, open, update, answer, leave } = course;
@@ -209,6 +215,7 @@ export function LessonHost({
               reduced={reduced}
               onClose={leave}
               onNext={onNext}
+              nextLabel={nextLabel}
               onSecond={() => open(done.lesson, { firstScore: score(done) })}
             />
           ) : (

@@ -31,9 +31,11 @@ export function Tabs({
         onPress={() => onTab(id)}
         style={[ui.tab, selected && ui.selected]}
       >
-        <Ionicons name={icon} size={22} color={selected ? green : muted} />
+        <View>
+          <Ionicons name={icon} size={22} color={selected ? green : muted} />
+          {count ? <Text style={ui.badge}>{count > 99 ? '99+' : count}</Text> : null}
+        </View>
         <Text style={[ui.label, selected && { color: green }]}>{label}</Text>
-        {count ? <Text style={ui.badge}>{count}</Text> : null}
       </Pressable>
     );
   }
@@ -41,7 +43,7 @@ export function Tabs({
     <View style={ui.bar}>
       <View accessibilityRole="tablist" style={ui.tabs}>
         {item('path', 'map', tr('Учиться', 'Learn'))}
-        {item('practice', 'barbell', tr('Практика', 'Practice'), mistakes)}
+        {item('practice', 'barbell', tr('Центр занятий', 'Practice hub'), mistakes)}
       </View>
     </View>
   );
@@ -61,14 +63,18 @@ const ui = StyleSheet.create({
   },
   selected: { backgroundColor: pale },
   label: { fontSize: 16, fontWeight: '700', color: muted },
+  // On the corner of the icon: beside the label there is no room for it on a phone.
   badge: {
-    minWidth: 24,
-    paddingHorizontal: 7,
-    paddingVertical: 2,
-    borderRadius: 12,
+    position: 'absolute',
+    right: 10,
+    top: -8,
+    minWidth: 18,
+    paddingHorizontal: 5,
+    paddingVertical: 1,
+    borderRadius: 9,
     overflow: 'hidden',
     textAlign: 'center',
-    fontSize: 13,
+    fontSize: 11,
     fontWeight: '800',
     color: 'white',
     backgroundColor: '#a34f25',

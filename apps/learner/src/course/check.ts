@@ -1,6 +1,7 @@
 import type { Label, Lesson, Option, Part, Task } from '../concert/schema.ts';
 import { glossParts, wordKey } from '../concert/words.ts';
 import type { Topic, Unit } from './course.ts';
+import { courseWords } from './vocabulary.ts';
 
 type Mix = Record<Part, number>;
 const mix = (meaning: number, tiles: number, form: number, context: number, own: number): Mix => ({
@@ -184,7 +185,8 @@ const tappable = (t: Task) => [
 ];
 
 /** Words without a translation, and translations nobody can open. */
-export function wordProblems({ id, units, words: dictionary }: Topic): string[] {
+export function wordProblems(topic: Topic): string[] {
+  const { id, units, words: dictionary } = topic;
   const found: string[] = [];
   const missing = new Set<string>();
   const used = new Set<string>();
@@ -193,6 +195,9 @@ export function wordProblems({ id, units, words: dictionary }: Topic): string[] 
     { ...u.lessons[0], glossary: undefined, tasks: u.reserve },
     ...(u.extra ? [u.extra] : []),
   ]);
+  const examples = courseWords([topic]).map((w) => w.tasks.meaning);
+  if (examples.length)
+    lessons.push({ ...units[0].lessons[0], glossary: undefined, tasks: examples });
   for (const l of lessons) {
     for (const t of l.tasks) {
       // The expression in question stays hidden only until the answer.
