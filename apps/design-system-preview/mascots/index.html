@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fffcf5" />
+    <title>Mascot playground · Bubrolinguo</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="playground.mjs"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a class="brand" href="../?lang=en">bubrolinguo</a>
+        <a class="back" href="../?lang=en"><i aria-hidden="true">&#61739;</i> Course preview</a>
+      </header>
+      <div class="title">
+        <h1>Pocket Pals</h1>
+        <div class="editions">
+          <a id="together" hidden href="cast.html">All seven</a>
+          <a id="latest" hidden href="./">Latest cast</a>
+          <a id="switch" href="?style=archive">Earlier set</a>
+        </div>
+      </div>
+      <nav id="cast" aria-label="Choose a character"></nav>
+      <div class="workspace">
+        <section class="player" aria-label="Animation player">
+          <div class="stage" id="stage">
+            <div class="bubble" lang="pl" id="speech"></div>
+            <div class="art">
+              <img id="still" alt="" hidden />
+              <canvas id="sprite" hidden></canvas>
+              <canvas id="vector" width="640" height="640" hidden></canvas>
+              <svg id="performance" viewBox="0 0 500 540" aria-hidden="true" hidden></svg>
+            </div>
+            <button
+              type="button"
+              class="scale"
+              id="scale"
+              aria-pressed="false"
+              aria-label="Preview at lesson size"
+              title="Preview at lesson size"
+            >
+              <i aria-hidden="true">&#62771;</i> <span>Lesson size</span>
+            </button>
+          </div>
+          <div class="transport">
+            <button id="play" class="play" aria-label="Play" disabled>
+              <i aria-hidden="true">&#62662;</i>
+            </button>
+            <div class="timeline">
+              <input
+                id="seek"
+                aria-label="Animation position"
+                type="range"
+                min="0"
+                max="1"
+                step="1"
+                value="0"
+                disabled
+              />
+              <small id="time">0.00 s</small>
+            </div>
+            <select id="speed" aria-label="Playback speed">
+              <option value="0.25">¼×</option>
+              <option value="0.5">½×</option>
+              <option value="1" selected>1×</option>
+              <option value="1.25">1.25×</option>
+              <option value="1.5">1.5×</option>
+            </select>
+            <button id="loop" aria-label="Loop" title="Loop" aria-pressed="false">
+              <i aria-hidden="true">&#62767;</i>
+            </button>
+          </div>
+        </section>
+        <section class="panel" aria-label="Reaction settings">
+          <div class="actor">
+            <h2 id="name"></h2>
+            <p id="personality" hidden></p>
+          </div>
+          <div class="group">
+            <h3>Reaction</h3>
+            <div id="events" role="group" aria-label="Reaction"></div>
+          </div>
+          <div class="takes">
+            <div class="takes-title">
+              <h3 id="choices">Variations</h3>
+              <button type="button" id="next" hidden>
+                Next take <i aria-hidden="true">&#62686;</i>
+              </button>
+            </div>
+            <div id="variations" role="group" aria-label="Variation"></div>
+          </div>
+          <div class="extras">
+            <label class="motion">
+              <input id="reduce" type="checkbox" /> Still poses <span id="system"></span>
+            </label>
+            <a id="movie" href="pocket-pals.mp4"
+              ><i aria-hidden="true">&#62662;</i> Watch the cast</a
+            >
+          </div>
+          <span id="announcement" class="sr-only" aria-live="polite"></span>
+          <p id="status" role="status">Loading the cast…</p>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

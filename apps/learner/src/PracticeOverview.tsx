@@ -4,6 +4,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import type { ActiveSession, Exercise, SourceLanguage } from '@bubrolinguo/content-contracts';
 import { Button } from './Button';
 import { copy } from './copy';
+import { ActivityMascot, type Presenter } from './mascots/Mascot';
 export interface PracticeMistake {
   mistakeId: string;
   exerciseId: string;
@@ -14,6 +15,7 @@ export interface PracticeMistake {
 }
 export function PracticeOverview({
   language,
+  presenter,
   mistakes,
   loading,
   error,
@@ -24,6 +26,7 @@ export function PracticeOverview({
   onResume,
 }: {
   language: SourceLanguage;
+  presenter: Presenter;
   mistakes: PracticeMistake[] | null;
   loading: boolean;
   error: string;
@@ -49,9 +52,7 @@ export function PracticeOverview({
       ) : null}
       <View style={s.card}>
         <View style={s.cardHeader}>
-          <View style={s.icon}>
-            <Ionicons accessible={false} aria-hidden name="barbell" size={30} color="#657ca3" />
-          </View>
+          <ActivityMascot presenter={presenter} />
           <View style={s.grow}>
             <Text style={s.title}>{t.mistakesTitle}</Text>
             <Text style={s.body}>{t.practiceDescription}</Text>
@@ -131,7 +132,6 @@ const s = StyleSheet.create({
     gap: 17,
   },
   cardHeader: { flexDirection: 'row', gap: 14, alignItems: 'center' },
-  icon: { backgroundColor: '#edf1f8', borderRadius: 14, padding: 12 },
   grow: { flex: 1, minWidth: 0, gap: 5 },
   title: { fontSize: 19, lineHeight: 25, fontWeight: '700', color: '#35543e' },
   body: { fontSize: 15, lineHeight: 23, color: '#526357', flexShrink: 1 },

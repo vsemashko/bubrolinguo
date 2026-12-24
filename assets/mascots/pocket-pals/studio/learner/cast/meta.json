@@ -1,0 +1,76 @@
+{
+  "durations": {
+    "signature": 3500,
+    "welcome": 1900,
+    "correct": 1800,
+    "try_again": 2400,
+    "lesson_complete": 2600,
+    "idle": 3000
+  },
+  "members": [
+    {
+      "id": "teodor-mostowski",
+      "short": "Teodor",
+      "name": "Teodor Mostowski",
+      "color": "#fbedd2",
+      "greeting": "Cześć!",
+      "signature": "Mam plan!"
+    },
+    {
+      "id": "pan-rudek",
+      "short": "Pan Rudek",
+      "name": "Pan Rudek",
+      "color": "#fbecd9",
+      "greeting": "No, hej.",
+      "signature": "Najpierw kawa."
+    },
+    {
+      "id": "wydra-karolina",
+      "short": "Karolina",
+      "name": "Karolina",
+      "color": "#dfefe6",
+      "greeting": "Hej, hej!",
+      "signature": "Łap!"
+    },
+    {
+      "id": "dzejson-kabanos",
+      "short": "Dzejson",
+      "name": "Dzejson Kabanos",
+      "color": "#e5ecf5",
+      "greeting": "Siema!",
+      "signature": "Bułka z masłem!"
+    },
+    {
+      "id": "profesor-zubrowski",
+      "short": "Profesor",
+      "name": "Profesor Żubrowski",
+      "color": "#e2edd6",
+      "greeting": "Witaj!",
+      "signature": "Eureka!"
+    },
+    {
+      "id": "szarlotka",
+      "short": "Szarlotka",
+      "name": "Szarlotka",
+      "color": "#ffe9d9",
+      "greeting": "Hej!",
+      "signature": "Łap!"
+    },
+    {
+      "id": "bociana",
+      "short": "Bociana",
+      "name": "Bociana",
+      "color": "#eee6f4",
+      "greeting": "Dzień dobry!",
+      "signature": "La, la, la!"
+    }
+  ],
+  "grids": {
+    "signature": 14,
+    "welcome": 12,
+    "correct": 12,
+    "try_again": 12,
+    "lesson_complete": 12,
+    "idle": 12
+  }
+}

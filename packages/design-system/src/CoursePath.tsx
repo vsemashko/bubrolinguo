@@ -150,45 +150,45 @@ function LessonNode({
           width: itemWidth,
           marginLeft: (width - itemWidth) / 2 + offset,
           alignItems: 'center',
-          gap: 4,
+          gap: 2,
         }}
       >
-        {current && (
-          <View style={s.callout}>
-            <AppText variant="caption" style={{ fontWeight: '800', color: t.color.onAccent }}>
-              {startLabel}
-            </AppText>
-          </View>
-        )}
         <Pressable
           testID={`lesson-${lesson.id}`}
           accessibilityRole="button"
           accessibilityLabel={`${lesson.title}. ${statusText}`}
           accessibilityState={{ disabled: !available }}
-        aria-disabled={!available}
+          aria-disabled={!available}
           disabled={!available}
           onPress={() => onOpen(lesson)}
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}
           style={({ pressed }) => [
-            s.ring,
-            current && s.currentRing,
-            focused && s.focusRing,
+            s.lessonButton,
             pressed && { transform: [{ translateY: 2 }] },
           ]}
         >
-          <View
-            style={[
-              s.node,
-              (current || completed) && s.nodeAvailable,
-              completed && s.nodeCompleted,
-            ]}
-          >
-            <Ionicons
-              name={icon}
-              size={32}
-              color={available ? t.color.onPrimary : t.color.disabledInk}
-            />
+          {current && (
+            <View style={s.callout}>
+              <AppText variant="caption" style={{ fontWeight: '800', color: t.color.onAccent }}>
+                {startLabel}
+              </AppText>
+            </View>
+          )}
+          <View style={[s.ring, current && s.currentRing, focused && s.focusRing]}>
+            <View
+              style={[
+                s.node,
+                (current || completed) && s.nodeAvailable,
+                completed && s.nodeCompleted,
+              ]}
+            >
+              <Ionicons
+                name={icon}
+                size={28}
+                color={available ? t.color.onPrimary : t.color.disabledInk}
+              />
+            </View>
           </View>
         </Pressable>
         <AppText variant="label" style={{ fontWeight: '700', textAlign: 'center' }}>
@@ -227,7 +227,7 @@ function LessonNode({
           </AppText>
           <Image
             source={mascotSource}
-            style={{ width: 88, height: 88 }}
+            style={{ width: 72, height: 72, borderRadius: 36 }}
             resizeMode="contain"
             accessible={false}
           />
@@ -242,19 +242,21 @@ const s = StyleSheet.create({
   chapter: {
     backgroundColor: t.color.primary,
     borderRadius: 16,
-    padding: 14,
-    gap: 4,
-    marginBottom: 12,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+    gap: 1,
+    marginBottom: 8,
     marginTop: 4,
   },
   chapterPlanned: { backgroundColor: t.color.selected, marginTop: 30 },
-  row: { paddingBottom: 4, minHeight: 120 },
-  ring: { padding: 4, borderWidth: 3, borderColor: 'transparent', borderRadius: 999 },
+  row: { paddingBottom: 3, minHeight: 102 },
+  lessonButton: { alignItems: 'center', gap: 3 },
+  ring: { padding: 2, borderWidth: 3, borderColor: 'transparent', borderRadius: 999 },
   currentRing: { borderColor: t.color.accent },
   focusRing: { borderColor: t.color.focus },
   node: {
-    width: 64,
-    height: 64,
+    width: 54,
+    height: 54,
     borderRadius: 999,
     backgroundColor: t.color.disabled,
     borderBottomWidth: 4,
@@ -271,7 +273,7 @@ const s = StyleSheet.create({
   },
   connector: {
     width: 4,
-    height: 14,
+    height: 10,
     backgroundColor: t.color.divider,
     borderRadius: 4,
     marginVertical: 0,
@@ -280,7 +282,7 @@ const s = StyleSheet.create({
     backgroundColor: t.color.accent,
     borderRadius: 10,
     paddingHorizontal: 12,
-    paddingVertical: 6,
+    paddingVertical: 4,
     marginBottom: 0,
   },
   mascot: { position: 'absolute', right: 0, top: 0, width: 88, alignItems: 'center', gap: 4 },

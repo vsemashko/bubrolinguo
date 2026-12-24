@@ -29,7 +29,7 @@ import {
 
 // Metro resolves static native assets through require.
 // eslint-disable-next-line @typescript-eslint/no-require-imports
-const portrait = require('./assets/teodor.png');
+const portrait = require('../../assets/mascots/pocket-pals/studio/learner/avatar.png');
 const AppRoot = Platform.OS === 'ios' ? SafeAreaView : View;
 type Page = 'course' | 'words' | 'account' | 'components';
 const words = [
@@ -154,13 +154,23 @@ export default function App() {
         <View style={s.main}>
           <View style={s.topbar}>
             {!desktop ? (
-              <AppText variant="heading" tone="primary" style={{ fontWeight: '800', fontSize: 25 }}>
+              <AppText variant="heading" tone="primary" style={{ fontWeight: '800', fontSize: 23, flexShrink: 1 }}>
                 bubrolinguo
               </AppText>
             ) : (
               <AppText variant="label">
                 {tr('Польский шаг за шагом', 'Polish, step by step')}
               </AppText>
+            )}
+            {Platform.OS === 'web' && !__DEV__ && (
+              <Pressable
+                accessibilityRole="link"
+                accessibilityLabel={tr('Открыть персонажей', 'Open mascot playground')}
+                onPress={() => window.location.assign('/mascots/')}
+                style={s.castLink}
+              >
+                <Ionicons name="paw" size={22} color={t.color.primary} />
+              </Pressable>
             )}
             <Pressable
               accessibilityRole="button"
@@ -648,6 +658,13 @@ const s = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     gap: 8,
+  },
+  castLink: {
+    marginLeft: 'auto',
+    width: 44,
+    minHeight: 44,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   demoBadge: {
     minWidth: 48,

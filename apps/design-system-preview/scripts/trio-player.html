@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pocket Pals · Animation player</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:1180px;color:var(--foreground,#263a30);font:14px/1.35 var(--font-sans,system-ui)}
+nav,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+nav{padding-bottom:12px}
+footer{padding-top:10px}
+button,select{cursor:pointer;font:inherit;font-weight:600;min-height:38px;border:1px solid var(--border,#d4dccf);color:inherit;background:var(--background,#fff);border-radius:24px;padding:7px 14px}
+button[aria-pressed=true]{background:#265e45;color:#fff;border-color:#265e45}
+button:hover,select:hover{border-color:var(--foreground,#315b40)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--ring,#3a77a8);outline-offset:2px}
+figure{margin:0;background:#fff6e8;border-radius:var(--radius,18px);overflow:hidden}
+svg{display:block;width:100%;height:auto;cursor:zoom-in;touch-action:manipulation}
+svg>*{pointer-events:none}
+.solo svg{height:min(88vw,440px);cursor:zoom-out}
+input{min-width:50px;flex:1;accent-color:#286347;height:28px;cursor:pointer;margin:0}
+output{color:var(--muted-foreground,#4d6151);font-variant-numeric:tabular-nums;min-width:36px;font-size:12px}
+#toggle{min-width:74px}
+@media(min-width:950px){body{padding-block:26px}}
+@media(max-width:630px){button,select{font-size:12px;padding:6px 9px}nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding-bottom:8px}footer{gap:6px}#toggle{min-width:54px}output{display:none}}
+@media(max-width:440px){footer input{order:-1;flex:1 0 100%}footer{justify-content:space-between}#actor{max-width:108px}}
+</style>
+</head>
+<body data-group="all">
+<nav aria-label="Choose a reaction">
+<button aria-pressed="false" data-event="signature">Signature</button>
+<button aria-pressed="false" data-event="welcome">Hello</button>
+<button aria-pressed="false" data-event="correct">Correct</button>
+<button aria-pressed="true" data-event="try_again">Try again</button>
+<button aria-pressed="false" data-event="lesson_complete">Celebrate</button>
+<button aria-pressed="false" data-event="idle">Idle</button>
+</nav>
+<figure><svg id="stage" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 1080" role="img" aria-label="Pocket Pals"></svg></figure>
+<footer>
+<select id="actor" aria-label="Focus on a character or group">
+<optgroup label="Together"><option value="all">All seven</option><option value="four">New four</option><option value="trio">Original trio</option></optgroup>
+<optgroup id="individuals" label="Solo"></optgroup>
+</select>
+<button id="toggle">Play</button>
+<input id="time" type="range" min="0" step="1" value="0" aria-label="Animation position">
+<output id="stamp">0.0 s</output>
+<select id="speed" aria-label="Playback speed"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select>
+<button id="replay">Replay</button>
+</footer>
+<script>
+/* studio */
+const $ = id=> document.getElementById(id);
+const art=$('stage'), time=$('time'), toggle=$('toggle');
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+const narrow=matchMedia('(max-width: 560px)');
+const params=new URLSearchParams(location.search);
+const groupParam=params.get('group');
+let ensemble=['all','four','trio'].includes(groupParam)?groupParam:document.body.dataset.group;
+let actor,layout;
+let event,ms=0,previous=0,request=0;
+const choices=$('actor');
+for (const member of castMembers){
+  $('individuals').append(new Option(member.short,member.id));
+}
+function focusOn(id){
+  actor=castMembers.find(member=>member.id===id);
+  if(!actor)ensemble=id;
+  layout=arrangement(ensemble,narrow.matches);
+  choices.value=id;
+  art.parentElement.classList.toggle('solo',Boolean(actor));
+  art.setAttribute('viewBox',actor?'0 0 500 540':'0 0 '+layout.width+' '+layout.height);
+  if(event){describe();show(ms)}
+}
+function describe(){
+  const visible=actor?[actor]:layout.rows.flat();
+  const label=visible.map(a=>a.name+' · '+a.shots[event][0]).join(', ');
+  art.setAttribute('aria-label',label);
+}
+function show(value){
+  ms=value;
+  const phase=ms/durations[event];
+  art.innerHTML=actor?pose(actor,event,phase):groupPose(event,phase,{group:ensemble,compact:narrow.matches});
+  time.value=ms;
+  $('stamp').textContent=(ms/1000).toFixed(1)+' s';
+}
+function pause(){
+  cancelAnimationFrame(request);
+  request=0;
+  toggle.textContent='Play';
+}
+function frame(now){
+  const delta=Math.max(0,now-previous);
+  previous=now;
+  show((ms+delta*Number($('speed').value))%durations[event]);
+  request=requestAnimationFrame(frame);
+}
+function play(){
+  pause();
+  toggle.textContent='Pause';
+  previous=performance.now();
+  request=requestAnimationFrame(frame);
+}
+function select(key){
+  pause();
+  event=key;
+  time.max=durations[event];
+  document.querySelectorAll('nav button').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.event===event)));
+  describe();
+  show(motion.matches?(actor?stillPhase(actor,event):.45)*durations[event]:0);
+  if(!motion.matches)play();
+}
+choices.onchange=()=>focusOn(choices.value);
+narrow.onchange=()=>focusOn(choices.value);
+art.onclick=(e)=>{
+  if(actor){focusOn(ensemble);return}
+  const pt=art.createSVGPoint();
+  pt.x=e.clientX;
+  pt.y=e.clientY;
+  const {x,y}=pt.matrixTransform(art.getScreenCTM().inverse());
+  const row=layout.rows[Math.floor(y/540)];
+  if(!row)return;
+  const picked=row[Math.floor((x-(layout.width-row.length*500)/2)/500)];
+  if(picked)focusOn(picked.id);
+};
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>select(b.dataset.event));
+time.oninput=()=>{pause();show(Number(time.value))};
+toggle.onclick=()=>request?pause():play();
+$('replay').onclick=()=>{show(0);play()};
+motion.onchange=()=>select(event);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+focusOn(ensemble);
+const initial=params.get('reaction');
+select(Object.hasOwn(durations,initial)?initial:ensemble==='trio'?'try_again':'signature');
+</script>
+</body></html>

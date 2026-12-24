@@ -31,6 +31,16 @@ import { CoursePath } from './src/CoursePath';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Button } from './src/Button';
 import { PracticeOverview, type PracticeMistake } from './src/PracticeOverview';
+import {
+  ExercisePrompt,
+  ActivityMascot,
+  Celebration,
+  WelcomeStrip,
+  type Presenter,
+} from './src/mascots/Mascot';
+import { exerciseIndex, mascotFor, shuffledCast } from './src/mascots/assignment';
+import { useReducedMotion } from './src/mascots/motion';
+import { recordTake, type ReactionTakes } from './src/reaction-takes';
 import { slotForKind, type SessionSlot } from './src/session-slots';
 
 type MainPage = 'course' | 'words' | 'practice';
@@ -83,6 +93,8 @@ export default function App() {
     [completed, setCompleted] = useState(false);
   const [sessions, setSessions] = useState<SessionMap>({ learning: null, practice: null });
   const [activeSlot, setActiveSlot] = useState<SessionSlot>('learning');
+  const [takes, setTakes] = useState<ReactionTakes>({});
+  const reduced = useReducedMotion();
   const [mainPage, setMainPage] = useState<MainPage>('course');
   const [mistakes, setMistakes] = useState<PracticeMistake[] | null>(null);
   const [practiceLoading, setPracticeLoading] = useState(false);
@@ -100,6 +112,7 @@ export default function App() {
   };
   const clearSessions = () => {
     sessionRefs.current = { learning: null, practice: null };
+    setTakes({});
     setSessions(sessionRefs.current);
     setActiveSlot('learning');
     setMainPage('course');
@@ -109,11 +122,35 @@ export default function App() {
     practiceRequest.current++;
   };
   const current = stored?.value;
-  const exercise =
+  const [visitors] = useState(() => {
+    const [course, words, practice] = shuffledCast(String(Math.random()));
+    return { course, words, practice };
+  });
+  const activeScene =
     current &&
-    (current.cursor < current.bundle.exercises.length
-      ? current.bundle.exercises[current.cursor]
-      : current.bundle.exercises.find((e) => e.exerciseId === current.retryIds[0]));
+    (page === 'session' ||
+      (!current.acknowledgement &&
+        current.bundle.kind === (mainPage === 'course' ? 'lesson' : mainPage)));
+  const presenter: Presenter = {
+    id: activeScene ? mascotFor(current) : visitors[mainPage],
+    reduced,
+  };
+  const reaction = current?.completion
+    ? 'lesson_complete'
+    : feedback?.correct
+      ? 'correct'
+      : 'try_again';
+  const reactionId =
+    current?.completion?.eventId ?? (feedback ? current?.pendingAttemptId : undefined);
+  const activeTakes =
+    page === 'session' && reactionId && presenter.id === 'teodor-mostowski'
+      ? recordTake(takes, reaction, activeSlot, reactionId)
+      : takes;
+  useEffect(() => {
+    if (activeTakes !== takes) setTakes(activeTakes);
+  }, [activeTakes, takes]);
+  const take = presenter.id === 'teodor-mostowski' ? activeTakes[reaction]?.[activeSlot]?.index : 0;
+  const exercise = current && current.bundle.exercises[exerciseIndex(current)];
   const resetAnswer = () => {
     setAnswer('');
     setFeedback(null);
@@ -609,6 +646,7 @@ export default function App() {
     setError('');
     setNotice('');
   };
+  const onCourse = page === 'course' && user !== null && !recovering && !loading && configured;
   return (
     <SafeAreaView style={s.root}>
       {page === 'session' && current ? (
@@ -653,9 +691,9 @@ export default function App() {
           keyboardShouldPersistTaps="handled"
           keyboardDismissMode="on-drag"
         >
-          <View style={s.container}>
+          <View style={[s.container, onCourse && s.courseContainer]}>
             {page !== 'session' ? (
-              <View style={s.header}>
+              <View style={[s.header, onCourse && s.courseHeader]}>
                 <Text style={s.brand}>bubrolinguo</Text>
                 <View style={s.headerActions}>
                   <Text style={s.badge}>{t.fixture}</Text>
@@ -689,6 +727,7 @@ export default function App() {
               </View>
             ) : !user || recovering ? (
               <View style={s.auth}>
+                {!recovering && <WelcomeStrip />}
                 <Text style={s.heading}>{recovering ? t.updatePassword : t.signIn}</Text>
                 <LanguageOptions
                   language={lang}
@@ -754,6 +793,7 @@ export default function App() {
                 {page === 'course' ? (
                   <CoursePath
                     language={lang}
+                    presenter={presenter}
                     completed={completed}
                     busy={busy}
                     pendingKind={
@@ -773,13 +813,7 @@ export default function App() {
                     <Text style={s.heading}>{t.wordTitle}</Text>
                     <View style={s.card}>
                       <View style={s.practiceHeader}>
-                        <Ionicons
-                          accessible={false}
-                          aria-hidden
-                          name="layers"
-                          size={36}
-                          color="#c1973b"
-                        />
+                        <ActivityMascot presenter={presenter} />
                         <View style={s.practiceHeading}>
                           <Text style={s.lessonTitle}>{t.wordPractice}</Text>
                           <Text style={s.footnote}>{t.wordPacks}</Text>
@@ -806,6 +840,7 @@ export default function App() {
                 {page === 'practice' ? (
                   <PracticeOverview
                     language={lang}
+                    presenter={presenter}
                     mistakes={mistakes}
                     loading={practiceLoading}
                     error={practiceError}
@@ -877,35 +912,52 @@ export default function App() {
                             ? t.words
                             : t.first}
                       </Text>
-                      <Text style={s.footnote}>
-                        {current.acknowledgement
-                          ? t.synced
-                          : current.completion
-                            ? t.waiting
-                            : current.offlineReady
-                              ? t.offline
-                              : t.onlineOnly}
-                      </Text>
+                      {!current.completion && (
+                        <Text style={s.footnote}>
+                          {current.offlineReady ? t.offline : t.onlineOnly}
+                        </Text>
+                      )}
                     </View>
                     {current.completion ? (
                       <View style={s.card}>
-                        <Text style={s.heading}>{t.done}</Text>
-                        <Text style={s.body}>
-                          {current.acknowledgement ? t.synced : `${t.saved} · ${t.waiting}`}
-                        </Text>
+                        <Celebration
+                          key={current.completion.eventId}
+                          presenter={presenter}
+                          language={lang}
+                          take={take}
+                        />
+                        <View style={s.completion}>
+                          <Text style={[s.heading, s.center]}>{t.done}</Text>
+                          <Text accessibilityLiveRegion="polite" style={[s.body, s.center]}>
+                            {current.acknowledgement ? t.synced : `${t.saved} · ${t.waiting}`}
+                          </Text>
+                        </View>
                         {!current.acknowledgement ? (
                           <Button disabled={busy} onPress={() => void run(sync)}>
                             {t.sync}
                           </Button>
                         ) : null}
-                        <Button secondary onPress={() => nav(sessionOrigin)}>
+                        <Button
+                          secondary={!current.acknowledgement}
+                          onPress={() => nav(sessionOrigin)}
+                        >
                           {t.back}
                         </Button>
                       </View>
                     ) : exercise ? (
                       <View style={s.card}>
-                        {current.retryIds.length ? <Text style={s.footnote}>{t.retry}</Text> : null}
-                        <Text style={s.question}>{exercise.prompt[lang]}</Text>
+                        {current.cursor >= current.bundle.exercises.length && !feedback ? (
+                          <Text style={s.footnote}>{t.retry}</Text>
+                        ) : null}
+                        <ExercisePrompt
+                          key={exercise.exerciseId}
+                          presenter={presenter}
+                          prompt={exercise.prompt[lang]}
+                          reaction={
+                            feedback ? (feedback.correct ? 'correct' : 'try_again') : 'signature'
+                          }
+                          take={feedback ? take : 0}
+                        />
                         {exercise.type === 'listening' ? (
                           <>
                             <AudioControl
@@ -950,16 +1002,18 @@ export default function App() {
                         )}
                         {feedback ? (
                           <View style={[s.feedback, !feedback.correct && s.incorrect]}>
-                            <Text style={s.lessonTitle}>
-                              {feedback.correct
-                                ? feedback.spellingFeedback
-                                  ? t.spelling
-                                  : t.correct
-                                : t.retry}
-                            </Text>
-                            {!feedback.correct || feedback.spellingFeedback ? (
-                              <Text style={s.body}>{feedback.canonical}</Text>
-                            ) : null}
+                            <View style={s.reactionCopy} accessibilityLiveRegion="polite">
+                              <Text style={s.lessonTitle}>
+                                {feedback.correct
+                                  ? feedback.spellingFeedback
+                                    ? t.spelling
+                                    : t.correct
+                                  : t.retry}
+                              </Text>
+                              {!feedback.correct || feedback.spellingFeedback ? (
+                                <Text style={s.body}>{feedback.canonical}</Text>
+                              ) : null}
+                            </View>
                             <Button secondary onPress={() => setExplanation(!explanation)}>
                               {t.explain}
                             </Button>
@@ -1024,7 +1078,12 @@ export default function App() {
                 {t.loading}
               </Text>
             ) : null}
-            {notice ? (
+            {notice &&
+            !(
+              page === 'session' &&
+              current?.completion &&
+              (notice === t.waiting || notice === t.synced)
+            ) ? (
               <Text accessibilityLiveRegion="polite" style={s.notice}>
                 {notice}
               </Text>
@@ -1139,6 +1198,8 @@ const s = StyleSheet.create({
     paddingBottom: 28,
     gap: 14,
   },
+  courseContainer: { paddingTop: 6, paddingHorizontal: 16, gap: 10 },
+  courseHeader: { marginBottom: 0 },
   header: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -1225,12 +1286,14 @@ const s = StyleSheet.create({
   sessionHeader: { gap: 4 },
   progressTrack: { height: 8, backgroundColor: '#e4e9dd', borderRadius: 8, overflow: 'hidden' },
   progressFill: { height: 8, backgroundColor: '#65a56b' },
-  question: { fontSize: 21, lineHeight: 29, fontWeight: '600', color: '#243f33', flexShrink: 1 },
   options: { gap: 10 },
   option: { borderWidth: 1.5, borderColor: '#c7d1c1', padding: 16, borderRadius: 12 },
   optionSelected: { borderColor: '#2e7155', backgroundColor: '#eef5e8' },
   optionText: { fontSize: 18, lineHeight: 25, color: '#234b39', flexShrink: 1 },
   feedback: { padding: 16, backgroundColor: '#e7f2df', borderRadius: 14, gap: 12 },
+  reactionCopy: { gap: 4 },
+  completion: { alignItems: 'center', gap: 4 },
+  center: { textAlign: 'center' },
   incorrect: { backgroundColor: '#fff0d8' },
   utility: { gap: 10 },
   notice: { fontSize: 14, lineHeight: 21, color: '#235538', padding: 10 },

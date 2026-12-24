@@ -1,0 +1,10 @@
+{
+  "grid": 12,
+  "tile": 168,
+  "durations": {
+    "welcome": 1900,
+    "correct": 1800,
+    "try_again": 2400,
+    "lesson_complete": 2600
+  }
+}

@@ -1,6 +1,8 @@
 # Bubrolinguo learner — bounded feasibility candidate
 
-This is an isolated Expo/Supabase engineering skeleton, not the finished MVP. The original `apps/web` and `apps/api` prototype remains intact. Real local Auth and persistence are used; three explicitly labeled exercises and a synthetic audio tone prove the plumbing. The final dictionary, course and mascot assets belong to other lanes and are not replaced by these fixtures.
+This Expo/Supabase learner uses real local authentication and persistence.
+The three sample exercises and synthetic tone are engineering fixtures.
+The original `apps/web` and `apps/api` prototype remains intact.
 
 ## Start the web candidate
 
@@ -28,6 +30,28 @@ For editing, `npm run learner:web` starts Metro web8085. **Offline browser resta
 Ports: API55431, PostgreSQL55432, Studio55433, Mailpit55434, shadow DB55430, exported web8086, web development8085, native Metro8081. Public client config is `.env.local`; never use a service-role key in Expo. Native Simulator can use127.0.0.1. Real-device testing requires a reachable development host and deliberate LAN-only configuration.
 
 Create a local test account in the UI, open its confirmation email in [Mailpit](http://127.0.0.1:55434), then sign in. Recovery links use the same local mail capture. This proves no external mail delivery. The backend provider test uses random disposable `example.invalid` addresses and never sends external email.
+
+## Lesson characters
+
+The sign-in screen introduces all seven characters. Tap the Course character
+to replay a greeting. During a lesson, the character beside each prompt reacts
+to the answer. The opening character returns for the completion celebration,
+which you can also replay. Reduced motion uses a still for each action.
+
+[Assignment rules](src/mascots/assignment.ts) use the saved session ID to
+draw three characters for a general lesson. A new run can have a different
+cast. Retrying, resuming offline and syncing keep the original assignment.
+The learner stores no character preference.
+
+The playable sample pairs a greeting from Karolina or Szarlotka with a house
+question from Teodor or Dzejson. A third character joins them. Those moments
+also work on their own in Words and Practice. The [Introductions draft](../../content/course/drafts/interface-proposal.md)
+includes scenes where familiar pairs can appear with a guest. Those lessons
+remain unpublished. Match by scenario or lesson ID, independent of exercise
+format, translated prompts and grading.
+
+The [animation guide](../../assets/mascots/pocket-pals/) covers the shared
+vector artwork and how to rebuild the bundled native sheets.
 
 ## Verify and reset deliberately
 

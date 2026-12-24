@@ -2,10 +2,12 @@ import React, { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { copy } from './copy';
+import { Greeting, type Presenter } from './mascots/Mascot';
 import type { SourceLanguage } from '@bubrolinguo/content-contracts';
 
 type Props = {
   language: SourceLanguage;
+  presenter: Presenter;
   completed: boolean;
   busy: boolean;
   pendingKind?: 'lesson' | 'words' | 'assessment';
@@ -13,7 +15,15 @@ type Props = {
   onResume: () => void;
 };
 
-export function CoursePath({ language, completed, busy, pendingKind, onLesson, onResume }: Props) {
+export function CoursePath({
+  language,
+  presenter,
+  completed,
+  busy,
+  pendingKind,
+  onLesson,
+  onResume,
+}: Props) {
   const t = copy[language];
   const [expanded, setExpanded] = useState(false);
   const wordSessionPending = pendingKind === 'words';
@@ -77,37 +87,43 @@ export function CoursePath({ language, completed, busy, pendingKind, onLesson, o
         </Pressable>
       ) : null}
       <View style={s.path}>
-        <View style={[s.step, s.firstStep]}>
-          <Text style={s.actionLabel}>{wordSessionPending ? t.first : action}</Text>
-          <View style={[s.nodeRing, wordSessionPending && s.inactiveRing]}>
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={`${action}: ${t.first}`}
-              accessibilityHint={wordSessionPending ? t.resumeWords : t.lessonDetail}
-              disabled={busy || wordSessionPending}
-              style={({ pressed }) => [
-                s.lessonNode,
-                wordSessionPending && s.lockedNode,
-                pressed && s.nodePressed,
-              ]}
-              onPress={onLesson}
-            >
-              <Ionicons
-                accessible={false}
-                aria-hidden
-                name={
-                  pendingKind && !wordSessionPending ? 'play' : completed ? 'checkmark' : 'star'
-                }
-                size={35}
-                color={wordSessionPending ? '#a4afa1' : '#fff'}
-              />
-            </Pressable>
-          </View>
-          <Text style={s.lessonTitle}>{t.first}</Text>
-          <Text style={s.caption}>
-            {pendingKind && !wordSessionPending ? t.saved : t.lessonDetail}
-          </Text>
+        <View style={s.welcome}>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={wordSessionPending ? t.first : `${action}: ${t.first}`}
+            accessibilityHint={wordSessionPending ? t.resumeWords : t.lessonDetail}
+            disabled={busy || wordSessionPending}
+            style={({ pressed }) => [s.step, pressed && s.nodePressed]}
+            onPress={onLesson}
+          >
+            {!wordSessionPending && <Text style={s.actionLabel}>{action}</Text>}
+            <View style={[s.nodeRing, wordSessionPending && s.inactiveRing]}>
+              <View style={[s.lessonNode, wordSessionPending && s.lockedNode]}>
+                <Ionicons
+                  accessible={false}
+                  aria-hidden
+                  name={
+                    wordSessionPending
+                      ? 'lock-closed'
+                      : pendingKind
+                        ? 'play'
+                        : completed
+                          ? 'checkmark'
+                          : 'star'
+                  }
+                  size={30}
+                  color={wordSessionPending ? '#a4afa1' : '#fff'}
+                />
+              </View>
+            </View>
+            <Text style={s.lessonTitle}>{t.first}</Text>
+            <Text style={s.caption}>
+              {pendingKind && !wordSessionPending ? t.saved : t.lessonDetail}
+            </Text>
+          </Pressable>
+          <Greeting key={presenter.id} presenter={presenter} language={language} />
         </View>
+        <View style={s.connector} />
         <View style={[s.step, s.secondStep]}>
           <Pressable
             disabled
@@ -115,11 +131,12 @@ export function CoursePath({ language, completed, busy, pendingKind, onLesson, o
             accessibilityLabel={`${t.next}. ${t.planned}`}
             style={[s.lessonNode, s.lockedNode]}
           >
-            <Ionicons accessible={false} aria-hidden name="lock-closed" size={29} color="#a6b19f" />
+            <Ionicons accessible={false} aria-hidden name="lock-closed" size={25} color="#a6b19f" />
           </Pressable>
           <Text style={s.lockedTitle}>{t.next}</Text>
           <Text style={s.caption}>{t.planned}</Text>
         </View>
+        <View style={[s.connector, s.returnConnector]} />
         <View style={[s.step, s.thirdStep]}>
           <Pressable
             disabled
@@ -127,7 +144,7 @@ export function CoursePath({ language, completed, busy, pendingKind, onLesson, o
             accessibilityLabel={`A2–B2. ${t.planned}`}
             style={[s.lessonNode, s.lockedNode]}
           >
-            <Ionicons accessible={false} aria-hidden name="flag" size={30} color="#a6b19f" />
+            <Ionicons accessible={false} aria-hidden name="flag" size={26} color="#a6b19f" />
           </Pressable>
           <Text style={s.lockedTitle}>A2–B2</Text>
           <Text style={s.caption}>{t.planned}</Text>
@@ -141,16 +158,16 @@ const s = StyleSheet.create({
   unitBanner: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 18,
+    gap: 12,
     backgroundColor: '#39794b',
     borderRadius: 15,
-    borderBottomWidth: 5,
+    borderBottomWidth: 4,
     borderBottomColor: '#2e6843',
-    paddingHorizontal: 20,
-    paddingVertical: 18,
+    paddingHorizontal: 16,
+    paddingVertical: 10,
   },
-  bannerPressed: { borderBottomWidth: 3, marginTop: 2 },
-  unitText: { flex: 1, minWidth: 0, gap: 5 },
+  bannerPressed: { borderBottomWidth: 2, marginTop: 2 },
+  unitText: { flex: 1, minWidth: 0, gap: 2 },
   unitLabel: {
     color: '#ffffff',
     fontSize: 12,
@@ -186,23 +203,29 @@ const s = StyleSheet.create({
     maxWidth: 340,
     width: '100%',
     alignSelf: 'center',
-    paddingTop: 13,
+    paddingTop: 4,
     paddingBottom: 8,
-    gap: 26,
+    gap: 4,
   },
-  step: { width: 164, maxWidth: '58%', alignItems: 'center', alignSelf: 'center', gap: 7 },
-  firstStep: { transform: [{ translateX: -34 }] },
-  secondStep: { transform: [{ translateX: 46 }] },
-  thirdStep: { transform: [{ translateX: -10 }] },
+  welcome: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center' },
+  step: { width: 172, maxWidth: '56%', alignItems: 'center', alignSelf: 'center', gap: 4 },
+  connector: {
+    width: 4,
+    height: 14,
+    borderRadius: 2,
+    backgroundColor: '#dce4d7',
+    alignSelf: 'center',
+    transform: [{ translateX: -14 }, { rotate: '-35deg' }],
+  },
+  returnConnector: { transform: [{ translateX: 10 }, { rotate: '30deg' }] },
+  secondStep: { transform: [{ translateX: 40 }] },
+  thirdStep: { transform: [{ translateX: -20 }] },
   actionLabel: {
-    color: '#397c4f',
-    backgroundColor: '#fff',
-    borderWidth: 2,
-    borderBottomWidth: 3,
-    borderColor: '#e0e7d9',
-    paddingHorizontal: 13,
-    paddingVertical: 8,
-    borderRadius: 12,
+    color: '#35492e',
+    backgroundColor: '#f5d485',
+    paddingHorizontal: 12,
+    paddingVertical: 5,
+    borderRadius: 10,
     fontSize: 13,
     lineHeight: 19,
     fontWeight: '800',
@@ -211,23 +234,22 @@ const s = StyleSheet.create({
   },
   nodeRing: {
     borderWidth: 3,
-    borderColor: '#a8ce8f',
+    borderColor: '#f5d485',
     borderRadius: 47,
-    padding: 5,
-    marginVertical: 2,
+    padding: 3,
   },
   inactiveRing: { borderColor: '#e5e9df' },
   lessonNode: {
-    width: 76,
-    height: 70,
-    borderRadius: 38,
+    width: 60,
+    height: 58,
+    borderRadius: 30,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#579e5c',
-    borderBottomWidth: 7,
-    borderBottomColor: '#357347',
+    backgroundColor: '#347854',
+    borderBottomWidth: 5,
+    borderBottomColor: '#23573b',
   },
-  nodePressed: { transform: [{ translateY: 4 }], borderBottomWidth: 3 },
+  nodePressed: { transform: [{ translateY: 2 }] },
   lockedNode: { backgroundColor: '#e7ece0', borderBottomColor: '#c9d2c0' },
   lessonTitle: {
     color: '#3c553f',

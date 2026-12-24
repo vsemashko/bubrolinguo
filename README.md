@@ -14,9 +14,17 @@ Open [the learner](http://127.0.0.1:8086/). Create a local account and confirm
 it in [Mailpit](http://127.0.0.1:55434/). See the [learner runbook](apps/learner/RUNBOOK.md)
 for offline testing, prerequisites and restart commands.
 
+All seven characters appear across lessons, Words and Practice. A small cast
+takes turns presenting questions and reacting to answers. The same character
+returns when you retry a question or resume a lesson offline.
+
 For the standalone [design preview](http://127.0.0.1:8094/?lang=en), run
 `npm run design:preview` in a second terminal after installation. The gallery
 uses example progress. It does not update the learner account.
+Try [all seven mascots](http://127.0.0.1:8094/mascots/) without signing
+in. Use **Inspect a pose** to pause on a gesture, or
+[watch them together](http://127.0.0.1:8094/mascots/cast.html).
+The [animation guide](assets/mascots/pocket-pals/) covers exports and the earlier cast.
 
 | Area | Contents |
 | --- | --- |

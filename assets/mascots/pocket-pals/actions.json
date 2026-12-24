@@ -1,0 +1,206 @@
+{
+  "signature": [
+    {
+      "still": 14,
+      "durationMs": 2450,
+      "line": "Popatrz!"
+    },
+    {
+      "still": 7,
+      "durationMs": 2300,
+      "line": "O tak!"
+    },
+    {
+      "still": 6,
+      "durationMs": 2350,
+      "line": "Jeszcze raz!"
+    }
+  ],
+  "welcome": [
+    {
+      "still": 2,
+      "durationMs": 1520,
+      "line": "Cześć!"
+    },
+    {
+      "still": 14,
+      "durationMs": 1740,
+      "line": "Hej, hej!"
+    },
+    {
+      "still": 6,
+      "durationMs": 1840,
+      "line": "Miło cię widzieć!"
+    }
+  ],
+  "correct": [
+    {
+      "still": 5,
+      "durationMs": 1330,
+      "line": "Dobrze!"
+    },
+    {
+      "still": 7,
+      "durationMs": 1640,
+      "line": "Świetnie!"
+    },
+    {
+      "still": 6,
+      "durationMs": 1720,
+      "line": "W punkt!"
+    }
+  ],
+  "try_again": [
+    {
+      "still": 14,
+      "durationMs": 1640,
+      "line": "Spróbujmy razem"
+    },
+    {
+      "still": 13,
+      "durationMs": 1840,
+      "line": "Pomyślmy…"
+    },
+    {
+      "still": 6,
+      "durationMs": 1690,
+      "line": "Jeszcze raz!"
+    }
+  ],
+  "encourage": [
+    {
+      "still": 7,
+      "durationMs": 1500,
+      "line": "Dasz radę!"
+    },
+    {
+      "still": 14,
+      "durationMs": 1750,
+      "line": "Tak trzymaj!"
+    },
+    {
+      "still": 6,
+      "durationMs": 1930,
+      "line": "Wierzę w ciebie!"
+    }
+  ],
+  "lesson_complete": [
+    {
+      "still": 10,
+      "durationMs": 1860,
+      "line": "Brawo!"
+    },
+    {
+      "still": 6,
+      "durationMs": 2110,
+      "line": "Udało się!"
+    },
+    {
+      "still": 10,
+      "durationMs": 2300,
+      "line": "Świetna robota!"
+    }
+  ],
+  "idea": [
+    {
+      "still": 13,
+      "durationMs": 1590,
+      "line": "Już wiem!"
+    },
+    {
+      "still": 7,
+      "durationMs": 1960,
+      "line": "Mam pomysł!"
+    },
+    {
+      "still": 2,
+      "durationMs": 1900,
+      "line": "Aha!"
+    }
+  ],
+  "surprise": [
+    {
+      "still": 12,
+      "durationMs": 1510,
+      "line": "Ojej!"
+    },
+    {
+      "still": 2,
+      "durationMs": 1710,
+      "line": "Naprawdę?"
+    },
+    {
+      "still": 7,
+      "durationMs": 2000,
+      "line": "Ale niespodzianka!"
+    }
+  ],
+  "listen": [
+    {
+      "still": 0,
+      "durationMs": 1870,
+      "line": "Słucham…"
+    },
+    {
+      "still": 13,
+      "durationMs": 1950,
+      "line": "Mów dalej"
+    },
+    {
+      "still": 4,
+      "durationMs": 2160,
+      "line": "Co słyszysz?"
+    }
+  ],
+  "streak": [
+    {
+      "still": 7,
+      "durationMs": 1900,
+      "line": "Kolejny dzień!"
+    },
+    {
+      "still": 10,
+      "durationMs": 1990,
+      "line": "Co za seria!"
+    },
+    {
+      "still": 6,
+      "durationMs": 2230,
+      "line": "Tak trzymaj!"
+    }
+  ],
+  "goodbye": [
+    {
+      "still": 2,
+      "durationMs": 1730,
+      "line": "Do zobaczenia!"
+    },
+    {
+      "still": 5,
+      "durationMs": 1920,
+      "line": "Pa!"
+    },
+    {
+      "still": 14,
+      "durationMs": 2100,
+      "line": "Do jutra!"
+    }
+  ],
+  "idle": [
+    {
+      "still": 0,
+      "durationMs": 2010,
+      "line": "…"
+    },
+    {
+      "still": 12,
+      "durationMs": 2320,
+      "line": "Hmm…"
+    },
+    {
+      "still": 4,
+      "durationMs": 2580,
+      "line": "Chwila przerwy"
+    }
+  ]
+}

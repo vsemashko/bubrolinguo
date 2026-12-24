@@ -1,0 +1,33 @@
+{
+  "durationMs": 13200,
+  "actors": [
+    {
+      "id": "wydra-karolina", "x": 304, "y": 488, "size": 438,
+      "events": [[60,"signature",1],[2640,"surprise",1],[4660,"listen",1],[6920,"signature",3],[9440,"goodbye",3],[11400,"correct",1]]
+    },
+    {
+      "id": "teodor-mostowski", "x": 763, "y": 488, "size": 478,
+      "events": [[0,"signature",1],[2800,"correct",1],[4510,"idea",2],[6760,"signature",3],[9320,"lesson_complete",3],[11700,"correct",1]]
+    },
+    {
+      "id": "pan-rudek", "x": 1200, "y": 488, "size": 446,
+      "events": [[230,"signature",1],[3350,"signature",2],[6570,"surprise",1],[8840,"signature",3]]
+    },
+    {
+      "id": "dzejson-kabanos","x": 193,"y": 972,"size": 432,
+      "events": [[180,"signature",1],[2690,"signature",3],[5260,"try_again",1],[7300,"signature",2],[9850,"lesson_complete",3]]
+    },
+    {
+      "id": "profesor-zubrowski","x": 576,"y": 972,"size": 447,
+      "events": [[260,"signature",1],[3220,"signature",3],[6180,"signature",2],[9120,"streak",3]]
+    },
+    {
+      "id": "szarlotka","x": 958,"y": 972,"size": 403,
+      "events": [[260,"signature",1],[2680,"signature",2],[4900,"welcome",1],[6830,"correct",1],[8420,"lesson_complete",1],[10600,"goodbye",2]]
+    },
+    {
+      "id": "bociana","x": 1328,"y": 972,"size": 428,
+      "events": [[120,"signature",1],[3240,"signature",2],[6400,"surprise",1],[8940,"signature",3]]
+    }
+  ]
+}
