@@ -66,9 +66,9 @@ function spoil(change: (u: Unit) => void) {
   change(u);
   return problems(u);
 }
-const order = (t: Task) => t as Extract<Task, { kind: 'order' }>;
-const choice = (t: Task) => t as Extract<Task, { kind: 'choice' }>;
-const typed = (t: Task) => t as Extract<Task, { kind: 'type' }>;
+const order = (t: Task) => t as Task & { words: string[]; answers: string[] };
+const choice = (t: Task) => t as Task & { options: string[]; correct: number[] };
+const typed = (t: Task) => t as Task & { answers: string[] };
 
 function one(change: (u: Unit) => void, id: string, about: RegExp) {
   const found = spoil(change);

@@ -155,7 +155,7 @@ export function problems(unit: Unit): string[] {
 
   const choices = all.filter((t) => t.kind === 'choice');
   for (const place of [0, 1, 2]) {
-    const n = choices.filter((t) => t.correct[0] === place).length;
+    const n = choices.filter((t) => 'correct' in t && t.correct[0] === place).length;
     if (n > choices.length / 2)
       found.push(unit.id + ': the key is in place ' + (place + 1) + ' in ' + n + ' choices');
   }
