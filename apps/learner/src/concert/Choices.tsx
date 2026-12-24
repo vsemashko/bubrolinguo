@@ -13,6 +13,8 @@ type Props = {
   words?: string[];
   lang: Lang;
   picks: number[];
+  /** Wrong options that were already tried. */
+  gone?: number[];
   onPicks: (p: number[]) => void;
   disabled: boolean;
   play: (text: string) => void;
@@ -307,7 +309,7 @@ function WordBank({
 }
 
 export function Choices(props: Props) {
-  const { task, picks, onPicks, disabled, lang, play, showText, words, say } = props;
+  const { task, picks, gone, onPicks, disabled, lang, play, showText, words, say } = props;
   const options = 'options' in task ? task.options : [];
   const correct = 'options' in task ? task.correct : [];
   const multi = task.kind === 'multi';
@@ -320,7 +322,8 @@ export function Choices(props: Props) {
   }
   useKeys((key) => {
     const i = Number(key) - 1;
-    if (disabled || focus() === 'text' || !/^[1-9]$/.test(key) || !options[i]) return;
+    if (disabled || focus() === 'text' || !/^[1-9]$/.test(key) || !options[i] || gone?.includes(i))
+      return;
     release();
     choose(i);
     return true;
@@ -340,9 +343,10 @@ export function Choices(props: Props) {
             shortcut={digit(i + 1)}
             mode={multi ? 'multi' : 'single'}
             selected={selected}
-            wrong={disabled && selected && !correct.includes(i)}
+            wrong={gone?.includes(i) || (disabled && selected && !correct.includes(i))}
             right={disabled && !selected && correct.includes(i)}
-            {...{ lang, play, showText, disabled }}
+            {...{ lang, play, showText }}
+            disabled={disabled || !!gone?.includes(i)}
             onSelect={() => choose(i)}
           />
         );

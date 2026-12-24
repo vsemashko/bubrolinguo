@@ -9,7 +9,6 @@ import {
   Image,
   Platform,
   Keyboard,
-  type GestureResponderEvent,
 } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Button } from '../Button';
@@ -30,13 +29,14 @@ import {
   type Session,
   type Verdict,
 } from './engine';
-import { glossParts } from './words';
 import type { useSounds } from './useSounds';
-import { focus, hasKeys, release, useKeys } from './keys';
+import { focus, hasKeys, useKeys } from './keys';
 import { Choices } from './Choices';
+import { useGloss } from './Gloss';
+import { Spoken } from './Spoken';
 import { useVoice } from './voice';
 import { pictures } from './pictures';
-import { Close, Meter, Tap, s, pale, ink, green, line, muted } from './design';
+import { LessonHead, Tap, s, pale, ink, green, line, muted } from './design';
 
 function keyText(t: Task, lang: Lang) {
   const opt = (o: Option) =>
@@ -114,31 +114,7 @@ export function Player({
     sounds.setBusy(true);
     voice.speak(lines, slow);
   }
-  const frame = useRef<View>(null);
-  const [bubble, setBubble] = useState<{ label: string; left: number; top: number }>();
-  function showWord(e: GestureResponderEvent, key: string) {
-    e.stopPropagation();
-    release();
-    sounds.word(key);
-    const { pageX, pageY } = e.nativeEvent;
-    const label = lesson.glossary![key][lang];
-    frame.current?.measureInWindow((x, y, width) => {
-      const left = Math.max(8, Math.min(width - 216, pageX - x - 104));
-      const top = pageY - y;
-      setBubble({ label, left, top: top < 120 ? top + 18 : top - 100 });
-    });
-  }
-  function gloss(text: string) {
-    return glossParts(text, lesson, t).map(({ text: part, key }, i) =>
-      key ? (
-        <Text key={i} accessibilityRole="button" style={ui.gloss} onPress={(e) => showWord(e, key)}>
-          {part}
-        </Text>
-      ) : (
-        part
-      )
-    );
-  }
+  const { frame, gloss, tooltip, open, hide } = useGloss(lesson, t, lang, sounds.word);
   const [remaining, setRemaining] = useState(() =>
     deadline ? Math.max(0, Math.ceil((deadline - Date.now()) / 1000)) : 0
   );
@@ -170,6 +146,11 @@ export function Player({
     t.id === '02.10' ||
     t.id === '02.11';
   const sound: Line[] | undefined = t.listen ? [[actor, t.listen]] : isAudio ? t.lines : undefined;
+  const opening = useRef(() => {
+    if (sound && !result) speak(sound);
+  });
+  // A recording starts by itself. The player is mounted anew for every exercise.
+  useEffect(() => opening.current(), []);
   const hasAudioChoice = ('options' in t ? t.options : 'pairs' in t ? t.pairs.flat() : []).some(
     (o) => typeof o === 'object' && 'audio' in o
   );
@@ -200,7 +181,7 @@ export function Player({
   function answer(r: Verdict, next: Input = input) {
     Keyboard.dismiss();
     if (voice.listening) voice.stop();
-    setBubble(undefined);
+    hide();
     if (deadline && Date.now() >= deadline) return expire();
     if (t.kind !== 'pairs' && r.verdict !== 'compare')
       sounds.cue(r.verdict === 'correct' ? 'right' : 'wrong');
@@ -265,8 +246,8 @@ export function Player({
     answer(r);
   }
   useKeys((key) => {
-    if (key === 'Escape' && bubble) {
-      setBubble(undefined);
+    if (key === 'Escape' && open) {
+      hide();
       return true;
     }
     if (key !== 'Enter' || focus() === 'control') return;
@@ -284,43 +265,20 @@ export function Player({
       ref={frame}
       style={s.body}
       onStartShouldSetResponderCapture={() => {
-        if (bubble) setBubble(undefined);
+        if (open) hide();
         return false;
       }}
     >
-      <View style={s.head}>
-        <Close label={tr('К урокам', 'Back to lessons')} onPress={onExit} />
-        <Pressable
-          accessibilityRole="switch"
-          accessibilityLabel={tr('Звуки и озвучка слов', 'Sounds and word audio')}
-          accessibilityState={{ checked: sounds.enabled }}
-          style={s.close}
-          onPress={() => {
-            release();
-            sounds.toggle();
-          }}
-        >
-          <Ionicons
-            name={sounds.enabled ? 'volume-medium' : 'volume-mute'}
-            color={muted}
-            size={23}
-          />
-        </Pressable>
-        <Meter value={turn - 1} total={total} label={local(lesson.title, lang)} />
-        <Text style={s.name}>
-          {turn}/{total}
-        </Text>
-        {timed ? (
-          <Text style={s.name}>
-            {remaining}
-            {tr(' с', ' s')}
-          </Text>
-        ) : null}
-      </View>
+      <LessonHead
+        {...{ lang, onExit, sounds, total }}
+        value={turn - 1}
+        label={local(lesson.title, lang)}
+        seconds={timed ? remaining : undefined}
+      />
       <ScrollView
         style={s.body}
         contentContainerStyle={s.center}
-        onScroll={bubble ? () => setBubble(undefined) : undefined}
+        onScroll={open ? hide : undefined}
         keyboardShouldPersistTaps="handled"
       >
         <View style={[s.wrap, { flexGrow: 1 }]}>
@@ -375,37 +333,17 @@ export function Player({
           ) : null}
           {t.lines && (!isAudio || withText) ? (
             <View style={{ gap: 9 }}>
-              {t.lines.map(([a, line], i) => {
-                const id = actors[a];
-                return (
-                  <Pressable
-                    key={i}
-                    style={s.row}
-                    accessibilityRole="button"
-                    accessibilityLabel={cast[id].short + ' · ' + line}
-                    onPress={() => speak([[a, line]])}
-                  >
-                    {i === 0 ? (
-                      <Mascot
-                        presenter={{ id, reduced }}
-                        size={dialogue ? 97 : t.lines!.length === 1 ? 89 : 65}
-                        reaction="idle"
-                      />
-                    ) : (
-                      <View style={[ui.face, { backgroundColor: cast[id].color }]}>
-                        <Mascot presenter={{ id, reduced: true }} size={56} reaction="welcome" />
-                      </View>
-                    )}
-                    <View style={ui.bubble}>
-                      <View style={s.row}>
-                        <Text style={[s.tag, { flex: 1 }]}>{cast[id].short}</Text>
-                        <Ionicons name="volume-medium" size={18} color={green} />
-                      </View>
-                      <Text style={s.name}>{gloss(line)}</Text>
-                    </View>
-                  </Pressable>
-                );
-              })}
+              {t.lines.map((line, i) => (
+                <Spoken
+                  key={i}
+                  line={line}
+                  size={i ? undefined : dialogue ? 97 : t.lines!.length === 1 ? 89 : 65}
+                  reduced={reduced}
+                  onPlay={() => speak([line])}
+                >
+                  {gloss(line[1])}
+                </Spoken>
+              ))}
             </View>
           ) : null}
           {(sound || hasAudioChoice) && !withText ? (
@@ -631,42 +569,12 @@ export function Player({
           </View>
         </View>
       )}
-      {bubble ? (
-        <View pointerEvents="none" style={[ui.tooltip, { left: bubble.left, top: bubble.top }]}>
-          <Text accessibilityLiveRegion="polite" style={ui.translation}>
-            {bubble.label}
-          </Text>
-        </View>
-      ) : null}
+      {tooltip}
     </View>
   );
 }
 
 const ui = StyleSheet.create({
-  gloss: {
-    textDecorationLine: 'underline',
-    textDecorationStyle: 'dotted',
-    textDecorationColor: '#769786',
-    ...Platform.select({ web: { textUnderlineOffset: 4, cursor: 'pointer' } }),
-  },
-  tooltip: {
-    position: 'absolute',
-    width: 208,
-    height: 64,
-    alignItems: 'center',
-    justifyContent: 'flex-end',
-  },
-  translation: {
-    backgroundColor: ink,
-    color: 'white',
-    paddingHorizontal: 14,
-    paddingVertical: 7,
-    borderRadius: 14,
-    fontSize: 16,
-    lineHeight: 21,
-    fontWeight: '600',
-    textAlign: 'center',
-  },
   input: {
     backgroundColor: 'white',
     borderWidth: 2,
@@ -689,16 +597,6 @@ const ui = StyleSheet.create({
     backgroundColor: pale,
   },
   image: { width: '100%', height: 175, borderRadius: 20 },
-  face: { width: 65, height: 62, borderRadius: 21, alignItems: 'center', justifyContent: 'center' },
-  bubble: {
-    flex: 1,
-    borderRadius: 18,
-    backgroundColor: 'white',
-    borderWidth: 1.5,
-    borderColor: line,
-    padding: 13,
-    gap: 5,
-  },
   context: {
     padding: 16,
     borderLeftWidth: 4,

@@ -1,7 +1,8 @@
 import React from 'react';
 import { Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import type { LessonKind } from './schema';
+import { release } from './keys';
+import type { Lang, LessonKind } from './schema';
 
 export type Glyph = React.ComponentProps<typeof Ionicons>['name'];
 export const icons: Record<LessonKind, Glyph> = {
@@ -90,6 +91,53 @@ export function Meter({ value, total, label }: { value: number; total: number; l
           width: `${(value / total) * 100}%`,
         }}
       />
+    </View>
+  );
+}
+/** Close, sound switch and progress above every lesson. */
+export function LessonHead({
+  lang,
+  onExit,
+  sounds,
+  value,
+  total,
+  label,
+  seconds,
+}: {
+  lang: Lang;
+  onExit: () => void;
+  sounds: { enabled: boolean; toggle: () => void };
+  value: number;
+  total: number;
+  label: string;
+  seconds?: number;
+}) {
+  const tr = (ru: string, en: string) => (lang === 'ru' ? ru : en);
+  return (
+    <View style={s.head}>
+      <Close label={tr('К урокам', 'Back to lessons')} onPress={onExit} />
+      <Pressable
+        accessibilityRole="switch"
+        accessibilityLabel={tr('Звуки и озвучка слов', 'Sounds and word audio')}
+        accessibilityState={{ checked: sounds.enabled }}
+        style={s.close}
+        onPress={() => {
+          release();
+          sounds.toggle();
+        }}
+      >
+        <Ionicons name={sounds.enabled ? 'volume-medium' : 'volume-mute'} color={muted} size={23} />
+      </Pressable>
+      <Meter value={value} total={total} label={label} />
+      <Text style={s.name}>
+        {value + 1}/{total}
+      </Text>
+      {seconds === undefined ? null : (
+        <Text style={s.name}>
+          {seconds}
+          {tr(' с', ' s')}
+        </Text>
+      )}
     </View>
   );
 }

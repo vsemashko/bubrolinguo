@@ -47,7 +47,7 @@
 
 ---
 
-### Задача 1: Структура курса и движение по урокам
+### Task 1: Структура курса и движение по урокам
 
 **Files:** Create `src/course/course.ts`, `tests/course-path.test.ts`. Modify `src/concert/schema.ts`, `src/concert/engine.ts` (`advance`).
 
@@ -86,7 +86,7 @@ test('предпросмотр не меняет профиль', …
 - [ ] **Шаг 4.** `npm test` → всё проходит, старые тесты «Тихого концерта» не изменены.
 - [ ] **Шаг 5.** Коммит `feat(course): add topic structure and lesson order`.
 
-### Задача 2: Повторение
+### Task 2: Повторение
 
 **Files:** Create `src/course/review.ts`, `tests/course-review.test.ts`.
 
@@ -113,7 +113,7 @@ test('после прошлой темы состав 5 и 10', …
 - [ ] **Шаг 4.** Запустить → PASS.
 - [ ] **Шаг 5.** Коммит `feat(course): build reviews from finished units`.
 
-### Задача 3: Программа, которая проверяет задания
+### Task 3: Программа, которая проверяет задания
 
 **Files:** Create `src/course/check.ts`, `tests/course-content.test.ts`.
 
@@ -135,7 +135,7 @@ test('после прошлой темы состав 5 и 10', …
 - [ ] **Шаг 4.** Добавить тест `test('все разделы темы 1 годны', …)` – проходит по `topic01.units`, пока список пуст.
 - [ ] **Шаг 5.** Коммит `feat(course): validate lesson content`.
 
-### Задача 4: Раздел 1 целиком
+### Task 4: Раздел 1 целиком
 
 **Files:** Create `src/course/topic-01/unit-1.ts`, `src/course/topic-01/index.ts` (`export const topic01: Topic`).
 
@@ -147,7 +147,7 @@ test('после прошлой темы состав 5 и 10', …
 - [ ] **Шаг 4.** Отдать раздел второй модели (Астра). Вопросы: ошибки в польском; звучит ли фраза естественно; есть ли второй верный ответ, которого нет в ключе; есть ли второй верный вариант в выборе; уровень B1 или легче. Исправить всё, кроме вкуса, и записать, что не принято и почему.
 - [ ] **Шаг 5.** Повторить шаг 3. Коммит `feat(course): add unit 1 of Meetings`.
 
-### Задача 5: Экран истории и слушание
+### Task 5: Экран истории и слушание
 
 **Files:** Create `src/concert/Story.tsx`, `tests/course-story.test.ts`. Modify `src/concert/Player.tsx`.
 
@@ -164,7 +164,7 @@ export function reveal(tasks: Task[], index: number, shown: number): { past: Lin
 - [ ] **Шаг 5.** Проверка в браузере без записей и без польского голоса: история и радио проходятся до конца, сообщение об ошибке не мешает.
 - [ ] **Шаг 6.** Коммит `feat(learner): reveal story lines one by one`.
 
-### Задача 6: Дорожка и вход в курс
+### Task 6: Дорожка и вход в курс
 
 **Files:** Create `src/concert/useSessions.ts`, `src/course/Course.tsx`, `src/course/Path.tsx`. Modify `src/concert/Concert.tsx`, `App.tsx`.
 
@@ -182,7 +182,7 @@ export function useSessions(key: string, language: Lang, path: Lesson[], canOpen
 - [ ] **Шаг 3.** Браузер, 1000 и 390 px: пройти раздел 1 мышью и клавиатурой, закрыть вкладку посреди урока, открыть и продолжить с того же задания.
 - [ ] **Шаг 4.** `npm run lint`, `npm run typecheck`, `npm run learner:export` → без ошибок. Коммит `feat(course): add the course path screen`.
 
-### Задача 7: Замеры и «Ошибка в задании»
+### Task 7: Замеры и «Ошибка в задании»
 
 **Files:** Modify `src/concert/useSessions.ts`, `src/concert/Player.tsx`, `scripts/serve.mjs`, `src/course/review.ts`. Create `tests/course-stats.test.ts`, `scripts/course-report.mjs`.
 
@@ -213,7 +213,7 @@ assert.equal(recallLesson([topic], doneAt(day0), day0 + 7 * DAY)?.tasks.length, 
 
 По одному разделу на задачу, файлы `unit-2.ts` … `unit-5.ts`. Шаги те же, что в задаче 4, без `warmup`. Коммит `feat(course): add unit N of Meetings`. В итоге раздела 5 участвуют выражения всех пяти разделов в новой ситуации.
 
-### Задача 12: Голоса и слова
+### Task 12: Голоса и слова
 
 **Files:** Create `public/course-audio/t01/` и `index.json`. Modify `scripts/concert-audio.mjs` (папка и список уроков становятся параметрами), `scripts/build-shell.mjs`, `RUNBOOK.md`.
 
@@ -222,7 +222,7 @@ assert.equal(recallLesson([topic], doneAt(day0), day0 + 7 * DAY)?.tasks.length, 
 - [ ] **Шаг 1.** Скрипт печатает список недостающих реплик по героям. **Шаг 2.** Запись. **Шаг 3.** Скрипт проверяет, что всё на месте и файлы целы → `Verified`. **Шаг 4.** Прослушать по одной истории на героя: ударения, окончания, темп.
 - [ ] **Шаг 5.** Без сети после первой загрузки история звучит. Коммит `feat(course): record topic 1 voices`.
 
-### Задача 13: Проверка целиком
+### Task 13: Проверка целиком
 
 - [ ] **Шаг 1.** Скрипт в браузере проходит все 30 уроков подряд правильными ответами, затем раздел 2 с ошибкой в каждом третьем: тупиков нет, ошибки пришли в повторение.
 - [ ] **Шаг 2.** iPhone или симулятор: урок, история, радио, возврат к начатому уроку.
