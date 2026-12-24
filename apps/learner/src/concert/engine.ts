@@ -242,7 +242,8 @@ const add = (a: string[], id: string) => [id, ...a.filter((v) => v !== id)];
 export function advance(
   p: Profile,
   s: Session,
-  result: Verdict
+  result: Verdict,
+  course: Lesson[] = lessons
 ): { profile: Profile; session: Session } {
   const t = currentTask(s);
   const log = [...s.log, { ...s.input, ...result, id: t.id }];
@@ -255,12 +256,12 @@ export function advance(
       [t.id]: add(p.accepted?.[t.id] ?? [], text).slice(0, 20),
     };
   const assessment = s.lesson.id === 'jump';
-  const path = lessons.some((l) => l.id === s.lesson.id);
+  const path = course.some((l) => l.id === s.lesson.id);
   if (!assessment && !s.deadline && !s.preview && (path || s.lesson.kind !== 'challenge')) {
     if (result.verdict === 'retry') {
       if (!t.branch && t.kind !== 'talk' && t.id !== '09.11')
         profile.mistakes = add(p.mistakes, t.id);
-      queue.push(t.id);
+      if (!s.lesson.once) queue.push(t.id);
     } else if (result.verdict === 'compare') {
       profile.drafts[t.id] = s.input.text;
       profile.draftTask[t.id] = { ...t, actor: t.actor ?? s.lesson.actor, branch: undefined };
@@ -271,7 +272,8 @@ export function advance(
       else if (!s.input.helped && !s.log.some((a) => a.id === t.id && a.verdict === 'retry'))
         profile.mistakes = p.mistakes.filter((id) => id !== t.id);
     }
-  } else if (!assessment && s.preview && result.verdict === 'retry') queue.push(t.id);
+  } else if (!assessment && s.preview && !s.lesson.once && result.verdict === 'retry')
+    queue.push(t.id);
   const input = blank();
   if (s.lesson.id === 'drafts' && queue.length) input.text = profile.drafts[queue[0]] ?? '';
   const session = { ...s, queue, log, input, result: undefined };

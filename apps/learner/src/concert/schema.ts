@@ -28,8 +28,11 @@ export type Picture =
   | 'table';
 export type Line = [Actor, string];
 export type Option = Label | { image: Picture } | { audio: string };
+/** What an exercise trains. Course lessons keep the same mix as Duolingo. */
+export type Part = 'meaning' | 'tiles' | 'form' | 'context' | 'own';
 export type Task = {
   id: string;
+  part?: Part;
   actor?: Actor;
   prompt: Label;
   context?: Label;
@@ -73,5 +76,7 @@ export type Lesson = {
   actor: Actor;
   goal: Label;
   glossary?: Record<string, { ru: string; en: string }>;
+  /** A story or a broadcast. Its mistakes go to reviews instead of the end of the lesson. */
+  once?: boolean;
   tasks: Task[];
 };
