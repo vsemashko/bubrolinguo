@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { problems } from '../src/course/check.ts';
 import type { Unit } from '../src/course/course.ts';
+import { topic01 } from '../src/course/topic-01/index.ts';
 import { bi, type Lesson, type LessonKind, type Line, type Task } from '../src/concert/schema.ts';
 
 const help = { hint: bi('Когда?', 'When?'), why: bi('В среду.', 'On Wednesday.') };
@@ -162,4 +163,18 @@ test('a story has a real length and every question brings its own lines', () => 
   one((u) => (u.lessons[1].tasks[0].lines = talk(2)), 't01u2l2', /lines/);
   one((u) => (u.lessons[1].once = false), 't01u2l2', /once/);
   one((u) => (u.lessons[3].tasks[2].lines = undefined), 't01u2l4.03', /lines/);
+});
+
+test('optional tasks are checked too, but have no fixed mix', () => {
+  const extra = () => lesson('t01u2x', 'words', 'oo');
+  assert.deepEqual(
+    spoil((u) => (u.extra = extra())),
+    []
+  );
+  one((u) => ((u.extra = extra()).tasks[1].why = 'w środę'), 't01u2x.02', /both languages/);
+  one((u) => ((u.extra = extra()).tasks[1].id = 't01u2l1.01'), 't01u2l1.01', /id/);
+});
+
+test('every unit of the first topic is complete', () => {
+  for (const u of topic01.units) assert.deepEqual(problems(u), []);
 });

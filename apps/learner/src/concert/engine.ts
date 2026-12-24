@@ -155,7 +155,7 @@ export function tiles(t: Task): string[] {
 }
 export function modeOf(t: Task, input: Input): Mode {
   if (!tiles(t).length) return 'keys';
-  return input.mode ?? (t.kind === 'speak' ? 'keys' : 'bank');
+  return input.mode ?? (t.kind === 'speak' || t.part === 'own' ? 'keys' : 'bank');
 }
 /** One tap answers these. Audio options need a chance to be heard first. */
 export const instant = (t: Task) =>

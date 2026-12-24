@@ -69,8 +69,8 @@ function related(a: string, b: string) {
 
 function taskProblems(t: Task): string[] {
   const found: string[] = [];
-  const allowed = t.part && kinds[t.part].includes(t.kind);
-  if (!allowed) found.push('kind ' + t.kind + ' does not train ' + t.part);
+  if (t.part && !kinds[t.part].includes(t.kind))
+    found.push('kind ' + t.kind + ' does not train ' + t.part);
   const polish = typeof t.prompt === 'string' && !!t.prompt.trim() && !cyrillic.test(t.prompt);
   if (!both(t.hint) || !both(t.why) || !(both(t.prompt) || polish))
     found.push('prompt, hint and why need both languages');
@@ -139,6 +139,7 @@ export function problems(unit: Unit): string[] {
   const groups = [
     ...lessons.map((l) => [l.id, l.tasks] as const),
     [unit.id + 'r', reserve] as const,
+    [unit.id + 'x', unit.extra?.tasks ?? []] as const,
   ];
   for (const [id, tasks] of groups) {
     for (const t of tasks) {
