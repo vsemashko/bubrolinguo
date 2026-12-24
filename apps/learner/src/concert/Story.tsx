@@ -92,6 +92,8 @@ export function Story({
     return true;
   });
   const total = lesson.tasks.length;
+  // A new line grows the text, and the answer panel takes room from it.
+  const toEnd = () => scroll.current?.scrollToEnd({ animated: !reduced });
   return (
     <View
       ref={frame}
@@ -111,7 +113,8 @@ export function Story({
         style={s.body}
         contentContainerStyle={s.center}
         onScroll={open ? hide : undefined}
-        onContentSizeChange={() => scroll.current?.scrollToEnd({ animated: !reduced })}
+        onContentSizeChange={toEnd}
+        onLayout={toEnd}
       >
         <View style={s.wrap}>
           <Text style={s.tag}>
