@@ -528,7 +528,7 @@ export function Player({
                         style={{ alignSelf: 'flex-start', paddingHorizontal: 0 }}
                       />
                     )}
-                    {retry && isText && mode === 'keys' && !preview ? (
+                    {retry && isText && (mode === 'keys' || arguable(t, input)) && !preview ? (
                       <Tap
                         label={tr('Мой ответ тоже верный', 'My answer is also correct')}
                         onPress={() => advance({ verdict: 'correct', learn: true })}

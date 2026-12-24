@@ -130,6 +130,12 @@ export function start(
   };
 }
 
+/** Continue a paused lesson with corrected texts, unless its exercises were replaced meanwhile. */
+export function resume(s: Session, lesson: Lesson): Session {
+  const fits = s.queue.every((id) => lesson.tasks.some((t) => t.id === id));
+  return fits && lesson.glossary ? { ...s, lesson } : s;
+}
+
 export function currentTask(s: Session) {
   const task = s.lesson.tasks.find((t) => t.id === s.queue[0]);
   if (!task) throw Error('Task not found');
@@ -184,8 +190,7 @@ export function evaluate(t: Task, input: Input, accepted: string[] = []): Verdic
     return closed(picks.length === t.pairs.length && t.pairs.every((_, i) => picks[i] === i));
   if (modeOf(t, input) === 'bank' && 'answers' in t) {
     if (new Set(picks).size !== picks.length) return closed(false);
-    const words = tiles(t);
-    return closed(gradeText(picks.map((i) => words[i]).join(' '), t.answers.map(bare)).correct);
+    return closed(gradeText(said(t, input), [...t.answers, ...accepted].map(bare)).correct);
   }
   const keys = [...('answers' in t ? t.answers : [t.sample]), ...accepted];
   const graded = gradeAnswer(text, keys, aboutForm(t));
@@ -196,9 +201,23 @@ export function evaluate(t: Task, input: Input, accepted: string[] = []): Verdic
 }
 const bare = (text: string) => text.replace(/[.,!?;]+(?=\s|$)/g, '');
 
+/** The answer as a sentence, typed or built from tiles. */
+function said(t: Task, input: Input) {
+  if (modeOf(t, input) !== 'bank') return input.text.trim();
+  const words = tiles(t);
+  return input.picks.map((i) => words[i]).join(' ');
+}
+const sorted = (text: string) => bare(text).toLocaleLowerCase('pl').split(/\s+/).sort().join(' ');
+/** The right tiles in another order. Polish allows many orders, though not every one. */
+const reordered = (t: Task, input: Input) =>
+  'answers' in t &&
+  modeOf(t, input) === 'bank' &&
+  t.answers.some((a) => sorted(a) === sorted(said(t, input)));
+
 /** Whether another wording deserves a second opinion before it is called wrong. */
 export const arguable = (t: Task, input: Input) =>
   'sample' in t ||
+  reordered(t, input) ||
   ('answers' in t &&
     modeOf(t, input) === 'keys' &&
     !aboutForm(t) &&
@@ -228,12 +247,14 @@ export function tutorRequest(s: Session, lang: Lang) {
   return {
     prompt: question(task, lang),
     actor: task.actor ?? s.lesson.actor,
-    answer: s.input.text.trim(),
+    answer: said(task, s.input),
     sample: 'goal' in task ? task.sample : task.answers[0],
     goal:
       'goal' in task
         ? task.goal
-        : 'Say the same thing as: ' + task.answers.join(' / ').slice(0, 1800),
+        : (reordered(task, s.input)
+            ? 'The words are right and only their order is in question. Correct if a Polish speaker could naturally say them in this order with the same meaning, even for emphasis or in casual speech. Otherwise retry. Known orders: '
+            : 'Say the same thing as: ') + task.answers.join(' / ').slice(0, 1600),
     history,
     lang,
     conversation: task.kind === 'talk',
@@ -251,7 +272,7 @@ export function advance(
   const log = [...s.log, { ...s.input, ...result, id: t.id }];
   const queue = s.queue.slice(1);
   const profile = { ...p, drafts: { ...p.drafts }, draftTask: { ...p.draftTask } };
-  const text = s.input.text.trim();
+  const text = said(t, s.input);
   if (!s.preview)
     profile.seen = { ...p.seen, [t.id]: 1 + Math.max(0, ...Object.values(p.seen ?? {})) };
   if (result.learn && result.verdict === 'correct' && text && !s.preview)

@@ -29,6 +29,7 @@ import { copy } from './src/copy';
 import { AudioControl } from './src/AudioControl';
 import { CoursePath } from './src/CoursePath';
 import { Concert } from './src/concert/Concert';
+import { CourseScreen } from './src/course/CourseScreen';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Button } from './src/Button';
 import { PracticeOverview, type PracticeMistake } from './src/PracticeOverview';
@@ -72,11 +73,16 @@ function LanguageOptions({
     </View>
   );
 }
+/** Courses that live on the device and open without an account. */
+const localCourses = ['course', 'concert'] as const;
+type LocalCourse = (typeof localCourses)[number];
 const message = (e: unknown) => (e instanceof Error ? e.message : String(e));
 export default function App() {
-  const [concert, setConcert] = useState(
-    () => Platform.OS === 'web' && new URLSearchParams(window.location.search).has('concert')
-  );
+  const [local, setLocal] = useState<LocalCourse | null>(() => {
+    if (Platform.OS !== 'web') return null;
+    const query = new URLSearchParams(window.location.search);
+    return localCourses.find((name) => query.has(name)) ?? null;
+  });
   const [lang, setLang] = useState<SourceLanguage>('en');
   const t = copy[lang];
   const [user, setUser] = useState<User | null>(null),
@@ -650,23 +656,24 @@ export default function App() {
     setError('');
     setNotice('');
   };
-  function showConcert(open: boolean) {
-    setConcert(open);
+  function showLocal(name: LocalCourse | null) {
+    setLocal(name);
     if (Platform.OS === 'web') {
       const url = new URL(window.location.href);
-      if (open) url.searchParams.set('concert', '1');
-      else url.searchParams.delete('concert');
+      for (const param of localCourses) url.searchParams.delete(param);
+      if (name) url.searchParams.set(name, '1');
       window.history.replaceState(window.history.state, '', url.href);
     }
   }
-  if (concert && !loading && !recovering) {
+  if (local && !loading && !recovering) {
+    const Screen = local === 'course' ? CourseScreen : Concert;
     return (
-      <Concert
+      <Screen
         key={user?.id ?? 'guest'}
         owner={user?.id ?? 'guest'}
         language={user ? lang : 'ru'}
         reduced={reduced}
-        onExit={() => showConcert(false)}
+        onExit={() => showLocal(null)}
       />
     );
   }
@@ -743,9 +750,14 @@ export default function App() {
               </View>
             ) : null}
             {!loading && !recovering && page === 'course' ? (
-              <Button secondary={!!user} onPress={() => showConcert(true)}>
-                {lang === 'ru' ? 'Тихий концерт · 27 уроков' : 'Cichy koncert · 27 lessons'}
-              </Button>
+              <>
+                <Button onPress={() => showLocal('course')}>
+                  {lang === 'ru' ? 'Встречи и планы · B1' : 'Meetings and plans · B1'}
+                </Button>
+                <Button secondary onPress={() => showLocal('concert')}>
+                  {lang === 'ru' ? 'Тихий концерт · 27 уроков' : 'Cichy koncert · 27 lessons'}
+                </Button>
+              </>
             ) : null}
             {loading ? (
               <Text>{t.loading}</Text>
