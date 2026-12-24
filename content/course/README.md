@@ -9,7 +9,7 @@ This lane provides an original EN/RU Polish beginner topic and a proposed path t
 | Five exercise types | Choice, matching, fill-blank, typed and listening scripts; authoring validation PASS. Runtime interactions not tested here. |
 | Skip assessment | 10 reviewed questions; 8/10 grants access through lesson 07 of this topic only. Content oracle passes all 1,024 binary score sequences. App/server conformance BLOCKED. |
 | Recurring stories | Three authored dialogues, 20 turns, temporary role references. Canonical character binding pending mascot lane. |
-| Listening media | Ten actual WAV candidates of ten required, 1,063,352 bytes. PCM integrity checks PASS; auditory and device checks BLOCKED. Zero accepted recordings. |
+| Listening media | Ten actual AAC clips of ten required, 85,142 bytes. File integrity checks PASS; auditory and device checks BLOCKED. Zero accepted recordings. |
 | Complete accepted lessons | **0/9** while required media, canonical app import and human gates remain open. Scope remains all nine lessons; no reduced delivery is declared complete. |
 
 Start with [lesson plan](lesson-plan.md), [full review copy](drafts/review-copy.md), [outline](outline.md), and [source register](sources.md). Original editable text lives in [authored.py](../../tools/content/course/authored.py). The [v1 findings](evidence/language-review-v1.md) and [v2 repair verdict](evidence/language-review-v2.md) preserve the independent feedback loop and exact source hashes.
@@ -32,9 +32,11 @@ The first checks validate all authored items and known answer/error cases. Twent
 
 All ten recordings were exported in Chrome from the free browser-local Piper engine at [Quick TTS](https://quick-tts.com/pl/) with **Gosia - Medium** visibly selected. No account, purchase, metered API or system-voice recording was used. Provenance, script translations, byte counts, SHA-256 and required missing clips are in [media inventory](drafts/media-inventory.json). A model/engine download in the browser cache does not add a project dependency.
 
-Open [all ten recordings for auditory review](media-review.html). Examples: [daytime greeting](media/greeting.wav), [first-name introduction](media/first-name.wav), [name question](media/ask-name.wav). Their existence and successful decoding do not establish pronunciation. The text-only evaluator cannot listen to these recordings; a Polish listener must check every one. The WAV export is 44,100 Hz while upstream model metadata says 22,050 Hz; confirm playback speed/fidelity before acceptance. Browser output may resample, but that has not been independently verified. No transformed/speed-corrected recording was invented to mask this uncertainty.
+Open [all ten recordings for auditory review](media-review.html). Examples: [daytime greeting](media/greeting.m4a), [first-name introduction](media/first-name.m4a), [name question](media/ask-name.m4a). Their existence and successful decoding do not establish pronunciation. The text-only evaluator cannot listen to these recordings; a Polish listener must check every one. The WAV export is 44,100 Hz while upstream model metadata says 22,050 Hz; confirm playback speed/fidelity before acceptance. Browser output may resample, but that has not been independently verified. No transformed/speed-corrected recording was invented to mask this uncertainty.
 
 The Mac was unlocked and the remaining seven clips exported on 2026-09-12. Each script was set directly in the text field and verified before WAV export with Gosia selected; no clipboard transfer was used in the resumed batch. All ten recordings now exist locally, decode as mono PCM16, and have SHA-256 hashes. Integrity validation rejects empty/truncated WAV payloads and unsupported formats. Pronunciation, speed/fidelity and real native/browser offline playback still need review. The earlier locked-Mac checkpoint is historical.
+
+The clips in `media/` are 48 kbit/s AAC. Their WAV masters are in the untracked `archive/content/course/media/`. After adding a master, run `python3 tools/content/compress_audio.py archive/content/course/media content/course/media`, then `media_manifest.py --write`.
 
 ## Interfaces and integration gates
 

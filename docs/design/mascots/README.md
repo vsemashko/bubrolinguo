@@ -1,5 +1,8 @@
 # Mascot direction review — 2026-09-12
 
+Images, rigs and renders cited in these documents moved to the untracked `archive/`
+folder at the repository root on 2026-12-24. Their paths inside it are unchanged.
+
 Status: **Seven-character personalities aligned; first avatar set produced for visual review.** Read [avatar draft v1](avatar-direction-v1.md) for the current deliverable. The user selected Teodor, Dzejson, Profesor Żubrowski, Szarlotka, Bociana, Karolina and the ginger cat Pan Rudek. Earlier source history is in [recovered cast](recovered-cast.md). Borys/Mila/Tola are withdrawn. No animation or native acceptance is claimed.
 
 Worktree: `/Users/vsemashko/.codex/worktrees/5931/bubrolinguo`  

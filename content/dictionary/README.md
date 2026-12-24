@@ -5,7 +5,7 @@ The dictionary proceeds independently of mascot work. This is a versioned conten
 ## Current results
 
 - **500 textual entries passed independent language review.** Every entry has EN/RU meanings, POS, key forms, an original Polish example and both translations, dictionary targets/equivalents, three reviewed distractors and an illustration brief. All five r2 reports bind to exact source hashes.
-- **500 local Polish audio candidates** are present and independently verified for complete PCM frames, checksums, duration and signal. Total:14,259,696 bytes. They remain private evaluation candidates: pronunciation listening and output-rights adoption are open gates.
+- **500 local Polish audio candidates** are present and independently verified for length, checksums and level. Total: 2,609,371 bytes of AAC, encoded from 14,259,696 bytes of WAV masters in the untracked `archive/`. They remain private evaluation candidates: pronunciation listening and output-rights adoption are open gates.
 - **53 words have current illustration candidates:**42 visual PASS,10 await independent review,1 needs style revision (`deszcz`).447 words still need illustrations. Historical/rejected files and thumbnails never inflate this count.
 - **20 overlapping pack proposals**,1084 memberships,500 unique editorial records. Editorial ordering is never a learner history ID; canonical app identity/import remains to be agreed with the app lane.
 - **37 local tests pass**, plus9 capture/budget guard checks. The independently reviewed earlier pipeline passed33 tests and44 adversarial probes; the latest registry/capture additions still need an independent pass.
@@ -15,8 +15,8 @@ The dictionary proceeds independently of mascot work. This is a versioned conten
 
 [Local 500-word review page](http://127.0.0.1:8873/review.html) — Polish/English/Russian search, inflected-form and missing-diacritic search, pack filters, the human sample, image status, and playable word audio. The server binds only to127.0.0.1. The document is also [saved here](review.html).
 
-- [Complete editorial content](source/catalogue-500.editorial.json): `editorial-500-0.6.0`; includes explicit media presence/status and candidate references.
-- [Audio/media manifest](source/media-candidates-500.json): `media-500-0.3.0`.
+- [Complete editorial content](source/catalogue-500.editorial.json): `editorial-500-0.6.1`; includes explicit media presence/status and candidate references.
+- [Audio/media manifest](source/media-candidates-500.json): `media-500-0.4.0`.
 - [One current illustration per word](source/visual-registry.json), with word+hash-bound review status.
 - [Human sample and flags](evidence/human-queue-500-editorial.json).
 - [Independent language reports](evidence/), especially `language-batch-*-r2.json`.
@@ -34,6 +34,7 @@ Use `capture_generated_image.py` immediately after each built-in Image Gen resul
 Python standard library; Piper dependencies live only in the explicitly approved isolated environment.
 
 ```sh
+python3 tools/content/compress_audio.py archive/content/dictionary/media/audio/candidates-500-v1 content/dictionary/media/audio/candidates-500-v1  # only after new WAV masters
 python3 tools/content/dictionary/build_visual_registry.py
 python3 tools/content/dictionary/assemble_authoring.py
 python3 tools/content/dictionary/assemble_media_candidates.py

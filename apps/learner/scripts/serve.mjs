@@ -8,6 +8,7 @@ const mime = {
   '.js': 'text/javascript',
   '.json': 'application/json',
   '.wav': 'audio/wav',
+  '.m4a': 'audio/mp4',
   '.png': 'image/png',
   '.css': 'text/css',
 };

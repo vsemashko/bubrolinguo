@@ -851,5 +851,5 @@
   "humanStatus": "NOT_STARTED",
   "note": "Queue is not a completed review. All flags require adjudication in addition to sampled entries; expand the affected batch for systematic errors. Generic pending workflow gates are tracked separately from substantive flags; this does not waive any language/media release check.",
   "scope": "500 fully authored textual entries; media pending",
-  "candidateSha256": "b5327590796d0d59a90107edcf2e765bc17fffdba3cdd7fec81d2f36f45b494a"
+  "candidateSha256": "8cad4b25bd19e6cfaf6ddca10001765776a9d43ea2def1bec92c6f1365f4c9b0"
 }

@@ -1,58 +1,42 @@
 #!/usr/bin/env python3
-"""Inspect actual local WAVs. Missing recordings remain explicit blocked entries."""
+"""Inspect delivered AAC clips. Missing recordings remain explicit blocked entries."""
 import argparse
-import hashlib
 import json
 from pathlib import Path
-import struct
 import sys
-import wave
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from m4a import inspect_m4a
 from authored import TRANSLATIONS
 from validate import iter_items
 
 ROOT = Path(__file__).resolve().parents[3]
 CONTENT = ROOT / "content/course"
-FILES = {"Dzień dobry!": "greeting.wav", "Mam na imię Anna.": "first-name.wav",
-         "Jak masz na imię?": "ask-name.wav", "Dziękuję bardzo.": "thanks.wav",
-         "Dobrze, dziękuję.": "wellbeing.wav", "Jestem z Polski.": "origin.wav",
-         "Proszę powtórzyć.": "repeat.wav", "Poproszę wodę.": "water.wav",
-         "Miło mi.": "nice-to-meet.wav", "Nazywam się Jan Nowak.": "full-name.wav"}
+FILES = {"Dzień dobry!": "greeting.m4a", "Mam na imię Anna.": "first-name.m4a",
+         "Jak masz na imię?": "ask-name.m4a", "Dziękuję bardzo.": "thanks.m4a",
+         "Dobrze, dziękuję.": "wellbeing.m4a", "Jestem z Polski.": "origin.m4a",
+         "Proszę powtórzyć.": "repeat.m4a", "Poproszę wodę.": "water.m4a",
+         "Miło mi.": "nice-to-meet.m4a", "Nazywam się Jan Nowak.": "full-name.m4a"}
 
 
 def inspect(path):
-    if path.stat().st_size > 16 * 1024 * 1024:
+    if path.stat().st_size > 2 * 1024 * 1024:
         raise ValueError("recording exceeds bounded lesson-clip size")
-    with wave.open(str(path), "rb") as w:
-        if w.getsampwidth() != 2 or w.getnchannels() != 1 or w.getcomptype() != "NONE":
-            raise ValueError("expected mono 16-bit PCM")
-        if w.getframerate() not in {22050, 44100, 48000}:
-            raise ValueError("unsupported recording sample rate")
-        expected_bytes = w.getnframes() * w.getsampwidth() * w.getnchannels()
-        if expected_bytes > 16 * 1024 * 1024:
-            raise ValueError("declared recording exceeds bounded lesson-clip size")
-        frames = w.readframes(w.getnframes())
-        if len(frames) != expected_bytes:
-            raise ValueError("truncated WAV: actual PCM differs from declared frame count")
-        samples = struct.unpack(f"<{len(frames)//2}h", frames)
-        peak = max(abs(s) for s in samples) if samples else 0
-        duration = w.getnframes() / w.getframerate()
-        if duration < .3 or peak < 32:
-            raise ValueError("recording too short or silent")
-        return {"sampleRateHz": w.getframerate(), "channels": w.getnchannels(),
-                "durationMs": round(duration * 1000), "peakPcm": peak,
-                "bytes": path.stat().st_size,
-                "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
+    facts = inspect_m4a(path.read_bytes())
+    if facts["durationMs"] < 300:
+        raise ValueError("recording too short")
+    return facts
 
 
 def build():
     records = []
     for script, filename in FILES.items():
         path = CONTENT / "media" / filename
-        record = {"sourceMediaKey": filename.removesuffix(".wav"),
+        record = {"sourceMediaKey": filename.removesuffix(".m4a"),
                   "canonicalMediaId": None, "script": script, "translation": TRANSLATIONS[script],
                   "usedByAuthoringItems": [i for i, q in iter_items() if q.get("script") == script],
-                  "mimeType": "audio/wav", "path": f"media/{filename}" if path.exists() else None,
+                  "mimeType": "audio/mp4", "path": f"media/{filename}" if path.exists() else None,
                   "generationStatus": "PASS" if path.exists() else "BLOCKED",
                   "pronunciationReview": "BLOCKED", "humanReview": "BLOCKED",
                   "devicePlayback": "BLOCKED", "acceptedForRelease": False}
@@ -60,7 +44,7 @@ def build():
             try:
                 record.update(inspect(path))
                 record["decodeStatus"] = "PASS"
-            except (ValueError, wave.Error, EOFError, OSError, struct.error) as exc:
+            except (ValueError, OSError) as exc:
                 record["decodeStatus"] = "FAIL"
                 record["error"] = str(exc)
         else:
@@ -76,7 +60,7 @@ def build():
             "toolUrl": "https://quick-tts.com/pl/", "modelDatasetLicense": "CC0-1.0",
             "modelRepositoryLicense": "MIT", "generationCost": "No payment/account or metered API used",
             "notes": ["UI verified selected Gosia, no fallback observed; upstream model bytes not captured/checksummed.",
-                      "Browser WAV export is 44100 Hz; upstream model is 22050 Hz. Auditory/rate fidelity review remains required.",
+                      "Masters are 44100 Hz browser WAV exports; the upstream model is 22050 Hz. Clips are AAC encoded from those masters.",
                       "No audio-capable evaluator was available in this text session. Decoding is not pronunciation acceptance.",
                       "Text was verified before each export; an unrelated clipboard value was detected and cancelled before generation."],
             "records": records}

@@ -13,7 +13,7 @@
   "generationCost": "No payment/account or metered API used",
   "notes": [
     "UI verified selected Gosia, no fallback observed; upstream model bytes not captured/checksummed.",
-    "Browser WAV export is 44100 Hz; upstream model is 22050 Hz. Auditory/rate fidelity review remains required.",
+    "Masters are 44100 Hz browser WAV exports; the upstream model is 22050 Hz. Clips are AAC encoded from those masters.",
     "No audio-capable evaluator was available in this text session. Decoding is not pronunciation acceptance.",
     "Text was verified before each export; an unrelated clipboard value was detected and cancelled before generation."
   ],
@@ -29,19 +29,16 @@
       "usedByAuthoringItems": [
         "L01Q05"
       ],
-      "mimeType": "audio/wav",
-      "path": "media/greeting.wav",
+      "mimeType": "audio/mp4",
+      "path": "media/greeting.m4a",
       "generationStatus": "PASS",
       "pronunciationReview": "BLOCKED",
       "humanReview": "BLOCKED",
       "devicePlayback": "BLOCKED",
       "acceptedForRelease": false,
-      "sampleRateHz": 44100,
-      "channels": 1,
-      "durationMs": 789,
-      "peakPcm": 16420,
-      "bytes": 69676,
-      "sha256": "4474266bbb93b22564432c59555a94636c82500a16cccb93639a96f3ed6c6a22",
+      "durationMs": 790,
+      "bytes": 6002,
+      "sha256": "914362c6c9aa46d709b03cde0cd39a2e0b00c051924196bc7bfad29cd1aaefcd",
       "decodeStatus": "PASS"
     },
     {
@@ -55,19 +52,16 @@
       "usedByAuthoringItems": [
         "L02Q04"
       ],
-      "mimeType": "audio/wav",
-      "path": "media/first-name.wav",
+      "mimeType": "audio/mp4",
+      "path": "media/first-name.m4a",
       "generationStatus": "PASS",
       "pronunciationReview": "BLOCKED",
       "humanReview": "BLOCKED",
       "devicePlayback": "BLOCKED",
       "acceptedForRelease": false,
-      "sampleRateHz": 44100,
-      "channels": 1,
       "durationMs": 1312,
-      "peakPcm": 12838,
-      "bytes": 115756,
-      "sha256": "d32f08215480f6aa2270864fb3a6e87456e1b584dca3e7af051901df4c1e8be6",
+      "bytes": 9193,
+      "sha256": "9379d6bd9091386d3a04058de2e2ebacd3f1c64fa5a964e9a8d7342cf4e0526e",
       "decodeStatus": "PASS"
     },
     {
@@ -81,19 +75,16 @@
       "usedByAuthoringItems": [
         "L03Q04"
       ],
-      "mimeType": "audio/wav",
-      "path": "media/ask-name.wav",
+      "mimeType": "audio/mp4",
+      "path": "media/ask-name.m4a",
       "generationStatus": "PASS",
       "pronunciationReview": "BLOCKED",
       "humanReview": "BLOCKED",
       "devicePlayback": "BLOCKED",
       "acceptedForRelease": false,
-      "sampleRateHz": 44100,
-      "channels": 1,
-      "durationMs": 1335,
-      "peakPcm": 16097,
-      "bytes": 117804,
-      "sha256": "cd23f2d601efab261f3256ead7bd16714394b4ac364432b89788d8e988ca13ed",
+      "durationMs": 1336,
+      "bytes": 9413,
+      "sha256": "0fbba60b4ee60a90a8f5cf66bba6d8c31cea310dffd2d7e6548048522bbd5c0b",
       "decodeStatus": "PASS"
     },
     {
@@ -107,19 +98,16 @@
       "usedByAuthoringItems": [
         "L04Q04"
       ],
-      "mimeType": "audio/wav",
-      "path": "media/thanks.wav",
+      "mimeType": "audio/mp4",
+      "path": "media/thanks.m4a",
       "generationStatus": "PASS",
       "pronunciationReview": "BLOCKED",
       "humanReview": "BLOCKED",
       "devicePlayback": "BLOCKED",
       "acceptedForRelease": false,
-      "sampleRateHz": 44100,
-      "channels": 1,
       "durationMs": 1173,
-      "peakPcm": 19650,
-      "bytes": 103468,
-      "sha256": "75072aeba3b1c9d8f9163eef4de93e23dc851445587780622525755591738b57",
+      "bytes": 8444,
+      "sha256": "d22753f382654e42c927bd5fbea4ae423689457c78ad1200eb27a8115cda2d98",
       "decodeStatus": "PASS"
     },
     {
@@ -133,19 +121,16 @@
       "usedByAuthoringItems": [
         "L05Q04"
       ],
-      "mimeType": "audio/wav",
-      "path": "media/wellbeing.wav",
+      "mimeType": "audio/mp4",
+      "path": "media/wellbeing.m4a",
       "generationStatus": "PASS",
       "pronunciationReview": "BLOCKED",
       "humanReview": "BLOCKED",
       "devicePlayback": "BLOCKED",
       "acceptedForRelease": false,
-      "sampleRateHz": 44100,
-      "channels": 1,
       "durationMs": 1579,
-      "peakPcm": 20584,
-      "bytes": 139308,
-      "sha256": "3929227923f4b177e0beae9b7f03af703335ff6b834e68bc9fb0a30a912ff98c",
+      "bytes": 10884,
+      "sha256": "d9e2bc5eb08d29a772434ad164898b9f973cfaed23623d83a0990236c30217f5",
       "decodeStatus": "PASS"
     },
     {
@@ -159,19 +144,16 @@
       "usedByAuthoringItems": [
         "L06Q04"
       ],
-      "mimeType": "audio/wav",
-      "path": "media/origin.wav",
+      "mimeType": "audio/mp4",
+      "path": "media/origin.m4a",
       "generationStatus": "PASS",
       "pronunciationReview": "BLOCKED",
       "humanReview": "BLOCKED",
       "devicePlayback": "BLOCKED",
       "acceptedForRelease": false,
-      "sampleRateHz": 44100,
-      "channels": 1,
       "durationMs": 1289,
-      "peakPcm": 13260,
-      "bytes": 113708,
-      "sha256": "e9ad0139b2cfad5358fecd17aaa7ed97e9b2da226fffe629a23682fa1085da22",
+      "bytes": 9028,
+      "sha256": "503731fbf7e8adce97726e1a4bdc855931cda619b2aa513b4497b5f14b728b2e",
       "decodeStatus": "PASS"
     },
     {
@@ -185,19 +167,16 @@
       "usedByAuthoringItems": [
         "L07Q04"
       ],
-      "mimeType": "audio/wav",
-      "path": "media/repeat.wav",
+      "mimeType": "audio/mp4",
+      "path": "media/repeat.m4a",
       "generationStatus": "PASS",
       "pronunciationReview": "BLOCKED",
       "humanReview": "BLOCKED",
       "devicePlayback": "BLOCKED",
       "acceptedForRelease": false,
-      "sampleRateHz": 44100,
-      "channels": 1,
-      "durationMs": 1184,
-      "peakPcm": 12813,
-      "bytes": 104492,
-      "sha256": "83ab7d35e33700251bc3d2c152e3750633ddf143d0653f73acd14b95ac8de278",
+      "durationMs": 1185,
+      "bytes": 8226,
+      "sha256": "ff0237d1c7816cd24e4c62e4fa823e60f8f9e6043209bd53a7502aabe1c23101",
       "decodeStatus": "PASS"
     },
     {
@@ -211,19 +190,16 @@
       "usedByAuthoringItems": [
         "L08Q04"
       ],
-      "mimeType": "audio/wav",
-      "path": "media/water.wav",
+      "mimeType": "audio/mp4",
+      "path": "media/water.m4a",
       "generationStatus": "PASS",
       "pronunciationReview": "BLOCKED",
       "humanReview": "BLOCKED",
       "devicePlayback": "BLOCKED",
       "acceptedForRelease": false,
-      "sampleRateHz": 44100,
-      "channels": 1,
-      "durationMs": 1068,
-      "peakPcm": 11066,
-      "bytes": 94252,
-      "sha256": "3fd9ba4a212002a104cc3d95a7676a0d62bfcb3429b08659701e42dbe1eb7034",
+      "durationMs": 1069,
+      "bytes": 7656,
+      "sha256": "63418a7fd044bc7966a9060bdfeb2f6c46388fb9028adabcf7416f152b559933",
       "decodeStatus": "PASS"
     },
     {
@@ -237,19 +213,16 @@
       "usedByAuthoringItems": [
         "L09Q02"
       ],
-      "mimeType": "audio/wav",
-      "path": "media/nice-to-meet.wav",
+      "mimeType": "audio/mp4",
+      "path": "media/nice-to-meet.m4a",
       "generationStatus": "PASS",
       "pronunciationReview": "BLOCKED",
       "humanReview": "BLOCKED",
       "devicePlayback": "BLOCKED",
       "acceptedForRelease": false,
-      "sampleRateHz": 44100,
-      "channels": 1,
       "durationMs": 627,
-      "peakPcm": 12456,
-      "bytes": 55340,
-      "sha256": "283164cc8f044ed08f8646130ffb62c84fcad9bcfbdbd412cac9c4e94d27f6be",
+      "bytes": 4859,
+      "sha256": "74eb43299e2a558ffed8571b14b36c21fcd29dd4f4849bc9bd736a31467bcf3f",
       "decodeStatus": "PASS"
     },
     {
@@ -263,19 +236,16 @@
       "usedByAuthoringItems": [
         "A10"
       ],
-      "mimeType": "audio/wav",
-      "path": "media/full-name.wav",
+      "mimeType": "audio/mp4",
+      "path": "media/full-name.m4a",
       "generationStatus": "PASS",
       "pronunciationReview": "BLOCKED",
       "humanReview": "BLOCKED",
       "devicePlayback": "BLOCKED",
       "acceptedForRelease": false,
-      "sampleRateHz": 44100,
-      "channels": 1,
-      "durationMs": 1695,
-      "peakPcm": 18104,
-      "bytes": 149548,
-      "sha256": "f21e5c42ceabb52dc2789df30af841070c544b2cfc6b332b484fef6c513833b3",
+      "durationMs": 1696,
+      "bytes": 11437,
+      "sha256": "9434c7892179bbb934b724d1b7353634d911b675544f71381f65f6b1eb24bd30",
       "decodeStatus": "PASS"
     }
   ]

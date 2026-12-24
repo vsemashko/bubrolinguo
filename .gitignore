@@ -61,3 +61,7 @@ apps/learner/.native-build/
 .omx/metrics.json
 .omx/state/
 __pycache__/
+
+# Heavy sources kept on disk only: original mascot cast, films, renders and WAV masters.
+# archive/manifest.json lists every mascot file with its checksum.
+/archive/
