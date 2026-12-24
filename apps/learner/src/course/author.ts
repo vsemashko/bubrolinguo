@@ -162,6 +162,24 @@ export const write = (
   why: both(why),
 });
 
+/** One turn of a chat. The character answers, and nothing blocks the next turn. */
+export const talk = (
+  prompt: Pair,
+  sample: string,
+  goal: string,
+  hint: Pair,
+  why: Pair,
+  lines: Line[]
+): Draft => ({
+  kind: 'talk',
+  prompt: both(prompt),
+  lines,
+  sample,
+  goal,
+  hint: both(hint),
+  why: both(why),
+});
+
 /** A word card for the optional practice after a unit. */
 export const card = (source: Pair, answers: string[], hint: Pair, why: Pair): Draft => ({
   kind: 'flash',
