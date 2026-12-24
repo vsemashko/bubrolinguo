@@ -1,5 +1,124 @@
 # Bubrolinguo learner — bounded feasibility candidate
 
+## Cichy koncert
+
+The [local course](http://127.0.0.1:8086/?concert=1) is part of the learner.
+It can run without Docker or a Supabase account. Run the export and loopback
+server from the [root instructions](../../README.md#try-cichy-koncert).
+Choose RU or EN on the path. **All lessons** previews any upcoming scene
+without moving the completion boundary. A score of 8/10 in the optional jump
+test opens unit 4. Earlier units remain available. **Practice** includes
+mistakes, audio, speaking, words and optional challenges. The two-player
+round uses one device.
+
+Local progress, paused exercises and ungraded writing are stored separately
+for guests and each signed-in learner. A guest shares the local browser
+profile. The prototype does not write Supabase completions or migrate guest
+data on sign-in. Use one tab at a time. Clearing site data removes these drafts.
+For offline web use, load the exported learner online once, wait for the
+service worker to finish installing, then reopen the same URL. Reload after
+a new export if an older shell was still active.
+
+**Practice → Meet the voices** plays the seven cast members together or
+individually. **Sound check** plays eight turns, including two distinct lines
+from Pan Rudek. **Lesson clips** plays one short excerpt per character.
+The 77 lesson lines and eight extra turns in [concert-audio](public/concert-audio/)
+use the same seven private OpenAI Sound voices. The pack includes
+edited mono AAC files and an index keyed by character and exact Polish text.
+The raw sessions, private voice references and continuation files stay out of
+the application and repository.
+
+The player assembles radio conversations from the same clips used for
+individual turns and keeps each speaker on replay and slow playback. Newly
+generated AI replies and missing clips on web use the device's Polish browser
+voice with approximate character settings. That voice differs from the cast.
+Native devices use the published clips through the configured media server.
+
+For a new line, use the matching saved voice in Sound. Check the Polish
+wording and listen for changes of speaker or clipped sounds. Put the edited
+M4A in the pack under `<actor>-<first 20 lowercase SHA-256 hex digits>.m4a`.
+The index key is `JSON.stringify([actor, text])`. Remove superseded files from
+the pack. From the repo root, verify and re-export:
+
+```sh
+npm run concert:audio -w @bubrolinguo/learner
+npm run learner:export
+```
+
+The check is read-only. It makes no requests to Sound and never generates
+replacement speech.
+
+### Word recordings and feedback
+
+The speaker switch in a lesson remembers the device setting for short
+sounds and word pronunciation. The line speaker still works independently.
+Only plain Polish strings are spoken as option tiles. Use bilingual labels
+for translations. Put lowercase forms and phrases in the lesson glossary,
+including Polish diacritics. Add tested expressions to the task’s
+`noGloss` even if they span several entries. Placement hides all glosses.
+
+Run these from `apps/learner` with Node 24.24.0. The checker reads the
+same generated word banks and branches as the player.
+
+```sh
+node scripts/word-audio.mjs --list
+node scripts/word-audio.mjs --missing
+node scripts/word-audio.mjs
+```
+
+1. Save the missing list before recording. Use the existing Polish Karolina
+   voice in Sound, with a dry, neutral dictionary reading at a steady level.
+   Keep the same voice for every batch. For 300 new forms allow 12 batches
+   of 25, about ten minutes of raw speech plus any retakes. Each batch is
+   50 seconds. Use one timed row per entry starting at `2 * i + 0.35` seconds
+   (zero-based), ending at `2 * i + 1.24`, or 1.52 for longer words and 1.85
+   for phrases. Capitalize the initial and add a full stop for the read.
+   Keep raw takes and private continuation files outside the public pack.
+2. Split the WAV at two-second boundaries and listen against the saved list.
+   Trim silence leaving about 55 ms before and 95 ms after speech, fade
+   the outer 12 ms and match active speech to about −18 dBFS RMS. Check
+   initial consonants, stress, nasal vowels and endings. Retake unclear
+   entries. Encode each edited mono WAV with ffmpeg, then measure the decoded
+   peak and reduce gain if needed to stay below −2 dBFS.
+
+   ```sh
+   ffmpeg -i edit.wav -ac 1 -af highpass=f=60 -ar 44100 -c:a aac -b:a 96k -movflags +faststart word.m4a
+   ffmpeg -i word.m4a -af volumedetect -f null -
+   name="$(shasum -a 256 word.m4a | cut -c1-20).m4a"
+   mv word.m4a "public/word-audio/$name"
+   ```
+
+3. Map each exact key from the list to `/word-audio/<name>.m4a` in
+   [the index](public/word-audio/index.json), using the 20 hex digits
+   above as the name. Run the checker without flags, then rebuild the
+   web export and native bundle because the player imports the index.
+   A missing clip uses Polish browser speech on web and stays silent
+   on iOS. Native playback uses the same media base URL as the cast.
+
+The three original [feedback sounds](public/concert-cues/) were recorded
+as separate cues in one Sound take, trimmed and leveled as mono WAVs.
+
+### Dictation and writing
+
+Browser dictation is started only on request, may depend on the browser vendor's speech service
+and fills an editable text field. Keyboard input is always available. On
+native devices, use keyboard dictation. Native clips use the configured
+media server. The player grades words and meaning, not pronunciation.
+
+**Check with AI** explicitly sends a written or transcribed answer, task,
+reference answer, rubric and up to four previous replies in the current
+lesson to the local Node server. It uses the owner's existing ChatGPT login
+through Codex App Server on PATH. It accepts same-origin HTTP requests from
+loopback only and does not fall back to API keys. The service processes one
+request at a time. Use this on the owner's trusted Mac. Expo dev servers and
+remote clients do not provide this local endpoint. **Compare without AI**
+shows an example. In the regular path, these responses remain in Practice
+for later feedback and are excluded from graded scores.
+
+Source material and delivery status are in the [pilot notes](../../content/course/iteration-01/README.md).
+
+## Original sample session
+
 This Expo/Supabase learner uses real local authentication and persistence.
 The three sample exercises and synthetic tone are engineering fixtures.
 
@@ -123,6 +242,7 @@ After **any** `npm ci` or replacement of node_modules, rerun the documented `pod
 If an incremental build first ran with missing vendored headers, discard only this app's `.native-build` derived-data directory after pod installation so Xcode does not reuse a module compiled against the system SQLite header. Never delete Simulator application data for this repair.
 
 ## Practice and Account navigation
+
 Account is the top-right avatar button. Bottom tabs are Course, Words and Practice. Practice lists actual server-graded mistakes from **completed, synced** lesson/word sessions and issues bounded sessions of up to10 exercises. Empty/loading/error states are separate. A correct Practice completion clears the exact original mistake; it does not award course progress or clear a newer mistake.
 
 The client retains one learning slot (Course/Words) plus a separate Practice slot per account. Legacy learning keys remain unchanged. Both use the existing IndexedDB/SQLite transaction and revision checks; submitted answers and pending feedback survive restart. Both outboxes retry independently. A stale asynchronous response cannot overwrite a newer local revision or redirect after the user navigates elsewhere. This does not enable simultaneous separate Course and Words slots.

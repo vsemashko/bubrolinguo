@@ -1,4 +1,14 @@
-# Course candidate v1.0.0 — reviewable, release BLOCKED
+# Polish course
+
+The [first iteration](iteration-01/README.md) defines the learning path for Polish
+with Russian or English support. [Cichy koncert](iteration-01/lessons.md) is a
+worked example for intermediate learners. Its nine mini-units revisit three
+topics in different situations. The [format map](iteration-01/formats.md)
+distinguishes lessons, individual exercises, reviews and optional challenges.
+The [playable pilot](../../apps/learner/src/concert/) runs separately from
+the learner's server-graded sample session.
+
+## Earlier A1 course candidate v1.0.0 — reviewable, release BLOCKED
 
 This lane provides an original EN/RU Polish beginner topic and a proposed path through B2. It does **not** provide full B2 instruction or an accepted playable app import yet.
 

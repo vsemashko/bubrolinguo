@@ -1,5 +1,27 @@
 # Bubrolinguo
 
+## Try Cichy koncert
+
+Open [the Polish lesson prototype](http://127.0.0.1:8086/?concert=1) in the
+learner, or choose **Cichy koncert** on its sign-in or Course screen. The
+prototype has 27 short lessons with Russian and English support. Progress
+and drafts stay on this device. The separate sample course still uses Supabase.
+
+[Listen to the seven characters](http://127.0.0.1:8086/?concert=voices)
+from Practice. **Sound check** plays a short comedy scene. **Lesson clips**
+plays one example from each character. Both the eight scene lines and 77
+Polish lesson lines use the original OpenAI Sound cast. With the workspace dependencies installed, check the recordings
+and start the learner from the root.
+
+```sh
+npm run concert:audio -w @bubrolinguo/learner
+npm run learner:export
+node apps/learner/scripts/serve.mjs
+```
+
+See the [pilot runbook](apps/learner/RUNBOOK.md#cichy-koncert) for offline
+use, voice input, AI checks and limits.
+
 ## Run the learner and design preview
 
 Use Node 24.24.0, npm 11, Docker and Python 3 from the repository root.

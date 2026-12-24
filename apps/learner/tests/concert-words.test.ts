@@ -1,0 +1,150 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { lessons, placement } from '../src/concert/engine.ts';
+import { bi } from '../src/concert/schema.ts';
+import { glossParts, tileWord, wordKey } from '../src/concert/words.ts';
+import { lessonSounds, type Clip } from '../src/concert/sounds.ts';
+
+const lesson = {
+  ...lessons[0],
+  glossary: { pasuje: bi('подходит', 'works'), mi: bi('мне', 'for me'), ...lessons[0].glossary },
+};
+const [question, pairs] = lesson.tasks;
+
+test('phrase matching preserves case, punctuation, accents and spacing', () => {
+  const text = '„Pasuje   mi środa?” Pasuje. Środami, środę!';
+  const parts = glossParts(text, lesson, pairs);
+  assert.equal(parts.map((p) => p.text).join(''), text);
+  assert.deepEqual(
+    parts.flatMap((p) => p.key ?? []),
+    ['pasuje mi', 'środa', 'pasuje', 'środę']
+  );
+  assert.deepEqual(
+    glossParts('Pasuje, mi', lesson, pairs).map((p) => p.key),
+    ['pasuje', undefined, 'mi']
+  );
+  assert.equal(wordKey('„Środę!”'), 'środę');
+});
+
+test('hidden expressions block shorter and longer matches, placement has no translations', () => {
+  const text = 'Pasuje mi środa.';
+  assert.deepEqual(
+    glossParts(text, lesson, question).flatMap((p) => p.key ?? []),
+    ['środa']
+  );
+  assert.deepEqual(
+    glossParts(text, lesson, { ...pairs, noGloss: ['mi środa'] }).flatMap((p) => p.key ?? []),
+    ['pasuje']
+  );
+  assert.deepEqual(glossParts(text, { ...lesson, id: placement.id }, pairs), [{ text }]);
+  assert.deepEqual(
+    lessons.filter((l) => l.glossary).map((l) => l.id),
+    ['01a', '01b', '01c']
+  );
+});
+
+test('tile speech ignores translations, clock choices, pictures and character clips', () => {
+  for (const option of [
+    bi('да', 'yes'),
+    { audio: 'Nie' },
+    { image: 'bag' } as const,
+    'Tak jest.',
+    '18.30',
+  ])
+    assert.equal(tileWord(option), undefined);
+  assert.equal(tileWord('Zdążę.'), 'zdążę');
+  assert.equal(tileWord('Pół godziny', true), 'pół godziny');
+});
+
+test('character speech has priority and word playback precedes feedback without blocking input', () => {
+  const played: Clip[] = [];
+  const finishes: (() => void)[] = [];
+  let stopped = 0;
+  const sounds = lessonSounds((clip, ended) => {
+    played.push(clip);
+    finishes.push(ended);
+    return () => {
+      stopped++;
+    };
+  });
+  sounds.word('stary');
+  sounds.setBusy(true);
+  assert.equal(stopped, 1);
+  sounds.word('pierwszy');
+  sounds.word('ostatni');
+  sounds.cue('right');
+  sounds.cue('wrong');
+  sounds.cue('finished');
+  assert.equal(played.length, 1);
+  sounds.setBusy(false);
+  finishes[0]();
+  assert.equal(played.length, 2);
+  finishes[1]();
+  finishes[2]();
+  finishes[3]();
+  assert.deepEqual(played, [
+    { word: 'stary' },
+    { word: 'ostatni' },
+    { cue: 'right' },
+    { cue: 'wrong' },
+    { cue: 'finished' },
+  ]);
+  sounds.cue('right');
+  sounds.clear();
+  finishes[4]();
+  assert.equal(played.length, 5);
+});
+
+test('missing browser clips use Polish speech and ignore late playback errors', async (t) => {
+  const { playClip } = await import('../src/concert/clip.web.ts');
+  const spoken: { text: string; lang: string; onend: () => void }[] = [];
+  let reject: () => void = () => {};
+  let done = 0;
+  class Utterance {
+    text: string;
+    constructor(text: string) {
+      this.text = text;
+    }
+  }
+  class Audio {
+    play() {
+      return new Promise<void>((_, fail) => {
+        reject = () => fail(new Error('missing'));
+      });
+    }
+    pause() {}
+  }
+  const browser = {
+    SpeechSynthesisUtterance: Utterance,
+    speechSynthesis: {
+      speak: (value: (typeof spoken)[number]) => spoken.push(value),
+      cancel: () => {},
+    },
+  };
+  for (const [key, value] of Object.entries({
+    window: browser,
+    Audio,
+    SpeechSynthesisUtterance: Utterance,
+  })) {
+    Object.defineProperty(globalThis, key, { configurable: true, value });
+    t.after(() => Reflect.deleteProperty(globalThis, key));
+  }
+  const finish = () => {
+    done++;
+  };
+  const stop = playClip('/cancelled.m4a', 'stary', finish);
+  stop();
+  reject();
+  await Promise.resolve();
+  assert.equal(spoken.length, 0);
+  playClip('/missing.m4a', 'środę', finish);
+  reject();
+  await Promise.resolve();
+  assert.equal(spoken[0].lang, 'pl-PL');
+  assert.equal(spoken[0].text, 'środę');
+  spoken[0].onend();
+  playClip(undefined, 'nowy', finish);
+  assert.equal(spoken[1].text, 'nowy');
+  spoken[1].onend();
+  assert.equal(done, 2);
+});

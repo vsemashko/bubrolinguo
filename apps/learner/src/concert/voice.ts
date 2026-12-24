@@ -1,0 +1,90 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { AppState } from 'react-native';
+import { createAudioPlayer } from 'expo-audio';
+import { clipKey } from './voice-profiles';
+import type { Line } from './schema';
+
+/** Native uses the exported Polish clips. Keyboard dictation stays in the editable input. */
+export function useVoice(_onText: (text: string) => void, clips: Record<string, string> = {}) {
+  const [error, setError] = useState<'audio' | 'mic' | null>(null);
+  const [activeLine, setActiveLine] = useState<Line>();
+  const active = useRef<(() => void) | null>(null);
+  const stop = useCallback(() => {
+    active.current?.();
+    setActiveLine(undefined);
+    setError(null);
+  }, []);
+
+  useEffect(() => {
+    const subscription = AppState.addEventListener('change', (state) => {
+      if (state !== 'active') stop();
+    });
+    return () => {
+      subscription.remove();
+      active.current?.();
+    };
+  }, [stop]);
+
+  function speak(lines: Line[], slow = false) {
+    stop();
+    function play(index: number) {
+      if (index === lines.length) return setActiveLine(undefined);
+      const line = lines[index];
+      const clip = clips[clipKey(...line)];
+      if (!clip) {
+        setActiveLine(undefined);
+        return setError('audio');
+      }
+      try {
+        const uri = new URL(clip, process.env.EXPO_PUBLIC_MEDIA_BASE_URL).href;
+        const player = createAudioPlayer({ uri });
+        const timer = setTimeout(() => finish(true), 60000);
+        let subscription: ReturnType<typeof player.addListener> | undefined;
+        function release() {
+          active.current = null;
+          clearTimeout(timer);
+          subscription?.remove();
+          player.release();
+        }
+        function finish(failed: boolean) {
+          if (active.current !== release) return;
+          release();
+          if (!failed) return play(index + 1);
+          setActiveLine(undefined);
+          setError('audio');
+        }
+        active.current = release;
+        setActiveLine(line);
+        subscription = player.addListener('playbackStatusUpdate', (status) => {
+          if (status.didJustFinish) finish(false);
+          else if (status.playbackState === 'failed') finish(true);
+        });
+        if (slow) {
+          player.shouldCorrectPitch = true;
+          player.setPlaybackRate(0.72, 'high');
+        }
+        player.play();
+      } catch {
+        stop();
+        setError('audio');
+      }
+    }
+    play(0);
+  }
+
+  return {
+    speak,
+    stop,
+    listen: () => {
+      stop();
+      setError('mic');
+    },
+    activeActor: activeLine?.[0],
+    activeLine,
+    speaking: activeLine !== undefined,
+    listening: false,
+    canListen: false,
+    canSpeak: Object.keys(clips).length > 0,
+    error,
+  };
+}

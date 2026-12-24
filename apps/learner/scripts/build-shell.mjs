@@ -11,7 +11,17 @@ async function files(dir) {
     )
   ).flat();
 }
-const paths = (await files(root)).filter((p) => !p.endsWith('.map') && !p.endsWith('/sw.js'));
+// A retuned voice gets new filenames. Only precache takes in the current pack.
+const allFiles = await files(root);
+const index = join(root, 'concert-audio/index.json');
+const voiceFiles = allFiles.includes(index)
+  ? new Set(Object.values(JSON.parse(await readFile(index, 'utf8'))))
+  : null;
+const paths = allFiles.filter((path) => {
+  if (path.endsWith('.map') || path.endsWith('/sw.js')) return false;
+  const url = '/' + relative(root, path);
+  return !voiceFiles || !url.startsWith('/concert-audio/') || path === index || voiceFiles.has(url);
+});
 const manifest = await Promise.all(
   paths.map(async (path) => ({
     url: '/' + relative(root, path),

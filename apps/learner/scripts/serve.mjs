@@ -1,8 +1,10 @@
 import http from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { resolve, extname } from 'node:path';
+import { createTutor } from './concert-tutor.mjs';
 const root = resolve(new URL('../dist', import.meta.url).pathname);
 const port = Number(process.env.PORT || 8086);
+const tutor = createTutor();
 const mime = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript',
@@ -14,6 +16,7 @@ const mime = {
 };
 http
   .createServer(async (req, res) => {
+    if (/^\/concert\/tutor(\/warm)?$/.test(req.url)) return tutor(req, res);
     try {
       const path = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
       let file = resolve(root, '.' + path);

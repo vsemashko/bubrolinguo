@@ -28,6 +28,7 @@ import { verifyCanonicalBundle } from './src/hash';
 import { copy } from './src/copy';
 import { AudioControl } from './src/AudioControl';
 import { CoursePath } from './src/CoursePath';
+import { Concert } from './src/concert/Concert';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Button } from './src/Button';
 import { PracticeOverview, type PracticeMistake } from './src/PracticeOverview';
@@ -73,6 +74,9 @@ function LanguageOptions({
 }
 const message = (e: unknown) => (e instanceof Error ? e.message : String(e));
 export default function App() {
+  const [concert, setConcert] = useState(
+    () => Platform.OS === 'web' && new URLSearchParams(window.location.search).has('concert')
+  );
   const [lang, setLang] = useState<SourceLanguage>('en');
   const t = copy[lang];
   const [user, setUser] = useState<User | null>(null),
@@ -646,6 +650,26 @@ export default function App() {
     setError('');
     setNotice('');
   };
+  function showConcert(open: boolean) {
+    setConcert(open);
+    if (Platform.OS === 'web') {
+      const url = new URL(window.location.href);
+      if (open) url.searchParams.set('concert', '1');
+      else url.searchParams.delete('concert');
+      window.history.replaceState(window.history.state, '', url.href);
+    }
+  }
+  if (concert && !loading && !recovering) {
+    return (
+      <Concert
+        key={user?.id ?? 'guest'}
+        owner={user?.id ?? 'guest'}
+        language={user ? lang : 'ru'}
+        reduced={reduced}
+        onExit={() => showConcert(false)}
+      />
+    );
+  }
   const onCourse = page === 'course' && user !== null && !recovering && !loading && configured;
   return (
     <SafeAreaView style={s.root}>
@@ -717,6 +741,11 @@ export default function App() {
                   ) : null}
                 </View>
               </View>
+            ) : null}
+            {!loading && !recovering && page === 'course' ? (
+              <Button secondary={!!user} onPress={() => showConcert(true)}>
+                {lang === 'ru' ? 'Тихий концерт · 27 уроков' : 'Cichy koncert · 27 lessons'}
+              </Button>
             ) : null}
             {loading ? (
               <Text>{t.loading}</Text>

@@ -1,0 +1,286 @@
+import { gradeText } from '../../../../packages/learning-domain/src/index.ts';
+import { first } from './first.ts';
+import { second } from './second.ts';
+import { third } from './third.ts';
+import { placement, practiceLessons, timers } from './practice.ts';
+import { bank, gradeAnswer, type Note } from './grade.ts';
+import { local, type Lang, type Lesson, type Task } from './schema.ts';
+
+export const lessons = [...first, ...second, ...third];
+/** The learner can switch between word tiles and typing or speaking, as in Duolingo. */
+export type Mode = 'bank' | 'keys';
+export type Input = { picks: number[]; text: string; helped: boolean; mode?: Mode };
+export type Verdict = {
+  verdict: 'correct' | 'retry' | 'compare';
+  feedback?: string;
+  reply?: string;
+  /** Why an accepted answer still differs from the key, and the key it was matched with. */
+  note?: Note;
+  answer?: string;
+  /** Accept the same words at once next time. */
+  learn?: boolean;
+};
+export type Answer = Input & Verdict & { id: string };
+export type Session = {
+  lesson: Lesson;
+  queue: string[];
+  log: Answer[];
+  input: Input;
+  result?: Verdict;
+  deadline?: number;
+  firstScore?: number;
+  expired?: boolean;
+  preview?: boolean;
+};
+export type Profile = {
+  lang: Lang;
+  completed: string[];
+  skipped: boolean;
+  mistakes: string[];
+  drafts: Record<string, string>;
+  draftTask?: Record<string, Task>;
+  accepted?: Record<string, string[]>;
+  sessions: Record<string, Session>;
+  last?: string;
+};
+export const initial = (lang: Lang): Profile => ({
+  lang,
+  completed: [],
+  mistakes: [],
+  skipped: false,
+  drafts: {},
+  sessions: {},
+});
+
+export function restore(raw: string | null, lang: Lang): Profile {
+  if (!raw) return initial(lang);
+  const p: Profile = JSON.parse(raw);
+  if (
+    !p ||
+    !Array.isArray(p.completed) ||
+    !Array.isArray(p.mistakes) ||
+    !p.sessions ||
+    !p.drafts ||
+    !['ru', 'en'].includes(p.lang)
+  )
+    throw Error('Invalid local course state');
+  return p;
+}
+
+export function nextIndex(p: Profile) {
+  const i = lessons.findIndex((l, i) => (!p.skipped || i >= 9) && !p.completed.includes(l.id));
+  return i === -1 ? lessons.length : i;
+}
+
+export function practice(p: Profile, day: string): Lesson[] {
+  const sets = practiceLessons(lessons, p.completed, p.mistakes, day);
+  const waiting = lessons
+    .flatMap((l) => l.tasks)
+    .filter((t) => p.drafts[t.id])
+    .map((t) => p.draftTask?.[t.id] ?? t);
+  if (waiting.length)
+    sets.unshift({
+      id: 'drafts',
+      kind: 'review',
+      actor: 'karolina',
+      title: { ru: 'Ответы без проверки', en: 'Unchecked answers' },
+      goal: {
+        ru: 'Сверь сохранённые ответы с преподавателем.',
+        en: 'Get feedback on saved drafts.',
+      },
+      tasks: waiting,
+    });
+  return sets;
+}
+export { placement, timers };
+
+function blank(): Input {
+  return { text: '', picks: [], helped: false };
+}
+export function start(
+  lesson: Lesson,
+  p: Profile,
+  opts: { timed?: boolean; preview?: boolean; firstScore?: number } = {}
+): Session {
+  let tasks = lesson.tasks;
+  if (lesson.id === '05c') {
+    const recent = p.mistakes.find((id) => /^(04|03|02)\./.test(id));
+    if (recent)
+      tasks = tasks.filter(
+        (t) =>
+          t.id ===
+            ({ '04': '05.08', '03': '05.09', '02': '05.10' } as Record<string, string>)[
+              recent.slice(0, 2)
+            ] || t.id === '05.11'
+      );
+  }
+  const input = blank();
+  if (lesson.id === 'drafts') input.text = p.drafts[tasks[0].id] ?? '';
+  return {
+    lesson,
+    queue: tasks.map((t) => t.id),
+    log: [],
+    input,
+    preview: opts.preview,
+    firstScore: opts.firstScore,
+    deadline:
+      timers[lesson.id] && opts.timed !== false ? Date.now() + 1000 * timers[lesson.id] : undefined,
+  };
+}
+
+export function currentTask(s: Session) {
+  const task = s.lesson.tasks.find((t) => t.id === s.queue[0]);
+  if (!task) throw Error('Task not found');
+  const rule = task.branch;
+  return rule && s.log.findLast((a) => a.id === rule.after)?.picks[0] === rule.choice
+    ? ({ ...task, ...rule.override } as Task)
+    : task;
+}
+
+const hasGap = (t: Task) => !!t.context && local(t.context, 'ru').includes('__');
+const wordCount = (text: string) => text.trim().split(/\s+/).length;
+const allWords = lessons
+  .flatMap((l) => l.tasks)
+  .flatMap((t) => (t.kind === 'order' ? t.words : []))
+  .filter((w) => wordCount(w) === 1);
+
+/** Word tiles for the task, or none when it is too short to be worth building. */
+export function tiles(t: Task): string[] {
+  if (t.kind === 'order') return t.words;
+  if ((t.kind === 'type' || t.kind === 'speak') && !hasGap(t) && wordCount(t.answers[0]) > 2)
+    return bank(t.id, t.answers[0], allWords);
+  return [];
+}
+export function modeOf(t: Task, input: Input): Mode {
+  if (!tiles(t).length) return 'keys';
+  return input.mode ?? (t.kind === 'speak' ? 'keys' : 'bank');
+}
+/** One tap answers these. Audio options need a chance to be heard first. */
+export const instant = (t: Task) =>
+  (t.kind === 'choice' || t.kind === 'action') &&
+  !t.options.some((o) => typeof o === 'object' && 'audio' in o);
+
+export function ready(t: Task, input: Input) {
+  const { picks, text } = input;
+  if (t.kind === 'pairs') return picks.length === t.pairs.length && picks.every((i) => i >= 0);
+  if ('options' in t || modeOf(t, input) === 'bank') return picks.length > 0;
+  return text.trim().length > 0;
+}
+
+/** Exercises about one word or a gap are about its form, so a wrong ending is a mistake there. */
+const aboutForm = (t: Task) => 'answers' in t && (hasGap(t) || wordCount(t.answers[0]) === 1);
+
+export function evaluate(t: Task, input: Input, accepted: string[] = []): Verdict {
+  const { text, picks } = input;
+  const closed = (correct: boolean): Verdict => ({ verdict: correct ? 'correct' : 'retry' });
+  if ('options' in t) {
+    if (t.kind === 'multi')
+      return closed(picks.length === t.correct.length && t.correct.every((i) => picks.includes(i)));
+    return closed(picks.length === 1 && t.correct.includes(picks[0]));
+  }
+  if (t.kind === 'pairs')
+    return closed(picks.length === t.pairs.length && t.pairs.every((_, i) => picks[i] === i));
+  if (modeOf(t, input) === 'bank' && 'answers' in t) {
+    if (new Set(picks).size !== picks.length) return closed(false);
+    const words = tiles(t);
+    return closed(gradeText(picks.map((i) => words[i]).join(' '), t.answers.map(bare)).correct);
+  }
+  const keys = [...('answers' in t ? t.answers : [t.sample]), ...accepted];
+  const graded = gradeAnswer(text, keys, aboutForm(t));
+  // A conversation needs a reply, so even the model answer goes to the character.
+  if (graded.ok && t.kind !== 'talk')
+    return { verdict: 'correct', ...(graded.note && { note: graded.note, answer: graded.answer }) };
+  return 'answers' in t ? closed(false) : { verdict: 'compare' };
+}
+const bare = (text: string) => text.replace(/[.,!?;]+(?=\s|$)/g, '');
+
+/** Whether another wording deserves a second opinion before it is called wrong. */
+export const arguable = (t: Task, input: Input) =>
+  'sample' in t ||
+  ('answers' in t &&
+    modeOf(t, input) === 'keys' &&
+    !aboutForm(t) &&
+    !t.listen &&
+    wordCount(input.text) > 1);
+
+export function question(t: Task, lang: Lang) {
+  return [
+    t.context && local(t.context, lang),
+    t.listen,
+    ...(t.lines ?? []).map(([speaker, line]) => speaker + ': ' + line),
+    local(t.prompt, lang),
+  ]
+    .filter(Boolean)
+    .join('\n');
+}
+export function tutorRequest(s: Session, lang: Lang) {
+  const task = currentTask(s);
+  if (!('goal' in task) && !('answers' in task)) throw Error('Not a text task');
+  const history = s.log
+    .filter((a) => a.text.trim())
+    .slice(-4)
+    .map((a) => {
+      const t = currentTask({ ...s, queue: [a.id] });
+      return { question: question(t, lang).slice(0, 2000), answer: a.text };
+    });
+  return {
+    prompt: question(task, lang),
+    actor: task.actor ?? s.lesson.actor,
+    answer: s.input.text.trim(),
+    sample: 'goal' in task ? task.sample : task.answers[0],
+    goal:
+      'goal' in task
+        ? task.goal
+        : 'Say the same thing as: ' + task.answers.join(' / ').slice(0, 1800),
+    history,
+    lang,
+    conversation: task.kind === 'talk',
+  };
+}
+
+const add = (a: string[], id: string) => [id, ...a.filter((v) => v !== id)];
+export function advance(
+  p: Profile,
+  s: Session,
+  result: Verdict
+): { profile: Profile; session: Session } {
+  const t = currentTask(s);
+  const log = [...s.log, { ...s.input, ...result, id: t.id }];
+  const queue = s.queue.slice(1);
+  const profile = { ...p, drafts: { ...p.drafts }, draftTask: { ...p.draftTask } };
+  const text = s.input.text.trim();
+  if (result.learn && result.verdict === 'correct' && text && !s.preview)
+    profile.accepted = {
+      ...p.accepted,
+      [t.id]: add(p.accepted?.[t.id] ?? [], text).slice(0, 20),
+    };
+  const assessment = s.lesson.id === 'jump';
+  const path = lessons.some((l) => l.id === s.lesson.id);
+  if (!assessment && !s.deadline && !s.preview && (path || s.lesson.kind !== 'challenge')) {
+    if (result.verdict === 'retry') {
+      if (!t.branch && t.kind !== 'talk' && t.id !== '09.11')
+        profile.mistakes = add(p.mistakes, t.id);
+      queue.push(t.id);
+    } else if (result.verdict === 'compare') {
+      profile.drafts[t.id] = s.input.text;
+      profile.draftTask[t.id] = { ...t, actor: t.actor ?? s.lesson.actor, branch: undefined };
+    } else {
+      delete profile.drafts[t.id];
+      delete profile.draftTask[t.id];
+      if (result.note === 'form') profile.mistakes = add(p.mistakes, t.id);
+      else if (!s.input.helped && !s.log.some((a) => a.id === t.id && a.verdict === 'retry'))
+        profile.mistakes = p.mistakes.filter((id) => id !== t.id);
+    }
+  } else if (!assessment && s.preview && result.verdict === 'retry') queue.push(t.id);
+  const input = blank();
+  if (s.lesson.id === 'drafts' && queue.length) input.text = profile.drafts[queue[0]] ?? '';
+  const session = { ...s, queue, log, input, result: undefined };
+  if (!queue.length) {
+    if (assessment && !s.preview && score(session) >= 8) profile.skipped = true;
+    if (path && !s.preview) profile.completed = add(p.completed, s.lesson.id);
+  }
+  return { profile, session };
+}
+export function score(s: Session) {
+  return s.log.filter((a) => a.verdict === 'correct' && !a.helped).length;
+}

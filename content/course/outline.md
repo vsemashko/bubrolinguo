@@ -1,5 +1,12 @@
 # Polish course outline v1.0.0
 
+**How to use this outline now.** Treat the rows as a coverage map. For new
+lessons, follow the [first iteration](iteration-01/README.md) and alternate
+topics. Revisit an earlier skill with new words, a harder construction or
+less support. The [intermediate pilot](iteration-01/lessons.md) shows this
+over nine mini-units. The prerequisites and unlocks below describe the
+earlier candidate only.
+
 Status: proposed curriculum through B2, with C1 as a future extension. Only A1.01 has authored lessons. All other topics are `planned`, have no playable lesson IDs and cannot be unlocked by this release's assessment. This outline does not establish B2 instruction coverage, exam readiness or a learner's CEFR level.
 
 Both English and Russian are supported source languages throughout. Original recurring character roles provide short contextual encounters. Each eventual topic targets 8–10 lessons of 2–5 minutes, revisiting earlier material with increasing complexity. The allocation is provisional: breadth, proficiency and actual learner time determine expansion, rather than forcing an entire CEFR level into a fixed lesson count.
