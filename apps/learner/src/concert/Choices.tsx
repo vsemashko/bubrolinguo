@@ -1,10 +1,11 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
+import React, { useEffect, useRef, useState, type ReactNode } from 'react';
+import { Image, PanResponder, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { tileWord } from './words';
 import { matchWord } from './grade';
 import { focus, hasKeys, release, useKeys } from './keys';
 import { pictures } from './pictures';
+import { dropIndex, moveTo, type Box } from './reorder';
 import { bi, local, type Lang, type Option, type Picture, type Task } from './schema';
 
 type Props = {
@@ -235,7 +236,45 @@ function PairGrid({
   );
 }
 
-/** Tap the tiles or simply type the words: finished words jump into the answer. */
+type Drag = { start: () => void; move: (dx: number, dy: number) => void; end: () => void };
+
+/** A tile that can be dragged. A short press still goes to the button inside. */
+function Movable({
+  drag,
+  hold,
+  children,
+}: {
+  /** Nothing while the answer cannot be changed. */
+  drag?: Drag;
+  hold: (view: View | null) => void;
+  children: ReactNode;
+}) {
+  const latest = useRef(drag);
+  useEffect(() => {
+    latest.current = drag;
+  });
+  const [pan] = useState(() =>
+    PanResponder.create({
+      onMoveShouldSetPanResponderCapture: (_, { dx, dy }) =>
+        !!latest.current && Math.hypot(dx, dy) > 5,
+      onPanResponderTerminationRequest: () => false,
+      onPanResponderGrant: () => latest.current?.start(),
+      onPanResponderMove: (_, { dx, dy }) => latest.current?.move(dx, dy),
+      onPanResponderRelease: () => latest.current?.end(),
+      onPanResponderTerminate: () => latest.current?.end(),
+    })
+  );
+  return (
+    <View ref={hold} style={[s.movable, drag && s.grab]} {...pan.panHandlers}>
+      {children}
+    </View>
+  );
+}
+
+/**
+ * Tap the tiles or simply type the words: finished words jump into the answer. Words of the answer
+ * can be dragged to another place in it.
+ */
 function WordBank({
   words,
   picks,
@@ -245,6 +284,52 @@ function WordBank({
   say,
 }: Pick<Props, 'say' | 'picks' | 'onPicks' | 'disabled' | 'lang'> & { words: string[] }) {
   const [typed, setTyped] = useState('');
+  /** The tile in the hand. Its own place in the answer stays behind as a shadow. */
+  const [held, setHeld] = useState<{ word: number; box: Box; dx: number; dy: number }>();
+  const views = useRef(new Map<number, View>());
+  const boxes = useRef(new Map<number, Box>());
+  const frame = useRef<View>(null);
+  /** The browser sends a click after a drag. It must not remove the tile. */
+  const dropped = useRef(0);
+  const order = picks.join(' ');
+  const holding = !!held;
+  function measure() {
+    for (const [word, view] of views.current)
+      view.measureInWindow((x, y, width, height) =>
+        boxes.current.set(word, { x, y, width, height })
+      );
+  }
+  // The other tiles have moved aside, so their places are new.
+  useEffect(() => {
+    if (holding) measure();
+  }, [holding, order]);
+  const drag = (word: number): Drag => ({
+    start() {
+      setTyped('');
+      measure();
+      frame.current?.measureInWindow((left, top) => {
+        const box = boxes.current.get(word);
+        if (box) setHeld({ word, box: { ...box, x: box.x - left, y: box.y - top }, dx: 0, dy: 0 });
+      });
+    },
+    move(dx, dy) {
+      if (held?.word !== word) return;
+      setHeld({ ...held, dx, dy });
+      frame.current?.measureInWindow((left, top) => {
+        const others = picks.filter((i) => i !== word).flatMap((i) => boxes.current.get(i) ?? []);
+        const { x, y, width, height } = held.box;
+        const to = dropIndex(others, left + x + width / 2 + dx, top + y + height / 2 + dy);
+        const next = moveTo(picks, word, to);
+        if (next !== picks) onPicks(next);
+      });
+    },
+    end() {
+      // Not at the start: losing focus there would cut the gesture off.
+      release();
+      dropped.current = Date.now();
+      setHeld(undefined);
+    },
+  });
   function add(text: string, done: boolean) {
     const i = matchWord(text, words, picks, done);
     if (i >= 0) onPicks([...picks, i]);
@@ -279,6 +364,7 @@ function WordBank({
         disabled={disabled || used}
         accessibilityState={{ disabled: disabled || used }}
         onPress={() => {
+          if (Date.now() - dropped.current < 250) return;
           release();
           setTyped('');
           say(words[i]);
@@ -287,7 +373,7 @@ function WordBank({
         style={({ pressed }) => [
           s.word,
           hinted && s.selected,
-          used && s.used,
+          (used || (remove && held?.word === i)) && s.used,
           pressed && s.pressed,
         ]}
       >
@@ -297,9 +383,33 @@ function WordBank({
   };
   return (
     <View style={{ gap: 18 }}>
-      <View style={[s.bank, s.sentence]}>
-        {picks.map((i) => word(i, true))}
+      <View ref={frame} style={[s.bank, s.sentence, holding && s.above]}>
+        {picks.map((i) => (
+          <Movable
+            key={i}
+            drag={disabled ? undefined : drag(i)}
+            hold={(view) => {
+              if (view) views.current.set(i, view);
+              else views.current.delete(i);
+            }}
+          >
+            {word(i, true)}
+          </Movable>
+        ))}
         {typed ? <Text style={s.typed}>{typed}</Text> : null}
+        {held ? (
+          <View
+            aria-hidden
+            pointerEvents="none"
+            style={[
+              s.word,
+              s.held,
+              { left: held.box.x + held.dx, top: held.box.y + held.dy, minWidth: held.box.width },
+            ]}
+          >
+            <Text style={s.label}>{words[held.word]}</Text>
+          </View>
+        ) : null}
       </View>
       <View style={[s.bank, { justifyContent: 'center' }]}>
         {words.map((_, i) => word(i, false))}
@@ -427,6 +537,25 @@ const s = StyleSheet.create({
     paddingVertical: 8,
     borderBottomWidth: 2,
     borderColor: '#dce7dc',
+  },
+  movable: { maxWidth: '100%' },
+  // The browser would scroll the page or select the text instead of dragging.
+  grab: {
+    ...(Platform.select({
+      web: { cursor: 'grab', touchAction: 'none', userSelect: 'none' },
+    }) as object),
+  },
+  above: { zIndex: 1 },
+  held: {
+    position: 'absolute',
+    maxWidth: undefined,
+    borderColor: '#318361',
+    transform: [{ rotate: '-2deg' }, { scale: 1.04 }],
+    shadowColor: '#244437',
+    shadowOpacity: 0.2,
+    shadowRadius: 10,
+    shadowOffset: { width: 0, height: 5 },
+    elevation: 6,
   },
   typed: { fontSize: 17, lineHeight: 23, color: '#6b8377', paddingHorizontal: 4 },
   done: { opacity: 0.4, borderColor: '#318361', backgroundColor: '#e3f5eb' },

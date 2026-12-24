@@ -9,7 +9,7 @@ the same player, checks and server as Cichy koncert and keeps its own progress
 on the device. The [course plan](../../docs/superpowers/specs/2026-12-24-course-plan-design.md)
 explains the levels and lesson types.
 
-- Lessons are data in [src/course](src/course/). A unit has eight short ones, ten
+- Lessons are data in [src/course](src/course/). A unit has six short ones, ten
   exercises in each apart from the story and radio. `npm test` checks every unit:
   counts, the mix of exercises, buildable tiles, both languages and both genders.
 - Every Polish word in a question, text or line opens its translation. They are in
@@ -17,8 +17,10 @@ explains the levels and lesson types.
 - **Can't listen now** and **Can't speak now** put such exercises off for 15
   minutes. Opening a lesson that has nothing else ends the pause. Radio does not
   hold up the path meanwhile.
-- The review in a unit is put together when it opens: mistakes first, then new
-  sentences, then whatever was met longest ago.
+- The review in a unit is put together when it opens: mistakes first, then the
+  expressions that are due, then new sentences and whatever was met longest ago.
+  An expression comes back after 1, 3, 7, 16 and 35 days, and the day after a mistake.
+- Words of an answer can be dragged to another place in it.
 - A week after a topic the path offers ten expressions from memory.
 - The local server writes lesson times and reported exercises to
   `apps/learner/course-log.jsonl`, which git ignores. Print a summary with

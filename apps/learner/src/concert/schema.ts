@@ -33,6 +33,8 @@ export type Part = 'meaning' | 'tiles' | 'form' | 'context' | 'own';
 export type Task = {
   id: string;
   part?: Part;
+  /** Expressions of the unit that the answer needs. They return at growing intervals. */
+  about?: string[];
   actor?: Actor;
   prompt: Label;
   context?: Label;

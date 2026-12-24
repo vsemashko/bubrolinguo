@@ -7,15 +7,11 @@ const mix = (meaning: number, tiles: number, form: number, context: number, own:
   ...{ meaning, tiles, form, context, own },
 });
 /** Allowed mixes by the place of a lesson in its unit. An empty review is filled when it opens. */
-const opening = [mix(4, 4, 1, 1, 0), mix(3, 4, 3, 0, 0)];
-const practice = [mix(0, 5, 3, 2, 0)];
-const [STORY, RADIO, REVIEW] = [2, 5, 6];
+const [STORY, RADIO, REVIEW] = [1, 3, 4];
 const plan: Mix[][] = [
-  opening,
-  practice,
+  [mix(4, 4, 1, 1, 0), mix(3, 4, 3, 0, 0)],
   [mix(0, 0, 0, 5, 0)],
-  opening,
-  practice,
+  [mix(0, 5, 3, 2, 0)],
   [mix(0, 0, 0, 6, 0)],
   [mix(0, 0, 0, 0, 0), mix(0, 4, 2, 2, 2)],
   [mix(0, 5, 1, 2, 2)],
@@ -79,6 +75,8 @@ function taskProblems(t: Task): string[] {
   const polish = typeof t.prompt === 'string' && !!t.prompt.trim() && !cyrillic.test(t.prompt);
   if (!both(t.hint) || !both(t.why) || !(both(t.prompt) || polish))
     found.push('prompt, hint and why need both languages');
+  if (t.part === 'context' && !polish)
+    found.push('ask a Polish question, so that the text alone shows the answer');
   if ([t.prompt, t.hint, t.why, t.context ?? ''].some((l) => addressed.test(read(l))))
     found.push('gender: the Russian text assumes who the learner is');
   if (t.kind === 'choice') {
@@ -135,7 +133,7 @@ const words = (text: string) =>
 /** What keeps a unit from being playable and fair. Each line starts with the id to fix. */
 export function problems(unit: Unit): string[] {
   const { lessons, reserve } = unit;
-  if (lessons.length !== plan.length) return [unit.id + ': needs eight lessons'];
+  if (lessons.length !== plan.length) return [unit.id + ': needs six lessons'];
   const found = lessons.flatMap(lessonProblems);
   const spare = counts(reserve);
   if (reserve.length < 10 || spare.own < 4 || spare.tiles + spare.form < 6)

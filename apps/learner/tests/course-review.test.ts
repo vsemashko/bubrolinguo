@@ -8,6 +8,7 @@ import { topic } from './course-fixtures.ts';
 
 const t01 = topic('t01');
 const t02 = topic('t02');
+const now = Date.UTC(2027, 0, 5, 12);
 
 /** Everything before the unit is done, in order. */
 function progress(topics: Topic[], unitId: string, mistakes: string[] = []) {
@@ -28,7 +29,7 @@ const parts = (tasks: Task[]) => {
 
 test('a review has ten different exercises in the Duolingo mix', () => {
   for (const unit of ['t01u2', 't01u5']) {
-    const tasks = reviewTasks([t01], unit, progress([t01], unit));
+    const tasks = reviewTasks([t01], unit, progress([t01], unit), now);
     assert.equal(new Set(ids(tasks)).size, 10);
     assert.deepEqual(parts(tasks), REVIEW);
     assert.equal(tasks[0].part, 'tiles');
@@ -38,17 +39,17 @@ test('a review has ten different exercises in the Duolingo mix', () => {
 });
 
 test('new sentences come before the ones already seen, and then the oldest', () => {
-  const tasks = ids(reviewTasks([t01], 't01u2', progress([t01], 't01u2')));
+  const tasks = ids(reviewTasks([t01], 't01u2', progress([t01], 't01u2'), now));
   const { reserve } = t01.units[0];
   for (const t of reserve) if (t.part !== 'own') assert(tasks.includes(t.id), t.id);
   // The reserve has no scenes, so the two oldest ones return.
-  assert(tasks.includes('t01u1l1.10') && tasks.includes('t01u1l1b.09'));
+  assert(tasks.includes('t01u1l1.10') && tasks.includes('t01u1l2.01'));
 });
 
 test('a mistake always returns, together with a similar new sentence', () => {
   const late = [...path([t01])].filter((l) => l.id.startsWith('t01u3l6'))[0].tasks[0].id;
   const p = progress([t01], 't01u5', [late, 't01u1l1.01']);
-  const tasks = ids(reviewTasks([t01], 't01u5', p));
+  const tasks = ids(reviewTasks([t01], 't01u5', p, now));
   assert(tasks.includes(late));
   assert(tasks.includes('t01u1l1.01'), 'a definition may take the place of tiles');
   assert(tasks.includes('t01u3r.01'));
@@ -57,23 +58,23 @@ test('a mistake always returns, together with a similar new sentence', () => {
 
 test('exercises removed from the course are skipped', () => {
   const p = progress([t01], 't01u2', ['t01u9l9.99', 'gone']);
-  assert.equal(reviewTasks([t01], 't01u2', { ...p, seen: undefined }).length, 10);
+  assert.equal(reviewTasks([t01], 't01u2', { ...p, seen: undefined }, now).length, 10);
 });
 
 test('four exercises come from this topic and six from earlier ones', () => {
-  const tasks = ids(reviewTasks([t01, t02], 't02u3', progress([t01, t02], 't02u3')));
+  const tasks = ids(reviewTasks([t01, t02], 't02u3', progress([t01, t02], 't02u3'), now));
   assert.equal(tasks.length, 10);
   assert.equal(tasks.filter((id) => id.startsWith('t02')).length, 4);
 });
 
 test('the first unit of a topic reviews only earlier topics, the very first has nothing to review', () => {
-  const tasks = ids(reviewTasks([t01, t02], 't02u1', progress([t01, t02], 't02u1')));
+  const tasks = ids(reviewTasks([t01, t02], 't02u1', progress([t01, t02], 't02u1'), now));
   assert(tasks.length === 10 && tasks.every((id) => id.startsWith('t01')));
-  assert.deepEqual(reviewTasks([t01], 't01u1', progress([t01], 't01u1')), []);
+  assert.deepEqual(reviewTasks([t01], 't01u1', progress([t01], 't01u1'), now), []);
 });
 
 test('a look ahead still shows a review when nothing is finished', () => {
-  assert.equal(reviewTasks([t01], 't01u3', initial('ru')).length, 10);
+  assert.equal(reviewTasks([t01], 't01u3', initial('ru'), now).length, 10);
 });
 
 test('conversations and scenes that depend on an earlier choice never enter a review', () => {
@@ -92,13 +93,13 @@ test('conversations and scenes that depend on an earlier choice never enter a re
   const lesson = { ...last, tasks: [...last.tasks, talk] };
   const changed = { ...t01, units: [{ ...unit, lessons: [lesson] }, ...t01.units.slice(1)] };
   const p = { ...initial('ru'), completed: [lesson.id], mistakes: [talk.id] };
-  assert.equal(ids(reviewTasks([changed], 't01u2', p)).includes(talk.id), false);
+  assert.equal(ids(reviewTasks([changed], 't01u2', p, now)).includes(talk.id), false);
 });
 
 test('a review leaves out what the learner cannot do now and stays as long', () => {
   const p = progress([t01], 't01u3', ['t01u1l1.10']);
-  assert(ids(reviewTasks([t01], 't01u3', p)).includes('t01u1l1.10'));
-  const tasks = reviewTasks([t01], 't01u3', p, (t) => t.part !== 'context');
+  assert(ids(reviewTasks([t01], 't01u3', p, now)).includes('t01u1l1.10'));
+  const tasks = reviewTasks([t01], 't01u3', p, now, (t) => t.part !== 'context');
   assert.equal(tasks.length, 10);
   assert(tasks.every((t) => t.part !== 'context'));
 });

@@ -9,6 +9,7 @@ import {
   sort,
   tiles,
   translate,
+  unit,
   write,
 } from '../author.ts';
 import type { Unit } from '../course.ts';
@@ -77,17 +78,18 @@ const words = lesson(
       ]
     ),
     scene(
-      [
-        'Ты работаешь без перерыва до шести. Что ответишь?',
-        'You’re working without a break until six. What do you say?',
-      ],
+      'Która odpowiedź ma sens?',
       { lines: [['karolina', 'Pasuje ci poniedziałek o piątej?']] },
-      ['Tak, mam wtedy okienko.', 'Tak, kończę o piątej.', 'Nie, kończę najwcześniej o szóstej.'],
-      2,
-      ['В пять ты ещё на работе.', 'You’re still at work at five.'],
       [
-        'В пять рабочий день не закончился. Najwcześniej o szóstej значит «самое раннее в шесть».',
-        'You’re still working at five. Najwcześniej o szóstej means “at six at the earliest”.',
+        'Tak, pracuję do szóstej.',
+        'Nie, mam wtedy okienko.',
+        'Nie, kończę najwcześniej o szóstej.',
+      ],
+      2,
+      ['Проверь, подходит ли причина к tak или nie.', 'Check that the reason fits tak or nie.'],
+      [
+        'Если работа заканчивается самое раннее в шесть, пять не подходит. А okienko – повод сказать tak.',
+        'If you finish at six at the earliest, five won’t work. An okienko would be a reason to say tak.',
       ]
     ),
     meaning(
@@ -137,8 +139,123 @@ const words = lesson(
   ]
 );
 
+const story = lesson(
+  id + 'l2',
+  'story',
+  'karolina',
+  ['Когда репетиция?', 'When do we rehearse?'],
+  ['Найди время, которое подходит всем.', 'Find a time that works for everyone.'],
+  [
+    scene(
+      'Dlaczego Teodorowi nie pasuje szesnasta?',
+      {
+        lines: [
+          ['karolina', 'Słuchajcie, szukam terminu na próbę. Może w środę o szesnastej?'],
+          ['teodor', 'O szesnastej jeszcze pracuję. Kończę dopiero o osiemnastej.'],
+          ['karolina', 'To o osiemnastej?'],
+          ['dzejson', 'O osiemnastej już jestem na siłowni. Mięśnie nie mogą czekać.'],
+          ['karolina', 'A o której kończysz?'],
+          ['dzejson', 'Najwcześniej o dwudziestej pierwszej. W środę robię nogi.'],
+        ],
+      },
+      ['Ćwiczy wtedy na siłowni.', 'Jest wtedy w pracy.', 'Ma wtedy inną próbę.'],
+      1,
+      ['Что Теодор делает в четыре?', 'What is Teodor doing at four?'],
+      [
+        'В четыре Теодор ещё работает. А в спортзале в шесть будет Джейсон.',
+        'Teodor is still working at four. The one at the gym, at six, is Dzejson.',
+      ]
+    ),
+    scene(
+      'Co robi Bociana o dziesiątej rano?',
+      {
+        lines: [
+          ['bociana', 'Po dwudziestej pierwszej już nie śpiewam. Głos musi odpocząć.'],
+          ['karolina', 'To może rano? O dziesiątej?'],
+          ['bociana', 'O dziesiątej? Kochana, o dziesiątej ja dopiero wstaję.'],
+          ['szarlotka', 'A ja o dziesiątej mam okienko! Całe piętnaście minut!'],
+          ['karolina', 'Szarlotko, w piętnaście minut to my nawet mikrofonu nie podłączymy.'],
+        ],
+      },
+      ['Śpiewa w operze.', 'Podłącza mikrofon.', 'Wstaje z łóżka.'],
+      2,
+      ['Не перепутай Бочану и Шарлотку.', 'Keep Bociana apart from Szarlotka.'],
+      [
+        'Dopiero подчёркивает, что это поздно: в десять она только встаёт.',
+        'Dopiero shows that it’s late for that: at ten she’s only just getting up.',
+      ]
+    ),
+    scene(
+      'Czym jest zajęty pan Rudek przed dwunastą?',
+      {
+        lines: [
+          ['rudek', 'Ja jestem zajęty do dwunastej.'],
+          ['karolina', 'A co pan robi do dwunastej?'],
+          ['rudek', 'Nic. I nie lubię, kiedy ktoś mi przeszkadza.'],
+          [
+            'teodor',
+            'Mogę wcisnąć próbę między obiad a zebranie. Mam dokładnie dwadzieścia minut.',
+          ],
+          ['karolina', 'Teodorze, to jest próba, a nie wizyta u dentysty.'],
+        ],
+      },
+      ['Niczym, chce mieć spokój.', 'Je obiad z Teodorem.', 'Ma wizytę u dentysty.'],
+      0,
+      ['Что отвечает Рудек Каролине?', 'What does Rudek tell Karolina?'],
+      [
+        'Рудек честно говорит nic, «ничего». Просто не любит, когда ему мешают.',
+        'Rudek admits he does nothing. He just doesn’t like being disturbed.',
+      ]
+    ),
+    scene(
+      'Kiedy w sobotę Dzejson może przyjść na próbę?',
+      {
+        lines: [
+          ['karolina', 'Dobrze. A sobota?'],
+          ['dzejson', 'W sobotę dam radę, ale dopiero po siódmej wieczorem.'],
+          ['szarlotka', 'O siódmej wieczorem siedzę już w pociągu do babci!'],
+          ['bociana', 'A w niedzielę mam koncert.'],
+          ['karolina', 'Czyli nie ma ani jednego terminu, który pasuje wszystkim. Cudownie.'],
+        ],
+      },
+      ['Rano, przed siódmą.', 'Po siódmej wieczorem.', 'Cały dzień oprócz wieczora.'],
+      1,
+      ['Какой предлог стоит перед временем?', 'Which preposition comes before the time?'],
+      [
+        'Dopiero po siódmej – только после семи. А Шарлотка в семь уже в поезде.',
+        'Dopiero po siódmej means only after seven. Szarlotka is already on her train at seven.',
+      ]
+    ),
+    scene(
+      'Dlaczego Teodor proponuje szóstą rano?',
+      {
+        lines: [
+          ['teodor', 'Chwileczkę… A szósta rano?'],
+          ['karolina', 'Szósta rano? Przecież wtedy wszyscy jeszcze śpią!'],
+          ['teodor', 'No właśnie. Nikt jeszcze nie pracuje, nie ćwiczy i nie śpiewa.'],
+          ['bociana', 'Dam radę. Po prostu nie pójdę spać.'],
+          ['karolina', 'Dobrze. Środa, szósta rano. Panie Rudku, przyniesie pan kawę?'],
+          ['rudek', 'Nie dam rady. Mówiłem przecież: jestem zajęty do dwunastej.'],
+        ],
+      },
+      [
+        'Bo wszyscy lubią wcześnie wstawać.',
+        'Bo tylko wtedy sala jest wolna.',
+        'Bo prawie wszyscy są wtedy wolni.',
+      ],
+      2,
+      ['Чем заняты друзья в шесть утра?', 'What is everyone doing at six in the morning?'],
+      [
+        'В шесть утра ещё никто не работает и не тренируется. Кроме Рудека: он занят ничегонеделанием.',
+        'At six nobody is working or training yet. Except Rudek, who is busy doing nothing.',
+      ]
+    ),
+  ],
+  { once: true }
+);
+
 const busy = lesson(
-  id + 'l1b',
+  id + 'l3',
   'mixed',
   'dzejson',
   ['Втиснешь меня?', 'Can you fit me in?'],
@@ -260,390 +377,6 @@ const busy = lesson(
       [
         'Wcisnąć kogo? – panią. К мужчине: wciśnie pana.',
         'Wcisnąć takes the accusative: panią. To a man it would be pana.',
-      ]
-    ),
-  ]
-);
-
-const story = lesson(
-  id + 'l2',
-  'story',
-  'karolina',
-  ['Когда репетиция?', 'When do we rehearse?'],
-  ['Найди время, которое подходит всем.', 'Find a time that works for everyone.'],
-  [
-    scene(
-      'Dlaczego Teodorowi nie pasuje szesnasta?',
-      {
-        lines: [
-          ['karolina', 'Słuchajcie, szukam terminu na próbę. Może w środę o szesnastej?'],
-          ['teodor', 'O szesnastej jeszcze pracuję. Kończę dopiero o osiemnastej.'],
-          ['karolina', 'To o osiemnastej?'],
-          ['dzejson', 'O osiemnastej już jestem na siłowni. Mięśnie nie mogą czekać.'],
-          ['karolina', 'A o której kończysz?'],
-          ['dzejson', 'Najwcześniej o dwudziestej pierwszej. W środę robię nogi.'],
-        ],
-      },
-      ['Ćwiczy wtedy na siłowni.', 'Jest wtedy w pracy.', 'Ma wtedy inną próbę.'],
-      1,
-      ['Что Теодор делает в четыре?', 'What is Teodor doing at four?'],
-      [
-        'В четыре Теодор ещё работает. А в спортзале в шесть будет Джейсон.',
-        'Teodor is still working at four. The one at the gym, at six, is Dzejson.',
-      ]
-    ),
-    scene(
-      'Co robi Bociana o dziesiątej rano?',
-      {
-        lines: [
-          ['bociana', 'Po dwudziestej pierwszej już nie śpiewam. Głos musi odpocząć.'],
-          ['karolina', 'To może rano? O dziesiątej?'],
-          ['bociana', 'O dziesiątej? Kochana, o dziesiątej ja dopiero wstaję.'],
-          ['szarlotka', 'A ja o dziesiątej mam okienko! Całe piętnaście minut!'],
-          ['karolina', 'Szarlotko, w piętnaście minut to my nawet mikrofonu nie podłączymy.'],
-        ],
-      },
-      ['Śpiewa w operze.', 'Podłącza mikrofon.', 'Wstaje z łóżka.'],
-      2,
-      ['Не перепутай Бочану и Шарлотку.', 'Keep Bociana apart from Szarlotka.'],
-      [
-        'Dopiero подчёркивает, что это поздно: в десять она только встаёт.',
-        'Dopiero shows that it’s late for that: at ten she’s only just getting up.',
-      ]
-    ),
-    scene(
-      'Czym jest zajęty pan Rudek przed dwunastą?',
-      {
-        lines: [
-          ['rudek', 'Ja jestem zajęty do dwunastej.'],
-          ['karolina', 'A co pan robi do dwunastej?'],
-          ['rudek', 'Nic. I nie lubię, kiedy ktoś mi przeszkadza.'],
-          [
-            'teodor',
-            'Mogę wcisnąć próbę między obiad a zebranie. Mam dokładnie dwadzieścia minut.',
-          ],
-          ['karolina', 'Teodorze, to jest próba, a nie wizyta u dentysty.'],
-        ],
-      },
-      ['Niczym, chce mieć spokój.', 'Je obiad z Teodorem.', 'Ma wizytę u dentysty.'],
-      0,
-      ['Что отвечает Рудек Каролине?', 'What does Rudek tell Karolina?'],
-      [
-        'Рудек честно говорит nic, «ничего». Просто не любит, когда ему мешают.',
-        'Rudek admits he does nothing. He just doesn’t like being disturbed.',
-      ]
-    ),
-    scene(
-      'Kiedy w sobotę Dzejson może przyjść na próbę?',
-      {
-        lines: [
-          ['karolina', 'Dobrze. A sobota?'],
-          ['dzejson', 'W sobotę dam radę, ale dopiero po siódmej wieczorem.'],
-          ['szarlotka', 'O siódmej wieczorem siedzę już w pociągu do babci!'],
-          ['bociana', 'A w niedzielę mam koncert.'],
-          ['karolina', 'Czyli nie ma ani jednego terminu, który pasuje wszystkim. Cudownie.'],
-        ],
-      },
-      ['Rano, przed siódmą.', 'Po siódmej wieczorem.', 'Cały dzień oprócz wieczora.'],
-      1,
-      ['Какой предлог стоит перед временем?', 'Which preposition comes before the time?'],
-      [
-        'Dopiero po siódmej – только после семи. А Шарлотка в семь уже в поезде.',
-        'Dopiero po siódmej means only after seven. Szarlotka is already on her train at seven.',
-      ]
-    ),
-    scene(
-      'Dlaczego Teodor proponuje szóstą rano?',
-      {
-        lines: [
-          ['teodor', 'Chwileczkę… A szósta rano?'],
-          ['karolina', 'Szósta rano? Przecież wtedy wszyscy jeszcze śpią!'],
-          ['teodor', 'No właśnie. Nikt jeszcze nie pracuje, nie ćwiczy i nie śpiewa.'],
-          ['bociana', 'Dam radę. Po prostu nie pójdę spać.'],
-          ['karolina', 'Dobrze. Środa, szósta rano. Panie Rudku, przyniesie pan kawę?'],
-          ['rudek', 'Nie dam rady. Mówiłem przecież: jestem zajęty do dwunastej.'],
-        ],
-      },
-      [
-        'Bo wszyscy lubią wcześnie wstawać.',
-        'Bo tylko wtedy sala jest wolna.',
-        'Bo prawie wszyscy są wtedy wolni.',
-      ],
-      2,
-      ['Чем заняты друзья в шесть утра?', 'What is everyone doing at six in the morning?'],
-      [
-        'В шесть утра ещё никто не работает и не тренируется. Кроме Рудека: он занят ничегонеделанием.',
-        'At six nobody is working or training yet. Except Rudek, who is busy doing nothing.',
-      ]
-    ),
-  ],
-  {
-    once: true,
-  }
-);
-
-const already = lesson(
-  id + 'l3',
-  'grammar',
-  'teodor',
-  ['Уже, ещё и только', 'Already, still and not until'],
-  [
-    'Объясни, почему время не подходит: dopiero, jeszcze, już.',
-    'Explain why a time doesn’t work: dopiero, jeszcze, już.',
-  ],
-  [
-    meaning(
-      'Co mówi Teodor?',
-      { lines: [['teodor', 'Wracam dopiero o siódmej.']] },
-      'dopiero',
-      [
-        'Wcześniej mnie nie będzie.',
-        'O siódmej już mnie nie będzie.',
-        'Wracam wcześniej niż zwykle.',
-      ],
-      0,
-      ['Семь для него – это рано или поздно?', 'Does he see seven as early or late?'],
-      [
-        'Dopiero o siódmej – не раньше семи. До этого времени его дома нет.',
-        'Dopiero o siódmej means not until seven. He won’t be back before that.',
-      ]
-    ),
-    gap(
-      'Jest ósma, więc sklep jest ___ zamknięty. Otwierają o dziewiątej.',
-      ['już', 'dopiero', 'jeszcze'],
-      2,
-      ['Магазин откроется позже.', 'The shop opens later.'],
-      [
-        'Магазин ещё не открылся: jest jeszcze zamknięty. Если он уже закрылся, скажем jest już zamknięty.',
-        'The shop hasn’t opened yet, so it’s jeszcze zamknięty. Once it has closed, it’s już zamknięty.',
-      ]
-    ),
-    tiles(
-      ['В восемь я ещё сплю.', 'I’m still asleep at eight.'],
-      ['O ósmej jeszcze śpię.', 'O ósmej śpię jeszcze.'],
-      'już ósma śpi',
-      ['Сон продолжается.', 'You haven’t woken up yet.'],
-      [
-        'Jeszcze śpię – ещё сплю. Już śpię – уже сплю.',
-        'Jeszcze śpię means “I’m still asleep”. Już śpię means “I’m already asleep”.',
-      ]
-    ),
-    meaning(
-      'Co robi Dzejson o dziewiątej?',
-      { lines: [['dzejson', 'Nie dzwoń o dziewiątej. Wtedy jeszcze ćwiczę.']] },
-      'jeszcze',
-      ['Dopiero zaczyna trening.', 'Kończy trening przed dziewiątą.', 'Trenuje, zaczął wcześniej.'],
-      2,
-      ['Подумай, что в девять ещё не закончилось.', 'Think about what’s still going on at nine.'],
-      [
-        'Jeszcze ćwiczę: тренировка началась раньше и в девять продолжается.',
-        'Jeszcze ćwiczę: the workout started earlier and is still going on at nine.',
-      ]
-    ),
-    gap(
-      'Pociąg odjechał o piątej, a jest szósta. Na ten pociąg ___ nie zdążysz.',
-      ['już', 'jeszcze', 'dopiero'],
-      0,
-      ['Поздно.', 'It’s too late.'],
-      [
-        'Już nie zdążysz – ты уже не успеешь. Jeszcze nie значит «ещё не».',
-        'Już nie zdążysz: it’s too late to make it. Jeszcze nie means “not yet”.',
-      ]
-    ),
-    tiles(
-      ['Я заканчиваю только после семи.', 'I don’t finish until after seven.'],
-      'Kończę dopiero po siódmej.',
-      'tylko siódma siódmą',
-      ['Речь о том, насколько поздно заканчивается дело.', 'Think about how late the finish is.'],
-      [
-        'Dopiero po siódmej – только после семи, не раньше. Tylko ограничивает выбор: tylko w piątki – только по пятницам.',
-        'Dopiero po siódmej means “not until after seven”. Tylko limits the choice: tylko w piątki, “only on Fridays”.',
-      ]
-    ),
-    tiles(
-      ['В десять я уже на работе.', 'I’m already at work by ten.'],
-      [
-        'O dziesiątej już jestem w pracy.',
-        'O dziesiątej jestem już w pracy.',
-        'O dziesiątej już w pracy jestem.',
-      ],
-      'jeszcze praca dziesiąta',
-      ['На работе: w + какая форма?', 'At work: w plus which form?'],
-      [
-        'Już jestem w pracy – уже на работе. После w нужен местный падеж: w pracy.',
-        'Już jestem w pracy: already at work. W takes the locative here: w pracy.',
-      ]
-    ),
-    gap(
-      'O czwartej nie mogę. Niestety kończę ___ o piątej, godzinę za późno.',
-      ['jeszcze', 'dopiero', 'już'],
-      1,
-      ['Что значит godzinę za późno?', 'What does godzinę za późno mean?'],
-      [
-        'Предлагают четыре, а конец в пять, то есть позже: dopiero o piątej.',
-        'Four was suggested, and you finish later than that: dopiero o piątej.',
-      ]
-    ),
-    meaning(
-      'Co mówi Bociana?',
-      { lines: [['bociana', 'Po dziewiątej już nie śpiewam.']] },
-      'już nie',
-      [
-        'Zaczynam śpiewać o dziewiątej.',
-        'Kończę śpiewać najpóźniej o dziewiątej.',
-        'Śpiewam tylko w nocy.',
-      ],
-      1,
-      ['Już nie: было и прекратилось.', 'Już nie: it was going on, and it stopped.'],
-      [
-        'После девяти она уже не поёт. Значит, заканчивает не позже девяти.',
-        'She doesn’t sing after nine, so she finishes by nine at the latest.',
-      ]
-    ),
-    tiles(
-      ['В пятницу после обеда я уже не работаю.', 'On Friday afternoon I’m not working any more.'],
-      [
-        'W piątek po południu już nie pracuję.',
-        'W piątek już nie pracuję po południu.',
-        'W piątek już po południu nie pracuję.',
-        'W piątek po południu nie pracuję już.',
-      ],
-      'jeszcze piątku południe',
-      ['Как сказать «больше не», если действие закончилось?', 'How do you say “not any more”?'],
-      [
-        'Już nie pracuję – уже не работаю. Jeszcze nie pracuję значит «пока не работаю».',
-        'Już nie pracuję: not any more. Jeszcze nie pracuję would mean “not yet”.',
-      ]
-    ),
-  ]
-);
-
-const yet = lesson(
-  id + 'l3b',
-  'grammar',
-  'teodor',
-  ['Ещё нет или уже нет?', 'Not yet or not any more?'],
-  ['Скажи, что продолжается, а что закончилось.', 'Say what’s still going on and what’s over.'],
-  [
-    tiles(
-      ['Сейчас только три часа!', 'It’s only three o’clock!'],
-      ['Jest dopiero trzecia!', 'Jest trzecia dopiero!'],
-      'trzeciej tylko jeszcze',
-      ['Рано: до встречи ещё далеко.', 'It’s early, there’s plenty of time left.'],
-      [
-        'Jest dopiero trzecia: кажется, что рано. Час стоит в именительном падеже.',
-        'Jest dopiero trzecia: it feels early. The hour stays in the nominative.',
-      ]
-    ),
-    gap(
-      'Spokojnie, mamy dużo czasu. Jest ___ druga!',
-      ['już', 'jeszcze', 'dopiero'],
-      2,
-      ['Времени много, значит, ещё рано.', 'There’s plenty of time, so it’s early.'],
-      [
-        'Dopiero druga – всего два часа, ещё рано. Już druga – уже два, позже, чем ожидалось.',
-        'Dopiero druga means “only two”, still early. Już druga means “two already”, later than expected.',
-      ]
-    ),
-    tiles(
-      ['Я ещё не знаю, когда закончу.', 'I don’t know yet when I’ll finish.'],
-      ['Jeszcze nie wiem, kiedy skończę.', 'Nie wiem jeszcze, kiedy skończę.'],
-      'już kończę wie',
-      ['Ответа пока нет, но он будет.', 'There’s no answer yet, but there will be.'],
-      [
-        'Jeszcze nie – ещё не: это пока не произошло. Już nie – больше не. Skończę – закончу, один раз.',
-        'Jeszcze nie means “not yet”. Już nie means “not any more”. Skończę is one finished action.',
-      ]
-    ),
-    scene(
-      ['Теодор заканчивает в шесть. Что он ответит?', 'Teodor finishes at six. What does he say?'],
-      { lines: [['karolina', 'Teodor, spotkamy się o piątej?']] },
-      ['O piątej już nie pracuję.', 'O piątej jeszcze pracuję.', 'Pracuję dopiero od szóstej.'],
-      1,
-      [
-        'Сравни время встречи и конец рабочего дня.',
-        'Compare the meeting time with the end of his working day.',
-      ],
-      [
-        'В пять работа продолжается: jeszcze pracuję.',
-        'His work is still going on at five: jeszcze pracuję.',
-      ]
-    ),
-    tiles(
-      ['Фильм уже начался?', 'Has the film started yet?'],
-      [
-        'Czy film już się zaczął?',
-        'Czy film się już zaczął?',
-        'Czy już się zaczął film?',
-        'Film już się zaczął?',
-        'Film się już zaczął?',
-      ],
-      'zaczęła jeszcze zacznie',
-      ['Film – мужской род.', 'Film is masculine.'],
-      [
-        'Już się zaczął – уже начался. Если нет, ответ: jeszcze nie.',
-        'Już się zaczął: it has already started. If it hasn’t, the answer is jeszcze nie.',
-      ]
-    ),
-    gap(
-      'Obiad ___ nie jest gotowy. Będzie za dziesięć minut.',
-      ['jeszcze', 'dopiero', 'już'],
-      0,
-      ['Обед будет чуть позже.', 'Lunch will be ready a bit later.'],
-      [
-        'Jeszcze nie jest gotowy – ещё не готов. Już nie значило бы, что готов он был раньше.',
-        'Jeszcze nie jest gotowy: it isn’t ready yet. Już nie would mean it used to be ready.',
-      ]
-    ),
-    tiles(
-      ['Поезд только в десять, у нас есть время.', 'The train isn’t until ten, so we have time.'],
-      [
-        'Pociąg jest dopiero o dziesiątej, mamy czas.',
-        'Pociąg jest o dziesiątej dopiero, mamy czas.',
-      ],
-      'tylko dziesiąta czasu',
-      ['Поезд будет не раньше десяти.', 'The train won’t come before ten.'],
-      [
-        'Dopiero o dziesiątej – не раньше десяти. Tylko o dziesiątej значило бы, что других поездов нет.',
-        'Dopiero o dziesiątej: not until ten. Tylko o dziesiątej would mean there are no other trains.',
-      ]
-    ),
-    sort(
-      ['Wrócę dopiero w przyszłym tygodniu.', 'Wrócę w przyszłym tygodniu dopiero.'],
-      ['Что подчёркивает dopiero?', 'What does dopiero stress?'],
-      [
-        'Обычно dopiero стоит перед тем, что оно подчёркивает. В разговоре его можно поставить и в конец.',
-        'Dopiero normally comes before what it stresses. In conversation it can also come at the end.',
-      ]
-    ),
-    tiles(
-      ['Ты ещё работаешь или уже дома?', 'Are you still working or already at home?'],
-      [
-        'Jeszcze pracujesz czy już jesteś w domu?',
-        'Jeszcze pracujesz czy jesteś już w domu?',
-        'Pracujesz jeszcze czy już jesteś w domu?',
-        'Pracujesz jeszcze czy jesteś już w domu?',
-      ],
-      'albo dom pracuje',
-      ['Какое «или» ставят в вопросе с выбором?', 'Which “or” asks you to choose?'],
-      [
-        'В вопросе с выбором говорят czy: kawa czy herbata? Albo подходит для утверждения.',
-        'A question with a choice takes czy: kawa czy herbata? Albo belongs in statements.',
-      ]
-    ),
-    scene(
-      'Kiedy profesor ma czas?',
-      {
-        listen:
-          'W poniedziałek mam wykład do dwunastej, a potem całe popołudnie wolne. W czwartek jestem wolny dopiero od trzeciej.',
-        actor: 'professor',
-      },
-      ['W poniedziałek o jedenastej.', 'W czwartek o drugiej.', 'W poniedziałek po południu.'],
-      2,
-      ['Проверь каждый вариант по его словам.', 'Check every option against what he says.'],
-      [
-        'В понедельник лекция до двенадцати, потом он свободен. В четверг – не раньше трёх.',
-        'On Monday his lecture ends at twelve. On Thursday he isn’t free until three.',
       ]
     ),
   ]
@@ -778,9 +511,7 @@ const radio = lesson(
       ]
     ),
   ],
-  {
-    once: true,
-  }
+  { once: true }
 );
 
 /** The first review has nothing to look back on. It shows whether the course starts at the right place. */
@@ -860,17 +591,15 @@ const warmup = lesson(
       ]
     ),
     write(
-      [
-        'Друг спрашивает, как прошли выходные. Ответь двумя фразами.',
-        'A friend asks about your weekend. Answer in two sentences.',
-      ],
+      ['Ответь двумя фразами.', 'Answer in two sentences.'],
       'Było super. W sobotę byliśmy w górach, a niedzielę spędziliśmy w domu.',
       'Say in about two sentences what the learner did at the weekend. Any activities are fine.',
       ['Прошедшее время: byłem или byłam.', 'Use the past tense: byłem or byłam.'],
       [
         'Подойдут любые занятия. В прошедшем времени форма зависит от того, кто говорит.',
         'Any activities are fine. Past-tense forms depend on who is speaking.',
-      ]
+      ],
+      [['dzejson', 'I jak ci minął weekend?']]
     ),
     tiles(
       ['Мне нужны две новые подушки.', 'I need two new pillows.'],
@@ -940,17 +669,13 @@ const final = lesson(
       ]
     ),
     tiles(
-      ['В пять я ещё на работе.', 'I’m still at work at five.'],
+      ['Сможешь втиснуть меня перед обедом?', 'Can you squeeze me in before lunch?'],
+      ['Dasz radę mnie wcisnąć przed obiadem?', 'Dasz radę wcisnąć mnie przed obiadem?'],
+      'rady obiad ja',
+      ['Прошу втиснуть кого? И перед чем?', 'Squeeze whom in? And before what?'],
       [
-        'O piątej jestem jeszcze w pracy.',
-        'O piątej jeszcze jestem w pracy.',
-        'O piątej jeszcze w pracy jestem.',
-      ],
-      'już piąta praca',
-      ['Работа продолжается.', 'You haven’t finished yet.'],
-      [
-        'Jeszcze w pracy – ещё на работе. Już w pracy значит «уже на работе».',
-        'Jeszcze w pracy: still at work. Już w pracy: already at work.',
+        'Dasz radę + инфинитив: сможешь ли что-то сделать. Przed – с творительным: przed obiadem.',
+        'Dasz radę plus an infinitive asks whether someone can manage it. Przed takes the instrumental: przed obiadem.',
       ]
     ),
     scene(
@@ -974,31 +699,32 @@ const final = lesson(
       ]
     ),
     translate(
-      ['В пять я ещё работаю.', 'I’m still working at five.'],
+      ['У меня есть окно в четверг утром.', 'I’ve got a free slot on Thursday morning.'],
       [
-        'O piątej jeszcze pracuję',
-        'O piątej pracuję jeszcze',
-        'O siedemnastej jeszcze pracuję',
-        'Jeszcze pracuję o piątej',
-        'O piątej jeszcze jestem w pracy',
-        'O piątej jestem jeszcze w pracy',
+        'W czwartek rano mam okienko',
+        'Mam okienko w czwartek rano',
+        'Mam w czwartek rano okienko',
+        'Rano w czwartek mam okienko',
       ],
-      ['В пять рабочий день продолжается.', 'The working day is still in progress at five.'],
+      ['Окно между делами – маленькое okno.', 'A free slot is a little okno.'],
       [
-        'O piątej jeszcze pracuję. Сразу понятно, почему пять не подходит.',
-        'O piątej jeszcze pracuję. It explains right away why five won’t work.',
+        'Mam okienko w czwartek rano. Время можно поставить и в начало.',
+        'Mam okienko w czwartek rano. The time can also come first.',
       ]
     ),
     tiles(
-      ['Окно у меня будет не раньше пятницы.', 'I won’t have a gap until Friday.'],
+      ['Профессор занят до пятницы.', 'The professor is busy until Friday.'],
       [
-        'Okienko mam dopiero w piątek.',
-        'Okienko dopiero w piątek mam.',
-        'Okienko mam w piątek dopiero.',
+        'Profesor jest zajęty do piątku.',
+        'Profesor do piątku jest zajęty.',
+        'Profesor jest do piątku zajęty.',
       ],
-      'już piątku okienka',
-      ['Не раньше: одно слово.', 'Not until: one word.'],
-      ['Dopiero w piątek – не раньше пятницы.', 'Dopiero w piątek: not until Friday.']
+      'piątek zajęta od',
+      ['До чего? Do + родительный падеж.', 'Until when? Do takes the genitive.'],
+      [
+        'Do piątku – до пятницы: piątek теряет e. Так же wtorek – do wtorku.',
+        'Do piątku: piątek loses its e. Wtorek does the same: do wtorku.',
+      ]
     ),
     tiles(
       ['Встретимся самое раннее в девять.', 'We’ll meet at nine at the earliest.'],
@@ -1028,43 +754,42 @@ const final = lesson(
       ]
     ),
     write(
+      ['Откажись и предложи другой день.', 'Say no and suggest another day.'],
+      'W środę nie dam rady. Pasuje ci czwartek?',
+      'Say that Wednesday evening does not work and suggest another day.',
+      ['Сначала nie dam rady, потом pasuje ci…', 'Start with nie dam rady, then pasuje ci…'],
       [
-        'Теодор предлагает встретиться в четыре. Ты работаешь до шести. Объясни это и предложи время после работы.',
-        'Teodor suggests four o’clock. You work until six. Explain that and suggest a time after work.',
+        'Подойдёт любой другой день. Причину можно не называть.',
+        'Any other day is fine. You don’t have to give a reason.',
       ],
-      'O czwartej jeszcze pracuję. Pasuje mi dopiero po szóstej.',
-      'Explain that four o’clock does not work because of work, and suggest a time at six or later.',
-      ['Пригодятся jeszcze и dopiero.', 'Jeszcze and dopiero will help.'],
-      [
-        'Причина и новое предложение: jeszcze pracuję, pasuje mi dopiero po szóstej.',
-        'A reason and a new offer: jeszcze pracuję, pasuje mi dopiero po szóstej.',
-      ]
+      [['karolina', 'Idziemy w środę wieczorem do kina?']]
     ),
     tiles(
-      ['После девяти Бочана уже не поёт.', 'After nine Bociana doesn’t sing any more.'],
+      ['Им не подходит ни один день.', 'No day works for them.'],
+      ['Nie pasuje im żaden dzień.', 'Żaden dzień im nie pasuje.', 'Żaden dzień nie pasuje im.'],
+      'ich każdy dnia',
+      ['Кому? И какое слово значит «ни один»?', 'For whom? And which word means “not a single”?'],
       [
-        'Po dziewiątej Bociana już nie śpiewa.',
-        'Po dziewiątej już nie śpiewa Bociana.',
-        'Po dziewiątej Bociana nie śpiewa już.',
-      ],
-      'jeszcze dziewiąta śpiewam',
-      ['Больше не поёт.', 'Not any more.'],
-      [
-        'Już nie śpiewa – больше не поёт. Jeszcze nie śpiewa значит «пока не поёт».',
-        'Już nie śpiewa: not any more. Jeszcze nie śpiewa would be “not yet”.',
+        'Żaden требует nie при глаголе: żaden dzień nie pasuje. Im – кому, ich – кого.',
+        'Żaden needs nie before the verb: żaden dzień nie pasuje. Im is “to them”, ich is “them”.',
       ]
     ),
   ]
 );
 
-export const unit1: Unit = {
+export const unit1: Unit = unit({
   id,
   title: bi('Подходит ли время?', 'Does the time work?'),
-  goal: bi(
-    'Предложи время и объясни, почему другое не подходит.',
-    'Suggest a time and explain why another one doesn’t work.'
-  ),
-  lessons: [words, busy, story, already, yet, radio, warmup, final],
+  goal: bi('Предложи время, даже если все заняты.', 'Suggest a time, even when everyone is busy.'),
+  expressions: {
+    'pasuje mi': ['pasuje'],
+    'mieć okienko': ['okienko', 'okienka'],
+    'dać radę': ['dam radę', 'dam rady', 'dasz radę', 'damy radę'],
+    'być zajętym do': ['zajęty do', 'zajęta do'],
+    najwcześniej: ['najwcześniej'],
+    wcisnąć: ['wcisnąć', 'wcisnę', 'wciśnie'],
+  },
+  lessons: [words, story, busy, radio, warmup, final],
   reserve: group(id + 'r', [
     tiles(
       ['Мне подходит любой день, кроме среды.', 'Any day but Wednesday works for me.'],
@@ -1072,16 +797,6 @@ export const unit1: Unit = {
       'środę mną każda',
       ['Oprócz + родительный падеж.', 'Oprócz takes the genitive.'],
       ['Oprócz kogo? czego? – środy.', 'Oprócz takes the genitive: środy.']
-    ),
-    gap(
-      'Ostatni autobus odjeżdża o dwudziestej trzeciej. O północy ___ nie ma autobusów. Weź taksówkę.',
-      ['już', 'dopiero', 'jeszcze'],
-      0,
-      ['Расписание на сегодня закончилось.', 'Today’s service has ended.'],
-      [
-        'Już nie ma – больше нет. Jeszcze nie ma значило бы «пока нет».',
-        'Już nie ma: there are none any more. Jeszcze nie ma would be “not yet”.',
-      ]
     ),
     tiles(
       ['Парикмахер занят до пяти.', 'The hairdresser is busy until five.'],
@@ -1095,20 +810,6 @@ export const unit1: Unit = {
       ['Do piątej – до пяти, родительный падеж.', 'Do piątej: until five, in the genitive.']
     ),
     tiles(
-      ['Магазин ещё закрыт.', 'The shop is still closed.'],
-      [
-        'Sklep jest jeszcze zamknięty.',
-        'Sklep jeszcze jest zamknięty.',
-        'Sklep jest zamknięty jeszcze.',
-      ],
-      'już zamknięta sklepu',
-      ['Он скоро откроется.', 'It’ll open soon.'],
-      [
-        'Jeszcze zamknięty: откроется позже. Sklep мужского рода, поэтому zamknięty.',
-        'Jeszcze zamknięty: it opens later. Sklep is masculine, hence zamknięty.',
-      ]
-    ),
-    tiles(
       ['Мы справимся без профессора.', 'We’ll manage without the professor.'],
       ['Damy radę bez profesora.', 'Damy bez profesora radę.'],
       'rady profesor dajemy',
@@ -1116,16 +817,6 @@ export const unit1: Unit = {
       [
         'Damy radę: одно действие в будущем. Bez kogo? – profesora.',
         'Damy radę is a single future action. Bez takes the genitive: profesora.',
-      ]
-    ),
-    gap(
-      'Myślisz, że zaraz otworzą? Niestety, otwierają ___ za godzinę. Szkoda tyle czekać.',
-      ['jeszcze', 'dopiero', 'już'],
-      1,
-      ['Откроют не так скоро, как хочется.', 'It’s later than you’d like.'],
-      [
-        'Dopiero za godzinę – только через час, раньше идти незачем.',
-        'Dopiero za godzinę: not for another hour, so there’s no point going now.',
       ]
     ),
     translate(
@@ -1142,25 +833,6 @@ export const unit1: Unit = {
       [
         'Pasuje ci wtorek? Можно начать с czy, смысл тот же.',
         'Pasuje ci wtorek? You can start with czy, and the meaning stays the same.',
-      ]
-    ),
-    translate(
-      ['Я заканчиваю только в девять вечера.', 'I don’t finish until nine in the evening.'],
-      [
-        'Kończę dopiero o dziewiątej wieczorem',
-        'Kończę dopiero o dwudziestej pierwszej',
-        'Kończę pracę dopiero o dziewiątej wieczorem',
-        'Kończę pracę dopiero o dwudziestej pierwszej',
-        'Dopiero o dziewiątej wieczorem kończę',
-        'Dopiero o dziewiątej wieczorem kończę pracę',
-      ],
-      [
-        'Подчеркни, что раньше девяти закончить не получится.',
-        'Stress that finishing before nine is impossible.',
-      ],
-      [
-        'Dopiero o dziewiątej wieczorem или dopiero o dwudziestej pierwszej.',
-        'Dopiero o dziewiątej wieczorem, or dopiero o dwudziestej pierwszej.',
       ]
     ),
     translate(
@@ -1194,6 +866,45 @@ export const unit1: Unit = {
       [
         'Między pierwszą a drugą: оба часа в творительном падеже.',
         'Między pierwszą a drugą: both hours are in the instrumental.',
+      ]
+    ),
+    gap(
+      'Niestety jutro nie dam ___ przyjść.',
+      ['rada', 'radę', 'rady'],
+      2,
+      ['Перед глаголом стоит nie.', 'There’s a nie before the verb.'],
+      [
+        'Dam radę, но nie dam rady: отрицание меняет винительный падеж на родительный.',
+        'Dam radę, but nie dam rady: negation turns the accusative into the genitive.',
+      ]
+    ),
+    tiles(
+      ['Я закончу самое раннее в четверг.', 'I’ll finish on Thursday at the earliest.'],
+      [
+        'Skończę najwcześniej w czwartek.',
+        'Najwcześniej skończę w czwartek.',
+        'Skończę w czwartek najwcześniej.',
+      ],
+      'czwartku wcześnie skończyć',
+      ['Раньше четверга не получится.', 'It won’t happen before Thursday.'],
+      [
+        'Najwcześniej w czwartek – в четверг или позже. Наоборот – najpóźniej w czwartek.',
+        'Najwcześniej w czwartek: on Thursday or later. The opposite is najpóźniej w czwartek.',
+      ]
+    ),
+    tiles(
+      ['Парикмахер втиснет нас в субботу.', 'The hairdresser will fit us in on Saturday.'],
+      [
+        'Fryzjer wciśnie nas w sobotę.',
+        'Fryzjer nas wciśnie w sobotę.',
+        'Fryzjer w sobotę nas wciśnie.',
+        'Fryzjer w sobotę wciśnie nas.',
+      ],
+      'my sobota wcisnąć',
+      ['Втиснет кого и когда?', 'Fit whom in, and when?'],
+      [
+        'Wcisnąć kogo? – nas. День – w + винительный: w sobotę.',
+        'Wcisnąć takes the accusative: nas. For the day use w plus the accusative: w sobotę.',
       ]
     ),
     // What the learner may already know, for the reviews of the next units.
@@ -1254,17 +965,15 @@ export const unit1: Unit = {
       ]
     ),
     write(
-      [
-        'Почему ты учишь польский? Ответь одной-двумя фразами.',
-        'Why are you learning Polish? Answer in a sentence or two.',
-      ],
+      ['Ответь одной-двумя фразами.', 'Answer in a sentence or two.'],
       'Mieszkam w Polsce i chcę swobodnie rozmawiać z ludźmi.',
       'Give any reason for learning Polish in one or two sentences.',
       ['Начни с bo или żeby.', 'You can start with bo or żeby.'],
       [
         'Причину вводит bo, цель – żeby: uczę się, żeby zdać egzamin.',
         'Bo gives a reason, żeby gives a purpose: uczę się, żeby zdać egzamin.',
-      ]
+      ],
+      [['professor', 'Skąd pomysł, żeby uczyć się polskiego?']]
     ),
   ]),
   extra: lesson(
@@ -1299,24 +1008,6 @@ export const unit1: Unit = {
         ['Będę najwcześniej o szóstej.', 'Będę najwcześniej o szóstej.']
       ),
       card(
-        ['Только в семь, не раньше', 'Not until seven'],
-        ['dopiero o siódmej'],
-        ['Не tylko.', 'Not tylko.'],
-        ['Kończę dopiero o siódmej.', 'Kończę dopiero o siódmej.']
-      ),
-      card(
-        ['Я ещё работаю', 'I’m still working'],
-        ['jeszcze pracuję', 'pracuję jeszcze', 'ja jeszcze pracuję'],
-        ['Jeszcze…', 'Jeszcze…'],
-        ['O piątej jeszcze pracuję.', 'O piątej jeszcze pracuję.']
-      ),
-      card(
-        ['Я уже не работаю', 'I’m not working any more'],
-        ['już nie pracuję', 'nie pracuję już', 'ja już nie pracuję'],
-        ['Już nie…', 'Już nie…'],
-        ['W piątek po południu już nie pracuję.', 'W piątek po południu już nie pracuję.']
-      ),
-      card(
         ['Втиснуть (в расписание)', 'To squeeze in'],
         ['wcisnąć'],
         [
@@ -1337,6 +1028,24 @@ export const unit1: Unit = {
         ['Без отрицания: radę.', 'Without nie it’s radę.'],
         ['Dasz radę przyjść na siódmą?', 'Dasz radę przyjść na siódmą?']
       ),
+      card(
+        ['Прийти к семи', 'To come for seven'],
+        ['przyjść na siódmą'],
+        ['Na + винительный падеж.', 'Na plus the accusative.'],
+        ['Dasz radę przyjść na siódmą?', 'Dasz radę przyjść na siódmą?']
+      ),
+      card(
+        ['Между двумя и тремя', 'Between two and three'],
+        ['między drugą a trzecią', 'między drugą i trzecią', 'między czternastą a piętnastą'],
+        ['Między … a …', 'Między … a …'],
+        ['Mam okienko między drugą a trzecią.', 'Mam okienko między drugą a trzecią.']
+      ),
+      card(
+        ['Не подходит ни один день', 'No day works'],
+        ['nie pasuje żaden dzień', 'żaden dzień nie pasuje'],
+        ['Żaden… nie…', 'Żaden… nie…'],
+        ['Nie pasuje mi żaden dzień.', 'Nie pasuje mi żaden dzień.']
+      ),
     ]
   ),
-};
+});

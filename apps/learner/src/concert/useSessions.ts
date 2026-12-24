@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Platform } from 'react-native';
 import {
   advance,
+  currentTask,
   enter,
   initial,
   pause,
@@ -15,6 +16,7 @@ import {
 } from './engine';
 import type { Lang, Lesson } from './schema';
 import { log } from './log';
+import { remember } from './memory';
 import { still, type Skill } from './pause';
 import { answerTime, record } from './stats';
 import { load, save } from './store';
@@ -130,7 +132,10 @@ export function useSessions(
       const ms = (active.ms ?? 0) + answerTime(shown.current, now);
       const current = { ...active, ...(input && { input }), ms };
       setNotice(undefined);
-      settle(advance(profile, current, result, path), now);
+      const out = advance(profile, current, result, path);
+      if (!active.preview)
+        out.profile = remember(out.profile, currentTask(active), result.verdict, now);
+      settle(out, now);
     },
     /** "I can't listen now" or "I can't speak now". */
     cannot(skill: Skill) {

@@ -23,6 +23,7 @@ function make(id: string, part: Task['part'], i: number): Task {
   return {
     ...base,
     kind: 'choice',
+    ...(part === 'context' && { prompt: 'Co mówi Karolina?' }),
     ...(part === 'form' ? { context: 'Umówmy się ___ środę.' } : { lines: talk(1) }),
     ...(part === 'meaning' && { noGloss: ['pasuje mi'] }),
     options: ['na', 'po', 'od'],
@@ -52,14 +53,13 @@ function unit(): Unit {
     goal: bi('Предложи время.', 'Suggest a time.'),
     lessons: [
       lesson('t01u2l1', 'mixed', 'mtmttcmtfm'),
-      lesson('t01u2l1b', 'mixed', 'ttcftftcft'),
       { ...story, once: true },
-      lesson('t01u2l3', 'grammar', 'mftmfttfmt'),
-      lesson('t01u2l3b', 'grammar', 'tftcfttftc'),
+      lesson('t01u2l3', 'mixed', 'ttcftftcft'),
       { ...radio, once: true },
       lesson('t01u2l5', 'review', ''),
       lesson('t01u2l6', 'review', 'tftctotcot'),
     ],
+    expressions: {},
     reserve: lesson('t01u2r', 'review', 'tftttfoooo').tasks,
   };
 }
@@ -86,10 +86,10 @@ test('a complete unit has no problems', () => {
 
 test('counts every lesson and its mix', () => {
   one((u) => u.lessons[0].tasks.pop(), 't01u2l1', /10/);
-  one((u) => u.lessons[4].tasks.pop(), 't01u2l3b', /10/);
-  one((u) => (u.lessons[7].tasks[0].part = 'form'), 't01u2l6', /mix|kind/);
+  one((u) => u.lessons[2].tasks.pop(), 't01u2l3', /10/);
+  one((u) => (u.lessons[5].tasks[0].part = 'form'), 't01u2l6', /mix|kind/);
   one((u) => u.reserve.pop(), 't01u2r', /10/);
-  one((u) => u.lessons.pop(), 't01u2', /eight lessons/);
+  one((u) => u.lessons.pop(), 't01u2', /six lessons/);
 });
 
 test('ids belong to their lesson and never repeat', () => {
@@ -130,7 +130,7 @@ test('tiles build every answer and carry a few forms that do not fit', () => {
 });
 
 test('the learner may be a man or a woman', () => {
-  const own = (u: Unit) => typed(u.lessons[7].tasks[5]);
+  const own = (u: Unit) => typed(u.lessons[5].tasks[5]);
   one((u) => (own(u).answers = ['Nie mogłem przyjść']), 't01u2l6.06', /gender/);
   one((u) => (own(u).answers = ['Chętnie poszłabym z wami']), 't01u2l6.06', /gender/);
   assert.deepEqual(
@@ -162,10 +162,19 @@ test('glossary entries are normalised and used in the lesson', () => {
   );
 });
 
+test('a choice is made from the Polish text alone', () => {
+  const prompt = bi('Ты работаешь до шести. Что ответишь?', 'You work until six. What do you say?');
+  one((u) => (u.lessons[2].tasks[2].prompt = prompt), 't01u2l3.03', /Polish question/);
+  assert.deepEqual(
+    spoil((u) => (u.lessons[2].tasks[2].prompt = 'Która odpowiedź ma sens?')),
+    []
+  );
+});
+
 test('a story has a real length and every question brings its own lines', () => {
-  one((u) => (u.lessons[2].tasks[0].lines = talk(2)), 't01u2l2', /lines/);
-  one((u) => (u.lessons[2].once = false), 't01u2l2', /once/);
-  one((u) => (u.lessons[5].tasks[2].lines = undefined), 't01u2l4.03', /lines/);
+  one((u) => (u.lessons[1].tasks[0].lines = talk(2)), 't01u2l2', /lines/);
+  one((u) => (u.lessons[1].once = false), 't01u2l2', /once/);
+  one((u) => (u.lessons[3].tasks[2].lines = undefined), 't01u2l4.03', /lines/);
 });
 
 test('optional tasks are checked too, but have no fixed mix', () => {
@@ -180,7 +189,10 @@ test('optional tasks are checked too, but have no fixed mix', () => {
 
 test('every Polish word that can be tapped has a translation, and none is left over', () => {
   const words = { pasuje: ['подходит', 'works'], mi: ['мне', 'for me'], środa: ['среда', 'Wed'] };
-  const rest = { umówmy: ['давай', 'let’s'], się: ['-ся', 'oneself'], środę: ['среду', 'Wed'] };
+  const rest = {
+    ...{ umówmy: ['давай', 'let’s'], się: ['-ся', 'oneself'], środę: ['среду', 'Wed'] },
+    ...{ co: ['что', 'what'], mówi: ['говорит', 'says'], karolina: ['Каролина', 'Karolina'] },
+  };
   const topic = (dictionary: object) => ({
     id: 't01',
     title: bi('Время', 'Time'),

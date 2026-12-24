@@ -47,6 +47,8 @@ export type Profile = {
   seen?: Record<string, number>;
   /** The first finish of each lesson: when, how long, and which exercises went wrong. */
   stats?: Record<string, { at: number; ms: number; wrong: string[] }>;
+  /** When each expression is due again, as a day number, and how many times it came back. */
+  memory?: Record<string, { step: number; due: number }>;
   /** Exercises the learner cannot do now, and until when. */
   paused?: Paused;
   sessions: Record<string, Session>;

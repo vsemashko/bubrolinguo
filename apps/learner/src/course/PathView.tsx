@@ -8,7 +8,7 @@ import { Meter, Tap, gold, green, icons, ink, line, muted, s, type Glyph } from 
 import { path, type Topic, type Unit } from './course';
 
 /** The path winds, and the unit's host stands in the bend. */
-const bends = [0, 46, 70, 46, 0, -46, -60, -24];
+const bends = [0, 46, 70, 46, 0, -38];
 
 export function PathView({
   topics,

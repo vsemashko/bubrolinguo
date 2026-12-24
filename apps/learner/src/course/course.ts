@@ -6,10 +6,12 @@ export type Unit = {
   title: Label;
   goal: Label;
   /**
-   * Eight short lessons: new words and their practice, a story, the second pair of lessons, radio,
-   * a review and the unit test. The review is filled when it opens.
+   * New words, a story, practice, radio, a review and the unit test. The review is filled when it
+   * opens.
    */
   lessons: Lesson[];
+  /** What the unit teaches, with the forms that count as knowing it. */
+  expressions: Record<string, string[]>;
   /** Other sentences with the same difficulty, for reviews and repeated mistakes. */
   reserve: Task[];
   /** An optional task in the learner's own words. It never blocks the path. */

@@ -1,4 +1,5 @@
 import type { Profile } from '../concert/engine.ts';
+import { dueDay } from '../concert/memory.ts';
 import { bi, type Lesson, type Part, type Task } from '../concert/schema.ts';
 import { path, type Topic, type Unit } from './course.ts';
 
@@ -11,25 +12,31 @@ export const REVIEW: Record<Part, number> = { meaning: 0, tiles: 0, form: 0, con
 for (const part of order) REVIEW[part]++;
 
 type Candidate = { task: Task; current: boolean; rank: number };
+function before(a: number[], b: number[]) {
+  const i = a.findIndex((n, i) => n !== b[i]);
+  return i >= 0 && a[i] < b[i];
+}
 
 /**
- * Ten exercises from finished units: mistakes, similar new sentences, other new sentences,
- * then whatever was met longest ago. Every third one is from this topic when there are others.
+ * Ten exercises from finished units: mistakes, then expressions that are due today, then similar
+ * new sentences, other new sentences and whatever was met longest ago. When nothing is due, every
+ * third one is from this topic if there are others.
  */
 export function reviewTasks(
   topics: Topic[],
   unitId: string,
-  p: Pick<Profile, 'completed' | 'mistakes' | 'seen'>,
+  p: Pick<Profile, 'completed' | 'mistakes' | 'seen' | 'memory'>,
+  now: number,
   /** Leaves out what the learner cannot do now. */
   fits: (t: Task) => boolean = () => true
 ): Task[] {
   const units = topics.flatMap((t) => t.units);
   const here = topics.find((t) => t.units.some((u) => u.id === unitId));
-  const before = units.slice(
+  const earlier = units.slice(
     0,
     units.findIndex((u) => u.id === unitId)
   );
-  const done = before.filter((u) => u.lessons.some((l) => p.completed.includes(l.id)));
+  const done = earlier.filter((u) => u.lessons.some((l) => p.completed.includes(l.id)));
   const seen = p.seen ?? {};
   function candidates(unit: Unit): Candidate[] {
     const lessons = unit.lessons.flatMap((l) => l.tasks);
@@ -50,16 +57,30 @@ export function reviewTasks(
         rank: rank(task, spare),
       }));
   }
-  const pool = (done.length ? done : before).flatMap(candidates);
+  const pool = (done.length ? done : earlier).flatMap(candidates);
   const mixed = pool.some((c) => c.current) && pool.some((c) => !c.current);
   const picked: Task[] = [];
   function take(fits: (c: Candidate) => boolean, current: boolean) {
-    const cost = (c: Candidate) =>
-      c.rank === 0 ? 0 : (mixed && c.current !== current ? 1e9 : 0) + c.rank;
+    const met = picked.flatMap((t) => t.about ?? []);
+    /** Compared from the first number on. An expression is due only until it has been picked. */
+    function cost({ task: { about = [] }, ...c }: Candidate) {
+      const due = about.flatMap((name) => (met.includes(name) ? [] : (dueDay(p, name, now) ?? [])));
+      return [
+        c.rank && 1,
+        Math.min(Infinity, ...due),
+        mixed && c.current !== current ? 1 : 0,
+        met.filter((name) => about.includes(name)).length,
+        c.rank,
+      ];
+    }
     const best = pool
       .filter((c) => !picked.includes(c.task) && fits(c))
-      .reduce<Candidate | undefined>((a, b) => (a && cost(a) <= cost(b) ? a : b), undefined);
-    if (best) picked.push(best.task);
+      .map((c) => ({ c, cost: cost(c) }))
+      .reduce<{ c: Candidate; cost: number[] } | undefined>(
+        (a, b) => (a && !before(b.cost, a.cost) ? a : b),
+        undefined
+      );
+    if (best) picked.push(best.c.task);
   }
   order.forEach((part, i) => {
     const missed = (c: Candidate) => part === 'tiles' && c.task.part === 'meaning' && c.rank === 0;

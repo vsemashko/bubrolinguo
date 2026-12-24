@@ -7,6 +7,7 @@ import {
   type Line,
   type Task,
 } from '../concert/schema.ts';
+import type { Unit } from './course.ts';
 
 /** Russian and English. */
 export type Pair = readonly [string, string];
@@ -147,11 +148,14 @@ export const write = (
   sample: string,
   goal: string,
   hint: Pair,
-  why: Pair
+  why: Pair,
+  /** What the learner answers. */
+  lines?: Line[]
 ): Draft => ({
   part: 'own',
   kind: 'write',
   prompt: both(prompt),
+  ...(lines && { lines }),
   sample,
   goal,
   hint: both(hint),
@@ -166,3 +170,43 @@ export const card = (source: Pair, answers: string[], hint: Pair, why: Pair): Dr
   hint: both(hint),
   why: both(why),
 });
+
+/** A phrase to say aloud. Typing it is fine too. */
+export const say = (source: Pair, answers: string[], hint: Pair, why: Pair): Draft => ({
+  kind: 'speak',
+  prompt: bi('Скажи вслух по-польски.', 'Say it aloud in Polish.'),
+  context: both(source),
+  answers,
+  hint: both(hint),
+  why: both(why),
+});
+
+const plain = (text: string) =>
+  ' ' + (text.toLocaleLowerCase('pl').match(/[\p{L}\p{N}]+/gu) ?? []).join(' ') + ' ';
+
+/** The words of the key that the learner has to come up with. A scene checks understanding only. */
+function needed(t: Task): string {
+  if (t.part === 'meaning') return (t.noGloss ?? []).join(' ');
+  if (t.part === 'form' && t.kind === 'choice' && typeof t.context === 'string') {
+    // The word goes into the gap, and its neighbours show the phrase it belongs to.
+    const [left, right = ''] = t.context.split(/_{2,}/);
+    const around = [plain(left).trim().split(' ').slice(-2), plain(right).trim().split(' ')];
+    return [...around[0], t.options[t.correct[0]], ...around[1].slice(0, 2)].join(' ');
+  }
+  return 'answers' in t ? t.answers[0] : '';
+}
+export const about = (t: Task, expressions: Unit['expressions']) =>
+  Object.keys(expressions).filter((name) =>
+    expressions[name].some((form) => plain(needed(t)).includes(plain(form)))
+  );
+
+/** Mark every exercise with the expressions it needs. */
+export function unit(u: Unit): Unit {
+  const mark = (t: Task): Task => ({ ...t, about: about(t, u.expressions) });
+  return {
+    ...u,
+    lessons: u.lessons.map((l) => ({ ...l, tasks: l.tasks.map(mark) })),
+    reserve: u.reserve.map(mark),
+    ...(u.extra && { extra: { ...u.extra, tasks: u.extra.tasks.map(mark) } }),
+  };
+}

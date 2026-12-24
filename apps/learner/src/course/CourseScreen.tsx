@@ -22,7 +22,7 @@ function fill(l: Lesson, p: Profile): Lesson {
   const unit = unitOf(topics, l.id);
   if (l.tasks.length || !unit) return l;
   const fits = (t: Task) => !blocked(t, l.kind, p.paused);
-  return { ...l, tasks: reviewTasks(topics, unit.id, p, fits) };
+  return { ...l, tasks: reviewTasks(topics, unit.id, p, Date.now(), fits) };
 }
 
 export function CourseScreen({

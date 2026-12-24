@@ -20,9 +20,9 @@ function wrong(lesson: Lesson, profile: Profile, preview = false) {
 }
 
 test('lessons follow one another across units and topics', () => {
-  assert.equal(lessons.length, 80);
+  assert.equal(lessons.length, 60);
   assert.equal(nextLesson([t01], [])?.id, 't01u1l1');
-  assert.equal(nextLesson([t01], ['t01u1l1', 't01u1l3'])?.id, 't01u1l1b');
+  assert.equal(nextLesson([t01], ['t01u1l1', 't01u1l3'])?.id, 't01u1l2');
   assert.equal(
     nextLesson(
       [t01, t02],
@@ -79,7 +79,7 @@ test('finishing a course lesson completes it, a lesson outside the course does n
 });
 
 test('a mistake returns at the end of a lesson, but a story or radio only remembers it', () => {
-  const [plain, , story] = lessons;
+  const [plain, story] = lessons;
   const again = wrong(plain, initial('ru'));
   assert.equal(again.session.queue.at(-1), plain.tasks[0].id);
   const once = wrong(story, initial('ru'));
@@ -89,7 +89,7 @@ test('a mistake returns at the end of a lesson, but a story or radio only rememb
 
 test('looking ahead changes neither progress nor mistakes', () => {
   const before = initial('ru');
-  for (const lesson of lessons.slice(8, 10)) {
+  for (const lesson of lessons.slice(6, 8)) {
     const after = wrong(lesson, before, true);
     assert.deepEqual(after.profile.completed, before.completed);
     assert.deepEqual(after.profile.mistakes, before.mistakes);

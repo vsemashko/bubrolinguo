@@ -36,14 +36,13 @@ export function unit(id: string): Unit {
     goal: 'Kiedy?',
     lessons: [
       lesson(id + 'l1', 'mixed', first),
-      lesson(id + 'l1b', 'mixed', second),
       lesson(id + 'l2', 'story', spread({ context: 5 }), true),
-      lesson(id + 'l3', 'mixed', first),
-      lesson(id + 'l3b', 'mixed', second),
+      lesson(id + 'l3', 'mixed', second),
       lesson(id + 'l4', 'radio', spread({ context: 6 }), true),
       lesson(id + 'l5', 'review', []),
       lesson(id + 'l6', 'mixed', spread({ tiles: 5, form: 1, context: 2, own: 2 })),
     ],
+    expressions: {},
     reserve: spread({ tiles: 4, form: 2, own: 4 }).map((part, i) =>
       task(id + 'r.' + String(i + 1).padStart(2, '0'), part)
     ),
