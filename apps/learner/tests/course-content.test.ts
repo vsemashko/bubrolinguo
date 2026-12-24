@@ -1,0 +1,165 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { problems } from '../src/course/check.ts';
+import type { Unit } from '../src/course/course.ts';
+import { bi, type Lesson, type LessonKind, type Line, type Task } from '../src/concert/schema.ts';
+
+const help = { hint: bi('Когда?', 'When?'), why: bi('В среду.', 'On Wednesday.') };
+const talk = (n: number): Line[] =>
+  Array.from({ length: n }, () => ['karolina', 'Pasuje mi środa.']);
+
+function make(id: string, part: Task['part'], i: number): Task {
+  const base = { ...help, id, part, prompt: bi('Выбери.', 'Choose.') };
+  if (part === 'tiles')
+    return {
+      ...base,
+      kind: 'order',
+      context: bi('Давай в среду.', 'Let’s do Wednesday.'),
+      words: ['Spotkajmy', 'się', 'w', 'środę', 'środa', 'na'],
+      answers: ['Spotkajmy się w środę'],
+    };
+  if (part === 'own') return { ...base, kind: 'type', answers: ['Pasuje mi środa'] };
+  return {
+    ...base,
+    kind: 'choice',
+    ...(part === 'form' ? { context: 'Umówmy się ___ środę.' } : { lines: talk(1) }),
+    ...(part === 'meaning' && { noGloss: ['pasuje mi'] }),
+    options: ['na', 'po', 'od'],
+    correct: [i % 3],
+  };
+}
+function lesson(id: string, kind: LessonKind, parts: string): Lesson {
+  const names = { m: 'meaning', t: 'tiles', f: 'form', c: 'context', o: 'own' } as const;
+  return {
+    id,
+    kind,
+    actor: 'karolina',
+    title: bi('Среда', 'Wednesday'),
+    goal: bi('Договорись о встрече.', 'Arrange to meet.'),
+    tasks: [...parts].map((p, i) =>
+      make(id + '.' + String(i + 1).padStart(2, '0'), names[p as keyof typeof names], i)
+    ),
+  };
+}
+function unit(): Unit {
+  const story = lesson('t01u2l2', 'story', 'ccccc');
+  story.tasks.forEach((t, i) => (t.lines = talk(i ? 5 : 6)));
+  const radio = lesson('t01u2l4', 'radio', 'cccccc');
+  return {
+    id: 't01u2',
+    title: bi('Время', 'Time'),
+    goal: bi('Предложи время.', 'Suggest a time.'),
+    lessons: [
+      lesson('t01u2l1', 'mixed', 'mtmttcmtfmttctf'),
+      { ...story, once: true },
+      lesson('t01u2l3', 'grammar', 'mftmfttfmtfcftc'),
+      { ...radio, once: true },
+      lesson('t01u2l5', 'review', ''),
+      lesson('t01u2l6', 'review', 'tftctottfctctof'),
+    ],
+    reserve: lesson('t01u2r', 'review', 'tftttfoooo').tasks,
+  };
+}
+/** The sample unit with one thing spoiled. */
+function spoil(change: (u: Unit) => void) {
+  const u = structuredClone(unit());
+  change(u);
+  return problems(u);
+}
+const order = (t: Task) => t as Extract<Task, { kind: 'order' }>;
+const choice = (t: Task) => t as Extract<Task, { kind: 'choice' }>;
+const typed = (t: Task) => t as Extract<Task, { kind: 'type' }>;
+
+function one(change: (u: Unit) => void, id: string, about: RegExp) {
+  const found = spoil(change);
+  assert.equal(found.length, 1, JSON.stringify(found));
+  assert(found[0].startsWith(id + ':'), found[0]);
+  assert.match(found[0], about);
+}
+
+test('a complete unit has no problems', () => {
+  assert.deepEqual(problems(unit()), []);
+});
+
+test('counts every lesson and its mix', () => {
+  one((u) => u.lessons[0].tasks.pop(), 't01u2l1', /15/);
+  one((u) => (u.lessons[5].tasks[0].part = 'form'), 't01u2l6', /mix|kind/);
+  one((u) => u.reserve.pop(), 't01u2r', /10/);
+  one((u) => u.lessons.pop(), 't01u2', /six lessons/);
+});
+
+test('ids belong to their lesson and never repeat', () => {
+  one((u) => (u.lessons[0].tasks[1].id = 't01u2l1.01'), 't01u2l1.01', /id/);
+  one((u) => (u.reserve[0].id = 't01u1r.01'), 't01u1r.01', /id/);
+});
+
+test('support is in both languages and questions may be Polish', () => {
+  one((u) => (u.lessons[0].tasks[0].why = 'w środę'), 't01u2l1.01', /both languages/);
+  one((u) => (u.lessons[0].tasks[0].hint = bi('Когда?', ' ')), 't01u2l1.01', /both languages/);
+  one((u) => (u.lessons[0].tasks[0].prompt = 'Выбери.'), 't01u2l1.01', /both languages/);
+  assert.deepEqual(
+    spoil((u) => (u.lessons[0].tasks[0].prompt = 'Co to znaczy?')),
+    []
+  );
+});
+
+test('a choice has three different options, one key and no favourite place', () => {
+  one((u) => (choice(u.lessons[0].tasks[0]).options = ['a', 'b']), 't01u2l1.01', /options/);
+  one((u) => (choice(u.lessons[0].tasks[0]).options = ['a', 'b', 'a']), 't01u2l1.01', /options/);
+  one((u) => (choice(u.lessons[0].tasks[0]).correct = [3]), 't01u2l1.01', /key/);
+  const same = spoil((u) => {
+    for (const l of u.lessons) for (const t of l.tasks) if (t.kind === 'choice') t.correct = [1];
+  });
+  assert(same.some((p) => /place/.test(p)));
+});
+
+test('tiles build every answer and carry a few forms that do not fit', () => {
+  const at = (u: Unit) => order(u.lessons[0].tasks[1]);
+  one((u) => (at(u).words = ['się', 'w', 'środę', 'środa', 'na']), 't01u2l1.02', /cannot be built/);
+  one((u) => at(u).answers.push('W środę się spotykamy'), 't01u2l1.02', /cannot be built/);
+  one((u) => (at(u).words = ['Spotkajmy', 'się', 'w', 'środę', 'środa']), 't01u2l1.02', /spare/);
+  const plain = spoil((u) => {
+    for (const t of [...u.lessons.flatMap((l) => l.tasks), ...u.reserve])
+      if (t.kind === 'order') t.words = ['Spotkajmy się', 'w środę', 'jutro', 'kot'];
+  });
+  assert(plain.some((p) => /another form/.test(p)));
+});
+
+test('the learner may be a man or a woman', () => {
+  const own = (u: Unit) => typed(u.lessons[5].tasks[5]);
+  one((u) => (own(u).answers = ['Nie mogłem przyjść']), 't01u2l6.06', /gender/);
+  one((u) => (own(u).answers = ['Chętnie poszłabym z wami']), 't01u2l6.06', /gender/);
+  assert.deepEqual(
+    spoil((u) => (own(u).answers = ['Nie mogłem przyjść', 'Nie mogłam przyjść'])),
+    []
+  );
+  one(
+    (u) => (u.lessons[0].tasks[0].hint = bi('Ты уже слышал это слово.', 'You know this word.')),
+    't01u2l1.01',
+    /gender/
+  );
+  assert.deepEqual(
+    spoil((u) => (u.lessons[0].tasks[0].hint = bi('Теодор опоздал.', 'Teodor is late.'))),
+    []
+  );
+});
+
+test('a definition hides the translation of the expression it asks about', () => {
+  one((u) => (u.lessons[0].tasks[0].noGloss = undefined), 't01u2l1.01', /noGloss/);
+  one((u) => (u.lessons[0].tasks[0].noGloss = ['daję radę']), 't01u2l1.01', /noGloss/);
+});
+
+test('glossary entries are normalised and used in the lesson', () => {
+  one((u) => (u.lessons[0].glossary = { Środa: bi('среда', 'Wednesday') }), 't01u2l1', /Środa/);
+  one((u) => (u.lessons[0].glossary = { poniedziałek: bi('пн', 'Mon') }), 't01u2l1', /poniedz/);
+  assert.deepEqual(
+    spoil((u) => (u.lessons[0].glossary = { środa: bi('среда', 'Wednesday') })),
+    []
+  );
+});
+
+test('a story has a real length and every question brings its own lines', () => {
+  one((u) => (u.lessons[1].tasks[0].lines = talk(2)), 't01u2l2', /lines/);
+  one((u) => (u.lessons[1].once = false), 't01u2l2', /once/);
+  one((u) => (u.lessons[3].tasks[2].lines = undefined), 't01u2l4.03', /lines/);
+});
