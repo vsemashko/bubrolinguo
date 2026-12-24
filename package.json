@@ -8,17 +8,9 @@
     "packages/*"
   ],
   "scripts": {
-    "dev": "turbo run dev",
-    "dev:api": "npm run dev --workspace @bubrolinguo/api",
-    "dev:web": "npm run dev --workspace @bubrolinguo/web",
     "build": "turbo run build",
     "test": "turbo run test",
     "lint": "turbo run lint",
-    "db:init": "npm run db:init --workspace @bubrolinguo/api",
-    "db:seed": "npm run db:seed --workspace @bubrolinguo/api",
-    "db:reset": "npm run db:reset --workspace @bubrolinguo/api",
-    "db:check": "npm run db:check --workspace @bubrolinguo/api",
-    "smoke": "node scripts/local-smoke.mjs",
     "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md}\"",
     "clean": "turbo run clean && rm -rf node_modules",
     "prepare": "husky install",

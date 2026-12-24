@@ -2,7 +2,6 @@
 
 This Expo/Supabase learner uses real local authentication and persistence.
 The three sample exercises and synthetic tone are engineering fixtures.
-The original `apps/web` and `apps/api` prototype remains intact.
 
 ## Start the web candidate
 

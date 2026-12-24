@@ -10,66 +10,53 @@ This file contains guidelines for Codex (AI assistant) when working on the Bubro
 
 #### Linting
 ```bash
-# Run linter for affected workspace
-cd apps/api && npm run lint
-cd apps/web && npm run lint
-
-# Fix auto-fixable issues
-npm run lint:fix
+npm run lint --workspace @bubrolinguo/learner
+npm run lint --workspace @bubrolinguo/design-system-preview
 ```
 
 #### Type Checking
 ```bash
-# Check TypeScript types
-cd apps/api && npm run type-check
-cd apps/web && npm run type-check
+npm run typecheck --workspace @bubrolinguo/learner
+npm run typecheck --workspace @bubrolinguo/design-system-preview
 ```
 
 ### 2. Security Audits
 
 ```bash
-# Run npm audit to check for vulnerabilities
-cd apps/api && npm audit
-cd apps/web && npm audit
+npm audit
 
-# Fix vulnerabilities if found
-npm audit fix
-
+# Do not run `npm audit fix --force`: it breaks the pinned Expo stack.
 # For high/critical vulnerabilities, document in commit message
 ```
 
 ### 3. Tests
 
 ```bash
-# Run all tests
-cd apps/api && npm test
-cd apps/web && npm test
+npm test
 
-# Run specific test suites if relevant
-npm test -- --testPathPattern=vocabulary
+# One workspace
+npm run test --workspace @bubrolinguo/learning-domain
 ```
 
 ### 4. Build Verification
 
 ```bash
-# Verify production build works
-cd apps/api && npm run build
-cd apps/web && npm run build
+npm run learner:export
 
 # Check for build errors or warnings
 ```
 
 ### 5. Database Changes
 
-If database migrations or seeds were modified:
+If anything in `supabase/` was modified:
 
 ```bash
-# Test database initialization
-cd apps/api
-npm run db:init    # Run migrations
-npm run db:seed    # Seed data
-npm run db:check   # Verify database state
+bash supabase/scripts/local.sh start
+bash supabase/scripts/local.sh test
+bash supabase/scripts/local.sh lint
 ```
+
+`bash supabase/scripts/local.sh reset` destroys local learner data. Run it only when asked.
 
 ---
 
@@ -156,7 +143,7 @@ Before finalizing commits:
 
 Keep documentation current:
 
-- Update API_DOCUMENTATION.md for endpoint changes
+- Update supabase/API.md for RPC changes
 - Update README.md for feature additions
 - Update migration files with comments
 - Add JSDoc comments to functions
@@ -236,22 +223,12 @@ try {
 ## Quick Commands Reference
 
 ```bash
-# Development
-npm run dev           # Start dev server
-npm run build         # Production build
-npm run test          # Run tests
-npm run lint          # Check code style
-npm run type-check    # Check TypeScript
-
-# Database
-npm run db:init       # Run migrations
-npm run db:seed       # Seed data
-npm run db:check      # Check database status
-npm run db:reset      # Reset database
-
-# Production
-npm start             # Start production server
-npm run db:migrate    # Run migrations only
+npm run learner:bootstrap   # Install, start local Supabase, serve the learner on 8086
+npm run learner:web         # Learner development server on 8085
+npm run learner:check       # Typecheck and domain tests
+npm run learner:export      # Production web export
+npm run learner:backend     # Start local Supabase only
+npm run design:preview      # Design gallery on 8094
 ```
 
 ---
@@ -261,34 +238,19 @@ npm run db:migrate    # Run migrations only
 ### Port Already in Use
 ```bash
 # Find process using port
-lsof -i :3001
-kill -9 <PID>
+lsof -i :8086
 ```
 
-### Database Connection Errors
-```bash
-# Check PostgreSQL is running
-pg_isready -h localhost -p 5432
-
-# Restart database
-docker-compose restart db
-```
-
-### Node Modules Issues
-```bash
-# Clear and reinstall
-rm -rf node_modules package-lock.json
-npm install
-```
+### Native build after reinstalling node_modules
+Rerun `pod install --project-directory=ios` in `apps/learner` before building. See the runbook.
 
 ---
 
 ## Resources
 
-- [API Documentation](../API_DOCUMENTATION.md)
-- [Testing Guide](../API_TESTING_GUIDE.md)
-- [Development Guide](../DEVELOPMENT.md)
-- [Backend Summary](../BACKEND_IMPLEMENTATION_SUMMARY.md)
+- [Learner runbook](apps/learner/RUNBOOK.md)
+- [Database API](supabase/API.md)
+- [Course](content/course/README.md) and [dictionary](content/dictionary/README.md)
 
 ---
 

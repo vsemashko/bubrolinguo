@@ -2,27 +2,23 @@
 # https://mise.jdx.dev/configuration.html
 
 [tools]
-node = "24"
+node = "24.24.0"
 python = "3.11.7"
 
 [env]
 _.file = [".env"]
 
+[tasks.setup]
+description = "Install, start local Supabase and serve the learner"
+run = "npm run learner:bootstrap"
+
 [tasks.dev]
-description = "Start development servers"
-run = "npm run dev"
-
-[tasks."dev:api"]
-description = "Start the API server"
-run = "npm run dev --workspace @bubrolinguo/api"
-
-[tasks."dev:web"]
-description = "Start the web application with the local API"
-run = "npm run dev --workspace @bubrolinguo/web"
+description = "Start the learner web development server"
+run = "npm run learner:web"
 
 [tasks.build]
-description = "Build all applications"
-run = "npm run build"
+description = "Export the learner web app"
+run = "npm run learner:export"
 
 [tasks.test]
 description = "Run all tests"
@@ -31,36 +27,3 @@ run = "npm test"
 [tasks.lint]
 description = "Run linters"
 run = "npm run lint"
-
-[tasks.db-init]
-description = "Initialize database"
-run = "cd apps/api && npm run db:init"
-
-[tasks.db-seed]
-description = "Seed database with data"
-run = "cd apps/api && npm run db:seed"
-
-[tasks."db:reset"]
-description = "Reset and seed the local database"
-run = "npm run db:reset --workspace @bubrolinguo/api"
-
-[tasks."db:check"]
-description = "Check local database state"
-run = "npm run db:check --workspace @bubrolinguo/api"
-
-[tasks.infra]
-description = "Start local PostgreSQL and Redis"
-run = "docker-compose up -d postgres redis"
-
-[tasks.smoke]
-description = "Run local full-stack smoke checks"
-run = "npm run smoke"
-
-[tasks.setup]
-description = "Setup project for development"
-run = """
-npm install
-docker-compose up -d postgres redis
-npm run db:init --workspace @bubrolinguo/api
-npm run db:seed --workspace @bubrolinguo/api
-"""
