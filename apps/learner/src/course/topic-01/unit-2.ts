@@ -54,7 +54,7 @@ const already = lesson(
     ),
     tiles(
       ['В восемь я ещё сплю.', 'I’m still asleep at eight.'],
-      ['O ósmej jeszcze śpię.', 'O ósmej śpię jeszcze.'],
+      ['O ósmej jeszcze śpię.', 'O ósmej śpię jeszcze.', 'Jeszcze śpię o ósmej.'],
       'już ósma śpi',
       ['Сон продолжается.', 'You haven’t woken up yet.'],
       [
@@ -66,7 +66,7 @@ const already = lesson(
       'Co robi Dzejson o dziewiątej?',
       { lines: [['dzejson', 'Nie dzwoń o dziewiątej. Wtedy jeszcze ćwiczę.']] },
       'jeszcze',
-      ['Dopiero zaczyna trening.', 'Kończy trening przed dziewiątą.', 'Trenuje, zaczął wcześniej.'],
+      ['Dopiero zaczyna trening.', 'Kończy trening przed dziewiątą.', 'Nadal trenuje.'],
       2,
       ['Подумай, что в девять ещё не закончилось.', 'Think about what’s still going on at nine.'],
       [
@@ -86,7 +86,7 @@ const already = lesson(
     ),
     tiles(
       ['Я заканчиваю только после семи.', 'I don’t finish until after seven.'],
-      'Kończę dopiero po siódmej.',
+      ['Kończę dopiero po siódmej.', 'Dopiero po siódmej kończę.', 'Kończę po siódmej dopiero.'],
       'tylko siódma siódmą',
       ['Речь о том, насколько поздно заканчивается дело.', 'Think about how late the finish is.'],
       [
@@ -100,6 +100,8 @@ const already = lesson(
         'O dziesiątej już jestem w pracy.',
         'O dziesiątej jestem już w pracy.',
         'O dziesiątej już w pracy jestem.',
+        'Już jestem w pracy o dziesiątej.',
+        'Jestem już w pracy o dziesiątej.',
       ],
       'jeszcze praca dziesiąta',
       ['На работе: w + какая форма?', 'At work: w plus which form?'],
@@ -221,8 +223,8 @@ const story = lesson(
       1,
       ['Что Рудек обычно делает в семь?', 'What does Rudek usually do at seven?'],
       [
-        'У Рудека ужин в пять, а в семь он уже спит. По его часам семь – это поздно.',
-        'Rudek has dinner at five and is already asleep at seven. By his clock, seven is late.',
+        'Рудек обычно ужинает в пять, а в семь уже спит. Для него ужин в семь – слишком поздно.',
+        'Rudek normally has dinner at five and is asleep by seven. A seven o’clock dinner is too late for him.',
       ]
     ),
     scene(
@@ -279,7 +281,7 @@ const yet = lesson(
       ['Сейчас только три часа!', 'It’s only three o’clock!'],
       ['Jest dopiero trzecia!', 'Jest trzecia dopiero!'],
       'trzeciej tylko jeszcze',
-      ['Рано: до встречи ещё далеко.', 'It’s early, there’s plenty of time left.'],
+      ['Рано: до встречи ещё далеко.', 'It’s early. There’s plenty of time left.'],
       [
         'Jest dopiero trzecia: кажется, что рано. Час стоит в именительном падеже.',
         'Jest dopiero trzecia: it feels early. The hour stays in the nominative.',
@@ -287,7 +289,7 @@ const yet = lesson(
     ),
     gap(
       'Spokojnie, mamy dużo czasu. Jest ___ druga!',
-      ['już', 'jeszcze', 'dopiero'],
+      ['już', 'wcześniej', 'dopiero'],
       2,
       ['Времени много, значит, ещё рано.', 'There’s plenty of time, so it’s early.'],
       [
@@ -298,7 +300,7 @@ const yet = lesson(
     tiles(
       ['Я ещё не знаю, когда закончу.', 'I don’t know yet when I’ll finish.'],
       ['Jeszcze nie wiem, kiedy skończę.', 'Nie wiem jeszcze, kiedy skończę.'],
-      'już kończę wie',
+      'już kończyć wie',
       ['Ответа пока нет, но он будет.', 'There’s no answer yet, but there will be.'],
       [
         'Jeszcze nie – ещё не: это пока не произошло. Już nie – больше не. Skończę – закончу, один раз.',
@@ -307,9 +309,9 @@ const yet = lesson(
     ),
     scene(
       'Która odpowiedź ma sens?',
-      { lines: [['karolina', 'Teodor, spotkamy się o piątej?']] },
+      { lines: [['karolina', 'Teodorze, spotkamy się u ciebie o piątej?']] },
       [
-        'Tak, wracam dopiero o szóstej.',
+        'Tak, dopiero o szóstej będę w domu.',
         'Nie, o piątej jeszcze pracuję.',
         'Nie, o piątej już jestem wolny.',
       ],
@@ -328,6 +330,11 @@ const yet = lesson(
         'Czy już się zaczął film?',
         'Film już się zaczął?',
         'Film się już zaczął?',
+        'Czy już film się zaczął?',
+        'Czy film już zaczął się?',
+        'Już się zaczął film?',
+        'Już film się zaczął?',
+        'Zaczął się już film?',
       ],
       'zaczęła jeszcze zacznie',
       ['Film – мужской род.', 'Film is masculine.'],
@@ -351,6 +358,8 @@ const yet = lesson(
       [
         'Pociąg jest dopiero o dziesiątej, mamy czas.',
         'Pociąg jest o dziesiątej dopiero, mamy czas.',
+        'Pociąg dopiero o dziesiątej, mamy czas.',
+        'Pociąg o dziesiątej dopiero, mamy czas.',
       ],
       'tylko dziesiąta czasu',
       ['Поезд будет не раньше десяти.', 'The train won’t come before ten.'],
@@ -360,7 +369,12 @@ const yet = lesson(
       ]
     ),
     sort(
-      ['Wrócę dopiero w przyszłym tygodniu.', 'Wrócę w przyszłym tygodniu dopiero.'],
+      [
+        'Wrócę dopiero w przyszłym tygodniu.',
+        'Wrócę w przyszłym tygodniu dopiero.',
+        'Dopiero w przyszłym tygodniu wrócę.',
+        'W przyszłym tygodniu dopiero wrócę.',
+      ],
       ['Что подчёркивает dopiero?', 'What does dopiero stress?'],
       [
         'Обычно dopiero стоит перед тем, что оно подчёркивает. В разговоре его можно поставить и в конец.',
@@ -375,11 +389,11 @@ const yet = lesson(
         'Pracujesz jeszcze czy już jesteś w domu?',
         'Pracujesz jeszcze czy jesteś już w domu?',
       ],
-      'albo dom pracuje',
+      'ponieważ dom pracuje',
       ['Какое «или» ставят в вопросе с выбором?', 'Which “or” asks you to choose?'],
       [
-        'В вопросе с выбором говорят czy: kawa czy herbata? Albo подходит для утверждения.',
-        'A question with a choice takes czy: kawa czy herbata? Albo belongs in statements.',
+        'Когда просят выбрать одно из двух, обычно говорят czy: kawa czy herbata? Albo в вопросах тоже бывает, но здесь естественнее czy.',
+        'To make someone choose between two things, Polish normally uses czy: kawa czy herbata? Albo occurs in questions too, but czy is more natural here.',
       ]
     ),
     scene(
@@ -415,7 +429,7 @@ const radio = lesson(
           ['karolina', 'Cukiernia jest jeszcze zamknięta, a w kolejce czeka już dwadzieścia osób!'],
         ],
       },
-      ['Jest już otwarta.', 'Jeszcze nie działa.', 'Nikt do niej nie przyszedł.'],
+      ['Jest już otwarta.', 'Jeszcze jej nie otworzyli.', 'Nikt do niej nie przyszedł.'],
       1,
       ['Jeszcze zamknięta: что это значит?', 'What does jeszcze zamknięta tell you?'],
       [
@@ -430,12 +444,12 @@ const radio = lesson(
           ['karolina', 'Panie profesorze, od której pan tu stoi?'],
           ['professor', 'Od czwartej. O czwartej byłem pierwszy. Teraz jestem dopiero ósmy.'],
           ['karolina', 'Jak to możliwe?'],
-          ['professor', 'Najpierw wpuściłem panie. Potem ich mężów. A potem psa.'],
+          ['professor', 'Najpierw przepuściłem panie. Potem ich mężów. A potem psa.'],
         ],
       },
       ['Przyszedł za późno.', 'Poszedł na chwilę do domu.', 'Przepuścił innych.'],
       2,
-      ['Кого он пропустил вперёд?', 'Who did he let go ahead?'],
+      ['Почему изменилось его место в очереди?', 'Why did his position in the queue change?'],
       [
         'Dopiero ósmy – всего лишь восьмой. Он слишком вежливый и всех пропускает.',
         'Dopiero ósmy: only eighth. He is too polite and lets everyone go first.',
@@ -493,8 +507,8 @@ const radio = lesson(
         'What does the queue think when he opens his door?',
       ],
       [
-        'Очередь стоит у его двери и каждый раз решает, что магазин уже открыт.',
-        'The queue is at his door, and each time it thinks the shop is already open.',
+        'Люди стоят у его двери и каждый раз думают, что кондитерская уже открылась.',
+        'People are queuing at his door, and every time he opens it, they think the cake shop has opened.',
       ]
     ),
     scene(
@@ -503,7 +517,7 @@ const radio = lesson(
         lines: [
           ['karolina', 'Uwaga, jest siódma! Drzwi się otwierają!'],
           ['professor', 'Chwileczkę, jest jakaś kartka.'],
-          ['karolina', '„Pączki już się skończyły. Następne dopiero jutro.”'],
+          ['karolina', '„Pączki już się skończyły. Następne dopiero jutro”.'],
           ['professor', 'Nic nie szkodzi. Jutro przyjdę już o trzeciej!'],
         ],
       },
@@ -545,6 +559,8 @@ const final = lesson(
         'O piątej jestem jeszcze w pracy.',
         'O piątej jeszcze jestem w pracy.',
         'O piątej jeszcze w pracy jestem.',
+        'Jeszcze jestem w pracy o piątej.',
+        'Jestem jeszcze w pracy o piątej.',
       ],
       'już piąta praca',
       ['Работа продолжается.', 'You haven’t finished yet.'],
@@ -565,8 +581,12 @@ const final = lesson(
     ),
     tiles(
       ['Профессор вернётся только через неделю.', 'The professor won’t be back for a week.'],
-      ['Profesor wróci dopiero za tydzień.', 'Profesor dopiero za tydzień wróci.'],
-      'tylko tygodniu wraca',
+      [
+        'Profesor wróci dopiero za tydzień.',
+        'Profesor dopiero za tydzień wróci.',
+        'Profesor wróci za tydzień dopiero.',
+      ],
+      'tylko tygodniu wrócić',
       ['Через сколько? Za + винительный падеж.', 'How soon? Za plus the accusative.'],
       [
         'Dopiero za tydzień – не раньше чем через неделю. Tylko здесь не подходит: речь о том, что ждать долго.',
@@ -583,8 +603,8 @@ const final = lesson(
       1,
       ['О чём Каролина просит?', 'What is Karolina asking for?'],
       [
-        'Dopiero w Radomiu – ещё только в Радоме, ехать далеко. Поэтому она просит начинать без неё.',
-        'Dopiero w Radomiu: she has only got as far as Radom. So she asks them to start without her.',
+        'Dopiero w Radomiu – пока только в Радоме. Поезд опаздывает, поэтому Каролина просит начать обед без неё.',
+        'Dopiero w Radomiu means she’s only reached Radom so far. The train is late, so Karolina asks them to start lunch without her.',
       ]
     ),
     translate(
@@ -594,6 +614,10 @@ const final = lesson(
         'Nie wiem jeszcze, kiedy przyjdę',
         'Jeszcze nie wiem, o której przyjdę',
         'Nie wiem jeszcze, o której przyjdę',
+        'Jeszcze nie wiem, kiedy będę',
+        'Nie wiem jeszcze, kiedy będę',
+        'Jeszcze nie wiem, o której będę',
+        'Nie wiem jeszcze, o której będę',
       ],
       ['Пока не известно, но станет известно.', 'It isn’t known yet, but it will be.'],
       [
@@ -604,9 +628,12 @@ const final = lesson(
     tiles(
       ['Окно у меня будет не раньше пятницы.', 'I won’t have a gap until Friday.'],
       [
+        'Mam okienko dopiero w piątek.',
         'Okienko mam dopiero w piątek.',
         'Okienko dopiero w piątek mam.',
         'Okienko mam w piątek dopiero.',
+        'Mam dopiero w piątek okienko.',
+        'Dopiero w piątek mam okienko.',
       ],
       'już piątku okienka',
       ['Не раньше: одно слово.', 'Not until: one word.'],
@@ -644,7 +671,10 @@ const final = lesson(
       ],
       'O czwartej jeszcze pracuję. Pasuje mi dopiero po szóstej.',
       'Say that at four the learner is still at work and suggest a later time.',
-      ['Jeszcze pracuję… dopiero po…', 'Jeszcze pracuję… dopiero po…'],
+      [
+        'Скажи, что работа в четыре ещё продолжается, и предложи другое время.',
+        'Explain that you’re still working at four and suggest a later time.',
+      ],
       [
         'Jeszcze объясняет, почему не подходит. Dopiero po подсказывает, с какого часа можно.',
         'Jeszcze explains why it doesn’t work. Dopiero po says from when it does.',
@@ -655,8 +685,10 @@ const final = lesson(
       ['После девяти Бочана уже не поёт.', 'After nine Bociana doesn’t sing any more.'],
       [
         'Po dziewiątej Bociana już nie śpiewa.',
-        'Po dziewiątej już nie śpiewa Bociana.',
         'Po dziewiątej Bociana nie śpiewa już.',
+        'Bociana po dziewiątej już nie śpiewa.',
+        'Bociana już nie śpiewa po dziewiątej.',
+        'Po dziewiątej już Bociana nie śpiewa.',
       ],
       'jeszcze dziewiąta śpiewam',
       ['Больше не поёт.', 'Not any more.'],
@@ -682,7 +714,7 @@ export const unit2: Unit = unit({
       'Ostatni autobus odjeżdża o dwudziestej trzeciej. O północy ___ nie ma autobusów. Weź taksówkę.',
       ['już', 'dopiero', 'jeszcze'],
       0,
-      ['Расписание на сегодня закончилось.', 'Today’s service has ended.'],
+      ['Последний автобус уже ушёл.', 'The last bus has left.'],
       [
         'Już nie ma – больше нет. Jeszcze nie ma значило бы «пока нет».',
         'Już nie ma: there are none any more. Jeszcze nie ma would be “not yet”.',
@@ -721,6 +753,10 @@ export const unit2: Unit = unit({
         'Kończę pracę dopiero o dwudziestej pierwszej',
         'Dopiero o dziewiątej wieczorem kończę',
         'Dopiero o dziewiątej wieczorem kończę pracę',
+        'Dopiero o dwudziestej pierwszej kończę',
+        'Dopiero o dwudziestej pierwszej kończę pracę',
+        'Pracę kończę dopiero o dziewiątej wieczorem',
+        'Pracę kończę dopiero o dwudziestej pierwszej',
       ],
       [
         'Подчеркни, что раньше девяти закончить не получится.',
@@ -737,7 +773,9 @@ export const unit2: Unit = unit({
         'O piątej jeszcze pracuję',
         'O piątej pracuję jeszcze',
         'O siedemnastej jeszcze pracuję',
+        'O siedemnastej pracuję jeszcze',
         'Jeszcze pracuję o piątej',
+        'Jeszcze pracuję o siedemnastej',
         'O piątej jeszcze jestem w pracy',
         'O piątej jestem jeszcze w pracy',
       ],
@@ -753,6 +791,9 @@ export const unit2: Unit = unit({
         'Jeszcze nie jedliśmy obiadu.',
         'Nie jedliśmy jeszcze obiadu.',
         'Obiadu jeszcze nie jedliśmy.',
+        'Jeszcze obiadu nie jedliśmy.',
+        'Obiadu nie jedliśmy jeszcze.',
+        'Nie jedliśmy obiadu jeszcze.',
       ],
       'już obiad jemy',
       ['После nie у слова obiad другая форма.', 'Obiad changes its form after nie.'],
@@ -763,7 +804,14 @@ export const unit2: Unit = unit({
     ),
     tiles(
       ['Он здесь уже не живёт.', 'He doesn’t live here any more.'],
-      ['On już tu nie mieszka.', 'On tu już nie mieszka.', 'Już tu nie mieszka on.'],
+      [
+        'On już tu nie mieszka.',
+        'On tu już nie mieszka.',
+        'On już nie mieszka tu.',
+        'Już tu nie mieszka.',
+        'Tu już nie mieszka.',
+        'Już nie mieszka tu.',
+      ],
       'jeszcze mieszkać niego',
       ['Раньше жил, а теперь нет.', 'He used to, but not now.'],
       [
@@ -773,7 +821,12 @@ export const unit2: Unit = unit({
     ),
     tiles(
       ['Сегодня только вторник!', 'It’s only Tuesday today!'],
-      ['Dziś jest dopiero wtorek!', 'Jest dziś dopiero wtorek!', 'Dopiero wtorek jest dziś!'],
+      [
+        'Dziś jest dopiero wtorek!',
+        'Dziś dopiero wtorek!',
+        'Jest dziś dopiero wtorek!',
+        'Dziś dopiero jest wtorek!',
+      ],
       'tylko wtorku będzie',
       ['До выходных ещё далеко.', 'The weekend is still far away.'],
       [
@@ -788,11 +841,15 @@ export const unit2: Unit = unit({
         'O dwudziestej drugiej już śpię',
         'Już śpię o dziesiątej wieczorem',
         'O dziesiątej wieczorem ja już śpię',
+        'Już śpię o dwudziestej drugiej',
+        'O dwudziestej drugiej ja już śpię',
+        'Ja już śpię o dziesiątej wieczorem',
+        'Ja już śpię o dwudziestej drugiej',
       ],
       ['Сон к этому времени начался.', 'You have fallen asleep by then.'],
       [
-        'Już śpię – уже сплю. Jeszcze śpię говорят утром, когда вставать не хочется.',
-        'Już śpię: already asleep. Jeszcze śpię is for the morning, when you’d rather stay in bed.',
+        'Już śpię – уже сплю. Jeszcze śpię – всё ещё сплю, то есть сон продолжается.',
+        'Już śpię: I’m already asleep. Jeszcze śpię: I’m still asleep, so the sleep goes on.',
       ]
     ),
     translate(
@@ -802,6 +859,10 @@ export const unit2: Unit = unit({
         'Już nie pracuje w banku',
         'Ona nie pracuje już w banku',
         'Nie pracuje już w banku',
+        'Ona w banku już nie pracuje',
+        'W banku już nie pracuje',
+        'W banku ona już nie pracuje',
+        'Ona już w banku nie pracuje',
       ],
       ['Раньше работала, а теперь нет.', 'She used to, but not now.'],
       [
@@ -820,19 +881,44 @@ export const unit2: Unit = unit({
       say(
         ['Мне подходит пятница.', 'Friday works for me.'],
         ['Pasuje mi piątek', 'Piątek mi pasuje'],
-        ['Pasuje komu? – mi.', 'Pasuje takes mi.'],
+        ['Кому подходит? Вспомни падеж.', 'Who does it work for? Think of the case.'],
         ['Pasuje mi piątek.', 'Pasuje mi piątek.']
       ),
       say(
         ['Сегодня я не смогу.', 'I can’t make it today.'],
-        ['Dziś nie dam rady', 'Dzisiaj nie dam rady', 'Nie dam dziś rady', 'Nie dam dzisiaj rady'],
-        ['Dam radę, но nie dam rady.', 'Dam radę, but nie dam rady.'],
+        [
+          'Dziś nie dam rady',
+          'Dzisiaj nie dam rady',
+          'Nie dam dziś rady',
+          'Nie dam dzisiaj rady',
+          'Dziś nie mogę',
+          'Dzisiaj nie mogę',
+          'Nie mogę dziś',
+          'Nie mogę dzisiaj',
+          'Nie dam rady dziś',
+          'Nie dam rady dzisiaj',
+          'Dziś nie dam rady przyjść',
+          'Dzisiaj nie dam rady przyjść',
+        ],
+        [
+          'Вспомни выражение со словом rada в отрицании.',
+          'Think of the expression with rada in the negative.',
+        ],
         ['Dziś nie dam rady.', 'Dziś nie dam rady.']
       ),
       say(
         ['В пять я ещё работаю.', 'I’m still working at five.'],
-        ['O piątej jeszcze pracuję', 'Jeszcze pracuję o piątej', 'O siedemnastej jeszcze pracuję'],
-        ['Jeszcze: работа продолжается.', 'Jeszcze: work is still going on.'],
+        [
+          'O piątej jeszcze pracuję',
+          'O piątej pracuję jeszcze',
+          'O siedemnastej jeszcze pracuję',
+          'O siedemnastej pracuję jeszcze',
+          'Jeszcze pracuję o piątej',
+          'Jeszcze pracuję o siedemnastej',
+          'O piątej jeszcze jestem w pracy',
+          'O piątej jestem jeszcze w pracy',
+        ],
+        ['Работа в это время продолжается.', 'The work is still in progress at that time.'],
         ['O piątej jeszcze pracuję.', 'O piątej jeszcze pracuję.']
       ),
       say(
@@ -841,20 +927,35 @@ export const unit2: Unit = unit({
           'Kończę dopiero o szóstej',
           'Kończę pracę dopiero o szóstej',
           'Kończę dopiero o osiemnastej',
+          'Dopiero o szóstej kończę',
+          'Dopiero o osiemnastej kończę',
+          'Kończę pracę dopiero o osiemnastej',
         ],
-        ['Dopiero: не раньше шести.', 'Dopiero: not before six.'],
+        ['Раньше шести закончить не получится.', 'Finishing before six is impossible.'],
         ['Kończę dopiero o szóstej.', 'Kończę dopiero o szóstej.']
       ),
       say(
         ['У меня окно в среду.', 'I’ve got a gap on Wednesday.'],
-        ['Mam okienko w środę', 'W środę mam okienko'],
-        ['Okienko – маленькое okno.', 'Okienko is a little okno.'],
+        [
+          'Mam okienko w środę',
+          'W środę mam okienko',
+          'Mam w środę okienko',
+          'W środę mam wolne',
+          'Mam wolne w środę',
+        ],
+        ['Вспомни уменьшительную форму слова okno.', 'Think of the diminutive of okno.'],
         ['Mam okienko w środę.', 'Mam okienko w środę.']
       ),
       say(
         ['В девять я уже сплю.', 'I’m already asleep at nine.'],
-        ['O dziewiątej już śpię', 'Już śpię o dziewiątej', 'O dwudziestej pierwszej już śpię'],
-        ['Już: сон начался раньше девяти.', 'Już: you fell asleep before nine.'],
+        [
+          'O dziewiątej już śpię',
+          'Już śpię o dziewiątej',
+          'O dwudziestej pierwszej już śpię',
+          'Już śpię o dwudziestej pierwszej',
+          'O dziewiątej ja już śpię',
+        ],
+        ['Сон начался до девяти.', 'You fell asleep before nine.'],
         ['O dziewiątej już śpię.', 'O dziewiątej już śpię.']
       ),
       say(
@@ -863,14 +964,17 @@ export const unit2: Unit = unit({
           'Będę najwcześniej o siódmej',
           'Najwcześniej będę o siódmej',
           'Będę najwcześniej o dziewiętnastej',
+          'Będę o siódmej najwcześniej',
+          'Najwcześniej o siódmej będę',
+          'Najwcześniej będę o dziewiętnastej',
         ],
-        ['Najwcześniej стоит перед временем.', 'Najwcześniej goes before the time.'],
+        ['Семь – самое раннее возможное время.', 'Seven is the earliest possible time.'],
         ['Będę najwcześniej o siódmej.', 'Będę najwcześniej o siódmej.']
       ),
       say(
         ['Магазин уже закрыт.', 'The shop is already closed.'],
         ['Sklep jest już zamknięty', 'Sklep już jest zamknięty', 'Sklep już zamknięty'],
-        ['Już zamknięty – уже закрыт.', 'Już zamknięty: already closed.'],
+        ['Магазин успел закрыться.', 'The shop has closed by now.'],
         ['Sklep jest już zamknięty.', 'Sklep jest już zamknięty.']
       ),
     ]

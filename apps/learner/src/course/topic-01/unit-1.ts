@@ -37,7 +37,7 @@ const words = lesson(
     ),
     tiles(
       ['Мне подходит четверг.', 'Thursday works for me.'],
-      'Pasuje mi czwartek.',
+      ['Pasuje mi czwartek.', 'Czwartek mi pasuje.'],
       'mną czwartku ja',
       ['Кому подходит? Нужна короткая форма.', 'Works for whom? Use the short form.'],
       [
@@ -59,8 +59,13 @@ const words = lesson(
     ),
     tiles(
       ['Сегодня я не смогу прийти.', 'I can’t make it today.'],
-      ['Dziś nie dam rady przyjść.', 'Dziś przyjść nie dam rady.'],
-      'radę przyjdę dzisiaj',
+      [
+        'Dziś nie dam rady przyjść.',
+        'Dziś przyjść nie dam rady.',
+        'Nie dam rady dziś przyjść.',
+        'Nie dam rady przyjść dziś.',
+      ],
+      'radę przychodzę jutro',
       ['После nie меняется форма слова rada.', 'Rada changes its form after nie.'],
       [
         'В выражении dać radę винительный падеж при отрицании меняется на родительный: nie dam rady.',
@@ -79,7 +84,7 @@ const words = lesson(
     ),
     scene(
       'Która odpowiedź ma sens?',
-      { lines: [['karolina', 'Pasuje ci poniedziałek o piątej?']] },
+      { lines: [['karolina', 'Pasuje ci poniedziałek o piątej po pracy?']] },
       [
         'Tak, pracuję do szóstej.',
         'Nie, mam wtedy okienko.',
@@ -106,7 +111,12 @@ const words = lesson(
     ),
     tiles(
       ['Я буду самое раннее в шесть.', 'I’ll be there at six at the earliest.'],
-      ['Będę najwcześniej o szóstej.', 'Będę o szóstej najwcześniej.'],
+      [
+        'Będę najwcześniej o szóstej.',
+        'Będę o szóstej najwcześniej.',
+        'Najwcześniej będę o szóstej.',
+        'Najwcześniej o szóstej będę.',
+      ],
       'wcześnie szósta w',
       ['Со временем нужен предлог o.', 'Use o with clock time.'],
       [
@@ -267,6 +277,7 @@ const busy = lesson(
         'Rudek jest zajęty do dwunastej.',
         'Rudek do dwunastej jest zajęty.',
         'Rudek jest do dwunastej zajęty.',
+        'Do dwunastej Rudek jest zajęty.',
       ],
       'dwunasta zajęta od',
       ['До какого времени? После do нужен родительный падеж.', 'Do takes the genitive.'],
@@ -279,7 +290,7 @@ const busy = lesson(
       ['Могу втиснуть тебя между двумя встречами.', 'I can squeeze you in between two meetings.'],
       ['Mogę cię wcisnąć między dwa spotkania.', 'Mogę wcisnąć cię między dwa spotkania.'],
       'tobie dwóch spotkaniach',
-      ['Куда его втиснут?', 'Which two things will the person be squeezed between?'],
+      ['Между чем и чем нужно найти время?', 'Between which two things do you need to find time?'],
       [
         'Wcisnąć między co? – dwa spotkania. Здесь движение внутрь, поэтому винительный падеж.',
         'You squeeze something into a place, so między takes the accusative: dwa spotkania.',
@@ -297,18 +308,18 @@ const busy = lesson(
       ['С трёх на один час – значит, до четырёх.', 'An hour starting at three ends at four.']
     ),
     gap(
-      'Skończę ___ o ósmej, bo mam jeszcze zebranie.',
+      'Przed ósmą na pewno nie skończę. Skończę ___ o ósmej.',
       ['wcześnie', 'wcześniejszy', 'najwcześniej'],
       2,
-      ['Обрати внимание на причину после bo.', 'Look at the reason after bo.'],
+      ['Раньше восьми не получится.', 'It won’t happen before eight.'],
       [
-        'Из-за собрания раньше восьми не закончить: najwcześniej o ósmej.',
-        'The meeting makes it impossible to finish before eight: najwcześniej o ósmej.',
+        'Najwcześniej o ósmej – в восемь или позже. Wcześnie o ósmej значило бы, что восемь – это рано.',
+        'Najwcześniej o ósmej: at eight or later. Wcześnie would mean that eight is early.',
       ]
     ),
     tiles(
       ['Тебе подходит пятница вечером?', 'Does Friday evening work for you?'],
-      'Pasuje ci piątek wieczorem?',
+      ['Pasuje ci piątek wieczorem?', 'Piątek wieczorem ci pasuje?', 'Piątek ci pasuje wieczorem?'],
       'cię piątku wieczoru',
       ['Подходит кому? Ci или cię?', 'Works for whom? Ci or cię?'],
       [
@@ -371,6 +382,8 @@ const busy = lesson(
         'Lekarz w poniedziałek wciśnie panią.',
         'Lekarz panią wciśnie w poniedziałek.',
         'Lekarz w poniedziałek panią wciśnie.',
+        'W poniedziałek lekarz panią wciśnie.',
+        'W poniedziałek lekarz wciśnie panią.',
       ],
       'pani wcisnąć poniedziałku',
       ['«Вас» к женщине: винительный падеж.', '“You” to a woman, in the accusative.'],
@@ -428,8 +441,8 @@ const radio = lesson(
       0,
       ['Дождись слов pasuje mi.', 'Wait for the words pasuje mi.'],
       [
-        'Завтра ему не подходит ни одно время. Он соглашается на четверг в восемь.',
-        'Neither of tomorrow’s slots works for him. He agrees to Thursday at eight.',
+        'На два часа у Джейсона уже есть клиент, а в половине пятого Теодор ещё на стройке. Они договариваются на четверг в восемь.',
+        'Dzejson already has a client at two, and Teodor is still on site at half past four. They agree on Thursday at eight.',
       ]
     ),
     scene(
@@ -670,7 +683,12 @@ const final = lesson(
     ),
     tiles(
       ['Сможешь втиснуть меня перед обедом?', 'Can you squeeze me in before lunch?'],
-      ['Dasz radę mnie wcisnąć przed obiadem?', 'Dasz radę wcisnąć mnie przed obiadem?'],
+      [
+        'Dasz radę mnie wcisnąć przed obiadem?',
+        'Dasz radę wcisnąć mnie przed obiadem?',
+        'Dasz radę przed obiadem mnie wcisnąć?',
+        'Dasz radę przed obiadem wcisnąć mnie?',
+      ],
       'rady obiad ja',
       ['Прошу втиснуть кого? И перед чем?', 'Squeeze whom in? And before what?'],
       [
@@ -705,6 +723,11 @@ const final = lesson(
         'Mam okienko w czwartek rano',
         'Mam w czwartek rano okienko',
         'Rano w czwartek mam okienko',
+        'W czwartek rano mam wolne',
+        'Mam wolne w czwartek rano',
+        'W czwartek rano mam wolną chwilę',
+        'Mam wolną chwilę w czwartek rano',
+        'Mam przerwę w czwartek rano',
       ],
       ['Окно между делами – маленькое okno.', 'A free slot is a little okno.'],
       [
@@ -718,6 +741,7 @@ const final = lesson(
         'Profesor jest zajęty do piątku.',
         'Profesor do piątku jest zajęty.',
         'Profesor jest do piątku zajęty.',
+        'Do piątku profesor jest zajęty.',
       ],
       'piątek zajęta od',
       ['До чего? Do + родительный падеж.', 'Until when? Do takes the genitive.'],
@@ -728,8 +752,13 @@ const final = lesson(
     ),
     tiles(
       ['Встретимся самое раннее в девять.', 'We’ll meet at nine at the earliest.'],
-      ['Spotkamy się najwcześniej o dziewiątej.', 'Spotkamy się o dziewiątej najwcześniej.'],
-      'spotykamy dziewiąta wcześnie',
+      [
+        'Spotkamy się najwcześniej o dziewiątej.',
+        'Spotkamy się o dziewiątej najwcześniej.',
+        'Najwcześniej spotkamy się o dziewiątej.',
+        'Najwcześniej o dziewiątej się spotkamy.',
+      ],
+      'spotkać dziewiąta wcześnie',
       ['Одна встреча в будущем.', 'One meeting in the future.'],
       [
         'Spotkamy się – встретимся. Spotykamy się говорят о регулярных или уже назначенных встречах: jutro spotykamy się o dziewiątej.',
@@ -757,7 +786,10 @@ const final = lesson(
       ['Откажись и предложи другой день.', 'Say no and suggest another day.'],
       'W środę nie dam rady. Pasuje ci czwartek?',
       'Say that Wednesday evening does not work and suggest another day.',
-      ['Сначала nie dam rady, потом pasuje ci…', 'Start with nie dam rady, then pasuje ci…'],
+      [
+        'Сначала откажись, затем спроси, подходит ли другой день.',
+        'Decline first, then ask whether another day works.',
+      ],
       [
         'Подойдёт любой другой день. Причину можно не называть.',
         'Any other day is fine. You don’t have to give a reason.',
@@ -766,7 +798,13 @@ const final = lesson(
     ),
     tiles(
       ['Им не подходит ни один день.', 'No day works for them.'],
-      ['Nie pasuje im żaden dzień.', 'Żaden dzień im nie pasuje.', 'Żaden dzień nie pasuje im.'],
+      [
+        'Nie pasuje im żaden dzień.',
+        'Żaden dzień im nie pasuje.',
+        'Żaden dzień nie pasuje im.',
+        'Im nie pasuje żaden dzień.',
+        'Im żaden dzień nie pasuje.',
+      ],
       'ich każdy dnia',
       ['Кому? И какое слово значит «ни один»?', 'For whom? And which word means “not a single”?'],
       [
@@ -793,7 +831,11 @@ export const unit1: Unit = unit({
   reserve: group(id + 'r', [
     tiles(
       ['Мне подходит любой день, кроме среды.', 'Any day but Wednesday works for me.'],
-      'Pasuje mi każdy dzień oprócz środy.',
+      [
+        'Pasuje mi każdy dzień oprócz środy.',
+        'Każdy dzień oprócz środy mi pasuje.',
+        'Każdy dzień mi pasuje oprócz środy.',
+      ],
       'środę mną każda',
       ['Oprócz + родительный падеж.', 'Oprócz takes the genitive.'],
       ['Oprócz kogo? czego? – środy.', 'Oprócz takes the genitive: środy.']
@@ -804,6 +846,7 @@ export const unit1: Unit = unit({
         'Fryzjer jest zajęty do piątej.',
         'Fryzjer do piątej jest zajęty.',
         'Fryzjer jest do piątej zajęty.',
+        'Do piątej fryzjer jest zajęty.',
       ],
       'piąta zajęta od',
       ['До какого часа?', 'Until what time?'],
@@ -811,7 +854,7 @@ export const unit1: Unit = unit({
     ),
     tiles(
       ['Мы справимся без профессора.', 'We’ll manage without the professor.'],
-      ['Damy radę bez profesora.', 'Damy bez profesora radę.'],
+      ['Damy radę bez profesora.', 'Damy bez profesora radę.', 'Bez profesora damy radę.'],
       'rady profesor dajemy',
       ['Вспомни выражение со словом rada.', 'Recall the expression with the noun rada.'],
       [
@@ -828,6 +871,10 @@ export const unit1: Unit = unit({
         'Czy wtorek ci pasuje?',
         'Pasuje ci we wtorek?',
         'Czy pasuje ci we wtorek?',
+        'We wtorek ci pasuje?',
+        'Czy we wtorek ci pasuje?',
+        'Tobie pasuje wtorek?',
+        'Czy tobie pasuje wtorek?',
       ],
       ['В каком падеже стоит тот, кому подходит?', 'Which case does pasować take for the person?'],
       [
@@ -845,6 +892,11 @@ export const unit1: Unit = unit({
         'Nie mogę jutro',
         'Jutro nie będę mógł',
         'Jutro nie będę mogła',
+        'Jutro nie dam rady przyjść',
+        'Nie dam rady jutro przyjść',
+        'Jutro nie mogę przyjść',
+        'Nie będę mógł jutro',
+        'Nie będę mogła jutro',
       ],
       ['Можно ответить выражением с глаголом dać.', 'You can use an expression with dać.'],
       [
@@ -861,6 +913,10 @@ export const unit1: Unit = unit({
         'Mam okienko między trzynastą a czternastą',
         'Mam przerwę między pierwszą a drugą',
         'Mam wolne między pierwszą a drugą',
+        'Mam między pierwszą a drugą okienko',
+        'Między trzynastą a czternastą mam okienko',
+        'Między pierwszą a drugą mam wolne',
+        'Między pierwszą a drugą mam przerwę',
       ],
       ['Час дня – pierwsza или trzynasta.', 'One o’clock is pierwsza or trzynasta.'],
       [
@@ -884,6 +940,7 @@ export const unit1: Unit = unit({
         'Skończę najwcześniej w czwartek.',
         'Najwcześniej skończę w czwartek.',
         'Skończę w czwartek najwcześniej.',
+        'Najwcześniej w czwartek skończę.',
       ],
       'czwartku wcześnie skończyć',
       ['Раньше четверга не получится.', 'It won’t happen before Thursday.'],
@@ -899,6 +956,8 @@ export const unit1: Unit = unit({
         'Fryzjer nas wciśnie w sobotę.',
         'Fryzjer w sobotę nas wciśnie.',
         'Fryzjer w sobotę wciśnie nas.',
+        'W sobotę fryzjer nas wciśnie.',
+        'W sobotę fryzjer wciśnie nas.',
       ],
       'my sobota wcisnąć',
       ['Втиснет кого и когда?', 'Fit whom in, and when?'],
@@ -921,6 +980,13 @@ export const unit1: Unit = unit({
         'Mieszkam tutaj już od trzech lat',
         'Od trzech lat tu mieszkam',
         'Od trzech lat mieszkam tutaj',
+        'Mieszkam tu trzy lata',
+        'Mieszkam tutaj trzy lata',
+        'Już od trzech lat tu mieszkam',
+        'Już od trzech lat mieszkam tutaj',
+        'Od trzech lat tutaj mieszkam',
+        'Od trzech lat mieszkam tu',
+        'Tu mieszkam już trzy lata',
       ],
       ['Действие продолжается, время настоящее.', 'It’s still true, so use the present tense.'],
       [
