@@ -1,0 +1,89 @@
+// Lesson times and reported exercises, kept in a file on this computer only.
+import { appendFile } from 'node:fs/promises';
+import { existsSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { readJson, sameOrigin } from './local-request.mjs';
+
+const place = fileURLToPath(new URL('../course-log.jsonl', import.meta.url));
+const id = (v) => typeof v === 'string' && /^[a-z0-9][a-z0-9.-]{0,39}$/i.test(v);
+const count = (v) => Number.isInteger(v) && v >= 0;
+const shapes = {
+  task: {
+    task: id,
+    answer: (v) => typeof v === 'string' && v.length <= 2000,
+    verdict: (v) => ['correct', 'retry', 'compare'].includes(v),
+    lang: (v) => ['ru', 'en'].includes(v),
+  },
+  lesson: {
+    lesson: id,
+    ms: count,
+    tasks: count,
+    wrong: (v) => Array.isArray(v) && v.length <= 60 && v.every(id),
+  },
+};
+function valid(data) {
+  const shape = data && Object.hasOwn(shapes, data.kind) ? shapes[data.kind] : null;
+  const keys = shape && Object.keys(shape);
+  return (
+    !!shape &&
+    Object.keys(data).length === keys.length + 1 &&
+    keys.every((key) => Object.hasOwn(data, key) && shape[key](data[key]))
+  );
+}
+
+export function createLog(file = place, now = Date.now) {
+  return async (req, res) => {
+    const respond = (status) => {
+      res.writeHead(status, { 'Cache-Control': 'no-store' });
+      res.end();
+    };
+    if (req.method !== 'POST') return respond(405);
+    if (!sameOrigin(req)) return respond(403);
+    const { status, data } = await readJson(req, 4096);
+    if (status) return respond(status);
+    if (!valid(data)) return respond(400);
+    try {
+      await appendFile(file, JSON.stringify({ at: new Date(now()).toISOString(), ...data }) + '\n');
+      respond(204);
+    } catch {
+      respond(500);
+    }
+  };
+}
+
+const row = (name, { ms, tasks, wrong }) =>
+  name.padEnd(12) +
+  (ms / 60000).toFixed(1).padStart(6) +
+  (Math.round((100 * wrong) / Math.max(1, tasks)) + '%').padStart(8);
+
+export function summary(entries) {
+  const lessons = entries.filter((e) => e.kind === 'lesson');
+  const units = {};
+  for (const { lesson, ms, tasks, wrong } of lessons) {
+    const unit = lesson.replace(/l\d+$/, '');
+    const total = (units[unit] ??= { ms: 0, tasks: 0, wrong: 0 });
+    total.ms += ms;
+    total.tasks += tasks;
+    total.wrong += wrong.length;
+  }
+  return [
+    'lesson         min   wrong',
+    ...lessons.map((e) => row(e.lesson, { ...e, wrong: e.wrong.length })),
+    '',
+    'unit           min   wrong',
+    ...Object.entries(units).map(([unit, total]) => row(unit, total)),
+    '',
+    'wrong at the first try: ' + (lessons.flatMap((e) => e.wrong).join(', ') || 'none'),
+    '',
+    'reported exercises:',
+    ...entries
+      .filter((e) => e.kind === 'task')
+      .map((e) => e.task + ' (' + e.verdict + ') ' + e.answer),
+  ].join('\n');
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const lines = existsSync(place) ? readFileSync(place, 'utf8').trim().split('\n') : [];
+  process.stdout.write(summary(lines.filter(Boolean).map((line) => JSON.parse(line))) + '\n');
+}

@@ -1,3 +1,4 @@
+import { readJson, sameOrigin } from './local-request.mjs';
 import { spawn } from 'node:child_process';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { homedir, tmpdir } from 'node:os';
@@ -346,20 +347,6 @@ export function createReviewer(launch = spawn) {
   return { review, warm, close };
 }
 
-function sameOrigin({ headers, socket }) {
-  const loopback = ['127.0.0.1', '::1', '::ffff:127.0.0.1'];
-  const suffix = socket.localPort === 80 ? '' : ':' + socket.localPort;
-  return (
-    loopback.includes(socket.localAddress) &&
-    loopback.includes(socket.remoteAddress) &&
-    ['localhost', '127.0.0.1', '[::1]'].some((host) => headers.host === host + suffix) &&
-    headers.origin === 'http://' + headers.host &&
-    !headers.forwarded &&
-    !headers['x-forwarded-for'] &&
-    (!headers['sec-fetch-site'] || headers['sec-fetch-site'] === 'same-origin')
-  );
-}
-
 /** Bound the owner's subscription use across tabs, even if a model call stalls. */
 export function createTutor({ review, warm } = createReviewer()) {
   let busy = false;
@@ -376,21 +363,9 @@ export function createTutor({ review, warm } = createReviewer()) {
       warm?.().catch(() => undefined);
       return respond(202, {});
     }
-    if (req.headers['content-type']?.split(';')[0].trim().toLowerCase() !== 'application/json')
-      return respond(415);
-    let data;
+    const { status, data } = await readJson(req, 24576);
+    if (status) return respond(status);
     try {
-      const chunks = [];
-      let size = 0;
-      for await (const chunk of req.iterator({ destroyOnReturn: false })) {
-        size += chunk.length;
-        if (size > 24576) {
-          req.resume();
-          return respond(413);
-        }
-        chunks.push(chunk);
-      }
-      data = JSON.parse(Buffer.concat(chunks).toString('utf8'));
       if (!validRequest(data)) return respond(400);
     } catch {
       return respond(400);

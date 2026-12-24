@@ -1,10 +1,10 @@
-import React from 'react';
+import React, { useState } from 'react';
 import type { Lang, Lesson } from '../concert/schema';
 import type { Profile } from '../concert/engine';
 import { LessonHost } from '../concert/LessonHost';
 import { useClips, useSessions } from '../concert/useSessions';
 import { nextLesson, path, unitOf } from './course';
-import { reviewTasks } from './review';
+import { recallLesson, reviewTasks } from './review';
 import { topic01 } from './topic-01';
 import { PathView } from './PathView';
 
@@ -34,6 +34,7 @@ export function CourseScreen({
   const course = useSessions('bubrolinguo:course:v1:' + owner, language, lessons, canOpen);
   const clips = useClips(packs);
   const { profile, done } = course;
+  const [opened] = useState(Date.now);
   const open = (l: Lesson) => course.open(fill(l, profile));
   const next = nextLesson(topics, profile.completed);
   const goNext = !!done && !!next && !done.preview && !!unitOf(topics, done.lesson.id);
@@ -48,6 +49,7 @@ export function CourseScreen({
         topics={topics}
         profile={profile}
         next={next}
+        recall={recallLesson(topics, profile, opened)}
         onOpen={open}
         onClose={onExit}
         onLang={course.switchLang}

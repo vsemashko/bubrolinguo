@@ -65,3 +65,6 @@ __pycache__/
 # Heavy sources kept on disk only: original mascot cast, films, renders and WAV masters.
 # archive/manifest.json lists every mascot file with its checksum.
 /archive/
+
+# Lesson times and reports of the local course
+apps/learner/course-log.jsonl

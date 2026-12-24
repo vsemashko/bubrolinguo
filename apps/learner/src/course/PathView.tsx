@@ -2,7 +2,7 @@ import React, { useRef } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Mascot } from '../mascots/Mascot';
-import { actors, local, type Label, type Lesson } from '../concert/schema';
+import { actors, local, type Lesson } from '../concert/schema';
 import type { Profile } from '../concert/engine';
 import {
   Close,
@@ -26,6 +26,7 @@ export function PathView({
   topics,
   profile,
   next,
+  recall,
   onOpen,
   onClose,
   onLang,
@@ -34,6 +35,8 @@ export function PathView({
   topics: Topic[];
   profile: Profile;
   next?: Lesson;
+  /** Ten expressions from memory, a week after a topic. */
+  recall?: Lesson;
   onOpen: (l: Lesson) => void;
   onClose: () => void;
   onLang: () => void;
@@ -80,6 +83,27 @@ export function PathView({
     );
   }
 
+  /** A lesson beside the path. It never blocks it. */
+  function offer(l: Lesson, before = '') {
+    const title = local(l.title, lang);
+    return (
+      <Pressable
+        accessibilityRole="button"
+        onPress={() => onOpen(l)}
+        style={({ pressed }) => [ui.extra, pressed && { opacity: 0.7 }]}
+      >
+        <Ionicons name={icons[l.kind]} size={24} color={green} />
+        <View style={{ flex: 1, gap: 2 }}>
+          <Text style={s.name}>
+            {before + (before ? title.charAt(0).toLowerCase() + title.slice(1) : title)}
+          </Text>
+          <Text style={s.small}>{local(l.goal, lang)}</Text>
+        </View>
+        <Ionicons name="chevron-forward" size={19} color={muted} />
+      </Pressable>
+    );
+  }
+
   function section(topic: Topic, unit: Unit, n: number) {
     const host = unit.lessons.find((l) => l.id === next?.id) ?? unit.lessons[0];
     const here = unit.lessons.includes(host) && host.id === next?.id;
@@ -109,23 +133,7 @@ export function PathView({
           </View>
           {unit.lessons.map(step)}
         </View>
-        {extra ? (
-          <Pressable
-            accessibilityRole="button"
-            onPress={() => onOpen(extra)}
-            style={({ pressed }) => [ui.extra, pressed && { opacity: 0.7 }]}
-          >
-            <Ionicons name={icons[extra.kind]} size={24} color={green} />
-            <View style={{ flex: 1, gap: 2 }}>
-              <Text style={s.name}>
-                {tr('По желанию: ', 'Optional: ')}
-                {lower(extra.title, lang)}
-              </Text>
-              <Text style={s.small}>{local(extra.goal, lang)}</Text>
-            </View>
-            <Ionicons name="chevron-forward" size={19} color={muted} />
-          </Pressable>
-        ) : null}
+        {extra ? offer(extra, tr('По желанию: ', 'Optional: ')) : null}
       </View>
     );
   }
@@ -145,6 +153,7 @@ export function PathView({
       </View>
       <ScrollView ref={scroll} style={s.body} contentContainerStyle={s.center}>
         <View style={[s.wrap, { gap: 28 }]}>
+          {recall ? offer(recall) : null}
           {topics.flatMap((topic) => topic.units.map((unit, n) => section(topic, unit, n)))}
           {next ? null : (
             <Text style={[s.text, { textAlign: 'center' }]}>
@@ -158,10 +167,6 @@ export function PathView({
       </ScrollView>
     </>
   );
-}
-function lower(label: Label, lang: 'ru' | 'en') {
-  const text = local(label, lang);
-  return text.charAt(0).toLowerCase() + text.slice(1);
 }
 
 const ui = StyleSheet.create({

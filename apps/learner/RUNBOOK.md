@@ -1,5 +1,23 @@
 # Bubrolinguo learner — bounded feasibility candidate
 
+## Meetings and plans
+
+The [B1 course](http://127.0.0.1:8086/?course=1) starts with one topic. It uses
+the same player, checks and server as Cichy koncert and keeps its own progress
+on the device. The [course plan](../../docs/superpowers/specs/2026-12-24-course-plan-design.md)
+explains the levels and lesson types.
+
+- Lessons are data in [src/course](src/course/). `npm test` checks every unit:
+  counts, the mix of exercises, buildable tiles, both languages and both genders.
+- The review in a unit is put together when it opens: mistakes first, then new
+  sentences, then whatever was met longest ago.
+- A week after a topic the path offers ten expressions from memory.
+- The local server writes lesson times and reported exercises to
+  `apps/learner/course-log.jsonl`, which git ignores. Print a summary with
+  `node apps/learner/scripts/course-log.mjs`.
+- New lines have no recordings yet. The browser reads them in its own Polish
+  voice, and native devices show the text.
+
 ## Cichy koncert
 
 The [local course](http://127.0.0.1:8086/?concert=1) is part of the learner.

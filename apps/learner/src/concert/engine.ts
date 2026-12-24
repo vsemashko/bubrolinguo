@@ -31,6 +31,8 @@ export type Session = {
   firstScore?: number;
   expired?: boolean;
   preview?: boolean;
+  /** Time spent on the answers so far. */
+  ms?: number;
 };
 export type Profile = {
   lang: Lang;
@@ -42,6 +44,8 @@ export type Profile = {
   accepted?: Record<string, string[]>;
   /** The order in which exercises were last met, so that reviews can start with the oldest. */
   seen?: Record<string, number>;
+  /** The first finish of each lesson: when, how long, and which exercises went wrong. */
+  stats?: Record<string, { at: number; ms: number; wrong: string[] }>;
   sessions: Record<string, Session>;
   last?: string;
 };
@@ -202,7 +206,7 @@ export function evaluate(t: Task, input: Input, accepted: string[] = []): Verdic
 const bare = (text: string) => text.replace(/[.,!?;]+(?=\s|$)/g, '');
 
 /** The answer as a sentence, typed or built from tiles. */
-function said(t: Task, input: Input) {
+export function said(t: Task, input: Input) {
   if (modeOf(t, input) !== 'bank') return input.text.trim();
   const words = tiles(t);
   return input.picks.map((i) => words[i]).join(' ');

@@ -1,6 +1,6 @@
 import type { Profile } from '../concert/engine.ts';
-import type { Part, Task } from '../concert/schema.ts';
-import type { Topic, Unit } from './course.ts';
+import { bi, type Lesson, type Part, type Task } from '../concert/schema.ts';
+import { path, type Topic, type Unit } from './course.ts';
 
 /** Easier and harder exercises alternate, and two answers in own words never meet. */
 const order: Part[] = [
@@ -66,4 +66,43 @@ export function reviewTasks(
     if (picked.length <= i) take(() => true, i % 3 === 0);
   });
   return picked;
+}
+
+const WEEK = 7 * 24 * 3600 * 1000;
+
+/**
+ * What is left a week after a topic: ten expressions from memory, without options or tiles.
+ * It is offered once.
+ */
+export function recallLesson(topics: Topic[], p: Profile, now: number): Lesson | undefined {
+  for (const topic of topics) {
+    const id = 'recall-' + topic.id;
+    const lessons = path([topic]);
+    const finished = Math.max(...lessons.map((l) => p.stats?.[l.id]?.at ?? Infinity));
+    if (p.stats?.[id] || !lessons.every((l) => p.completed.includes(l.id))) continue;
+    if (!(now - finished >= WEEK)) continue;
+    const pools = topic.units.map((unit) =>
+      [
+        ...(unit.extra?.tasks ?? []),
+        ...unit.reserve,
+        ...unit.lessons.flatMap((l) => l.tasks),
+      ].flatMap((t): Task[] =>
+        t.kind === 'flash' || (t.kind === 'type' && t.part === 'own')
+          ? [{ ...t, part: undefined, kind: 'flash' }]
+          : []
+      )
+    );
+    const tasks = Array.from({ length: 10 }, (_, i) =>
+      pools.flatMap((pool) => pool[i] ?? [])
+    ).flat();
+    return {
+      id,
+      kind: 'review',
+      actor: 'professor',
+      once: true,
+      title: bi('Что осталось через неделю', 'What’s left after a week'),
+      goal: bi('Десять выражений по памяти, без вариантов.', 'Ten expressions from memory.'),
+      tasks: tasks.slice(0, 10),
+    };
+  }
 }

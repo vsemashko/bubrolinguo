@@ -1,5 +1,10 @@
 # Bubrolinguo
 
+## Try the course
+
+After the build and server steps below, open
+[Meetings and plans](http://127.0.0.1:8086/?course=1). Unit 1 is ready.
+
 ## Try Cichy koncert
 
 Open [the Polish lesson prototype](http://127.0.0.1:8086/?concert=1) in the

@@ -23,6 +23,7 @@ import {
   instant,
   modeOf,
   ready,
+  said,
   tiles,
   tutorRequest,
   type Input,
@@ -32,6 +33,8 @@ import {
 import type { useSounds } from './useSounds';
 import { focus, hasKeys, useKeys } from './keys';
 import { Choices } from './Choices';
+import { Flaw } from './Flaw';
+import { localServer } from './log';
 import { useGloss } from './Gloss';
 import { Spoken } from './Spoken';
 import { useVoice } from './voice';
@@ -167,13 +170,11 @@ export function Player({
   const canCheck = ready(t, input);
   const retry = result?.verdict === 'retry';
   const compare = result?.verdict === 'compare';
-  const webTutor =
-    Platform.OS === 'web' && ['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname);
   useEffect(() => {
     // Open the AI connection while the learner is still reading the task.
-    if (webTutor && isOpen)
+    if (localServer && isOpen)
       void fetch('/concert/tutor/warm', { method: 'POST' }).catch(() => undefined);
-  }, [webTutor, isOpen]);
+  }, [isOpen]);
   function reveal() {
     setTranscript(true);
     if (!result) setInput({ helped: true });
@@ -197,7 +198,7 @@ export function Player({
     if (result) return advance(result);
     if (waiting || voice.listening || !canCheck) return;
     const r = evaluate(t, input, accepted);
-    if (r.verdict === 'correct' || !webTutor || !arguable(t, input) || (timed && !isOpen))
+    if (r.verdict === 'correct' || !localServer || !arguable(t, input) || (timed && !isOpen))
       return answer(r);
     void ask(r);
   }
@@ -535,6 +536,12 @@ export function Player({
                         style={{ alignSelf: 'flex-start', paddingHorizontal: 0 }}
                       />
                     ) : null}
+                    <Flaw
+                      task={t.id}
+                      answer={isText ? said(t, input) : input.picks.map((i) => i + 1).join(' ')}
+                      verdict={result.verdict}
+                      lang={lang}
+                    />
                   </View>
                 </View>
               </ScrollView>

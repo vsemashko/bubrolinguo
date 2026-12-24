@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Platform } from 'react-native';
 import {
   advance,
@@ -12,6 +12,8 @@ import {
   type Verdict,
 } from './engine';
 import type { Lang, Lesson } from './schema';
+import { log } from './log';
+import { answerTime, record } from './stats';
 import { load, save } from './store';
 import { useSounds } from './useSounds';
 
@@ -38,6 +40,11 @@ export function useSessions(
   const [id, setId] = useState<string>();
   const [done, setDone] = useState<Session>();
   const active = id ? profile.sessions[id] : undefined;
+  const shown = useRef(0);
+  const place = active && active.lesson.id + '/' + active.log.length;
+  useEffect(() => {
+    shown.current = Date.now();
+  }, [place]);
   useEffect(() => {
     if (loaded.failed) return;
     try {
@@ -84,8 +91,22 @@ export function useSessions(
     },
     answer(result: Verdict, input?: Input) {
       if (!active) return;
-      const out = advance(profile, input ? { ...active, input } : active, result, path);
-      update(out.session, out.profile);
+      const now = Date.now();
+      const ms = (active.ms ?? 0) + answerTime(shown.current, now);
+      const current = { ...active, ...(input && { input }), ms };
+      const out = advance(profile, current, result, path);
+      const measured = record(out.profile, out.session, now);
+      const lesson = active.lesson.id;
+      const stat = measured.stats?.[lesson];
+      if (stat && measured !== out.profile)
+        void log({
+          kind: 'lesson',
+          lesson,
+          ms,
+          tasks: active.lesson.tasks.length,
+          wrong: stat.wrong,
+        });
+      update(out.session, measured);
     },
     /** Pause the open lesson, or close the result. */
     leave() {

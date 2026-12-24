@@ -5,6 +5,7 @@ import { Button } from '../Button';
 import { local, type Lang, type Line } from './schema';
 import type { Session, Verdict } from './engine';
 import { Choices } from './Choices';
+import { Flaw } from './Flaw';
 import { useGloss } from './Gloss';
 import { Spoken } from './Spoken';
 import { LessonHead, Tap, green, pale, s } from './design';
@@ -172,6 +173,13 @@ export function Story({
                       style={{ alignSelf: 'flex-start', paddingHorizontal: 0 }}
                     />
                   )}
+                  <Flaw
+                    key={task.id}
+                    task={task.id}
+                    answer={misses.map((i) => i + 1).join(' ')}
+                    verdict={misses.length ? 'retry' : 'correct'}
+                    lang={lang}
+                  />
                 </View>
               </View>
             ) : null}
