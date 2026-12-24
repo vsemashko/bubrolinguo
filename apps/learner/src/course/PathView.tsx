@@ -4,19 +4,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { Mascot } from '../mascots/Mascot';
 import { actors, local, type Lesson } from '../concert/schema';
 import type { Profile } from '../concert/engine';
-import {
-  Close,
-  Meter,
-  Tap,
-  gold,
-  green,
-  icons,
-  ink,
-  line,
-  muted,
-  s,
-  type Glyph,
-} from '../concert/design';
+import { Meter, Tap, gold, green, icons, ink, line, muted, s, type Glyph } from '../concert/design';
 import { path, type Topic, type Unit } from './course';
 
 /** The path winds, and the unit's host stands in the bend. */
@@ -28,7 +16,7 @@ export function PathView({
   next,
   recall,
   onOpen,
-  onClose,
+  onConcert,
   onLang,
   reduced,
 }: {
@@ -38,7 +26,7 @@ export function PathView({
   /** Ten expressions from memory, a week after a topic. */
   recall?: Lesson;
   onOpen: (l: Lesson) => void;
-  onClose: () => void;
+  onConcert: () => void;
   onLang: () => void;
   reduced?: boolean;
 }) {
@@ -141,7 +129,6 @@ export function PathView({
   return (
     <>
       <View style={s.head}>
-        <Close label={tr('Выйти из курса', 'Leave the course')} onPress={onClose} />
         <Text style={[s.title, { fontSize: 22, color: green, flex: 1 }]}>bubrolinguo</Text>
         <Tap label={lang.toUpperCase()} icon="language" onPress={onLang} />
       </View>
@@ -163,6 +150,11 @@ export function PathView({
               )}
             </Text>
           )}
+          <Tap
+            icon="musical-notes-outline"
+            label={tr('Тихий концерт: все типы заданий', 'Cichy koncert: every exercise type')}
+            onPress={onConcert}
+          />
         </View>
       </ScrollView>
     </>

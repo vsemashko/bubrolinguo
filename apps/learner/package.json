@@ -8,7 +8,7 @@
     "ios": "expo run:ios",
     "export:web": "expo export --platform web && node scripts/build-shell.mjs",
     "typecheck": "tsc --noEmit",
-    "lint": "ESLINT_USE_FLAT_CONFIG=false eslint src App.tsx --ext .ts,.tsx",
+    "lint": "ESLINT_USE_FLAT_CONFIG=false eslint src App.tsx AccountApp.tsx --ext .ts,.tsx",
     "test": "node --experimental-strip-types --test tests/*.test.ts scripts/*.test.mjs",
     "concert:audio": "node --experimental-strip-types scripts/concert-audio.mjs"
   },

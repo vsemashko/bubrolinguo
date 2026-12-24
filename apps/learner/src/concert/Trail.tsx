@@ -144,7 +144,7 @@ export function Trail({
   return (
     <>
       <View style={s.head}>
-        <Close label={tr('Выйти из прототипа', 'Exit prototype')} onPress={onClose} />
+        <Close label={tr('К курсу', 'Back to the course')} onPress={onClose} />
         <Text style={[s.title, { fontSize: 22, color: green, flex: 1 }]}>bubrolinguo</Text>
         <Tap label={lang.toUpperCase()} icon="language" onPress={onLang} />
       </View>

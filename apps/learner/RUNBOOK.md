@@ -2,7 +2,9 @@
 
 ## Meetings and plans
 
-The [B1 course](http://127.0.0.1:8086/?course=1) starts with one topic. It uses
+The [B1 course](http://127.0.0.1:8086/) opens without an account. The screen with
+accounts and the sample course is at [?account](http://127.0.0.1:8086/?account).
+The course starts with one topic. It uses
 the same player, checks and server as Cichy koncert and keeps its own progress
 on the device. The [course plan](../../docs/superpowers/specs/2026-12-24-course-plan-design.md)
 explains the levels and lesson types.
@@ -34,8 +36,8 @@ for guests and each signed-in learner. A guest shares the local browser
 profile. The prototype does not write Supabase completions or migrate guest
 data on sign-in. Use one tab at a time. Clearing site data removes these drafts.
 For offline web use, load the exported learner online once, wait for the
-service worker to finish installing, then reopen the same URL. Reload after
-a new export if an older shell was still active.
+service worker to finish installing, then reopen the same URL. Online, a page
+load always gets the latest export.
 
 **Practice → Meet the voices** plays the seven cast members together or
 individually. **Sound check** plays eight turns, including two distinct lines
@@ -161,15 +163,15 @@ node apps/learner/scripts/readiness.mjs
 node apps/learner/scripts/serve.mjs
 ```
 
-For editing, `npm run learner:web` starts Metro web8085. **Offline browser restart requires the exported preview8086**, including its service worker. First load installs the shell; if a new shell was installed while the page was open, reload once to activate its JavaScript. Starting a lesson verifies the bundle, media bytes and SHA256, and shell before labeling it offline-ready. Corrupt/missing media, storage errors and incomplete shell remain recoverable errors/online-only states.
+For editing, `npm run learner:web` starts Metro web8085. **Offline browser restart requires the exported preview8086**, including its service worker. First load installs the shell. Online, a page load takes the current export; offline, or when the server does not answer within 2.5 seconds, it takes the saved shell. Starting a lesson verifies the bundle, media bytes and SHA256, and shell before labeling it offline-ready. Corrupt/missing media, storage errors and incomplete shell remain recoverable errors/online-only states.
 
 Ports: API55431, PostgreSQL55432, Studio55433, Mailpit55434, shadow DB55430, exported web8086, web development8085, native Metro8081. Public client config is `.env.local`; never use a service-role key in Expo. Native Simulator can use127.0.0.1. Real-device testing requires a reachable development host and deliberate LAN-only configuration.
 
-Create a local test account in the UI, open its confirmation email in [Mailpit](http://127.0.0.1:55434), then sign in. Recovery links use the same local mail capture. This proves no external mail delivery. The backend provider test uses random disposable `example.invalid` addresses and never sends external email.
+Create a local test account at [?account](http://127.0.0.1:8086/?account), open its confirmation email in [Mailpit](http://127.0.0.1:55434), then sign in. Recovery links use the same local mail capture. This proves no external mail delivery. The backend provider test uses random disposable `example.invalid` addresses and never sends external email.
 
 ## Lesson characters
 
-The sign-in screen introduces all seven characters. Tap the Course character
+The [sign-in screen](http://127.0.0.1:8086/?account) introduces all seven characters. Tap the Course character
 to replay a greeting. During a lesson, the character beside each prompt reacts
 to the answer. The opening character returns for the completion celebration,
 which you can also replay. Reduced motion uses a still for each action.

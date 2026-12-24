@@ -3,12 +3,13 @@
 ## Try the course
 
 After the build and server steps below, open
-[Meetings and plans](http://127.0.0.1:8086/?course=1). Unit 1 is ready.
+[the learner](http://127.0.0.1:8086/). It starts with Meetings and plans. No
+account is needed. Unit 1 is ready.
 
 ## Try Cichy koncert
 
 Open [the Polish lesson prototype](http://127.0.0.1:8086/?concert=1) in the
-learner, or choose **Cichy koncert** on its sign-in or Course screen. The
+learner, or use the link under the course path. The
 prototype has 27 short lessons with Russian and English support. Progress
 and drafts stay on this device. The separate sample course still uses Supabase.
 
@@ -37,8 +38,8 @@ local Supabase project. It preserves existing learner data.
 npm run learner:bootstrap
 ```
 
-Open [the learner](http://127.0.0.1:8086/). Create a local account and confirm
-it in [Mailpit](http://127.0.0.1:55434/). See the [learner runbook](apps/learner/RUNBOOK.md)
+The earlier sample course with accounts is on [its own screen](http://127.0.0.1:8086/?account).
+Create a local account there and confirm it in [Mailpit](http://127.0.0.1:55434/). See the [learner runbook](apps/learner/RUNBOOK.md)
 for offline testing, prerequisites and restart commands.
 
 All seven characters appear across lessons, Words and Practice. A small cast

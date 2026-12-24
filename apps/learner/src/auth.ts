@@ -20,7 +20,7 @@ export const supabase = configured
   : null;
 export const redirectTo = () =>
   Platform.OS === 'web'
-    ? `${window.location.origin}/`
+    ? `${window.location.origin}/?account=1`
     : Linking.createURL('auth/callback', { scheme: 'bubrolinguo' });
 if (Platform.OS !== 'web')
   AppState.addEventListener('change', (state) => {

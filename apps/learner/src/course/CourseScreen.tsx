@@ -23,12 +23,12 @@ function fill(l: Lesson, p: Profile): Lesson {
 export function CourseScreen({
   owner,
   language,
-  onExit,
+  onConcert,
   reduced,
 }: {
   owner: string;
   language: Lang;
-  onExit: () => void;
+  onConcert: () => void;
   reduced?: boolean;
 }) {
   const course = useSessions('bubrolinguo:course:v1:' + owner, language, lessons, canOpen);
@@ -51,7 +51,7 @@ export function CourseScreen({
         next={next}
         recall={recallLesson(topics, profile, opened)}
         onOpen={open}
-        onClose={onExit}
+        onConcert={onConcert}
         onLang={course.switchLang}
         reduced={reduced}
       />
