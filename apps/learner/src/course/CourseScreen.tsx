@@ -1,4 +1,6 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
+import { Text, View } from 'react-native';
+import { green, s, Tap } from '../concert/design';
 import type { Lang, Lesson, Task } from '../concert/schema';
 import type { Profile } from '../concert/engine';
 import { blocked, waits } from '../concert/pause';
@@ -8,6 +10,9 @@ import { isOpen, nextLesson, path, unitOf } from './course';
 import { recallLesson, reviewTasks } from './review';
 import { topic01 } from './topic-01';
 import { PathView } from './PathView';
+import { PracticeView } from './PracticeView';
+import { practiceSets } from './practice';
+import { Tabs, type Tab } from './Tabs';
 
 const topics = [topic01];
 const lessons = path(topics);
@@ -38,8 +43,18 @@ export function CourseScreen({
 }) {
   const course = useSessions('bubrolinguo:course:v1:' + owner, language, lessons, canOpen);
   const clips = useClips(packs);
-  const { profile, done } = course;
+  const { profile, done, active } = course;
+  const { lang, completed } = profile;
   const [opened] = useState(Date.now);
+  const [tab, setTab] = useState<Tab>('path');
+  // New sets are made when a lesson has been closed, not after every answer.
+  const [made, setMade] = useState({ profile, now: opened });
+  if (!active && made.profile !== profile) setMade({ profile, now: Date.now() });
+  const showTab = (to: Tab) => {
+    setTab(to);
+    setMade({ profile, now: Date.now() });
+  };
+  const sets = useMemo(() => practiceSets(topics, made.profile, made.now), [made]);
   const open = (l: Lesson) => course.open(fill(l, profile));
   const next = nextLesson(topics, profile.completed, later(profile));
   const goNext = !!done && !!next && !done.preview && !!unitOf(topics, done.lesson.id);
@@ -51,17 +66,32 @@ export function CourseScreen({
       words={words}
       onNext={goNext ? () => open(next) : undefined}
     >
-      <PathView
-        topics={topics}
-        profile={profile}
-        next={next}
-        canOpen={(l) => canOpen(profile, l)}
-        recall={recallLesson(topics, profile, opened)}
-        onOpen={open}
-        onConcert={onConcert}
-        onLang={course.switchLang}
-        reduced={reduced}
-      />
+      <View style={s.head}>
+        <Text style={[s.title, { fontSize: 22, color: green, flex: 1 }]}>bubrolinguo</Text>
+        <Tap label={lang.toUpperCase()} icon="language" onPress={course.switchLang} />
+      </View>
+      {tab === 'path' ? (
+        <PathView
+          topics={topics}
+          profile={profile}
+          next={next}
+          canOpen={(l) => canOpen(profile, l)}
+          recall={recallLesson(topics, profile, opened)}
+          onOpen={open}
+          onConcert={onConcert}
+          reduced={reduced}
+        />
+      ) : (
+        <PracticeView
+          sets={sets}
+          replays={lessons.filter((l) => l.once && completed.includes(l.id))}
+          started={(id) => !!profile.sessions[id]}
+          lang={lang}
+          onOpen={open}
+          reduced={reduced}
+        />
+      )}
+      <Tabs tab={tab} lang={lang} mistakes={sets[0].count} onTab={showTab} />
     </LessonHost>
   );
 }

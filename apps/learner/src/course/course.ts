@@ -50,3 +50,8 @@ export function isOpen(topics: Topic[], completed: string[], l: Lesson, later = 
 
 export const unitOf = (topics: Topic[], lessonId: string) =>
   topics.flatMap((t) => t.units).find((unit) => unit.lessons.some((l) => l.id === lessonId));
+
+type Done = { completed: string[] };
+export const finished = (unit: Unit, { completed }: Done) =>
+  unit.lessons.filter((l) => completed.includes(l.id));
+export const isWhole = (unit: Unit, p: Done) => finished(unit, p).length === unit.lessons.length;

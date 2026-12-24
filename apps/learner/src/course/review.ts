@@ -1,7 +1,7 @@
 import type { Profile } from '../concert/engine.ts';
 import { dueDay } from '../concert/memory.ts';
 import { bi, type Lesson, type Part, type Task } from '../concert/schema.ts';
-import { path, type Topic, type Unit } from './course.ts';
+import { finished, isWhole, path, type Topic, type Unit } from './course.ts';
 
 /** Easier and harder exercises alternate, and two answers in own words never meet. */
 const order: Part[] = [
@@ -20,11 +20,12 @@ function before(a: number[], b: number[]) {
 /**
  * Ten exercises from finished units: mistakes, then expressions that are due today, then similar
  * new sentences, other new sentences and whatever was met longest ago. When nothing is due, every
- * third one is from this topic if there are others.
+ * third one is from this topic if there are others. Without a unit, it reviews everything the
+ * learner has finished so far.
  */
 export function reviewTasks(
   topics: Topic[],
-  unitId: string,
+  unitId: string | undefined,
   p: Pick<Profile, 'completed' | 'mistakes' | 'seen' | 'memory'>,
   now: number,
   /** Leaves out what the learner cannot do now. */
@@ -32,24 +33,25 @@ export function reviewTasks(
 ): Task[] {
   const units = topics.flatMap((t) => t.units);
   const here = topics.find((t) => t.units.some((u) => u.id === unitId));
-  const earlier = units.slice(
-    0,
-    units.findIndex((u) => u.id === unitId)
-  );
+  const earlier = unitId
+    ? units.slice(
+        0,
+        units.findIndex((u) => u.id === unitId)
+      )
+    : units.filter((u) => finished(u, p).length);
   const done = earlier.filter((u) => u.lessons.some((l) => p.completed.includes(l.id)));
   const seen = p.seen ?? {};
   function candidates(unit: Unit): Candidate[] {
-    const lessons = unit.lessons.flatMap((l) => l.tasks);
-    const wrong = lessons.concat(unit.reserve).filter((t) => p.mistakes.includes(t.id));
+    const whole = !!unitId || isWhole(unit, p);
+    const lessons = (whole ? unit.lessons : finished(unit, p)).flatMap((l) => l.tasks);
+    const reserve = whole ? unit.reserve : [];
+    const wrong = lessons.concat(reserve).filter((t) => p.mistakes.includes(t.id));
     const rank = (t: Task, spare: boolean) => {
       if (p.mistakes.includes(t.id)) return 0;
       if (!spare || seen[t.id]) return 3 + (seen[t.id] ?? 0);
       return wrong.some((m) => m.part === t.part) ? 1 : 2;
     };
-    return [
-      ...lessons.map((t) => [t, false] as const),
-      ...unit.reserve.map((t) => [t, true] as const),
-    ]
+    return [...lessons.map((t) => [t, false] as const), ...reserve.map((t) => [t, true] as const)]
       .filter(([t]) => t.part && !t.branch && t.kind !== 'talk' && fits(t))
       .map(([task, spare]) => ({
         task,

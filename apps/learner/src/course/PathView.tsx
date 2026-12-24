@@ -19,7 +19,6 @@ export function PathView({
   recall,
   onOpen,
   onConcert,
-  onLang,
   reduced,
 }: {
   topics: Topic[];
@@ -30,7 +29,6 @@ export function PathView({
   recall?: Lesson;
   onOpen: (l: Lesson) => void;
   onConcert: () => void;
-  onLang: () => void;
   reduced?: boolean;
 }) {
   const { lang, completed, sessions } = profile;
@@ -141,10 +139,6 @@ export function PathView({
 
   return (
     <>
-      <View style={s.head}>
-        <Text style={[s.title, { fontSize: 22, color: green, flex: 1 }]}>bubrolinguo</Text>
-        <Tap label={lang.toUpperCase()} icon="language" onPress={onLang} />
-      </View>
       <View style={[s.head, { paddingTop: 0, paddingHorizontal: 19 }]}>
         <Meter value={done} total={lessons.length} label={tr('Пройдено', 'Completed')} />
         <Text style={s.small}>
