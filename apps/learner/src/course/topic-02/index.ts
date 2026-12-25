@@ -2,6 +2,7 @@ import { bi } from '../../concert/schema.ts';
 import { vary } from '../author.ts';
 import type { Topic } from '../course.ts';
 import { calls, words as callWords } from './calls.ts';
+import { debuts, words as debutWords } from './debut/index.ts';
 import { pages } from './dictionary/index.ts';
 import { forms } from './forms.ts';
 import { unit1 } from './unit-1.ts';
@@ -17,11 +18,11 @@ export const topic02: Topic = {
   id: 't02',
   title: bi('Дом и соседи', 'Home and neighbours'),
   units: [unit1, unit2, unit3, unit4, unit5].map((unit, i) => ({
-    ...vary(unit, stock, glossaries),
+    ...vary(unit, stock, glossaries, debuts),
     vocabulary: vocabulary[i],
     call: calls[unit.id],
   })),
-  words: { ...moreWords, ...words, ...callWords },
+  words: { ...debutWords, ...moreWords, ...words, ...callWords },
   pages,
   forms,
 };

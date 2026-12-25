@@ -86,6 +86,27 @@ test('the answer has no fixed place', () => {
   for (const i of [0, 1, 2]) assert(places.filter((n) => n === i).length > 6);
 });
 
+test('a lesson is told from beginning to end first, and other exercises come after that', () => {
+  const told = ['s01', 's02', 's03'].map((n) => make('l1.' + n));
+  const l: Lesson = { ...lesson, debut: told };
+  const first = compose(l, person(), dice(1));
+  assert.deepEqual(ids(first), ['l1.s01', 'l1.s02', 'l1.s03'], 'nothing is mixed in');
+  assert.deepEqual([first.debut, first.variants], [undefined, undefined]);
+  assert.equal(tasksOf(l).length, 43, 'mistakes and practice know them too');
+  const seen = { 'l1.s01': 1, 'l1.s02': 2 };
+  assert.equal(ids(compose(l, person({ seen }), dice(1)))[0], 'l1.s01', 'it was broken off');
+  const later = compose(l, person({ seen, completed: ['l1'] }), dice(1));
+  assert.equal(later.tasks.length, 10);
+  assert(!ids(later).some((id) => id.includes('s0')), 'nobody is told the same story twice');
+  const before = compose(l, person({ completed: ['l1'] }), dice(1));
+  assert.equal(ids(before)[0], 'l1.s01', 'done before the story was written');
+  const saved = renew(first, { ...l, debut: told.map((t) => ({ ...t, why: bi('н', 'n') })) });
+  assert.deepEqual(
+    saved.tasks.map((t) => t.why),
+    told.map(() => bi('н', 'n'))
+  );
+});
+
 test('a lesson without variants stays as it was written', () => {
   const plain = { ...lesson, variants: undefined };
   assert.equal(compose(plain, person(), dice(1)), plain);

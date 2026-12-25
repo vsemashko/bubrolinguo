@@ -1,5 +1,6 @@
 import { bi } from '../../concert/schema.ts';
 import {
+  fact,
   gap,
   group,
   lesson,
@@ -320,86 +321,115 @@ const radio = lesson(
       'Dlaczego trzeba zapisywać ołówkiem?',
       {
         lines: [
-          ['karolina', 'Dzień dobry, tu dom kultury. Podajemy zmiany na ten tydzień.'],
-          ['karolina', 'Prosimy zapisywać ołówkiem.'],
+          [
+            'karolina',
+            'Dzień dobry, tu dom kultury. Podajemy zmiany, które wprowadzono w planie na ten tydzień.',
+          ],
+          [
+            'karolina',
+            'Prosimy zapisywać je ołówkiem, ponieważ w zeszłym tygodniu zmieniono także zmiany.',
+          ],
         ],
       },
       [
         'Plan może się jeszcze zmienić.',
-        'To konkurs rysunku.',
+        'Ogłoszono konkurs rysunku.',
         'W domu kultury nie ma długopisów.',
       ],
       0,
       ['Чем карандаш удобнее ручки?', 'What can you do with a pencil but not with a pen?'],
       [
-        'Карандаш можно стереть, если расписание снова изменится.',
-        'You can rub out pencil if the timetable changes again.',
+        'Zmieniono także zmiany – изменили и сами изменения. Карандаш можно стереть, если это повторится.',
+        'Zmieniono także zmiany: even the changes were changed. You can rub out pencil if it happens again.',
       ]
     ),
     scene(
-      'Co jest teraz we wtorek?',
+      'Kto będzie ćwiczył w glinie?',
       {
         lines: [
-          ['karolina', 'Joga z wtorku jest przełożona na środę, a ceramika ze środy na wtorek.'],
-          ['karolina', 'Kto nie zauważy zmiany, będzie ćwiczył w glinie.'],
+          [
+            'karolina',
+            'Joga z wtorku została przełożona na środę, natomiast ceramika ze środy na wtorek. Obie grupy spotykają się w tej samej sali. Kto nie zauważy zmiany, będzie ćwiczył w glinie.',
+          ],
+          [
+            'karolina',
+            'Kursu gotowania nie będzie, gdyż trwa remont kuchni. Osoby, które zapłaciły z góry, otrzymają zwrot pieniędzy albo trzy słoiki zupy ugotowanej na poprzednich zajęciach. Do tej pory nikt nie poprosił o zupę.',
+          ],
         ],
       },
-      ['Joga.', 'Nic, zajęcia są odwołane.', 'Ceramika.'],
+      [
+        'Ten, kto zapisał się na ceramikę.',
+        'Ten, kto przyjdzie na jogę w środę.',
+        'Ten, kto przyjdzie na jogę we wtorek.',
+      ],
       2,
-      ['Занятия поменялись местами.', 'The two classes have swapped places.'],
       [
-        'Йогу перенесли со вторника на среду, а керамику – со среды на вторник. Glina – глина.',
-        'Yoga has moved from Tuesday to Wednesday, and ceramics from Wednesday to Tuesday. Glina is clay.',
+        'Занятия поменялись днями, а зал остался прежним.',
+        'The two classes have swapped days, but the room is the same.',
+      ],
+      [
+        'По вторникам теперь керамика, и пришедший по старой памяти на йогу окажется в глине: w glinie.',
+        'Tuesday is now for ceramics, so whoever turns up for yoga out of habit will find clay: glina.',
       ]
     ),
-    scene(
-      'Dlaczego kurs zaczyna się później?',
-      {
-        lines: [
-          ['karolina', 'Kurs punktualności przesuwamy o kwadrans.'],
-          ['karolina', 'Prowadzący nie zdąży.'],
-        ],
-      },
-      ['Sala jest zajęta.', 'Nauczyciel się spóźni.', 'Zapisało się za mało osób.'],
-      1,
-      ['Кто такой prowadzący?', 'Who is a prowadzący?'],
+    fact(
+      'Prowadzący kurs punktualności spóźnia się co tydzień.',
       [
-        'Prowadzący – тот, кто ведёт занятие. На курс пунктуальности он не успевает вовремя.',
-        'Prowadzący is the person running the class. He can’t get to his punctuality course on time.',
+        [
+          'karolina',
+          'Kurs punktualności przesuwamy o kwadrans. Prowadzący, który mieszka za miastem, nie zdąży dojechać na czas.',
+        ],
+        [
+          'karolina',
+          'Od uczestników wymaga się jednak punktualności. Osoby spóźnione nie otrzymają certyfikatu.',
+        ],
+      ],
+      'unknown',
+      ['Что мы знаем о других неделях?', 'What do we know about the other weeks?'],
+      [
+        'Известно только, что ведущий, prowadzący, опоздает в этот раз. Как бывает обычно, не сказано.',
+        'We only know that the prowadzący, the person running it, will be late this time. Nobody says what usually happens.',
       ]
     ),
     scene(
       'Co myśli o tym pan Rudek?',
       {
         lines: [
-          ['karolina', 'Spotkanie klubu samotnych jest odwołane. Zapisała się tylko jedna osoba.'],
-          ['rudek', 'To ja. I bardzo dobrze. Właśnie o to mi chodziło.'],
+          [
+            'karolina',
+            'Spotkanie klubu samotnych jest odwołane. Zapisała się tylko jedna osoba. Gdyby zgłosił się ktoś jeszcze, spotkanie mogłoby się odbyć w piątek.',
+          ],
+          ['rudek', 'Ta osoba to ja. Proszę nikogo nie namawiać. Właśnie o to mi chodziło.'],
         ],
       },
-      ['Jest mu smutno.', 'Chce się wypisać.', 'Jest zadowolony.'],
+      [
+        'Jest mu przykro, że nikt nie przyjdzie.',
+        'Liczy na to, że zgłosi się ktoś jeszcze.',
+        'Cieszy się, że będzie zupełnie sam.',
+      ],
       2,
       ['Что значит o to mi chodziło?', 'What does o to mi chodziło mean?'],
       [
-        'Właśnie o to mi chodziło – именно этого я и хотел. Кроме Рудека, никто не записался, и он доволен.',
-        'Właśnie o to mi chodziło: that’s exactly what I wanted. Nobody else signed up, and Rudek is happy.',
+        'Właśnie o to mi chodziło – именно этого я и хотел. Идеальный клуб одиноких: в нём один Рудек.',
+        'Właśnie o to mi chodziło: that’s exactly what I wanted. A club for loners with one member is perfect.',
       ]
     ),
     scene(
-      'Jaki problem ma Szarlotka?',
+      'Czego Szarlotka nie zauważyła?',
       {
         lines: [
           [
             'szarlotka',
-            'Halo, tu Szarlotka! Zapisałam się na wszystko! Co mam w czwartek o szóstej?',
+            'Halo, tu Szarlotka! Zapisałam się na wszystko! Nie mogłam się zdecydować, które zajęcia są najciekawsze. Co mam w czwartek o szóstej?',
           ],
           ['karolina', 'Taniec, szachy i pływanie.'],
           ['szarlotka', 'A da się przesunąć szachy o pięć minut? Bo muszę wyschnąć.'],
         ],
       },
       [
-        'Nie umie grać w szachy.',
-        'Ma kilka zajęć w tym samym czasie.',
-        'Nie wie, gdzie jest basen.',
+        'Że w czwartek basen jest nieczynny.',
+        'Że pięć minut nie rozwiąże problemu.',
+        'Że nie zapisała się na szachy.',
       ],
       1,
       ['Сколько занятий у неё в шесть?', 'How many classes does she have at six?'],
@@ -412,14 +442,14 @@ const radio = lesson(
       'Co będzie jutro?',
       {
         lines: [
-          ['karolina', 'Jutro nie będzie audycji o zmianach. Coś mi wypadło.'],
+          ['karolina', 'Jutro nie będzie audycji o zmianach, bo coś mi wypadło.'],
           ['professor', 'Pani Karolino, czyli jutro nic się nie zmieni?'],
-          ['karolina', 'Zmieni się. Tylko nikt się o tym nie dowie.'],
+          ['karolina', 'Zmieni się, i to sporo. Tylko nikt się o tym nie dowie.'],
         ],
       },
       [
-        'Zmiany będą, ale nikt o nich nie powie.',
-        'Nie będzie żadnych zmian.',
+        'Zmiany nastąpią bez zapowiedzi.',
+        'Plan zostanie taki jak dziś.',
         'Audycja będzie o innej porze.',
       ],
       0,

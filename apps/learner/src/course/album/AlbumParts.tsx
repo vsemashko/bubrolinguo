@@ -10,7 +10,7 @@ import { Mascot, Performer } from '../../mascots/Mascot';
 import type { Doing } from '../../mascots/show';
 import { Bubble, Said } from '../../ui/Bubble';
 import { motion, web } from '../../ui/motion';
-import { c } from '../../ui/paint';
+import { c, display } from '../../ui/paint';
 import { Span, Text, TextInput } from '../../ui/Text';
 import { useWide } from '../../ui/Theme';
 import { filters, shelves, type AlbumUnit, type Filter } from './collection';
@@ -219,10 +219,10 @@ const ui = StyleSheet.create({
   count: {
     fontSize: 20,
     lineHeight: 25,
-    fontWeight: '800',
+    ...display,
     fontVariant: ['tabular-nums'],
   },
-  kind: { fontSize: 13, lineHeight: 17, fontWeight: '700' },
+  kind: { fontSize: 14, lineHeight: 17, fontWeight: '600' },
   wideKind: { fontSize: 15, lineHeight: 21 },
   unit: {
     flexDirection: 'row',

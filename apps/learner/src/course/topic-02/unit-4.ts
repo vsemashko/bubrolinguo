@@ -1,6 +1,7 @@
 import { bi } from '../../concert/schema.ts';
 import type { Words } from '../../concert/words.ts';
 import {
+  fact,
   gap,
   group,
   lesson,
@@ -442,24 +443,25 @@ const radio = lesson(
     'Karolina reads the notes on the board downstairs.',
   ],
   [
-    scene(
-      'Co będzie czytać Karolina?',
-      {
-        lines: [
-          [
-            'karolina',
-            'Dzień dobry, tu Karolina. Czas na przegląd prasy. Gazety dziś nie mam, więc czytam tablicę ogłoszeń na naszej klatce schodowej.',
-          ],
-          ['karolina', 'Temat dnia: czyja kolej myć schody?'],
-        ],
-      },
-      ['Artykuły z gazety.', 'Kartki od sąsiadów.', 'Książkę o sprzątaniu.'],
-      1,
-      ['Что люди вешают на доску в подъезде?', 'What do people pin to a notice board?'],
+    fact(
+      'Wszystkie kartki na tablicy dotyczą mycia schodów.',
       [
-        'Газеты у неё нет, зато есть доска с записками. В старых домах жильцы часто моют лестницу по очереди.',
-        'She has no newspaper, but there’s a board full of notes. In old houses the tenants often take turns washing the stairs.',
-      ]
+        [
+          'karolina',
+          'Dzień dobry, tu Karolina. Czas na przegląd prasy. Gazety dziś nie mam, więc czytam tablicę ogłoszeń na naszej klatce schodowej.',
+        ],
+        [
+          'karolina',
+          'Wisi tu czternaście kartek, z których co druga dotyczy tematu dnia: czyja kolej myć schody?',
+        ],
+      ],
+      false,
+      ['Сколько это – co druga?', 'How many is co druga?'],
+      [
+        'Co druga – каждая вторая, то есть семь из четырнадцати. В старых домах жильцы часто моют лестницу по очереди, вот и пишут.',
+        'Co druga is every second one, so seven out of fourteen. In old houses the tenants often take turns washing the stairs, so there’s a lot to write about.',
+      ],
+      true
     ),
     scene(
       'Dlaczego Dzejson pisze, że jest z parteru?',
@@ -467,7 +469,7 @@ const radio = lesson(
         lines: [
           [
             'karolina',
-            'Kartka od Teodora: „Nowy grafik! Każdy myje schody od swoich drzwi do parteru”.',
+            'Kartka od Teodora: „Szanowni Sąsiedzi! W związku z licznymi skargami na brudne schody wprowadzono nowy grafik. Każdy myje schody od swoich drzwi do parteru, zarówno stopnie, jak i poręcz. Osoby, które mieszkają wyżej, mają wprawdzie więcej pracy, jednak mają też ładniejszy widok. Mycie schodów należy zakończyć w sobotę do południa. Uwagi proszę wpisywać poniżej”.',
           ],
           ['karolina', 'Pod spodem odpowiedź: „Świetny pomysł! Dzejson, salon na parterze”.'],
           ['teodor', 'Dzejson, przecież ty mieszkasz na drugim piętrze!'],
@@ -491,17 +493,17 @@ const radio = lesson(
           ['karolina', 'Wtorek, kartka od Szarlotki: „Wyniosłam śmieci za wszystkich!”'],
           [
             'karolina',
-            'Środa, kartka od Bociany: „Kto zabrał mój kostium? Był w czarnym worku pod drzwiami!”',
+            'Środa, kartka od Bociany: „Skradziono kostium, w którym śpiewałam dla trzech królowych! Leżał pod drzwiami w czarnym worku. Znalazcę proszę o zwrot, a złodzieja o wyrzuty sumienia!”',
           ],
           ['szarlotka', 'Ojej. To nie były śmieci?'],
         ],
       },
-      ['Szarlotka go wyrzuciła.', 'Szarlotka go wyprała.', 'Bociana zostawiła go w operze.'],
+      ['Szarlotka go wyrzuciła.', 'Szarlotka go wyprała.', 'Złodziej zabrał go do opery.'],
       0,
       ['Что обычно лежит в чёрных мешках?', 'What usually goes into black bags?'],
       [
-        'Wyniosłam śmieci za wszystkich – вынесла мусор за всех, а заодно и костюм. Worek – мешок.',
-        'Wyniosłam śmieci za wszystkich: I took everyone’s rubbish out. And a costume with it. A worek is a bag.',
+        'Skradziono – «украдено». Но вора не было: Шарлотка вынесла мусор за всех, а заодно и чёрный мешок, worek.',
+        'Skradziono means “stolen”. But there was no thief: Szarlotka took everyone’s rubbish out, and the black worek, the bag, with it.',
       ]
     ),
     scene(
@@ -510,9 +512,12 @@ const radio = lesson(
         lines: [
           [
             'karolina',
-            'Następna kartka: „Panie Rudku, umawialiśmy się, że myjemy schody na zmianę. Teraz Pana kolej. Teodor”.',
+            'Następna kartka: „Szanowny Panie Rudku! Umawialiśmy się, że myjemy schody na zmianę, jednak od stycznia nie umył ich Pan ani razu. Teraz Pana kolej. Teodor”.',
           ],
-          ['karolina', 'I odpowiedź: „Dobrze, na zmianę: raz Państwo, raz nie ja. Rudek”.'],
+          [
+            'karolina',
+            'I odpowiedź: „Szanowny Panie! Zgadzam się, że mycie na zmianę jest najbardziej sprawiedliwe. Proponuję więc: raz Państwo, raz nie ja. Z poważaniem, Rudek”.',
+          ],
         ],
       },
       ['Zaraz po Teodorze.', 'W przyszłym tygodniu.', 'Nigdy.'],
@@ -532,18 +537,21 @@ const radio = lesson(
         lines: [
           [
             'karolina',
-            'A to od profesora: „Umyłem schody. Są piękne. Bardzo proszę po nich nie chodzić”.',
+            'A to od profesora: „Uprzejmie informuję, że schody zostały umyte. Są tak piękne, że bardzo proszę po nich nie chodzić”.',
           ],
           ['karolina', 'Panie profesorze, to jak pan wychodzi z domu?'],
-          ['professor', 'Nie wychodzę, pani Karolino. Od wtorku. Szkoda schodów!'],
+          [
+            'professor',
+            'Nie wychodzę, pani Karolino. Od wtorku siedzę u siebie, mimo że skończył mi się chleb. Szkoda schodów!',
+          ],
         ],
       },
       ['Boi się, że spadnie.', 'Nie chce pobrudzić schodów.', 'Schody są zamknięte.'],
       1,
       ['Чего ему жалко?', 'What would he hate to spoil?'],
       [
-        'Szkoda schodów – жалко лестницу. Он попросил по ней не ходить и сам держит слово.',
-        'Szkoda schodów: it’d be a shame to spoil the stairs. He asked people not to walk on them, and he keeps his word.',
+        'Szkoda schodów – жалко лестницу. Он попросил по ней не ходить и сам держит слово, даже без хлеба.',
+        'Szkoda schodów: it’d be a shame to spoil the stairs. He asked people not to walk on them, and he keeps his word, even without bread.',
       ]
     ),
     scene(
@@ -552,9 +560,9 @@ const radio = lesson(
         lines: [
           [
             'karolina',
-            'I ostatnia kartka, duża i czerwona: „Dyżur w tym tygodniu: Karo…” Ojej, kończy nam się czas!',
+            'I ostatnia kartka, duża i czerwona: „Przypominamy, że osoba, która ma dyżur, myje schody bez względu na pogodę i humor. Dyżur w tym tygodniu: Karo…” Ojej, kończy nam się czas!',
           ],
-          ['teodor', 'Karolino, przeczytaj do końca.'],
+          ['teodor', 'Karolino, przeczytaj do końca. Zostało już tylko jedno słowo.'],
           ['karolina', 'Halo? Nic nie słychać! Do usłyszenia!'],
         ],
       },
@@ -1581,7 +1589,6 @@ export const words: Words = {
   pójdziesz: ['пойдёшь', 'will you go'],
   prać: ['стирать', 'washing clothes'],
   pralce: ['стиральной машине', 'the washing machine'],
-  prania: ['белья', 'of laundry'],
   pranie: ['бельё', 'the laundry'],
   program: ['программу', 'the programme'],
   'przed północą': ['до полуночи', 'before midnight'],
@@ -1596,7 +1603,6 @@ export const words: Words = {
   'rzucałaś kostką': ['ты бросала кубик', 'you’ve rolled the dice'],
   sami: ['сами', 'ourselves'],
   schody: ['лестницу', 'the stairs'],
-  'są piękne': ['она прекрасна', 'they’re beautiful'],
   'siedem razy': ['семь раз', 'seven times'],
   'siedzi w domu': ['сидит дома', 'is staying at home'],
   siedzieć: ['сидеть', 'sit'],
@@ -1614,7 +1620,6 @@ export const words: Words = {
   świetny: ['отличная', 'brilliant'],
   'tablicę ogłoszeń': ['доску объявлений', 'the notice board'],
   tej: ['этой', 'this'],
-  'temat dnia': ['тема дня', 'the topic of the day'],
   'to ja': ['это я', 'is me'],
   'to jak pan wychodzi': ['как же вы выходите', 'then how do you get'],
   'to nie były śmieci': ['это был не мусор', 'wasn’t that rubbish'],
@@ -1626,7 +1631,6 @@ export const words: Words = {
   'umowa to umowa': ['уговор есть уговор', 'a deal’s a deal'],
   'umówiliśmy się': ['мы договорились', 'we agreed'],
   umyje: ['вымоет', 'will wash'],
-  umyłem: ['я вымыл', 'I’ve washed'],
   uśmiech: ['улыбку', 'a smile'],
   'w kuchni': ['на кухне', 'in the kitchen'],
   'w przychodni': ['в поликлинике', 'at the clinic'],

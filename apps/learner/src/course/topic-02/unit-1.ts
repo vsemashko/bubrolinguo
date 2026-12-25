@@ -2,6 +2,7 @@ import { bi } from '../../concert/schema.ts';
 import type { Words } from '../../concert/words.ts';
 import {
   card,
+  fact,
   gap,
   group,
   lesson,
@@ -389,26 +390,26 @@ const radio = lesson(
   ],
   [
     scene(
-      'O co dziś pyta Karolina?',
+      'Co Karolina myśli o wczorajszej powodzi?',
       {
         lines: [
           ['karolina', 'Dzień dobry, tu Karolina, na żywo ze schodów naszej kamienicy.'],
           [
             'karolina',
-            'Wczoraj mieliśmy tu małą powódź, więc dziś pytam sąsiadów: co robicie, zanim wyjdziecie z domu?',
+            'Wczoraj mieliśmy tu małą powódź. Gdyby ktoś w porę zakręcił zawór, w ogóle by jej nie było. Dlatego dziś pytam sąsiadów: co robicie, zanim wyjdziecie z domu?',
           ],
         ],
       },
       [
-        'Kto wczoraj zalał łazienkę.',
-        'Dokąd sąsiedzi wychodzą tak rano.',
-        'Co sąsiedzi robią przed wyjściem.',
+        'Że winna była zimowa pogoda.',
+        'Że schody są po niej czystsze.',
+        'Że nie musiało do niej dojść.',
       ],
       2,
-      ['Её вопрос идёт после слов pytam sąsiadów.', 'Her question comes after pytam sąsiadów.'],
+      ['Чего не хватило, чтобы всё обошлось?', 'What would have prevented the flood?'],
       [
-        'Zanim wyjdziecie z domu – прежде чем выйдете. С существительным то же самое: przed wyjściem. А чей был потоп, она в эфире тактично не говорит.',
-        'Zanim wyjdziecie z domu: before you leave the house. With a noun it’s przed wyjściem. Whose flood it was, she tactfully keeps to herself.',
+        'Gdyby ktoś w porę zakręcił zawór, w ogóle by jej nie było: если бы кто-то вовремя перекрыл вентиль, потопа бы не было. А чей был потоп, она в эфире тактично не говорит.',
+        'Gdyby ktoś w porę zakręcił zawór, w ogóle by jej nie było: no flood if somebody had turned the valve off in time. Whose flood it was, she tactfully keeps to herself.',
       ]
     ),
     scene(
@@ -420,7 +421,10 @@ const radio = lesson(
             'Zanim wyjdę, sprawdzam wodę, gaz i prąd. Potem zamykam drzwi i schodzę na dół.',
           ],
           ['karolina', 'I idziesz do pracy?'],
-          ['teodor', 'Jeszcze nie. Wracam na górę i sprawdzam, czy wszystko sprawdziłem.'],
+          [
+            'teodor',
+            'Jeszcze nie. Na parterze zawsze przychodzi mi do głowy, że mogłem o czymś zapomnieć. Dlatego wracam na górę i sprawdzam, czy wszystko sprawdziłem.',
+          ],
         ],
       },
       [
@@ -436,24 +440,30 @@ const radio = lesson(
       ]
     ),
     scene(
-      'Dlaczego profesor się spóźnia?',
+      'Dlaczego profesor nie wychodzi po pierwszej stronie?',
       {
         lines: [
           ['professor', 'Zanim wyjdę, czytam jedną stronę książki. Tylko jedną!'],
           ['karolina', 'To dlaczego pan się zawsze spóźnia, panie profesorze?'],
-          ['professor', 'Bo potem muszę wiedzieć, co jest na następnej.'],
+          [
+            'professor',
+            'Bo autorzy nie mają litości, pani Karolino. Najciekawsze zdanie zaczyna się zawsze na samym dole strony, a kończy dopiero na następnej. Gdybym wyszedł w połowie takiego zdania, przez cały dzień myślałbym tylko o nim i nie słyszałbym, co mówią do mnie ludzie. To byłoby bardzo niegrzeczne! Dlatego przewracam kartkę. A potem muszę wiedzieć, co jest na następnej.',
+          ],
         ],
       },
       [
-        'Nigdy nie kończy na jednej stronie.',
+        'Nie umie przerwać w połowie zdania.',
         'Czyta bardzo wolno i uważnie.',
-        'Nie może znaleźć swojej książki.',
+        'Nie ma ochoty rozmawiać z ludźmi.',
       ],
       0,
-      ['Что он делает, когда страница заканчивается?', 'What does he do when the page ends?'],
       [
-        'Co jest na następnej? – «что на следующей?». Страницы как семечки: на одной не остановиться.',
-        'Co jest na następnej? is “What’s on the next one?”. Pages are like crisps. Nobody stops at one.',
+        'О чём он думал бы весь день, если бы вышел сразу?',
+        'What would he think about all day if he left at once?',
+      ],
+      [
+        'Gdybym wyszedł w połowie zdania, myślałbym tylko o nim: он весь день гадал бы, чем оно кончится. Страницы как семечки: на одной не остановиться.',
+        'Gdybym wyszedł w połowie zdania, myślałbym tylko o nim: he’d wonder all day how it ends. Pages are like crisps. Nobody stops at one.',
       ]
     ),
     scene(
@@ -462,7 +472,7 @@ const radio = lesson(
         lines: [
           [
             'bociana',
-            'Kochana, ja zawsze wychodzę trzy razy! Zanim naprawdę wyjdę, dwa razy wracam, bo słyszę brawa!',
+            'Kochana, ja zawsze wychodzę trzy razy! Zanim naprawdę wyjdę, dwa razy wracam, bo słyszę brawa, a artystka, która nie wraca do publiczności, nie ma serca!',
           ],
           [
             'karolina',
@@ -478,29 +488,29 @@ const radio = lesson(
         'Brawa is applause, and trzaskać drzwiami is to slam the door. The neighbours are knocking on the wall, and not for an encore.',
       ]
     ),
-    scene(
-      'Dlaczego pan Rudek rzadko wychodzi?',
-      {
-        lines: [
-          ['karolina', 'O, pan Rudek! A co pan robi, zanim wyjdzie z domu?'],
-          ['rudek', 'Zadaję sobie pytanie: po co? I zostaję.'],
-          ['karolina', 'Ale dziś pan wychodzi. I to z fotelem!'],
-          ['rudek', 'Z mieszkania. Nie z domu.'],
-        ],
-      },
-      ['Boi się wody na schodach.', 'Ma za ciężki fotel.', 'Nie widzi powodu.'],
-      2,
-      ['Какой вопрос он себе задаёт?', 'What does he ask himself?'],
+    fact(
+      'Pan Rudek niesie fotel do sąsiada.',
       [
-        'Po co? – «зачем?». Ответа обычно не находится, и он остаётся. С таким креслом это нетрудно.',
-        'Po co? is “What for?”. He can’t usually think of an answer, so he stays in. With an armchair like that, who wouldn’t?',
+        ['karolina', 'O, pan Rudek! A co pan robi, zanim wyjdzie z domu?'],
+        ['rudek', 'Zadaję sobie pytanie: po co? Zwykle nie znajduję odpowiedzi, dlatego zostaję.'],
+        ['karolina', 'Ale dziś pan wychodzi. I to z fotelem!'],
+        ['rudek', 'Z mieszkania. Nie z domu.'],
+      ],
+      'unknown',
+      ['Что Рудек сказал, а о чём промолчал?', 'What does Rudek say, and what does he leave out?'],
+      [
+        'Z mieszkania, nie z domu: из квартиры он уходит, а из дома нет. Куда едет кресло, он не сказал.',
+        'Z mieszkania, nie z domu: he’s leaving the flat, but not the house. Where the armchair is going, he doesn’t say.',
       ]
     ),
     scene(
       'Dlaczego Szarlotka jest w kapciach?',
       {
         lines: [
-          ['szarlotka', 'A ja dziś wyszłam, zanim zadzwonił budzik!'],
+          [
+            'szarlotka',
+            'A ja dziś wyszłam, zanim zadzwonił budzik! Autobus, którym jeżdżę do pracy, odjeżdża dopiero o ósmej, ale na przystanku lubię być pierwsza!',
+          ],
           ['karolina', 'Szarlotko, ty masz na nogach kapcie.'],
           ['szarlotka', 'Bo wyszłam też, zanim znalazłam buty!'],
         ],
@@ -1316,7 +1326,6 @@ export const words: Words = {
   otworzyłam: ['я открыла', 'I’ve opened it'],
   otworzysz: ['откроешь', 'you open'],
   'pana rudka': ['пана Рудека', 'Mr Rudek’s'],
-  'pani skończy': ['вы закончите', 'you finish'],
   'pani usiądzie': ['вы сядете', 'you sit down'],
   papuga: ['попугай', 'the parrot'],
   parasolem: ['зонтом', 'an umbrella'],
@@ -1346,7 +1355,6 @@ export const words: Words = {
   rodzina: ['семья', 'family'],
   rozmiar: ['размер', 'the size'],
   rura: ['труба', 'a pipe'],
-  rzadko: ['редко', 'rarely'],
   'sąsiadka z góry': ['соседка сверху', 'the neighbour upstairs'],
   'schodzę na dół': ['спускаюсь вниз', 'I go downstairs'],
   segregator: ['папка-регистратор', 'ring binder'],

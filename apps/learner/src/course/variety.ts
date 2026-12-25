@@ -65,16 +65,22 @@ function shuffled(t: Task, random: () => number): Task {
   };
 }
 
+/** The story of a lesson has been heard to its end. It may be younger than the first round. */
+const isTold = (l: Lesson, p: Pick<Profile, 'seen' | 'completed'>) =>
+  p.completed.includes(l.id) && !!l.debut?.some((t) => p.seen?.[t.id]);
+
 /**
- * The lesson as it is played this time. Every place keeps what it trains and takes one of several
- * exercises, so the same lesson is never the same twice, and it follows the learner's level.
+ * The lesson as it is played this time. At first it tells its story. After that every place keeps
+ * what it trains and takes one of several exercises, so the same lesson is never the same twice, and
+ * it follows the learner's level.
  */
 export function compose(
   l: Lesson,
-  p: Pick<Profile, 'seen' | 'level'>,
+  p: Pick<Profile, 'seen' | 'level' | 'completed'>,
   random: () => number = Math.random
 ): Lesson {
-  const { variants, ...rest } = l;
+  const { variants, debut, ...rest } = l;
+  if (debut && !isTold(l, p)) return { ...rest, tasks: debut.map((t) => shuffled(t, random)) };
   if (!variants) return l;
   return {
     ...rest,
@@ -86,8 +92,8 @@ const text = (o: Option) => JSON.stringify(o);
 
 /** A paused lesson keeps its own exercises. Their texts may have been corrected meanwhile. */
 export function renew(saved: Lesson, l: Lesson): Lesson {
-  const { variants, ...rest } = l;
-  if (!variants) return l;
+  const { variants, debut, ...rest } = l;
+  if (!variants && !debut) return l;
   const now = new Map(tasksOf(l).map((t) => [t.id, t]));
   return {
     ...rest,

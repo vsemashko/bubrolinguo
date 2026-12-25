@@ -1,6 +1,7 @@
 import { bi } from '../../concert/schema.ts';
 import type { Words } from '../../concert/words.ts';
 import {
+  fact,
   gap,
   group,
   lesson,
@@ -436,11 +437,11 @@ const radio = lesson(
         lines: [
           [
             'karolina',
-            'Dzień dobry, tu Karolina. Gramy w „Co się zepsuło?”. Wy opisujecie problem, a ja zgaduję.',
+            'Dzień dobry, tu Karolina. Gramy w „Co się zepsuło?”. Wy opisujecie problem, ale nie zdradzacie, o jakiej rzeczy mowa, a ja zgaduję.',
           ],
           [
             'karolina',
-            'Pierwsza nagroda: Dzejson przyjdzie i to naprawi. Druga nagroda: Dzejson nie przyjdzie.',
+            'Pierwsza nagroda: Dzejson, o którym od wczoraj mówi cała kamienica, przyjdzie i to naprawi. Druga nagroda: Dzejson nie przyjdzie.',
           ],
         ],
       },
@@ -452,15 +453,18 @@ const radio = lesson(
       0,
       ['Что делают слушатели, а что Каролина?', 'Who does what: the listeners and Karolina?'],
       [
-        'Wy opisujecie, a ja zgaduję: слушатели описывают поломку, а угадывает Каролина.',
-        'Wy opisujecie, a ja zgaduję: the listeners describe the fault, and Karolina does the guessing.',
+        'Wy opisujecie, a ja zgaduję: слушатели описывают поломку, но саму вещь не называют, а угадывает Каролина.',
+        'Wy opisujecie, a ja zgaduję: the listeners describe the fault without naming the thing, and Karolina does the guessing.',
       ]
     ),
     scene(
       'Co się zepsuło Szarlotce?',
       {
         lines: [
-          ['szarlotka', 'Tu Szarlotka! W nocy przestał tykać, a rano w ogóle nie zadzwonił!'],
+          [
+            'szarlotka',
+            'Tu Szarlotka! W nocy przestał tykać, a rano w ogóle nie zadzwonił, mimo że bardzo na niego liczyłam!',
+          ],
           ['karolina', 'Ojej, czyli pierwszy raz w życiu się spóźniłaś?'],
           ['szarlotka', 'Tak! Byłam w pracy tylko pół godziny za wcześnie!'],
         ],
@@ -473,38 +477,39 @@ const radio = lesson(
         'Tykać is “to tick”. A phone and a doorbell ring too, but only an alarm clock ticks.',
       ]
     ),
-    scene(
-      'Co skrzypi u profesora?',
-      {
-        lines: [
-          ['professor', 'Dzień dobry, tu Żubrowski. Kiedy wstaję z fotela, coś zaczyna skrzypieć.'],
-          ['karolina', 'To proste: stary fotel!'],
-          ['professor', 'Też tak myślałem i kupiłem nowy. Niestety to moje kolano.'],
+    fact(
+      'Profesor niepotrzebnie kupił nowy fotel.',
+      [
+        ['professor', 'Dzień dobry, tu Żubrowski. Kiedy wstaję z fotela, coś zaczyna skrzypieć.'],
+        ['karolina', 'To proste: stary fotel!'],
+        [
+          'professor',
+          'Też tak myślałem, dlatego kupiłem nowy, mimo że stary był bardzo wygodny. Skrzypienie jednak nie ustało. Niestety to moje kolano.',
         ],
-      },
-      ['Jego kolano.', 'Stary fotel.', 'Nowy fotel.'],
-      0,
-      [
-        'Кресло уже новое, а звук остался.',
-        'The armchair is a new one now, but the noise is still there.',
       ],
+      true,
+      ['Кресло уже новое. А скрип?', 'The armchair is a new one now. What about the noise?'],
       [
-        'Skrzypieć – скрипеть. Кресло он заменил, а скрип остался: niestety to moje kolano. Колени в мебельном не продают.',
-        'Skrzypieć is “to creak”. He got a new armchair and kept the creak: niestety to moje kolano. Furniture shops don’t sell knees.',
-      ]
+        'Skrzypienie jednak nie ustało – скрип, однако, не прекратился. Скрипело колено, а колени в мебельном не продают.',
+        'Skrzypienie jednak nie ustało: but the creaking didn’t stop. It was his knee all along, and furniture shops don’t sell knees.',
+      ],
+      true
     ),
     scene(
       'Co się naprawdę zepsuło?',
       {
         lines: [
-          ['bociana', 'Kochani, tragedia! Moje lustro przestało mnie pokazywać!'],
+          [
+            'bociana',
+            'Kochani, tragedia! Moje lustro, które wisi w łazience od dwudziestu lat, przestało mnie pokazywać! Jeszcze wczoraj widziałam w nim największą artystkę tego miasta, a dziś nie zobaczyłam nic, tylko ciemność! Najpierw pomyślałam, że to wina lustra. Potem przyszło mi do głowy coś dużo gorszego: że to ja zniknęłam! Dlatego przez godzinę śpiewałam, żeby sprawdzić, czy jeszcze istnieję. Na szczęście sąsiedzi szybko to potwierdzili.',
+          ],
           ['karolina', 'A żarówka nad lustrem świeci?'],
           ['bociana', 'Też przestała. Ale kogo interesuje żarówka?'],
         ],
       },
       ['Lustro.', 'Żarówka.', 'Nic, wszystko działa.'],
       1,
-      ['Почему в зеркале ничего не видно?', 'Why can’t she see anything in the mirror?'],
+      ['Почему в зеркале одна темнота?', 'Why is there only darkness in the mirror?'],
       [
         'Też przestała – «тоже перестала»: лампочка больше не светит. А в темноте и новое зеркало ничего не покажет.',
         'Też przestała: it’s stopped too. The bulb is dead, and in the dark not even a new mirror would help.',
@@ -516,37 +521,43 @@ const radio = lesson(
         lines: [
           [
             'teodor',
-            'U mnie wszystko działa. Tylko szuflada zaczęła się krzywo zamykać. O dwa milimetry.',
+            'U mnie wszystko działa. Tylko szuflada, w której trzymam linijki, zaczęła się krzywo zamykać. O dwa milimetry.',
           ],
           ['karolina', 'Dwa milimetry? Przecież nikt tego nie widzi!'],
-          ['teodor', 'Ja widzę. Przestałem spać.'],
+          ['teodor', 'Ja widzę, nawet kiedy zamknę oczy. Dlatego przestałem spać.'],
         ],
       },
       ['Szuflada w nocy skrzypi.', 'Naprawia meble sąsiadów.', 'Ciągle myśli o szufladzie.'],
       2,
-      ['Кто видит эти два миллиметра?', 'Who can see those two millimetres?'],
+      ['Что он видит с закрытыми глазами?', 'What does he see with his eyes closed?'],
       [
         'Krzywo się zamykać – закрываться криво. Два миллиметра видит только Теодор, зато думает о них всю ночь.',
         'Krzywo się zamykać: not to close straight. Only Teodor can see the two millimetres, so only Teodor lies awake over them.',
       ]
     ),
     scene(
-      'Dlaczego pan Rudek wychodzi z domu?',
+      'Dlaczego pan Rudek nie cieszy się z nagrody?',
       {
         lines: [
           ['rudek', 'Rudek. Zepsuło mi się radio.'],
           ['karolina', 'Ojej! To jak pan nas słucha?'],
-          ['rudek', 'Nie słucham. Jest cudownie.'],
+          [
+            'rudek',
+            'Nie słucham. Mam w domu ciszę, o której marzyłem przez całą zimę. Jest cudownie.',
+          ],
           ['karolina', 'Gratuluję, wygrał pan pierwszą nagrodę! Dzejson już do pana idzie!'],
-          ['rudek', 'To ja wychodzę. Zanim przyjdzie, już mnie nie będzie.'],
+          [
+            'rudek',
+            'To ja wychodzę. Zanim przyjdzie, już mnie nie będzie. Gdyby pytał, proszę powiedzieć, że radio działa bez zarzutu.',
+          ],
         ],
       },
-      ['Idzie kupić nowe radio.', 'Woli zepsute radio.', 'Chce odebrać nagrodę.'],
+      ['Radio już ktoś naprawił.', 'Woli, żeby radio milczało.', 'Chciałby dostać nowe radio.'],
       1,
       ['Как ему живётся без радио?', 'How does he like life without the radio?'],
       [
-        'Jest cudownie: тишина ему по душе. Если Джейсон починит радио, она закончится, поэтому Рудек уходит.',
-        'Jest cudownie: he’s enjoying the quiet. Once Dzejson repairs the radio, it’s over, so Rudek leaves.',
+        'Cisza, o której marzyłem – тишина, о которой он мечтал. Если Джейсон починит радио, она закончится, поэтому Рудек уходит и просит соврать.',
+        'Cisza, o której marzyłem: the silence he was dreaming of. Once Dzejson repairs the radio, it’s over, so Rudek leaves, and asks Karolina to tell a fib.',
       ]
     ),
   ],
@@ -1535,13 +1546,11 @@ export const words: Words = {
   kaloryfer: ['батарея', 'the radiator'],
   kaloryfery: ['батареи', 'radiators'],
   kapie: ['капает', 'is dripping'],
-  'kapie z sufitu': ['капает с потолка', 'the ceiling has been dripping'],
   'kartę do bankomatu': ['банковскую карту', 'my bank card'],
   kichać: ['чихать', 'to sneeze'],
   klimatyzacja: ['кондиционер', 'the air conditioning'],
   'klucze były': ['ключи были', 'the keys were'],
   'kogo interesuje': ['кого интересует', 'who cares about'],
-  'kto zaczął mówić': ['кто начал говорить', 'who’s started talking'],
   'kto, jak nie ja': ['кто, если не я', 'who else, if not me'],
   'kupiłem nowy': ['купил новое', 'I bought a new one'],
   kurtka: ['куртка', 'the jacket'],
@@ -1568,7 +1577,6 @@ export const words: Words = {
   'nie teraz': ['не сейчас', 'not now'],
   'nie zdążymy na pociąg': ['мы не успеем на поезд', 'we’ll miss the train'],
   'o dwa milimetry': ['на два миллиметра', 'by two millimetres'],
-  'od poniedziałku': ['с понедельника', 'since Monday'],
   'od wszystkich sąsiadów': ['от всех соседей', 'from all the neighbours'],
   'od wtorku': ['со вторника', 'since Tuesday'],
   'on myśli': ['он думает', 'it thinks'],
@@ -1593,12 +1601,10 @@ export const words: Words = {
   'przestało mnie pokazywać': ['перестало меня показывать', 'has stopped showing me'],
   'przestało się zamykać': ['перестало закрываться', 'won’t close any more'],
   'przestały grzać': ['перестали греть', 'stopped heating'],
-  'rano powiedział': ['утром она сказала', 'this morning it said'],
   rury: ['трубы', 'pipes'],
   siedzisz: ['сидишь', 'are you sitting'],
   'się spóźniłaś': ['ты опоздала', 'you were late'],
   'się ściemniać': ['темнеть', 'getting dark'],
-  skrzypi: ['скрипит', 'is creaking'],
   skrzypieć: ['скрипеть', 'creaking'],
   słuchacze: ['слушатели', 'the listeners'],
   słyszycie: ['слышите', 'can you hear that'],
@@ -1626,7 +1632,6 @@ export const words: Words = {
   'to proste': ['это просто', 'it’s simple'],
   'to ty jesteś': ['так это ты', 'so you’re'],
   'to u państwa': ['это у вас', 'is it at your place that'],
-  'u profesora': ['у профессора', 'at the professor’s'],
   'ukłoniła się': ['поклонилась', 'took a bow'],
   'usterkę już zgłosiliśmy': ['о поломке мы уже сообщили', 'we’ve already reported the fault'],
   'w całym domu': ['во всём доме', 'all over the house'],
@@ -1645,7 +1650,6 @@ export const words: Words = {
   'wchodzimy przez okno': ['входим через окно', 'we get in through the window'],
   widzę: ['вижу', 'I can see'],
   wracajmy: ['давай вернёмся', 'let’s go back'],
-  'wychodzi z domu': ['уходит из дома', 'is going out'],
   'wygrał pan': ['вы выиграли', 'you’ve won'],
   'wyszła na ulicę': ['она вышла на улицу', 'she went outside'],
   'wyszłam od znajomych': ['я вышла от знакомых', 'I left my friends’ place'],
@@ -1654,7 +1658,6 @@ export const words: Words = {
   'za co': ['за что', 'what for'],
   'za dwa tygodnie': ['через две недели', 'in two weeks'],
   'za poduszką': ['за подушкой', 'behind your cushion'],
-  'za to zaczął mówić': ['зато начала говорить', 'but it has started talking'],
   'za wcześnie': ['слишком рано', 'too early'],
   'zaczęła klaskać': ['начала хлопать', 'started clapping'],
   'zaczęła się krzywo zamykać': ['начал криво закрываться', 'has started closing crookedly'],

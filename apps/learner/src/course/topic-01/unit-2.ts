@@ -1,5 +1,6 @@
 import { bi } from '../../concert/schema.ts';
 import {
+  fact,
   gap,
   group,
   lesson,
@@ -44,7 +45,7 @@ const already = lesson(
       ]
     ),
     gap(
-      'Jest ósma, więc sklep jest ___ zamknięty. Otwierają o dziewiątej.',
+      'Jest ósma rano, więc sklep jest ___ zamknięty. Otwierają o dziewiątej.',
       ['już', 'dopiero', 'jeszcze'],
       2,
       ['Магазин откроется позже.', 'The shop opens later.'],
@@ -311,52 +312,72 @@ const radio = lesson(
       {
         lines: [
           ['karolina', 'Dzień dobry, tu Karolina. Jest szósta rano. Stoję przed nową cukiernią.'],
-          ['karolina', 'Cukiernia jest jeszcze zamknięta, a w kolejce czeka już dwadzieścia osób!'],
+          [
+            'karolina',
+            'To ta, o której mówi całe miasto. Otwierają dopiero o siódmej, więc drzwi są jeszcze zamknięte. Mimo to w kolejce czeka już ponad dwadzieścia osób!',
+          ],
         ],
       },
-      ['Jest już otwarta.', 'Jeszcze jej nie otworzyli.', 'Nikt do niej nie przyszedł.'],
-      1,
-      ['Jeszcze zamknięta: что это значит?', 'What does jeszcze zamknięta tell you?'],
       [
-        'Jeszcze zamknięta – ещё закрыта, а люди уже ждут.',
-        'Jeszcze zamknięta: it’s still closed, but people are already waiting.',
+        'Dziś otwiera się później niż zwykle.',
+        'Klienci przyszli na długo przed otwarciem.',
+        'Mało kto o niej słyszał.',
+      ],
+      1,
+      ['Mimo to – «несмотря на это». На что?', 'Mimo to: in spite of that. In spite of what?'],
+      [
+        'Откроется она только в семь, dopiero o siódmej, а в шесть там уже больше двадцати человек.',
+        'It doesn’t open until seven, dopiero o siódmej, yet at six there are already more than twenty people.',
       ]
     ),
     scene(
-      'Dlaczego profesor nie jest już pierwszy?',
+      'Jak profesor ocenia swoją uprzejmość?',
       {
         lines: [
           ['karolina', 'Panie profesorze, od której pan tu stoi?'],
-          ['professor', 'Od czwartej. O czwartej byłem pierwszy. Teraz jestem dopiero ósmy.'],
-          ['karolina', 'Jak to możliwe?'],
-          ['professor', 'Najpierw przepuściłem panie. Potem ich mężów. A potem psa.'],
+          [
+            'professor',
+            'Od czwartej. O czwartej byłem pierwszy, a teraz jestem dopiero ósmy. Najpierw przepuściłem panie. Nie mogłem inaczej, ponieważ tak mnie wychowano. Potem przyszli ich mężowie, a małżeństw przecież nie wypada rozdzielać.',
+          ],
+          [
+            'professor',
+            'Na końcu pojawił się pies, który patrzył na mnie tak smutno, że nie potrafiłem mu odmówić. Gdybym był mniej uprzejmy, stałbym teraz przy samych drzwiach. Nie poznałbym jednak tylu miłych osób. I psa.',
+          ],
         ],
       },
-      ['Przyszedł za późno.', 'Poszedł na chwilę do domu.', 'Przepuścił innych.'],
-      2,
-      ['Почему изменилось его место в очереди?', 'Why did his position in the queue change?'],
       [
-        'Dopiero ósmy – всего лишь восьмой. Он слишком вежливый и всех пропускает.',
-        'Dopiero ósmy: only eighth. He is too polite and lets everyone go first.',
+        'Żałuje, że przepuścił panie i psa.',
+        'Uważa, że teraz inni powinni go przepuścić.',
+        'Stracił przez nią miejsce, ale coś zyskał.',
+      ],
+      2,
+      [
+        'Послушай, что он говорит после слова jednak.',
+        'Listen for what he says around the word jednak.',
+      ],
+      [
+        'Был бы не так вежлив, стоял бы у самых дверей, jednak («однако») не встретил бы столько милых людей. Он не жалеет.',
+        'With worse manners he’d be right at the door. Jednak, however, he wouldn’t have met so many nice people. No regrets.',
       ]
     ),
-    scene(
-      'Co wiemy o diecie Dzejsona?',
-      {
-        lines: [
-          ['karolina', 'Dzejson? Ty w kolejce po pączki? A dieta?'],
-          ['dzejson', 'Dieta zaczyna się dopiero w poniedziałek.'],
-          ['karolina', 'W zeszłym tygodniu mówiłeś to samo.'],
-          ['dzejson', 'Bo w zeszłym tygodniu też był poniedziałek.'],
+    fact(
+      'Dzejson jest na diecie od zeszłego tygodnia.',
+      [
+        ['karolina', 'Dzejson? Ty w kolejce po pączki? A dieta?'],
+        ['dzejson', 'Dieta zaczyna się dopiero w poniedziałek.'],
+        ['karolina', 'W zeszłym tygodniu mówiłeś to samo.'],
+        [
+          'dzejson',
+          'Bo do każdej diety trzeba się najpierw dobrze przygotować. A poza tym w zeszłym tygodniu też był poniedziałek.',
         ],
-      },
-      ['Jeszcze się nie zaczęła.', 'Już się skończyła.', 'Trwa od tygodnia.'],
-      0,
+      ],
+      false,
       ['Когда она начнётся?', 'When does it start?'],
       [
-        'Dopiero w poniedziałek – не раньше понедельника. И так каждую неделю.',
-        'Dopiero w poniedziałek: not before Monday. And so it goes every week.',
-      ]
+        'Dopiero w poniedziałek – не раньше понедельника. На прошлой неделе он только обещал.',
+        'Dopiero w poniedziałek: not before Monday. Last week he only made the same promise.',
+      ],
+      true
     ),
     scene(
       'Jak Szarlotka kupiła pączki przed innymi?',
@@ -364,58 +385,71 @@ const radio = lesson(
         lines: [
           ['szarlotka', 'Karolino! Ja już kupiłam! Wszystkie!'],
           ['karolina', 'Wszystkie pączki? Przecież jeszcze nie otworzyli!'],
-          ['szarlotka', 'Z tyłu są drugie drzwi. I nie ma tam żadnej kolejki!'],
+          [
+            'szarlotka',
+            'Z tyłu są drugie drzwi, przez które wnoszą mąkę. Zapytałam, czy mogę wejść, i nikt mi nie zabronił. I nie ma tam żadnej kolejki!',
+          ],
         ],
       },
-      ['Przyszła o czwartej rano.', 'Zamówiła je przez internet.', 'Weszła drugimi drzwiami.'],
+      ['Przyszła wcześniej niż profesor.', 'Zamówiła je dzień wcześniej.', 'Weszła od zaplecza.'],
       2,
-      ['Что она нашла сзади?', 'What did she find at the back?'],
+      ['Для чего нужна вторая дверь?', 'What is the second door for?'],
       [
-        'Z tyłu – сзади. Там вторая дверь, и очереди нет.',
-        'Z tyłu: at the back. There’s a second door there and no queue.',
+        'Z tyłu – сзади, od zaplecza – со служебного входа. Туда носят муку, и очереди там нет.',
+        'Z tyłu is at the back, and od zaplecza is through the staff entrance. That’s where the flour goes in, with no queue.',
       ]
     ),
     scene(
-      'Jaki problem ma pan Rudek?',
+      'Dlaczego pan Rudek nie może wyjść z domu?',
       {
         lines: [
           ['karolina', 'Panie Rudku, pan też czeka na pączki?'],
           ['rudek', 'Nie. Ja tu mieszkam. Od godziny nie mogę wyjść z domu.'],
           ['karolina', 'Dlaczego?'],
-          ['rudek', 'Kiedy otwieram drzwi, wszyscy myślą, że już otwarte.'],
+          [
+            'rudek',
+            'Kiedy otwieram drzwi, wszyscy myślą, że już otwarte. Jedna pani weszła mi do kuchni i poprosiła o sześć z różą.',
+          ],
         ],
       },
-      ['Ludzie stoją pod jego drzwiami.', 'Nie ma pieniędzy na pączki.', 'Zgubił klucze do domu.'],
+      [
+        'Ludzie mylą jego drzwi z cukiernią.',
+        'W jego kuchni pieką pączki.',
+        'Zgubił gdzieś klucze do domu.',
+      ],
       0,
       [
         'Что думает очередь, когда он открывает дверь?',
         'What does the queue think when he opens his door?',
       ],
       [
-        'Люди стоят у его двери и каждый раз думают, что кондитерская уже открылась.',
-        'People are queuing at his door, and every time he opens it, they think the cake shop has opened.',
+        'Он открывает свою дверь, а очередь думает, что открылась кондитерская. Mylić coś z czymś – путать что-то с чем-то.',
+        'He opens his own door, and the queue thinks it’s the cake shop. Mylić coś z czymś is to mistake one thing for another.',
       ]
     ),
     scene(
-      'Co jest napisane na kartce?',
+      'Co ta kartka oznacza dla kolejki?',
       {
         lines: [
           ['karolina', 'Uwaga, jest siódma! Drzwi się otwierają!'],
-          ['professor', 'Chwileczkę, jest jakaś kartka.'],
-          ['karolina', '„Pączki już się skończyły. Następne dopiero jutro”.'],
+          ['professor', 'Chwileczkę, to tylko ktoś wiesza kartkę.'],
+          [
+            'karolina',
+            '„Szanowni Klienci! Z przykrością informujemy, że wszystkie pączki zostały już sprzedane. Następne będą dopiero jutro. Dziękujemy za wyrozumiałość”.',
+          ],
           ['professor', 'Nic nie szkodzi. Jutro przyjdę już o trzeciej!'],
         ],
       },
       [
         'Cukiernia jest zamknięta na zawsze.',
-        'Dziś pączków już nie będzie.',
+        'Czekanie poszło dziś na marne.',
         'Pączki będą za godzinę.',
       ],
       1,
-      ['Когда будут следующие?', 'When will there be more?'],
+      ['Zostały sprzedane: что с ними случилось?', 'Zostały sprzedane: what has happened to them?'],
       [
-        'Już się skończyły – уже закончились, а новые будут только завтра.',
-        'Już się skończyły: they have run out, and there won’t be more until tomorrow.',
+        'Zostały już sprzedane – уже проданы, и мы знаем кому. Pójść na marne – пропасть зря.',
+        'Zostały już sprzedane: they’ve been sold, and we know who to. Pójść na marne is to go to waste.',
       ]
     ),
   ],

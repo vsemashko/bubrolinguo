@@ -1,5 +1,6 @@
 import { bi } from '../../concert/schema.ts';
 import {
+  fact,
   gap,
   group,
   lesson,
@@ -328,44 +329,46 @@ const radio = lesson(
         lines: [
           [
             'karolina',
-            'Dzień dobry, tu Karolina. Dziś czytam najgorsze wymówki naszych słuchaczy.',
+            'Dzień dobry, tu Karolina. Dziś czytam najgorsze wymówki naszych słuchaczy. Przyszło ich ponad dwieście, z czego co trzecia dotyczy kota.',
           ],
           [
             'karolina',
-            'Na przykład: chętnie bym przyszedł na kolację, ale mój kot ma wtedy urodziny.',
+            'Na przykład: chętnie bym przyszedł na kolację, ale mój kot ma wtedy urodziny i byłoby mu przykro.',
           ],
         ],
       },
       [
         'Zaproszenie na przyjęcie.',
-        'Powód, który ktoś podaje, żeby czegoś nie robić.',
-        'Życzenia na urodziny.',
+        'Powód wymyślony po to, żeby odmówić.',
+        'Życzenia, które składa się na urodziny.',
       ],
       1,
       ['Суди по примеру с котом.', 'Judge by the example with the cat.'],
       [
-        'Wymówka – отговорка, предлог, чтобы чего-то не делать.',
-        'A wymówka is an excuse people give to get out of something.',
+        'Wymówka – отговорка, предлог, чтобы чего-то не делать. Co trzecia – каждая третья.',
+        'A wymówka is an excuse people give to get out of something. Co trzecia is every third one.',
       ]
     ),
-    scene(
-      'Co jest dziwne w tej wymówce?',
-      {
-        lines: [
-          [
-            'karolina',
-            'Następna. Niestety nie dam rady przyjść na ślub. Mam już plany na ten rok.',
-          ],
-          ['karolina', 'Dobrze, że nie na całe życie.'],
-        ],
-      },
-      ['Ślub jest w nocy.', 'Autor nie zna pary młodej.', 'Ślub trwa jeden dzień, a nie rok.'],
-      2,
-      ['Сравни два срока: свадьбы и планов.', 'Compare how long the wedding and the plans last.'],
+    fact(
+      'Wujek obiecuje przyjść, jeśli ślub będzie za rok.',
       [
-        'Свадьба в один конкретный день, а человек ссылается на планы на весь год.',
-        'The wedding is on one particular day, but the excuse covers the whole year.',
-      ]
+        [
+          'karolina',
+          'Następną napisano bardzo oficjalnie. „Szanowni Państwo, w związku z zaproszeniem uprzejmie informuję, co następuje. Niestety nie dam rady przyjść na ślub. Mam już plany na ten rok”.',
+        ],
+        [
+          'karolina',
+          '„Gdyby uroczystość została przełożona o rok, chętnie bym się zjawił, jednak niczego nie obiecuję. Prezent, który dla Państwa kupiłem, zostaje na razie u mnie. Z poważaniem, wujek Staszek”.',
+        ],
+        ['karolina', 'Dobrze, że to plany na rok, a nie na całe życie.'],
+      ],
+      false,
+      ['Что он пишет сразу после слова jednak?', 'What does he write right after jednak?'],
+      [
+        'Chętnie bym się zjawił, jednak niczego nie obiecuję: рад бы, но ничего не обещает. Зато подарок уже куплен.',
+        'Chętnie bym się zjawił, jednak niczego nie obiecuję: he’d love to, but he promises nothing. At least the present is bought.',
+      ],
+      true
     ),
     scene(
       'Dlaczego Dzejson jest spokojny?',
@@ -376,15 +379,25 @@ const radio = lesson(
             'Tu Dzejson. Mój klient powiedział: chętnie bym się ostrzygł, ale włosy jeszcze mi się przydadzą.',
           ],
           ['karolina', 'I co mu odpowiedziałeś?'],
-          ['dzejson', 'Że może innym razem. Zostawił u mnie czapkę. Wróci.'],
+          [
+            'dzejson',
+            'Że może innym razem. Nie nalegałem, bo uciekał tak szybko, że zostawił u mnie czapkę, a od jutra zapowiadają mróz. Wróci.',
+          ],
         ],
       },
-      ['Klient wróci po czapkę.', 'Klient już zapłacił.', 'Klient obiecał zadzwonić.'],
-      0,
-      ['Что клиент забыл в салоне?', 'What did the client leave behind?'],
       [
-        'Zostawił czapkę – оставил шапку. За ней он точно вернётся.',
-        'Zostawił czapkę: he left his hat. He’ll be back for it.',
+        'Klientowi będzie zimno w głowę.',
+        'Klient już zapłacił za wizytę.',
+        'Klient obiecał jutro zadzwonić.',
+      ],
+      0,
+      [
+        'Что клиент забыл и какой прогноз на завтра?',
+        'What did the client leave behind, and what’s the forecast?',
+      ],
+      [
+        'Zostawił czapkę, a zapowiadają mróz: шапка осталась в салоне, а обещают мороз. Вернётся как миленький.',
+        'Zostawił czapkę, a zapowiadają mróz: his hat is in the salon and frost is forecast. He’ll be back.',
       ]
     ),
     scene(
@@ -393,10 +406,13 @@ const radio = lesson(
         lines: [
           ['szarlotka', 'Halo! Ja nigdy nie odmawiam! W sobotę byłam na trzech urodzinach naraz!'],
           ['karolina', 'Naraz? Jak ci się to udało?'],
-          ['szarlotka', 'Biegałam! Ominęły mnie tylko torty.'],
+          [
+            'szarlotka',
+            'Biegałam! Na pierwszych złożyłam życzenia, na drugich zaśpiewałam, a na trzecich pomogłam w sprzątaniu. Niestety, mimo że byłam wszędzie, ominęły mnie wszystkie torty!',
+          ],
         ],
       },
-      ['Na bieganie.', 'Na jedzenie tortu.', 'Na spotkanie z gośćmi.'],
+      ['Na składanie życzeń.', 'Na próbowanie tortu.', 'Na sprzątanie po gościach.'],
       1,
       ['Что значит ominęły mnie?', 'What does ominęły mnie mean?'],
       [
@@ -408,7 +424,10 @@ const radio = lesson(
       'Jaki jest skutek metody pana Rudka?',
       {
         lines: [
-          ['rudek', 'Rudek. Moja metoda jest prosta. Mówię „nie”.'],
+          [
+            'rudek',
+            'Rudek. Nie rozumiem, po co wymyślać kotu urodziny. Moja metoda jest prosta. Mówię „nie”.',
+          ],
           ['karolina', 'I nikt się nie obraża?'],
           ['rudek', 'Nikt już nie pyta.'],
         ],
@@ -426,31 +445,34 @@ const radio = lesson(
       ]
     ),
     scene(
-      'Co się właśnie stało?',
+      'Dlaczego Karolina ma teraz kłopot?',
       {
         lines: [
           [
             'karolina',
-            'Pozdrawiam moją mamę, która nas teraz słucha. Mamo, chętnie bym przyjechała w niedzielę na obiad, ale mam audycję.',
+            'Pozdrawiam moją mamę, która nas teraz słucha. Mamo, chętnie bym przyjechała w niedzielę na obiad, ale niestety mam audycję.',
           ],
           ['szarlotka', 'Karolino, przecież w niedzielę nie ma audycji!'],
-          ['karolina', 'Szarlotko… Jesteśmy na żywo.'],
+          ['karolina', 'Szarlotko… Jesteśmy na żywo. Powinnaś była mi to powiedzieć po audycji.'],
         ],
       },
       [
-        'Mama przyszła do studia.',
-        'Mama usłyszała, że to była wymówka.',
-        'Audycję przełożyli na niedzielę.',
+        'W niedzielę musi pracować.',
+        'Jej wymówka właśnie się wydała.',
+        'Audycję trzeba przełożyć.',
       ],
       1,
       ['Кто слушает прямой эфир?', 'Who is listening live?'],
       [
-        'Na żywo – в прямом эфире. Мама всё слышала, и отговорка Каролины не удалась.',
-        'Na żywo is “live”. Her mum heard everything, and the excuse has failed.',
+        'Na żywo – в прямом эфире, и мама всё слышала. Wydać się – раскрыться, стать известным.',
+        'Na żywo is “live”, so her mum heard everything. Wydać się here means to come out.',
       ]
     ),
   ],
-  { once: true }
+  {
+    once: true,
+    glossary: { 'szanowni państwo': bi('уважаемые дамы и господа', 'Dear Sir or Madam') },
+  }
 );
 
 const review = lesson(

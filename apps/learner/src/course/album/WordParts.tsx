@@ -5,7 +5,7 @@ import { local, type Actor, type Lang } from '../../concert/schema';
 import { s } from '../../concert/design';
 import { Key, Pill, type Glyph } from '../../ui/Key';
 import { web } from '../../ui/motion';
-import { c } from '../../ui/paint';
+import { c, display } from '../../ui/paint';
 import { Span, Text } from '../../ui/Text';
 import { LEVELS, strengths, type AlbumWord, type Stage } from './collection';
 import type { Forms } from '../dictionary';
@@ -161,7 +161,7 @@ const ui = StyleSheet.create({
     flex: 1,
     fontSize: 34,
     lineHeight: 41,
-    fontWeight: '800',
+    ...display,
     ...web({ minWidth: 'min-content', textWrap: 'balance' }),
   },
   long: { fontSize: 27, lineHeight: 33 },

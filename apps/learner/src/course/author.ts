@@ -10,6 +10,7 @@ import {
   type Task,
 } from '../concert/schema.ts';
 import type { Unit } from './course.ts';
+import { FACT, UNKNOWN } from './story-check.ts';
 
 /** Russian and English. */
 export type Pair = readonly [string, string];
@@ -21,7 +22,10 @@ type Scene = { context: string } | { lines: Line[] } | { listen: string; actor: 
 const both = ([ru, en]: Pair) => bi(ru, en);
 
 export const group = (id: string, drafts: Draft[]) =>
-  drafts.map((d, i) => ({ ...d, id: id + '.' + String(i + 1).padStart(2, '0') }) as Task);
+  drafts.map((d, i) => {
+    const place = String(i + 1).padStart(2, '0');
+    return { ...d, id: id + (id.endsWith('.s') ? '' : '.') + place } as Task;
+  });
 
 export function lesson(
   id: string,
@@ -69,7 +73,14 @@ export const meaning = (
   why: both(why),
 });
 
-/** Build the translation. The first tile keeps its capital letter, so it shows where to start. */
+/** Names keep their capital letter. On another tile it would show where to start. */
+const named = /^(?:Karolin|Teodor|Rud[ek]|Szarlot|Bocian|Dzejson|Bart[ek]|Mar[ek]k)/;
+const small = (sentence: string) =>
+  sentence.replace(/(^|[.!?…]\s+)(\p{Lu}\p{L}*)/gu, (whole, space, word) =>
+    named.test(word) ? whole : space + word.toLocaleLowerCase('pl')
+  );
+
+/** Build the translation. */
 export function tiles(
   source: Pair,
   answers: string | string[],
@@ -83,7 +94,7 @@ export function tiles(
     kind: 'order',
     prompt: bi('Собери перевод из слов.', 'Build the translation.'),
     context: both(source),
-    words: bank(all[0], all[0], spare.split(' ')),
+    words: bank(all[0], small(all[0]), spare.split(' ')),
     answers: all,
     hint: both(hint),
     why: both(why),
@@ -114,7 +125,7 @@ export function sort(answers: string | string[], hint: Pair, why: Pair): Draft {
     part: 'form',
     kind: 'order',
     prompt: bi('Расставь слова по порядку.', 'Put the words in order.'),
-    words: bank(all[0], all[0], []),
+    words: bank(all[0], small(all[0]), []),
     answers: all,
     hint: both(hint),
     why: both(why),
@@ -180,19 +191,20 @@ export const missing = (
   fill,
 });
 
-/** In a story: is it so? */
+/** Is it so? With „unknown” among the answers the learner also has to notice what nobody says. */
 export const fact = (
   statement: string,
   lines: Line[],
-  isTrue: boolean,
+  answer: boolean | 'unknown',
   hint: Pair,
-  why: Pair
+  why: Pair,
+  third = answer === 'unknown'
 ): Draft =>
   scene(
     'Prawda czy fałsz? ' + statement,
     { lines },
-    ['Prawda', 'Fałsz'],
-    isTrue ? 0 : 1,
+    third ? [...FACT, UNKNOWN] : FACT,
+    answer === 'unknown' ? 2 : answer ? 0 : 1,
     hint,
     why
   );
@@ -213,6 +225,32 @@ export const translate = (source: Pair, answers: string[], hint: Pair, why: Pair
   prompt: bi('Как это по-польски?', 'How do you say it in Polish?'),
   context: both(source),
   answers,
+  hint: both(hint),
+  why: both(why),
+});
+
+/** A line of the learner in a talk: what to say is given in the learner's language. */
+export const reply = (
+  prompt: Pair,
+  lines: Line[],
+  answers: string[],
+  hint: Pair,
+  why: Pair
+): Draft => ({
+  part: 'own',
+  kind: 'type',
+  prompt: both(prompt),
+  lines,
+  answers,
+  hint: both(hint),
+  why: both(why),
+});
+
+/** Words and their translations. */
+export const match = (pairs: [string, ...Pair][], hint: Pair, why: Pair): Draft => ({
+  kind: 'pairs',
+  prompt: bi('Составь пары.', 'Match the pairs.'),
+  pairs: pairs.map(([pl, ru, en]) => [pl, bi(ru, en)]),
   hint: both(hint),
   why: both(why),
 });
@@ -311,6 +349,7 @@ export function unit(u: Unit): Unit {
     lessons: u.lessons.map((l) => ({
       ...l,
       tasks: l.tasks.map(mark),
+      ...(l.debut && { debut: l.debut.map(mark) }),
       ...(l.variants && { variants: l.variants.map((row) => row.map(mark)) }),
     })),
     reserve: u.reserve.map(mark),
@@ -318,12 +357,25 @@ export function unit(u: Unit): Unit {
   };
 }
 
-/** Give every place of a lesson more exercises to pick from: an easier, a similar and a harder one. */
+/** The first performance of a lesson: ten exercises that tell one small story. */
+export type Debut = {
+  title: Pair;
+  goal: Pair;
+  tasks: Draft[];
+  /** Words that mean something else in this story. */
+  glossary?: Lesson['glossary'];
+};
+
+/**
+ * Give a lesson its first performance, and every place of its later rounds more exercises to pick
+ * from: an easier, a similar and a harder one.
+ */
 export const vary = (
   u: Unit,
   stock: Record<string, Draft[][]>,
   /** Words that have another meaning in one of the lessons. */
-  glossaries: Record<string, Lesson['glossary']> = {}
+  glossaries: Record<string, Lesson['glossary']> = {},
+  debuts: Record<string, Debut> = {}
 ): Unit =>
   unit({
     ...u,
@@ -332,7 +384,16 @@ export const vary = (
       const variants = stock[l.id]?.map((row, i) =>
         row.map((d, n) => ({ ...d, id: id(i, n) }) as Task)
       );
-      const glossary = glossaries[l.id] && { ...l.glossary, ...glossaries[l.id] };
-      return { ...l, ...(glossary && { glossary }), ...(variants && { variants }) };
+      const { title, goal, tasks, glossary: own } = debuts[l.id] ?? {};
+      const more = glossaries[l.id] ?? own;
+      const glossary = more && { ...l.glossary, ...glossaries[l.id], ...own };
+      return {
+        ...l,
+        ...(title && { title: both(title) }),
+        ...(goal && { goal: both(goal) }),
+        ...(tasks && { debut: group(l.id + '.s', tasks) }),
+        ...(glossary && { glossary }),
+        ...(variants && { variants }),
+      };
     }),
   });

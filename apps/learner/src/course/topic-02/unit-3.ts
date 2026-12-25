@@ -1,6 +1,7 @@
 import { bi } from '../../concert/schema.ts';
 import type { Words } from '../../concert/words.ts';
 import {
+  fact,
   gap,
   group,
   lesson,
@@ -434,7 +435,7 @@ const radio = lesson(
           ],
           [
             'karolina',
-            'Wstydzicie się zapukać do drzwi? Napiszcie do nas, a ja przeczytam wasze prośby. Oczywiście anonimowo!',
+            'Wstydzicie się zapukać do drzwi, mimo że za ścianą ktoś od rana wierci? Napiszcie do nas, a ja przeczytam wasze prośby. Oczywiście anonimowo!',
           ],
         ],
       },
@@ -452,10 +453,13 @@ const radio = lesson(
         lines: [
           [
             'karolina',
-            'List pierwszy. „Szanowny Sąsiedzie z parteru! Czy mógłby Pan odkładać ciężary trochę ciszej? U mnie spadają książki. Z wyrazami szacunku, profesor Żubrowski”.',
+            'List pierwszy. „Szanowny Sąsiedzie z parteru! Piszę w związku z hałasem, który od kilku tygodni dochodzi z Pana siłowni. Czy mógłby Pan odkładać ciężary trochę ciszej? Za każdym razem, kiedy coś spada u Pana, u mnie spadają książki, mimo że dzielą nas trzy piętra. Dotychczas na podłodze wylądowała już co dziesiąta. Z góry dziękuję za zrozumienie. Z wyrazami szacunku, profesor Żubrowski”.',
           ],
           ['karolina', 'Panie profesorze, to miało być anonimowo!'],
-          ['professor', 'Ale list bez podpisu jest bardzo nieuprzejmy!'],
+          [
+            'professor',
+            'Ale list bez podpisu jest bardzo nieuprzejmy! Gdybym nie podał nazwiska, sąsiad nie wiedziałby, komu ma odpowiedzieć.',
+          ],
         ],
       },
       ['Chce wystąpić w radiu.', 'Sąsiad go o to poprosił.', 'Uważa, że tak jest grzeczniej.'],
@@ -465,8 +469,8 @@ const radio = lesson(
         'What does the professor think of an unsigned letter?',
       ],
       [
-        'Nieuprzejmy – невежливый. Просьба получилась образцовая, только совсем не анонимная.',
-        'Nieuprzejmy means impolite. It’s a model request, but so much for staying anonymous.',
+        'Nieuprzejmy – невежливый. А z góry dziękuję, «заранее благодарю», профессор пишет вдвойне верно: z góry – ещё и сверху.',
+        'Nieuprzejmy means impolite. And z góry dziękuję, “thank you in advance”, fits him twice: z góry is also “from upstairs”.',
       ]
     ),
     scene(
@@ -475,7 +479,7 @@ const radio = lesson(
         lines: [
           [
             'dzejson',
-            'Halo, tu Dzejson! Przepraszam, panie profesorze! Nie wiedziałem, że mnie tam słychać!',
+            'Halo, tu Dzejson! Przepraszam, panie profesorze! Gdybym wiedział, że słychać mnie aż pod dachem, ćwiczyłbym na dywanie!',
           ],
           ['karolina', 'Dzejson, mógłbyś mówić trochę ciszej? Słychać cię nawet bez telefonu.'],
           ['dzejson', 'Ale ja szepczę!'],
@@ -495,10 +499,13 @@ const radio = lesson(
         lines: [
           [
             'karolina',
-            'Następna prośba. „Czy sąsiadka z trzeciego piętra mogłaby śpiewać głośniej i częściej?” Podpis: „Na pewno nie Bociana”.',
+            'Następna prośba. „Czy sąsiadka z trzeciego piętra, której głosu zazdrości nam całe miasto, mogłaby śpiewać głośniej i częściej?” Podpis: „Na pewno nie Bociana”.',
           ],
-          ['bociana', 'Jaki piękny list! Ciekawe, kto go napisał!'],
-          ['karolina', 'Nie wiem, Bociano. Ale w kopercie było białe pióro.'],
+          [
+            'bociana',
+            'Jaki piękny list! Ciekawe, kto go napisał! To musi być prawdziwy znawca opery!',
+          ],
+          ['karolina', 'Nie wiem, Bociano. W kopercie znaleziono jednak białe pióro.'],
         ],
       },
       ['Dzejson.', 'Ktoś, kto nie lubi opery.', 'Bociana.'],
@@ -509,24 +516,21 @@ const radio = lesson(
         'Głośniej i częściej, louder and more often: only the singer herself would ask for that. And “definitely not Bociana” gives her away.',
       ]
     ),
-    scene(
-      'Czego Szarlotka chce się dowiedzieć?',
-      {
-        lines: [
-          [
-            'karolina',
-            'A teraz krótki list. „Czy sąsiedzi mogliby rozmawiać o moim prezencie trochę głośniej? Przez ścianę słychać tylko połowę”.',
-          ],
-          ['karolina', 'Szarlotko, przecież ty masz urodziny dopiero latem!'],
-          ['szarlotka', 'Wiem! Zostało tylko pół roku!'],
-        ],
-      },
-      ['Co dostanie na urodziny.', 'Kiedy sąsiad ma urodziny.', 'Dlaczego sąsiedzi się kłócą.'],
-      0,
-      ['О чём говорят соседи за стеной?', 'What are they discussing behind the wall?'],
+    fact(
+      'Sąsiedzi kupili już prezent dla Szarlotki.',
       [
-        'Słychać tylko połowę – слышно только половину. До дня рождения полгода, но Шарлотка, как всегда, спешит.',
-        'Słychać tylko połowę: she can hear only half of it. Her birthday is six months away, but Szarlotka is early as ever.',
+        [
+          'karolina',
+          'A teraz krótki list. „Czy sąsiedzi mogliby rozmawiać o moim prezencie trochę głośniej? Przez ścianę słychać tylko połowę, a najciekawsza jest na pewno ta druga”.',
+        ],
+        ['karolina', 'Szarlotko, przecież ty masz urodziny dopiero latem!'],
+        ['szarlotka', 'Wiem! Zostało tylko pół roku!'],
+      ],
+      'unknown',
+      ['Сколько Шарлотке слышно через стену?', 'How much can Szarlotka hear through the wall?'],
+      [
+        'Соседи говорят о подарке, а куплен ли он, мы не знаем. Не знает и Шарлотка: słychać tylko połowę.',
+        'The neighbours are talking about a present, but nobody says that it’s been bought. Szarlotka doesn’t know either: słychać tylko połowę.',
       ]
     ),
     scene(
@@ -536,7 +540,10 @@ const radio = lesson(
           ['karolina', 'Ostatnia koperta, a w środku… pusta kartka. Panie Rudku, to od pana?'],
           ['rudek', 'Tak. Czy mogłaby pani przeczytać to na głos?'],
           ['karolina', 'Ale tu nic nie ma!'],
-          ['rudek', 'Właśnie. Proszę czytać powoli.'],
+          [
+            'rudek',
+            'Właśnie. Napisałem dokładnie to, co chciałbym usłyszeć. Proszę czytać powoli.',
+          ],
         ],
       },
       ['O nową kartkę.', 'O chwilę ciszy.', 'O głośniejsze czytanie.'],
@@ -1410,7 +1417,6 @@ export const words: Words = {
   'nie było słychać telefonu': ['не было слышно телефона', 'you couldn’t hear the phone'],
   'nie możemy spać': ['не можем спать', 'can’t sleep'],
   'nie teraz': ['не сейчас', 'not now'],
-  'nie wiedziałem': ['я не знал', 'I didn’t know'],
   'nie zapukał': ['не постучали', 'didn’t you knock'],
   nieuprzejmy: ['невежливое', 'impolite'],
   'nikomu to nie przeszkadza': ['это никому не мешает', 'it doesn’t bother anyone'],
@@ -1454,7 +1460,6 @@ export const words: Words = {
   przeczytać: ['прочитать', 'read'],
   przeczytam: ['прочитаю', 'I’ll read out'],
   'przerywam koncert': ['прерываю концерт', 'I’m interrupting the concert'],
-  przestajemy: ['перестаём', 'we stop'],
   przeszkadzam: ['мешаю', 'I’m disturbing you'],
   'przyjąć gościa': ['принять гостя', 'receive a guest'],
   pukałem: ['я стучал', 'I did knock'],
@@ -1467,7 +1472,6 @@ export const words: Words = {
   serial: ['сериал', 'series'],
   sezon: ['сезон', 'season'],
   'siedemdziesiąt dwa i pół': ['семьдесят два с половиной', 'seventy-two and a half'],
-  'się dowiedzieć': ['узнать', 'to find out'],
   'się podpisał': ['подписался', 'signed his name'],
   'skarży się': ['жалуется', 'is complaining'],
   'skąd wiemy': ['откуда мы знаем', 'how do we know'],

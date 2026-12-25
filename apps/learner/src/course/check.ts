@@ -4,7 +4,8 @@ import { gap } from '../concert/aloud.ts';
 import { linesOf } from '../concert/tale.ts';
 import { glossParts, wordKey, type Words } from '../concert/words.ts';
 import { tasksOf, type Topic, type Unit } from './course.ts';
-import { FACT, isFact, storyProblems } from './story-check.ts';
+import { debutProblems } from './debut-check.ts';
+import { FACT, isFact, storyProblems, UNKNOWN } from './story-check.ts';
 import { courseWords } from './vocabulary.ts';
 
 type Mix = Record<Part, number>;
@@ -90,7 +91,8 @@ function taskProblems(t: Task): string[] {
     const n = t.options.length;
     const different = new Set(t.options.map((o) => JSON.stringify(o))).size === n;
     if (isFact(t)) {
-      if (String(t.options) !== String(FACT)) found.push('options must be Prawda and Fałsz');
+      if (![FACT, [...FACT, UNKNOWN]].map(String).includes(String(t.options)))
+        found.push('options must be Prawda and Fałsz, and perhaps Nie wiadomo');
     } else if (!different || (t.part === 'form' ? n < 2 || n > 4 : n !== 3))
       found.push('options must be three different ones');
     if (t.correct.length !== 1 || !t.options[t.correct[0]]) found.push('one key is needed');
@@ -135,7 +137,11 @@ function lessonProblems(l: Lesson, i: number): string[] {
     else if (!text.some((s) => s.includes(' ' + key + ' ')))
       found.push('glossary entry "' + key + '" is never used');
   }
-  return [...found.map((p) => l.id + ': ' + p), ...(i === STORY ? storyProblems(l) : [])];
+  return [
+    ...found.map((p) => l.id + ': ' + p),
+    ...(l.debut ? debutProblems(l.id, l.debut) : []),
+    ...(i === STORY ? storyProblems(l) : []),
+  ];
 }
 /** The caller speaks first in every turn and has the last word. */
 const TURNS = 5;

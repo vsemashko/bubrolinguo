@@ -46,6 +46,18 @@ test('new sentences come before the ones already seen, and then the oldest', () 
   assert(tasks.includes('t01u1l1.10') && tasks.includes('t01u1l2.01'));
 });
 
+test('what a lesson has not asked yet counts as new, and its story as met', () => {
+  const told = topic('t01');
+  const [first] = told.units[0].lessons;
+  first.debut = first.tasks.slice(0, 3).map((t, i) => ({ ...t, id: 't01u1l1.s0' + (i + 1) }));
+  const debut = ids(first.debut);
+  const seen = Object.fromEntries(debut.map((id, i) => [id, i + 1]));
+  const p = { completed: ['t01u1l1'], mistakes: [], seen };
+  const tasks = ids(reviewTasks([told], 't01u2', p, now));
+  assert(!tasks.some((id) => debut.includes(id)), tasks.join());
+  assert(ids(reviewTasks([told], 't01u2', { ...p, mistakes: [debut[0]] }, now)).includes(debut[0]));
+});
+
 test('a mistake always returns, together with a similar new sentence', () => {
   const late = [...path([t01])].filter((l) => l.id.startsWith('t01u3l6'))[0].tasks[0].id;
   const p = progress([t01], 't01u5', [late, 't01u1l1.01']);

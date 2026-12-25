@@ -1,7 +1,7 @@
 import React, { type ComponentProps, type ReactNode, type Ref } from 'react';
 import { Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import { motion, web } from '../../ui/motion';
-import { c } from '../../ui/paint';
+import { c, display } from '../../ui/paint';
 import { Text } from '../../ui/Text';
 
 const LIP = 5;
@@ -137,7 +137,7 @@ const ui = StyleSheet.create({
   gold: { height: '100%', backgroundColor: c.goldLip },
   text: { paddingTop: LIP + 6, paddingHorizontal: 3, gap: 1 },
   besideText: { paddingTop: 0, paddingHorizontal: 0 },
-  name: { fontSize: 17, lineHeight: 22, fontWeight: '800', flexShrink: 1 },
+  name: { fontSize: 17, lineHeight: 22, ...display, flexShrink: 1 },
   large: { fontSize: 20, lineHeight: 26 },
   // Two lines are about equally long, so no word stands alone in the second one.
   note: {

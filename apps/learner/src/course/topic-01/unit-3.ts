@@ -1,5 +1,6 @@
 import { bi } from '../../concert/schema.ts';
 import {
+  fact,
   gap,
   group,
   lesson,
@@ -105,12 +106,15 @@ const words = lesson(
     ),
     gap(
       'Czy ja dobrze ___, że jutro nie ma próby?',
-      ['rozumie', 'rozumieć', 'rozumiem'],
+      ['znam', 'pytam', 'rozumiem'],
       2,
-      ['Глагол согласуется с ja.', 'The verb goes with ja.'],
       [
-        'Dobrze rozumiem, że…? – «Правильно ли я понимаю, что…?» Вежливый способ переспросить.',
-        'Dobrze rozumiem, że…? is “Am I right that…?”, a polite way to check.',
+        'Новость кто-то услышал и хочет её проверить.',
+        'Somebody has heard the news and wants to make sure.',
+      ],
+      [
+        'Dobrze rozumiem, że…? – «Правильно ли я понимаю, что…?» Вежливый способ переспросить. А znać никогда не стоит перед że.',
+        'Dobrze rozumiem, że…? is “Am I right that…?”, a polite way to check. Znać never goes with że.',
       ]
     ),
     meaning(
@@ -307,25 +311,28 @@ const radio = lesson(
         lines: [
           [
             'karolina',
-            'Dzień dobry, tu Karolina. Mamy dziś wiadomość głosową od pana Rudka. Posłuchajmy.',
+            'Dzień dobry, tu Karolina. Mamy dziś wiadomość głosową od pana Rudka. Mówi o niej już cała ulica, więc posłuchajmy.',
           ],
-          ['rudek', 'Tu Rudek. W czwartek nie będzie mnie w domu. Proszę nie pukać.'],
+          [
+            'rudek',
+            'Tu Rudek. W czwartek nie będzie mnie w domu. Proszę nie pukać, ponieważ i tak nikt nie otworzy. A kiedy będę, też proszę nie pukać.',
+          ],
         ],
       },
       [
-        'Żeby nikt nie pukał do drzwi.',
-        'Żeby ktoś go odwiedził.',
-        'Żeby ktoś zadzwonił w czwartek.',
+        'Żeby nigdy do niego nie pukać.',
+        'Żeby nie pukać tylko w czwartek.',
+        'Żeby ktoś na niego poczekał.',
       ],
       0,
       ['Последнее предложение сообщения.', 'The last sentence of his message.'],
       [
-        'Proszę nie pukać – прошу не стучать. Больше он ни о чём не просил.',
-        'Proszę nie pukać: please don’t knock. That’s all he asked for.',
+        'Kiedy będę, też proszę nie pukać: и когда он дома, стучать тоже не надо. Зато честно.',
+        'Kiedy będę, też proszę nie pukać: don’t knock when he’s at home either. At least he’s honest.',
       ]
     ),
     scene(
-      'Co Szarlotka dodała od siebie?',
+      'Czego pan Rudek wcale nie powiedział?',
       {
         lines: [
           ['karolina', 'Szarlotko, komu powtórzyłaś tę wiadomość?'],
@@ -334,15 +341,22 @@ const radio = lesson(
             'Tylko Teodorowi! Powiedziałam, że pan Rudek wyjeżdża w czwartek. Na długo!',
           ],
           ['karolina', 'Na długo? Przecież on tego nie powiedział.'],
-          ['szarlotka', 'Ale miał taki smutny głos!'],
+          [
+            'szarlotka',
+            'Ale miał taki smutny głos! Jakby żegnał się z całą ulicą. I jeszcze westchnął, a tak wzdycha się tylko przed daleką podróżą!',
+          ],
+          [
+            'szarlotka',
+            'Poza tym prosił, żeby nie pukać. Gdyby miał zaraz wrócić, wcale by o to nie prosił, prawda? Ja po prostu umiem usłyszeć to, czego ludzie nie mówią.',
+          ],
         ],
       },
-      ['Że to będzie czwartek.', 'Że nie wolno pukać.', 'Że wyjazd jest długi.'],
+      ['Że w czwartek wychodzi z domu.', 'Że nie wolno do niego pukać.', 'Że długo go nie będzie.'],
       2,
       ['Сравни с тем, что сказал сам Рудек.', 'Compare it with what Rudek himself said.'],
       [
-        'Рудек говорил только про четверг. Na długo Шарлотка услышала в его голосе.',
-        'Rudek only mentioned Thursday. Szarlotka heard na długo in the tone of his voice.',
+        'Рудек говорил только про четверг и стук. Na długo Шарлотка «услышала» в его голосе и вздохе.',
+        'Rudek only mentioned Thursday and the knocking. Szarlotka heard na długo in his voice and his sigh.',
       ]
     ),
     scene(
@@ -353,7 +367,7 @@ const radio = lesson(
           ['karolina', 'Nie! Skąd ten pomysł?'],
           [
             'teodor',
-            'Szarlotka powiedziała, że wyjeżdża na długo. Czyli się wyprowadza. Zrobiłem mu już walizkę. Z drewna.',
+            'Szarlotka powiedziała, że wyjeżdża na długo. Kto wyjeżdża na długo, ten zabiera ze sobą meble, czyli się wyprowadza. Zrobiłem mu już walizkę. Z drewna.',
           ],
         ],
       },
@@ -369,33 +383,31 @@ const radio = lesson(
         'Wyprowadzać się is to move out. Away for long, so he must be moving out, Teodor decided.',
       ]
     ),
-    scene(
-      'Skąd się wzięła Ameryka?',
-      {
-        lines: [
-          ['bociana', 'Tu Bociana. Pan Rudek płynie do Ameryki!'],
-          ['karolina', 'Do Ameryki?! Kto pani to powiedział?'],
-          [
-            'bociana',
-            'Teodor powiedział mi o walizce. A z drewnianą walizką płynie się tylko do Ameryki. Mam już pieśń na pożegnanie!',
-          ],
-        ],
-      },
-      ['Bociana sama to wymyśliła.', 'Teodor tak powiedział.', 'Pan Rudek ma tam rodzinę.'],
-      0,
-      ['Что на самом деле сказал ей Теодор?', 'What did Teodor actually tell her?'],
+    fact(
+      'O Ameryce Bociana usłyszała od Teodora.',
       [
-        'Теодор сказал только о чемодане. Америку Бочана додумала сама.',
-        'Teodor only mentioned the suitcase. Bociana came up with America herself.',
-      ]
+        ['bociana', 'Tu Bociana. Pan Rudek płynie do Ameryki!'],
+        ['karolina', 'Do Ameryki?! Kto ci to powiedział?'],
+        [
+          'bociana',
+          'Teodor opowiedział mi tylko o walizce, ale to przecież wystarczy. Z drewnianą walizką płynie się wyłącznie do Ameryki! Mam już pieśń na pożegnanie, która trwa czterdzieści minut.',
+        ],
+      ],
+      false,
+      ['Что на самом деле рассказал ей Теодор?', 'What did Teodor actually tell her?'],
+      [
+        'Tylko o walizce: Теодор сказал лишь о чемодане. Америку Бочана додумала сама.',
+        'Tylko o walizce: Teodor only mentioned the suitcase. Bociana came up with America herself.',
+      ],
+      true
     ),
     scene(
-      'Dokąd naprawdę idzie pan Rudek w czwartek?',
+      'Dlaczego sąsiadka oddała parasol właśnie teraz?',
       {
         lines: [
           [
             'rudek',
-            'Rudek. Od rana wszyscy się ze mną żegnają. Dzejson nawet płakał. O co chodzi?',
+            'Rudek. Od rana wszyscy się ze mną żegnają. Dzejson nawet płakał, a sąsiadka oddała mi parasol, który pożyczyła dziesięć lat temu. O co chodzi?',
           ],
           [
             'karolina',
@@ -404,12 +416,16 @@ const radio = lesson(
           ['rudek', 'Nigdzie nie jadę. Idę do dentysty. Na godzinę.'],
         ],
       },
-      ['Na lotnisko.', 'Do Dzejsona.', 'Do dentysty.'],
-      2,
-      ['Слушай самый конец.', 'Listen to the very end.'],
       [
-        'Его не будет дома всего час: он идёт к зубному.',
-        'He’ll be out for just an hour, at the dentist’s.',
+        'W czwartek ma padać deszcz.',
+        'Pan Rudek ją o to poprosił.',
+        'Myślała, że pan Rudek już nie wróci.',
+      ],
+      2,
+      ['Что делают с Рудеком все соседи с утра?', 'What has everybody been doing since morning?'],
+      [
+        'Wszyscy się ze mną żegnają: с ним прощаются навсегда, вот и долги вернули. А он уходит на час, к зубному.',
+        'Wszyscy się ze mną żegnają: they’re saying goodbye for good, so debts get settled. He’ll be out for an hour, at the dentist’s.',
       ]
     ),
     scene(
@@ -417,7 +433,10 @@ const radio = lesson(
       {
         lines: [
           ['karolina', 'Szarlotko, co teraz powiesz wszystkim?'],
-          ['szarlotka', 'Prawdę! Że pan Rudek ma poważną operację!'],
+          [
+            'szarlotka',
+            'Prawdę! Że pan Rudek ma poważną operację! I że potem długo będzie odpoczywał!',
+          ],
           ['rudek', 'Proszę pani, to tylko jeden ząb.'],
           ['szarlotka', 'Słyszeliście? Został mu tylko jeden ząb!'],
         ],

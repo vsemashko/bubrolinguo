@@ -160,7 +160,7 @@ const ui = StyleSheet.create({
     borderWidth: 2,
     borderColor: 'transparent',
   },
-  caption: { fontSize: 13, lineHeight: 17, fontWeight: '700', color: c.muted },
+  caption: { fontSize: 14, lineHeight: 17, fontWeight: '600', color: c.muted },
   rail: {
     width: RAIL,
     paddingTop: 22,
@@ -197,7 +197,7 @@ const ui = StyleSheet.create({
   // The name keeps the whole line.
   edge: { position: 'absolute', left: 30, top: 3 },
   corner: { position: 'absolute', left: '50%', top: 1, marginLeft: 13 },
-  count: { fontSize: 13, lineHeight: 17, fontWeight: '800', color: c.wrong },
+  count: { fontSize: 14, lineHeight: 17, fontWeight: '800', color: c.wrong },
   settings: { flexDirection: 'row', alignItems: 'center', marginLeft: -3, marginRight: -10 },
   // The ring of the keyboard stays inside: there is no room for it above.
   setting: {

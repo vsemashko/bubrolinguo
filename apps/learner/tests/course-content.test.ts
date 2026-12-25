@@ -250,6 +250,15 @@ test('the questions of a story differ, and pairs of its words are the last ones'
   story((t) => t.splice(PAIRS, 1), 't01u2l2', /pairs/);
   story((t) => (t[GAP].fill = ['teodor', 'Pasuje mi środa.']), 't01u2l2.03', /one gap/);
   story((t) => (t[FACT].options = ['Fałsz', 'Prawda']), 't01u2l2.04', /Prawda/);
+  // The exam asks for a third answer: the text does not say.
+  assert.deepEqual(
+    spoil((u) => {
+      const t = choice(u.lessons[1].tasks[FACT]);
+      t.options = ['Prawda', 'Fałsz', 'Nie wiadomo'];
+      t.correct = [2];
+    }),
+    []
+  );
 });
 
 test('optional tasks are checked too, but have no fixed mix', () => {

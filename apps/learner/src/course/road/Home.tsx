@@ -154,7 +154,7 @@ const ui = StyleSheet.create({
     ...web({ textWrap: 'balance' }),
   },
   wideWords: { width: '58%', paddingLeft: 28, gap: 8 },
-  wideTitle: { fontSize: 29, lineHeight: 36 },
+  wideTitle: { fontSize: 32, lineHeight: 39 },
   ribbon: {
     flexDirection: 'row',
     alignItems: 'center',

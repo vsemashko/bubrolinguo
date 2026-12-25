@@ -1,6 +1,7 @@
 import { bi } from '../../concert/schema.ts';
 import type { Words } from '../../concert/words.ts';
 import {
+  fact,
   gap,
   group,
   lesson,
@@ -474,7 +475,7 @@ const radio = lesson(
   ],
   [
     scene(
-      'Co znaczy „przytulne” w ogłoszeniu?',
+      'Skąd Karolina wie, że „przytulne” znaczy „małe”?',
       {
         lines: [
           [
@@ -483,26 +484,30 @@ const radio = lesson(
           ],
           [
             'karolina',
-            'Lekcja pierwsza. Skoro mieszkanie jest „przytulne”, to znaczy, że jest małe. Bardzo małe.',
+            'Słowo „przytulne” pojawia się w co trzecim ogłoszeniu, a liczba metrów tylko w co dziesiątym. To nie przypadek. Lekcja pierwsza: skoro mieszkanie jest „przytulne”, to znaczy, że jest małe. Bardzo małe. Gdyby było duże, właściciel po prostu by to napisał. Dlatego, zanim pojedziecie je obejrzeć, zostawcie w domu plecak, bo razem się tam nie zmieścicie.',
           ],
         ],
       },
-      ['W środku jest mało miejsca.', 'W środku jest ciepło.', 'W środku jest cicho.'],
-      0,
       [
-        'В словаре одно значение, у Каролины другое. Верь Каролине.',
-        'The dictionary says one thing and Karolina says another. Trust Karolina.',
+        'Duże mieszkanie opisano by inaczej.',
+        'Przeczytała to w dobrym słowniku.',
+        'Sama mieszkała kiedyś w takim.',
       ],
+      0,
+      ['Что написал бы хозяин большой квартиры?', 'What would the owner of a big flat write?'],
       [
-        'Przytulne – «уютная». В объявлениях это значит, что до холодильника можно дотянуться, не вставая с кровати.',
-        'Przytulne is “cosy”. In a flat ad it means that you can reach the fridge without getting out of bed.',
+        'Gdyby było duże, właściciel by to napisał: о больших метрах хозяин сказал бы прямо. А przytulne, «уютная», пишут, когда хвалиться нечем.',
+        'Gdyby było duże, właściciel by to napisał: the owner of a big flat would simply say so. Przytulne, “cosy”, is what’s left when there’s nothing to boast about.',
       ]
     ),
     scene(
       'Co jest naprawdę blisko mieszkania?',
       {
         lines: [
-          ['teodor', 'A „blisko centrum”? Zmierzyłem. Jedenaście kilometrów!'],
+          [
+            'teodor',
+            'A „blisko centrum”? Tak opisano mieszkanie, które oglądałem, zanim się tu wprowadziliśmy. Zmierzyłem drogę. Jedenaście kilometrów, mimo że wybrałem najkrótszą trasę!',
+          ],
           [
             'karolina',
             'To proste. Skoro pod domem jest przystanek, to jest blisko. Blisko autobusu do centrum.',
@@ -526,7 +531,7 @@ const radio = lesson(
         lines: [
           [
             'dzejson',
-            'Siema, tu Dzejson! Było napisane „umeblowane”, a w środku stało jedno krzesło!',
+            'Siema, tu Dzejson! Oglądałem kiedyś mieszkanie, które miało być „umeblowane”. Wchodzę, a w środku stoi jedno krzesło, i to takie, na którym od stu lat nikt nie siedział!',
           ],
           ['karolina', 'Skoro było krzesło, to było umeblowane.'],
           ['dzejson', 'Usiadłem na nim. Teraz już nie jest.'],
@@ -546,10 +551,13 @@ const radio = lesson(
         lines: [
           [
             'bociana',
-            'Szukali „spokojnej osoby”, więc zadzwoniłam. Zaśpiewałam im tylko „dzień dobry”.',
+            'Szukali „spokojnej osoby”, czyli kogoś takiego jak ja, więc od razu zadzwoniłam! Zaśpiewałam im tylko „dzień dobry”, i to dużo ciszej niż w operze!',
           ],
           ['karolina', 'I co?'],
-          ['bociana', 'Rozłączyli się! Skoro nie lubią opery, to nie powinni mieć telefonu!'],
+          [
+            'bociana',
+            'Rozłączyli się, zanim doszłam do refrenu! Skoro nie lubią opery, to nie powinni mieć telefonu!',
+          ],
         ],
       },
       ['Była dla nich za głośna.', 'Zadzwoniła za późno.', 'Nie miała pieniędzy na kaucję.'],
@@ -567,8 +575,14 @@ const radio = lesson(
       'Co profesor mówi o swoim domu?',
       {
         lines: [
-          ['professor', 'A co znaczy „mieszkanie z potencjałem”? Bardzo ładne wyrażenie.'],
-          ['karolina', 'To znaczy, że jest stare i nic w nim nie działa.'],
+          [
+            'professor',
+            'A co znaczy „mieszkanie z potencjałem”? Bardzo ładne wyrażenie, którego nie znalazłem jednak w żadnym słowniku.',
+          ],
+          [
+            'karolina',
+            'To znaczy, że jest stare i nic w nim nie działa, a za remont, na który właściciel nie miał ochoty, zapłaci lokator.',
+          ],
           ['professor', 'Ach tak. W takim razie cały nasz dom ma ogromny potencjał.'],
         ],
       },
@@ -587,28 +601,23 @@ const radio = lesson(
         'In a flat ad, z potencjałem means that it needs work. W takim razie, “in that case”, the professor draws his conclusion. Sadly, it’s a logical one.',
       ]
     ),
-    scene(
-      'Czego naprawdę chce pan Rudek?',
-      {
-        lines: [
-          [
-            'rudek',
-            'Moje ogłoszenie. „Wynajmę piwnicę. Ciemno, cicho, jeden fotel. Nie dzwonić przed dwunastą. Po dwunastej też nie.”',
-          ],
-          ['karolina', 'Panie Rudku, przecież nikt nie zadzwoni!'],
-          ['rudek', 'Skoro nikt nie zadzwoni, to ogłoszenie jest dobre.'],
+    fact(
+      'Pan Rudek chciałby szybko znaleźć lokatora.',
+      [
+        [
+          'rudek',
+          'Moje ogłoszenie. „Wynajmę piwnicę. Ciemno, cicho, jeden fotel, z którego korzysta właściciel. Zabrania się śpiewania, ćwiczeń oraz napraw. Nie dzwonić przed dwunastą. Po dwunastej też nie”.',
         ],
-      },
-      ['Nowego lokatora.', 'Ciszy i spokoju.', 'Większego mieszkania.'],
-      1,
-      [
-        'Когда ему можно звонить? Прочти обе фразы о двенадцати.',
-        'When are you allowed to ring him? Look at both sentences about twelve o’clock.',
+        ['karolina', 'Panie Rudku, przecież nikt nie zadzwoni!'],
+        ['rudek', 'Skoro nikt nie zadzwoni, to ogłoszenie jest dobre.'],
       ],
+      false,
+      ['Какое объявление он считает хорошим?', 'What makes an ad a good one, in his opinion?'],
       [
-        'До двенадцати не звонить, после двенадцати тоже. Идеальное объявление для того, кому нужен święty spokój – чтобы его просто оставили в покое.',
-        'No calls before twelve, and none after. It’s the perfect ad for somebody who wants święty spokój: simply to be left in peace.',
-      ]
+        'Skoro nikt nie zadzwoni, to ogłoszenie jest dobre: жилец ему не нужен. Нужен święty spokój – чтобы его просто оставили в покое.',
+        'Skoro nikt nie zadzwoni, to ogłoszenie jest dobre: he doesn’t want a tenant at all. He wants święty spokój, simply to be left in peace.',
+      ],
+      true
     ),
   ],
   { once: true }
@@ -1603,7 +1612,6 @@ export const words: Words = {
   'blisko mieszkania': ['рядом с квартирой', 'close to the flat'],
   butelek: ['бутылок', 'bottles'],
   chciałam: ['я хотела', 'I wanted'],
-  'chciała pani': ['вы хотели', 'you wanted'],
   chciałem: ['я хотел', 'I wanted'],
   chodźcie: ['приходите', 'come'],
   ciekawe: ['интересно', 'I wonder'],
@@ -1708,7 +1716,6 @@ export const words: Words = {
   oddałam: ['я сдала', 'I took back'],
   'oddaje się': ['возвращают', 'you give back'],
   odśnieżamy: ['убираем снег', 'we clear the snow'],
-  ogłoszeniu: ['объявлении', 'an ad'],
   'ogłoszenia mieszkaniowe': ['объявления о квартирах', 'flat ads'],
   ogromny: ['огромный', 'huge'],
   one: ['они', 'they'],
@@ -1754,7 +1761,6 @@ export const words: Words = {
   rzymie: ['Риме', 'Rome'],
   sąsiadom: ['соседям', 'to the neighbours'],
   'się nie zamyka': ['не закрывается', 'won’t close'],
-  'się spierają': ['спорят', 'are they arguing'],
   'się ze mną zamieni': ['поменяется со мной', 'will swap with me'],
   'się zepsuło': ['сломалось', 'broke'],
   'się zgadzają': ['согласны', 'agree'],

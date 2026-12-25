@@ -6,7 +6,7 @@ import { local, type Lang, type Lesson } from '../../concert/schema';
 import { s } from '../../concert/design';
 import { burst } from '../../ui/burst';
 import { motion, steps, theatre, web } from '../../ui/motion';
-import { c } from '../../ui/paint';
+import { c, display } from '../../ui/paint';
 import { Text } from '../../ui/Text';
 import { gapAt, look, NOW, STONE, type Stone as Place, type StoneState } from './road.ts';
 import { Sign } from '../Signs';
@@ -278,7 +278,7 @@ const ui = StyleSheet.create({
     backgroundColor: c.card,
     transform: [{ rotate: '45deg' }],
   },
-  start: { fontSize: 17, lineHeight: 22, fontWeight: '800', color: c.main },
+  start: { fontSize: 17, lineHeight: 22, ...display, color: c.main },
   cap: {
     paddingHorizontal: 6,
     paddingVertical: 1,
@@ -287,5 +287,5 @@ const ui = StyleSheet.create({
     borderWidth: 2,
     borderColor: c.outline,
   },
-  enter: { fontSize: 12, lineHeight: 16, fontWeight: '800', color: c.muted },
+  enter: { fontSize: 14, lineHeight: 18, fontWeight: '700', color: c.muted },
 });

@@ -5,7 +5,7 @@ import { tied } from '../../concert/finish/finish-facts';
 import { actors, local, type Lang, type Lesson } from '../../concert/schema';
 import { Key, toneInk } from '../../ui/Key';
 import { motion } from '../../ui/motion';
-import { c } from '../../ui/paint';
+import { c, display } from '../../ui/paint';
 import { Text } from '../../ui/Text';
 import { Alive } from './Alive';
 import { even } from './Aside';
@@ -128,5 +128,5 @@ const ui = StyleSheet.create({
     marginTop: 8,
     paddingHorizontal: 18,
   },
-  label: { fontSize: 18, lineHeight: 24, fontWeight: '800', color: c.mainInk },
+  label: { fontSize: 18, lineHeight: 24, ...display, color: c.mainInk },
 });

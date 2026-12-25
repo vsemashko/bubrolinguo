@@ -17,7 +17,7 @@ import type { MascotId } from '../../mascots/assignment';
 import { cast } from '../../mascots/cast';
 import { Mascot } from '../../mascots/Mascot';
 import { web } from '../../ui/motion';
-import { c } from '../../ui/paint';
+import { c, display } from '../../ui/paint';
 import { hasPicture } from '../../ui/Picture';
 import { Text } from '../../ui/Text';
 import { useWide } from '../../ui/Theme';
@@ -169,7 +169,7 @@ const Faces = ({ of }: { of: MascotId[] }) => (
 
 const ui = StyleSheet.create({
   head: { flexDirection: 'row', alignItems: 'center', minHeight: 32 },
-  title: { flex: 1, fontWeight: '800' },
+  title: { flex: 1, ...display },
   arrow: {
     width: 44,
     height: 44,

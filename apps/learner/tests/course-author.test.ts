@@ -30,9 +30,21 @@ test('tiles hold the answer and every spare word, in an order that stays the sam
     tiles(['Мне подходит среда.', 'x'], ['Pasuje mi środa.'], 'mnie środę ja', ...help);
   const t = make();
   assert(t.kind === 'order');
-  assert.deepEqual([...t.words].sort(), ['Pasuje', 'ja', 'mi', 'mnie', 'środa', 'środę'].sort());
-  assert.notDeepEqual(t.words.slice(0, 3), ['Pasuje', 'mi', 'środa']);
+  assert.deepEqual([...t.words].sort(), ['pasuje', 'ja', 'mi', 'mnie', 'środa', 'środę'].sort());
+  assert.notDeepEqual(t.words.slice(0, 3), ['pasuje', 'mi', 'środa']);
   assert.deepEqual(make(), t);
+});
+
+test('no capital letter gives away the first tile, but a name keeps its own', () => {
+  const words = (answer: string) => {
+    const t = tiles(['Когда?', 'When?'], answer, 'na środa', ...help);
+    assert(t.kind === 'order');
+    return t.words;
+  };
+  assert(words('Leje. Zadzwoń do Teodora!').includes('leje'));
+  assert(words('Leje. Zadzwoń do Teodora!').includes('zadzwoń'));
+  assert(words('Leje. Zadzwoń do Teodora!').includes('Teodora'));
+  assert(words('Rudkowi pasuje środa.').includes('Rudkowi'));
 });
 
 test('an answer in own words opens the keyboard and still offers tiles', () => {

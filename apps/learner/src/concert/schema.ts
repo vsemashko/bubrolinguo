@@ -113,4 +113,6 @@ export type Lesson = {
   tasks: Task[];
   /** Other exercises for the place of each task. The lesson picks from them when it opens. */
   variants?: Task[][];
+  /** The first performance: one small story from beginning to end. Later rounds use the rest. */
+  debut?: Task[];
 };

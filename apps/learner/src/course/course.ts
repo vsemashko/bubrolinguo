@@ -39,7 +39,13 @@ export const path = (topics: Topic[]) =>
   topics.flatMap((t) => t.units).flatMap((unit) => unit.lessons);
 
 /** Everything a lesson can ask, with the exercises it may pick next time. */
-export const tasksOf = (l: Lesson) => [...l.tasks, ...(l.variants?.flat() ?? [])];
+export const tasksOf = (l: Lesson) => [
+  ...(l.debut ?? []),
+  ...l.tasks,
+  ...(l.variants?.flat() ?? []),
+];
+/** What the learner meets in a lesson the first time. */
+export const firstTasks = (l: Lesson) => l.debut ?? l.tasks;
 
 /** Lessons the learner cannot do right now wait without holding up the path. */
 type Later = (l: Lesson) => boolean;

@@ -1,7 +1,7 @@
 import type { Profile } from '../concert/engine.ts';
 import { dueDay } from '../concert/memory.ts';
 import { bi, type Lesson, type Part, type Task } from '../concert/schema.ts';
-import { path, type Topic, type Unit } from './course.ts';
+import { firstTasks, path, tasksOf, type Topic, type Unit } from './course.ts';
 
 /** Easier and harder exercises alternate, and two answers in own words never meet. */
 const order: Part[] = [
@@ -39,8 +39,11 @@ export function reviewTasks(
   const done = earlier.filter((u) => u.lessons.some((l) => p.completed.includes(l.id)));
   const seen = p.seen ?? {};
   function candidates(unit: Unit): Candidate[] {
-    const lessons = unit.lessons.flatMap((l) => l.tasks);
-    const more = [...unit.reserve, ...unit.lessons.flatMap((l) => l.variants?.flat() ?? [])];
+    const lessons = unit.lessons.flatMap(firstTasks);
+    const more = [
+      ...unit.reserve,
+      ...unit.lessons.flatMap((l) => tasksOf(l).filter((t) => !firstTasks(l).includes(t))),
+    ];
     const wrong = lessons.concat(more).filter((t) => p.mistakes.includes(t.id));
     const rank = (t: Task, spare: boolean) => {
       if (p.mistakes.includes(t.id)) return 0;

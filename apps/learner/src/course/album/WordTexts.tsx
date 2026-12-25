@@ -10,7 +10,7 @@ import { cast } from '../../mascots/cast';
 import { Mascot } from '../../mascots/Mascot';
 import { Key, Pill, type Glyph } from '../../ui/Key';
 import { motion, web } from '../../ui/motion';
-import { c } from '../../ui/paint';
+import { c, display } from '../../ui/paint';
 import { Span, Text } from '../../ui/Text';
 import { origin, prose, tellers, type AlbumWord } from './collection';
 import { marked, type Entry, type Forms, type Phrase } from '../dictionary';
@@ -364,7 +364,7 @@ function Careful({ text, lang }: { text: string; lang: Lang }) {
 const ui = StyleSheet.create({
   section: { gap: 12 },
   heading: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 32 },
-  title: { flexGrow: 1, flexShrink: 1, fontSize: 18, lineHeight: 24, fontWeight: '800' },
+  title: { flexGrow: 1, flexShrink: 1, fontSize: 18, lineHeight: 24, ...display },
   // Its words end where the cards below end.
   side: { marginRight: -12 },
   toggle: {

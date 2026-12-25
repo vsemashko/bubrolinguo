@@ -34,7 +34,7 @@ export const COURSE = 'bubrolinguo:course:v1:';
 const topics = [topic01, topic02];
 const lessons = path(topics);
 const calls = topics.flatMap((t) => t.units).flatMap(({ call }) => call ?? []);
-const packs = ['concert-audio'];
+const packs = ['concert-audio', 'course-audio'];
 const words = Object.assign(lemmas(topics), ...topics.map((t) => t.words));
 const find = wordFinder(topics);
 /** Radio does not hold up the path while the learner cannot listen. */
@@ -45,7 +45,7 @@ const canOpen = (p: Profile, l: Lesson) => isOpen(topics, p.completed, l, later(
 function fill(l: Lesson, p: Profile): Lesson {
   const unit = unitOf(topics, l.id);
   const saved = begunIn(p, l, !canOpen(p, l));
-  if (l.variants) return saved ? renew(saved.lesson, l) : compose(l, p);
+  if (l.variants || l.debut) return saved ? renew(saved.lesson, l) : compose(l, p);
   if (l.tasks.length || !unit) return l;
   const fits = (t: Task) => !blocked(t, l.kind, p.paused);
   return { ...l, tasks: reviewTasks(topics, unit.id, p, Date.now(), fits) };

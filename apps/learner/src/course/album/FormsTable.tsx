@@ -111,7 +111,7 @@ const ui = StyleSheet.create({
   column: { flex: 1, minWidth: 0 },
   line: { paddingVertical: 1 },
   ruled: { borderTopWidth: 1.5, borderColor: c.outline },
-  ask: { fontSize: 13, lineHeight: 20, fontWeight: '700', color: c.muted, paddingTop: 7 },
+  ask: { fontSize: 14, lineHeight: 20, fontWeight: '600', color: c.muted, paddingTop: 7 },
   cell: { minHeight: 44, paddingVertical: 4, justifyContent: 'center', borderRadius: 10 },
   bare: { justifyContent: 'flex-start', paddingTop: 1 },
   pressed: { opacity: 0.6 },
@@ -119,6 +119,6 @@ const ui = StyleSheet.create({
   before: { fontSize: 15, lineHeight: 20, fontWeight: '500', color: c.muted },
   stem: { fontWeight: '700', color: c.ink },
   end: { fontWeight: '800', color: c.fresh },
-  also: { fontSize: 13, fontWeight: '600' },
+  also: { fontSize: 14, fontWeight: '600' },
   note: { paddingTop: 6 },
 });

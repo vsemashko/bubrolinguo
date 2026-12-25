@@ -18,7 +18,7 @@ export const rehearsal = lesson(
   ],
   [
     scene(
-      'Co robi Teodor wieczorem, po obiedzie?',
+      'Dlaczego Teodor nie chce przesunąć obiadu?',
       {
         lines: [
           [
@@ -26,76 +26,83 @@ export const rehearsal = lesson(
             'Jest poniedziałek. W sobotę Karolina i Teodor mają razem koncert, ale jeszcze ani razu nie ćwiczyli.',
             studio,
           ],
-          ['karolina', 'Szukam terminu na próbę. Może w środę o szesnastej?'],
-          ['narrator', 'Teodor otwiera swój kalendarz. Kalendarz jest bardzo gruby.'],
-          ['teodor', 'O szesnastej jeszcze pracuję. Kończę najwcześniej o osiemnastej.'],
-          ['karolina', 'To o osiemnastej?'],
-          ['teodor', 'O osiemnastej jem obiad. A potem sprzątam biurko. Do dwudziestej drugiej.'],
+          ['karolina', 'Teodorze! Szukam terminu na próbę. Może w środę o szesnastej?'],
+          ['narrator', 'Teodor otwiera swój kalendarz, który jest grubszy niż słownik.'],
+          [
+            'teodor',
+            'O szesnastej jeszcze pracuję. Kończę najwcześniej o osiemnastej, a wtedy jem obiad. I nigdy go nie przesuwam, ponieważ głodny robię krzywe półki. Potem sprzątam biurko, i to do dwudziestej drugiej, bo każdy ołówek ma u mnie swoje miejsce.',
+          ],
         ],
       },
-      ['Jeszcze pracuje.', 'Ćwiczy przed koncertem.', 'Sprząta biurko.'],
+      ['Po obiedzie wraca do pracy.', 'Obiad gotuje mu Karolina.', 'Głodny źle pracuje.'],
       2,
-      ['Что стоит после слова potem?', 'What comes after the word potem?'],
+      ['Причина стоит после слова ponieważ.', 'The reason comes after the word ponieważ.'],
       [
-        'A potem sprzątam biurko: после обеда он убирает стол. До десяти вечера!',
-        'A potem sprzątam biurko: after dinner he tidies his desk. Until ten at night!',
+        'Głodny robię krzywe półki: на голодный желудок полки выходят кривые. Ponieważ – то же, что bo, только солиднее.',
+        'Głodny robię krzywe półki: when he’s hungry, his shelves come out crooked. Ponieważ is a more formal bo.',
       ]
     ),
     missing(
-      [['karolina', 'A czwartek?']],
+      [['karolina', 'Rozumiem, wieczory należą do ołówków. A czwartek?']],
       [
         'teodor',
-        'W czwartek mam okienko! Mogę ___ próbę między obiad a zebranie. Mam dokładnie dwanaście minut.',
+        'W czwartek mam okienko! Mogę ___ próbę między obiad a zebranie, pod warunkiem że zmieścimy się w dwunastu minutach.',
       ],
-      ['wcisnąć', 'ugotować', 'zgubić'],
+      ['wcisnąć', 'odwołać', 'skończyć'],
       0,
       [
-        'Между обедом и собранием всего двенадцать минут. Что сделать с репетицией?',
-        'There are only twelve minutes between dinner and a meeting. What can he do with the rehearsal?',
+        'Он рад, что нашлось окошко, пусть и на двенадцать минут. Что он сделает с репетицией?',
+        'He’s pleased to have found a gap, if only of twelve minutes. What can he do with the rehearsal?',
       ],
       [
-        'Wcisnąć – втиснуть, найти место между двумя делами: między obiad a zebranie.',
-        'Wcisnąć means to squeeze in between two other things: między obiad a zebranie.',
+        'Wcisnąć – втиснуть между двумя делами: między obiad a zebranie. Pod warunkiem że – «при условии, что».',
+        'Wcisnąć means to squeeze in: między obiad a zebranie. Pod warunkiem że is “on condition that”.',
       ]
     ),
     scene(
-      'Czym jest zajęty pan Rudek do dwunastej?',
+      'Dlaczego pan Rudek nie chce otworzyć studia wcześniej?',
       {
         lines: [
-          ['karolina', 'Dwanaście minut? W dwanaście minut nawet nie podłączymy mikrofonu!'],
+          [
+            'karolina',
+            'W dwanaście minut nawet nie podłączymy mikrofonu! W programie mamy dwadzieścia piosenek, z których ty znasz tylko połowę, więc potrzebujemy co najmniej dwóch godzin.',
+          ],
           [
             'narrator',
-            'Do studia wchodzi pan Rudek. To on ma klucze do całego budynku.',
+            'Do studia wchodzi pan Rudek, który ma klucze do całego budynku.',
             { ...studio, on: ['karolina', 'teodor', 'rudek'] },
           ],
           ['karolina', 'Panie Rudku, o której otwiera pan studio?'],
           ['rudek', 'O dwunastej. Do dwunastej jestem zajęty.'],
           ['karolina', 'A co pan robi do dwunastej?'],
-          ['rudek', 'Nic. I nie lubię, kiedy ktoś mi przeszkadza.'],
+          ['rudek', 'Nic. Ale robię to bardzo dokładnie. I nie lubię, kiedy ktoś mi przeszkadza.'],
         ],
       },
-      ['Naprawia mikrofon.', 'Niczym, chce mieć spokój.', 'Szuka kluczy do studia.'],
+      ['Nie ma jeszcze kluczy.', 'Do południa chce mieć spokój.', 'Studio jest rano zajęte.'],
       1,
-      ['Что Рудек отвечает Каролине?', 'What does Rudek tell Karolina?'],
+      ['Чем он занят до двенадцати?', 'What keeps him busy until twelve?'],
       [
-        'Рудек честно говорит nic, «ничего». И просит в этом не мешать.',
-        'Rudek admits he does nothing. And he doesn’t like being disturbed while he does it.',
+        'Рудек честно признаётся: nic, «ничего». Зато делает он это добросовестно и просит не мешать.',
+        'Rudek admits he does nothing. But he does it thoroughly and doesn’t want to be disturbed.',
       ]
     ),
     next(
       [
         [
           'narrator',
-          'Karolina patrzy na kalendarz Teodora. Środa, czwartek, piątek… Nie ma ani jednej wolnej godziny.',
+          'Karolina przegląda kalendarz Teodora. Między siódmą rano a dwudziestą drugą nie ma w nim ani jednej wolnej godziny.',
         ],
-        ['karolina', 'Cudownie. W sobotę koncert, a my nie mamy kiedy ćwiczyć.'],
+        [
+          'karolina',
+          'Cudownie. W sobotę koncert, a my nie mamy kiedy ćwiczyć. Powinnam była szukać terminu już miesiąc temu.',
+        ],
         ['teodor', 'Chwileczkę… A szósta rano? O szóstej rano mój kalendarz jest pusty!'],
       ],
       'karolina',
       [
         'Szkoda, wieczorem mam już inne plany.',
         'O szóstej rano? Przecież wtedy wszyscy jeszcze śpią!',
-        'Dobrze, to do zobaczenia po obiedzie.',
+        'Dobrze, to do zobaczenia jutro po obiedzie.',
       ],
       1,
       [
@@ -108,49 +115,59 @@ export const rehearsal = lesson(
       ]
     ),
     fact(
-      'Pan Rudek może otworzyć studio o szóstej rano.',
+      'Pan Rudek zgodził się otworzyć studio wcześniej niż zwykle.',
       [
-        ['teodor', 'No właśnie. Nikt jeszcze nie pracuje i nikt nam nie przeszkadza.'],
+        [
+          'teodor',
+          'No właśnie! Skoro nikt jeszcze nie pracuje, to nikt nie będzie nam przeszkadzał.',
+        ],
         ['karolina', 'Panie Rudku, da pan radę otworzyć studio w środę o szóstej rano?'],
-        ['rudek', 'Dam radę. O szóstej dopiero zaczynam nic nie robić.'],
+        [
+          'rudek',
+          'Dam radę. O szóstej dopiero zaczynam nic nie robić. Jedne drzwi mogę jeszcze otworzyć.',
+        ],
       ],
       true,
       ['Dać radę – справиться, смочь.', 'Dać radę means to manage.'],
       [
-        'Dam radę – «смогу». В шесть Рудек уже на ногах и как раз приступает к своему «ничего».',
-        'Dam radę means “I can manage”. At six Rudek is up and just about to start doing nothing.',
-      ]
+        'Dam radę – «смогу». Обычно он открывает в двенадцать, а в среду откроет в шесть.',
+        'Dam radę means “I can manage”. He usually opens at twelve, but on Wednesday it will be six.',
+      ],
+      true
     ),
     scene(
-      'Dlaczego Teodor nie przyszedł na próbę?',
+      'Dlaczego Teodor zaproponował szóstą rano?',
       {
         lines: [
           [
             'narrator',
-            'Środa, szósta rano. Karolina i pan Rudek czekają. Studio jest otwarte, a kawa gorąca. Nie ma tylko Teodora.',
+            'Środa, szósta rano. Studio jest otwarte, a kawa gorąca. Karolina i pan Rudek czekają. Nie ma tylko Teodora.',
             { ...studio, on: ['karolina', 'rudek'] },
           ],
           [
             'narrator',
-            'Karolina dzwoni do Teodora. Teodor odbiera dopiero za siódmym razem.',
+            'Karolina dzwoni do Teodora, który odbiera dopiero za siódmym razem.',
             { at: 'karolina', on: ['karolina', 'rudek'], far: { at: 'teodor', on: ['teodor'] } },
           ],
           ['karolina', 'Teodorze, gdzie jesteś? Czekamy na ciebie!'],
           ['teodor', 'Karolina? Nie mogę teraz rozmawiać. Jestem bardzo zajęty.'],
           ['karolina', 'Czym jesteś zajęty o szóstej rano?!'],
-          ['teodor', 'Śpię. Zapomniałem wpisać sen do kalendarza.'],
+          [
+            'teodor',
+            'Śpię. Do kalendarza wpisuję wszystko: pracę, obiad, nawet ołówki, ale zapomniałem wpisać sen. Dlatego szósta rano wyglądała na wolną. Gdybym o tym pamiętał, nigdy bym jej nie zaproponował.',
+          ],
         ],
       },
       [
-        'Zapomniał, że o szóstej zwykle śpi.',
-        'Pan Rudek nie otworzył studia.',
-        'O szóstej miał zebranie.',
+        'W kalendarzu nic wtedy nie miał.',
+        'O tej porze nigdy już nie śpi.',
+        'Pan Rudek nie miał innego terminu.',
       ],
       0,
-      ['Чем Теодор занят в шесть утра?', 'What is Teodor busy with at six in the morning?'],
+      ['Чего не хватало в его календаре?', 'What was missing from his calendar?'],
       [
-        'Утро в календаре было пустым, потому что сон Теодор туда не записал. А в шесть он спит.',
-        'His calendar was empty at six because he never wrote sleep into it. And at six he’s asleep.',
+        'Wyglądała na wolną – «казалась свободной». Сон он не записал, вот шесть утра и выглядели пустыми.',
+        'Wyglądała na wolną: it looked free. He never wrote sleep into his calendar, so six o’clock seemed empty.',
       ]
     ),
     finale(
@@ -158,7 +175,7 @@ export const rehearsal = lesson(
         ['rudek', 'Widzi pani? Do dwunastej lepiej nic nie planować.'],
         [
           'karolina',
-          'Dobrze, Teodorze, wciśnij mnie w czwartek. Dwanaście minut! Mikrofon podłączę już dziś.',
+          'Dobrze, Teodorze, wciśnij mnie w czwartek. Mikrofon podłączę już dziś, żeby nie stracić ani jednej z tych dwunastu minut.',
         ],
       ],
       [
@@ -185,12 +202,12 @@ export const supperAtSeven = lesson(
   ],
   [
     scene(
-      'Gdzie naprawdę jest Dzejson?',
+      'Skąd Karolina wie, że Dzejson jeszcze nie wyszedł z domu?',
       {
         lines: [
           [
             'narrator',
-            'Karolina zaprosiła przyjaciół na kolację. Zupa jest gorąca, stół nakryty, a krzesła puste.',
+            'Karolina zaprosiła przyjaciół na kolację, którą gotowała od rana. Zupa jest gorąca, stół nakryty, a krzesła puste.',
             supper,
           ],
           [
@@ -199,18 +216,24 @@ export const supperAtSeven = lesson(
             { ...supper, far: { at: 'bathroom', on: ['dzejson'] } },
           ],
           ['karolina', 'Halo, Dzejson? Jest już siódma. Gdzie jesteś?'],
-          ['dzejson', 'Już jadę! Będę za pięć minut!'],
+          [
+            'dzejson',
+            'Już jadę! Będę za pięć minut! Byłbym wcześniej, ale na moście jest straszny korek.',
+          ],
           ['karolina', 'A co tak szumi?'],
           ['dzejson', 'To… deszcz.'],
-          ['karolina', 'Przecież nie pada. Ty jeszcze jesteś pod prysznicem!'],
+          [
+            'karolina',
+            'Przecież nie pada. Gdybyś naprawdę siedział w samochodzie, słyszałabym silnik, a nie wodę. Ty jeszcze jesteś pod prysznicem!',
+          ],
         ],
       },
-      ['W samochodzie.', 'Na deszczu.', 'W łazience.'],
+      ['Widzi go przez okno.', 'Sam się do tego przyznał.', 'Zdradził go dźwięk w telefonie.'],
       2,
-      ['Что шумит, если дождя нет?', 'What’s making that noise if it isn’t raining?'],
+      ['Что она слышит, а чего не слышит?', 'What can she hear, and what can’t she hear?'],
       [
-        'Дождя нет, шумит душ. Jeszcze: он до сих пор там, хотя говорит już jadę.',
-        'It isn’t raining, that’s the shower. Jeszcze: he’s still in it, though he says już jadę.',
+        'Она слышит воду, а не мотор. Gdybyś siedział…, słyszałabym… – так говорят о том, чего на деле нет.',
+        'She can hear water, not an engine. Gdybyś siedział…, słyszałabym…: if you were sitting there, I’d hear it.',
       ]
     ),
     next(
@@ -218,18 +241,24 @@ export const supperAtSeven = lesson(
         ['dzejson', 'Ale już bez szamponu! Zaraz wychodzę!'],
         [
           'narrator',
-          'Karolina dzwoni do Szarlotki. Szarlotka nigdy się nie spóźnia.',
+          'Karolina dzwoni do Szarlotki, która nigdy się nie spóźnia.',
           { ...supper, far: { at: 'stairs', on: ['szarlotka'] } },
         ],
-        ['szarlotka', 'Ja już jestem na miejscu! Stoję pod twoimi drzwiami i pukam!'],
+        [
+          'szarlotka',
+          'Ja już jestem na miejscu! Stoję pod twoimi drzwiami i pukam, ale nikt nie otwiera!',
+        ],
         ['narrator', 'Karolina otwiera drzwi. Nikogo tam nie ma.'],
         ['karolina', 'Dziwne. A jaki to adres?'],
-        ['szarlotka', 'Zielone drzwi, ulica Lipowa, numer dwanaście…'],
+        [
+          'szarlotka',
+          'Zielone drzwi, ulica Lipowa, numer dwanaście. Wszystko się zgadza, tylko nazwisko na drzwiach jest jakieś obce.',
+        ],
       ],
       'karolina',
       [
         'Szarlotko, na Lipowej już nie mieszkam. Od dwóch lat!',
-        'Świetnie, już cię widzę! Wchodź!',
+        'Świetnie, już cię widzę! Wchodź, zupa jest jeszcze gorąca!',
         'Przepraszam, jeszcze jestem pod prysznicem!',
       ],
       0,
@@ -238,25 +267,31 @@ export const supperAtSeven = lesson(
         'They’re both at a door, but they can’t see each other.',
       ],
       [
-        'За дверью никого: Шарлотка приехала по старому адресу. Już nie mieszkam – больше не живу.',
-        'There’s nobody at the door: Szarlotka is at the old address. Już nie mieszkam: I no longer live there.',
+        'За дверью никого, а на Липовой чужая фамилия: это старый адрес. Już nie mieszkam – больше не живу.',
+        'Nobody’s there, and the name on the door is a stranger’s: it’s the old address. Już nie mieszkam: I no longer live there.',
       ]
     ),
     fact(
-      'Szarlotka wie, gdzie teraz mieszka Karolina.',
+      'Szarlotka zna nowy adres Karoliny.',
       [
-        ['szarlotka', 'Ojej! Już biegnę! Będę za pół godziny!'],
+        [
+          'szarlotka',
+          'Ojej, faktycznie! Przecież sama nosiłam twoje kartony, mimo że bolały mnie plecy. Nowy adres zapisałam sobie nawet na ręce, tylko że potem umyłam ręce. Nieważne, już biegnę! Będę za pół godziny!',
+        ],
         [
           'narrator',
-          'Szarlotka nie pyta o nowy adres i rozłącza się. Mija godzina. Karolina siedzi sama, a zupa stygnie.',
+          'Szarlotka rozłącza się, zanim Karolina zdąży podać adres. Mija godzina. Karolina siedzi sama, a zupa stygnie.',
           supper,
         ],
       ],
       false,
-      ['О чём Шарлотка не спросила?', 'What did Szarlotka not ask about?'],
       [
-        'Nie pyta o nowy adres: Шарлотка уже бежит, но не знает куда.',
-        'Nie pyta o nowy adres: Szarlotka is already running, but she doesn’t know where to.',
+        'Куда она записала адрес и что было потом?',
+        'Where did she write it, and what happened next?',
+      ],
+      [
+        'Запись смылась, а новую Шарлотка не дождалась: rozłącza się, zanim… Она уже бежит, но не знает куда.',
+        'The note got washed off, and she hangs up before (zanim) she hears it again. She’s running, but where to?',
       ]
     ),
     scene(
@@ -270,30 +305,31 @@ export const supperAtSeven = lesson(
           ],
           ['teodor', 'Dobry wieczór! Czy już wszystko zjedliście?'],
           ['karolina', 'Teodorze! Nikogo jeszcze nie ma. Jesteś pierwszy.'],
-          ['teodor', 'Pierwszy? Przecież jest już ósma! Specjalnie przyszedłem godzinę później!'],
-          ['karolina', 'Specjalnie? Dlaczego?'],
-          ['teodor', 'Bo zawsze przychodzę punktualnie i zawsze siedzę sam.'],
+          [
+            'teodor',
+            'Pierwszy? Przecież jest już ósma! Specjalnie przyszedłem godzinę później! Bo zawsze przychodzę punktualnie i zawsze siedzę sam. O siódmej wszyscy dopiero szukają butów, a ja chciałem, żeby choć raz ktoś czekał na mnie.',
+          ],
         ],
       },
-      ['Pomylił godzinę.', 'Nie chciał znowu siedzieć sam.', 'Długo szukał adresu.'],
+      ['Pomylił godzinę.', 'Miał dość czekania na innych.', 'Długo szukał butów.'],
       1,
       ['Что бывает, когда Теодор приходит вовремя?', 'What happens when Teodor comes on time?'],
       [
-        'Specjalnie – нарочно. Он приходит вовремя и всегда сидит один, вот и опоздал специально.',
-        'Specjalnie means on purpose. He’s always on time and always alone, so this time he came late.',
+        'Specjalnie – нарочно. Он всегда приходит вовремя и сидит один, вот и решил хоть раз опоздать.',
+        'Specjalnie means on purpose. He’s always on time and always alone, so for once he came late.',
       ]
     ),
     missing(
       [
-        ['karolina', 'Dziś też. Siadaj. Zupa jest już zimna, ale za to cała dla ciebie.'],
+        ['karolina', 'To poczekamy razem. Siadaj! Zupa jest już zimna, ale za to cała dla ciebie.'],
         [
           'narrator',
           'Kwadrans później w drzwiach staje Dzejson. Ma mokrą głowę i szampon za uchem.',
           { ...supper, on: ['karolina', 'teodor', 'dzejson'] },
         ],
-        ['dzejson', 'Mówiłem: będę za pięć minut!'],
+        ['dzejson', 'Mówiłem, że będę za pięć minut! Gdyby nie ten korek, byłbym nawet wcześniej.'],
       ],
-      ['teodor', 'Pięć minut? Jest ___ piętnaście po ósmej!'],
+      ['teodor', 'Pięć minut? Jest ___ piętnaście po ósmej! A ten korek masz za uchem.'],
       ['jeszcze', 'już', 'dopiero'],
       1,
       ['Рано это или поздно для ужина в семь?', 'Is that early or late for a supper at seven?'],
@@ -303,20 +339,30 @@ export const supperAtSeven = lesson(
       ]
     ),
     scene(
-      'Co się stało z zupą?',
+      'Dlaczego Teodor zjadł całą zupę?',
       {
         lines: [
-          ['narrator', 'Dzejson zagląda do garnka. Garnek jest pusty.'],
+          ['narrator', 'Dzejson zagląda do garnka, w którym nic już nie ma.'],
           ['dzejson', 'A gdzie jest zupa?'],
-          ['teodor', 'Była cała dla mnie. Karolina tak powiedziała.'],
+          [
+            'teodor',
+            'Karolina powiedziała wyraźnie, że jest cała dla mnie. Nie chciałem być niegrzeczny, więc zjadłem wszystko, mimo że po trzecim talerzu było mi już trochę ciężko.',
+          ],
         ],
       },
-      ['Teodor ją zjadł.', 'Karolina ją wylała.', 'Dzejson ją przyniósł.'],
-      0,
-      ['Кто всё это время сидел за столом?', 'Who has been sitting at the table all this time?'],
       [
-        'Каролина сказала, что весь суп для Теодора. Он понял это буквально.',
-        'Karolina said all of the soup was for Teodor. He took her at her word.',
+        'Wziął słowa Karoliny dosłownie.',
+        'Był bardzo głodny po pracy.',
+        'Chciał zrobić Dzejsonowi na złość.',
+      ],
+      0,
+      [
+        'Хотелось ли ему есть после третьей тарелки?',
+        'Did he still feel like eating after the third plate?',
+      ],
+      [
+        'Cała dla ciebie – просто щедрость, а он понял буквально: dosłownie. Доедал уже через силу, из вежливости.',
+        'Cała dla ciebie was only Karolina being generous, but he took it literally: dosłownie. He finished it out of politeness.',
       ]
     ),
     finale(
@@ -325,7 +371,7 @@ export const supperAtSeven = lesson(
         ['teodor', 'Normalne pięć minut czy pięć minut Dzejsona?'],
         [
           'narrator',
-          'Znowu ktoś puka. To Szarlotka z pizzą. Kurier też pojechał najpierw na Lipową.',
+          'Znowu ktoś puka. To Szarlotka z pizzą. Kurier też pojechał najpierw na Lipową i spotkał ją tam pod zielonymi drzwiami.',
           { ...supper, on: ['karolina', 'teodor', 'dzejson', 'szarlotka'] },
         ],
       ],
@@ -358,25 +404,28 @@ export const nextFriday = lesson(
         lines: [
           [
             'narrator',
-            'Jest środa. Karolina i Dzejson piją herbatę u profesora. Profesor ma dla nich zaproszenie.',
+            'Jest środa. Karolina i Dzejson piją herbatę u profesora, który ma dla nich zaproszenie.',
             study,
           ],
           ['professor', 'Zapraszam na mój wykład w przyszły piątek. Tutaj, u mnie. Będzie ciasto.'],
           ['karolina', 'W przyszły piątek, czyli pojutrze?'],
-          ['professor', 'Nie, nie. Mam na myśli przyszły, a nie najbliższy.'],
+          [
+            'professor',
+            'Nie, nie. Pojutrze jest najbliższy piątek, natomiast ja mam na myśli przyszły. To dwa zupełnie różne piątki, mimo że większość ludzi je myli, a potem stoi pod drzwiami i się dziwi.',
+          ],
           ['dzejson', 'Dla mnie najbliższy to przyszły. Przecież jeszcze go nie było.'],
           ['professor', 'Bardzo logiczne, panie Dzejsonie. Ale nie.'],
         ],
       },
-      ['Piątek w tym tygodniu.', 'Piątek w następnym tygodniu.', 'Każdy piątek w tym miesiącu.'],
+      ['Piątek w tym tygodniu.', 'Piątek w następnym tygodniu.', 'Dowolny piątek w tym miesiącu.'],
       1,
       [
-        'Najbliższy – ближайший. Профессор говорит не о нём.',
-        'Najbliższy is the nearest one, and he doesn’t mean that.',
+        'Najbliższy – ближайший. А что профессор говорит после natomiast?',
+        'Najbliższy is the nearest one. And what does he say after natomiast?',
       ],
       [
-        'Не послезавтра, а через неделю: przyszły, а не najbliższy.',
-        'Not the day after tomorrow, but the Friday after: przyszły, not najbliższy.',
+        'Не послезавтра, а через неделю: przyszły, а не najbliższy. Natomiast противопоставляет, как русское «а».',
+        'Not the day after tomorrow, but the Friday after. Natomiast sets the two apart, like “whereas”.',
       ]
     ),
     missing(
@@ -386,11 +435,15 @@ export const nextFriday = lesson(
           'Mijają dwa dni. Dzejson stoi pod drzwiami profesora. Nikt nie otwiera, więc Dzejson dzwoni do Karoliny.',
           { at: 'stairs', on: ['dzejson'], far: { at: 'karolina', on: ['karolina'] } },
         ],
-        ['dzejson', 'Halo, Karolina? Gdzie wy wszyscy jesteście?'],
-        ['karolina', 'W domu. Wykład jest dopiero za tydzień.'],
-        ['dzejson', 'Jak to? Profesor powiedział: w piątek. A dziś jest piątek!'],
+        [
+          'dzejson',
+          'Halo, Karolina? Gdzie wy wszyscy jesteście? Profesor powiedział: w piątek. A dziś jest piątek!',
+        ],
       ],
-      ['karolina', 'Tak, ale chodziło mu o ___ piątek.'],
+      [
+        'karolina',
+        'Ja jestem w domu, Dzejson. Profesorowi chodziło o ___ piątek, więc wykład jest dopiero za tydzień.',
+      ],
       ['dzisiejszy', 'wczorajszy', 'następny'],
       2,
       ['Лекция только через неделю.', 'The lecture isn’t for another week.'],
@@ -407,7 +460,10 @@ export const nextFriday = lesson(
           'Mija tydzień. Znowu jest piątek i znowu nikt nie otwiera. Teraz pod drzwiami stoją Dzejson i Karolina.',
           { at: 'stairs', on: ['dzejson', 'karolina'] },
         ],
-        ['dzejson', 'Może się przesłyszeliśmy? Może to znowu nie ten piątek?'],
+        [
+          'dzejson',
+          'Może się przesłyszeliśmy? Może to znowu nie ten piątek? Gdyby profesor po prostu podał datę, siedzielibyśmy już przy cieście.',
+        ],
         [
           'narrator',
           'Karolina dzwoni do profesora. Telefon słychać zza drzwi.',
@@ -418,7 +474,10 @@ export const nextFriday = lesson(
           },
         ],
         ['karolina', 'Panie profesorze, stoimy pod drzwiami! Co pan robi?'],
-        ['professor', 'Piszę wykład na jutro. Proszę państwa o ciszę.'],
+        [
+          'professor',
+          'Piszę wykład na jutro. Proszę państwa o ciszę, ponieważ trudno się skupić, kiedy ktoś puka.',
+        ],
       ],
       'karolina',
       [
@@ -437,25 +496,28 @@ export const nextFriday = lesson(
       'Dlaczego nikt nie wiedział o sobocie?',
       {
         lines: [
-          ['professor', 'Oczywiście. Dziś wykład nie jest jeszcze gotowy. Nie pisałem o tym?'],
-          ['karolina', 'Nie, panie profesorze. Nie pisał pan.'],
-          ['professor', 'Hm. Napisać to napisałem, ale chyba nie wysłałem.'],
+          [
+            'professor',
+            'Oczywiście, że w sobotę. Wczoraj zauważyłem, że nie zdążę na dziś, dlatego przesunąłem wykład o jeden dzień. Napisałem o tym do państwa długi list, w którym wszystko dokładnie wyjaśniłem.',
+          ],
+          ['karolina', 'Nie dostaliśmy żadnego listu, panie profesorze.'],
+          ['professor', 'Hm. Napisać to napisałem, ale chyba go nie wysłałem.'],
         ],
       },
       [
-        'Dzejson nie powtórzył tego Karolinie.',
-        'Karolina nie przeczytała wiadomości.',
-        'Wiadomość nie została wysłana.',
+        'Dzejson zapomniał o tym powiedzieć.',
+        'Karolina nie otworzyła listu.',
+        'List nie opuścił domu profesora.',
       ],
       2,
       ['Чем napisać отличается от wysłać?', 'How is napisać different from wysłać?'],
       [
-        'Профессор написал сообщение, но, похоже, не отправил: chyba nie wysłałem.',
-        'He wrote the message, but probably never sent it: chyba nie wysłałem.',
+        'Napisać – написать, wysłać – отправить. Письмо написано, но так и лежит у профессора.',
+        'Napisać is to write and wysłać is to send. The letter is written, but it’s still at the professor’s.',
       ]
     ),
     fact(
-      'Profesor od dawna interesuje się nieporozumieniami.',
+      'Profesor przyznaje, że sam też powoduje nieporozumienia.',
       [
         [
           'narrator',
@@ -464,25 +526,39 @@ export const nextFriday = lesson(
         ],
         ['professor', 'Witam państwa! Temat wykładu: „Jak unikać nieporozumień”.'],
         ['karolina', 'Pan żartuje, prawda?'],
-        ['professor', 'Skądże. Pracuję nad tym od dwudziestu lat.'],
+        [
+          'professor',
+          'Skądże. Pracuję nad tym od dwudziestu lat. Zarówno w domu, jak i w pracy nieporozumienia biorą się stąd, że ktoś wie coś ważnego, ale nikomu tego nie mówi. Na szczęście mnie to nie dotyczy.',
+        ],
       ],
-      true,
-      ['Как долго он над этим работает?', 'How long has he been working on it?'],
+      false,
+      ['Последняя фраза профессора – о нём самом.', 'His last sentence is about himself.'],
       [
-        'Он не шутит: Pracuję nad tym od dwudziestu lat, двадцать лет изучает недоразумения.',
-        'He isn’t joking: Pracuję nad tym od dwudziestu lat, he’s studied misunderstandings for twenty years.',
-      ]
+        'Mnie to nie dotyczy – «меня это не касается». Себя он виноватым не считает, хотя письмо так и не отправил.',
+        'Mnie to nie dotyczy: that doesn’t apply to me. He sees no fault in himself, unsent letter or not.',
+      ],
+      true
     ),
     scene(
-      'Kiedy będzie ciasto?',
+      'Dlaczego Dzejson nadal nie wie, kiedy będzie ciasto?',
       {
         lines: [
-          ['narrator', 'Wykład trwa trzy godziny. Przez cały czas Dzejson trzyma w ręku widelec.'],
-          ['dzejson', 'Bardzo ciekawe, panie profesorze. A gdzie jest ciasto?'],
+          [
+            'narrator',
+            'Wykład trwa trzy godziny, podczas których Dzejson ani na chwilę nie odkłada widelca.',
+          ],
+          [
+            'dzejson',
+            'Bardzo ciekawe, panie profesorze. A gdzie jest ciasto, które pan nam obiecał?',
+          ],
           ['professor', 'Ciasto? Ciasto będzie w przyszły piątek.'],
         ],
       },
-      ['Dziś, po wykładzie.', 'W piątek, ale nie wiadomo który.', 'Jutro rano.'],
+      [
+        'Profesor zmienił nagle temat.',
+        'Odpowiedź można rozumieć na dwa sposoby.',
+        'Profesor zjadł ciasto sam.',
+      ],
       1,
       ['С какого слова началась вся эта путаница?', 'Which word did the whole muddle begin with?'],
       [
@@ -516,39 +592,43 @@ export const threePosters = lesson(
   ['Бочана переносит концерт. Опять.', 'Bociana is moving her concert. Again.'],
   [
     scene(
-      'Dlaczego Bociana nie chce śpiewać w sobotę?',
+      'Czego Bociana boi się w sobotę?',
       {
         lines: [
           [
             'narrator',
-            'Teodor zrobił plakaty na koncert Bociany. Pięćdziesiąt sztuk, wszystkie identyczne. Do pracowni wpada Bociana.',
+            'Teodor zrobił plakaty na koncert Bociany: pięćdziesiąt sztuk, wszystkie identyczne. Do pracowni wpada Bociana.',
             workshop,
           ],
           ['bociana', 'Piękne! Ale sobota jest nieaktualna. Musimy przełożyć mój koncert.'],
           ['teodor', 'Dlaczego? Plakaty już wiszą na dole. Wszystkie pięćdziesiąt.'],
-          ['bociana', 'W sobotę jest mecz. Kto wtedy przyjdzie do opery?'],
+          [
+            'bociana',
+            'W sobotę jest mecz. Kto wtedy przyjdzie do opery? Ostatnio też śpiewałam w dniu meczu. Przyszło dwunastu widzów, z których połowa pomyliła drzwi. Gdybym wiedziała, że piłkarze znowu wybiorą moją sobotę, od razu poprosiłabym o inny termin.',
+          ],
         ],
       },
-      [
-        'Boi się, że nikt nie przyjdzie.',
-        'Sama chce obejrzeć mecz.',
-        'Nie podobają jej się plakaty.',
-      ],
+      ['Prawie pustej sali.', 'Hałasu z boiska.', 'Spotkania z piłkarzami.'],
       0,
-      ['Где будет публика в субботу?', 'Where will the audience be on Saturday?'],
       [
-        'Все будут смотреть матч. Kto wtedy przyjdzie? – вопрос, на который ответ «никто».',
-        'Everybody will be watching the match. Kto wtedy przyjdzie? expects the answer “nobody”.',
+        'Сколько зрителей пришло в прошлый раз и сколько из них – к ней?',
+        'How many came last time, and how many of them came for her?',
+      ],
+      [
+        'Dwunastu widzów, z których połowa…: двенадцать зрителей, из них половина ошиблась дверью. Все остальные были на матче.',
+        'Dwunastu widzów, z których połowa…: twelve people, half of whom had the wrong door. The rest were at the match.',
       ]
     ),
     missing(
       [
-        ['teodor', 'No dobrze. Na kiedy chcesz go przełożyć?'],
-        ['bociana', 'Na niedzielę. Teodorze, nowe plakaty!'],
+        ['bociana', 'Przełóżmy go na niedzielę. Teodorze, nowe plakaty!'],
         ['narrator', 'Teodor pracuje całą noc.', { ...workshop, on: ['teodor'] }],
         ['narrator', 'Rano plakaty na niedzielę są gotowe. Bociana wpada znowu.', workshop],
       ],
-      ['bociana', 'Kochany, niedziela też jest nieaktualna! Coś mi ___. Mam sesję zdjęciową.'],
+      [
+        'bociana',
+        'Kochany, niedziela też jest nieaktualna! Coś mi ___: mam sesję zdjęciową, której w żaden sposób nie da się przełożyć.',
+      ],
       ['spadło', 'zginęło', 'wypadło'],
       2,
       [
@@ -566,11 +646,14 @@ export const threePosters = lesson(
         ['bociana', 'Do plakatu.'],
         [
           'narrator',
-          'Do pracowni przychodzi Karolina. Chce kupić bilet, ale nikt nie wie, na jaki dzień.',
+          'Do pracowni przychodzi Karolina, która chce kupić bilet. Nikt jednak nie wie, na jaki dzień.',
           { ...workshop, on: ['teodor', 'bociana', 'karolina'] },
         ],
         ['bociana', 'Mam! Poniedziałek o dwudziestej!'],
-        ['karolina', 'O dwudziestej jeszcze pracuję. Da się to przesunąć o godzinę?'],
+        [
+          'karolina',
+          'O dwudziestej jeszcze pracuję, a bardzo chciałabym cię usłyszeć. Czy dałoby się to przesunąć o godzinę?',
+        ],
         ['bociana', 'Dla ciebie, kochana, nawet o dwie! Zaczynamy o osiemnastej.'],
       ],
       'karolina',
@@ -587,7 +670,7 @@ export const threePosters = lesson(
       ]
     ),
     fact(
-      'Koncert będzie w poniedziałek o osiemnastej.',
+      'Teodor żałuje, że od razu wpisał na plakatach datę.',
       [
         ['narrator', 'Teodor pracuje drugą noc.', { ...workshop, on: ['teodor'] }],
         [
@@ -598,36 +681,49 @@ export const threePosters = lesson(
         ['teodor', 'Nic już nie zmieniamy, prawda?'],
         [
           'bociana',
-          'Oczywiście, że nie! Tylko jedna mała rzecz. W poniedziałki opera jest zamknięta.',
+          'Oczywiście, że nie! Tylko jedna mała rzecz. Opera napisała do mnie: „Uprzejmie przypominamy, że w poniedziałki budynek jest zamknięty dla publiczności”.',
         ],
-        ['teodor', 'Czyli mam sto pięćdziesiąt plakatów i ani jednego koncertu.'],
+        [
+          'teodor',
+          'Czyli nie spałem dwie noce, mam sto pięćdziesiąt plakatów i ani jednego koncertu. Powinienem był zostawić na nich puste miejsce, w które każdy wpisałby sobie taki dzień, jaki lubi.',
+        ],
       ],
-      false,
-      ['Работает ли опера в понедельник?', 'Is the opera open on Mondays?'],
+      true,
       [
-        'Opera jest zamknięta. Афиши есть, а концерта нет: ani jednego koncertu.',
-        'Opera jest zamknięta. There are posters, but no concert at all: ani jednego koncertu.',
+        'Powinienem był… – он говорит о том, чего не сделал.',
+        'Powinienem był…: he’s talking about something he didn’t do.',
+      ],
+      [
+        'Powinienem był zostawić – «надо было оставить». Так жалеют о том, чего уже не исправить.',
+        'Powinienem był zostawić: I should have left. That’s how you regret what can’t be changed any more.',
       ]
     ),
     scene(
-      'Dlaczego koncert może być w sobotę?',
+      'Dlaczego Teodorowi pasuje ta zmiana?',
       {
         lines: [
           ['narrator', 'Nagle dzwoni telefon. Bociana słucha i uśmiecha się coraz szerzej.'],
           [
             'bociana',
-            'Kochani, boisko jest pod wodą i odwołali mecz! Przekładamy koncert na sobotę!',
+            'Kochani, boisko jest pod wodą, więc odwołali mecz! Skoro nikt nie gra, przekładamy koncert na sobotę!',
           ],
           ['karolina', 'Przecież od soboty zaczęliśmy!'],
-          ['teodor', 'Nie szkodzi. Plakaty na sobotę wiszą już na dole.'],
+          [
+            'teodor',
+            'Nie szkodzi. Plakaty na sobotę wiszą już na dole, więc pierwszy raz w tym tygodniu mogę iść spać.',
+          ],
         ],
       },
-      ['Karolina nie pracuje w sobotę.', 'Opera kupiła nowe plakaty.', 'Meczu nie będzie.'],
-      2,
-      ['Что значит odwołać?', 'What does odwołać mean?'],
       [
-        'Odwołać – отменить. Матча не будет, и публика свободна.',
-        'Odwołać means to cancel. There’s no match, so the audience is free.',
+        'Sam chętnie obejrzałby mecz.',
+        'Bociana obiecała mu bilet.',
+        'Myśli, że pracę ma już za sobą.',
+      ],
+      2,
+      ['Что на эту субботу уже готово?', 'What has he already got ready for that Saturday?'],
+      [
+        'Афиши на субботу давно висят, и он собирается спать. Mieć coś za sobą – оставить что-то позади.',
+        'The Saturday posters are up already, so he can sleep. Mieć coś za sobą is to have something behind you.',
       ]
     ),
     scene(
@@ -641,15 +737,18 @@ export const threePosters = lesson(
           ],
           ['rudek', 'Dzień dobry. Na dole wisiały jakieś plakaty.'],
           ['teodor', 'Moje! A gdzie są teraz?'],
-          ['rudek', 'Wyrzuciłem. Wszystkie. Zasłaniały mi okno.'],
+          [
+            'rudek',
+            'Wyrzuciłem. Wszystkie. Zasłaniały mi okno. A przez to okno od trzydziestu lat patrzę, czy ktoś nie idzie.',
+          ],
         ],
       },
-      ['Znowu zrobić plakaty.', 'Umyć okno pana Rudka.', 'Odwołać mecz.'],
+      ['Zrobić plakaty jeszcze raz.', 'Umyć okno pana Rudka.', 'Odwołać sobotni koncert.'],
       0,
       ['Что стало с афишами на субботу?', 'What happened to the posters for Saturday?'],
       [
-        'Афиши на субботу Рудек выбросил: wyrzuciłem. Нужны новые.',
-        'Rudek threw the Saturday posters away: wyrzuciłem. New ones are needed.',
+        'Афиши на субботу Рудек выбросил: wyrzuciłem. Нужны новые, в четвёртый раз.',
+        'Rudek threw the Saturday posters away: wyrzuciłem. New ones are needed, for the fourth time.',
       ]
     ),
     finale(
@@ -680,7 +779,7 @@ export const riverAtFive = lesson(
   ['Джейсон зовёт всех купаться. В декабре.', 'Dzejson invites everyone for a swim. In December.'],
   [
     scene(
-      'Jakie plany ma Karolina na piątą rano?',
+      'Co Karolina naprawdę myśli o tym pomyśle?',
       {
         lines: [
           [
@@ -688,25 +787,36 @@ export const riverAtFive = lesson(
             'Grudzień. Karolina i Teodor piją u Dzejsona kawę. Za oknem pada śnieg, a Dzejson ma pomysł.',
             barber,
           ],
-          ['dzejson', 'W sobotę kąpiemy się w rzece! O piątej rano!'],
-          ['karolina', 'W grudniu?!'],
-          ['dzejson', 'Woda ma cztery stopnie. Ciało pracuje, głowa odpoczywa!'],
-          ['karolina', 'Dzięki, że o mnie pomyślałeś. Chętnie bym poszła, ale mam już plany.'],
+          [
+            'dzejson',
+            'W sobotę o piątej rano kąpiemy się w rzece! Woda ma cztery stopnie i właśnie o to chodzi: ciało pracuje, głowa odpoczywa, a po wyjściu człowiek czuje się o dziesięć lat młodszy. Gdybym odkrył to wcześniej, dziś chodziłbym jeszcze do przedszkola.',
+          ],
+          [
+            'karolina',
+            'W grudniu?! Dzięki, że o mnie pomyślałeś. Chętnie bym poszła, ale mam już plany.',
+          ],
           ['dzejson', 'Na piątą rano?'],
           ['karolina', 'Tak. Śpię.'],
         ],
       },
-      ['Idzie do pracy.', 'Zostaje w łóżku.', 'Jedzie nad rzekę.'],
-      1,
-      ['Что она отвечает последним словом?', 'What’s the last thing she says?'],
       [
-        'Śpię – «сплю». Вежливый отказ: спасибо, желание и ale с причиной.',
-        'Śpię: she’ll be asleep. A polite no: thanks, a wish, and ale with a reason.',
+        'Żałuje, że nie może pójść.',
+        'Nie ma na niego najmniejszej ochoty.',
+        'Uważa, że piątek byłby lepszy.',
+      ],
+      1,
+      ['Что у неё за «планы»?', 'What exactly are her “plans”?'],
+      [
+        'Dzięki, że…, chętnie bym…, ale… – формула вежливого отказа. А «планы» – это просто сон.',
+        'Dzięki, że…, chętnie bym…, ale… is the recipe for a polite no. Her “plans” are to be asleep.',
       ]
     ),
     missing(
-      [['dzejson', 'Teodorze, a ty?']],
-      ['teodor', 'Ja też ___ poszedł, ale niestety mam problem z uchem.'],
+      [['dzejson', 'Teodorze, a ty? Komu jak komu, ale tobie odpoczynek na pewno się przyda.']],
+      [
+        'teodor',
+        'Ja też ___ poszedł, ale niestety mam problem z uchem, które nie znosi zimnej wody.',
+      ],
       ['chętnie bym', 'na pewno', 'może innym razem'],
       0,
       ['Так начинают вежливый отказ.', 'This is how a polite refusal begins.'],
@@ -716,22 +826,23 @@ export const riverAtFive = lesson(
       ]
     ),
     fact(
-      'Teodor wymyślił problem z uchem, bo nie chce się kąpać.',
+      'Teodor odmawia, ponieważ źle słyszy.',
       [
         ['dzejson', 'Z uchem? Wczoraj słyszałeś przez ścianę, co jem!'],
-        ['teodor', 'No właśnie. Słyszę za dużo. Muszę odpocząć.'],
+        [
+          'teodor',
+          'No właśnie. Słyszę za dużo, i to nie tylko u ciebie, ale też na całej ulicy. Każdy lekarz powiedziałby mi, że potrzebuję ciszy.',
+        ],
         ['dzejson', 'Pod wodą jest bardzo cicho, Teodorze.'],
         ['teodor', 'Może innym razem. Na przykład w lipcu.'],
       ],
-      true,
+      false,
+      ['Что он слышал вчера через стену?', 'What did he hear through the wall yesterday?'],
       [
-        'Человек, который слышит сквозь стену, жалуется на ухо.',
-        'He can hear through a wall, and it’s his ear he complains about.',
+        'Слышит он прекрасно, даже słyszę za dużo. Ухо – отговорка, а może innym razem – вежливое «нет».',
+        'His hearing is excellent: słyszę za dużo. The ear is an excuse, and może innym razem is a polite “no”.',
       ],
-      [
-        'Слышит он прекрасно. Może innym razem, да ещё в июле – вежливое «нет».',
-        'His hearing is excellent. Może innym razem, and in July at that, is a polite “no”.',
-      ]
+      true
     ),
     next(
       [
@@ -740,7 +851,10 @@ export const riverAtFive = lesson(
           'Sobota, szósta rano. Karolina nie może spać, więc siedzi w kawiarni. Kawa, gazeta, nikogo znajomego.',
           cafe,
         ],
-        ['karolina', 'Nareszcie cisza. Cudownie.'],
+        [
+          'karolina',
+          'Nareszcie cisza. Cudownie. I pomyśleć, że mogłabym teraz stać po szyję w lodowatej wodzie!',
+        ],
         [
           'narrator',
           'Drzwi się otwierają. Wchodzi Teodor w wielkim szaliku.',
@@ -749,7 +863,11 @@ export const riverAtFive = lesson(
         ['karolina', 'Teodor? A twoje ucho?'],
       ],
       'teodor',
-      ['Dziękuję, woda była ciepła.', 'Dzień dobry, jestem Teodor.', 'Karolina? A twoje plany?'],
+      [
+        'Dziękuję, woda była ciepła.',
+        'Świetnie, idziemy razem nad rzekę!',
+        'Karolina? A twoje plany?',
+      ],
       2,
       [
         'Оба придумали отговорку, и оба пойманы.',
@@ -761,10 +879,13 @@ export const riverAtFive = lesson(
       ]
     ),
     scene(
-      'Dlaczego Dzejson nie kąpał się w rzece?',
+      'Dlaczego Dzejson nie wszedł do wody?',
       {
         lines: [
-          ['karolina', 'Skończyły się o piątej. Siadaj. Tylko ani słowa Dzejsonowi!'],
+          [
+            'karolina',
+            'Skończyły się o piątej. Siadaj, tylko ani słowa Dzejsonowi! Gdyby nas tu zobaczył, musielibyśmy się kąpać aż do wiosny.',
+          ],
           [
             'narrator',
             'Drzwi znowu się otwierają. Wchodzi Dzejson. Jest suchy i trochę smutny.',
@@ -772,43 +893,54 @@ export const riverAtFive = lesson(
           ],
           ['dzejson', 'Dzień dobry. Gorącą czekoladę, proszę. Bardzo gorącą.'],
           ['karolina', 'Dzejson? A rzeka?'],
-          ['dzejson', 'Miejsce było zajęte. Pływał tam pan Rudek. Powiedział, że lubi ciszę.'],
+          [
+            'dzejson',
+            'Wstałem o czwartej, szedłem godzinę przez śnieg, a na miejscu okazało się, że rzeka jest zajęta. Pływał tam pan Rudek, który oświadczył, że przychodzi nad rzekę wyłącznie dla ciszy. I popatrzył na mnie tak, że nawet nie zdjąłem czapki.',
+          ],
         ],
       },
-      ['Woda była za zimna.', 'Pan Rudek chciał być tam sam.', 'Zabolało go ucho.'],
-      1,
-      ['Кто уже был в реке и что он сказал?', 'Who was already in the river, and what did he say?'],
       [
-        'Lubi ciszę – вежливый способ сказать «уходи». И в реке Рудек охраняет свой покой.',
-        'Lubi ciszę is a polite way of saying “go away”. Rudek guards his peace even in a river.',
+        'Woda była dla niego za zimna.',
+        'Zrozumiał, że komuś by przeszkadzał.',
+        'Zabłądził w śniegu.',
+      ],
+      1,
+      ['Зачем туда ходит Рудек?', 'What does Rudek go there for?'],
+      [
+        'Wyłącznie dla ciszy – исключительно ради тишины. Это вежливое «уходи», и Джейсон его понял.',
+        'Wyłącznie dla ciszy, purely for the silence, is a polite way of saying “go away”. Dzejson took the hint.',
       ]
     ),
     scene(
-      'Co naprawdę robią w kawiarni Karolina i Teodor?',
+      'Dlaczego Karolina i Teodor czują się niezręcznie?',
       {
         lines: [
           ['narrator', 'Dzejson patrzy na Karolinę, potem na Teodora, potem na dwie duże kawy.'],
           ['dzejson', 'Chwileczkę. A co wy tu robicie?'],
-          ['karolina', 'My? Czekamy na ciebie! Prawda, Teodorze?'],
+          ['karolina', 'My? Czekamy na ciebie! Baliśmy się, że zmarzniesz. Prawda, Teodorze?'],
           ['teodor', 'Ja… leczę ucho. Kawą.'],
         ],
       },
-      ['Leczą ucho Teodora.', 'Czekają na Dzejsona.', 'Chowają się przed Dzejsonem.'],
+      [
+        'Martwią się o zdrowie Dzejsona.',
+        'Nie mają czym zapłacić za kawę.',
+        'Ich wymówki właśnie wyszły na jaw.',
+      ],
       2,
       [
-        'Помнишь, что Каролина сказала Теодору о Джейсоне?',
-        'Remember what Karolina told Teodor about Dzejson?',
+        'Где оба должны были быть в это время, по их словам?',
+        'Where did they both say they’d be at this hour?',
       ],
       [
-        'Оба отказались купаться и надеялись, что Джейсон не узнает: ani słowa Dzejsonowi.',
-        'They both said no to the swim and hoped Dzejson wouldn’t find out: ani słowa Dzejsonowi.',
+        'Она «спит», у него «болит ухо», а оба сидят в кафе. Wyjść na jaw – раскрыться, стать явным.',
+        'She’s “asleep”, he’s “ill”, and here they are over coffee. Wyjść na jaw is to come to light.',
       ]
     ),
     finale(
       [
         [
           'narrator',
-          'Drzwi otwierają się trzeci raz. Wchodzi pan Rudek. Z jego futra kapie woda.',
+          'Drzwi otwierają się trzeci raz. Wchodzi pan Rudek, z którego futra kapie woda.',
           { ...cafe, on: ['karolina', 'teodor', 'dzejson', 'rudek'] },
         ],
         ['rudek', 'Rzeka już wolna. Niestety moje futro schnie trzy dni.'],

@@ -3,6 +3,8 @@ import type { Lesson, Stage, Task } from '../concert/schema.ts';
 import { everybodyOn, isActor, linesOf, names, playersOf } from '../concert/tale.ts';
 
 export const FACT = ['Prawda', 'Fałsz'];
+/** The third answer of the state exam: the text does not say. */
+export const UNKNOWN = 'Nie wiadomo';
 export const isFact = (t: Task) =>
   t.kind === 'choice' && t.options.some((o) => FACT.includes(String(o)));
 /** The right option is all of the next line. */

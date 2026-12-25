@@ -18,7 +18,7 @@ export const pageSeventeen = lesson(
   ],
   [
     scene(
-      'Dlaczego Szarlotka dzwoni do Teodora?',
+      'Dlaczego Szarlotka nie woła Karoliny?',
       {
         lines: [
           [
@@ -28,23 +28,26 @@ export const pageSeventeen = lesson(
           ],
           [
             'narrator',
-            'Szarlotka dzwoni do Teodora. Teodor siedzi już w pociągu i pije herbatę.',
+            'Szarlotka dzwoni do Teodora, który siedzi już w pociągu i pije herbatę.',
             { ...flood, far: { at: 'train', on: ['teodor'] } },
           ],
-          ['szarlotka', 'Teodorze! Odpadła jakaś rura i zza pralki leje się woda!'],
+          [
+            'szarlotka',
+            'Teodorze, ratunku! Ja tylko włączyłam pralkę i nagle odpadła jakaś rura! Zza pralki leje się woda, a ja nie wiem, co robić! Karoliny nie wołam, bo jeszcze śpi i nie chcę jej budzić!',
+          ],
           [
             'teodor',
-            'Spokojnie. Mamy na to instrukcję. Zielony segregator, strona siedemnasta. Leży na pralce.',
+            'Spokojnie, mamy na to instrukcję, którą napisałem zaraz po przeprowadzce. Zielony segregator, strona siedemnasta. Leży tam, gdzie zawsze, czyli na pralce.',
           ],
           ['szarlotka', 'Już nie leży! Właśnie przepłynął obok mnie!'],
         ],
       },
-      ['Nie może znaleźć dywanika.', 'W łazience leje się woda.', 'Boi się, że Teodor zaśpi.'],
+      ['Karolina jest już w pracy.', 'Chce, żeby się wyspała.', 'Karolina nie zna instrukcji.'],
       1,
-      ['Что случилось за стиральной машиной?', 'What has happened behind the washing machine?'],
+      ['Что Каролина делает в шесть утра?', 'What is Karolina doing at six in the morning?'],
       [
-        'Zza pralki leje się woda: отвалилась труба. Коврик уже плавает, и папка тоже.',
-        'Zza pralki leje się woda: a pipe has come off. The rug is afloat already, and so is the binder.',
+        'Nie chcę jej budzić – не хочу её будить. Поэтому Шарлотка звонит Теодору, хотя он уже в поезде.',
+        'Nie chcę jej budzić: I don’t want to wake her. So she rings Teodor, although he’s already on a train.',
       ]
     ),
     missing(
@@ -67,7 +70,10 @@ export const pageSeventeen = lesson(
         lines: [
           ['teodor', 'Punkt drugi. Zanim otworzysz drzwi…'],
           ['szarlotka', 'Otworzyłam! Wreszcie coś widać!'],
-          ['teodor', '…połóż ręczniki na progu.'],
+          [
+            'teodor',
+            '…połóż ręczniki na progu. W przeciwnym razie woda popłynie do kuchni, a kuchnia to już zupełnie inna strona.',
+          ],
           ['narrator', 'Woda płynie do kuchni. Razem z dywanikiem.'],
         ],
       },
@@ -82,8 +88,8 @@ export const pageSeventeen = lesson(
         'What had to be done before opening the door?',
       ],
       [
-        'Сначала полотенца, потом дверь. Но Шарлотка опять не дослушала.',
-        'Towels first, then the door. But once again Szarlotka didn’t wait for the end of the sentence.',
+        'W przeciwnym razie – иначе. Сначала полотенца, потом дверь, но Шарлотка опять не дослушала.',
+        'W przeciwnym razie means otherwise. Towels first, then the door, but once again Szarlotka didn’t wait for the end of the sentence.',
       ]
     ),
     next(
@@ -94,7 +100,10 @@ export const pageSeventeen = lesson(
           { at: 'flood', on: ['szarlotka', 'karolina'], far: { at: 'train', on: ['teodor'] } },
         ],
         ['karolina', 'Co tu się dzieje?!'],
-        ['teodor', 'Karolino, spokojnie. Jesteśmy dopiero przy punkcie drugim.'],
+        [
+          'teodor',
+          'Karolino, spokojnie. Jesteśmy dopiero przy punkcie drugim, ale wszystko idzie zgodnie z planem.',
+        ],
       ],
       'karolina',
       [
@@ -112,58 +121,78 @@ export const pageSeventeen = lesson(
         'Zakręć zawór: turn off the valve. The most important thing comes first, not ninth.',
       ]
     ),
-    fact(
-      'Karolina boi się, że woda zalała sąsiada.',
-      [
-        [
-          'szarlotka',
-          'Zakręciłam! Już nie leci!',
-          { at: 'puddle', on: ['szarlotka', 'karolina'], far: { at: 'train', on: ['teodor'] } },
-        ],
-        ['teodor', 'Ale zawór jest dopiero w punkcie dziewiątym…'],
-        [
-          'narrator',
-          'Pociąg wjeżdża do tunelu i Teodor znika. W domu robi się cicho.',
-          { at: 'puddle', on: ['szarlotka', 'karolina'] },
-        ],
-        ['szarlotka', 'Tylko że pokrętło zostało mi w łapie. Co mam z nim zrobić?'],
-        ['karolina', 'Nie teraz, Szarlotko! Ktoś puka. A pod nami mieszka pan Rudek!'],
-      ],
-      true,
-      ['Кто живёт pod nami, под ними?', 'Who lives pod nami, below them?'],
-      [
-        'Вода течёт вниз, а pod nami mieszka pan Rudek. Zalać sąsiada – залить соседа.',
-        'Water runs down, and pod nami mieszka pan Rudek. Zalać sąsiada: to flood a neighbour.',
-      ]
-    ),
     scene(
-      'Co się stało w kuchni pana Rudka?',
+      'Dlaczego zawór jest dopiero w punkcie dziewiątym?',
       {
         lines: [
           [
-            'narrator',
-            'W drzwiach stoi pan Rudek, sąsiad z dołu. W jednej łapie ma kawę, a w drugiej otwarty parasol.',
-            { at: 'puddle', on: ['szarlotka', 'karolina', 'rudek'] },
+            'szarlotka',
+            'Zakręciłam! Już nie leci!',
+            { at: 'puddle', on: ['szarlotka', 'karolina'], far: { at: 'train', on: ['teodor'] } },
           ],
-          ['rudek', 'Dzień dobry. W mojej kuchni pada.'],
+          [
+            'teodor',
+            'Ale zawór jest dopiero w punkcie dziewiątym! Gdyby był w pierwszym, nikt nie przeczytałby pozostałych ośmiu, a ja pisałem je przez cały weekend. Dlatego najważniejsze rzeczy umieszczam zawsze na końcu.',
+          ],
+          [
+            'narrator',
+            'Pociąg wjeżdża do tunelu i Teodor znika. W domu robi się cicho.',
+            { at: 'puddle', on: ['szarlotka', 'karolina'] },
+          ],
+          ['szarlotka', 'Tylko że pokrętło zostało mi w łapie. Co mam z nim zrobić?'],
+          ['karolina', 'Nie teraz, Szarlotko! Ktoś puka. A pod nami mieszka pan Rudek!'],
         ],
       },
-      ['Pan Rudek rozlał kawę.', 'Ktoś nie zamknął okna.', 'Z sufitu leci woda.'],
-      2,
-      ['Рудек живёт этажом ниже.', 'Rudek lives one floor below.'],
       [
-        'W kuchni pada – так Рудек вежливо сообщает, что его залили. Поэтому и зонт.',
-        'W kuchni pada is Rudek’s polite way of saying that he’s been flooded. Hence the umbrella.',
+        'Teodor przypomniał sobie o nim za późno.',
+        'Zdaniem Teodora zawór nie jest ważny.',
+        'Teodor chce, żeby czytano całą stronę.',
+      ],
+      2,
+      [
+        'Что было бы, если бы вентиль стоял в первом пункте?',
+        'What would happen if the valve came first?',
+      ],
+      [
+        'Gdyby był w pierwszym, nikt nie przeczytałby pozostałych: будь он в первом, остальные никто бы не прочитал. Теодор прячет главное нарочно.',
+        'Gdyby był w pierwszym, nikt nie przeczytałby pozostałych: if it came first, nobody would read the others. Teodor hides the main thing on purpose.',
       ]
+    ),
+    fact(
+      'Karolina żałuje, że nikt jej nie obudził.',
+      [
+        [
+          'narrator',
+          'W drzwiach stoi pan Rudek, sąsiad z dołu. W jednej łapie ma kawę, a w drugiej otwarty parasol.',
+          { at: 'puddle', on: ['szarlotka', 'karolina', 'rudek'] },
+        ],
+        ['rudek', 'Dzień dobry. W mojej kuchni pada. Sprawdziłem, na dworze jest sucho.'],
+        [
+          'karolina',
+          'Bardzo pana przepraszam! Gdyby ktoś mnie obudził, zakręciłabym wodę, zanim spadłaby na pana pierwsza kropla. Niestety w tym domu najpierw czyta się instrukcję.',
+        ],
+      ],
+      true,
+      [
+        'Что сделала бы Каролина, если бы её разбудили?',
+        'What would Karolina have done if somebody had woken her?',
+      ],
+      [
+        'Gdyby ktoś mnie obudził, zakręciłabym wodę: она бы сразу перекрыла воду. Но её не разбудили, и теперь у Рудека капает с потолка.',
+        'Gdyby ktoś mnie obudził, zakręciłabym wodę: she’d have turned the water off at once. Nobody woke her, and now it’s dripping from Rudek’s ceiling.',
+      ],
+      true
     ),
     finale(
       [
-        ['szarlotka', 'Ojej, panie Rudku! Bardzo przepraszam! Już wycieram!'],
-        ['narrator', 'Pan Rudek podaje Karolinie swoją kawę, wyjmuje mały zeszyt i coś zapisuje.'],
+        [
+          'narrator',
+          'Karolina i Szarlotka wycierają podłogę. Pan Rudek odstawia kawę, wyjmuje mały zeszyt i coś zapisuje.',
+        ],
         ['karolina', 'Co pan tam pisze?'],
         [
           'rudek',
-          'Nic takiego. Proszę się nie spieszyć. Zanim pani skończy, dopiję kawę. Na wszelki wypadek pod parasolem.',
+          'Nic takiego. Proszę się nie spieszyć. Zanim panie skończą, dopiję kawę. Na wszelki wypadek pod parasolem.',
         ],
       ],
       [
@@ -190,26 +219,30 @@ export const radiator = lesson(
   ],
   [
     scene(
-      'Jaki problem mają Karolina i Szarlotka?',
+      'Jak Szarlotka patrzy na tę sytuację?',
       {
         lines: [
           [
             'narrator',
-            'Piątek wieczorem. Karolina i Szarlotka siedzą w domu w płaszczach. W mieszkaniu jest czternaście stopni.',
+            'Piątek wieczorem. Karolina i Szarlotka siedzą w domu w płaszczach, bo w mieszkaniu jest czternaście stopni.',
             flat,
           ],
-          ['karolina', 'Kaloryfer przestał grzać we wtorek. Dziś jest piątek. Zaraz zamarznę!'],
-          ['szarlotka', 'Za to zaczął mówić!'],
-          ['karolina', 'Kto zaczął mówić?'],
-          ['szarlotka', 'Kaloryfer! Rano powiedział: „Następny, proszę!”'],
+          [
+            'karolina',
+            'Kaloryfer przestał grzać we wtorek, a dziś jest piątek! Śpię w czapce, jem w rękawiczkach, a herbata, którą zrobiłam pięć minut temu, jest już zimna. Zaraz zamarznę!',
+          ],
+          ['szarlotka', 'Za to kaloryfer zaczął mówić! Dziś rano powiedział: „Następny, proszę!”'],
         ],
       },
-      ['Kaloryfer nie chce mówić.', 'Zgubiły ciepłe płaszcze.', 'W mieszkaniu jest zimno.'],
+      ['Boi się zepsutego kaloryfera.', 'Jest zła na Karolinę.', 'Widzi w niej coś dobrego.'],
       2,
-      ['Почему дома сидят в пальто?', 'Why are they sitting at home in their coats?'],
       [
-        'Przestał grzać – перестал греть. Говорит батарея как раз прекрасно.',
-        'Przestał grzać: it stopped heating. Talking is the one thing it does well.',
+        'Сравни, что говорит о батарее Каролина, а что – Шарлотка.',
+        'Compare what Karolina says about the radiator and what Szarlotka says.',
+      ],
+      [
+        'Za to – зато. Батарея не греет, зато разговаривает: Шарлотка и тут нашла хорошую сторону.',
+        'Za to means “but at least”. The radiator doesn’t heat, but at least it talks: Szarlotka looks on the bright side.',
       ]
     ),
     missing(
@@ -217,10 +250,13 @@ export const radiator = lesson(
         ['karolina', 'Kaloryfery nie mówią. Dzwonię po fachowca!'],
         [
           'narrator',
-          'Na dole wisi ogłoszenie: „Złota rączka. Naprawiam wszystko!” Karolina wybiera numer.',
+          'Na dole wisi ogłoszenie: „Złota rączka. Naprawiam wszystko, nawet to, co jeszcze działa!” Karolina wybiera numer.',
         ],
       ],
-      ['karolina', 'Dzień dobry, chciałabym ___ usterkę. Kaloryfer przestał grzać.'],
+      [
+        'karolina',
+        'Dzień dobry, chciałabym ___ usterkę. Kaloryfer przestał grzać, a mamy środek zimy!',
+      ],
       ['zgłosić', 'zaprosić', 'pożyczyć'],
       0,
       [
@@ -233,7 +269,7 @@ export const radiator = lesson(
       ]
     ),
     scene(
-      'Co znaczy „złota rączka”?',
+      'Jak Dzejson tłumaczy, że ma dwa zawody?',
       {
         lines: [
           [
@@ -246,23 +282,29 @@ export const radiator = lesson(
             'Następny, proszę! To znaczy: dzień dobry! Mam czas najwcześniej za dwa tygodnie.',
           ],
           ['karolina', 'Dzejson?! To ty jesteś złotą rączką? Przecież jesteś fryzjerem!'],
-          ['dzejson', 'Rano włosy, wieczorem rury. Umiem naprawić wszystko! Kto, jak nie ja?'],
+          [
+            'dzejson',
+            'Rano włosy, wieczorem rury! To prawie ten sam zawód: i tu, i tu najważniejsza jest ciepła woda, a klient, który czeka za długo, robi się nerwowy. Umiem naprawić wszystko! Kto, jak nie ja?',
+          ],
         ],
       },
       [
-        'Ktoś, kto sprzedaje złoto.',
-        'Ktoś, kto umie wszystko naprawić.',
-        'Ktoś, kto robi piękne fryzury.',
+        'Jego zdaniem są do siebie podobne.',
+        'Fryzjer zarabia jego zdaniem za mało.',
+        'Fryzjerem jest tylko dla przyjemności.',
       ],
-      1,
-      ['Чем Джейсон занят по вечерам?', 'What does Dzejson do in the evenings?'],
+      0,
       [
-        'Złota rączka, «золотая ручка» – мастер на все руки: umie naprawić wszystko.',
-        'Złota rączka, a “golden hand”, is a handyman who can fix anything.',
+        'Что общего у волос и труб, если верить Джейсону?',
+        'What do hair and pipes have in common, according to Dzejson?',
+      ],
+      [
+        'Prawie ten sam zawód – почти та же профессия. А złota rączka, «золотая ручка» – мастер на все руки.',
+        'Prawie ten sam zawód: almost the same job. And a złota rączka, a “golden hand”, is a handyman who can fix anything.',
       ]
     ),
     fact(
-      'Dzejson myśli, że problem jest w piwnicy.',
+      'Dzejson jest pewien, że nikt nie zakręcił zaworu.',
       [
         [
           'narrator',
@@ -271,16 +313,19 @@ export const radiator = lesson(
         ],
         [
           'dzejson',
-          'Kaloryfer jest w porządku. To na pewno piec w piwnicy. Albo ktoś zakręcił jakiś zawór.',
+          'Kaloryfer jest w porządku. Jeżeli zimno jest w całym domu, to na pewno coś się stało z piecem w piwnicy. Chyba że ktoś zakręcił jakiś zawór.',
         ],
         ['szarlotka', 'Ja! Ten za pralką! A potem pokrętło…'],
         ['karolina', 'Nie teraz, Szarlotko! Zaraz zamarznę. Idziemy do piwnicy!'],
       ],
-      true,
-      ['Где стоит piec, котёл?', 'Where is the piec, the boiler?'],
+      false,
       [
-        'To na pewno piec w piwnicy: батарея в порядке, значит, дело в котле. А Шарлотку опять не дослушали.',
-        'To na pewno piec w piwnicy: the radiator is fine, so it must be the boiler. And once again nobody let Szarlotka finish.',
+        'Что добавляет Джейсон после слов chyba że?',
+        'What does Dzejson add after the words chyba że?',
+      ],
+      [
+        'Chyba że ktoś zakręcił zawór – «разве что кто-то перекрыл вентиль». Джейсон это допускает, но Шарлотку опять не дослушали.',
+        'Chyba że means unless. Dzejson thinks it’s possible, but once again nobody let Szarlotka finish.',
       ]
     ),
     scene(
@@ -295,18 +340,18 @@ export const radiator = lesson(
           ['karolina', 'Pan Rudek?! Co pan tu robi?'],
           [
             'rudek',
-            'Śpię. W mojej kuchni od poniedziałku kapie z sufitu. A tu jest ciepło, sucho i cicho.',
+            'Śpię. W poniedziałek w mojej kuchni zaczęło kapać z sufitu i do dziś nie przestało. Tu natomiast jest ciepło, sucho i cicho, dlatego przyniosłem sobie fotel.',
           ],
           [
             'dzejson',
-            'A co pan ma za poduszką? Termostat! Pan go grzeje, a on myśli, że w całym domu jest ciepło!',
+            'A co pan ma za poduszką? Termostat, od którego zależy ogrzewanie całego domu! Pan go grzeje, a on myśli, że wszędzie jest ciepło, i wyłącza piec!',
           ],
         ],
       },
       [
         'Szarlotka zakręciła zły zawór.',
-        'Pan Rudek spał przy termostacie.',
-        'W piwnicy było za zimno.',
+        'Ciepły termostat wyłączył piec.',
+        'Pan Rudek zepsuł stary piec.',
       ],
       1,
       [
@@ -314,8 +359,8 @@ export const radiator = lesson(
         'What does a thermostat think with a warm back against it?',
       ],
       [
-        'Термостату тепло от Рудека, вот он и решил, что топить не надо.',
-        'Rudek keeps the thermostat warm, so it has decided that no heating is needed.',
+        'Рудек греет термостат, тот решает, что тепло везде, и выключает котёл. Сам котёл в порядке.',
+        'Rudek keeps the thermostat warm, so it decides that the whole house is warm and switches the boiler off. The boiler itself is fine.',
       ]
     ),
     next(
@@ -330,7 +375,10 @@ export const radiator = lesson(
           },
         ],
         ['szarlotka', 'Kaloryfer zaczął grzać! I słyszę każde wasze słowo!'],
-        ['rudek', 'Bardzo się cieszę. Ale w mojej kuchni dalej kapie.'],
+        [
+          'rudek',
+          'Bardzo się cieszę. W mojej kuchni jednak dalej kapie, a fotel, w którym wreszcie się wyspałem, muszę teraz zanieść na górę.',
+        ],
       ],
       'dzejson',
       [
@@ -386,21 +434,24 @@ export const twoInTheMorning = lesson(
             night,
           ],
           ['karolina', 'Pan Rudek? O drugiej w nocy?'],
-          ['rudek', 'Przepraszam, że przeszkadzam. U mnie słychać pani muzykę. Całą.'],
+          [
+            'rudek',
+            'Przepraszam, że przeszkadzam. U mnie słychać pani muzykę. Całą. Co gorsza, refren, którego nigdy nie chciałem poznać, znam już na pamięć i nucę go, zamiast spać.',
+          ],
           ['karolina', 'Ojej! Dlaczego pan wcześniej nie zapukał?'],
           ['rudek', 'Pukałem. Łyżką w kaloryfer. Trzy razy. Co noc.'],
         ],
       },
-      ['Przeszkadza mu muzyka.', 'Szuka swojej łyżki.', 'Zepsuł mu się kaloryfer.'],
+      ['Przeszkadza mu muzyka.', 'Szuka swojej łyżki.', 'Uczy się piosenki.'],
       0,
       ['Что слышно у Рудека?', 'What can be heard at Rudek’s?'],
       [
-        'U mnie słychać pani muzykę. И не часть, а всю: całą.',
-        'U mnie słychać pani muzykę. And not just a part of it: całą.',
+        'U mnie słychać pani muzykę. И не часть, а всю: całą. Припев он выучил поневоле.',
+        'U mnie słychać pani muzykę. And not just a part of it: całą. He never wanted to know the chorus by heart.',
       ]
     ),
     missing(
-      [['karolina', 'W kaloryfer? Nic nie słyszałam!']],
+      [['karolina', 'W kaloryfer? Nic nie słyszałam, bo muzyka była za głośna!']],
       ['rudek', 'No właśnie. Czy ___ pani trochę ściszyć muzykę?'],
       ['mogłabyś', 'mogłaby', 'mógłby'],
       1,
@@ -411,26 +462,35 @@ export const twoInTheMorning = lesson(
       ]
     ),
     scene(
-      'Dlaczego Bociana śpiewa w nocy?',
+      'Kiedy Bociana przestałaby śpiewać?',
       {
         lines: [
-          ['karolina', 'Chętnie, ale wtedy słychać Bocianę. Proszę posłuchać.'],
-          ['narrator', 'Karolina ścisza muzykę. Teraz słychać śpiew.'],
+          [
+            'karolina',
+            'Chętnie, ale puszczam muzykę tylko dlatego, że bez niej słychać Bocianę. Od kilku dni śpiewa po nocach tak smutno, że nie mogę przy tym zasnąć. Proszę posłuchać.',
+          ],
           [
             'narrator',
-            'Idą piętro wyżej. Drzwi otwiera Bociana. Śpiewa głośno i bardzo smutno.',
+            'Karolina ścisza muzykę i teraz słychać śpiew. Idą piętro wyżej. Drzwi otwiera Bociana, która śpiewa głośno i bardzo smutno.',
             { ...night, on: ['karolina', 'rudek', 'bociana'] },
           ],
           ['karolina', 'Bociano, mogłabyś śpiewać trochę ciszej?'],
-          ['bociana', 'Kochana, ja nie śpiewam! Ja protestuję! Nade mną ktoś chodzi w butach!'],
+          [
+            'bociana',
+            'Kochana, ja nie śpiewam! Ja protestuję! Od soboty co noc ktoś chodzi nade mną w butach, które stukają jak końskie kopyta! Gdyby chodził w kapciach, spałabym jak dziecko!',
+          ],
         ],
       },
-      ['Ma jutro ważny koncert.', 'Lubi muzykę Karoliny.', 'Ktoś nad nią głośno chodzi.'],
+      [
+        'Gdyby pan Rudek poprosił o bis.',
+        'Gdyby Karolina wyłączyła muzykę.',
+        'Gdyby sąsiad z góry zdjął buty.',
+      ],
       2,
       ['Против чего она протестует?', 'What is she protesting against?'],
       [
-        'Nade mną – надо мной. Кто-то ходит наверху в ботинках, и она поёт в знак протеста.',
-        'Nade mną means above me. Somebody upstairs is walking about in shoes, so she sings in protest.',
+        'Gdyby chodził w kapciach, spałabym: ходи он в тапках, она бы спала. Nade mną – надо мной, то есть мешают шаги сверху.',
+        'Gdyby chodził w kapciach, spałabym: if he wore slippers, she’d be asleep. Nade mną means above me, so it’s the steps upstairs.',
       ]
     ),
     next(
@@ -442,7 +502,7 @@ export const twoInTheMorning = lesson(
         ],
         [
           'professor',
-          'Najmocniej państwa przepraszam! Od soboty co noc ktoś do mnie puka. Zawsze trzy razy.',
+          'Najmocniej państwa przepraszam! Od soboty co noc ktoś do mnie puka, zawsze trzy razy. Wstaję, otwieram, a na schodach nie ma nikogo. Chodzę więc po pokoju i czekam, aż ten nieśmiały gość wróci.',
         ],
         ['karolina', 'I dlatego zakłada pan buty?'],
       ],
@@ -463,14 +523,17 @@ export const twoInTheMorning = lesson(
       'Od czego zaczął się cały hałas?',
       {
         lines: [
-          ['professor', 'Moim zdaniem ten gość puka łyżką.'],
+          [
+            'professor',
+            'Moim zdaniem ten gość puka łyżką, i to w coś metalowego. Do drzwi puka się zupełnie inaczej.',
+          ],
           ['narrator', 'Wszyscy powoli patrzą na pana Rudka. Pan Rudek patrzy w sufit.'],
           ['rudek', 'Ładny sufit.'],
           [
             'karolina',
-            'Czyli pan puka, profesor chodzi, Bociana protestuje, a ja puszczam muzykę…',
+            'Czyli profesor chodzi dlatego, że pan puka, Bociana protestuje dlatego, że profesor chodzi, a ja puszczam muzykę, żeby nie słyszeć Bociany…',
           ],
-          ['rudek', '…a ja pukam. Rozumiem.'],
+          ['rudek', '…a ja pukam, bo słyszę pani muzykę. Rozumiem.'],
         ],
       },
       [
@@ -486,25 +549,35 @@ export const twoInTheMorning = lesson(
       ]
     ),
     fact(
-      'Pan Rudek chce, żeby Bociana dalej śpiewała.',
+      'Pan Rudek jest wreszcie zadowolony z ciszy.',
       [
-        ['professor', 'Proponuję tak: na trzy wszyscy przestajemy. Raz, dwa, trzy!'],
+        [
+          'professor',
+          'Proponuję, żebyśmy wszyscy przestali jednocześnie. Jeżeli przestanie tylko jedna osoba, reszta będzie hałasować dalej i jutro znów spotkamy się na schodach. A więc na trzy. Raz, dwa, trzy!',
+        ],
         ['narrator', 'W całym domu robi się cicho. Bardzo cicho. Mija pięć minut.'],
         ['bociana', 'Kochani, teraz jest za cicho. W ogóle nie zasnę.'],
-        ['rudek', 'Pani Bociano… Czy mogłaby pani zaśpiewać kołysankę? Tylko cicho.'],
+        [
+          'rudek',
+          'Pani Bociano… Cisza, na którą tak długo czekałem, jest jakaś pusta. Czy mogłaby pani zaśpiewać kołysankę? Tylko cicho.',
+        ],
       ],
-      true,
-      ['Что такое kołysanka?', 'What is a kołysanka?'],
+      false,
       [
-        'Kołysanka – колыбельная. Рудек пришёл за тишиной, а уходит с песней. Но только тихой: tylko cicho.',
-        'A kołysanka is a lullaby. Rudek came for silence and asks for a song. A quiet one, though: tylko cicho.',
-      ]
+        'Какой оказалась тишина, которой он так ждал?',
+        'He’s been waiting for this silence. What does he think of it now?',
+      ],
+      [
+        'Jakaś pusta – какая-то пустая. Рудек пришёл за тишиной, а просит kołysankę, колыбельную. Правда, тихую: tylko cicho.',
+        'Jakaś pusta: somehow empty. Rudek came for silence and asks for a kołysanka, a lullaby. A quiet one, though: tylko cicho.',
+      ],
+      true
     ),
     finale(
       [
         [
           'narrator',
-          'Bociana śpiewa. Po minucie wszyscy śpią na schodach. Pan Rudek mruczy najgłośniej.',
+          'Bociana śpiewa. Po minucie wszyscy śpią na schodach, mimo że jest tam zimno i twardo. Pan Rudek mruczy najgłośniej.',
         ],
       ],
       [
@@ -541,7 +614,7 @@ export const whoseTurn = lesson(
           ],
           [
             'karolina',
-            'Za godzinę przychodzi moja mama. Wie, że pralka nie działa. Ale nie wie, że mamy tu górę prania!',
+            'Za godzinę przychodzi moja mama, która zauważa każdy okruszek! Wie, że pralka nie działa, bo sama jej o tym powiedziałam. Nie wie jednak, że przez ten miesiąc urosła nam tu góra prania, wyższa ode mnie!',
           ],
           ['szarlotka', 'Właśnie, pralka! Chciałam ci powiedzieć, że…'],
           [
@@ -550,7 +623,7 @@ export const whoseTurn = lesson(
           ],
           [
             'narrator',
-            'Na ścianie wisi grafik Teodora. W styczniu sprząta Teodor, w lutym Karolina, a w marcu Szarlotka.',
+            'Na ścianie wisi grafik, który ułożył Teodor. W styczniu sprząta on sam, w lutym Karolina, a w marcu Szarlotka.',
           ],
         ],
       },
@@ -566,20 +639,36 @@ export const whoseTurn = lesson(
       ]
     ),
     scene(
-      'Co znaczy „na zapas”?',
+      'Po co Szarlotka sprzątała w lutym?',
       {
         lines: [
-          ['szarlotka', 'Ale ja już posprzątałam! Cztery razy w lutym! Na zapas!'],
-          ['karolina', 'Łazienki nie można posprzątać na zapas!'],
-          ['szarlotka', 'Dlaczego? Zupę można ugotować na zapas!'],
+          [
+            'szarlotka',
+            'Ale ja już posprzątałam! Cztery razy w lutym, chociaż to był twój miesiąc! Zrobiłam to na zapas, żeby w marcu mieć spokój!',
+          ],
+          [
+            'karolina',
+            'Łazienki nie można posprzątać na zapas! Kurz, który spadnie jutro, dzisiaj jeszcze nie istnieje.',
+          ],
+          [
+            'szarlotka',
+            'Dlaczego? Zupę można ugotować na zapas, mimo że głodna będę dopiero jutro!',
+          ],
         ],
       },
-      ['Wcześniej, niż trzeba.', 'Bardzo dokładnie.', 'W ostatniej chwili.'],
-      0,
-      ['Сейчас март. А когда она убирала?', 'It’s March now. When did she do the cleaning?'],
       [
-        'Na zapas – впрок, заранее. С супом получается, с ванной нет.',
-        'Na zapas means ahead of time, for later. It works with soup, but not with a bathroom.',
+        'Żeby mieć wolny marzec.',
+        'Żeby zrobić miejsce na zupę.',
+        'Żeby Karolina posprzątała jutro.',
+      ],
+      0,
+      [
+        'Сейчас март. Зачем было убирать заранее?',
+        'It’s March now. What was the point of doing it early?',
+      ],
+      [
+        'Na zapas – впрок, заранее: żeby w marcu mieć spokój. С супом получается, с ванной нет.',
+        'Na zapas means ahead of time: żeby w marcu mieć spokój, to be left in peace in March. It works with soup, but not with a bathroom.',
       ]
     ),
     missing(
@@ -609,7 +698,7 @@ export const whoseTurn = lesson(
         ['karolina', 'Dzejson, dobrze, że jesteś! Podobno dziś ty sprzątasz naszą łazienkę.'],
         [
           'dzejson',
-          'Ja? Nie, ja zamieniłem się z Bocianą. Zrobiłem jej fryzurę, a ona posprząta za mnie.',
+          'Ja? Nie, spokojna głowa, wszystko załatwione! Mam dziś za dużo klientów, więc zamieniłem się z Bocianą. Zrobiłem jej fryzurę, nad którą pracowałem trzy godziny, a ona posprząta za mnie.',
         ],
         ['karolina', 'Ale Bociana tu nie mieszka!'],
       ],
@@ -633,18 +722,18 @@ export const whoseTurn = lesson(
           ],
           [
             'rudek',
-            'Dzień dobry. Podobno teraz moja kolej. Zamieniłem się z panią Bocianą. Ona nie śpiewa przez tydzień, a ja sprzątam za nią.',
+            'Dzień dobry. Podobno teraz moja kolej. Zamieniłem się z panią Bocianą: ona nie śpiewa przez tydzień, a ja sprzątam za nią. Gdyby obiecała miesiąc, umyłbym też okna.',
           ],
           ['karolina', 'Panie Rudku, nie trzeba! Naprawdę! Sami posprzątamy!'],
           [
             'narrator',
-            'Karolina szybko staje przed pralką. Pralka też należy do pana Rudka, a on jeszcze nie wie, że jest zepsuta.',
+            'Karolina szybko staje przed pralką, która też należy do pana Rudka. Nikt mu jeszcze nie powiedział, że od miesiąca nie działa.',
           ],
         ],
       },
       [
-        'Że pan Rudek zobaczy zepsutą pralkę.',
-        'Że pan Rudek nie umie sprzątać.',
+        'Że pan Rudek odkryje prawdę o pralce.',
+        'Że pan Rudek nie umie myć okien.',
         'Że Bociana znowu zacznie śpiewać.',
       ],
       0,
@@ -653,36 +742,42 @@ export const whoseTurn = lesson(
         'Whose washing machine is it, and what’s wrong with it?',
       ],
       [
-        'Машина принадлежит Рудеку: należy do pana Rudka. И о поломке он пока не знает.',
-        'The machine is Rudek’s: należy do pana Rudka. And nobody has told him that it’s not working.',
+        'Машина принадлежит Рудеку: należy do pana Rudka. А что она молчит уже месяц, ему никто не сказал.',
+        'The machine is Rudek’s: należy do pana Rudka. And nobody has told him that it hasn’t worked for a month.',
       ]
     ),
     fact(
-      'Pan Rudek dalej nie wie, że pralka jest zepsuta.',
+      'Pan Rudek dalej nie wie, że pralka nie działa.',
       [
         ['rudek', 'Umowa to umowa. A dlaczego pranie leży na pralce, a nie w pralce?'],
         ['szarlotka', 'Bo zawór i pokrętło…'],
-        ['karolina', 'Nie teraz, Szarlotko! Bo my… bardzo lubimy prać ręcznie!'],
+        [
+          'karolina',
+          'Nie teraz, Szarlotko! Bo my… bardzo lubimy prać ręcznie! To uspokaja, a poza tym pralka tylko hałasowałaby panu nad głową. Robimy to właściwie dla pana!',
+        ],
         ['rudek', 'Aha. Zapiszę.'],
         [
           'narrator',
           'Pan Rudek pisze coś w małym zeszycie i idzie po wiadro. Wraca po godzinie, bez wiadra. Nikt jeszcze nie zaczął sprzątać.',
         ],
-        ['rudek', 'Pani mama pomyliła piętro. Pije u mnie kawę i bardzo ciekawie opowiada.'],
+        [
+          'rudek',
+          'Pani mama pomyliła piętro. Pije u mnie kawę i bardzo ciekawie opowiada, zwłaszcza o rzeczach, o których państwo nie wspominali.',
+        ],
       ],
       false,
       [
-        'Что знает мама Каролины? Это было в самом начале.',
-        'What does Karolina’s mother know? It was said at the beginning.',
+        'Кто теперь пьёт кофе у Рудека и что она знает?',
+        'Who’s having coffee at Rudek’s now, and what does she know?',
       ],
       [
-        'Мама знает, что машина сломана: Wie, że pralka nie działa. А за кофе она рассказывает всё.',
-        'Her mother knows that the machine is broken: Wie, że pralka nie działa. And over a coffee she tells it all.',
+        'Мама знает, что машина не работает, и рассказывает то, о чём Каролина промолчала: o których państwo nie wspominali.',
+        'Karolina’s mother knows about the machine, and she’s telling him all that Karolina left out: o których państwo nie wspominali.',
       ]
     ),
     finale(
       [
-        ['narrator', 'Karolina robi się czerwona jak skarpetka w pralce.'],
+        ['narrator', 'Karolina robi się czerwona jak burak.'],
         ['rudek', 'Porozmawiamy jutro. O mojej pralce.'],
       ],
       [
@@ -709,7 +804,7 @@ export const notebook = lesson(
   ],
   [
     scene(
-      'O co się spierają?',
+      'Dlaczego pan Rudek nie chce płacić?',
       {
         lines: [
           [
@@ -720,26 +815,29 @@ export const notebook = lesson(
           ['karolina', 'Skoro pralka jest pana, to chyba pan powinien zapłacić za naprawę.'],
           [
             'rudek',
-            'Skoro działała, zanim zalali państwo moją kuchnię, to chyba państwo powinni zapłacić.',
+            'Skoro działała, zanim zalali państwo moją kuchnię, to chyba państwo powinni zapłacić. Gdyby w lutym nikt jej nie ruszał, prałaby do dziś, a ja miałbym suchy sufit.',
           ],
           ['szarlotka', 'Przepraszam, ale zawór…'],
           [
             'karolina',
-            'Nie teraz, Szarlotko! W umowie jest napisane, że za naprawy płaci właściciel. Strona piąta.',
+            'Nie teraz, Szarlotko! W umowie, którą podpisaliśmy w styczniu, jest wyraźnie napisane, że za wszystkie naprawy płaci właściciel. Strona piąta. Proszę sprawdzić, jeżeli mi pan nie wierzy.',
           ],
-          ['rudek', 'A za szkody płacą lokatorzy. Strona szósta.'],
+          ['rudek', 'Wierzę. Natomiast za szkody płacą lokatorzy. Strona szósta.'],
         ],
       },
       [
-        'O to, kto powinien zrobić pranie.',
-        'O to, kto powinien zapłacić za naprawę.',
-        'O to, kto napisał tę umowę.',
+        'Twierdzi, że umowa już nie obowiązuje.',
+        'Jego zdaniem winni są lokatorzy.',
+        'Mówi, że pralka nie należy do niego.',
       ],
       1,
-      ['Какой глагол повторяют оба?', 'Which verb do they both repeat?'],
       [
-        'Оба говорят zapłacić. Каролина ссылается на пятую страницу договора, а Рудек – на шестую.',
-        'They both say zapłacić. She quotes page five of the contract, and he quotes page six.',
+        'До какого события машина, по словам Рудека, работала?',
+        'Until when did the machine work, according to Rudek?',
+      ],
+      [
+        'Gdyby nikt jej nie ruszał, prałaby do dziś: не трогай её никто, она бы до сих пор стирала. А за ущерб, szkody, платят жильцы.',
+        'Gdyby nikt jej nie ruszał, prałaby do dziś: if nobody had touched it, it would still be washing. And tenants pay for szkody, damage.',
       ]
     ),
     missing(
@@ -749,7 +847,10 @@ export const notebook = lesson(
           'Oboje mają rację i nikt nie chce ustąpić. Pan Rudek wyjmuje mały zeszyt i coś zapisuje.',
         ],
       ],
-      ['karolina', 'Panie Rudku, może jakoś się ___? Zapłacimy po połowie.'],
+      [
+        'karolina',
+        'Panie Rudku, może jakoś się ___? Zapłacimy po połowie. Nikt nie będzie wtedy zadowolony, czyli będzie sprawiedliwie.',
+      ],
       ['wyprowadzimy', 'przesłyszymy', 'dogadamy'],
       2,
       ['Каролина ищет компромисс.', 'Karolina is looking for a compromise.'],
@@ -759,33 +860,36 @@ export const notebook = lesson(
       ]
     ),
     fact(
-      'Karolina i pan Rudek wiedzą, co się zepsuło w pralce.',
+      'Profesor mówi, kto powinien zapłacić za naprawę.',
       [
         ['rudek', 'Po połowie. Jedną połowę zapłaci pani, a drugą wezmę z pani kaucji.'],
         [
           'narrator',
-          'Do łazienki zagląda profesor. Słyszał całą rozmowę przez kaloryfer.',
+          'Do łazienki zagląda profesor, który słyszał całą rozmowę przez kaloryfer.',
           { ...quarrel, on: ['rudek', 'karolina', 'szarlotka', 'professor'] },
         ],
-        ['professor', 'Przepraszam, że przeszkadzam. A co właściwie się zepsuło?'],
+        [
+          'professor',
+          'Przepraszam, że przeszkadzam. Zanim państwo ustalą, kto powinien zapłacić, chciałbym zapytać o coś, o czym od godziny nikt nawet nie wspomniał. Co właściwie się zepsuło?',
+        ],
         [
           'narrator',
-          'Karolina patrzy na pana Rudka. Pan Rudek patrzy na Karolinę. Nikt nic nie mówi.',
+          'Karolina patrzy na pana Rudka. Pan Rudek patrzy na Karolinę. Nikt nic nie mówi, bo nikt tego nie sprawdził.',
         ],
       ],
       false,
-      ['Что они ответили профессору?', 'What did they tell the professor?'],
+      ['На чьей стороне профессор?', 'Whose side is the professor on?'],
       [
-        'Nikt nic nie mówi: спорили о деньгах, а что сломалось, никто не проверил.',
-        'Nikt nic nie mówi: they argued about money, but nobody had checked what was broken.',
+        'Профессор никого не поддержал: он спросил только, что сломалось. А этого, оказывается, никто не проверил.',
+        'The professor doesn’t take sides. He only asks what’s broken, and it turns out that nobody has checked.',
       ]
     ),
     next(
       [
-        ['professor', 'Pani Szarlotko, chciała pani coś powiedzieć. Proszę.'],
+        ['professor', 'Pani Szarlotko, zdaje się, że od dawna chce pani coś powiedzieć. Proszę.'],
         [
           'szarlotka',
-          'Nic się nie zepsuło! Rurę dawno przykręciłam! Tylko zawór jest zakręcony, a pokrętło mam w kieszeni!',
+          'Nic się nie zepsuło! Rurę, która wtedy odpadła, przykręciłam jeszcze tego samego dnia! Pralka nie działa tylko dlatego, że zawór jest zakręcony i nie płynie do niej woda! A pokrętło noszę w kieszeni, bo do dziś nikt mi nie powiedział, co mam z nim zrobić!',
         ],
         ['karolina', 'Szarlotko! Dlaczego nic nie mówiłaś?!'],
       ],
@@ -816,7 +920,7 @@ export const notebook = lesson(
           ],
           [
             'karolina',
-            'Działa! Nikt nie musi płacić! Tylko że pan przez cały miesiąc zapisywał w zeszycie nasze szkody…',
+            'Działa! Nikt nie musi płacić! Powinnam była wysłuchać cię już w lutym, Szarlotko. Ale pan, panie Rudku, przez cały miesiąc zapisywał w zeszycie nasze szkody, więc rachunek i tak dostaniemy…',
           ],
           [
             'rudek',
@@ -839,17 +943,17 @@ export const notebook = lesson(
           ['karolina', 'To znaczy, że odda nam pan kaucję?'],
           [
             'rudek',
-            'Nie. Kaucję oddaje się, kiedy ktoś się wyprowadza. Skoro zostajecie, to po co wam kaucja? Bo zostajecie, prawda?',
+            'Nie. Kaucję oddaje się, kiedy ktoś się wyprowadza, a bez was byłoby tu sucho, cicho i trochę nudno. Skoro zostajecie, to po co wam kaucja? Bo zostajecie, prawda?',
           ],
           ['narrator', 'Karolina pierwszy raz w życiu nie wie, co powiedzieć.'],
         ],
       },
-      ['Chce, żeby się wyprowadzili.', 'Kaucja była za mała.', 'Cieszy się, że zostają.'],
+      ['Że powinni się wyprowadzić.', 'Że kaucja była za mała.', 'Że polubił swoich lokatorów.'],
       2,
       ['Впервые он говорит не państwo, а wam.', 'For the first time he says wam, not państwo.'],
       [
-        'Skoro zostajecie – раз вы остаётесь. Раньше он говорил państwo, а теперь просто wy, как своим.',
-        'Skoro zostajecie: since you’re staying. No more państwo: Rudek is glad to have them.',
+        'Bez was byłoby trochę nudno – «без вас было бы скучновато». Раньше он говорил państwo, а теперь просто wy, как своим.',
+        'Bez was byłoby trochę nudno: it would be a bit boring without you. No more państwo: Rudek is glad to have them.',
       ]
     ),
     finale(
@@ -857,7 +961,7 @@ export const notebook = lesson(
         ['szarlotka', 'Cicho! Coś kapie!'],
         [
           'narrator',
-          'Pan Rudek patrzy na podłogę. Pod nią jest jego kuchnia. Powoli wyjmuje zeszyt.',
+          'Pan Rudek patrzy na podłogę, pod którą jest jego kuchnia. Powoli wyjmuje zeszyt.',
         ],
         ['rudek', 'Zapiszę. „Niedziela: słonecznie. W kuchni możliwe opady”.'],
       ],
