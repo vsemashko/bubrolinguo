@@ -19,7 +19,7 @@ CASES = ['nom', 'gen', 'dat', 'acc', 'inst', 'loc']
 # Marked by SGJP as old, bookish or rare. The usual form wins when there is one.
 MARKED = {'daw.', 'przest.', 'arch.', 'rzad.', 'char.', 'książk.', 'pot.'}
 # The gender people use when the dictionary allows two.
-GENDER = {'pączek': 'm3', 'kwadrans': 'm3', 'kaloryfer': 'm3', 'grafik': 'm3', 'kapeć': 'm3', 'lek': 'm3', 'katar': 'm3'}
+GENDER = {'pączek': 'm3', 'kwadrans': 'm3', 'kaloryfer': 'm3', 'grafik': 'm3', 'kapeć': 'm3', 'lek': 'm3', 'katar': 'm3', 'plaster': 'm3', 'parasol': 'm3'}
 # A person and a thing at once. The table shows the person, and a tap finds the thing too.
 BOTH = {'przewodnik'}
 # Two verbs in one: przestanę, to stop, and not przestoję, to stand through.
@@ -29,7 +29,13 @@ RARE = {
     *('piętr', 'lokatorowie', 'zaleli', 'grzeli', 'podleli'),
     *('szepcę', 'szepcesz', 'szepce', 'szepcemy', 'szepcecie', 'szepcą'),
     *('przeziąb', 'przeziąbmy', 'przeziąbcie'),
+    *('przystanka', 'portfelów', 'cieniów', 'podobien'),
+    *('uródź', 'uródźmy', 'uródźcie', 'ródź', 'ródźmy', 'ródźcie', 'pogodź', 'pogodźmy', 'pogodźcie'),
 }
+# The same, by the beginning: zmarźniesz, zmarźliśmy, obleliście.
+RARE_STEMS = ('marźn', 'marźl', 'zmarźn', 'zmarźl', 'obleli', 'wieli', 'zawieli')
+# Forms that the dictionary keeps apart, though everybody uses them.
+MORE = {'wnuk': ['wnuki']}
 # Words that are inflected through one of their parts.
 HEADS = {
     'plany': 'plan',
@@ -47,13 +53,16 @@ PAIRS = {
     'cisza nocna': ('nocny', 'cisza', False),
     'klatka schodowa': ('schodowy', 'klatka', False),
     'rozmowa kwalifikacyjna': ('kwalifikacyjny', 'rozmowa', False),
+    'dowód osobisty': ('osobisty', 'dowód', False),
 }
+# Only the first noun changes: karta pobytu, bez karty pobytu.
+TAILS = {'karta pobytu', 'prawo jazdy', 'rozkład jazdy'}
 # An adjective that the dictionary keeps as a form of its verb.
-MADE_OF = {'umeblowany': 'umeblować'}
+MADE_OF = {'umeblowany': 'umeblować', 'zatłoczony': 'zatłoczyć'}
 # Adjectives the dictionary keeps under their positive degree.
 SUPERLATIVES = {'najbliższy': 'bliski'}
 # The dictionary compares what nobody compares: a shop is not more closed than another.
-NO_MORE = {'nieczynny', 'nieaktualny', 'zamknięty', 'jedyny'}
+NO_MORE = {'nieczynny', 'nieaktualny', 'zamknięty', 'jedyny', 'dorosły'}
 
 # Whole past forms, założyłam, and not the stem and the ending apart.
 morf = morfeusz2.Morfeusz(generate=True, praet='composite')
@@ -66,7 +75,10 @@ def tagged(lemma):
     return [
         (form, [set(p.split('.')) for p in tag.split(':')], {x for l in labels for x in l.split(',')})
         for form, base, tag, _, labels in morf.generate(lemma)
-        if base.split(':')[0] == lemma and TWINS.get(lemma, '') in base and form not in RARE
+        if base.split(':')[0] == lemma
+        and TWINS.get(lemma, '') in base
+        and form not in RARE
+        and not form.startswith(RARE_STEMS)
     ]
 
 
@@ -96,7 +108,8 @@ def pair(word):
     all_ = [x for x in tagged(adjective_) if 'adj' in x[1][0] and 'pos' in x[1][4]]
 
     def beside(number, forms):
-        gender = own['gender']
+        # All men among these pairs are things.
+        gender = 'm3' if own['gender'] == 'm' else own['gender']
         out = []
         for case, form in zip(CASES, forms):
             mine = usual(
@@ -115,6 +128,10 @@ def pair(word):
 def noun(word):
     if word in PAIRS:
         return pair(word)
+    if word in TAILS:
+        head, tail = word.split(' ', 1)
+        own = noun(head)
+        return {**own, **{n: [f'{form} {tail}' for form in own[n]] for n in ('sg', 'pl')}}
     lemma = HEADS.get(word, word)
     all_ = [x for x in tagged(lemma) if 'subst' in x[1][0]]
     genders = [next(iter(tag[3])) for _, tag, _ in all_]
@@ -132,7 +149,7 @@ def noun(word):
         # The table shows only „them”, but a tap on one slipper finds the page as well.
         single = rest_of([x for x in mine if 'sg' in x[1][1]], many)
         return {'kind': 'noun', 'gender': 'pl', 'pl': many, **single}
-    thing = rest_of(all_, one + many) if word in BOTH else {}
+    thing = rest_of(all_, one + many) if word in BOTH else {'also': MORE[word]} if word in MORE else {}
     return {'kind': 'noun', 'gender': gender[0], 'sg': one, 'pl': many, **thing}
 
 

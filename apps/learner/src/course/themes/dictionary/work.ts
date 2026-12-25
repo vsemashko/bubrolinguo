@@ -373,4 +373,298 @@ export const entries: Record<string, Entry> = {
       'Anybody employed by a firm is pracownik. A współpracownik works together with you.',
     ]
   ),
+  wypłata: page(
+    [
+      'Pieniądze za miesiąc pracy. Przychodzą raz, a wychodzą codziennie.',
+      'Деньги за месяц работы. Приходят раз в месяц, а уходят каждый день.',
+      'Money for a month’s work. It comes in once and goes out every day.',
+    ],
+    [
+      ['dzień *wypłaty*', 'день зарплаты', 'payday'],
+      ['czekać na *wypłatę*', 'ждать зарплату', 'to wait for one’s pay'],
+      ['pożyczka przed *wypłatą*', 'заём перед зарплатой', 'a loan before payday'],
+      ['zakupy po *wypłacie*', 'покупки после зарплаты', 'shopping after payday'],
+      ['*wypłata* z bankomatu', 'снятие денег в банкомате', 'a cash withdrawal'],
+    ],
+    [
+      [
+        'Zaraz po *wypłacie* kupuję ser francuski, a trzy tygodnie później topiony.',
+        'Сразу после зарплаты я покупаю французский сыр, а через три недели – плавленый.',
+        'Right after payday I buy French cheese, and three weeks later the processed kind.',
+      ],
+      [
+        'Szef spóźnia się z *wypłatą*, za to nigdy nie spóźnia się z pretensjami.',
+        'Начальник задерживает зарплату, зато с претензиями не опаздывает никогда.',
+        'The boss is late with our pay, but he’s never late with his complaints.',
+      ],
+      [
+        'Od *wypłaty* do wypłaty mija miesiąc, chociaż pieniądze myślą, że tydzień.',
+        'От зарплаты до зарплаты проходит месяц, но деньги думают, что неделя.',
+        'From one payday to the next it’s a month, though the money thinks it’s a week.',
+      ],
+    ],
+    [
+      ['dostać *wypłatę*', 'получить зарплату', 'to get paid'],
+      ['zaległa *wypłata*', 'задержанная зарплата', 'overdue pay'],
+    ],
+    [
+      'О том, сколько зарабатывают, чаще говорят pensja: wysoka pensja. Wypłata – сами деньги, когда они приходят.',
+      'For how much somebody earns, people rather say pensja: wysoka pensja. Wypłata is the money when it arrives.',
+    ]
+  ),
+  awans: page(
+    [
+      'Ta sama firma, lepsze stanowisko i dłuższy podpis w mailu.',
+      'Та же фирма, должность повыше и подпись в письмах подлиннее.',
+      'The same company, a better position and a longer email signature.',
+    ],
+    [
+      ['dostać *awans*', 'получить повышение', 'to get a promotion'],
+      [
+        'gratulacje z okazji *awansu*',
+        'поздравления с повышением',
+        'congratulations on a promotion',
+      ],
+      ['marzyć o *awansie*', 'мечтать о повышении', 'to dream of a promotion'],
+      [
+        'podwyżka razem z *awansem*',
+        'прибавка вместе с повышением',
+        'a pay rise along with a promotion',
+      ],
+      ['dwa *awanse* w ciągu roku', 'два повышения за год', 'two promotions in a year'],
+    ],
+    [
+      [
+        'Teodor zaplanował swój *awans* na wtorek, na dziesiątą trzydzieści.',
+        'Теодор запланировал своё повышение на вторник, на половину одиннадцатого.',
+        'Teodor has scheduled his promotion for Tuesday at half past ten.',
+      ],
+      [
+        'Z *awansem* mogę poczekać, bo teraz mam miejsce przy oknie.',
+        'С повышением можно подождать: сейчас у меня место у окна.',
+        'The promotion can wait: right now I have a seat by the window.',
+      ],
+      [
+        'Kibice tak głośno świętowali *awans* do finału, że pan Rudek poszedł spać do piwnicy.',
+        'Болельщики так громко праздновали выход в финал, что Рудек ушёл спать в подвал.',
+        'The fans celebrated reaching the final so loudly that Rudek went to sleep in the cellar.',
+      ],
+    ],
+    [
+      ['szansa na *awans*', 'шанс на повышение', 'a chance of promotion'],
+      ['*awans* na kierownika', 'повышение до начальника', 'promotion to manager'],
+      ['*awans* do finału', 'выход в финал', 'reaching the final'],
+    ],
+    [
+      'Это не аванс: деньги вперёд – zaliczka. А если выросла только зарплата, это podwyżka.',
+      'Promocja is a special offer in a shop. And money paid in advance is zaliczka, not awans.',
+    ]
+  ),
+  przerwa: page(
+    [
+      'Chwila bez pracy: na kawę, na obiad, na patrzenie w okno.',
+      'Время посреди работы, когда не работают: пьют кофе, обедают, смотрят в окно.',
+      'Time off in the middle of work: for coffee, for lunch, for looking out of the window.',
+    ],
+    [
+      ['*przerwa* na kawę', 'перерыв на кофе', 'a coffee break'],
+      ['zrobić *przerwę*', 'сделать перерыв', 'to take a break'],
+      ['pięć minut *przerwy*', 'пять минут перерыва', 'a five-minute break'],
+      ['zadzwoń w *przerwie*', 'позвони в перерыве', 'call me in the break'],
+      ['tuż przed *przerwą*', 'прямо перед перерывом', 'just before the break'],
+    ],
+    [
+      [
+        'W *przerwie* Bociana zjadła tort, który miał grać w drugim akcie.',
+        'В антракте Бочана съела торт, который должен был играть во втором акте.',
+        'In the interval Bociana ate the cake that was supposed to appear in Act Two.',
+      ],
+      [
+        'Na drzwiach wisi kartka „*Przerwa*, zaraz wracam”, ale nie ma na niej daty.',
+        'На двери записка «Перерыв, скоро вернусь», но даты на ней нет.',
+        'The note on the door says “On a break, back soon”, but there’s no date on it.',
+      ],
+      [
+        'Po *przerwie* obiadowej wszyscy mówią wolniej, a profesor nie mówi wcale.',
+        'После обеденного перерыва все говорят медленнее, а профессор не говорит вовсе.',
+        'After the lunch break everybody talks more slowly, and the professor doesn’t talk at all.',
+      ],
+    ],
+    [
+      ['*przerwa* obiadowa', 'обеденный перерыв', 'a lunch break'],
+      ['bez *przerwy*', 'постоянно, без остановки', 'non-stop'],
+      ['*przerwa* w dostawie prądu', 'отключение электричества', 'a power cut'],
+    ],
+    [
+      'Перерыв делают: zrobić przerwę. Перемена в школе и антракт в театре – тоже przerwa.',
+      'You make a break, you don’t take it: zrobić przerwę. And bez przerwy means “all the time”.',
+    ]
+  ),
+  umiejętność: page(
+    [
+      'Coś, co umiesz robić, bo ktoś cię tego nauczył albo zmusiło cię życie.',
+      'То, что умеешь, потому что научили или заставила жизнь.',
+      'Something you can do because somebody taught you, or because life made you.',
+    ],
+    [
+      ['przydatna *umiejętność*', 'полезный навык', 'a useful skill'],
+      ['praca wymaga *umiejętności*', 'работа требует навыков', 'the job requires skills'],
+      ['cieszyć się nową *umiejętnością*', 'радоваться новому навыку', 'to enjoy a new skill'],
+      ['pochwalić się *umiejętnościami*', 'похвастаться умениями', 'to show off one’s skills'],
+      ['opowiedzieć o *umiejętnościach*', 'рассказать о навыках', 'to talk about one’s skills'],
+    ],
+    [
+      [
+        'Najważniejsza *umiejętność* hydraulika to kręcenie głową i ciężkie wzdychanie.',
+        'Главный навык сантехника – качать головой и тяжело вздыхать.',
+        'A plumber’s most important skill is shaking his head and sighing heavily.',
+      ],
+      [
+        'Na kursie Karolina zdobyła nowe *umiejętności*, na przykład parzenie kawy dla trzydziestu osób.',
+        'На курсах Каролина приобрела новые навыки: например, варить кофе на тридцать человек.',
+        'On the course Karolina gained new skills, such as making coffee for thirty people.',
+      ],
+      [
+        'Dzięki *umiejętności* szybkiego pisania skończyłam raport tylko pięć minut po terminie.',
+        'Благодаря умению быстро печатать я закончила отчёт всего на пять минут позже срока.',
+        'Thanks to my fast typing I finished the report only five minutes late.',
+      ],
+    ],
+    [
+      ['zdobyć *umiejętności*', 'приобрести навыки', 'to gain skills'],
+      ['*umiejętności* językowe', 'знание языков', 'language skills'],
+      ['*umiejętność* pracy w zespole', 'умение работать в команде', 'teamwork skills'],
+    ],
+    [
+      'Nawyk – это привычка, а не навык. И после umiejętność стоит существительное, а не инфинитив: umiejętność pisania.',
+      'After it comes a noun, not an infinitive: umiejętność pisania. And nawyk is a habit, not a skill.',
+    ]
+  ),
+  zespół: page(
+    [
+      'Ludzie, którzy robią coś razem: w biurze albo na scenie.',
+      'Люди, которые что-то делают вместе: в офисе это команда, а на сцене – группа.',
+      'People who do something together: a team at the office, a band on the stage.',
+    ],
+    [
+      ['nasz *zespół*', 'наша команда', 'our team'],
+      ['szef *zespołu*', 'руководитель команды', 'a team leader'],
+      ['praca w *zespole*', 'работа в команде', 'teamwork'],
+      ['obiad z całym *zespołem*', 'обед со всей командой', 'lunch with the whole team'],
+      ['festiwal dwudziestu *zespołów*', 'фестиваль двадцати групп', 'a festival of twenty bands'],
+    ],
+    [
+      [
+        '*Zespół* z piwnicy ćwiczy tak głośno, że sąsiedzi znają już wszystkie piosenki.',
+        'Группа из подвала репетирует так громко, что соседи уже знают все песни.',
+        'The band in the cellar practises so loudly that the neighbours already know all the songs.',
+      ],
+      [
+        'Nowy szef chciał poznać *zespół*, ale wszyscy byli akurat na obiedzie.',
+        'Новый начальник хотел познакомиться с командой, но все как раз были на обеде.',
+        'The new boss wanted to meet the team, but everybody happened to be at lunch.',
+      ],
+      [
+        'W tym *zespole* Dzejson odpowiada za dobry nastrój i przenoszenie szaf.',
+        'В этой команде Джейсон отвечает за хорошее настроение и переноску шкафов.',
+        'In this team Dzejson is in charge of good spirits and moving wardrobes.',
+      ],
+    ],
+    [
+      ['zgrany *zespół*', 'сплочённая команда', 'a close-knit team'],
+      ['*zespół* muzyczny', 'музыкальная группа', 'a band'],
+      ['członek *zespołu*', 'член команды', 'a team member'],
+    ],
+    [
+      'Спортивная команда – чаще drużyna, а команда «Стой!» – komenda. В медицине zespół – это синдром.',
+      'A sports team is mostly drużyna. And in medicine zespół is a syndrome.',
+    ]
+  ),
+  odpowiedzialny: page(
+    [
+      'Można mu zostawić klucze i kota. Albo to on za coś odpowiada.',
+      'Тот, кому можно спокойно оставить ключи и кота. Или тот, кто за что-то отвечает.',
+      'Somebody you can leave your keys and your cat with. Or the one who is in charge of something.',
+    ],
+    [
+      ['*odpowiedzialny* pracownik', 'ответственный сотрудник', 'a responsible employee'],
+      ['*odpowiedzialna* praca', 'ответственная работа', 'a responsible job'],
+      [
+        'jesteśmy *odpowiedzialni* za projekt',
+        'мы отвечаем за проект',
+        'we’re responsible for the project',
+      ],
+      [
+        'szukamy *odpowiedzialnych* ludzi',
+        'ищем ответственных людей',
+        'we’re looking for responsible people',
+      ],
+    ],
+    [
+      [
+        'Teodor jest tak *odpowiedzialny*, że przeprasza nawet za pogodę.',
+        'Теодор такой ответственный, что извиняется даже за погоду.',
+        'Teodor is so responsible that he apologises even for the weather.',
+      ],
+      [
+        'Karolina jest *odpowiedzialna* za kwiaty w biurze i z każdym rozmawia osobno.',
+        'Каролина отвечает в офисе за цветы и с каждым разговаривает отдельно.',
+        'Karolina is responsible for the office plants and talks to each one separately.',
+      ],
+      [
+        'Mam *odpowiedzialne* zadanie: pilnuję, żeby zebranie skończyło się przed obiadem.',
+        'У меня ответственное задание: следить, чтобы собрание закончилось до обеда.',
+        'I have a responsible task: making sure the meeting ends before lunch.',
+      ],
+    ],
+    [
+      ['*odpowiedzialny* za coś', 'ответственный за что-то', 'responsible for something'],
+      ['osoba *odpowiedzialna*', 'ответственное лицо', 'the person in charge'],
+      ['*odpowiedzialne* stanowisko', 'ответственная должность', 'a responsible position'],
+    ],
+    [
+      'Не путай с odpowiedni: odpowiednia osoba – подходящий человек, а odpowiedzialna – надёжный.',
+      'Don’t mix it up with odpowiedni: odpowiednia osoba is the right person, odpowiedzialna is one you can rely on.',
+    ]
+  ),
+  zwolnić: page(
+    [
+      'Powiedzieć pracownikowi, że nie jest już potrzebny. Albo po prostu zacząć jechać wolniej.',
+      'Сказать сотруднику, что он здесь больше не работает. Или просто поехать медленнее.',
+      'To tell an employee that he doesn’t work here any more. Or simply to go more slowly.',
+    ],
+    [
+      ['*zwolnić* pracownika', 'уволить сотрудника', 'to dismiss an employee'],
+      ['*zwolnili* go w piątek', 'его уволили в пятницу', 'they sacked him on Friday'],
+      ['*zwolnij*, tu jest szkoła', 'помедленнее, тут школа', 'slow down, there’s a school here'],
+      ['firma *zwalnia* ludzi', 'фирма увольняет людей', 'the company is laying people off'],
+      ['nie *zwolnią* cię za to', 'за это тебя не уволят', 'they won’t sack you for that'],
+    ],
+    [
+      [
+        '*Zwolnij*, bo tort na tylnym siedzeniu nie ma zapiętych pasów.',
+        'Помедленнее: торт на заднем сиденье не пристёгнут.',
+        'Slow down: the cake on the back seat isn’t wearing a seat belt.',
+      ],
+      [
+        'Dyrektor *zwolnił* kierownika, prezes zwolnił dyrektora, a kawę dalej parzy pani Jadzia.',
+        'Директор уволил заведующего, президент фирмы – директора, а кофе по-прежнему варит пани Ядзя.',
+        'The director sacked the manager, the chairman sacked the director, and Jadzia still makes the coffee.',
+      ],
+      [
+        'Boję się, że mnie *zwolnią*, więc przychodzę pierwszy i głośno piszę na klawiaturze.',
+        'Боюсь, что меня уволят, поэтому прихожу первым и громко стучу по клавишам.',
+        'I’m afraid they’ll sack me, so I come in first and type loudly.',
+      ],
+    ],
+    [
+      ['*zwolnić* z pracy', 'уволить с работы', 'to sack'],
+      ['*zwolnić* miejsce', 'освободить место', 'to free up a seat'],
+      ['*zwolnić* tempo', 'сбавить темп', 'to slow the pace'],
+    ],
+    [
+      'Уволиться по собственному желанию – zwolnić się или odejść z pracy. А być na zwolnieniu – всего лишь быть на больничном.',
+      'To quit is zwolnić się or odejść z pracy. And być na zwolnieniu only means being on sick leave.',
+    ]
+  ),
 };

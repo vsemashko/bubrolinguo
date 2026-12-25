@@ -3,8 +3,7 @@ import type { Topic } from '../course.ts';
 import type { Word } from '../vocabulary.ts';
 import { pages } from './dictionary/index.ts';
 import { forms } from './forms.ts';
-import { gaps, words as gapWords } from './gaps.ts';
-import { vocabulary } from './vocabulary.ts';
+import { parts } from './vocabulary.ts';
 import { words } from './words.ts';
 
 /**
@@ -19,37 +18,73 @@ export type Theme = {
   words: string[];
 };
 
-const [health, travel, work, shopping, office] = vocabulary.map((list) => list.map((w) => w.pl));
+/** The words that a theme brings itself. */
+const own = (id: keyof typeof parts) => parts[id].vocabulary.map((w) => w.pl);
 
 export const themes: Theme[] = [
   {
     id: 'health',
     title: bi('Здоровье', 'Health'),
     cover: 'gorączka',
-    words: ['gorączka', 'wizyta', ...health, 'odpocząć', 'zasnąć'],
+    words: ['gorączka', 'wizyta', ...own('health'), 'odpocząć', 'zasnąć'],
   },
   {
     id: 'travel',
     title: bi('Путешествия', 'Travel'),
     cover: 'walizka',
-    words: ['walizka', ...travel, 'opóźnienie', 'zdążyć', 'urlop'],
+    words: ['walizka', ...own('travel'), 'opóźnienie', 'zdążyć', 'urlop'],
   },
   {
-    id: 'work',
-    title: bi('Работа', 'Work'),
-    cover: 'zebranie',
-    words: [
-      ...['zebranie', 'zajęty', 'termin', ...work, 'umowa', 'podpisać'],
-      ...['grafik', 'dyżur', 'wykład', 'segregator', 'urlop'],
-    ],
+    id: 'food',
+    title: bi('Еда и кухня', 'Food and cooking'),
+    cover: 'pączek',
+    words: ['pączek', ...own('food'), 'cukiernia', 'stygnąć', 'zmywać', 'zlew'],
   },
   {
     id: 'shopping',
     title: bi('Покупки', 'Shopping'),
     cover: 'wybierać',
     words: [
-      ...['wybierać', ...shopping, 'oferta', 'za darmo', 'kolejka'],
+      ...['wybierać', ...own('shopping'), 'oferta', 'za darmo', 'kolejka'],
       ...['oddać', 'po połowie', 'zamknięty', 'nieczynny', 'cukiernia'],
+    ],
+  },
+  {
+    id: 'money',
+    title: bi('Деньги и банк', 'Money'),
+    cover: 'czynsz',
+    words: [
+      'czynsz',
+      ...own('money'),
+      'kaucja',
+      'opłata',
+      'podwyżka',
+      'paragon',
+      'za darmo',
+      'po połowie',
+    ],
+  },
+  {
+    id: 'work',
+    title: bi('Работа', 'Work'),
+    cover: 'zebranie',
+    words: [
+      ...['zebranie', 'zajęty', 'termin', ...own('work'), 'umowa', 'podpisać'],
+      ...['grafik', 'dyżur', 'wykład', 'segregator', 'urlop'],
+    ],
+  },
+  {
+    id: 'study',
+    title: bi('Учёба', 'Learning'),
+    cover: 'wykład',
+    words: [
+      'wykład',
+      ...own('study'),
+      'powtórzyć',
+      'zapisać się',
+      'szkolenie',
+      'zasada',
+      'różnica',
     ],
   },
   {
@@ -57,9 +92,47 @@ export const themes: Theme[] = [
     title: bi('Документы и учреждения', 'Paperwork'),
     cover: 'segregator',
     words: [
-      ...['segregator', ...office, 'umowa', 'podpisać'],
+      ...['segregator', ...own('office'), 'umowa', 'podpisać'],
       ...['zgłosić', 'termin', 'ogłoszenie', 'kolejka'],
     ],
+  },
+  {
+    id: 'city',
+    title: bi('Город и транспорт', 'Getting around'),
+    cover: 'opóźnienie',
+    words: ['opóźnienie', ...own('city'), 'peron', 'przesiadka', 'zdążyć', 'przepuścić'],
+  },
+  {
+    id: 'tech',
+    title: bi('Телефон и интернет', 'Phone and internet'),
+    cover: 'wiadomość',
+    words: ['wiadomość', ...own('tech'), 'ładować', 'podłączyć', 'słuchawki', 'rozłączyć się'],
+  },
+  {
+    id: 'family',
+    title: bi('Семья и близкие', 'Family'),
+    cover: 'ślub',
+    words: ['ślub', ...own('family'), 'dogadać się', 'obrażać się', 'żegnać się', 'zaproszenie'],
+  },
+  {
+    id: 'feelings',
+    title: bi('Чувства и характер', 'Feelings and character'),
+    cover: 'samotny',
+    words: [
+      'samotny',
+      ...own('feelings'),
+      'poważny',
+      'uprzejmy',
+      'wstydzić się',
+      'obrażać się',
+      'żartować',
+    ],
+  },
+  {
+    id: 'weather',
+    title: bi('Погода и природа', 'Weather and nature'),
+    cover: 'powódź',
+    words: ['powódź', ...own('weather'), 'schnąć', 'wyschnąć', 'podlać'],
   },
   {
     id: 'leisure',
@@ -153,16 +226,14 @@ export const themes: Theme[] = [
 export const more: Topic = {
   id: 'themes',
   title: bi('Слова из тем', 'Words of the themes'),
-  units: vocabulary.map((list, i) => ({
-    id: themes[i].id,
-    title: themes[i].title,
-    goal: themes[i].title,
-    lessons: [],
-    expressions: {},
-    reserve: [],
-    vocabulary: list.map((w) => ({ ...w, gap: gaps[w.pl] })),
-  })),
-  words: { ...words, ...gapWords },
+  units: Object.entries(parts).map(([id, { vocabulary, gaps }]) => {
+    const { title } = themes.find((t) => t.id === id)!;
+    return {
+      ...{ id, title, goal: title, lessons: [], expressions: {}, reserve: [] },
+      vocabulary: vocabulary.map((w) => ({ ...w, gap: gaps[w.pl] })),
+    };
+  }),
+  words,
   pages,
   forms,
 };

@@ -299,4 +299,256 @@ export const entries: Record<string, Entry> = {
       'Na gwarancji means it’s still covered. Po gwarancji means it’s too late.',
     ]
   ),
+  rozmiar: page(
+    [
+      'Numer albo litera na metce. W każdym sklepie znaczy co innego.',
+      'Цифра или буква на бирке. В каждом магазине значит что-то своё.',
+      'A number or a letter on the label. It means something different in every shop.',
+    ],
+    [
+      ['jaki ma pani *rozmiar*?', 'какой у вас размер?', 'what size are you?'],
+      ['nie ma mojego *rozmiaru*', 'нет моего размера', 'they don’t have my size'],
+      ['buty w *rozmiarze* 38', 'обувь тридцать восьмого размера', 'size 38 shoes'],
+      ['o dwa *rozmiary* za duże', 'велики на два размера', 'two sizes too big'],
+      ['tabela *rozmiarów*', 'таблица размеров', 'a size chart'],
+    ],
+    [
+      [
+        'Wzięłam mniejszy *rozmiar* dla motywacji i teraz motywacja wisi w szafie.',
+        'Я взяла размер поменьше, для мотивации, и теперь мотивация висит в шкафу.',
+        'I bought a smaller size for motivation, and now the motivation hangs in my wardrobe.',
+      ],
+      [
+        'Dla Dzejsona największy *rozmiar* koszuli to dopiero początek rozmowy.',
+        'Для Джейсона самый большой размер рубашки – это только начало разговора.',
+        'For Dzejson the largest shirt size is only the beginning of the conversation.',
+      ],
+      [
+        'Nikt nie spodziewał się awarii takich *rozmiarów*, a najmniej hydraulik.',
+        'Никто не ожидал аварии таких масштабов, а меньше всех – сантехник.',
+        'Nobody expected a breakdown on such a scale, least of all the plumber.',
+      ],
+    ],
+    [
+      ['*rozmiar* buta', 'размер обуви', 'shoe size'],
+      ['*rozmiar* zdjęcia', 'размер фотографии', 'the size of a photo'],
+      ['*rozmiar* uniwersalny', 'один размер на всех', 'one size fits all'],
+    ],
+    [
+      'Размер платы или штрафа – не rozmiar, а wysokość: wysokość opłaty, wysokość czynszu.',
+      'How big a sum is, is not its rozmiar but its wysokość: wysokość czynszu is the amount of the rent.',
+    ]
+  ),
+  koszyk: page(
+    [
+      'Nosisz go po sklepie, aż zaboli cię ręka. Wtedy żałujesz, że to nie wózek.',
+      'Её носят по магазину, пока не заболит рука. Тогда становится жаль, что это не тележка.',
+      'You carry it round the shop until your arm hurts. Then you wish it were a trolley.',
+    ],
+    [
+      ['wziąć *koszyk*', 'взять корзинку', 'to take a basket'],
+      ['włożyć do *koszyka*', 'положить в корзину', 'to put in the basket'],
+      ['co masz w *koszyku*?', 'что у тебя в корзине?', 'what’s in your basket?'],
+      ['chodzić z *koszykiem*', 'ходить с корзинкой', 'to walk around with a basket'],
+      ['nie ma już *koszyków*', 'корзинки закончились', 'there are no baskets left'],
+    ],
+    [
+      [
+        'Od marca mam w *koszyku* internetowym buty i odwiedzam je co wieczór.',
+        'С марта у меня в интернет-корзине лежат ботинки, и каждый вечер я их навещаю.',
+        'I’ve had a pair of shoes in my online basket since March, and I visit them every evening.',
+      ],
+      [
+        'Babcia wróciła z lasu z *koszykiem* pełnym grzybów i z jedną żabą.',
+        'Бабушка вернулась из леса с корзинкой, полной грибов, и с одной лягушкой.',
+        'Grandma came back from the forest with a basket full of mushrooms and one frog.',
+      ],
+      [
+        'Pan Rudek stawia *koszyk* na podłodze i popycha go nogą przez cały sklep.',
+        'Рудек ставит корзинку на пол и толкает её ногой через весь магазин.',
+        'Rudek puts his basket on the floor and pushes it through the whole shop with his foot.',
+      ],
+    ],
+    [
+      ['dodać do *koszyka*', 'добавить в корзину', 'to add to the basket'],
+      ['wiklinowy *koszyk*', 'плетёная корзинка', 'a wicker basket'],
+      ['*koszyk* na zakupy', 'корзинка для покупок', 'a shopping basket'],
+    ],
+    [
+      'Kosz – это чаще всего мусорная корзина: wyrzucić do kosza – выбросить. А покупки кладут do koszyka.',
+      'Kosz is mostly a bin: wyrzucić do kosza is to throw away. Your shopping goes do koszyka.',
+    ]
+  ),
+  dostawa: page(
+    [
+      'Zakupy same przyjeżdżają do ciebie. Trzeba tylko być w domu.',
+      'Покупки приезжают к тебе сами. Надо только быть дома.',
+      'Your shopping comes to you by itself. All you have to do is be at home.',
+    ],
+    [
+      ['darmowa *dostawa*', 'бесплатная доставка', 'free delivery'],
+      ['koszt *dostawy*', 'стоимость доставки', 'the delivery cost'],
+      ['czekać na *dostawę*', 'ждать доставку', 'to wait for a delivery'],
+      ['zakupy z *dostawą*', 'покупки с доставкой', 'shopping with delivery'],
+      ['opóźnienie w *dostawie*', 'задержка доставки', 'a delay in delivery'],
+    ],
+    [
+      [
+        'Pizza z darmową *dostawą* przyjechała, kiedy nikt już nie pamiętał, kto ją zamawiał.',
+        'Пицца с бесплатной доставкой приехала, когда никто уже не помнил, кто её заказывал.',
+        'The pizza with free delivery arrived when nobody remembered any more who had ordered it.',
+      ],
+      [
+        'Za *dostawę* na trzecie piętro bez windy kurier powinien dostać medal.',
+        'За доставку на четвёртый этаж без лифта курьеру полагается медаль.',
+        'For a delivery to the third floor without a lift the courier deserves a medal.',
+      ],
+      [
+        'Sprzedawca obiecuje na czwartek nową *dostawę* choinek. Dziś jest dwudziesty siódmy grudnia.',
+        'Продавец обещает к четвергу новую партию ёлок. Сегодня двадцать седьмое декабря.',
+        'The shop assistant promises a new delivery of Christmas trees on Thursday. Today is the twenty-seventh of December.',
+      ],
+    ],
+    [
+      ['*dostawa* do domu', 'доставка на дом', 'home delivery'],
+      ['*dostawa* do paczkomatu', 'доставка в постамат', 'delivery to a parcel locker'],
+      ['termin *dostawy*', 'срок доставки', 'the delivery date'],
+    ],
+    [
+      'Доставка на дом – dostawa do domu, с do, а не с na. Привозит её kurier или dostawca.',
+      'To your home is do domu: dostawa do domu. The person who brings it is a kurier or a dostawca.',
+    ]
+  ),
+  jakość: page(
+    [
+      'Czy rzecz jest dobra, czy tylko ładnie wygląda.',
+      'Показывает, хорошая это вещь или только красивая.',
+      'Whether a thing is good or only looks good.',
+    ],
+    [
+      ['dobra *jakość*', 'хорошее качество', 'good quality'],
+      ['stosunek *jakości* do ceny', 'соотношение цены и качества', 'value for money'],
+      ['kontrola *jakości*', 'контроль качества', 'quality control'],
+      ['zachwycać się *jakością*', 'восхищаться качеством', 'to be delighted with the quality'],
+      [
+        'film dostępny w kilku *jakościach*',
+        'фильм, доступный в разном качестве',
+        'a video available in several qualities',
+      ],
+    ],
+    [
+      [
+        'Połączenie jest fatalnej *jakości*, ale Bocianę słychać i bez telefonu.',
+        'Связь ужасного качества, но Бочану слышно и без телефона.',
+        'The line is of terrible quality, but you can hear Bociana even without a phone.',
+      ],
+      [
+        'Cena rośnie co roku, a *jakość* czeka na swoją kolej.',
+        'Цена растёт каждый год, а качество ждёт своей очереди.',
+        'The price goes up every year, and the quality is waiting for its turn.',
+      ],
+      [
+        'Na zdjęciu tak słabej *jakości* każdy pies wygląda jak wilk.',
+        'На фото такого плохого качества любая собака похожа на волка.',
+        'In a photo of such poor quality any dog looks like a wolf.',
+      ],
+    ],
+    [
+      ['wysoka *jakość*', 'высокое качество', 'high quality'],
+      ['*jakość* powietrza', 'качество воздуха', 'air quality'],
+      ['*jakość* życia', 'качество жизни', 'the quality of life'],
+    ],
+    [
+      'Русское «в качестве гостя» – jako gość или w charakterze gościa, а не «w jakości gościa».',
+      'A person’s good qualities are zalety, not jakości. Jakość is about things and services.',
+    ]
+  ),
+  opakowanie: page(
+    [
+      'Papier, karton i plastik wokół rzeczy. Zwykle większe niż sama rzecz.',
+      'Бумага, картон и пластик вокруг вещи. Обычно больше, чем сама вещь.',
+      'The paper, cardboard and plastic around a thing. Usually bigger than the thing itself.',
+    ],
+    [
+      ['otworzyć *opakowanie*', 'открыть упаковку', 'to open the pack'],
+      ['w oryginalnym *opakowaniu*', 'в оригинальной упаковке', 'in the original packaging'],
+      ['dwa *opakowania* tabletek', 'две упаковки таблеток', 'two packs of tablets'],
+      [
+        'waży kilogram z *opakowaniem*',
+        'весит килограмм с упаковкой',
+        'it weighs a kilo with the packaging',
+      ],
+      ['mniej plastikowych *opakowań*', 'меньше пластиковой упаковки', 'less plastic packaging'],
+    ],
+    [
+      [
+        'Kot docenił prezent, ale tylko *opakowanie*.',
+        'Кот оценил подарок, но только упаковку.',
+        'The cat appreciated the present, but only the packaging.',
+      ],
+      [
+        'Na *opakowaniu* jest uśmiechnięta krowa, a w środku sam olej palmowy.',
+        'На упаковке улыбается корова, а внутри одно пальмовое масло.',
+        'There’s a smiling cow on the pack and nothing but palm oil inside.',
+      ],
+      [
+        'Puste *opakowania* po jogurcie wrzucamy do żółtego pojemnika, a nie za kanapę.',
+        'Пустые упаковки от йогурта бросаем в жёлтый контейнер, а не за диван.',
+        'Empty yoghurt pots go in the yellow bin, not behind the sofa.',
+      ],
+    ],
+    [
+      ['puste *opakowanie*', 'пустая упаковка', 'an empty pack'],
+      ['szczelne *opakowanie*', 'герметичная упаковка', 'airtight packaging'],
+      ['*opakowanie* na prezent', 'подарочная упаковка', 'gift packaging'],
+    ],
+    [
+      'Пустая упаковка от чего-то – opakowanie po czymś: opakowanie po lodach. А посылка – это paczka.',
+      'An empty pack takes po: opakowanie po lodach is an empty ice cream tub. A parcel is a paczka.',
+    ]
+  ),
+  przymierzalnia: page(
+    [
+      'Mała kabina z lustrem i jednym haczykiem na jedenaście rzeczy.',
+      'Маленькая кабинка с зеркалом и одним крючком на одиннадцать вещей.',
+      'A small cubicle with a mirror and one hook for eleven things.',
+    ],
+    [
+      ['gdzie jest *przymierzalnia*?', 'где примерочная?', 'where’s the fitting room?'],
+      ['kolejka do *przymierzalni*', 'очередь в примерочную', 'the queue for the fitting room'],
+      ['szukam *przymierzalni*', 'ищу примерочную', 'I’m looking for the fitting room'],
+      ['zająć *przymierzalnię*', 'занять примерочную', 'to take a fitting room'],
+      [
+        'lustro przed *przymierzalnią*',
+        'зеркало перед примерочной',
+        'the mirror outside the fitting room',
+      ],
+      ['dwie wolne *przymierzalnie*', 'две свободные примерочные', 'two free fitting rooms'],
+    ],
+    [
+      [
+        'Profesor wszedł do *przymierzalni* w jednym swetrze, a wyszedł w trzech.',
+        'Профессор вошёл в примерочную в одном свитере, а вышел в трёх.',
+        'The professor went into the fitting room in one jumper and came out in three.',
+      ],
+      [
+        'Przed *przymierzalnią* siedzi trzech mężów i żaden już nie pamięta, po co przyszedł.',
+        'Перед примерочной сидят три мужа, и ни один уже не помнит, зачем пришёл.',
+        'Three husbands are sitting outside the fitting room, and none of them remembers why they came.',
+      ],
+      [
+        'W tej *przymierzalni* jest tak ciasno, że sweter przymierza się po jednym rękawie.',
+        'В этой примерочной так тесно, что свитер меряют по одному рукаву.',
+        'This fitting room is so cramped that you try a jumper on one sleeve at a time.',
+      ],
+    ],
+    [
+      ['wejść do *przymierzalni*', 'зайти в примерочную', 'to go into the fitting room'],
+      ['lustro w *przymierzalni*', 'зеркало в примерочной', 'the fitting room mirror'],
+    ],
+    [
+      'Раздевалка в бассейне – szatnia или przebieralnia. А в przymierzalni только примеряют одежду.',
+      'At the pool you change in a szatnia or a przebieralnia. A przymierzalnia is only for trying things on.',
+    ]
+  ),
 };

@@ -17,7 +17,7 @@ const words = courseWords(all);
 const names = words.map((w) => w.pl);
 
 test('a theme has at least ten words, each of them once, and all of them exist', () => {
-  assert(themes.length >= 8);
+  assert(themes.length >= 20);
   for (const { id, words: own } of themes) {
     assert(own.length >= 10, id + ' has only ' + own.length);
     assert.equal(new Set(own).size, own.length, id);
@@ -29,7 +29,8 @@ test('a theme has at least ten words, each of them once, and all of them exist',
   }
   const ids = themes.map((t) => t.id);
   assert.equal(new Set(ids).size, ids.length);
-  assert(ids.includes('health') && ids.includes('travel'));
+  for (const id of ['health', 'travel', 'food', 'money', 'city', 'tech', 'family', 'feelings'])
+    assert(ids.includes(id), id);
 });
 
 test('the cover of a theme is the living picture of one of its words, and no two are alike', () => {
@@ -42,7 +43,8 @@ test('the cover of a theme is the living picture of one of its words, and no two
 
 test('a word that no unit teaches is in a theme, has a page, a sign and no picture yet', () => {
   const extra = more.units.flatMap((u) => u.vocabulary!);
-  assert(extra.length >= 40);
+  assert(extra.length >= 200);
+  assert.equal(new Set(extra.map((w) => w.pl)).size, extra.length, 'a word is in two parts');
   const course = [topic01, topic02].flatMap((t) => t.units).flatMap((u) => u.vocabulary!);
   for (const { pl } of extra) {
     assert(!course.some((w) => w.pl === pl), pl + ' is taught in a unit');
@@ -58,6 +60,24 @@ test('a word that no unit teaches is in a theme, has a page, a sign and no pictu
     if (!w.pl.includes(' ')) assert(more.forms![w.pl], w.pl + ' has no forms');
     if (w.pair) assert(more.forms![w.pair], w.pair + ' has no forms');
     assert.equal(w.example.split('*').length, 3, w.pl);
+  }
+});
+
+test('every sign stands for one word only, so that nobody takes one for another', () => {
+  const extra = more.units.flatMap((u) => u.vocabulary!).map((w) => w.pl);
+  assert.deepEqual(Object.keys(signs).sort(), [...extra].sort());
+  const all = Object.values(signs);
+  assert.deepEqual(
+    all.filter((sign, i) => all.indexOf(sign) !== i),
+    []
+  );
+});
+
+test('every list of new words belongs to the theme it is named after', () => {
+  for (const { id, title, vocabulary } of more.units) {
+    const theme = themes.find((t) => t.id === id)!;
+    assert(theme && title === theme.title, id);
+    for (const { pl } of vocabulary!) assert(theme.words.includes(pl), pl + ' is not in ' + id);
   }
 });
 

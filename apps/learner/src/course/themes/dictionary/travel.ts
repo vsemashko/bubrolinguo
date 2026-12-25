@@ -444,4 +444,336 @@ export const entries: Record<string, Entry> = {
       'The memory in your head is pamięć. A pamiątka is a thing you can hold.',
     ]
   ),
+  'spakować się': page(
+    [
+      'Włożyć do walizki wszystko, co potrzebne, i usiąść na niej, żeby się zamknęła.',
+      'Сложить в чемодан всё нужное и сесть сверху, чтобы он закрылся.',
+      'To put everything you need into a suitcase and sit on it so that it shuts.',
+    ],
+    [
+      ['*spakuj się* wieczorem', 'собери вещи вечером', 'pack in the evening'],
+      ['muszę *się spakować*', 'мне надо собрать вещи', 'I have to pack'],
+      ['*spakowaliśmy się* w godzinę', 'мы собрались за час', 'we packed in an hour'],
+      ['*pakuję się* od rana', 'собираю вещи с самого утра', 'I’ve been packing since morning'],
+    ],
+    [
+      [
+        'Bociana *spakowała się* na weekend i teraz szuka kogoś do trzeciej walizki.',
+        'Бочана собралась на выходные и теперь ищет, кто понесёт третий чемодан.',
+        'Bociana has packed for the weekend and now needs somebody to carry the third suitcase.',
+      ],
+      [
+        'Zawsze *pakuję się* w ostatniej chwili i latem biorę pięć swetrów.',
+        'Я всегда собираюсь в последний момент и беру летом пять свитеров.',
+        'I always pack at the last minute and take five jumpers in summer.',
+      ],
+      [
+        'Kot położył się w walizce, czyli też *się spakował*.',
+        'Кот улёгся в чемодан, то есть тоже собрался.',
+        'The cat has lain down in the suitcase, so he’s packed too.',
+      ],
+    ],
+    [
+      ['*spakować się* na wyjazd', 'собраться в поездку', 'to pack for a trip'],
+      ['*spakować się* do plecaka', 'уложить вещи в рюкзак', 'to pack everything into a backpack'],
+    ],
+    [
+      'Если вещь названа, się не нужно: spakować walizkę. А собраться с друзьями – spotkać się, чемоданы тут ни при чём.',
+      'When you name the thing, there is no się: spakować walizkę. On its own it’s spakować się.',
+    ]
+  ),
+  'zgubić się': page(
+    [
+      'Nie wiedzieć już, gdzie się jest i którędy wrócić.',
+      'Больше не понимать, где находишься и как вернуться. Говорят и о вещах: ключи тоже теряются.',
+      'To have no idea where you are or how to get back. Things do it too: keys get lost all the time.',
+    ],
+    [
+      ['chyba *zgubiliśmy się*', 'кажется, мы заблудились', 'I think we’re lost'],
+      ['tu łatwo *się zgubić*', 'тут легко заблудиться', 'it’s easy to get lost here'],
+      ['nie *zgub się* na dworcu!', 'не потеряйся на вокзале!', 'don’t get lost at the station!'],
+      ['*zgubił się* mój bagaż', 'мой багаж потерялся', 'my luggage got lost'],
+      [
+        'zawsze *gubię się* w centrum',
+        'я всегда плутаю в центре',
+        'I always get lost in the centre',
+      ],
+    ],
+    [
+      [
+        'Profesor *zgubił się* na własnej uczelni i trafił na bardzo ciekawy wykład.',
+        'Профессор заблудился в собственном университете и попал на очень интересную лекцию.',
+        'The professor got lost at his own university and ended up at a very interesting lecture.',
+      ],
+      [
+        'Jedna skarpetka zawsze *się gubi*, a druga czeka na nią latami.',
+        'Один носок всегда теряется, а второй ждёт его годами.',
+        'One sock always gets lost, and the other waits for it for years.',
+      ],
+      [
+        'Jeśli *się zgubimy*, czekamy na siebie przy fontannie.',
+        'Если потеряемся, ждём друг друга у фонтана.',
+        'If we lose each other, we wait by the fountain.',
+      ],
+    ],
+    [
+      ['*zgubić się* w lesie', 'заблудиться в лесу', 'to get lost in the woods'],
+      ['*zgubić się* w tłumie', 'потеряться в толпе', 'to get lost in the crowd'],
+    ],
+    [
+      'Без się теряют вещь: zgubić klucze. А zgubić się – заблудиться. «Сгубить» ни при чём, никто не пострадал.',
+      'Without się you lose a thing: zgubić klucze. With się you are the one who is lost.',
+    ]
+  ),
+  plecak: page(
+    [
+      'Torba, którą nosi się na plecach, żeby mieć wolne ręce.',
+      'Сумка, которую носят на спине, чтобы руки были свободны. Спина – plecy, отсюда и слово.',
+      'A bag you carry on your back to keep your hands free. Plecy is the back, hence the word.',
+    ],
+    [
+      ['ciężki *plecak*', 'тяжёлый рюкзак', 'a heavy backpack'],
+      ['włożyć do *plecaka*', 'положить в рюкзак', 'to put in a backpack'],
+      ['chodzić z *plecakiem*', 'ходить с рюкзаком', 'to walk around with a backpack'],
+      ['co masz w *plecaku*?', 'что у тебя в рюкзаке?', 'what’s in your backpack?'],
+      [
+        'zostawić *plecaki* w szatni',
+        'оставить рюкзаки в гардеробе',
+        'to leave the backpacks in the cloakroom',
+      ],
+    ],
+    [
+      [
+        'Na dnie *plecaka* leży kanapka z poprzedniej wycieczki.',
+        'На дне рюкзака лежит бутерброд с прошлой поездки.',
+        'At the bottom of the backpack is a sandwich from the previous trip.',
+      ],
+      [
+        'Proszę zdjąć *plecak* w tramwaju, bo ten pan już trzeci raz czyta jego metkę.',
+        'Снимите, пожалуйста, рюкзак в трамвае: мужчина за вами уже третий раз читает его этикетку.',
+        'Please take off your backpack on the tram: that man is reading its label for the third time.',
+      ],
+      [
+        'Karolina zmieściła wszystko w jednym małym *plecaku* i cała grupa jej zazdrości.',
+        'Каролина уместила всё в один маленький рюкзак, и вся группа ей завидует.',
+        'Karolina fitted everything into one small backpack, and the whole group envies her.',
+      ],
+    ],
+    [
+      ['*plecak* szkolny', 'школьный рюкзак', 'a school bag'],
+      ['założyć *plecak*', 'надеть рюкзак', 'to put on a backpack'],
+      ['podróżować z *plecakiem*', 'путешествовать с рюкзаком', 'to go backpacking'],
+    ]
+  ),
+  namiot: page(
+    [
+      'Dom z materiału, który mieści się w plecaku, dopóki się go nie rozłoży.',
+      'Дом из ткани, который помещается в рюкзак, пока его не разложишь. Обратно – уже нет.',
+      'A house made of cloth that fits in a backpack until you unfold it. After that it never does again.',
+    ],
+    [
+      ['czteroosobowy *namiot*', 'четырёхместная палатка', 'a four-person tent'],
+      ['wyjść z *namiotu*', 'выйти из палатки', 'to come out of the tent'],
+      ['spać pod *namiotem*', 'спать в палатке', 'to sleep in a tent'],
+      ['w *namiocie* jest zimno', 'в палатке холодно', 'it’s cold in the tent'],
+      ['dwa *namioty* nad jeziorem', 'две палатки у озера', 'two tents by the lake'],
+    ],
+    [
+      [
+        'Według instrukcji rozkładanie *namiotu* trwa minutę. Siedzimy tu od obiadu.',
+        'По инструкции палатка ставится за минуту. Мы сидим тут с обеда.',
+        'According to the instructions, the tent goes up in a minute. We’ve been here since lunch.',
+      ],
+      [
+        'Pan Rudek śpi w *namiocie* w piwnicy, bo tam nie słychać śpiewu Bociany.',
+        'Рудек спит в палатке в подвале: там не слышно, как поёт Бочана.',
+        'Rudek sleeps in a tent in the cellar, because you can’t hear Bociana singing there.',
+      ],
+      [
+        'W nocy padało, więc rano nasz *namiot* miał własne jezioro.',
+        'Ночью шёл дождь, и утром у нашей палатки было своё озеро.',
+        'It rained in the night, so in the morning our tent had a lake of its own.',
+      ],
+    ],
+    [
+      ['rozbić *namiot*', 'поставить палатку', 'to put up a tent'],
+      ['złożyć *namiot*', 'сложить палатку', 'to take down a tent'],
+      ['wakacje pod *namiotem*', 'отдых с палаткой', 'a camping holiday'],
+    ],
+    [
+      'Спят и w namiocie, и pod namiotem, дословно «под палаткой». Поставить палатку – rozbić namiot, и ломать ничего не надо.',
+      'You can sleep w namiocie or pod namiotem, literally under a tent. You put it up with rozbić, which otherwise means to smash.',
+    ]
+  ),
+  wypożyczyć: page(
+    [
+      'Wziąć rower, narty albo książkę na jakiś czas i potem oddać.',
+      'Взять на время велосипед, лыжи или книгу, а потом вернуть. За прокат платят, а за книги в библиотеке – нет.',
+      'To take a bike, skis or a book for a while and then return it. You pay for the bike, not for the library book.',
+    ],
+    [
+      ['*wypożyczyć* samochód', 'взять машину напрокат', 'to rent a car'],
+      ['gdzie *wypożyczymy* narty?', 'где нам взять лыжи напрокат?', 'where can we rent skis?'],
+      [
+        '*wypożyczyła* trzy książki',
+        'она взяла в библиотеке три книги',
+        'she borrowed three books from the library',
+      ],
+      ['*wypożycz* kajak na godzinę', 'возьми байдарку на час', 'rent a kayak for an hour'],
+      ['tu *wypożyczają* rowery', 'здесь дают велосипеды напрокат', 'they rent out bikes here'],
+    ],
+    [
+      [
+        'Teodor *wypożyczył* kajak i zapytał, gdzie jest instrukcja obsługi.',
+        'Теодор взял напрокат байдарку и спросил, где инструкция по эксплуатации.',
+        'Teodor rented a kayak and asked where the user manual was.',
+      ],
+      [
+        'Żeby *wypożyczyć* rower miejski, zwykle trzeba najpierw zainstalować aplikację.',
+        'Чтобы взять городской велосипед, обычно надо сначала установить приложение.',
+        'To rent a city bike, you usually have to install an app first.',
+      ],
+      [
+        'Książkę o punktualności *wypożyczyłam* w marcu, a oddałam w sierpniu.',
+        'Книга о пунктуальности взята в библиотеке в марте, а возвращена в августе.',
+        'I borrowed a book on punctuality in March and returned it in August.',
+      ],
+    ],
+    [
+      [
+        '*wypożyczyć* sprzęt narciarski',
+        'взять напрокат лыжное снаряжение',
+        'to rent ski equipment',
+      ],
+      [
+        '*wypożyczyć* książkę z biblioteki',
+        'взять книгу в библиотеке',
+        'to borrow a book from the library',
+      ],
+    ],
+    [
+      'Квартиру так не снимают: wynająć mieszkanie. А у приятеля берут без wy-: pożyczyć rower od kolegi.',
+      'A flat is different: wynająć mieszkanie. From a friend you borrow without wy-: pożyczyć rower od kolegi.',
+    ]
+  ),
+  granica: page(
+    [
+      'Linia między dwoma krajami. Na mapie gruba, w lesie często niewidoczna.',
+      'Линия между двумя странами. На карте жирная, а в лесу её часто и не видно.',
+      'The line between two countries. Thick on the map, and often invisible in the woods.',
+    ],
+    [
+      ['*granica* państwa', 'государственная граница', 'a national border'],
+      ['przejechać przez *granicę*', 'переехать через границу', 'to cross the border'],
+      ['mieszkać za *granicą*', 'жить за границей', 'to live abroad'],
+      ['korek na *granicy*', 'пробка на границе', 'a traffic jam at the border'],
+      ['bez *granic*', 'без границ', 'without limits'],
+    ],
+    [
+      [
+        'Psa przepuścili przez *granicę* bez pytań, a nas zatrzymali na godzinę.',
+        'Пса пропустили через границу без вопросов, а нас задержали на час.',
+        'They let the dog across the border with no questions asked, and kept us for an hour.',
+      ],
+      [
+        'Siostra od lat mieszka za *granicą*, a i tak zna wszystkie plotki przed nami.',
+        'Сестра много лет живёт за границей, но все сплетни узнаёт раньше нас.',
+        'My sister has lived abroad for years, and she still hears all the gossip before us.',
+      ],
+      [
+        'Cierpliwość pana Rudka ma *granice* i wszyscy sąsiedzi wiedzą, gdzie przebiegają.',
+        'У терпения Рудека есть границы, и все соседи знают, где они проходят.',
+        'Rudek’s patience has its limits, and all the neighbours know exactly where they are.',
+      ],
+    ],
+    [
+      ['wyjechać za *granicę*', 'уехать за границу', 'to go abroad'],
+      ['przekroczyć *granicę*', 'пересечь границу', 'to cross the border'],
+      ['w *granicach* rozsądku', 'в разумных пределах', 'within reason'],
+    ],
+    [
+      'Ехать за границу – za granicę, жить там – za granicą. Приехать оттуда – z zagranicy, в одно слово.',
+      'Abroad has two forms: going there is za granicę, being there is za granicą. From abroad is one word: z zagranicy.',
+    ]
+  ),
+  wyspa: page(
+    [
+      'Kawałek ziemi, wokół którego jest tylko woda.',
+      'Кусок суши, вокруг которого одна вода. Спешить там обычно некуда.',
+      'A piece of land with water all round it and usually no reason to hurry.',
+    ],
+    [
+      ['mała *wyspa*', 'маленький остров', 'a small island'],
+      ['płynąć na *wyspę*', 'плыть на остров', 'to sail to an island'],
+      ['mieszkać na *wyspie*', 'жить на острове', 'to live on an island'],
+      ['mapa *wyspy*', 'карта острова', 'a map of the island'],
+      ['prom między *wyspami*', 'паром между островами', 'the ferry between the islands'],
+    ],
+    [
+      [
+        'Pan Rudek marzy o bezludnej *wyspie*, ale z apteką i piekarnią.',
+        'Рудек мечтает о необитаемом острове, но с аптекой и булочной.',
+        'Rudek dreams of a desert island, but with a chemist’s and a bakery.',
+      ],
+      [
+        'Obeszliśmy całą *wyspę* w kwadrans, więc obeszliśmy ją jeszcze trzy razy.',
+        'Мы обошли весь остров за пятнадцать минут, поэтому обошли его ещё три раза.',
+        'We walked round the whole island in a quarter of an hour, so we did it three more times.',
+      ],
+      [
+        'Prom na *wyspy* odpływa dwa razy dziennie, chyba że wieje.',
+        'Паром на острова отходит два раза в день, если нет ветра.',
+        'The ferry to the islands leaves twice a day, unless it’s windy.',
+      ],
+    ],
+    [
+      ['bezludna *wyspa*', 'необитаемый остров', 'a desert island'],
+      ['*wyspa* na jeziorze', 'остров на озере', 'an island in a lake'],
+      ['wakacje na *wyspie*', 'отдых на острове', 'a holiday on an island'],
+    ],
+    [
+      'Слово женского рода: ta wyspa. Похожее ostrów тоже есть, но живёт в основном в названиях: Ostrów Wielkopolski.',
+      'It takes na: na wyspę on the way there, na wyspie while you’re there, and z wyspy on the way back.',
+    ]
+  ),
+  szlak: page(
+    [
+      'Droga w górach albo w lesie, oznaczona kolorowymi znakami na drzewach.',
+      'Дорога в горах или в лесу, отмеченная цветными метками на деревьях и камнях.',
+      'A path in the mountains or the woods, marked with coloured signs on trees and rocks.',
+    ],
+    [
+      ['niebieski *szlak*', 'синий маршрут', 'the blue trail'],
+      ['zejść ze *szlaku*', 'сойти с тропы', 'to leave the trail'],
+      ['iść *szlakiem*', 'идти по маршруту', 'to follow the trail'],
+      ['tłok na *szlaku*', 'толпа на тропе', 'crowds on the trail'],
+      ['mapa *szlaków*', 'карта маршрутов', 'a map of the trails'],
+    ],
+    [
+      [
+        'Na *szlaku* wszyscy mówią sobie „cześć”, a na dole znowu się nie znają.',
+        'На тропе все говорят друг другу «привет», а внизу снова не знакомы.',
+        'On the trail everybody says “hi”, and at the bottom they’re strangers again.',
+      ],
+      [
+        'Zeszliśmy ze *szlaku* na pięć minut i wróciliśmy po trzech godzinach.',
+        'Мы сошли с тропы на пять минут и вернулись через три часа.',
+        'We left the trail for five minutes and came back three hours later.',
+      ],
+      [
+        'Zimą część *szlaków* w Tatrach jest zamknięta, więc sprawdź to przed wyjściem.',
+        'Зимой часть маршрутов в Татрах закрыта, так что проверь это перед выходом.',
+        'Some trails in the Tatras are closed in winter, so check before you set out.',
+      ],
+    ],
+    [
+      ['*szlak* turystyczny', 'туристический маршрут', 'a hiking trail'],
+      ['*szlak* rowerowy', 'веломаршрут', 'a cycle route'],
+      ['trzymać się *szlaku*', 'не сходить с тропы', 'to keep to the trail'],
+    ],
+    [
+      'Цвет не говорит о сложности: czarny szlak бывает самым лёгким. А шлак из печи – żużel, не szlak.',
+      'Unlike on ski runs, the colour doesn’t show how hard the trail is: a czarny szlak can be the easiest of all.',
+    ]
+  ),
 };

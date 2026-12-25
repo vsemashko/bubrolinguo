@@ -80,16 +80,19 @@ explains the levels and lesson types.
   last answer counts for the memory, and the days are 1, 3, 7, 16 and 35. A lesson
   from the page of a word is the same, with that word in it.
   [word-lesson.ts](src/course/word-lesson.ts) builds it.
-- Every word has a sentence with a gap in `gaps.ts`: the word that fits first, then
+- Every word has a sentence with a gap, for the units in `gaps.ts`: the word that fits first, then
   two wrong ones in the same form. Exactly one may fit, and a joke counts as fitting.
   So give new sentences to somebody without the key. `npm test` checks that all of
   them are there and that their words have a translation, but not the meaning.
-- The **themes** (health, travel, work and nine more) are lists of words in
-  [themes/index.ts](src/course/themes/index.ts). Words that no lesson has are in
-  `themes/vocabulary.ts`, with a page, a sentence with a gap and a sign from Ionicons
-  in `signs.ts` until somebody draws a picture. For them run `word-forms.py themes`.
-  They have no place on the path: `books(topics)` adds them for everything about words,
-  and the road gets the plain topics.
+- The twenty **themes** (health, food, money, family and so on) are lists of words in
+  [themes/index.ts](src/course/themes/index.ts). What a theme brings itself, because no
+  lesson has it, is in `themes/parts/<theme>.ts`: the words, a sentence with a gap for
+  each, and a sign from Ionicons until somebody draws a picture. The pages are in
+  `themes/dictionary/<theme>.ts` and the translations of all sentences in
+  `themes/words.ts`. After new words run `word-forms.py themes` and `word-twins.py`.
+  Once a unit teaches one of these words, take it out of the part and leave its name in
+  the theme. The themes have no place on the path: `books(topics)` adds them for
+  everything about words, and the road gets the plain topics.
 
 ### Look
 

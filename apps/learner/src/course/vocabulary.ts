@@ -61,11 +61,16 @@ const plain = (example: string) => example.replaceAll('*', '');
 const close = (a: Word, b: Word) =>
   a.pl === b.pl || !!a.like?.includes(b.pl) || !!b.like?.includes(a.pl);
 
-/** Two wrong answers of the same kind, from the same unit if it has enough of them. */
-function others(word: Word, own: Word[], all: Word[]): Word[] {
+/**
+ * Two wrong answers of the same kind, from the same unit if it has enough of them. An adjective
+ * among adverbs and expressions would be known by its ending.
+ */
+function others(word: Word, own: Word[], all: Word[], forms: Topic['forms']): Word[] {
+  const shape = ({ pl }: Word) => forms?.[pl]?.kind === 'adjective';
   const fits = (list: Word[]) => list.filter((a) => a.kind === word.kind && !close(a, word));
-  const near = fits(own);
-  const pool = near.length > 2 ? near : fits(all);
+  const alike = (list: Word[]) => fits(list).filter((a) => shape(a) === shape(word));
+  // One topic by itself may have too few adjectives.
+  const pool = [alike(own), alike(all)].find((list) => list.length > 2) ?? fits(all);
   const i = own.indexOf(word);
   const first = pool[i % pool.length];
   const rest = pool.filter((a) => a !== first && !first.like?.includes(a.pl));
@@ -124,7 +129,7 @@ function exercises(
   const { pl, ru, en, also = [], example } = word;
   const id = unit.id + 'w.' + pl + '.';
   const about = [word.about ?? pl];
-  const three = [word, ...others(word, unit.vocabulary!, all)];
+  const three = [word, ...others(word, unit.vocabulary!, all, forms)];
   // The right answer has no pattern, and it moves between the exercises of one word.
   const place = [...pl].reduce((n, c) => n * 31 + c.charCodeAt(0), i) % 3;
   /** The three words in one of three orders. The right one stands in another place in each. */
@@ -224,7 +229,8 @@ export function courseWords(topics: Topic[], clear = none): KnownWord[] {
   const known = made.get(topics)?.get(clear);
   if (known) return known;
   const all = topics.flatMap((t) => t.units).flatMap((u) => u.vocabulary ?? []);
-  const words = topics.flatMap((t) => t.units.flatMap((u) => describe(u, all, t.forms, clear)));
+  const forms = Object.assign({}, ...topics.map((t) => t.forms));
+  const words = topics.flatMap((t) => t.units.flatMap((u) => describe(u, all, forms, clear)));
   made.set(topics, (made.get(topics) ?? new Map<Clear, KnownWord[]>()).set(clear, words));
   return words;
 }

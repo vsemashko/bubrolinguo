@@ -490,4 +490,408 @@ export const entries: Record<string, Entry> = {
       'To somebody who is ill, people say: Wracaj do zdrowia! – get well soon!',
     ]
   ),
+  ból: page(
+    [
+      'Sygnał od ciała, że coś jest nie tak: z zębem, głową albo kolanem.',
+      'Так тело сообщает, что что-то не в порядке: зуб, голова или колено.',
+      'Your body’s way of saying that something’s wrong: a tooth, your head, a knee.',
+    ],
+    [
+      ['*ból* głowy', 'головная боль', 'a headache'],
+      ['płakać z *bólu*', 'плакать от боли', 'to cry with pain'],
+      ['pacjent z *bólem* ucha', 'пациент с болью в ухе', 'a patient with earache'],
+      ['*bóle* mięśni', 'боли в мышцах', 'muscle pains'],
+      ['coś na *ból* gardła', 'что-нибудь от боли в горле', 'something for a sore throat'],
+    ],
+    [
+      [
+        'Po pierwszej lekcji jogi poczułem *ból* w mięśniach, o których istnieniu nie wiedziałem.',
+        'После первого занятия йогой заболели мышцы, о которых я даже не знал.',
+        'After my first yoga class I felt pain in muscles I didn’t know I had.',
+      ],
+      [
+        'Tabletka działa po kwadransie, a *ból* zęba wraca zwykle w sobotę wieczorem.',
+        'Таблетка действует через четверть часа, а зубная боль возвращается обычно в субботу вечером.',
+        'The pill works in fifteen minutes, and the toothache usually comes back on Saturday evening.',
+      ],
+      [
+        'Gdzie dokładnie czuje pani *ból* i od kiedy?',
+        'Где именно вы чувствуете боль и с какого времени?',
+        'Where exactly do you feel the pain, and since when?',
+      ],
+    ],
+    [
+      ['silny *ból*', 'сильная боль', 'a severe pain'],
+      ['*ból* brzucha', 'боль в животе', 'a stomach ache'],
+      ['z *bólem* serca', 'с тяжёлым сердцем', 'with a heavy heart'],
+    ],
+    [
+      'У меня болит голова – boli mnie głowa, без «u». А само слово мужского рода: silny ból.',
+      'With a verb it’s boli mnie głowa: literally, the head hurts me. If more than one thing hurts, it’s bolą mnie plecy.',
+    ]
+  ),
+  karetka: page(
+    [
+      'Samochód z syreną, który wozi chorych do szpitala. Wzywa się go pod numerem 112 albo 999.',
+      'Машина с сиреной, которая отвозит больных в больницу. Вызывают её по номеру 112 или 999.',
+      'The vehicle with a siren that takes people to hospital. You call one on 112 or 999.',
+    ],
+    [
+      ['wezwać *karetkę*', 'вызвать скорую', 'to call an ambulance'],
+      ['jechać *karetką*', 'ехать на скорой', 'to go by ambulance'],
+      ['kierowca *karetki*', 'водитель скорой', 'an ambulance driver'],
+      ['ustąpić drogi *karetce*', 'уступить дорогу скорой', 'to give way to an ambulance'],
+    ],
+    [
+      [
+        '*Karetka* przyjechała po ośmiu minutach, chociaż całe miasto stało w korku.',
+        'Скорая приехала через восемь минут, хотя весь город стоял в пробке.',
+        'The ambulance came in eight minutes, though the whole city was stuck in traffic.',
+      ],
+      [
+        'Kiedy słyszysz *karetkę*, zjedź na bok i zostaw jej wolny środek.',
+        'Услышишь скорую – прими в сторону и оставь ей проезд посередине.',
+        'When you hear an ambulance, pull over and leave the middle free.',
+      ],
+      [
+        'Syn narysował *karetkę* z czterema syrenami, żeby nikt nie mówił, że nie słyszał.',
+        'Сын нарисовал скорую с четырьмя сиренами, чтобы никто не говорил, что не слышал.',
+        'My son drew an ambulance with four sirens, so nobody could say they hadn’t heard it.',
+      ],
+    ],
+    [
+      ['*karetka* pogotowia', 'машина скорой помощи', 'an ambulance'],
+      ['*karetka* na sygnale', 'скорая с сиреной', 'an ambulance with its siren on'],
+      ['zadzwonić po *karetkę*', 'вызвать скорую по телефону', 'to ring for an ambulance'],
+    ],
+    [
+      'Kareta – это карета, на такой Золушка ехала на бал. Скорая – karetka, а сама служба – pogotowie.',
+      'Don’t mix it up with kareta: that’s a horse-drawn carriage, like Cinderella’s. The service itself is pogotowie.',
+    ]
+  ),
+  uczulenie: page(
+    [
+      'Kiedy ciało źle reaguje na zwykłą rzecz: na kota, orzechy albo wiosnę.',
+      'Когда тело плохо переносит самые обычные вещи: кошку, орехи или весну.',
+      'When your body reacts badly to something ordinary: a cat, nuts or the spring.',
+    ],
+    [
+      ['mam *uczulenie* na kurz', 'у меня аллергия на пыль', 'I’m allergic to dust'],
+      ['objawy *uczulenia*', 'симптомы аллергии', 'symptoms of an allergy'],
+      [
+        'dziecko z *uczuleniem* na mleko',
+        'ребёнок с аллергией на молоко',
+        'a child with a milk allergy',
+      ],
+      [
+        'powiedzieć lekarzowi o *uczuleniu*',
+        'сказать врачу об аллергии',
+        'to tell the doctor about an allergy',
+      ],
+    ],
+    [
+      [
+        'Czy ma pani *uczulenie* na jakieś leki?',
+        'У вас есть аллергия на какие-нибудь лекарства?',
+        'Are you allergic to any medicines?',
+      ],
+      [
+        'Kot zawsze wybiera gościa z *uczuleniem* i siada mu na kolanach.',
+        'Кот всегда выбирает гостя с аллергией и садится ему на колени.',
+        'The cat always picks the guest with the allergy and sits on their lap.',
+      ],
+      [
+        'Po nowym proszku do prania dostałam *uczulenia*, więc wróciłam do starego.',
+        'От нового стирального порошка у меня началась аллергия, и я вернулась к старому.',
+        'The new washing powder gave me an allergy, so I went back to the old one.',
+      ],
+    ],
+    [
+      ['silne *uczulenie*', 'сильная аллергия', 'a severe allergy'],
+      ['*uczulenie* na pyłki', 'аллергия на пыльцу', 'a pollen allergy'],
+      ['mam *uczulenie* na kłamstwo', 'не выношу вранья', 'I can’t stand lying'],
+    ],
+    [
+      'Можно и так: jestem uczulony na koty, а о женщине – uczulona. Не спутай с uczucie: это чувство.',
+      'You can also say jestem uczulony na koty, or uczulona for a woman. Allergic to is always na.',
+    ]
+  ),
+  ciśnienie: page(
+    [
+      'Nacisk krwi albo powietrza. Ten pierwszy mierzy lekarz, o drugim mówią w prognozie pogody.',
+      'Давление крови или воздуха. Первое измеряет врач, второе называют в прогнозе погоды.',
+      'The pressure of blood or of air. A doctor measures the first, and the weather forecast gives you the second.',
+    ],
+    [
+      ['wysokie *ciśnienie*', 'высокое давление', 'high blood pressure'],
+      ['skok *ciśnienia*', 'скачок давления', 'a jump in blood pressure'],
+      ['problemy z *ciśnieniem*', 'проблемы с давлением', 'blood pressure problems'],
+      [
+        'przy takim *ciśnieniu* chce się spać',
+        'при таком давлении хочется спать',
+        'with air pressure like this you feel sleepy',
+      ],
+    ],
+    [
+      [
+        'Kawa podnosi *ciśnienie*, a rachunek za tę kawę jeszcze bardziej.',
+        'Кофе поднимает давление, а счёт за этот кофе – ещё сильнее.',
+        'Coffee raises your blood pressure, and the bill for it raises it even more.',
+      ],
+      [
+        'Sprawdź *ciśnienie* w oponach przed wyjazdem na wakacje.',
+        'Проверь давление в шинах перед поездкой в отпуск.',
+        'Check your tyre pressure before you go on holiday.',
+      ],
+      [
+        'Przy niskim *ciśnieniu* pół biura śpi, a drugie pół udaje, że pracuje.',
+        'При низком давлении пол-офиса спит, а вторая половина делает вид, что работает.',
+        'When the air pressure is low, half the office sleeps and the other half pretends to work.',
+      ],
+    ],
+    [
+      ['zmierzyć *ciśnienie*', 'измерить давление', 'to take somebody’s blood pressure'],
+      ['*ciśnienie* skacze', 'давление скачет', 'the blood pressure goes up and down'],
+      ['tabletki na *ciśnienie*', 'таблетки от давления', 'blood pressure tablets'],
+    ],
+    [
+      'Давление на человека – это presja: szef wywiera presję. Ciśnienie бывает у крови, воды и воздуха.',
+      'Pressure from your boss is presja. Ciśnienie belongs to blood, water and air.',
+    ]
+  ),
+  zastrzyk: page(
+    [
+      'Lek podany igłą. Trwa to sekundę, a bać się można cały dzień.',
+      'Лекарство вводят иглой. Дело одной секунды, а бояться можно весь день.',
+      'Medicine given with a needle. It takes a second, but you can dread it all day.',
+    ],
+    [
+      ['zrobić *zastrzyk*', 'сделать укол', 'to give an injection'],
+      ['bać się *zastrzyków*', 'бояться уколов', 'to be afraid of injections'],
+      ['po *zastrzyku* boli ręka', 'после укола болит рука', 'your arm hurts after the injection'],
+      ['lek w *zastrzykach*', 'лекарство в уколах', 'a medicine given by injection'],
+    ],
+    [
+      [
+        'Syn zniósł *zastrzyk* bez słowa, a tata musiał usiąść.',
+        'Сын перенёс укол без единого слова, а папе пришлось сесть.',
+        'The boy took his injection without a word, and his dad had to sit down.',
+      ],
+      [
+        'Po *zastrzyku* u dentysty zamówiłem w barze „fufę” i dostałem zupę.',
+        'После укола у стоматолога я заказал в кафе «фуф», и мне принесли суп.',
+        'After an injection at the dentist’s I ordered “thoup” at the café, and I got my soup.',
+      ],
+      [
+        'Pielęgniarka robi *zastrzyki* od siódmej do dziewiątej, a potem jedzie do pacjentów.',
+        'Медсестра делает уколы с семи до девяти, а потом едет к пациентам.',
+        'The nurse gives injections from seven to nine, and then goes out to see patients.',
+      ],
+    ],
+    [
+      ['*zastrzyk* przeciwbólowy', 'обезболивающий укол', 'a painkilling injection'],
+      ['dostać *zastrzyk*', 'получить укол', 'to get an injection'],
+      ['*zastrzyk* energii', 'заряд энергии', 'a boost of energy'],
+    ],
+    [
+      'Прививка – это szczepienie: iść na szczepienie. А укол иголкой или шипом – ukłucie.',
+      'If it’s a vaccine, people say szczepienie. And a prick from a pin or a thorn is ukłucie.',
+    ]
+  ),
+  plaster: page(
+    [
+      'Mały pasek, który nakleja się na skaleczenie. Dobrze mieć kilka w torbie.',
+      'Полоска, которую клеят на порез. Хорошо, когда в сумке есть несколько.',
+      'A sticky strip that you put on a cut. It’s good to keep a few in your bag.',
+    ],
+    [
+      ['nakleić *plaster*', 'наклеить пластырь', 'to put a plaster on'],
+      ['paczka *plastrów*', 'упаковка пластырей', 'a pack of plasters'],
+      ['palec z *plastrem*', 'палец с пластырем', 'a finger with a plaster on it'],
+      ['*plastry* na odciski', 'пластыри от мозолей', 'corn plasters'],
+    ],
+    [
+      [
+        'Wypróbowałam nowe buty na spacerze. Do sklepu i z powrotem to dokładnie cztery *plastry*.',
+        'Я испытала новые туфли на прогулке. До магазина и обратно – ровно четыре пластыря.',
+        'I tried out my new shoes on a walk. To the shop and back is exactly four plasters.',
+      ],
+      [
+        'Przemyj ranę wodą i dopiero potem przyklej *plaster*.',
+        'Промой рану водой и только потом наклей пластырь.',
+        'Wash the cut with water, and only then put a plaster on.',
+      ],
+      [
+        'Poproszę pięć *plastrów* sera, ale takich, przez które nic nie widać.',
+        'Мне, пожалуйста, пять ломтиков сыра, но таких, чтобы сквозь них ничего не было видно.',
+        'Five slices of cheese, please, but the kind you can’t see through.',
+      ],
+    ],
+    [
+      ['wodoodporny *plaster*', 'водостойкий пластырь', 'a waterproof plaster'],
+      ['*plaster* sera', 'ломтик сыра', 'a slice of cheese'],
+      ['*plaster* miodu', 'медовые соты', 'a honeycomb'],
+    ],
+    [
+      'В магазине plaster – это ломтик: plaster sera, dziesięć plastrów szynki. А клеить на палец лучше тот, что из аптеки.',
+      'Plaster on a wall is tynk, and on a broken leg it’s gips. At the cheese counter a plaster is a slice: plaster sera.',
+    ]
+  ),
+  siniak: page(
+    [
+      'Fioletowy ślad na skórze po uderzeniu. Potem jest zielony, a na końcu żółty.',
+      'Фиолетовый след на коже после удара. Потом он зелёный, а под конец жёлтый.',
+      'A purple mark on your skin after a knock. Then it goes green, and finally yellow.',
+    ],
+    [
+      ['żółty *siniak*', 'жёлтый синяк', 'a yellow bruise'],
+      ['mam *siniaka* na kolanie', 'у меня синяк на колене', 'I have a bruise on my knee'],
+      ['wrócić bez *siniaków*', 'вернуться без синяков', 'to come back without a bruise'],
+      ['nogi w *siniakach*', 'ноги в синяках', 'legs covered in bruises'],
+      ['maść na *siniaki*', 'мазь от синяков', 'bruise cream'],
+    ],
+    [
+      [
+        'Po przeprowadzce policzyliśmy pudła i *siniaki*. Pudeł było mniej.',
+        'После переезда мы посчитали коробки и синяки. Коробок оказалось меньше.',
+        'After the move we counted the boxes and the bruises. There were fewer boxes.',
+      ],
+      [
+        'Łatwo robią mi się *siniaki*, wystarczy ciężka torba z zakupami.',
+        'У меня легко появляются синяки, хватит и тяжёлой сумки с продуктами.',
+        'I bruise easily: one heavy shopping bag is enough.',
+      ],
+      [
+        'Przyłóż do kolana mrożony groszek, to nie będzie *siniaka*. Groszek się nie obrazi.',
+        'Приложи к колену замороженный горошек, и синяка не будет. Горошек не обидится.',
+        'Hold some frozen peas to your knee and there’ll be no bruise. The peas won’t mind.',
+      ],
+    ],
+    [
+      ['nabić sobie *siniaka*', 'набить себе синяк', 'to give oneself a bruise'],
+      ['wielki *siniak*', 'огромный синяк', 'a huge bruise'],
+    ],
+    [
+      'У меня синяк – обычно mam siniaka, с окончанием -a. А синие круги под глазами от недосыпа – sińce.',
+      'When you have one, it usually ends in -a: mam siniaka. The dark circles you get from too little sleep are sińce pod oczami.',
+    ]
+  ),
+  'skaleczyć się': page(
+    [
+      'Zrobić sobie małą ranę, na przykład nożem albo szkłem.',
+      'Слегка порезаться или пораниться: ножом, стеклом, краем бумаги.',
+      'To get a small cut, from a knife, some glass or the edge of a sheet of paper.',
+    ],
+    [
+      ['*skaleczyłem się* w palec', 'я порезал палец', 'I’ve cut my finger'],
+      ['uważaj, *skaleczysz się*!', 'осторожно, порежешься!', 'careful, you’ll cut yourself!'],
+      ['*skaleczyła się* szkłem', 'она порезалась стеклом', 'she cut herself on some glass'],
+      ['kucharze często *się kaleczą*', 'повара часто режутся', 'cooks often cut themselves'],
+    ],
+    [
+      [
+        '*Skaleczyłam się* przy otwieraniu paczki plastrów.',
+        'Я порезалась, когда открывала упаковку пластырей.',
+        'I cut myself opening a pack of plasters.',
+      ],
+      [
+        'Nie zbieraj szkła rękami, bo *się skaleczysz*. Weź szczotkę.',
+        'Не собирай стекло руками, порежешься. Возьми щётку.',
+        'Don’t pick up the glass with your hands, you’ll cut yourself. Take a brush.',
+      ],
+      [
+        'Dzejson strzyże od dziesięciu lat i tylko raz *się skaleczył*. Grzebieniem.',
+        'Джейсон стрижёт уже десять лет и поранился всего один раз. Расчёской.',
+        'Dzejson has been cutting hair for ten years and has hurt himself only once. With a comb.',
+      ],
+    ],
+    [
+      ['*skaleczyć się* w rękę', 'поранить руку', 'to cut one’s hand'],
+      ['*skaleczyć się* nożem', 'порезаться ножом', 'to cut oneself with a knife'],
+    ],
+    [
+      'Звучит страшнее, чем есть: никто не покалечился, это маленькая ранка. Порезать палец – skaleczyć się w palec.',
+      'It’s always a small wound. The place goes with w and the accusative: skaleczyć się w palec, w rękę.',
+    ]
+  ),
+  zemdleć: page(
+    [
+      'Stracić na chwilę przytomność, na przykład z gorąca albo z głodu.',
+      'Ненадолго потерять сознание, например от жары или от голода.',
+      'To lose consciousness for a moment, for example from heat or hunger.',
+    ],
+    [
+      ['*zemdleć* z gorąca', 'упасть в обморок от жары', 'to faint from the heat'],
+      ['*zemdlała* w autobusie', 'она упала в обморок в автобусе', 'she fainted on the bus'],
+      ['chyba zaraz *zemdleję*', 'кажется, я сейчас упаду в обморок', 'I think I’m going to faint'],
+      ['*mdleje* na widok krwi', 'падает в обморок при виде крови', 'faints at the sight of blood'],
+    ],
+    [
+      [
+        'Jeśli ktoś *zemdleje*, połóż go na plecach i unieś mu nogi.',
+        'Если кто-то упадёт в обморок, уложи его на спину и подними ему ноги.',
+        'If somebody faints, lay them on their back and raise their legs.',
+      ],
+      [
+        'Pan młody prawie *zemdlał* przed ołtarzem, podobno z powodu ciasnych butów.',
+        'Жених чуть не упал в обморок перед алтарём, говорят, из-за тесных туфель.',
+        'The groom nearly fainted at the altar, because of his tight shoes, they say.',
+      ],
+      [
+        'Nic nie jadłam od rana i bałam się, że *zemdleję* w kolejce.',
+        'Я с утра ничего не ела и боялась, что упаду в обморок прямо в очереди.',
+        'I hadn’t eaten since morning and was afraid I’d faint in the queue.',
+      ],
+    ],
+    [
+      ['*zemdleć* z głodu', 'упасть в обморок от голода', 'to faint from hunger'],
+      [
+        'prawie *zemdleć* z wrażenia',
+        'чуть не упасть в обморок от волнения',
+        'to nearly faint with excitement',
+      ],
+    ],
+    [
+      'Mdli mnie – это не обморок, а «меня тошнит». Тошнота – mdłości.',
+      'Similar words, different trouble: mdli mnie means “I feel sick”, and mdłości is nausea.',
+    ]
+  ),
+  schudnąć: page(
+    [
+      'Ważyć mniej niż przedtem. Stare spodnie nagle znowu pasują.',
+      'Весить меньше, чем раньше. Старые брюки вдруг снова впору.',
+      'To weigh less than before. Your old trousers suddenly fit again.',
+    ],
+    [
+      ['*schudnąć* pięć kilo', 'похудеть на пять кило', 'to lose five kilos'],
+      ['*schudł* przez lato', 'он похудел за лето', 'he lost weight over the summer'],
+      ['na tej diecie *schudniesz*', 'на этой диете похудеешь', 'you’ll lose weight on this diet'],
+      ['*chudnę* bardzo powoli', 'я худею очень медленно', 'I’m losing weight very slowly'],
+    ],
+    [
+      [
+        'Pies *schudł* trzy kilo, odkąd babcia wyjechała do sanatorium.',
+        'С тех пор как бабушка уехала в санаторий, пёс похудел на три кило.',
+        'The dog has lost three kilos since Grandma went away to a health resort.',
+      ],
+      [
+        'Karolina chciała *schudnąć* do wesela, ale łatwiej było zmienić sukienkę.',
+        'Каролина хотела похудеть к свадьбе, но проще оказалось сменить платье.',
+        'Karolina wanted to lose weight for the wedding, but changing the dress was easier.',
+      ],
+      [
+        'Mój portfel *schudł* po świętach, a ja niestety nie.',
+        'Мой кошелёк после праздников похудел, а я, к сожалению, нет.',
+        'My wallet lost weight over Christmas. Sadly, I didn’t.',
+      ],
+    ],
+    [
+      ['szybko *schudnąć*', 'быстро похудеть', 'to lose weight fast'],
+      ['*schudnąć* w pasie', 'похудеть в талии', 'to lose weight round the waist'],
+    ],
+    [
+      'Похудеть на три кило – schudnąć trzy kilo, без na. А растолстеть – przytyć.',
+      'The kilos need no preposition: schudnąć trzy kilo. The opposite is przytyć.',
+    ]
+  ),
 };

@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { practiceSets } from '../src/course/practice.ts';
 import { path } from '../src/course/course.ts';
+import type { Forms } from '../src/course/dictionary.ts';
 import { books } from '../src/course/themes/index.ts';
 import { topic01 } from '../src/course/topic-01/index.ts';
 import { topic02 } from '../src/course/topic-02/index.ts';
@@ -62,6 +63,19 @@ test('an unclear picture is not asked about, and two that fit never stand side b
   }
   const alone = drawnIn(wordLesson(topics, p, now, () => own.slice(2)).tasks);
   assert.equal(alone.length, 0, 'three pictures are not enough');
+});
+
+test('an adjective stands among adjectives, so that its ending does not give it away', () => {
+  const forms: Record<string, Forms> = Object.assign({}, ...every.map((t) => t.forms));
+  const isAdjective = (pl: string) => forms[pl]?.kind === 'adjective';
+  const words = courseWords(every);
+  assert(words.filter((w) => isAdjective(w.pl)).length > 15);
+  for (const { pl, kind, tasks } of words) {
+    if (kind !== 'other') continue;
+    assert(tasks.pick.kind === 'choice');
+    for (const option of tasks.pick.options)
+      assert.equal(isAdjective(option as string), isAdjective(pl), pl + ': ' + String(option));
+  }
 });
 
 test('the word one has to say in Polish is shown in a picture', () => {

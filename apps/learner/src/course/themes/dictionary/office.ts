@@ -346,4 +346,363 @@ export const entries: Record<string, Entry> = {
       'English has no single word for it: to arrange, to settle, to get hold of. Very useful in Poland.',
     ]
   ),
+  'karta pobytu': page(
+    [
+      'Plastikowa karta dla cudzoziemca. Pokazuje, że wolno mu mieszkać w Polsce, a razem z paszportem zastępuje wizę.',
+      'Пластиковая карточка иностранца. Подтверждает, что ему можно жить в Польше, а вместе с паспортом заменяет визу.',
+      'A foreigner’s plastic card. It shows that you may live in Poland and, together with your passport, replaces a visa.',
+    ],
+    [
+      ['mam *kartę pobytu*', 'у меня есть вид на жительство', 'I have a residence card'],
+      ['*karta pobytu* jest gotowa', 'вид на жительство готов', 'the residence card is ready'],
+      ['numer *karty pobytu*', 'номер вида на жительство', 'the residence card number'],
+      [
+        'data ważności na *karcie pobytu*',
+        'срок действия на карточке',
+        'the expiry date on the residence card',
+      ],
+      [
+        'podróżować z *kartą pobytu*',
+        'путешествовать с видом на жительство',
+        'to travel with a residence card',
+      ],
+    ],
+    [
+      [
+        '*Kartę pobytu* odbiera się osobiście, nawet jeśli pani w okienku zna cię już z imienia.',
+        'Вид на жительство забирают лично, даже если в окошке тебя уже знают по имени.',
+        'You collect a residence card in person, even if the lady at the counter knows you by name.',
+      ],
+      [
+        'Przed wyjazdem sprawdź, do kiedy ważna jest *karta pobytu*, a nie tylko jogurt.',
+        'Перед поездкой проверь срок годности не только у йогурта, но и у вида на жительство.',
+        'Before you travel, check the expiry date on your residence card, not just on your yoghurt.',
+      ],
+      [
+        'Dzień, w którym odebrałam *kartę pobytu*, obchodzimy w domu jak drugie urodziny.',
+        'День, когда я получила вид на жительство, мы дома отмечаем как второй день рождения.',
+        'At home we celebrate the day I got my residence card like a second birthday.',
+      ],
+    ],
+    [
+      [
+        'złożyć wniosek o *kartę pobytu*',
+        'подать на вид на жительство',
+        'to apply for a residence card',
+      ],
+      ['ważna *karta pobytu*', 'действующий вид на жительство', 'a valid residence card'],
+    ],
+    [
+      'Прописка – это meldunek, другое дело. И паспорт карта не заменяет: за границу нужны оба документа.',
+      'It doesn’t replace your passport: abroad you need both. Registering your address is something else: meldunek.',
+    ]
+  ),
+  'dowód osobisty': page(
+    [
+      'Karta ze zdjęciem, która mówi, kim jesteś. Musi ją mieć każdy dorosły obywatel, który mieszka w Polsce.',
+      'Карточка с фотографией, которая говорит, кто её хозяин. Она обязательна для каждого взрослого гражданина, который живёт в Польше.',
+      'A card with a photo that says who you are. Every adult citizen living in Poland must have one.',
+    ],
+    [
+      [
+        'proszę pokazać *dowód osobisty*',
+        'покажите, пожалуйста, удостоверение личности',
+        'please show me your ID card',
+      ],
+      ['zapomnieć *dowodu osobistego*', 'забыть удостоверение личности', 'to forget one’s ID card'],
+      ['zdjęcie w *dowodzie osobistym*', 'фотография в удостоверении', 'the photo on an ID card'],
+      [
+        'lecieć do Włoch z *dowodem osobistym*',
+        'лететь в Италию по удостоверению личности',
+        'to fly to Italy with an ID card',
+      ],
+      ['nowe *dowody osobiste*', 'новые удостоверения личности', 'new ID cards'],
+    ],
+    [
+      [
+        'Podpis w *dowodzie osobistym* jest tak ładny, że nie umiem go powtórzyć.',
+        'Подпись в удостоверении такая красивая, что повторить её у меня не получается.',
+        'The signature on my ID card is so nice that I can’t repeat it.',
+      ],
+      [
+        'Profesor zaznaczył *dowodem osobistym* stronę w książce i teraz przeszukuje całą bibliotekę.',
+        'Профессор заложил страницу в книге удостоверением и теперь обыскивает всю библиотеку.',
+        'The professor used his ID card as a bookmark and is now searching the whole library.',
+      ],
+      [
+        'Nowy *dowód osobisty* jest ważny dziesięć lat, a fryzura na zdjęciu znacznie krócej.',
+        'Новое удостоверение действует десять лет, а причёска на фото гораздо меньше.',
+        'A new ID card is valid for ten years, and the hairstyle in the photo for much less.',
+      ],
+    ],
+    [
+      ['wyrobić *dowód osobisty*', 'оформить удостоверение личности', 'to get an ID card'],
+      ['zgubić *dowód osobisty*', 'потерять удостоверение личности', 'to lose one’s ID card'],
+      ['numer *dowodu osobistego*', 'номер удостоверения', 'an ID card number'],
+    ],
+    [
+      'Польский dowód osobisty дают только гражданам Польши, карта иностранца – karta pobytu. А dowód сам по себе – ещё и доказательство.',
+      'Only Polish citizens can get a Polish one; a foreigner’s card is karta pobytu. On its own, dowód is also proof, evidence.',
+    ]
+  ),
+  podpis: page(
+    [
+      'Twoje nazwisko na końcu dokumentu, napisane tak, żeby nikt go nie przeczytał.',
+      'Фамилия в конце документа, написанная так, чтобы никто не смог прочитать.',
+      'Your name at the end of a document, written so that nobody can read it.',
+    ],
+    [
+      ['tu proszę o *podpis*', 'распишитесь здесь, пожалуйста', 'your signature here, please'],
+      ['nie ma *podpisu*', 'нет подписи', 'the signature is missing'],
+      [
+        'pismo z *podpisem* dyrektora',
+        'письмо с подписью директора',
+        'a letter with the director’s signature',
+      ],
+      ['data przy *podpisie*', 'дата рядом с подписью', 'the date next to the signature'],
+      ['zbierać *podpisy*', 'собирать подписи', 'to collect signatures'],
+    ],
+    [
+      [
+        'Zebraliśmy sto *podpisów* pod petycją o cieplejsze kaloryfery, w tym pięć od pana Rudka.',
+        'Мы собрали сто подписей под петицией за тёплые батареи, из них пять – Рудека.',
+        'We collected a hundred signatures for warmer radiators, five of them from Rudek.',
+      ],
+      [
+        'Po trzydziestu *podpisach* w banku nie wiedziałam już, jak się nazywam.',
+        'После тридцати подписей в банке я уже не помнила, как меня зовут.',
+        'After thirty signatures at the bank I no longer knew what my name was.',
+      ],
+      [
+        'Kurier przyjął mój *podpis* palcem na ekranie, chociaż wyszła mi żyrafa.',
+        'Курьера устроила моя подпись пальцем на экране, хотя вышел у меня жираф.',
+        'The courier accepted the signature I made with my finger on the screen, though it came out as a giraffe.',
+      ],
+    ],
+    [
+      ['złożyć *podpis*', 'поставить подпись', 'to sign'],
+      [
+        'czytelny *podpis*',
+        'разборчивая подпись: имя и фамилия полностью',
+        'a legible signature: your name in full',
+      ],
+      ['*podpis* elektroniczny', 'электронная подпись', 'an electronic signature'],
+    ],
+    [
+      'Подпись – она, а podpis – он: mój podpis. Официально её ставят так: złożyć podpis.',
+      'What a star gives to fans is autograf. Podpis is also the caption under a picture.',
+    ]
+  ),
+  załącznik: page(
+    [
+      'Plik w mailu albo kartka dołączona do wniosku. Zwykle przypominasz sobie o nim po wysłaniu.',
+      'Файл в письме или бумага, приложенная к заявлению. О нём обычно вспоминают уже после отправки.',
+      'A file in an email, or a paper that goes with an application. You usually remember it after sending.',
+    ],
+    [
+      ['otworzyć *załącznik*', 'открыть вложение', 'to open an attachment'],
+      ['w *załączniku* przesyłam CV', 'во вложении отправляю резюме', 'please find my CV attached'],
+      ['mail bez *załącznika*', 'письмо без вложения', 'an email without the attachment'],
+      [
+        'wniosek z trzema *załącznikami*',
+        'заявление с тремя приложениями',
+        'an application with three attachments',
+      ],
+      ['lista *załączników*', 'список приложений', 'a list of attachments'],
+    ],
+    [
+      [
+        'Nie otwieraj *załącznika*, jeśli ktoś obcy pisze, że ma dla ciebie lodówkę.',
+        'Не открывай вложение, если кто-то незнакомый пишет, что у него есть для тебя холодильник.',
+        'Don’t open the attachment if a stranger writes that they have a fridge for you.',
+      ],
+      [
+        'Teodor wysłał mail z jednym zdaniem i jedenastoma *załącznikami*.',
+        'Теодор отправил письмо: одно предложение и одиннадцать вложений.',
+        'Teodor sent an email with one sentence and eleven attachments.',
+      ],
+      [
+        '*Załącznik* numer cztery zjadł pies, dlatego dołączam zdjęcie psa.',
+        'Приложение номер четыре съела собака, поэтому прилагаю фото собаки.',
+        'Attachment number four was eaten by the dog, so I’m enclosing a photo of the dog.',
+      ],
+    ],
+    [
+      ['dodać *załącznik*', 'прикрепить файл', 'to add an attachment'],
+      ['*załącznik* do umowy', 'приложение к договору', 'an appendix to a contract'],
+    ],
+    [
+      'Приложение к письму – załącznik, а приложение в телефоне – aplikacja. К чему – do czego: załącznik do maila.',
+      'An attachment to something is do czegoś: załącznik do maila. An attachment to a person is przywiązanie.',
+    ]
+  ),
+  pieczątka: page(
+    [
+      'Mały przyrząd z tuszem, który zamienia zwykłą kartkę w dokument.',
+      'Маленький штамп с чернилами, который превращает простой листок в документ.',
+      'A small tool with ink that turns an ordinary sheet of paper into a document.',
+    ],
+    [
+      ['brakuje *pieczątki*', 'не хватает печати', 'the stamp is missing'],
+      ['kartka z *pieczątką*', 'бумага с печатью', 'a paper with a stamp'],
+      ['data na *pieczątce*', 'дата на печати', 'the date on the stamp'],
+      [
+        'pięć *pieczątek* i kawa gratis',
+        'пять печатей – и кофе в подарок',
+        'five stamps and you get a free coffee',
+      ],
+      ['gdzie jest *pieczątka*?', 'где печать?', 'where’s the stamp?'],
+    ],
+    [
+      [
+        'Urzędnik dmuchał na świeżą *pieczątkę* jak na gorący rosół.',
+        'Чиновник дул на свежую печать, как на горячий бульон.',
+        'The clerk blew on the fresh stamp as if it were hot soup.',
+      ],
+      [
+        'Po dziesięciu *pieczątkach* dostaję darmową kawę, więc piję dziewięć, których nie chcę.',
+        'После десяти печатей кофе бесплатный, поэтому девять чашек я пью через силу.',
+        'After ten stamps I get a free coffee, so I drink nine that I don’t want.',
+      ],
+      [
+        'Dzieci znalazły *pieczątkę* taty i od wczoraj wszystko w domu jest „zapłacone”.',
+        'Дети нашли папину печать, и со вчерашнего дня на всём в доме стоит «оплачено».',
+        'The children found their dad’s stamp, and since yesterday everything at home has been “paid”.',
+      ],
+    ],
+    [
+      ['przybić *pieczątkę*', 'поставить печать', 'to stamp a document'],
+      ['*pieczątka* firmowa', 'печать фирмы', 'a company stamp'],
+    ],
+    [
+      'Печать на принтере – это druk, wydruk. А большая официальная печать с гербом – pieczęć.',
+      'The stamp on a letter is znaczek. And a big official seal is pieczęć.',
+    ]
+  ),
+  przedłużyć: page(
+    [
+      'Zrobić tak, żeby umowa, wiza albo urlop trwały dłużej. Z poniedziałkiem nikt jeszcze nie próbował.',
+      'Сделать так, чтобы договор, виза или отпуск длились дольше. С понедельником ещё никто не пробовал.',
+      'To make a contract, a visa or a holiday last longer. Nobody has tried it with a Monday yet.',
+    ],
+    [
+      ['*przedłużyć* umowę', 'продлить договор', 'to extend a contract'],
+      ['*przedłużyli* mi wizę', 'мне продлили визу', 'they extended my visa'],
+      [
+        'nie *przedłużam* abonamentu',
+        'я не продлеваю подписку',
+        'I’m not renewing the subscription',
+      ],
+      ['czy *przedłuży* pani termin?', 'вы продлите срок?', 'will you extend the deadline?'],
+      ['*przedłuż* bilet miesięczny', 'продли проездной', 'renew your monthly ticket'],
+    ],
+    [
+      [
+        'Szarlotka *przedłużyła* przerwę na kawę do siedemnastej i nikt nie protestował.',
+        'Шарлотка продлила перерыв на кофе до пяти вечера, и никто не возражал.',
+        'Szarlotka extended the coffee break until five p.m., and nobody objected.',
+      ],
+      [
+        'Biblioteka co miesiąc *przedłuża* profesorowi tę samą książkę, już szesnasty rok.',
+        'Библиотека каждый месяц продлевает профессору одну и ту же книгу, уже шестнадцатый год.',
+        'Every month the library renews the same book for the professor, for the sixteenth year now.',
+      ],
+      [
+        'Jeśli chcesz *przedłużyć* kartę pobytu, złóż nowy wniosek, zanim stara straci ważność.',
+        'Чтобы продлить вид на жительство, подай новое заявление, пока старый ещё действует.',
+        'If you want to extend your residence card, apply again before the old one expires.',
+      ],
+    ],
+    [
+      ['*przedłużyć* umowę o rok', 'продлить договор на год', 'to extend a contract by a year'],
+      ['*przedłużyć* termin', 'продлить срок', 'to extend a deadline'],
+      ['*przedłużyć* ważność', 'продлить срок действия', 'to extend the validity'],
+    ],
+    [
+      'Продолжить – это kontynuować: kontynuuję naukę. Продлить на год или на неделю – przedłużyć o rok, o tydzień.',
+      'By how much is o: o rok, o tydzień. An extension lead for your kettle is przedłużacz.',
+    ]
+  ),
+  formularz: page(
+    [
+      'Kartka albo strona z pustymi polami. Miejsca na nazwisko jest zawsze za mało.',
+      'Бумага или страница с пустыми полями. Места для фамилии всегда не хватает.',
+      'A paper or a web page with empty boxes. There’s never enough room for your surname.',
+    ],
+    [
+      ['wypełnić *formularz*', 'заполнить бланк', 'to fill in a form'],
+      ['puste pole w *formularzu*', 'пустое поле в бланке', 'an empty box in the form'],
+      ['druga strona *formularza*', 'вторая страница бланка', 'page two of the form'],
+      ['półka z *formularzami*', 'полка с бланками', 'the shelf with the forms'],
+      ['gdzie są *formularze*?', 'где взять бланки?', 'where are the forms?'],
+    ],
+    [
+      [
+        'W *formularzu* było pytanie o hobby, więc dołączyłem trzy dodatkowe kartki.',
+        'В бланке был вопрос о хобби, и я приложил ещё три листа.',
+        'The form asked about my hobbies, so I attached three extra sheets.',
+      ],
+      [
+        '*Formularz* online wyczyścił się przy ostatnim pytaniu i życzył mi miłego dnia.',
+        'Онлайн-форма очистилась на последнем вопросе и пожелала мне хорошего дня.',
+        'The online form cleared itself at the last question and wished me a nice day.',
+      ],
+      [
+        'Teodor ma w domu własne *formularze*: żeby pożyczyć od niego młotek, trzeba wypełnić dwa.',
+        'У Теодора дома свои бланки: чтобы взять у него молоток, надо заполнить два.',
+        'Teodor has forms of his own at home: to borrow his hammer, you have to fill in two.',
+      ],
+    ],
+    [
+      ['*formularz* zgłoszeniowy', 'форма заявки', 'an entry form'],
+      ['*formularz* kontaktowy', 'форма обратной связи', 'a contact form'],
+    ],
+    [
+      'Formularz – бланк с полями, а wniosek – сама просьба к учреждению. Часто это один листок: formularz wniosku.',
+      'Forma isn’t a form to fill in: it’s a shape, or being fit: być w formie.',
+    ]
+  ),
+  obywatelstwo: page(
+    [
+      'Kiedy jesteś obywatelem kraju: możesz dostać jego paszport i głosować w wyborach.',
+      'Это когда человек – гражданин страны: он может получить её паспорт и голосовать на выборах.',
+      'Being a citizen of a country: you can get its passport and vote in its elections.',
+    ],
+    [
+      ['polskie *obywatelstwo*', 'польское гражданство', 'Polish citizenship'],
+      ['potwierdzenie *obywatelstwa*', 'подтверждение гражданства', 'proof of citizenship'],
+      [
+        'osoba z podwójnym *obywatelstwem*',
+        'человек с двойным гражданством',
+        'a person with dual citizenship',
+      ],
+      ['decyzja o *obywatelstwie*', 'решение о гражданстве', 'a decision on citizenship'],
+      ['starać się o *obywatelstwo*', 'добиваться гражданства', 'to try to get citizenship'],
+    ],
+    [
+      [
+        'Na uroczystości nadania *obywatelstwa* Szarlotka płakała głośniej niż wszyscy nowi obywatele.',
+        'На церемонии предоставления гражданства Шарлотка плакала громче всех новых граждан.',
+        'At the citizenship ceremony Szarlotka cried louder than all the new citizens.',
+      ],
+      [
+        'W rubryce „*obywatelstwo*” kolega wpisał „tak” i właściwie ma rację.',
+        'В графе «гражданство» приятель написал «да», и ведь не поспоришь.',
+        'In the box marked “citizenship” my friend wrote “yes”, and he’s not exactly wrong.',
+      ],
+      [
+        'O polskie *obywatelstwo* starałam się trzy lata, a hymn znałam już po tygodniu.',
+        'Польского гражданства я добивалась три года, а гимн знала уже через неделю.',
+        'It took me three years to get Polish citizenship, and a week to learn the anthem.',
+      ],
+    ],
+    [
+      ['nadać *obywatelstwo*', 'предоставить гражданство', 'to grant citizenship'],
+      ['ubiegać się o *obywatelstwo*', 'подавать на гражданство', 'to apply for citizenship'],
+    ],
+    [
+      'Obywatel – гражданин, а не обыватель. Narodowość – национальность, и в анкете это другая графа.',
+      'Narodowość is the nation you feel part of. Obywatelstwo is about the country you are a citizen of.',
+    ]
+  ),
 };
