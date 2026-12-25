@@ -2,8 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { problems, wordProblems } from '../src/course/check.ts';
 import type { Unit } from '../src/course/course.ts';
+import { problemsOf } from '../src/course/dictionary.ts';
 import { topic01 } from '../src/course/topic-01/index.ts';
+import { topic02 } from '../src/course/topic-02/index.ts';
 import { bi, type Lesson, type LessonKind, type Line, type Task } from '../src/concert/schema.ts';
+import type { Words } from '../src/concert/words.ts';
 
 const help = { hint: bi('Когда?', 'When?'), why: bi('В среду.', 'On Wednesday.') };
 const talk = (n: number): Line[] =>
@@ -187,8 +190,67 @@ test('optional tasks are checked too, but have no fixed mix', () => {
   one((u) => ((u.extra = extra()).tasks[1].id = 't01u2l1.01'), 't01u2l1.01', /id/);
 });
 
+/** The sample unit with three more exercises for every place of its first lesson. */
+function rich(): Unit {
+  const u = unit();
+  const l = u.lessons[0];
+  l.variants = l.tasks.map((t, i) =>
+    ([1, 2, 3] as const).map((level, n) => {
+      const more = make(t.id + 'abc'[n], t.part, i + n);
+      const own = l.id + i + n;
+      return {
+        ...more,
+        level,
+        ...(more.kind === 'order' && {
+          words: [own, ...order(more).words],
+          answers: [own + ' ' + order(more).answers[0]],
+        }),
+        ...(more.lines && { lines: [['karolina', own + ' pasuje mi środa.']] }),
+        ...(typeof more.context === 'string' && { context: own + ' ___ środę.' }),
+      } as Task;
+    })
+  );
+  return u;
+}
+
+test('a glossary entry may stand in a variant only', () => {
+  const u = rich();
+  u.lessons[0].glossary = { t01u2l121: bi('слово', 'a word') };
+  assert.deepEqual(problems(u), []);
+});
+
+test('every place of a lesson has an easier, a similar and a harder exercise', () => {
+  assert.deepEqual(problems(rich()), []);
+  const bad = (change: (rows: Task[][]) => void) => {
+    const u = rich();
+    change(u.lessons[0].variants!);
+    return problems(u);
+  };
+  const only = (change: (rows: Task[][]) => void, id: string, about: RegExp) => {
+    const found = bad(change);
+    assert.equal(found.length, 1, JSON.stringify(found));
+    assert(found[0].startsWith(id + ':'), found[0]);
+    assert.match(found[0], about);
+  };
+  only((rows) => rows.pop(), 't01u2l1', /every place/);
+  only((rows) => rows[0].pop(), 't01u2l1.01', /level/);
+  only((rows) => (rows[0][1].level = 3), 't01u2l1.01', /level/);
+  only((rows) => (rows[1][0].part = 'form'), 't01u2l1.02', /trains/);
+  only((rows) => (rows[0][0].id = 't01u2l1.02a'), 't01u2l1.02a', /id/);
+  only((rows) => (rows[0][0].why = 'w środę'), 't01u2l1.01a', /both languages/);
+  only((rows) => (rows[0][0].lines = rows[2][0].lines), 't01u2l1.03a', /already/);
+  const u = rich();
+  const [place] = u.lessons[0].tasks;
+  for (const t of [place, ...u.lessons[0].variants![0]]) t.about = ['pasuje mi'];
+  assert.deepEqual(problems(u), []);
+  u.lessons[0].variants![0][2].about = ['mieć okienko'];
+  assert.match(problems(u).join(), /^t01u2l1\.01: .*same expression/);
+});
+
 test('every Polish word that can be tapped has a translation, and none is left over', () => {
-  const words = { pasuje: ['подходит', 'works'], mi: ['мне', 'for me'], środa: ['среда', 'Wed'] };
+  const words = {
+    ...{ pasuje: ['подходит', 'works'], mi: ['мне', 'for me'], środa: ['среда', 'Wed'] },
+  } satisfies Words;
   const rest = {
     ...{ umówmy: ['давай', 'let’s'], się: ['-ся', 'oneself'], środę: ['среду', 'Wed'] },
     ...{ co: ['что', 'what'], mówi: ['говорит', 'says'], karolina: ['Каролина', 'Karolina'] },
@@ -213,12 +275,34 @@ test('every Polish word that can be tapped has a translation, and none is left o
   assert.deepEqual(wordProblems(topic({ ...words, ...rest, Środa: ['среда', 'Wed'] })), [
     't01: "Środa" is not normalised',
   ]);
+  // A lesson finds the words of all topics, so a word means the same in each of them.
+  const { pasuje, ...fewer } = words;
+  const others = { pasuje, kot: ['кот', 'cat'] } satisfies Words;
+  assert.deepEqual(wordProblems(topic({ ...fewer, ...rest }), others), []);
+  assert.deepEqual(wordProblems(topic({ ...words, ...rest }), { ...others, mi: ['мне', 'me'] }), [
+    't01: "mi" is мне / for me here and мне / me in another topic',
+  ]);
 });
 
-test('every word of the first topic is translated', () => {
+test('every word of the course is translated', () => {
   assert.deepEqual(wordProblems(topic01), []);
+  assert.deepEqual(wordProblems(topic02, topic01.words), []);
 });
 
-test('every unit of the first topic is complete', () => {
-  for (const u of topic01.units) assert.deepEqual(problems(u), []);
+test('every unit of the course is complete', () => {
+  for (const { units } of [topic01, topic02])
+    for (const u of units) assert.deepEqual(problems(u), []);
+});
+
+test('every word of the course has a page in the dictionary, and no sentence stands there twice', () => {
+  const seen = new Map<string, string>();
+  for (const { id, units, pages = {}, forms = {} } of [topic01, topic02]) {
+    const words = units.flatMap((u) => u.vocabulary ?? []);
+    assert.deepEqual(problemsOf(words, pages, forms), [], id);
+    for (const [name, page] of Object.entries(pages))
+      for (const { pl } of [...page.uses, ...page.examples]) {
+        assert.equal(seen.get(pl), undefined, name + ': ' + pl);
+        seen.set(pl, name);
+      }
+  }
 });

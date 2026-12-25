@@ -6,7 +6,8 @@ import { fileURLToPath } from 'node:url';
 import { readJson, sameOrigin } from './local-request.mjs';
 
 const place = fileURLToPath(new URL('../course-log.jsonl', import.meta.url));
-const id = (v) => typeof v === 'string' && /^[a-z0-9][a-z0-9.-]{0,39}$/i.test(v);
+/** An exercise about a word has the word in its name: „t01u3w.dobrze rozumiem, że.card”. */
+const id = (v) => typeof v === 'string' && /^[\p{L}\p{N}][\p{L}\p{N} ,.-]{0,59}$/u.test(v);
 const count = (v) => Number.isInteger(v) && v >= 0;
 const shapes = {
   task: {
@@ -23,7 +24,8 @@ const shapes = {
   },
 };
 function valid(data) {
-  const shape = data && Object.hasOwn(shapes, data.kind) ? shapes[data.kind] : null;
+  const known = typeof data?.kind === 'string' && Object.hasOwn(shapes, data.kind);
+  const shape = known ? shapes[data.kind] : null;
   const keys = shape && Object.keys(shape);
   return (
     !!shape &&

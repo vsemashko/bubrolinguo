@@ -1,9 +1,8 @@
-import { gradeText } from '../../../../packages/learning-domain/src/index.ts';
 import { first } from './first.ts';
 import { second } from './second.ts';
 import { third } from './third.ts';
 import { placement, practiceLessons, timers } from './practice.ts';
-import { bank, gradeAnswer, type Note } from './grade.ts';
+import { bank, gradeAnswer, split, type Note } from './grade.ts';
 import { blocked, needs, PAUSE, still, waits, type Paused, type Skill } from './pause.ts';
 import { local, type Lang, type Lesson, type Task } from './schema.ts';
 
@@ -49,6 +48,8 @@ export type Profile = {
   stats?: Record<string, { at: number; ms: number; wrong: string[] }>;
   /** When each expression is due again, as a day number, and how many times it came back. */
   memory?: Record<string, { step: number; due: number }>;
+  /** How sure the learner is, from 1 to 3. It chooses between easier and harder exercises. */
+  level?: number;
   /** Exercises the learner cannot do now, and until when. */
   paused?: Paused;
   sessions: Record<string, Session>;
@@ -105,10 +106,10 @@ export function practice(p: Profile, day: string): Lesson[] {
 }
 export { placement, timers };
 
-/** An empty answer. An unchecked one comes back with its text. */
+/** An empty answer. An unchecked one comes back as a text, even when it was built from tiles. */
 function blank(lesson: Lesson, queue: string[], { drafts }: Profile): Input {
   const text = lesson.id === 'drafts' && queue.length ? (drafts[queue[0]] ?? '') : '';
-  return { text, picks: [], helped: false };
+  return { text, picks: [], helped: false, ...(text && { mode: 'keys' }) };
 }
 export function start(
   lesson: Lesson,
@@ -145,6 +146,23 @@ export function resume(s: Session, lesson: Lesson): Session {
   const met = [...s.queue, ...s.log.map((a) => a.id)];
   const fits = met.every((id) => lesson.tasks.some((t) => t.id === id));
   return fits ? { ...s, lesson } : s;
+}
+
+/**
+ * The lesson the learner has tapped on: the one they left, or a new one. `ahead`: the path has not
+ * come to it yet, so it is only a preview. A preview is over once the path is there. What was begun
+ * for real stays real, even when the path has moved back behind it at the end of a pause.
+ */
+export function open(
+  p: Profile,
+  lesson: Lesson,
+  ahead: boolean,
+  opts: Omit<Parameters<typeof start>[2] & object, 'preview'> = {}
+): Session {
+  const saved = p.sessions[lesson.id];
+  const begun = saved?.preview && !ahead ? undefined : saved;
+  const preview = ahead && (!begun || !!begun.preview);
+  return begun ? { ...resume(begun, lesson), preview } : start(lesson, p, { ...opts, preview });
 }
 
 /** A test and a timed game are the same for everyone. */
@@ -251,7 +269,9 @@ export function evaluate(t: Task, input: Input, accepted: string[] = []): Verdic
     return closed(picks.length === t.pairs.length && t.pairs.every((_, i) => picks[i] === i));
   if (modeOf(t, input) === 'bank' && 'answers' in t) {
     if (new Set(picks).size !== picks.length) return closed(false);
-    return closed(gradeText(said(t, input), [...t.answers, ...accepted].map(bare)).correct);
+    // Every mark counts: „szczera” for „szczerą” is another tile and not a slip of the finger.
+    const built = split(said(t, input)).join(' ');
+    return closed([...t.answers, ...accepted].some((a) => split(a).join(' ') === built));
   }
   const keys = [...('answers' in t ? t.answers : [t.sample]), ...accepted];
   const graded = gradeAnswer(text, keys, aboutForm(t));
@@ -260,7 +280,6 @@ export function evaluate(t: Task, input: Input, accepted: string[] = []): Verdic
     return { verdict: 'correct', ...(graded.note && { note: graded.note, answer: graded.answer }) };
   return 'answers' in t ? closed(false) : { verdict: 'compare' };
 }
-const bare = (text: string) => text.replace(/[.,!?;]+(?=\s|$)/g, '');
 
 /** The answer as a sentence, typed or built from tiles. */
 export function said(t: Task, input: Input) {
@@ -268,10 +287,12 @@ export function said(t: Task, input: Input) {
   const words = tiles(t);
   return input.picks.map((i) => words[i]).join(' ');
 }
-const sorted = (text: string) => bare(text).toLocaleLowerCase('pl').split(/\s+/).sort().join(' ');
+const sorted = (text: string) => [...split(text)].sort().join(' ');
 /** The right tiles in another order. Polish allows many orders, though not every one. */
 const reordered = (t: Task, input: Input) =>
   'answers' in t &&
+  // What was said has only one order.
+  !t.listen &&
   modeOf(t, input) === 'bank' &&
   t.answers.some((a) => sorted(a) === sorted(said(t, input)));
 
@@ -349,7 +370,7 @@ export function advance(
         profile.mistakes = add(p.mistakes, t.id);
       if (!s.lesson.once) queue.push(t.id);
     } else if (result.verdict === 'compare') {
-      profile.drafts[t.id] = s.input.text;
+      profile.drafts[t.id] = text;
       profile.draftTask[t.id] = { ...t, actor: t.actor ?? s.lesson.actor, branch: undefined };
     } else {
       delete profile.drafts[t.id];
@@ -363,6 +384,12 @@ export function advance(
   const session = { ...s, queue, log, input: blank(s.lesson, queue, profile), result: undefined };
   finish(profile, session, course);
   return { profile, session };
+}
+/** How many exercises are done, and how many there are. A wrong one counts when it is solved. */
+export function progress({ log, queue, result }: Session) {
+  const total = new Set([...log.map((a) => a.id), ...queue]).size;
+  const passed = !!result && result.verdict !== 'retry' && !queue.includes(queue[0], 1);
+  return { value: total - new Set(queue).size + (passed ? 1 : 0), total };
 }
 export function score(s: Session) {
   return s.log.filter((a) => a.verdict === 'correct' && !a.helped).length;

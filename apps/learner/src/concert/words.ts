@@ -13,13 +13,15 @@ export const wordKey = (text: string) =>
 
 /** Localized labels, pictures and recordings have their own presentation. */
 export function tileWord(option: Option, pair = false) {
+  if (typeof option === 'object' && 'shows' in option) return option.shows;
   if (typeof option !== 'string') return;
   const key = wordKey(option);
   if (!/\p{L}/u.test(key) || (!pair && key.includes(' '))) return;
   return key.replace(/\s*_{2,}/g, '').trim();
 }
 
-type Part = { text: string; key?: string };
+/** `asked` marks the expression the exercise is about. It has no translation until the answer. */
+type Part = { text: string; key?: string; asked?: true };
 
 /** The lesson knows best what a word means in it, and the course knows the rest. */
 export function translation(key: string, { glossary }: Lesson, words: Words) {
@@ -35,6 +37,7 @@ export function glossParts(text: string, lesson: Lesson, task: Task, words: Word
   const keys = [...Object.keys(lesson.glossary ?? {}), ...hidden];
   const longest = Math.max(5, ...keys.map((k) => k.split(' ').length));
   const blocked = tokens.map(() => false);
+  const asked = new Map<number, number>();
   const matches = new Map<number, { key: string; end: number }[]>();
   for (let i = 0; i < tokens.length; i++) {
     for (let j = i; j < Math.min(i + longest, tokens.length); j++) {
@@ -42,6 +45,7 @@ export function glossParts(text: string, lesson: Lesson, task: Task, words: Word
       const key = wordKey(text.slice(tokens[i].index, end));
       if (hidden.has(key)) {
         blocked.fill(true, i, j + 1);
+        asked.set(i, j);
       } else if (translation(key, lesson, words)) {
         const list = matches.get(i) ?? [];
         list.unshift({ key, end: j });
@@ -53,12 +57,14 @@ export function glossParts(text: string, lesson: Lesson, task: Task, words: Word
   let cursor = 0;
   for (let i = 0; i < tokens.length; i++) {
     const match = matches.get(i)?.find(({ end }) => !blocked.slice(i, end + 1).includes(true));
-    if (!match) continue;
+    const end = asked.get(i) ?? match?.end;
+    if (end === undefined) continue;
     const start = tokens[i].index;
     if (cursor < start) parts.push({ text: text.slice(cursor, start) });
-    i = match.end;
+    i = end;
     cursor = tokens[i].index + tokens[i][0].length;
-    parts.push({ text: text.slice(start, cursor), key: match.key });
+    const word = text.slice(start, cursor);
+    parts.push(match ? { text: word, key: match.key } : { text: word, asked: true });
   }
   if (cursor < text.length) parts.push({ text: text.slice(cursor) });
   return parts;
@@ -77,5 +83,7 @@ export function joined(parts: Part[]): Joined[] {
     if (after) rest[i + 1] = rest[i + 1].slice(after.length);
     return { before, text: part.text, key: part.key, after };
   });
-  return parts.flatMap<Joined>((_, i) => words[i] ?? (rest[i] ? { text: rest[i] } : []));
+  return parts.flatMap<Joined>(
+    (part, i) => words[i] ?? (rest[i] ? { ...part, text: rest[i] } : [])
+  );
 }

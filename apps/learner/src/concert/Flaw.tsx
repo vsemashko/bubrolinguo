@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { Text } from 'react-native';
-import { Tap, s } from './design';
+import { Pressable, StyleSheet } from 'react-native';
+import Ionicons from '@expo/vector-icons/Ionicons';
+import { c } from '../ui/paint';
 import { localServer, log } from './log';
 import type { Verdict } from './engine';
 import type { Lang } from './schema';
@@ -20,22 +21,30 @@ export function Flaw({
   const [state, setState] = useState<'new' | 'sent' | 'failed'>('new');
   const tr = (ru: string, en: string) => (lang === 'ru' ? ru : en);
   if (!localServer) return null;
-  if (state === 'sent')
-    return <Text style={s.small}>{tr('Записано, спасибо!', 'Noted, thank you!')}</Text>;
+  const labels = {
+    new: tr('Ошибка в задании', 'Report a mistake'),
+    sent: tr('Записано, спасибо!', 'Noted, thank you!'),
+    failed: tr('Не записалось, ещё раз', 'Not saved, try again'),
+  };
+  const icon = { new: 'flag-outline', sent: 'flag', failed: 'alert-circle-outline' } as const;
   return (
-    <Tap
-      icon="flag-outline"
-      label={
-        state === 'failed'
-          ? tr('Не записалось, ещё раз', 'Not saved, try again')
-          : tr('Ошибка в задании', 'Report a mistake')
-      }
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={labels[state]}
+      accessibilityLiveRegion="polite"
+      disabled={state === 'sent'}
       onPress={() => {
         void log({ kind: 'task', task, answer: answer.slice(0, 500), verdict, lang }).then((ok) =>
           setState(ok ? 'sent' : 'failed')
         );
       }}
-      style={{ alignSelf: 'flex-start', paddingHorizontal: 0 }}
-    />
+      style={ui.flag}
+    >
+      <Ionicons name={icon[state]} size={21} color={c.muted} />
+    </Pressable>
   );
 }
+
+const ui = StyleSheet.create({
+  flag: { width: 40, height: 42, alignItems: 'center', justifyContent: 'center' },
+});

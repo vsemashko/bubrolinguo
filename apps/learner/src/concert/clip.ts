@@ -1,6 +1,11 @@
 import { createAudioPlayer } from 'expo-audio';
 
-export function playClip(path: string | undefined, _word: string | undefined, ended: () => void) {
+export function playClip(
+  path: string | undefined,
+  _word: string | undefined,
+  ended: () => void,
+  _rate?: number
+) {
   const base = process.env.EXPO_PUBLIC_MEDIA_BASE_URL;
   let player: ReturnType<typeof createAudioPlayer> | undefined;
   let subscription: ReturnType<NonNullable<typeof player>['addListener']> | undefined;

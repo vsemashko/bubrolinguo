@@ -94,6 +94,7 @@ test('the concert has nine three-lesson units with all 101 authored prompts and 
         for (const opt of t.options) {
           if (typeof opt === 'object' && 'audio' in opt) assert(opt.audio.trim());
           else if (typeof opt === 'object' && 'image' in opt) assert(opt.image);
+          else if (typeof opt === 'object' && 'shows' in opt) assert(opt.shows);
           else checkLabel(opt);
         }
       }
@@ -383,4 +384,26 @@ test('only another wording is worth asking about, never a gap, a dictation or ti
       .goal,
     /Przy szkole/
   );
+});
+
+const order = (words: string[], answers: string[]): Task => ({
+  id: 'x',
+  kind: 'order',
+  prompt: '',
+  hint: '',
+  why: '',
+  words,
+  answers,
+});
+
+test('in a sentence of tiles every mark counts: a tile is never a slip of the finger', () => {
+  const t = order(['Mam', 'szczerą', 'szczera', 'nadzieję'], ['Mam szczerą nadzieję.']);
+  assert.equal(evaluate(t, pick(0, 1, 3)).verdict, 'correct');
+  assert.equal(evaluate(t, pick(0, 2, 3)).verdict, 'retry');
+});
+
+test('tiles have no punctuation, so the punctuation of the key does not matter', () => {
+  const words = ['Rudek', 'się', 'przesłyszał', 'śledź', 'nie', 'miedź', 'o', '17:30'];
+  const t = order(words, ['Rudek się przesłyszał: „śledź”, nie „miedź” – o 17:30!']);
+  assert.equal(evaluate(t, pick(0, 1, 2, 3, 4, 5, 6, 7)).verdict, 'correct');
 });

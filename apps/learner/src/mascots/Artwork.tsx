@@ -3,14 +3,15 @@ import { Image } from 'react-native';
 import { nativeArt } from '../../../../assets/mascots/pocket-pals/studio/learner/cast/native';
 import { durations, grids } from './cast';
 import { type ArtworkProps, usePlayback } from './motion';
+import { isDoing } from './show';
 
 const hold = () => undefined;
 
 /** Load just the selected sheet. The parent clips it to a single square cell. */
-export function Artwork({ id, reaction: act, take, reduced, size, onEnd }: ArtworkProps) {
+export function Artwork({ id, reaction: act, take, reduced, size = 0, onEnd }: ArtworkProps) {
   const member = nativeArt[id];
-  // The sheets have no speaking or resting scenes yet.
-  const reaction = act === 'rest' || act === 'talk' ? 'idle' : act;
+  // The sheets have no speaking, resting or exercise scenes yet.
+  const reaction = act === 'rest' || act === 'talk' || isDoing(act) ? 'idle' : act;
   const { still, atlases } = member[reaction];
   const first = reaction === 'signature' ? member.intro : member.rest;
   const grid = grids[reaction];

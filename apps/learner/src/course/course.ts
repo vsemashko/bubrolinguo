@@ -1,5 +1,7 @@
+import type { Profile } from '../concert/engine.ts';
 import type { Label, Lesson, Task } from '../concert/schema.ts';
 import type { Words } from '../concert/words.ts';
+import type { Entry, Forms } from './dictionary.ts';
 import type { Word } from './vocabulary.ts';
 
 export type Unit = {
@@ -19,6 +21,8 @@ export type Unit = {
   vocabulary?: Word[];
   /** An optional task in the learner's own words. It never blocks the path. */
   extra?: Lesson;
+  /** A video call from one of the characters. It is optional too. */
+  call?: Lesson;
 };
 export type Topic = {
   id: string;
@@ -26,10 +30,16 @@ export type Topic = {
   units: Unit[];
   /** A translation for every Polish word that can be tapped. */
   words: Words;
+  /** The pages of the dictionary and all endings, by the basic form of a word. */
+  pages?: Record<string, Entry>;
+  forms?: Record<string, Forms>;
 };
 
 export const path = (topics: Topic[]) =>
   topics.flatMap((t) => t.units).flatMap((unit) => unit.lessons);
+
+/** Everything a lesson can ask, with the exercises it may pick next time. */
+export const tasksOf = (l: Lesson) => [...l.tasks, ...(l.variants?.flat() ?? [])];
 
 /** Lessons the learner cannot do right now wait without holding up the path. */
 type Later = (l: Lesson) => boolean;
@@ -51,10 +61,43 @@ export function isOpen(topics: Topic[], completed: string[], l: Lesson, later = 
   return done(l) || before.every((x) => done(x) || later(x));
 }
 
+/** The unit of a lesson or of a call. The path goes on after both. */
 export const unitOf = (topics: Topic[], lessonId: string) =>
-  topics.flatMap((t) => t.units).find((unit) => unit.lessons.some((l) => l.id === lessonId));
+  topics
+    .flatMap((t) => t.units)
+    .find(({ lessons, call }) => [...lessons, call].some((l) => l?.id === lessonId));
 
 type Done = { completed: string[] };
 export const finished = (unit: Unit, { completed }: Done) =>
   unit.lessons.filter((l) => completed.includes(l.id));
 export const isWhole = (unit: Unit, p: Done) => finished(unit, p).length === unit.lessons.length;
+
+/**
+ * Where the path opens: at the unit of the next lesson, or at the call just before it that rings or
+ * waits on the line. Without an answer it opens at the top.
+ */
+export function opensAt(
+  topics: Topic[],
+  p: Parameters<typeof callState>[1],
+  next?: Lesson
+): { unit: Unit; call: boolean } | undefined {
+  const units = topics.flatMap((t) => t.units);
+  const at = next
+    ? units.findIndex(({ lessons }) => lessons.some((l) => l.id === next.id))
+    : units.length;
+  const [before, unit]: (Unit | undefined)[] = [units[at - 1], units[at]];
+  const begins = !unit || unit.lessons[0].id === next?.id;
+  if (before?.call && begins && ['rings', 'begun'].includes(callState(before, p)))
+    return { unit: before, call: true };
+  return before && unit ? { unit, call: false } : undefined;
+}
+
+/** A call rings when its unit is done. It can be taken earlier as well, but does not ask for it. */
+export function callState(
+  { call, ...unit }: Unit,
+  p: Pick<Profile, 'completed' | 'sessions' | 'stats'>
+) {
+  if (call && p.sessions[call.id]?.log.length) return 'begun';
+  if (call && p.stats?.[call.id]) return 'done';
+  return isWhole(unit, p) ? 'rings' : 'later';
+}

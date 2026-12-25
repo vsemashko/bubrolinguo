@@ -1,0 +1,23 @@
+/** A story or a broadcast has the picture of a word on its cover: the one that says what it is about. */
+export const covers: Record<string, string> = {
+  t01u1l2: 'próba',
+  t01u1l4: 'strzyc',
+  t01u2l2: 'prysznic',
+  t01u2l4: 'kolejka',
+  t01u3l2: 'wykład',
+  t01u3l4: 'wiadomość',
+  t01u4l2: 'plakat',
+  t01u4l4: 'przełożyć',
+  t01u5l2: 'najwcześniej',
+  t01u5l4: 'wymówka',
+  t02u1l2: 'zalać',
+  t02u1l4: 'na wszelki wypadek',
+  t02u2l2: 'kaloryfer',
+  t02u2l4: 'zepsuć się',
+  t02u3l2: 'stukać',
+  t02u3l4: 'prośba',
+  t02u4l2: 'pranie',
+  t02u4l4: 'klatka schodowa',
+  t02u5l2: 'szkoda',
+  t02u5l4: 'ogłoszenie',
+};

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { lessons, placement } from '../src/concert/engine.ts';
 import { bi } from '../src/concert/schema.ts';
 import { glossParts, joined, tileWord, translation, wordKey } from '../src/concert/words.ts';
-import { lessonSounds, type Clip } from '../src/concert/sounds.ts';
+import { lessonSounds, pitch, type Clip } from '../src/concert/sounds.ts';
 
 const lesson = {
   ...lessons[0],
@@ -43,6 +43,23 @@ test('hidden expressions block shorter and longer matches, placement has no tran
   );
 });
 
+test('the expression in question stands out and keeps its punctuation', () => {
+  const task = { ...pairs, noGloss: ['pasuje mi'] };
+  const asked = (text: string) =>
+    joined(glossParts(text, lesson, task)).filter((p) => p.asked || p.key);
+  assert.deepEqual(asked('Pasuje mi środa.'), [
+    { text: 'Pasuje mi', asked: true },
+    { text: 'środa', key: 'środa', before: '', after: '.' },
+  ]);
+  const text = 'Co znaczy „pasuje mi”? Środa pasuje mi, a mi nie.';
+  assert.equal(
+    joined(glossParts(text, lesson, task))
+      .map((p) => (p.before ?? '') + p.text + (p.after ?? ''))
+      .join(''),
+    text
+  );
+});
+
 test('the course dictionary translates every other word, and the lesson has the last word', () => {
   const words = { środa: ['среда', 'Wed'], 'mi się': ['мне', 'me'], czy: ['ли', 'if'] } as const;
   const plain = { ...lesson, glossary: undefined };
@@ -71,6 +88,7 @@ test('tile speech ignores translations, clock choices, pictures and character cl
     assert.equal(tileWord(option), undefined);
   assert.equal(tileWord('Zdążę.'), 'zdążę');
   assert.equal(tileWord('Pół godziny', true), 'pół godziny');
+  assert.equal(tileWord({ shows: 'mieć na myśli' }), 'mieć na myśli', 'a picture says its word');
 });
 
 test('character speech has priority and word playback precedes feedback without blocking input', () => {
@@ -183,4 +201,21 @@ test('punctuation stays on the line of its word', () => {
     { text: ' A ' },
     { before: '', text: 'ty', key: 'ty', after: '?' },
   ]);
+});
+
+test('a run of right answers climbs a scale and stays on its top', () => {
+  const played: Clip[] = [];
+  const sounds = lessonSounds((clip, ended) => {
+    played.push(clip);
+    ended();
+    return () => {};
+  });
+  sounds.cue('right', 1);
+  sounds.cue('right', 3);
+  assert.deepEqual(played, [{ cue: 'right' }, { cue: 'right', step: 2 }]);
+  const run = [0, 1, 2, 3, 4, 5, 6, 7, 8, 20].map(pitch);
+  assert.equal(run[0], 1);
+  assert.equal(run[7], 2, 'an octave higher');
+  assert.equal(run[9], 2);
+  for (let i = 1; i < 8; i++) assert(run[i] > run[i - 1]);
 });

@@ -1,132 +1,30 @@
-import React, { type ReactNode } from 'react';
-import { KeyboardAvoidingView, Platform, SafeAreaView, ScrollView, Text, View } from 'react-native';
-import { Button } from '../Button';
-import { Celebration } from '../mascots/Mascot';
-import { actors, local, type Lang } from './schema';
+import React, { useState, type ReactNode } from 'react';
+import { KeyboardAvoidingView, Platform, SafeAreaView, View } from 'react-native';
+import { go } from '../ui/go';
+import { Text } from '../ui/Text';
+import { useWayBack } from '../ui/useWayBack';
 import { currentTask, score, type Session } from './engine';
+import { Call } from './call/Call';
+import { callWords } from './call/call-phrases';
+import { Finish } from './finish/Finish';
+import type { Learned } from './finish/finish-facts';
+import { Opening } from './finish/Opening';
+import { opens } from './finish/opening-facts';
 import { Player } from './Player';
-import { companion } from './voice-profiles';
 import { Story } from './Story';
-import { s, Tap } from './design';
+import { s } from './design';
 import { Dictionary } from './Gloss';
 import type { Skill } from './pause';
 import type { Words } from './words';
 import type { Sessions } from './useSessions';
 
-function Summary({
-  session,
-  lang,
-  reduced,
-  onClose,
-  onNext,
-  nextLabel,
-  onSecond,
-}: {
-  session: Session;
-  lang: Lang;
-  reduced?: boolean;
-  onClose: () => void;
-  onNext?: () => void;
-  nextLabel?: string;
-  onSecond: () => void;
-}) {
-  const tr = (ru: string, en: string) => (lang === 'ru' ? ru : en);
-  const { lesson, log, expired, preview, firstScore } = session;
-  const jump = lesson.id === 'jump';
-  const duel = lesson.id === 'duel';
-  const pending = log.filter((a) => a.verdict === 'compare');
-  const own = score(session);
-  const checked = log.length - pending.length + (expired ? session.queue.length : 0);
-  const wrong = log.filter((a) => a.verdict === 'retry');
-  const handoff = duel && firstScore === undefined;
-  return (
-    <ScrollView contentContainerStyle={[s.center, { justifyContent: 'center' }]}>
-      <View style={[s.wrap, { paddingVertical: 16 }]}>
-        <Celebration
-          presenter={{ id: actors[companion({ id: lesson.id })], reduced }}
-          language={lang}
-        />
-        <Text style={[s.tag, { textAlign: 'center' }]}>{local(lesson.title, lang)}</Text>
-        <Text style={[s.title, { textAlign: 'center' }]}>
-          {jump
-            ? own >= 8
-              ? tr('Открыт раздел 4', 'Unit 4 unlocked')
-              : tr('Продолжай со своего места', 'Keep going from your current lesson')
-            : handoff
-              ? tr('Передай устройство второму игроку', 'Pass the device to player two')
-              : duel
-                ? firstScore === own
-                  ? tr('Ничья!', 'A tie!')
-                  : tr('Победил игрок ', 'Winner · Player ') + (own > firstScore! ? '2' : '1')
-                : expired
-                  ? tr('Время вышло', 'Time’s up')
-                  : preview
-                    ? tr('Предпросмотр завершён', 'Preview complete')
-                    : tr('Готово!', 'All done!')}
-        </Text>
-        <View style={s.card}>
-          {checked > 0 ? (
-            <Text style={s.name}>
-              {duel ? tr('Игра', 'Score') : tr('Верно без подсказки', 'Correct without help')} ·{' '}
-              {duel && firstScore !== undefined ? firstScore + ' — ' + own : own + ' / ' + checked}
-            </Text>
-          ) : null}
-          {jump ? (
-            <Text style={s.text}>
-              {tr(
-                'Для перехода нужно 8 из 10. Пропущенные уроки можно пройти позже.',
-                'You need 8 out of 10 to jump. Skipped lessons are still available.'
-              )}
-            </Text>
-          ) : null}
-          {preview ? (
-            <Text style={s.small}>
-              {tr('Точка на пути не изменилась.', 'Your place on the path is unchanged.')}
-            </Text>
-          ) : null}
-          {pending.length ? (
-            <Text style={s.text}>
-              {tr('Самопроверка без оценки', 'Ungraded comparisons')} · {pending.length}
-            </Text>
-          ) : null}
-          {wrong.length > 0 && !duel ? (
-            <Text style={s.text}>
-              {tr('Ошибки', 'Mistakes')} · {wrong.length}
-            </Text>
-          ) : null}
-          {jump
-            ? wrong.map((a) => (
-                <Text key={a.id} style={s.text}>
-                  {a.id} · {local(lesson.tasks.find((t) => t.id === a.id)!.why, lang)}
-                </Text>
-              ))
-            : null}
-          {lesson.kind === 'call' || lesson.kind === 'guided' || lesson.kind === 'roleplay'
-            ? log.map((a, i) => {
-                const q = lesson.tasks.find((t) => t.id === a.id)!;
-                return (
-                  <View style={{ gap: 4 }} key={i}>
-                    <Text style={s.small}>{q.lines?.at(-1)?.[1] ?? local(q.prompt, lang)}</Text>
-                    <Text style={s.name}>{a.text}</Text>
-                    {a.reply ? <Text style={s.text}>{a.reply}</Text> : null}
-                  </View>
-                );
-              })
-            : null}
-        </View>
-        {handoff ? (
-          <Button onPress={onSecond}>{tr('Начать второй раунд', 'Start round two')}</Button>
-        ) : null}
-        {onNext ? (
-          <Button onPress={onNext}>{nextLabel ?? tr('Следующий урок', 'Next lesson')}</Button>
-        ) : null}
-        <Tap icon="footsteps" onPress={onClose} label={tr('К занятиям', 'Back to lessons')} />
-      </View>
-    </ScrollView>
-  );
-}
-
 const none: Words = {};
+
+/** The way back of the browser leaves the lesson. It waits where it was left, like after the ×. */
+function WayBack({ onBack }: { onBack: () => void }) {
+  useWayBack(() => onBack());
+  return null;
+}
 
 /** The open lesson, its result, or the list of lessons passed as children. */
 export function LessonHost({
@@ -134,6 +32,7 @@ export function LessonHost({
   clips,
   reduced,
   words = none,
+  learned,
   onNext,
   nextLabel,
   children,
@@ -143,11 +42,17 @@ export function LessonHost({
   reduced?: boolean;
   /** Translations for the words of every lesson. */
   words?: Words;
+  /** The new words of the lesson that has just ended. */
+  learned?: Learned[];
   onNext?: () => void;
   nextLabel?: string;
   children: ReactNode;
 }) {
   const { profile, sounds, active, done, failed, notice, open, update, answer, leave } = course;
+  const [talked, setTalked] = useState(0);
+  /** The lesson whose title has been seen. */
+  const [begun, setBegun] = useState<string>();
+  if (!active && begun) setBegun(undefined);
   const { lang, paused = {} } = profile;
   const shared = { sounds, lang, reduced, onExit: leave, quiet: !!paused.listen };
   // On the path the pause explains why some lessons are passed over.
@@ -163,13 +68,35 @@ export function LessonHost({
       );
     return (skill === 'listen' ? 'No listening until ' : 'No speaking until ') + time;
   }
+  function play(session: Session, clips: Record<string, string>) {
+    const { lesson } = session;
+    const player = { ...shared, session, clips, advance: answer };
+    if (lesson.kind === 'call')
+      return <Call key={lesson.id} {...player} update={update} onTime={setTalked} />;
+    if (lesson.kind === 'story' && lesson.once) return <Story key={lesson.id} {...player} />;
+    return (
+      <Player
+        key={lesson.id + '/' + session.log.length + '/' + session.queue[0]}
+        {...player}
+        update={update}
+        accepted={profile.accepted?.[currentTask(session).id]}
+        cannot={course.cannot}
+        expire={() => update({ ...session, expired: true })}
+      />
+    );
+  }
+  const calling = active?.lesson.kind === 'call';
+  const opening = !!active && opens(active) && begun !== active.lesson.id;
+  // The picture of a call goes from edge to edge. Only its buttons keep away from the notch.
+  const Frame = calling || opening ? View : SafeAreaView;
   return (
-    <Dictionary.Provider value={words}>
-      <SafeAreaView style={s.root}>
+    <Dictionary.Provider value={calling ? { ...callWords, ...words } : words}>
+      <Frame style={s.root}>
         <KeyboardAvoidingView
           style={s.body}
           behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         >
+          {active || done ? <WayBack onBack={leave} /> : null}
           {failed ? (
             <Text accessibilityRole="alert" style={s.error}>
               {lang === 'ru'
@@ -186,31 +113,24 @@ export function LessonHost({
           )}
           {!clips && active ? (
             <Text style={s.small}>{lang === 'ru' ? 'Загружаем голоса…' : 'Loading voices…'}</Text>
+          ) : active && opening ? (
+            <Opening
+              lesson={active.lesson}
+              lang={lang}
+              reduced={reduced}
+              onStart={() => go('next', () => setBegun(active.lesson.id))}
+              onExit={leave}
+            />
           ) : active && clips ? (
-            active.lesson.kind === 'story' && active.lesson.once ? (
-              <Story
-                key={active.lesson.id}
-                {...shared}
-                session={active}
-                clips={clips}
-                advance={answer}
-              />
-            ) : (
-              <Player
-                key={active.lesson.id + '/' + active.log.length + '/' + active.queue[0]}
-                {...shared}
-                session={active}
-                clips={clips}
-                update={update}
-                accepted={profile.accepted?.[currentTask(active).id]}
-                advance={answer}
-                cannot={course.cannot}
-                expire={() => update({ ...active, expired: true })}
-              />
-            )
+            play(active, clips)
           ) : done ? (
-            <Summary
+            <Finish
               session={done}
+              profile={profile}
+              before={course.before}
+              learned={learned}
+              clips={clips ?? {}}
+              talked={talked}
               lang={lang}
               reduced={reduced}
               onClose={leave}
@@ -222,7 +142,7 @@ export function LessonHost({
             children
           )}
         </KeyboardAvoidingView>
-      </SafeAreaView>
+      </Frame>
     </Dictionary.Provider>
   );
 }

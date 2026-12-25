@@ -4,9 +4,26 @@ import { createAudioPlayer } from 'expo-audio';
 import { clipKey } from './voice-profiles';
 import type { Line } from './schema';
 
+export type Listening = {
+  /** Tells whether what has been heard is a whole answer. Then nobody has to wait for silence. */
+  complete?: (text: string) => boolean;
+  /** The microphone stays open after a pause, and the learner can go on. */
+  stays?: boolean;
+};
+
+/** No voice, no microphone, or a microphone that has heard nothing. */
+export type Failure = 'audio' | 'mic' | 'silent';
+
+/** Recordings on a phone do not say how far they are. */
+const reached = (): number | undefined => undefined;
+
 /** Native uses the exported Polish clips. Keyboard dictation stays in the editable input. */
-export function useVoice(_onText: (text: string) => void, clips: Record<string, string> = {}) {
-  const [error, setError] = useState<'audio' | 'mic' | null>(null);
+export function useVoice(
+  _onText: (text: string) => void,
+  clips: Record<string, string> = {},
+  _how?: Listening
+) {
+  const [error, setError] = useState<Failure | null>(null);
   const [activeLine, setActiveLine] = useState<Line>();
   const active = useRef<(() => void) | null>(null);
   const stop = useCallback(() => {
@@ -75,6 +92,7 @@ export function useVoice(_onText: (text: string) => void, clips: Record<string, 
   return {
     speak,
     stop,
+    reached,
     listen: () => {
       stop();
       setError('mic');
@@ -83,6 +101,8 @@ export function useVoice(_onText: (text: string) => void, clips: Record<string, 
     activeLine,
     speaking: activeLine !== undefined,
     listening: false,
+    hearing: '',
+    enough: stop,
     canListen: false,
     canSpeak: Object.keys(clips).length > 0,
     error,

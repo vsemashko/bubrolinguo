@@ -5,10 +5,9 @@ import {
   currentTask,
   enter,
   initial,
+  open,
   pause,
   restore,
-  resume,
-  start,
   type Input,
   type Profile,
   type Session,
@@ -19,10 +18,10 @@ import { log } from './log';
 import { remember } from './memory';
 import { still, type Skill } from './pause';
 import { answerTime, record } from './stats';
-import { load, save } from './store';
+import { load, onSaved, save } from './store';
 import { useSounds } from './useSounds';
 
-export type Options = NonNullable<Parameters<typeof start>[2]>;
+export type Options = NonNullable<Parameters<typeof open>[3]>;
 export type Sessions = ReturnType<typeof useSessions>;
 
 /** Progress of one course on this device: paused lessons, the open one and the last result. */
@@ -30,21 +29,29 @@ export function useSessions(
   key: string,
   language: Lang,
   path: Lesson[],
-  canOpen: (p: Profile, l: Lesson) => boolean
+  canOpen: (p: Profile, l: Lesson) => boolean,
+  /** What the course learns about the learner from an answer. */
+  rate: (p: Profile, s: Session, verdict: Verdict['verdict']) => Profile = (p) => p
 ) {
   const [loaded] = useState(() => {
     try {
-      const profile = restore(load(key), language);
-      return { profile: { ...profile, paused: still(profile.paused, Date.now()) }, failed: false };
+      const raw = load(key);
+      const profile = restore(raw, language);
+      const paused = still(profile.paused, Date.now());
+      return { profile: { ...profile, paused }, raw, failed: false };
     } catch {
-      return { profile: initial(language), failed: true };
+      return { profile: initial(language), raw: null, failed: true };
     }
   });
+  /** What lies in the store, as far as this tab knows. */
+  const known = useRef(loaded.raw);
   const sounds = useSounds();
   const [profile, setProfile] = useState<Profile>(loaded.profile);
   const [failed, setFailed] = useState(loaded.failed);
   const [id, setId] = useState<string>();
   const [done, setDone] = useState<Session>();
+  /** The profile from the moment the lesson was opened. The end of it says what is new. */
+  const [before, setBefore] = useState(loaded.profile);
   /** The pause that has just begun. The lesson says so until the next answer. */
   const [notice, setNotice] = useState<Skill>();
   const active = id ? profile.sessions[id] : undefined;
@@ -65,13 +72,29 @@ export function useSessions(
   }, [place]);
   useEffect(() => {
     if (loaded.failed) return;
+    const raw = JSON.stringify(profile);
+    if (raw === known.current) return;
     try {
-      save(key, JSON.stringify(profile));
+      save(key, raw);
+      known.current = raw;
       setFailed(false);
     } catch {
       setFailed(true);
     }
   }, [key, profile, loaded.failed]);
+  // Another tab has gone on. This one follows it, or it would write its old progress over the new.
+  useEffect(() => {
+    if (loaded.failed) return;
+    return onSaved(key, (raw) => {
+      if (raw === known.current) return;
+      try {
+        setProfile(restore(raw, language));
+        known.current = raw;
+      } catch {
+        // Something this version cannot read.
+      }
+    });
+  }, [key, language, loaded.failed]);
   function update(session: Session, p = profile) {
     const lessonId = session.lesson.id;
     const sessions = { ...p.sessions };
@@ -108,6 +131,7 @@ export function useSessions(
   }
   return {
     profile,
+    before,
     sounds,
     active,
     done,
@@ -115,15 +139,11 @@ export function useSessions(
     notice,
     update,
     open(l: Lesson, opts: Options = {}) {
+      setBefore(profile);
       sounds.clear();
       setNotice(undefined);
-      const existing = profile.sessions[l.id];
-      const inPath = path.some((lesson) => lesson.id === l.id);
-      const preview = inPath && !canOpen(profile, l);
-      const session = existing
-        ? { ...resume(existing, l), preview }
-        : start(l, profile, { ...opts, preview });
-      const out = enter(profile, session, Date.now());
+      const ahead = path.some((lesson) => lesson.id === l.id) && !canOpen(profile, l);
+      const out = enter(profile, open(profile, l, ahead, opts), Date.now());
       update(out.session, out.profile);
     },
     answer(result: Verdict, input?: Input) {
@@ -134,7 +154,11 @@ export function useSessions(
       setNotice(undefined);
       const out = advance(profile, current, result, path);
       if (!active.preview)
-        out.profile = remember(out.profile, currentTask(active), result.verdict, now);
+        out.profile = rate(
+          remember(out.profile, currentTask(active), result.verdict, now),
+          current,
+          result.verdict
+        );
       settle(out, now);
     },
     /** "I can't listen now" or "I can't speak now". */

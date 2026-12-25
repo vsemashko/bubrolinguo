@@ -17,6 +17,7 @@
     "learner:web": "npm run web --workspace @bubrolinguo/learner",
     "learner:check": "npm run typecheck --workspace @bubrolinguo/learner && npm run test --workspace @bubrolinguo/learning-domain",
     "learner:export": "npm run export:web --workspace @bubrolinguo/learner",
+    "learner:serve": "node --watch-path=apps/learner/dist apps/learner/scripts/serve.mjs",
     "learner:backend": "bash supabase/scripts/local.sh start",
     "learner:bootstrap": "bash apps/learner/scripts/bootstrap.sh",
     "design:export": "npm run export:web --workspace @bubrolinguo/design-system-preview",

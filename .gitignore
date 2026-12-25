@@ -51,6 +51,8 @@ lerna-debug.log*
 
 # Isolated Expo learner generated artifacts
 apps/learner/.expo/
+apps/learner/dist-next/
+apps/learner/dist-old/
 apps/learner/ios/
 apps/learner/android/
 supabase/.temp/

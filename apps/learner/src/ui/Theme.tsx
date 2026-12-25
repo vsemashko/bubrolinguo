@@ -1,0 +1,59 @@
+import React, {
+  createContext,
+  useContext,
+  useLayoutEffect,
+  useState,
+  useSyncExternalStore,
+  type ReactNode,
+} from 'react';
+import { useWindowDimensions } from 'react-native';
+import { load, save } from '../concert/store';
+import { follow, hasThemes, showTheme, systemTheme } from './paint';
+import { choice, other, type Theme } from './palette';
+
+const key = 'bubrolinguo:theme';
+const Context = createContext<{ theme: Theme; toggle?: () => void }>({ theme: 'light' });
+export const useTheme = () => useContext(Context);
+
+function saved(): Theme | undefined {
+  try {
+    const value = load(key);
+    return value === 'light' || value === 'dark' ? value : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+/** The theme of the system, until the learner switches to the other one. */
+export function ThemeProvider({ children }: { children: ReactNode }) {
+  const system = useSyncExternalStore(follow, systemTheme);
+  const [chosen, setChosen] = useState(saved);
+  const theme = chosen ?? system;
+  useLayoutEffect(() => showTheme(theme), [theme]);
+  function toggle() {
+    const next = choice(other(theme), system);
+    setChosen(next);
+    try {
+      save(key, next ?? 'system');
+    } catch {
+      // The choice lasts for this visit when the storage is full or closed.
+    }
+  }
+  return (
+    <Context.Provider value={{ theme, toggle: hasThemes ? toggle : undefined }}>
+      {children}
+    </Context.Provider>
+  );
+}
+
+/** A window as wide as a laptop's. */
+export const useWide = () => useWindowDimensions().width >= 900;
+/**
+ * How much height there is: enough, less than that beside the bars of a phone browser, or only what
+ * the keyboard of a phone leaves.
+ */
+export function useRoom(): 'full' | 'low' | 'tight' {
+  const { width, height } = useWindowDimensions();
+  if (width < 900 && height < 540) return 'tight';
+  return height < 720 ? 'low' : 'full';
+}

@@ -7,7 +7,8 @@ import { cast } from '../mascots/cast';
 import { VoicePreview } from './VoicePreview';
 import { actors, local, type Lesson } from './schema';
 import { lessons, nextIndex, placement, practice, timers, type Profile } from './engine';
-import { green, ink, muted, gold, pale, line, s, icons, Tap, Close, Meter } from './design';
+import { green, muted, gold, pale, line, s, icons, Tap, Close, Meter } from './design';
+import { c } from '../ui/paint';
 
 export type Tab = 'trail' | 'practice' | 'all';
 export function Trail({
@@ -91,7 +92,7 @@ export function Trail({
               <Ionicons
                 name={done ? 'checkmark' : icons[l.kind]}
                 size={29}
-                color={locked ? muted : done ? ink : 'white'}
+                color={locked ? muted : done ? c.goldInk : c.mainInk}
               />
             </View>
           </View>
@@ -167,14 +168,12 @@ export function Trail({
               <View style={ui.banner}>
                 <View style={s.row}>
                   <View style={{ flex: 1, gap: 5 }}>
-                    <Text style={[s.tag, { color: '#def3dd' }]}>
-                      Cichy koncert · {unit + 1} / 9
-                    </Text>
-                    <Text style={[s.title, { color: 'white' }]}>{heading}</Text>
+                    <Text style={[s.tag, ui.onBanner]}>Cichy koncert · {unit + 1} / 9</Text>
+                    <Text style={[s.title, ui.onBanner]}>{heading}</Text>
                   </View>
-                  <Ionicons name="musical-notes" color={gold} size={32} />
+                  <Ionicons name="musical-notes" color={c.mainInk} size={32} />
                 </View>
-                <Text style={[s.text, { color: '#f4fff5' }]}>{local(current.goal, lang)}</Text>
+                <Text style={[s.text, ui.onBanner]}>{local(current.goal, lang)}</Text>
               </View>
               {last && !visible.some((l) => l.id === last.lesson.id) ? (
                 <Tap
@@ -306,8 +305,9 @@ const ui = StyleSheet.create({
     gap: 8,
     backgroundColor: green,
     borderBottomWidth: 5,
-    borderColor: '#19543d',
+    borderColor: c.mainLip,
   },
+  onBanner: { color: c.mainInk },
   trail: { width: '100%', alignSelf: 'center', maxWidth: 368, gap: 5 },
   middle: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 4 },
   node: { width: '58%', maxWidth: 202 },
@@ -316,7 +316,7 @@ const ui = StyleSheet.create({
     paddingVertical: 6,
     paddingHorizontal: 15,
     backgroundColor: gold,
-    color: ink,
+    color: c.goldInk,
     fontWeight: '800',
     borderRadius: 11,
     overflow: 'hidden',
@@ -336,11 +336,11 @@ const ui = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderBottomWidth: 6,
-    borderColor: '#155138',
-    backgroundColor: '#32855e',
+    borderColor: c.mainLip,
+    backgroundColor: green,
   },
-  locked: { backgroundColor: '#e8efe7', borderColor: '#d0dbd1' },
-  done: { backgroundColor: gold, borderColor: '#d7a646' },
+  locked: { backgroundColor: c.soft, borderColor: line },
+  done: { backgroundColor: gold, borderColor: c.goldLip },
   badge: {
     width: 43,
     height: 43,
@@ -353,7 +353,7 @@ const ui = StyleSheet.create({
     borderRadius: 18,
     borderWidth: 1.5,
     borderColor: line,
-    backgroundColor: 'white',
+    backgroundColor: c.card,
     overflow: 'hidden',
   },
 });

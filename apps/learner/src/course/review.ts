@@ -40,16 +40,14 @@ export function reviewTasks(
   const seen = p.seen ?? {};
   function candidates(unit: Unit): Candidate[] {
     const lessons = unit.lessons.flatMap((l) => l.tasks);
-    const wrong = lessons.concat(unit.reserve).filter((t) => p.mistakes.includes(t.id));
+    const more = [...unit.reserve, ...unit.lessons.flatMap((l) => l.variants?.flat() ?? [])];
+    const wrong = lessons.concat(more).filter((t) => p.mistakes.includes(t.id));
     const rank = (t: Task, spare: boolean) => {
       if (p.mistakes.includes(t.id)) return 0;
       if (!spare || seen[t.id]) return 3 + (seen[t.id] ?? 0);
       return wrong.some((m) => m.part === t.part) ? 1 : 2;
     };
-    return [
-      ...lessons.map((t) => [t, false] as const),
-      ...unit.reserve.map((t) => [t, true] as const),
-    ]
+    return [...lessons.map((t) => [t, false] as const), ...more.map((t) => [t, true] as const)]
       .filter(([t]) => t.part && !t.branch && t.kind !== 'talk' && fits(t))
       .map(([task, spare]) => ({
         task,

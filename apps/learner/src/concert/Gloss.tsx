@@ -1,59 +1,134 @@
-import React, { createContext, useContext, useRef, useState } from 'react';
+import React, { createContext, Fragment, useContext, useRef, useState } from 'react';
 import {
   Platform,
+  Pressable,
   StyleSheet,
-  Text,
   View,
   type GestureResponderEvent,
   type TextStyle,
 } from 'react-native';
+import Ionicons from '@expo/vector-icons/Ionicons';
+import { motion } from '../ui/motion';
+import { c } from '../ui/paint';
+import { Span, Text } from '../ui/Text';
 import { glossParts, joined, translation, type Words } from './words';
 import { release } from './keys';
-import { ink } from './design';
 import type { Lang, Lesson, Task } from './schema';
 
 /** The dictionary of the whole course. */
 export const Dictionary = createContext<Words>({});
+/** Who knows the page of a word by any of its forms, and who opens it. */
+export const Pages = createContext<
+  { find: (text: string) => string | undefined; open: (name: string) => void } | undefined
+>(undefined);
+
+/** The room of the bubble above the word, or below a word at the top of the screen. */
+const [WIDTH, HEIGHT] = [208, 100];
 
 /** Words with a translation, and the one small bubble that shows it. */
 export function useGloss(lesson: Lesson, task: Task, lang: Lang, say: (word: string) => void) {
   const words = useContext(Dictionary);
+  const pages = useContext(Pages);
   const frame = useRef<View>(null);
-  const [bubble, setBubble] = useState<{ label: string; left: number; top: number }>();
+  const [bubble, setBubble] = useState<{
+    label: string;
+    page?: string;
+    /** In the frame. */
+    place: { left: number; top?: number; bottom?: number };
+    /** In the window. */
+    corner: [number, number];
+  }>();
+  const hide = () => setBubble(undefined);
   function showWord(e: GestureResponderEvent, key: string) {
     e.stopPropagation();
     release();
     say(key);
     const { pageX, pageY } = e.nativeEvent;
     const label = translation(key, lesson, words)![lang];
-    frame.current?.measureInWindow((x, y, width) => {
-      const left = Math.max(8, Math.min(width - 216, pageX - x - 104));
+    const page = pages?.find(key);
+    frame.current?.measureInWindow((x, y, width, height) => {
+      const left = Math.max(8, Math.min(width - WIDTH - 8, pageX - x - WIDTH / 2));
       const top = pageY - y;
-      setBubble({ label, left, top: top < 120 ? top + 18 : top - 100 });
+      const place = top < 120 ? { left, top: top + 18 } : { left, bottom: height - top + 36 };
+      const corner = pageY + (top < 120 ? 18 : -36 - HEIGHT);
+      setBubble({ label, page, place, corner: [x + left, corner] });
     });
   }
-  const gloss = (text: string) =>
-    joined(glossParts(text, lesson, task, words)).map(({ before, text: part, key, after }, i) =>
-      key ? (
-        <Text key={i} style={(before || after) && ui.together}>
-          {before}
-          <Text accessibilityRole="button" style={ui.gloss} onPress={(e) => showWord(e, key)}>
+  /** A touch puts the bubble away, unless it is on its key. */
+  function touch({ nativeEvent: { pageX, pageY } }: GestureResponderEvent) {
+    if (!bubble) return false;
+    const [x, y] = [pageX - bubble.corner[0], pageY - bubble.corner[1]];
+    if (!bubble.page || x < 0 || x > WIDTH || y < 0 || y > HEIGHT) hide();
+    return false;
+  }
+  /** `upTo`: how many letters the voice has read. The rest of the text waits for it. */
+  function gloss(text: string, upTo = Infinity) {
+    let end = 0;
+    const parts = joined(glossParts(text, lesson, task, words));
+    return parts.map(({ before = '', text: part, key, after = '', asked }, i) => {
+      const waits = end >= upTo && ui.waits;
+      end += before.length + part.length + after.length;
+      if (!key)
+        return asked || waits ? (
+          <Span key={i} style={[asked && ui.asked, waits]}>
             {part}
-          </Text>
-          {after}
-        </Text>
-      ) : (
-        part
-      )
-    );
+          </Span>
+        ) : (
+          part
+        );
+      // Every word is a box of its own, so that a phrase can go on in the next line.
+      // Punctuation stays with the word it stands at.
+      const all = part.split(' ');
+      return (
+        <Span key={i} style={waits}>
+          {all.map((word, n) => (
+            <Fragment key={n}>
+              {n ? <Span style={ui.gloss}> </Span> : null}
+              <Span
+                accessibilityRole="button"
+                style={[ui.tap, ui.together]}
+                onPress={(e) => showWord(e, key)}
+              >
+                {n ? null : before}
+                <Span style={ui.gloss}>{word}</Span>
+                {n < all.length - 1 ? null : after}
+              </Span>
+            </Fragment>
+          ))}
+        </Span>
+      );
+    });
+  }
+  const page = bubble?.page;
   const tooltip = bubble ? (
-    <View pointerEvents="none" style={[ui.tooltip, { left: bubble.left, top: bubble.top }]}>
-      <Text accessibilityLiveRegion="polite" style={ui.translation}>
-        {bubble.label}
-      </Text>
+    <View
+      key={bubble.label + bubble.corner}
+      pointerEvents="box-none"
+      style={[ui.tooltip, motion.appear, bubble.place]}
+    >
+      <View pointerEvents={page ? 'auto' : 'none'} style={ui.bubble}>
+        <Text accessibilityLiveRegion="polite" style={ui.translation}>
+          {bubble.label}
+        </Text>
+        {page ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={(lang === 'ru' ? 'Подробнее: ' : 'More about ') + page}
+            hitSlop={12}
+            onPress={() => {
+              hide();
+              pages!.open(page);
+            }}
+            style={ui.more}
+          >
+            <Text style={ui.moreText}>{lang === 'ru' ? 'Подробнее' : 'More'}</Text>
+            <Ionicons name="chevron-forward" size={15} color={c.page} />
+          </Pressable>
+        ) : null}
+      </View>
     </View>
   ) : null;
-  return { frame, gloss, tooltip, open: !!bubble, hide: () => setBubble(undefined) };
+  return { frame, gloss, tooltip, open: !!bubble, hide, touch };
 }
 
 const ui = StyleSheet.create({
@@ -61,25 +136,30 @@ const ui = StyleSheet.create({
   gloss: {
     textDecorationLine: 'underline',
     textDecorationStyle: 'dotted',
-    textDecorationColor: '#769786',
-    ...Platform.select({ web: { textUnderlineOffset: 4, cursor: 'pointer' } }),
+    textDecorationColor: c.dots,
+    // Under the tails of ą and ę, which are half of the grammar.
+    ...Platform.select({
+      web: { textUnderlineOffset: 8, textDecorationThickness: 2 },
+    }),
   },
-  tooltip: {
-    position: 'absolute',
-    width: 208,
-    height: 64,
+  tap: Platform.select({ web: { cursor: 'pointer' }, default: {} }) as TextStyle,
+  asked: { color: c.fresh },
+  waits: { opacity: 0.5 },
+  tooltip: { position: 'absolute', width: WIDTH, zIndex: 3, alignItems: 'center' },
+  bubble: {
+    backgroundColor: c.ink,
+    paddingHorizontal: 15,
+    paddingVertical: 8,
+    borderRadius: 14,
     alignItems: 'center',
-    justifyContent: 'flex-end',
   },
   translation: {
-    backgroundColor: ink,
-    color: 'white',
-    paddingHorizontal: 14,
-    paddingVertical: 7,
-    borderRadius: 14,
-    fontSize: 16,
-    lineHeight: 21,
-    fontWeight: '600',
+    color: c.page,
+    fontSize: 17,
+    lineHeight: 22,
+    fontWeight: '700',
     textAlign: 'center',
   },
+  more: { flexDirection: 'row', alignItems: 'center', gap: 2, paddingTop: 5, opacity: 0.8 },
+  moreText: { color: c.page, fontSize: 14, lineHeight: 18, fontWeight: '700' },
 });

@@ -4,6 +4,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { Mascot } from '../mascots/Mascot';
 import { cast } from '../mascots/cast';
 import { actors, type Lang } from './schema';
+import { c } from '../ui/paint';
 import { useVoice } from './voice';
 import { examples, soundcheck } from './voice-profiles';
 import { green, pale, s, Tap } from './design';
@@ -46,7 +47,7 @@ export function VoicePreview({ clips, lang, reduced }: Props) {
           <Pressable
             key={String(isScene)}
             accessibilityRole="tab"
-            accessibilityState={{ selected: scene === isScene }}
+            aria-selected={scene === isScene}
             onPress={() => {
               if (scene === isScene) return;
               voice.stop();
@@ -124,7 +125,7 @@ export function VoicePreview({ clips, lang, reduced }: Props) {
   );
 }
 const styles = StyleSheet.create({
-  switcher: { flexDirection: 'row', borderRadius: 13, backgroundColor: '#eef4ef', padding: 3 },
+  switcher: { flexDirection: 'row', borderRadius: 13, backgroundColor: c.soft, padding: 3 },
   tab: {
     flex: 1,
     minHeight: 42,
@@ -133,7 +134,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 6,
     borderRadius: 11,
   },
-  selected: { backgroundColor: 'white', borderColor: '#dce6de', borderWidth: 1 },
+  selected: { backgroundColor: c.card, borderColor: c.outline, borderWidth: 1 },
   badge: {
     width: 84,
     height: 84,

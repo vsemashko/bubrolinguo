@@ -3,7 +3,7 @@ import { AppState } from 'react-native';
 import index from '../../public/word-audio/index.json';
 import { load, save } from './store';
 import { playClip } from './clip';
-import { lessonSounds, type Cue } from './sounds';
+import { lessonSounds, pitch, type Cue } from './sounds';
 import { wordKey } from './words';
 
 const clips: Record<string, string> = index;
@@ -20,7 +20,7 @@ export function useSounds() {
   const [player] = useState(() =>
     lessonSounds((clip, ended) =>
       'cue' in clip
-        ? playClip('/concert-cues/' + clip.cue + '.wav', undefined, ended)
+        ? playClip('/concert-cues/' + clip.cue + '.wav', undefined, ended, pitch(clip.step))
         : playClip(clips[clip.word], clip.word, ended)
     )
   );
@@ -47,8 +47,8 @@ export function useSounds() {
     word(text: string) {
       if (enabled) player.word(wordKey(text));
     },
-    cue(cue: Cue) {
-      if (enabled) player.cue(cue);
+    cue(cue: Cue, run?: number) {
+      if (enabled) player.cue(cue, run);
     },
     clear: player.clear,
     setBusy: player.setBusy,

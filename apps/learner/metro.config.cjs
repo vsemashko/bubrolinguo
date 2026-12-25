@@ -2,7 +2,13 @@ const { join } = require('node:path');
 const { getDefaultConfig } = require('expo/metro-config');
 
 const config = getDefaultConfig(__dirname);
-// The registered cels and action timings are outside the npm workspaces.
-config.watchFolders.push(join(__dirname, '../../assets/mascots/pocket-pals'));
-config.watchFolders.push(join(__dirname, '../../content/dictionary/media/illustrations'));
+// The drawings are outside the npm workspaces.
+for (const folder of [
+  'assets/mascots/pocket-pals',
+  'assets/mascots/places',
+  'assets/scenery',
+  'assets/words',
+  'content/dictionary/media/illustrations',
+])
+  config.watchFolders.push(join(__dirname, '../..', folder));
 module.exports = config;

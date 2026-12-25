@@ -1,6 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { currentTask, initial, resume, start, type Answer } from '../src/concert/engine.ts';
+import {
+  currentTask,
+  initial,
+  open,
+  resume,
+  start,
+  type Answer,
+  type Profile,
+  type Session,
+} from '../src/concert/engine.ts';
 import { path } from '../src/course/course.ts';
 import { topic } from './course-fixtures.ts';
 
@@ -32,4 +41,32 @@ test('a paused lesson that was longer is played out as it was', () => {
   const later = { ...session, queue: session.queue.slice(1), log: [answered] };
   const shorter = { ...lesson, tasks: lesson.tasks.slice(1) };
   assert.equal(resume(later, shorter), later);
+});
+
+const holding = (session: Session): Profile => ({
+  ...initial('ru'),
+  sessions: { [lesson.id]: session },
+});
+
+test('a lesson that was begun for real stays real when the path has moved back behind it', () => {
+  // During a pause for listening the path passes over the radio. After it the radio is next again.
+  const real = { ...start(lesson, initial('ru')), queue: [lesson.tasks[9].id] };
+  const again = open(holding(real), lesson, true);
+  assert(!again.preview);
+  assert.deepEqual(again.queue, real.queue);
+});
+
+test('a look ahead is over as soon as the lesson is next', () => {
+  const ahead = open(initial('ru'), lesson, true);
+  assert.equal(ahead.preview, true);
+  const half = { ...ahead, queue: ahead.queue.slice(5) };
+  assert.deepEqual(open(holding(half), lesson, true).queue, half.queue, 'the look goes on');
+  // A review is put together when it is opened, so the old one has the wrong exercises.
+  const tasks = lesson.tasks.map((t) => ({ ...t, id: t.id + 'b' }));
+  const now = open(holding(half), { ...lesson, tasks }, false);
+  assert(!now.preview);
+  assert.deepEqual(
+    now.queue,
+    tasks.map((t) => t.id)
+  );
 });

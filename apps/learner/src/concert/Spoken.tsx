@@ -1,74 +1,77 @@
 import React, { type ReactNode } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Mascot, Performer } from '../mascots/Mascot';
-import type { Cue } from '../mascots/show';
 import { cast } from '../mascots/cast';
+import { Bubble, Said } from '../ui/Bubble';
+import { motion } from '../ui/motion';
+import { c } from '../ui/paint';
+import { Following } from './Following';
 import { actors, type Line } from './schema';
-import { green, line as border, s } from './design';
 
-/** One line of a dialogue. A tap plays it, a tap on an underlined word translates the word. */
+/** One line of a talk beside the face of who says it. A tap plays it, a tap on a word translates. */
 export function Spoken({
   line: [actor, text],
-  size,
   reduced,
   talking = false,
-  cue,
-  start,
+  reached,
+  fresh = false,
+  whole = false,
+  small = false,
   onPlay,
   children,
 }: {
   line: Line;
-  /** Shows the moving character. Other lines get a small still portrait. */
-  size?: number;
   reduced?: boolean;
   /** The line is being read aloud. */
   talking?: boolean;
-  /** What the character makes of the answer. */
-  cue?: Cue;
-  start?: number;
+  reached: () => number | undefined;
+  /** It has just been said. */
+  fresh?: boolean;
+  /** There is a question about it, so its words do not wait for the voice. */
+  whole?: boolean;
+  /** Many lines have to share a phone with the answers. */
+  small?: boolean;
   onPlay: () => void;
-  children: ReactNode;
+  /** The text, with the part that has been read already. */
+  children: (upTo?: number) => ReactNode;
 }) {
   const id = actors[actor];
+  const size = small ? 58 : 76;
   return (
     <Pressable
-      style={s.row}
+      style={[ui.row, fresh && motion.appear]}
       accessibilityRole="button"
       accessibilityLabel={cast[id].short + ' · ' + text}
       onPress={onPlay}
     >
-      {size ? (
-        <Performer presenter={{ id, reduced }} {...{ size, talking, cue, start }} />
-      ) : (
-        <View style={[ui.face, { backgroundColor: cast[id].color }]}>
-          {talking ? (
-            <Performer presenter={{ id, reduced }} size={56} talking />
-          ) : (
-            <Mascot presenter={{ id, reduced: true }} size={56} reaction="welcome" />
-          )}
-        </View>
-      )}
-      <View style={ui.bubble}>
-        <View style={s.row}>
-          <Text style={[s.tag, { flex: 1 }]}>{cast[id].short}</Text>
-          <Ionicons name="volume-medium" size={18} color={green} />
-        </View>
-        <Text style={s.name}>{children}</Text>
+      <View style={[ui.face, small && ui.smallFace, { backgroundColor: cast[id].color }]}>
+        {talking ? (
+          <Performer presenter={{ id, reduced }} size={size} talking />
+        ) : (
+          <Mascot presenter={{ id, reduced: true }} size={size} reaction="welcome" />
+        )}
       </View>
+      <Bubble style={[ui.bubble, small && ui.smallBubble]}>
+        <Said length={small ? 200 : Math.max(100, text.length)}>
+          <Ionicons
+            accessible={false}
+            name={talking ? 'volume-high' : 'volume-medium'}
+            size={19}
+            color={c.sound}
+          />{' '}
+          <Following talking={talking && !whole} {...{ reached, children }} />
+        </Said>
+      </Bubble>
     </Pressable>
   );
 }
 
 const ui = StyleSheet.create({
-  face: { width: 65, height: 62, borderRadius: 21, alignItems: 'center', justifyContent: 'center' },
-  bubble: {
-    flex: 1,
-    borderRadius: 18,
-    backgroundColor: 'white',
-    borderWidth: 1.5,
-    borderColor: border,
-    padding: 13,
-    gap: 5,
-  },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  // The head and the shoulders of the figure.
+  face: { width: 54, height: 54, borderRadius: 27, alignItems: 'center', overflow: 'hidden' },
+  smallFace: { width: 42, height: 42 },
+  bubble: { flexShrink: 1, paddingVertical: 10 },
+  smallBubble: { paddingVertical: 6 },
 });

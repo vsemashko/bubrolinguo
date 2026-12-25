@@ -1,0 +1,251 @@
+import React, { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
+import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { s } from '../../concert/design';
+import type { Profile } from '../../concert/engine';
+import { Pages } from '../../concert/Gloss';
+import { hasKeys } from '../../concert/keys';
+import { actors, type Lesson } from '../../concert/schema';
+import { useReducedMotion } from '../../mascots/motion';
+import { go } from '../../ui/go';
+import { doubles as lookalikes } from '../../ui/Picture';
+import { Text } from '../../ui/Text';
+import { useWide } from '../../ui/Theme';
+import { Companion, Filters, Search, UnitHead } from './AlbumParts';
+import {
+  album,
+  batchOf,
+  doubles,
+  search,
+  shelves,
+  wordFinder,
+  type Filter,
+  type Found,
+} from './collection';
+import type { Topic } from '../course';
+import { NextWords } from './NextWords';
+import { returnTo, usePlaying } from '../onstage';
+import { WordPage } from './WordPage';
+import { WordTile } from './WordTile';
+
+/** Where the learner has left the album. A lesson closes it, and afterwards it opens there again. */
+const place = { filter: 'all' as Filter, text: '', word: undefined as string | undefined, y: 0 };
+
+/** The dictionary: living pictures of all words, unit by unit. */
+export function Album({
+  topics,
+  profile,
+  clips,
+  lesson,
+  onOpen,
+  onPath,
+}: {
+  topics: Topic[];
+  profile: Profile;
+  clips: Record<string, string>;
+  /** Five words to learn. */
+  lesson: Lesson;
+  onOpen: (l: Lesson) => void;
+  /** Back to the lessons, as long as all words are asleep. */
+  onPath: () => void;
+}) {
+  const { lang } = profile;
+  const tr = (ru: string, en: string) => (lang === 'ru' ? ru : en);
+  const reduced = useReducedMotion();
+  const wide = useWide();
+  const { width } = useWindowDimensions();
+  const columns = wide ? 4 : width >= 560 ? 3 : 2;
+  const scroller = useRef<ScrollView>(null);
+  const [now] = useState(Date.now);
+  const [filter, setFilter] = useState(place.filter);
+  const [text, setText] = useState(place.text);
+  const [word, setWord] = useState(place.word);
+  /** The picture that has grown into a page. On the way back it finds its place again. */
+  const [grown, setGrown] = useState({ name: place.word, dealt: false });
+  useEffect(() => {
+    Object.assign(place, { filter, text, word });
+  }, [filter, text, word]);
+  useEffect(() => {
+    if (place.y) scroller.current?.scrollTo({ y: place.y, animated: false });
+  }, []);
+  const last = useRef(word);
+  useEffect(() => {
+    if (last.current && !word && !grown.dealt) returnTo(last.current);
+    last.current = word;
+  }, [word, grown]);
+
+  const units = useMemo(() => album(topics, profile, now, lookalikes), [topics, profile, now]);
+  const forms = useMemo(() => Object.assign({}, ...topics.map((t) => t.forms)), [topics]);
+  const find = useMemo(() => search(units, forms), [units, forms]);
+  const found = useMemo(() => find(text), [find, text]);
+  const shown = useMemo(() => shelves(units, filter), [units, filter]);
+  // The first unit is there at once, and the others follow. After a lesson, all of them have to be
+  // there, because the learner comes back to the same place.
+  const drawn = useDeferredValue(shown, place.y ? shown : shown.slice(0, 1));
+  const batch = useMemo(() => batchOf(lesson, units), [lesson, units]);
+  const pageOf = useMemo(() => wordFinder(topics), [topics]);
+  const { playing, play } = usePlaying(scroller, filter + text);
+
+  const open = useCallback((name: string, dealt = false) => {
+    setGrown({ name, dealt });
+    go('up', () => setWord(name));
+  }, []);
+  const look = useCallback((name: string) => open(name), [open]);
+  const deal = useCallback((name: string) => open(name, true), [open]);
+  /** The words lie in the album one after another, and its pages turn the way to the new one. */
+  function turn(name: string) {
+    const order = units.flatMap((u) => u.words.map((w) => w.pl));
+    go(order.indexOf(name) < order.indexOf(word!) ? 'back' : 'forward', () => {
+      setGrown({ name, dealt: false });
+      setWord(name);
+    });
+  }
+  const awake = units.some((u) => u.words.some((w) => w.stage !== 'asleep'));
+  const searching = !!text.trim();
+
+  function grid(words: Found[], first: boolean) {
+    const two = doubles(words.length, columns);
+    return (
+      <View style={ui.grid}>
+        {words.map((w, i) => (
+          <View key={w.pl} style={[ui.seat, { width: `${(two[i] ? 200 : 100) / columns}%` }]}>
+            <WordTile
+              word={w}
+              lang={lang}
+              live={!word && playing === w.pl}
+              first={first && i < 2 * columns}
+              large={two[i]}
+              grows={!word && grown.name === w.pl && !grown.dealt}
+              scroller={scroller}
+              onOpen={look}
+              onLook={play}
+            />
+          </View>
+        ))}
+      </View>
+    );
+  }
+
+  const field = (
+    <Search {...{ text, lang }} onText={setText} onSubmit={() => found[0] && open(found[0].pl)} />
+  );
+  return (
+    <View style={s.body}>
+      <ScrollView
+        ref={scroller}
+        style={s.body}
+        contentContainerStyle={[ui.page, wide && ui.widePage]}
+        keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="on-drag"
+        scrollEventThrottle={100}
+        onScroll={({ nativeEvent }) => (place.y = nativeEvent.contentOffset.y)}
+      >
+        <View style={ui.column}>
+          {wide ? (
+            <View style={ui.title}>
+              <Text accessibilityRole="header" style={[s.title, ui.heading]}>
+                {tr('Словарь', 'Dictionary')}
+              </Text>
+              <View style={{ flex: 1 }}>{field}</View>
+            </View>
+          ) : (
+            field
+          )}
+          {searching || !batch.length ? null : (
+            <NextWords
+              words={batch}
+              begun={!!profile.sessions[lesson.id]}
+              quiet={!!word || !!playing}
+              grown={!word && grown.dealt ? grown.name : undefined}
+              {...{ lang, reduced }}
+              onOpen={deal}
+              onStart={awake ? () => onOpen(lesson) : onPath}
+            />
+          )}
+          {searching || !awake ? null : (
+            <Filters value={filter} onValue={setFilter} {...{ units, lang }} />
+          )}
+        </View>
+        {searching ? (
+          <View style={ui.column}>
+            {grid(found, true)}
+            {!found.length || (hasKeys && found.length <= columns) ? (
+              <Companion
+                id={actors.szarlotka}
+                doing="search"
+                reduced={reduced}
+                said={outcome(found.length, tr)}
+              />
+            ) : null}
+          </View>
+        ) : shown.length ? (
+          drawn.map((u, i) => (
+            <View key={u.unit.id} style={ui.unit}>
+              <UnitHead unit={units.find(({ n }) => n === u.n)!} lang={lang} />
+              {grid(u.words, i === 0)}
+            </View>
+          ))
+        ) : (
+          <Companion id={actors.rudek} doing="read" reduced={reduced} said={nothing(filter, tr)} />
+        )}
+      </ScrollView>
+      {word ? (
+        <Pages.Provider value={{ find: (form) => without(pageOf(form), word), open: turn }}>
+          <WordPage
+            name={word}
+            {...{ units, forms, topics, profile, clips, now, reduced }}
+            onWord={turn}
+            onClose={(moved) => {
+              const close = () => setWord(undefined);
+              if (moved) close();
+              else go('down', close);
+            }}
+            onOpen={onOpen}
+          />
+        </Pages.Provider>
+      ) : null}
+    </View>
+  );
+}
+
+/** A word on its own page does not lead to itself. */
+const without = (page: string | undefined, word: string) => (page === word ? undefined : page);
+
+type Tr = (ru: string, en: string) => string;
+/** What a search has brought. Enter opens the first word, so nobody has to reach for the mouse. */
+function outcome(found: number, tr: Tr) {
+  if (!found)
+    return tr(
+      'Такого слова здесь нет. Попробуй только его начало или перевод.',
+      'That word isn’t here. Try just the beginning, or a translation.'
+    );
+  if (found > 1)
+    return tr('Нажми Enter, и откроется первое.', 'Press Enter to open the first one.');
+  return tr('Нашлось! Нажми Enter, и оно откроется.', 'Found it! Press Enter to open.');
+}
+
+/** Why there are no words of one kind. */
+function nothing(filter: Filter, tr: Tr) {
+  if (filter === 'due')
+    return tr('Всё на месте, вспоминать пока нечего.', 'Nothing to recall right now. All is well.');
+  if (filter === 'fresh')
+    return tr(
+      'Новых слов пока нет. Следующий раздел разбудит ещё.',
+      'No new words for now. The next unit will wake more.'
+    );
+  return tr(
+    'Здесь поселятся слова, которые уже запомнились.',
+    'The words you’ve learned will live here.'
+  );
+}
+
+const ui = StyleSheet.create({
+  // The ring around the search field needs a little room above it.
+  page: { paddingHorizontal: 16, paddingTop: 6, paddingBottom: 32, gap: 16 },
+  widePage: { paddingTop: 20, gap: 20 },
+  column: { width: '100%', maxWidth: 760, alignSelf: 'center', gap: 12 },
+  unit: { width: '100%', maxWidth: 760, alignSelf: 'center', gap: 8 },
+  title: { flexDirection: 'row', alignItems: 'center', gap: 24 },
+  heading: { fontSize: 28, lineHeight: 36 },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', marginHorizontal: -6 },
+  seat: { paddingHorizontal: 6, paddingBottom: 16 },
+});

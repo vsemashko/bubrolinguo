@@ -38,7 +38,7 @@ function fakeServer(options = {}) {
         const message = JSON.parse(chunk.toString());
         calls.push(message);
         const { id, method } = message;
-        if (method === 'initialize') send({ id, result: {} });
+        if (method === 'initialize' && !options.silent) send({ id, result: {} });
         if (method === 'account/read')
           send({ id, result: { account: { type: options.auth ?? 'chatgpt' } } });
         if (method === 'account/rateLimits/read')
@@ -136,6 +136,31 @@ test('asks only an isolated ChatGPT subscription thread for a bounded, structure
   reviewer.close();
 });
 
+test('in a call the reply leads to the next line, which is fixed', async () => {
+  const next = 'To o której się widzimy?';
+  const { launch, calls } = fakeServer();
+  const reviewer = createReviewer(launch);
+  await reviewer.review({ ...request, next }, soon());
+  await reviewer.review(request, soon());
+  const [call, chat] = calls
+    .filter((x) => x.method === 'thread/start')
+    .map((x) => x.params.developerInstructions);
+  assert.match(call, /"next"/);
+  assert.match(call, /one short sentence/);
+  assert.match(call, /not repeat it.*not answer it/);
+  assert.doesNotMatch(call, /missing, ask/, 'a question of its own would hang in the air');
+  assert.match(chat, /missing, ask/);
+  // Nobody has told the character whether it speaks with a man or a woman.
+  for (const reply of [call, chat]) assert.match(reply, /«powiedziałeś».*«pan» nor «pani»/);
+  assert.doesNotMatch(chat, /"next"/);
+  // The line is exercise data like the rest, so it never gets into the instructions.
+  assert(!call.includes(next));
+  const [turn] = calls.filter((x) => x.method === 'turn/start');
+  assert.equal(JSON.parse(turn.params.input[0].text).next, next);
+  assert.deepEqual(turn.params.outputSchema.required, ['verdict', 'feedback', 'reply']);
+  reviewer.close();
+});
+
 test('answers share one warm process but never a thread', async () => {
   const { launch, calls, children } = fakeServer();
   const reviewer = createReviewer(launch);
@@ -215,6 +240,21 @@ test('discards mismatched turns, unexpected tools and malformed output', async (
   }
 });
 
+test('a process that never greets is stopped with the question', async () => {
+  const { launch, children } = fakeServer({ silent: true });
+  const reviewer = createReviewer(launch);
+  for (let i = 0; i < 2; i++)
+    await assert.rejects(reviewer.review(request, AbortSignal.timeout(20)));
+  assert.equal(children.length, 2);
+  assert(
+    children.every((child) => child.killed),
+    'none of them is left behind'
+  );
+  void reviewer.warm().catch(() => undefined);
+  reviewer.close();
+  assert.equal(children[2].killed, true);
+});
+
 test('cancellation stops the running process', async () => {
   const { launch, children } = fakeServer({ stall: true });
   const controller = new AbortController();
@@ -286,9 +326,14 @@ test('local HTTP boundary validates both origin and body before dispatch', async
     { history: [{ answer: 'abc' }] },
     { model: 'other' },
     { sample: null },
+    { next: '' },
+    { next: null },
+    { next: ['Pa!'] },
+    { next: 'a'.repeat(2001) },
   ]) {
     assert.equal((await post(handler, { ...request, ...data })).status, 400);
   }
+  assert.equal((await post(handler, { ...request, next: 'Pa!' })).status, 200);
 });
 
 test('rate limits across tabs, releases after completion and exposes no raw provider errors', async () => {

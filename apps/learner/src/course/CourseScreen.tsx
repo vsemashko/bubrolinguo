@@ -1,32 +1,49 @@
 import React, { useMemo, useState } from 'react';
-import { Text, View } from 'react-native';
-import { green, s, Tap } from '../concert/design';
+import { StyleSheet, View } from 'react-native';
+import { s } from '../concert/design';
 import type { Lang, Lesson, Task } from '../concert/schema';
 import type { Profile } from '../concert/engine';
 import { blocked, waits } from '../concert/pause';
+import { learnedIn } from '../concert/finish/finish-facts';
+import { Pages } from '../concert/Gloss';
 import { LessonHost } from '../concert/LessonHost';
+import { moving } from '../concert/moving';
+import { nextName } from '../concert/finish/opening-facts';
 import { useClips, useSessions } from '../concert/useSessions';
+import { motion } from '../ui/motion';
+import { doubles } from '../ui/Picture';
+import { useWide } from '../ui/Theme';
+import { Album } from './album/Album.tsx';
+import { wordFinder } from './album/collection';
 import { isOpen, nextLesson, path, unitOf } from './course';
 import { recallLesson, reviewTasks } from './review';
+import { compose, rate, renew } from './variety';
 import { topic01 } from './topic-01';
-import { PathView } from './PathView';
-import { PracticeView } from './PracticeView';
+import { topic02 } from './topic-02';
+import { PracticeView } from './hub/PracticeView';
 import { practiceSets } from './practice';
-import { Tabs, type Tab } from './Tabs';
-import { lemmas, wordCounts, WORDS } from './vocabulary';
-import { WordsView } from './WordsView';
+import { RoadView } from './road/RoadView';
+import { WordMark } from './Signs';
+import { Rail, Settings, Tabs, type Tab } from './Tabs';
+import { useToday } from './useToday';
+import { courseWords, lemmas, wordCounts, WORDS } from './vocabulary';
+import { WordCard } from './album/WordCard';
 
-const topics = [topic01];
+const topics = [topic01, topic02];
 const lessons = path(topics);
+const calls = topics.flatMap((t) => t.units).flatMap(({ call }) => call ?? []);
 const packs = ['concert-audio'];
 const words = Object.assign(lemmas(topics), ...topics.map((t) => t.words));
+const find = wordFinder(topics);
 /** Radio does not hold up the path while the learner cannot listen. */
 const later = (p: Profile) => (l: Lesson) => waits(l, p.paused);
 const canOpen = (p: Profile, l: Lesson) => isOpen(topics, p.completed, l, later(p));
 
-/** Reviews are written by what the learner has already done. */
+/** A lesson picks its exercises when it opens. A review is written by what has been done so far. */
 function fill(l: Lesson, p: Profile): Lesson {
   const unit = unitOf(topics, l.id);
+  const saved = p.sessions[l.id];
+  if (l.variants) return saved ? renew(saved.lesson, l) : compose(l, p);
   if (l.tasks.length || !unit) return l;
   const fits = (t: Task) => !blocked(t, l.kind, p.paused);
   return { ...l, tasks: reviewTasks(topics, unit.id, p, Date.now(), fits) };
@@ -43,24 +60,29 @@ export function CourseScreen({
   onConcert: () => void;
   reduced?: boolean;
 }) {
-  const course = useSessions('bubrolinguo:course:v1:' + owner, language, lessons, canOpen);
+  const course = moving(
+    useSessions('bubrolinguo:course:v1:' + owner, language, lessons, canOpen, rate)
+  );
   const clips = useClips(packs);
+  const wide = useWide();
   const { profile, done, active } = course;
   const { lang, completed } = profile;
-  const [opened] = useState(Date.now);
+  const today = useToday();
   const [tab, setTab] = useState<Tab>('path');
-  const [listed, setListed] = useState(false);
-  // New sets are made when a lesson has been closed, not after every answer.
-  const [made, setMade] = useState({ profile, now: opened });
-  if (!active && made.profile !== profile) setMade({ profile, now: Date.now() });
+  /** A page of the dictionary that lies over a lesson. */
+  const [card, setCard] = useState<string>();
+  const [pages] = useState({ find, open: setCard });
+  // New sets are made when a lesson has been closed, not after every answer, and on a new day.
+  const [made, setMade] = useState({ profile, today, now: today });
+  const renewed = () => setMade({ profile, today, now: Date.now() });
+  if (!active && (made.profile !== profile || made.today !== today)) renewed();
   const showTab = (to: Tab) => {
     setTab(to);
-    setListed(false);
-    setMade({ profile, now: Date.now() });
+    renewed();
   };
   const { sets, counts } = useMemo(
     () => ({
-      sets: practiceSets(topics, made.profile, made.now),
+      sets: practiceSets(topics, made.profile, made.now, doubles),
       counts: wordCounts(topics, made.profile, made.now),
     }),
     [made]
@@ -76,52 +98,92 @@ export function CourseScreen({
       : done?.lesson.id === 'mistakes' && sets[0].count > 0
         ? { label: lang === 'ru' ? 'Ещё ошибки' : 'More mistakes', lesson: sets[0].lesson }
         : undefined;
+  const tabs = { tab, lang, mistakes: sets[0].count, due: counts.due, onTab: showTab };
+  const views = {
+    path: () => (
+      <RoadView
+        topics={topics}
+        profile={profile}
+        next={next}
+        canOpen={(l) => canOpen(profile, l)}
+        recall={recallLesson(topics, profile, made.now)}
+        sets={sets}
+        counts={counts}
+        onOpen={open}
+        onConcert={onConcert}
+        reduced={reduced}
+      />
+    ),
+    practice: () => (
+      <PracticeView
+        sets={sets}
+        counts={counts}
+        replays={lessons.filter((l) => l.once && completed.includes(l.id))}
+        calls={calls.filter((l) => profile.stats?.[l.id])}
+        paused={profile.paused}
+        started={(id) => !!profile.sessions[id]}
+        lang={lang}
+        onOpen={open}
+        onPath={() => showTab('path')}
+        reduced={reduced}
+      />
+    ),
+    words: () => (
+      <Album
+        topics={topics}
+        profile={profile}
+        clips={clips ?? {}}
+        lesson={wordSet}
+        onOpen={open}
+        onPath={() => showTab('path')}
+      />
+    ),
+  };
   return (
-    <LessonHost
-      course={course}
-      clips={clips}
-      reduced={reduced}
-      words={words}
-      onNext={goNext ? () => open(next) : more && (() => open(more.lesson))}
-      nextLabel={more?.label}
-    >
-      <View style={s.head}>
-        <Text style={[s.title, { fontSize: 22, color: green, flex: 1 }]}>bubrolinguo</Text>
-        <Tap label={lang.toUpperCase()} icon="language" onPress={course.switchLang} />
-      </View>
-      {tab === 'path' ? (
-        <PathView
+    <Pages.Provider value={pages}>
+      <LessonHost
+        course={course}
+        clips={clips}
+        reduced={reduced}
+        words={words}
+        learned={done && learnedIn(courseWords(topics), course.before, profile, lang)}
+        onNext={goNext ? () => open(next) : more && (() => open(more.lesson))}
+        nextLabel={goNext ? nextName(next, lang) : more?.label}
+      >
+        <View style={[s.body, motion.screen, wide && ui.wide]}>
+          {wide ? (
+            <Rail {...tabs} onLang={course.switchLang} />
+          ) : (
+            <View style={ui.head}>
+              <WordMark height={34} />
+              <Settings lang={lang} onLang={course.switchLang} />
+            </View>
+          )}
+          <View style={s.body}>{views[tab]()}</View>
+          {wide ? null : <Tabs {...tabs} />}
+        </View>
+      </LessonHost>
+      {card ? (
+        <WordCard
+          name={card}
           topics={topics}
-          profile={profile}
-          next={next}
-          canOpen={(l) => canOpen(profile, l)}
-          recall={recallLesson(topics, profile, opened)}
-          onOpen={open}
-          onConcert={onConcert}
-          reduced={reduced}
-        />
-      ) : listed ? (
-        <WordsView
-          topics={topics}
-          profile={profile}
-          lesson={wordSet}
           clips={clips ?? {}}
-          onOpen={open}
-          onBack={() => setListed(false)}
-        />
-      ) : (
-        <PracticeView
-          sets={sets}
-          counts={counts}
-          onWords={() => setListed(true)}
-          replays={lessons.filter((l) => l.once && completed.includes(l.id))}
-          started={(id) => !!profile.sessions[id]}
           lang={lang}
-          onOpen={open}
-          reduced={reduced}
+          onClose={() => setCard(undefined)}
         />
-      )}
-      <Tabs tab={tab} lang={lang} mistakes={sets[0].count} onTab={showTab} />
-    </LessonHost>
+      ) : null}
+    </Pages.Provider>
   );
 }
+
+const ui = StyleSheet.create({
+  wide: { flexDirection: 'row' },
+  head: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    height: 52,
+    paddingLeft: 14,
+    paddingRight: 16,
+  },
+});

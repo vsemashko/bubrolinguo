@@ -1,15 +1,32 @@
+import { kin, twins } from './twins.ts';
+
 /** Local, instant grading. AI is only asked about answers this file cannot accept. */
 export type Note = 'marks' | 'typo' | 'form';
 export type Graded = { ok: boolean; note?: Note; answer: string };
 
-const plain = (word: string) => word.replace(/ł/g, 'l').normalize('NFD').replace(/\p{M}/gu, '');
-const split = (text: string) =>
+/** Some sentences have a thousand right answers, and a phone meets each of them at every attempt. */
+function once<T>(work: (text: string) => T) {
+  const known = new Map<string, T>();
+  return (text: string) => {
+    let result = known.get(text);
+    if (result === undefined) {
+      if (known.size > 20_000) known.clear();
+      known.set(text, (result = work(text)));
+    }
+    return result;
+  };
+}
+
+const plain = once((word) => word.replace(/ł/g, 'l').normalize('NFD').replace(/\p{M}/gu, ''));
+/** The words of a sentence without case and punctuation. */
+export const split = once((text): readonly string[] =>
   text
     .normalize('NFC')
     .toLocaleLowerCase('pl')
     .split(/[^\p{L}\p{N}.:]+/u)
     .map((word) => word.replace(/^[.:]+|[.:]+$/g, ''))
-    .filter(Boolean);
+    .filter(Boolean)
+);
 
 /** One inserted, missing, replaced or swapped letter. */
 function oneSlip(a: string, b: string) {
@@ -24,7 +41,11 @@ function oneSlip(a: string, b: string) {
   return long.length - short.length === 1 && long.slice(i + 1) === short.slice(i);
 }
 
-function compareWord(typed: string, expected: string, sentence: string[]): Note | 'same' | null {
+function compareWord(
+  typed: string,
+  expected: string,
+  sentence: readonly string[]
+): Note | 'same' | null {
   if (typed === expected) return 'same';
   const [a, b] = [plain(typed), plain(expected)];
   const numeric = /\p{N}/u.test(typed + expected);
@@ -34,6 +55,10 @@ function compareWord(typed: string, expected: string, sentence: string[]): Note 
   if (omitted) return 'marks';
   if (numeric || expected.length < 4 || sentence.includes(typed)) return null;
   if (a !== b && !oneSlip(a, b)) return null;
+  // Wyłącz is not a slip in włącz.
+  const among = (words?: string) => words?.split(' ').some((word) => plain(word) === a);
+  if (among(twins[expected])) return null;
+  if (among(kin[expected])) return 'form';
   // Polish marks its forms at the end of a word, so a changed tail is a form and not a slip.
   if (a === b + b.at(-1)) return 'typo';
   let shared = 0;
@@ -43,7 +68,20 @@ function compareWord(typed: string, expected: string, sentence: string[]): Note 
     : 'typo';
 }
 
-/** `strict` is for exercises about a word form: a slip in the stem passes, a changed ending does not. */
+/** One word for byłem and byłam, mieliśmy and miałyśmy. The grader does not know who is speaking. */
+const anyone = (word: string) =>
+  plain(word)
+    .replace('szedl', 'szl')
+    .replace(/[ae]?l[ae]?(by)?([ms])$/, '*$1$2')
+    .replace(/[ae]?l[iy](by)?(smy|scie)$/, '*$1$2');
+const byGender = (a: string, b: string) => plain(a) !== plain(b) && anyone(a) === anyone(b);
+
+/** Letter case and punctuation make no difference to the ear. */
+export const sameWords = (a: string, b: string) => split(a).join(' ') === split(b).join(' ');
+
+/**
+ * `strict` is for exercises about a word form: a slip in the stem passes, a changed ending does not.
+ */
 export function gradeAnswer(input: string, accepted: string[], strict = false): Graded {
   const typed = split(input);
   const rank = { same: 0, marks: 1, typo: 2, form: 3 };
@@ -51,7 +89,10 @@ export function gradeAnswer(input: string, accepted: string[], strict = false): 
   for (const answer of accepted) {
     const expected = split(answer);
     if (!typed.length || typed.length !== expected.length) continue;
-    const notes = typed.map((word, i) => compareWord(word, expected[i], expected));
+    const notes = typed.map((word, i) => {
+      if (!byGender(word, expected[i])) return compareWord(word, expected[i], expected);
+      return strict ? 'form' : 'same';
+    });
     const slips = notes.filter((n) => n === 'typo' || n === 'form').length;
     if (notes.includes(null) || slips > Math.max(1, Math.floor(expected.length / 3))) continue;
     if (strict && notes.includes('form')) continue;
@@ -64,22 +105,31 @@ export function gradeAnswer(input: string, accepted: string[], strict = false): 
   return { ok: true, ...(best.note && { note: best.note }), answer: best.answer };
 }
 
+const letters = (text: string) => plain(text.toLocaleLowerCase('pl'));
+/** Whether the typed word can still become this tile. */
+export const begins = (word: string, typed: string) => letters(word).startsWith(letters(typed));
+
 /**
  * The unused tile typed on the keyboard, or -1 while the word is not complete.
  * "po" waits for a space when "potem" is also on the board.
  */
 export function matchWord(typed: string, words: string[], used: number[], done = false) {
-  const word = plain(typed.toLocaleLowerCase('pl'));
-  const free = words.map((w, i) => (used.includes(i) ? '' : plain(split(w).join(' '))));
-  if (!done && free.some((w) => w !== word && w.startsWith(word))) return -1;
-  return word ? free.indexOf(word) : -1;
+  const exact = typed.toLocaleLowerCase('pl');
+  const word = plain(exact);
+  const free = words.map((w, i) => (used.includes(i) ? '' : split(w).join(' ')));
+  if (!word || (!done && free.some((w) => plain(w) !== word && plain(w).startsWith(word))))
+    return -1;
+  const alike = [...new Set(free.filter((w) => plain(w) === word))];
+  // „druga” and „drugą” can both be on the board, and there may be no ą on the keyboard.
+  if (!done && alike.length > 1 && exact === word) return -1;
+  return free.indexOf(alike.includes(exact) ? exact : alike[0]);
 }
 
 /** Tiles for an answer that is normally typed. The same exercise always gets the same bank. */
 export function bank(id: string, answer: string, others: string[]) {
   const words = answer
-    .replace(/[.,!?;„”"]/g, ' ')
     .split(/\s+/)
+    .map((word) => word.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, ''))
     .filter(Boolean);
   const known = new Set(words.map((w) => w.toLocaleLowerCase('pl')));
   let seed = [...id].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7);

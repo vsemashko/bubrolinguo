@@ -40,6 +40,70 @@ test('a lesson teaches five new words: by example, in pairs, then in Polish', ()
   assert(!tasks.some((t) => t.kind === 'flash'), 'nothing to type on the first day');
 });
 
+const drawnIn = (tasks: Task[]) =>
+  tasks.filter(
+    (t) => t.kind === 'choice' && t.options.some((o) => typeof o === 'object' && 'shows' in o)
+  );
+
+test('a new word with a clear picture is found among four pictures', () => {
+  const p = after(1);
+  const tasks = wordLesson(topics, p, now, () => []).tasks;
+  assert.equal(tasks.length, 10);
+  const looks = drawnIn(tasks);
+  assert.equal(looks.length, 2, 'half of the new words, so that the sentences stay');
+  for (const t of looks) {
+    assert(t.kind === 'choice' && typeof t.context === 'string' && t.noGloss?.length === 1);
+    const shown = t.options.map((o) => (typeof o === 'object' && 'shows' in o ? o.shows : ''));
+    assert.equal(new Set(shown).size, 4, t.id + ' ' + shown);
+    assert(!shown.includes(''));
+    const word = knownWords(topics, p).find((w) => w.pl === shown[t.correct[0]])!;
+    assert(local(t.prompt, 'ru').includes(word.pl));
+    assert.deepEqual(
+      word.like.filter((l) => shown.includes(l)),
+      [],
+      t.id + ' has a synonym'
+    );
+  }
+});
+
+test('an unclear picture is not asked about, and two that fit never stand side by side', () => {
+  const p = after(1);
+  assert.equal(drawnIn(wordLesson(topics, p, now).tasks).length, 0);
+  const own = topic01.units[0].vocabulary!.map((w) => w.pl);
+  const [asked, doubles] = [own.slice(0, 9), own.slice(5, -3)];
+  const lookUp = (word: string) => (asked.includes(word) ? doubles : undefined);
+  const looks = drawnIn(wordLesson(topics, p, now, lookUp).tasks);
+  assert(looks.length > 0);
+  for (const t of looks) {
+    assert(t.kind === 'choice');
+    const shown = t.options.map((o) => (typeof o === 'object' && 'shows' in o ? o.shows : ''));
+    const [word] = shown.splice(t.correct[0], 1);
+    assert(asked.includes(word), word);
+    assert(!shown.some((other) => doubles.includes(other)), t.id + ' ' + shown);
+  }
+  const alone = drawnIn(wordLesson(topics, p, now, () => own.slice(2)).tasks);
+  assert.equal(alone.length, 0, 'three pictures are not enough');
+});
+
+test('the word one has to say in Polish is shown in a picture', () => {
+  for (const { pl, tasks } of knownWords(topics, after(30))) {
+    assert.equal(tasks.pick.shows, pl);
+    assert.equal(tasks.card.shows, pl);
+    assert.equal(tasks.meaning.shows, undefined, 'it would give the meaning away');
+    assert.equal(tasks.ear.shows, undefined);
+  }
+});
+
+test('a wrong picture is among the mistakes', () => {
+  const p = after(1);
+  const clear = () => [];
+  const words = practiceSets(topics, p, now, clear).find((s) => s.lesson.id === 'words')!.lesson;
+  const look = drawnIn(words.tasks)[0];
+  const session = { ...start(words, p), queue: [look.id, ...words.tasks.map((t) => t.id)] };
+  const wrong = advance(p, session, { verdict: 'retry' }, all).profile;
+  assert.equal(practiceSets(topics, wrong, now, clear)[0].lesson.tasks[0].id, look.id);
+});
+
 test('the next day the same words are heard and recalled, and new ones join them', () => {
   let p = after(1);
   for (const t of lesson(p)) p = remember(p, t, 'correct', now);
@@ -121,4 +185,24 @@ test('a word answered wrong is among the mistakes', () => {
   const mistakes = practiceSets(topics, wrong, now)[0];
   assert.equal(mistakes.count, 1);
   assert.equal(mistakes.lesson.tasks[0].id, words.tasks[0].id);
+});
+
+test('the answer moves from one exercise about a word to the next', () => {
+  for (const { pl, tasks } of knownWords(topics, after(30))) {
+    const { meaning, ear, pick } = tasks;
+    assert(meaning.kind === 'choice' && ear.kind === 'choice' && pick.kind === 'choice');
+    const places = [meaning, ear, pick].map((t) => t.correct[0]);
+    assert.equal(new Set(places).size, 3, pl + ' ' + places);
+  }
+});
+
+test('English has one word for both verbs of a pair, so the card names the one it wants', () => {
+  const cards = knownWords(topics, after(30)).filter((w) => w.pair);
+  assert(cards.length > 20);
+  const english = (pl: string) => local(cards.find((w) => w.pl === pl)!.tasks.card.prompt, 'en');
+  assert.equal(english('odwołać'), 'To cancel (done once)');
+  for (const { pl, tasks } of cards) {
+    assert.match(english(pl), / \((done once|in progress or often)\)$/, pl);
+    assert.doesNotMatch(local(tasks.card.prompt, 'ru'), /\(/, 'in Russian the verbs differ');
+  }
 });

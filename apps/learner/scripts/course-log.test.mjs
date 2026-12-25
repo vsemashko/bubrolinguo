@@ -41,6 +41,12 @@ test('a report and a finished lesson are appended one per line', async () => {
   ]);
 });
 
+test('an exercise about a word is named after the word', async () => {
+  const log = createLog(place());
+  for (const task of ['t01u1w.dać radę.pick', 't01u3w.dobrze rozumiem, że.card', 'ear.t01u1l1.04b'])
+    assert.equal(await post(log, { ...mistake, task }), 204, task);
+});
+
 test('other sites, large bodies and unknown fields never reach the file', async () => {
   const file = place();
   const log = createLog(file);
@@ -50,6 +56,7 @@ test('other sites, large bodies and unknown fields never reach the file', async 
   assert.equal(await post(log, { ...mistake, task: '../x' }), 400);
   assert.equal(await post(log, { ...lesson, ms: 'long' }), 400);
   assert.equal(await post(log, []), 400);
+  assert.equal(await post(log, { ...mistake, kind: { toString: 1, valueOf: 1 } }), 400);
   assert.equal(existsSync(file), false);
 });
 

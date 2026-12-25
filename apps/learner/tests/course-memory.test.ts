@@ -64,7 +64,8 @@ test('an answer without a verdict or an expression changes nothing', () => {
 
 test('the expression is found in what the learner has to know, not in the rest of the scene', () => {
   const known = { 'dać radę': ['dam rady', 'dasz radę'], dopiero: ['dopiero'], już: ['już'] };
-  const of = (t: object) => about({ ...help, id: 'x', ...t } as Task, known);
+  const find = about(known);
+  const of = (t: object) => find({ ...help, id: 'x', ...t } as Task);
   assert.deepEqual(of({ kind: 'type', answers: ['Dziś nie dam rady.'] }), ['dać radę']);
   assert.deepEqual(
     of({

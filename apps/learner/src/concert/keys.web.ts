@@ -10,26 +10,37 @@ export function focus(): 'text' | 'control' | 'none' {
     return el.readOnly || el.disabled ? 'none' : 'text';
   return !el || el === document.body ? 'none' : 'control';
 }
-/** After a mouse click the tile stays focused and would swallow the next Enter. */
+/** Gives the keyboard back to the lesson. */
 export function release() {
   if (document.activeElement instanceof HTMLElement && focus() === 'control')
     document.activeElement.blur();
 }
+// A control that was clicked stays focused and would swallow the next Enter. Whoever presses it on
+// the keyboard needs to stay there: such a click has no count.
+globalThis.addEventListener?.('click', ({ detail }) => void (detail && release()), true);
 
-/** Lesson shortcuts. The handler returns true for the keys it used. */
-export function useKeys(handler: KeyHandler) {
+/** In the order in which they are asked. */
+const handlers: { current: KeyHandler }[] = [];
+function onKey(e: KeyboardEvent) {
+  if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.isComposing || e.repeat) return;
+  if (e.shiftKey && e.key === 'Enter') return;
+  if (handlers.some(({ current }) => current(e.key))) e.preventDefault();
+}
+// Capture phase: a text field stops keydown from bubbling up to the window.
+globalThis.addEventListener?.('keydown', onKey, true);
+
+/**
+ * Lesson shortcuts. The handler returns true for the keys it used, and nobody else gets them.
+ * What lies `above` a lesson is asked first.
+ */
+export function useKeys(handler: KeyHandler, above = false) {
   const latest = useRef(handler);
   useEffect(() => {
     latest.current = handler;
   });
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.isComposing || e.repeat) return;
-      if (e.shiftKey && e.key === 'Enter') return;
-      if (latest.current(e.key)) e.preventDefault();
-    };
-    // Capture phase: a text field stops keydown from bubbling up to the window.
-    window.addEventListener('keydown', onKey, true);
-    return () => window.removeEventListener('keydown', onKey, true);
-  }, []);
+    if (above) handlers.unshift(latest);
+    else handlers.push(latest);
+    return () => void handlers.splice(handlers.indexOf(latest), 1);
+  }, [above]);
 }

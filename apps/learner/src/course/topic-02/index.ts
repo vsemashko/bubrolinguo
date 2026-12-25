@@ -1,0 +1,27 @@
+import { bi } from '../../concert/schema.ts';
+import { vary } from '../author.ts';
+import type { Topic } from '../course.ts';
+import { calls, words as callWords } from './calls.ts';
+import { pages } from './dictionary/index.ts';
+import { forms } from './forms.ts';
+import { unit1 } from './unit-1.ts';
+import { unit2 } from './unit-2.ts';
+import { unit3 } from './unit-3.ts';
+import { unit4 } from './unit-4.ts';
+import { unit5 } from './unit-5.ts';
+import { glossaries, stock, words as moreWords } from './variants/index.ts';
+import { vocabulary } from './vocabulary.ts';
+import { words } from './words.ts';
+
+export const topic02: Topic = {
+  id: 't02',
+  title: bi('Дом и соседи', 'Home and neighbours'),
+  units: [unit1, unit2, unit3, unit4, unit5].map((unit, i) => ({
+    ...vary(unit, stock, glossaries),
+    vocabulary: vocabulary[i],
+    call: calls[unit.id],
+  })),
+  words: { ...moreWords, ...words, ...callWords },
+  pages,
+  forms,
+};

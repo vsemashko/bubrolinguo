@@ -1,5 +1,13 @@
 import React, { useRef, useState } from 'react';
-import { Image, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import {
+  Image,
+  Platform,
+  Pressable,
+  StyleSheet,
+  Text,
+  useWindowDimensions,
+  View,
+} from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import type { SourceLanguage } from '@bubrolinguo/content-contracts';
 import { copy } from '../copy';
@@ -8,12 +16,26 @@ import { Artwork } from './Artwork';
 import type { MascotId } from './assignment';
 import { cast, type Act } from './cast';
 import type { Eyes } from './motion';
-import { friendsOf, onEnd, onNews, opening, type Cue } from './show';
+import {
+  endsAt,
+  friendsOf,
+  onEnd,
+  onNews,
+  opening,
+  stays,
+  type Cue,
+  type Doing,
+  type Mood,
+} from './show';
+import { lastSpot } from './spot';
 
 export type Presenter = {
   id: MascotId;
   reduced: boolean | undefined;
 };
+/** In pixels, or as high as the parent. */
+type Size = number | 'fill';
+const whole = { width: '100%', height: '100%' } as const;
 
 /** One non-blocking illustration. Feedback text and buttons live outside it. */
 export function Mascot({
@@ -23,64 +45,91 @@ export function Mascot({
   replay = 0,
   size = 72,
   eyes,
+  until,
+  deep,
+  stays,
   onEnd,
 }: {
   presenter: Presenter;
   reaction: Act;
   take?: number;
   replay?: number;
-  size?: number;
+  size?: Size;
   eyes?: Eyes;
+  until?: number;
+  deep?: boolean;
+  stays?: (rounds: number, since: number) => boolean;
   onEnd?: () => void;
 }) {
   const { id, reduced } = presenter;
+  const fills = size === 'fill';
+  // Vector drawings stretch by themselves. The sheets of a phone need a number.
+  const [height, setHeight] = useState(0);
   return (
     <View
       testID={'mascot-' + id + '-' + reaction}
       aria-hidden
       importantForAccessibility="no-hide-descendants"
-      style={{ width: size, height: size, overflow: 'hidden', pointerEvents: 'none' }}
+      onLayout={
+        fills && Platform.OS !== 'web'
+          ? ({ nativeEvent }) => setHeight(nativeEvent.layout.height)
+          : undefined
+      }
+      style={[fills ? whole : { width: size, height: size, overflow: 'hidden' }, s.still]}
     >
       <Artwork
         key={[id, reaction, take, replay, reduced].join('-')}
         id={id}
         reaction={reaction}
         take={take}
-        size={size}
+        size={fills ? height || undefined : size}
         reduced={reduced}
         eyes={eyes}
         turn={replay}
+        until={until}
+        deep={deep}
+        stays={stays}
         onEnd={onEnd}
       />
     </View>
   );
 }
 
+/** Nobody has touched anything for this long: time for a nap. */
+const NAP = 45_000;
+
 /**
- * A character that lives beside the exercise. It speaks with the voice, reacts to answers and
- * plays its own scenes in between. A tap makes it greet you.
+ * A character that lives beside the exercise. It does what the exercise is about, speaks with the
+ * voice, reacts to answers and plays its own scenes in between. A tap makes it greet you.
  */
 export function Performer({
   presenter,
   size = 96,
   talking = false,
+  doing,
+  busy,
   cue,
   start = 0,
   onPoke,
 }: {
   presenter: Presenter;
-  size?: number;
+  size?: Size;
   talking?: boolean;
+  /** What it does while the learner thinks. */
+  doing?: Doing;
+  /** What it does for as long as this is set, such as listening to the learner. */
+  busy?: Doing | Mood;
   cue?: Cue;
   /** Where in its round the character begins. */
   start?: number;
   /** Without it the character does not take taps, so a bubble around it can. */
   onPoke?: () => void;
 }) {
-  const [show, setShow] = useState(() => opening(start));
+  const [show, setShow] = useState(() => opening(start, doing));
+  const [came] = useState(() => performance.now());
   const [pokes, setPokes] = useState(0);
   const eyes = useRef({ x: 0, y: 0 });
-  const current = onNews(show, { talking, cue, pokes });
+  const current = onNews(show, { talking, busy, cue, pokes });
   if (current !== show) setShow(current);
   const figure = (
     <Mascot
@@ -90,7 +139,13 @@ export function Performer({
       replay={current.n}
       size={size}
       eyes={eyes}
-      onEnd={() => setShow(onEnd)}
+      until={endsAt(current)}
+      deep={current.deep}
+      stays={(rounds, since) => stays(current, rounds, (lastSpot()?.at ?? 0) > since)}
+      onEnd={() => {
+        const asleep = performance.now() - Math.max(came, lastSpot()?.at ?? 0) > NAP;
+        setShow((s) => onEnd(s, { doing, asleep }));
+      }}
     />
   );
   if (!onPoke) return figure;
@@ -98,7 +153,8 @@ export function Performer({
     <Pressable
       accessible={false}
       aria-hidden
-      focusable={false}
+      tabIndex={-1}
+      style={size === 'fill' && whole}
       onPress={() => {
         setPokes(pokes + 1);
         onPoke();
@@ -242,6 +298,7 @@ export function Celebration({
 }
 
 const s = StyleSheet.create({
+  still: { pointerEvents: 'none' },
   strip: { width: '100%', aspectRatio: 1400 / 260, alignSelf: 'center' },
   party: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'center' },
   celebration: { borderRadius: 120, padding: 5 },

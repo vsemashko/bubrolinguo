@@ -1,6 +1,7 @@
+import { everyReply } from '../concert/call/call-replies.ts';
 import type { Label, Lesson, Option, Part, Task } from '../concert/schema.ts';
-import { glossParts, wordKey } from '../concert/words.ts';
-import type { Topic, Unit } from './course.ts';
+import { glossParts, wordKey, type Words } from '../concert/words.ts';
+import { tasksOf, type Topic, type Unit } from './course.ts';
 import { courseWords } from './vocabulary.ts';
 
 type Mix = Record<Part, number>;
@@ -25,8 +26,9 @@ const kinds: Record<Part, Task['kind'][]> = {
   own: ['type', 'write', 'speak', 'respond'],
 };
 const cyrillic = /[а-яё]/i;
-const addressed =
-  /(?<![а-яё])ты\s+(?:(?:не|уже|ещё|всё|верно|правильно)\s+)*(?:[а-яё]+(?:л|ла|лся|лась)|готова?|прав|права|должен|должна|уверена?)(?![а-яё])/i;
+/** Past tense or a short adjective after «ты»: Russian shows the learner's gender there. */
+export const addressed =
+  /(?:^|[^а-яё])ты\s+(?:(?:не|уже|ещё|всё|верно|правильно)\s+)*(?:[а-яё]+(?:л|ла|лся|лась)|готова?|прав|права|должен|должна|уверена?)(?![а-яё])/i;
 const he = /\p{L}(?:łem|łbym)(?!\p{L})/u;
 const she = /\p{L}(?:łam|łabym)(?!\p{L})/u;
 
@@ -120,7 +122,9 @@ function lessonProblems(l: Lesson, i: number): string[] {
   const lines = l.tasks.reduce((sum, t) => sum + (t.lines?.length ?? 0), 0);
   if (i === STORY && (lines < 24 || lines > 28))
     found.push('has ' + lines + ' lines, 24-28 expected');
-  const text = l.tasks.flatMap(spoken).map((s) => ' ' + words(s) + ' ');
+  const text = tasksOf(l)
+    .flatMap(tappable)
+    .map((s) => ' ' + words(s) + ' ');
   for (const key of Object.keys(l.glossary ?? {})) {
     if (key !== wordKey(key)) found.push('glossary key "' + key + '" is not normalised');
     else if (!text.some((s) => s.includes(' ' + key + ' ')))
@@ -128,6 +132,54 @@ function lessonProblems(l: Lesson, i: number): string[] {
   }
   return found.map((p) => l.id + ': ' + p);
 }
+/** The caller speaks first in every turn and has the last word. */
+const TURNS = 5;
+function callProblems(l: Lesson): string[] {
+  const found: string[] = [];
+  if (l.kind !== 'call') found.push('is of the kind ' + l.kind + ' instead of call');
+  if (l.tasks.length !== TURNS) found.push('has ' + l.tasks.length + ' turns instead of ' + TURNS);
+  if (!both(l.title) || !both(l.goal)) found.push('title and goal need both languages');
+  if (!l.bye?.trim()) found.push('needs last words');
+  const caller = ({ kind, lines }: Task) =>
+    kind === 'talk' && !!lines?.length && lines.every(([who]) => who === l.actor);
+  return [
+    ...found.map((p) => l.id + ': ' + p),
+    ...l.tasks
+      .filter((t) => !caller(t))
+      .map((t) => t.id + ': the caller has to speak first in every turn'),
+  ];
+}
+
+/** Other exercises for one place: easier, similar and harder, about the same thing. */
+function variantProblems(l: Lesson): string[] {
+  const { tasks, variants } = l;
+  if (!variants) return [];
+  if (variants.length !== tasks.length) return [l.id + ': needs variants for every place'];
+  return variants.flatMap((row, i) => {
+    const place = tasks[i];
+    const levels = row.map((t) => t.level ?? 2);
+    const shared = (t: Task) =>
+      !place.about?.length || t.about?.some((a) => place.about!.includes(a));
+    return [
+      ...([1, 2, 3].every((n) => levels.includes(n as 1 | 2 | 3))
+        ? []
+        : ['needs a variant of every level']),
+      ...(row.every((t) => t.part === place.part) ? [] : ['a variant trains something else']),
+      ...(row.every(shared) ? [] : ['a variant is not about the same expression']),
+    ].map((p) => place.id + ': ' + p);
+  });
+}
+
+/** What the learner reads or builds. The same text twice in a unit is not another exercise. */
+const matter = (t: Task) =>
+  wordKey(
+    [
+      ...(t.lines ?? []).map(([, line]) => line),
+      t.listen ?? '',
+      typeof t.context === 'string' ? t.context : '',
+      'answers' in t ? t.answers[0] : '',
+    ].join(' ')
+  );
 const words = (text: string) =>
   (text.toLocaleLowerCase('pl').match(/[\p{L}\p{N}]+/gu) ?? []).join(' ');
 
@@ -140,11 +192,15 @@ export function problems(unit: Unit): string[] {
   if (reserve.length < 10 || spare.own < 4 || spare.tiles + spare.form < 6)
     found.push(unit.id + 'r: needs at least 10 tasks, 4 of them own');
 
+  found.push(...lessons.flatMap(variantProblems));
+  if (unit.call) found.push(...callProblems(unit.call));
+
   const seen = new Set<string>();
   const groups = [
-    ...lessons.map((l) => [l.id, l.tasks] as const),
+    ...lessons.map((l) => [l.id, tasksOf(l)] as const),
     [unit.id + 'r', reserve] as const,
     [unit.id + 'x', unit.extra?.tasks ?? []] as const,
+    [unit.id + 'v', unit.call?.tasks ?? []] as const,
   ];
   for (const [id, tasks] of groups) {
     for (const t of tasks) {
@@ -155,6 +211,13 @@ export function problems(unit: Unit): string[] {
   }
   const all = groups.flatMap(([, tasks]) => tasks);
   found.push(...all.flatMap(taskProblems));
+  const met = new Map<string, string>();
+  for (const t of all) {
+    const key = matter(t);
+    const twin = key && met.get(key);
+    if (twin && /[a-z]$/.test(t.id)) found.push(t.id + ': already asked in ' + twin);
+    else met.set(key, t.id);
+  }
   for (const i of [STORY, RADIO])
     for (const t of lessons[i].tasks)
       if (!t.lines?.length) found.push(t.id + ': has no lines of its own');
@@ -184,16 +247,33 @@ const tappable = (t: Task) => [
   ...(t.lines ?? []).map(([, line]) => line),
 ];
 
-/** Words without a translation, and translations nobody can open. */
-export function wordProblems(topic: Topic): string[] {
-  const { id, units, words: dictionary } = topic;
+/** The ready-made replies of a call and its last words can be tapped like its other lines. */
+const withEveryWord = (l: Lesson): Lesson => ({
+  ...l,
+  tasks: [
+    ...l.tasks,
+    {
+      ...l.tasks[0],
+      lines: [...l.tasks.flatMap(everyReply), l.bye ?? ''].map((line) => [l.actor, line]),
+    },
+  ],
+});
+
+/**
+ * Words without a translation, and translations nobody can open. `others`: the words of the other
+ * topics. A lesson finds them as well.
+ */
+export function wordProblems(topic: Topic, others: Words = {}): string[] {
+  const { id, units } = topic;
+  const dictionary = { ...others, ...topic.words };
   const found: string[] = [];
   const missing = new Set<string>();
   const used = new Set<string>();
   const lessons = units.flatMap((u) => [
-    ...u.lessons,
+    ...u.lessons.map((l) => ({ ...l, tasks: tasksOf(l) })),
     { ...u.lessons[0], glossary: undefined, tasks: u.reserve },
     ...(u.extra ? [u.extra] : []),
+    ...(u.call ? [withEveryWord(u.call)] : []),
   ]);
   const examples = courseWords([topic]).map((w) => w.tasks.meaning);
   if (examples.length)
@@ -220,9 +300,12 @@ export function wordProblems(topic: Topic): string[] {
           .map((w) => '"' + w + '"')
           .join(', ')
     );
-  for (const [key, pair] of Object.entries(dictionary)) {
+  for (const [key, pair] of Object.entries(topic.words)) {
+    const other = Object.hasOwn(others, key) ? others[key] : pair;
     if (key !== wordKey(key)) found.push('"' + key + '" is not normalised');
     else if (!used.has(key)) found.push('"' + key + '" is never used');
+    else if (pair.some((text, i) => text !== other[i]))
+      found.push(`"${key}" is ${pair.join(' / ')} here and ${other.join(' / ')} in another topic`);
     if (!pair.every((s) => s.trim())) found.push('"' + key + '" needs both languages');
   }
   return found.map((p) => id + ': ' + p);

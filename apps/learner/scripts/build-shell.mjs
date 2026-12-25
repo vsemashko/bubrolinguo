@@ -1,7 +1,10 @@
-import { readdir, readFile, writeFile } from 'node:fs/promises';
+import { readdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 import { createHash } from 'node:crypto';
-const root = new URL('../dist/', import.meta.url).pathname;
+
+/** The app is built beside the folder that the server gives out, and takes its place when it is whole. */
+const place = (name) => new URL('../' + name + '/', import.meta.url).pathname;
+const root = place('dist-next');
 async function files(dir) {
   return (
     await Promise.all(
@@ -41,16 +44,21 @@ if(old.some(k=>k.startsWith('bubrolinguo-shell-')))for(const page of await self.
 // Online, a page is always the current one. Offline, or when the server is slow, it is the saved copy.
 async function open(request){const saved=await (await caches.open(SHELL)).match('/index.html');const fresh=fetch(request).then(r=>{if(!r.ok)throw Error('No page');return r;});if(!saved)return fresh;return Promise.race([fresh,new Promise((_,late)=>setTimeout(late,2500))]).catch(()=>saved);}
 self.addEventListener('message',event=>{if(event.data==='CHECK_SHELL')event.waitUntil((async()=>{const cache=await caches.open(SHELL);const checks=await Promise.all(FILES.map(async f=>valid(await cache.match(f.url),f.sha256)));event.ports[0]?.postMessage(checks.every(Boolean));})());});
-self.addEventListener('fetch',event=>{const url=new URL(event.request.url);if(event.request.method!=='GET'||url.origin!==self.location.origin||event.request.cache==='no-store')return;if(url.pathname.startsWith('/media/')){event.respondWith((async()=>await(await caches.open('bubrolinguo-active-media-v1')).match(event.request)||fetch(event.request))());return;}if(event.request.mode==='navigate'){event.respondWith(open(event.request));return;}if(FILES.some(f=>f.url===url.pathname))event.respondWith((async()=>await(await caches.open(SHELL)).match(url.pathname)||fetch(event.request))());});
+self.addEventListener('fetch',event=>{const url=new URL(event.request.url);if(event.request.method!=='GET'||url.origin!==self.location.origin||event.request.cache==='no-store')return;if(url.pathname.startsWith('/media/')){event.respondWith((async()=>await(await caches.open('bubrolinguo-active-media-v1')).match(event.request)||fetch(event.request))());return;}if(event.request.mode==='navigate'){event.respondWith(open(event.request));return;}
+// The list of recordings has to fit the page, and that is always the current one.
+if(url.pathname.endsWith('/index.json')){event.respondWith((async()=>{const saved=await (await caches.open(SHELL)).match(url.pathname);const fresh=fetch(event.request).then(r=>{if(!r.ok)throw Error('No list');return r;});return saved?fresh.catch(()=>saved):fresh;})());return;}
+if(FILES.some(f=>f.url===url.pathname))event.respondWith((async()=>await(await caches.open(SHELL)).match(url.pathname)||fetch(event.request))());});
 `;
 await writeFile(join(root, 'sw.js'), script);
+const sizes = await Promise.all(paths.map(async (path) => (await readFile(path)).length));
+await rm(place('dist-old'), { recursive: true, force: true });
+await rename(place('dist'), place('dist-old')).catch(() => undefined);
+await rename(root, place('dist'));
+await rm(place('dist-old'), { recursive: true, force: true });
 console.log(
   JSON.stringify({
     shellVersion: version,
     files: manifest.length,
-    bytes: (await Promise.all(paths.map(async (p) => (await readFile(p)).length))).reduce(
-      (a, b) => a + b,
-      0
-    ),
+    bytes: sizes.reduce((a, b) => a + b, 0),
   })
 );

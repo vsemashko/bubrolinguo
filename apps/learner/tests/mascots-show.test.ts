@@ -1,10 +1,21 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { friendsOf, gazeAt, opening, onEnd, onNews, type Show } from '../src/mascots/show.ts';
+import {
+  friendsOf,
+  gazeAt,
+  opening,
+  onEnd,
+  onNews,
+  stays,
+  type Show,
+} from '../src/mascots/show.ts';
+import { doingFor } from '../src/mascots/doing.ts';
+import type { Task } from '../src/concert/schema.ts';
+import { doings } from '../../../assets/mascots/pocket-pals/studio/vector/presence.mjs';
 import { mascotIds } from '../src/mascots/assignment.ts';
 import { castMembers, pose } from '../../../assets/mascots/pocket-pals/studio/vector/index.mjs';
 import { loops, speech } from '../../../assets/mascots/pocket-pals/studio/vector/presence.mjs';
-import { presenceMs } from '../src/mascots/show.ts';
+import { doingMs, presenceMs } from '../src/mascots/show.ts';
 
 const play = (show: Show, times: number) => {
   const acts = [show.act];
@@ -62,6 +73,59 @@ test('it looks where the learner is pointing, and wanders when nothing happens',
   assert(places.size >= 4);
 });
 
+test('beside an exercise a character does what the exercise is about', () => {
+  assert.deepEqual(doingMs, doings);
+  for (const start of [0, 1, 2, 5]) assert.equal(opening(start, 'write').act, 'write');
+  let show = opening(0, 'write');
+  const acts = [show.act];
+  for (let i = 0; i < 8; i++) acts.push((show = onEnd(show, { doing: 'write' })).act);
+  assert(acts.filter((a) => a === 'write').length >= 4);
+  assert(acts.includes('rest') && acts.includes('idle') && acts.includes('signature'));
+});
+
+test('it listens for as long as the learner speaks, and thinks while the answer is checked', () => {
+  const doing = 'mic';
+  let show = onNews(opening(0, doing), { talking: false, busy: 'hear' });
+  assert.equal(show.act, 'hear');
+  assert(stays(show, 9), 'however long it takes');
+  assert.equal(onNews(show, { talking: false, busy: 'hear' }), show);
+  const over = onNews(show, { talking: false });
+  assert.equal(over.act, 'hear', 'it leaves the pose by itself');
+  assert.equal(over.n, show.n);
+  assert(!stays(over, 0));
+  assert.equal(onEnd(over, { doing }).act, 'mic');
+  show = onNews(over, { talking: false, busy: 'think' });
+  assert.equal(show.act, 'think');
+  show = onNews(show, { talking: false, cue: { act: 'correct', id: '1' } });
+  assert.equal(show.act, 'correct', 'the result comes first');
+});
+
+test('an exercise act runs two rounds, and a nap until somebody moves', () => {
+  const show = opening(0, 'build');
+  assert(stays(show, 0.5) && stays(show, 1.9) && !stays(show, 2));
+  const nap = onEnd(show, { doing: 'build', asleep: true });
+  assert.equal(nap.act, 'doze');
+  assert(stays(nap, 50) && !stays(nap, 0.1, true));
+  assert.equal(onEnd(nap, { doing: 'build' }).act, 'build');
+  assert.equal(onNews(nap, { talking: true }).act, 'talk', 'a voice wakes it too');
+});
+
+test('every kind of exercise has its act', () => {
+  const task = (kind: string, more = {}) => ({ kind, ...more }) as unknown as Task;
+  const act = (t: Task, kind = 'mixed') => doingFor(t, kind as 'mixed');
+  assert.equal(act(task('choice')), 'read');
+  assert.equal(act(task('choice', { listen: 'Cześć!' })), 'listen');
+  assert.equal(act(task('order', { listen: 'Cześć!' })), 'listen');
+  assert.equal(act(task('choice', { lines: [] }), 'radio'), 'listen');
+  assert.equal(act(task('order')), 'build');
+  assert.equal(act(task('pairs')), 'match');
+  assert.equal(act(task('type')), 'write');
+  assert.equal(act(task('write')), 'write');
+  assert.equal(act(task('speak')), 'mic');
+  assert.equal(act(task('flash')), 'card');
+  assert.equal(act(task('talk')), 'chat');
+});
+
 test('two different friends join the one who finished the lesson', () => {
   for (const id of mascotIds) {
     const friends = friendsOf(id);
@@ -84,4 +148,13 @@ test('every character can rest and speak, starting and ending in the same pose',
       assert.equal(new Set(sides).size, 3, member.id + ' ' + act);
     }
   }
+});
+
+test('who is glad and reads the sentence aloud is glad again right after the last word', () => {
+  const news = { talking: false, busy: 'glad', cue: { act: 'correct', id: 'answer' } } as const;
+  const jumps = onNews(opening(0, 'read'), news);
+  assert.equal(jumps.act, 'correct');
+  const speaks = onEnd(onNews(jumps, { ...news, talking: true }), { doing: 'read' });
+  assert.equal(speaks.act, 'talk');
+  assert.equal(onNews(speaks, news).act, 'glad');
 });

@@ -27,12 +27,18 @@ export type Picture =
   | 'phone'
   | 'table';
 export type Line = [Actor, string];
-export type Option = Label | { image: Picture } | { audio: string };
+/** The words to listen for, and what to say to them. call-replies.ts explains how to write them. */
+export type Reply = readonly [heard: string, say: string];
+export type Tile = Label | { image: Picture } | { audio: string };
+/** `shows` is a word of the dictionary. The answer is its living picture. */
+export type Option = Tile | { shows: string };
 /** What an exercise trains. Course lessons keep the same mix as Duolingo. */
 export type Part = 'meaning' | 'tiles' | 'form' | 'context' | 'own';
 export type Task = {
   id: string;
   part?: Part;
+  /** Easier, as usual, or harder than the lesson. Without it the exercise is as usual. */
+  level?: 1 | 2 | 3;
   /** Expressions of the unit that the answer needs. They return at growing intervals. */
   about?: string[];
   actor?: Actor;
@@ -42,13 +48,17 @@ export type Task = {
   lines?: Line[];
   listen?: string;
   picture?: Picture;
+  /** The word whose living picture stands beside the question. */
+  shows?: string;
   hint: Label;
   why: Label;
+  /** What a caller makes of the answer when there is no tutor. The first one that fits is said. */
+  replies?: readonly Reply[];
   // Conditional variants replace the base task when a previous choice matches.
   branch?: { after: string; choice: number; override: Partial<Task> };
 } & (
   | { kind: 'choice' | 'multi' | 'action'; options: Option[]; correct: number[] }
-  | { kind: 'pairs'; pairs: [Option, Option][] }
+  | { kind: 'pairs'; pairs: [Tile, Tile][] }
   | { kind: 'order'; words: string[]; answers: string[] }
   | { kind: 'type' | 'speak' | 'flash'; answers: string[] }
   | { kind: 'write' | 'respond' | 'talk'; sample: string; goal: string }
@@ -80,5 +90,9 @@ export type Lesson = {
   glossary?: Record<string, { ru: string; en: string }>;
   /** A story or a broadcast. Its mistakes go to reviews instead of the end of the lesson. */
   once?: boolean;
+  /** The last words of a call, said after the last answer. */
+  bye?: string;
   tasks: Task[];
+  /** Other exercises for the place of each task. The lesson picks from them when it opens. */
+  variants?: Task[][];
 };

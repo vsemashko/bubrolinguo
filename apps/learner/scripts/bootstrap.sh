@@ -18,4 +18,4 @@ npm run test --workspace @bubrolinguo/learner
 npm run lint --workspace @bubrolinguo/learner
 npm run learner:export
 node apps/learner/scripts/readiness.mjs
-exec node apps/learner/scripts/serve.mjs
+exec npm run learner:serve

@@ -1,9 +1,14 @@
-import React, { useEffect, useState } from 'react';
+import React, { lazy, Suspense, useEffect, useState } from 'react';
 import { Platform } from 'react-native';
-import { AccountApp } from './AccountApp';
 import { Concert } from './src/concert/Concert';
 import { CourseScreen } from './src/course/CourseScreen';
 import { useReducedMotion } from './src/mascots/motion';
+import { followKeyboard } from './src/ui/keyboard';
+import { Rescue } from './src/ui/Rescue';
+import { ThemeProvider } from './src/ui/Theme';
+
+/** Signing in needs a store that a browser may refuse, and nobody needs to sign in for the course. */
+const AccountApp = lazy(async () => ({ default: (await import('./AccountApp')).AccountApp }));
 
 type Screen = 'course' | 'concert' | 'account';
 
@@ -18,6 +23,7 @@ function requested(): Screen {
 export default function App() {
   const [screen, setScreen] = useState(requested);
   const reduced = useReducedMotion();
+  useEffect(() => followKeyboard(), []);
   useEffect(() => {
     if (Platform.OS === 'web' && 'serviceWorker' in navigator) {
       void navigator.serviceWorker.register('/sw.js').catch(() => {
@@ -29,11 +35,22 @@ export default function App() {
     setScreen(next);
     if (Platform.OS === 'web') window.history.replaceState(null, '', '/?' + next + '=1');
   }
-  if (screen === 'account') return <AccountApp />;
+  if (screen === 'account')
+    return (
+      <Suspense fallback={null}>
+        <AccountApp />
+      </Suspense>
+    );
   const shared = { owner: 'guest', language: 'ru', reduced } as const;
-  return screen === 'concert' ? (
-    <Concert {...shared} onExit={() => show('course')} />
-  ) : (
-    <CourseScreen {...shared} onConcert={() => show('concert')} />
+  return (
+    <ThemeProvider>
+      <Rescue lang={shared.language}>
+        {screen === 'concert' ? (
+          <Concert {...shared} onExit={() => show('course')} />
+        ) : (
+          <CourseScreen {...shared} onConcert={() => show('concert')} />
+        )}
+      </Rescue>
+    </ThemeProvider>
   );
 }

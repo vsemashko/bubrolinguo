@@ -3,6 +3,7 @@ import { Platform } from 'react-native';
 import { lessons, nextIndex, type Profile } from './engine';
 import type { Lang, Lesson } from './schema';
 import { LessonHost } from './LessonHost';
+import { nextName } from './finish/opening-facts';
 import { Trail, type Tab } from './Trail';
 import { useClips, useSessions } from './useSessions';
 
@@ -37,6 +38,7 @@ export function Concert({
       clips={clips}
       reduced={reduced}
       onNext={goNext ? () => open(next) : undefined}
+      nextLabel={goNext ? nextName(next, profile.lang) : undefined}
     >
       <Trail
         profile={profile}

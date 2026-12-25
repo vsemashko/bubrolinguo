@@ -1,6 +1,6 @@
 import type { Word } from '../vocabulary.ts';
 
-type More = Pick<Word, 'about' | 'also' | 'like'>;
+type More = Pick<Word, 'about' | 'also' | 'like' | 'pair'>;
 const word =
   (kind: Word['kind']) =>
   (pl: string, ru: string, en: string, example: string, more: More = {}): Word => ({
@@ -32,7 +32,7 @@ export const vocabulary: Word[][] = [
       'справиться, смочь',
       'to manage',
       'W sobotę *dam radę*, ale dopiero po siódmej wieczorem.',
-      { also: ['poradzić sobie', 'zdołać'] }
+      { pair: 'dawać radę', also: ['poradzić sobie', 'zdołać'] }
     ),
     other('zajęty', 'занят', 'busy', 'Ja jestem *zajęty* do dwunastej.', {
       about: 'być zajętym do',
@@ -40,11 +40,13 @@ export const vocabulary: Word[][] = [
     }),
     other(
       'najwcześniej',
-      'самое раннее в…',
+      'самое раннее',
       'at the earliest',
       'Będę w domu *najwcześniej* o piątej.'
     ),
-    verb('wcisnąć', 'втиснуть', 'to squeeze in', 'Mogę cię *wcisnąć* między dwa spotkania.'),
+    verb('wcisnąć', 'втиснуть', 'to squeeze in', 'Mogę cię *wcisnąć* między dwa spotkania.', {
+      pair: 'wciskać',
+    }),
     noun(
       'termin',
       'дата или время встречи',
@@ -61,19 +63,22 @@ export const vocabulary: Word[][] = [
     noun('zebranie', 'собрание', 'a meeting', 'Mogę wcisnąć próbę między obiad a *zebranie*.', {
       also: ['spotkanie'],
     }),
-    verb('przeszkadzać', 'мешать', 'to disturb', 'I nie lubię, kiedy ktoś mi *przeszkadza*.'),
-    verb('odpocząć', 'отдохнуть', 'to rest', 'Głos musi *odpocząć*.'),
+    verb('przeszkadzać', 'мешать', 'to disturb', 'I nie lubię, kiedy ktoś mi *przeszkadza*.', {
+      pair: 'przeszkodzić',
+    }),
+    verb('odpocząć', 'отдохнуть', 'to rest', 'Głos musi *odpocząć*.', { pair: 'odpoczywać' }),
     verb(
       'podłączyć',
       'подключить',
       'to plug in',
-      'W piętnaście minut to my nawet mikrofonu nie *podłączymy*.'
+      'W piętnaście minut to my nawet mikrofonu nie *podłączymy*.',
+      { pair: 'podłączać' }
     ),
-    verb('strzyc', 'стричь', 'to cut hair', 'To kiedy mam cię *strzyc*?'),
+    verb('strzyc', 'стричь', 'to cut hair', 'To kiedy mam cię *strzyc*?', { pair: 'ostrzyc' }),
     other('jedyny', 'единственный', 'the only', 'To *jedyny* wolny termin w tym tygodniu.', {
       also: ['jedyna', 'jedyne'],
     }),
-    verb('zaczynać', 'начинать', 'to start', 'O której *zaczynasz*?'),
+    verb('zaczynać', 'начинать', 'to start', 'O której *zaczynasz*?', { pair: 'zacząć' }),
     noun('budowa', 'стройка', 'a building site', 'Wtedy jestem jeszcze na *budowie*.', {
       also: ['plac budowy'],
     }),
@@ -101,12 +106,18 @@ export const vocabulary: Word[][] = [
     noun('opóźnienie', 'задержка', 'a delay', 'Pociąg ma godzinę *opóźnienia*.', {
       also: ['spóźnienie'],
     }),
-    verb('stygnąć', 'остывать', 'to get cold', 'Panie Rudku, zupa już *stygnie*!'),
-    verb('wybierać', 'выбирать', 'to choose', 'Kochana, ja jeszcze *wybieram* szal.'),
+    verb('stygnąć', 'остывать', 'to get cold', 'Panie Rudku, zupa już *stygnie*!', {
+      pair: 'ostygnąć',
+    }),
+    verb('wybierać', 'выбирать', 'to choose', 'Kochana, ja jeszcze *wybieram* szal.', {
+      pair: 'wybrać',
+    }),
     verb('założyć', 'надеть', 'to put on', 'Za późno. Już *założyłam* bordowy.', {
+      pair: 'zakładać',
       also: ['włożyć'],
     }),
     verb('rozmawiać', 'разговаривать', 'to talk', 'Przecież pan ze mną *rozmawia*.', {
+      pair: 'porozmawiać',
       also: ['gadać'],
     }),
     verb('zdążyć', 'успеть', 'to make it in time', 'Na ten pociąg już nie *zdążysz*.'),
@@ -114,7 +125,8 @@ export const vocabulary: Word[][] = [
       'otwierać',
       'открывать',
       'to open',
-      'Kiedy *otwieram* drzwi, wszyscy myślą, że już otwarte.'
+      'Kiedy *otwieram* drzwi, wszyscy myślą, że już otwarte.',
+      { pair: 'otworzyć' }
     ),
     other('zamknięty', 'закрыт', 'closed', 'Cukiernia jest jeszcze *zamknięta*.', {
       also: ['zamknięta', 'zamknięte'],
@@ -133,7 +145,8 @@ export const vocabulary: Word[][] = [
       'przepuścić',
       'пропустить вперёд',
       'to let someone go first',
-      'Najpierw *przepuściłem* panie.'
+      'Najpierw *przepuściłem* panie.',
+      { pair: 'przepuszczać' }
     ),
   ],
   [
@@ -183,16 +196,23 @@ export const vocabulary: Word[][] = [
       { also: ['najbliższa', 'najbliższe'] }
     ),
     noun('walizka', 'чемодан', 'a suitcase', 'Zrobiłem mu już *walizkę*. Z drewna.'),
-    verb('powtórzyć', 'повторить', 'to repeat', 'Szarlotko, komu *powtórzyłaś* tę wiadomość?'),
+    verb('powtórzyć', 'повторить', 'to repeat', 'Szarlotko, komu *powtórzyłaś* tę wiadomość?', {
+      pair: 'powtarzać',
+    }),
     verb(
       'wyprowadzać się',
       'съезжать с квартиры',
       'to move out',
-      'Czyli pan Rudek *się wyprowadza*.'
+      'Czyli pan Rudek *się wyprowadza*.',
+      { pair: 'wyprowadzić się' }
     ),
-    verb('żegnać się', 'прощаться', 'to say goodbye', 'Wszyscy *żegnają się* ze mną od rana.'),
-    verb('unikać', 'избегать', 'to avoid', 'Temat wykładu: „Jak *unikać* nieporozumień”.'),
-    verb('żartować', 'шутить', 'to joke', 'Pan *żartuje*, prawda?'),
+    verb('żegnać się', 'прощаться', 'to say goodbye', 'Wszyscy *żegnają się* ze mną od rana.', {
+      pair: 'pożegnać się',
+    }),
+    verb('unikać', 'избегать', 'to avoid', 'Temat wykładu: „Jak *unikać* nieporozumień”.', {
+      pair: 'uniknąć',
+    }),
+    verb('żartować', 'шутить', 'to joke', 'Pan *żartuje*, prawda?', { pair: 'zażartować' }),
     other('poważny', 'серьёзный', 'serious', 'Prawdę! Że pan Rudek ma *poważną* operację!', {
       also: ['poważna', 'poważne'],
     }),
@@ -206,7 +226,8 @@ export const vocabulary: Word[][] = [
       'upewnić się',
       'убедиться, уточнить',
       'to make sure',
-      'Chcę *się upewnić*, czy dobrze zrozumiałem.'
+      'Chcę *się upewnić*, czy dobrze zrozumiałem.',
+      { pair: 'upewniać się' }
     ),
   ],
   [
@@ -215,20 +236,26 @@ export const vocabulary: Word[][] = [
       'перенести на другой день',
       'to reschedule',
       'Musimy *przełożyć* mój koncert.',
-      { about: 'przełożyć z… na…', also: ['przenieść', 'przesunąć'], like: ['przesunąć'] }
+      {
+        pair: 'przekładać',
+        about: 'przełożyć z… na…',
+        also: ['przenieść', 'przesunąć'],
+        like: ['przesunąć'],
+      }
     ),
     verb(
       'odwołać',
       'отменить',
       'to cancel',
-      'Bociana straciła głos, więc musieli *odwołać* koncert.'
+      'Bociana straciła głos, więc musieli *odwołać* koncert.',
+      { pair: 'odwoływać' }
     ),
     verb(
       'przesunąć',
       'сдвинуть по времени',
       'to move to a different time',
       'Mam wizytę o dziesiątej, ale muszę ją *przesunąć* o dwie godziny.',
-      { about: 'przesunąć o', also: ['przełożyć', 'przenieść'] }
+      { pair: 'przesuwać', about: 'przesunąć o', also: ['przełożyć', 'przenieść'] }
     ),
     other(
       'coś mi wypadło',
@@ -253,9 +280,11 @@ export const vocabulary: Word[][] = [
       like: ['turniej'],
     }),
     verb('wyrzucić', 'выбросить', 'to throw away', 'Ja *wyrzuciłem*. Wszystkie.', {
+      pair: 'wyrzucać',
       also: ['wywalić'],
     }),
     verb('zasłaniać', 'загораживать', 'to block the view', '*Zasłaniały* mi okno.', {
+      pair: 'zasłonić',
       also: ['przysłaniać'],
     }),
     noun('wizyta', 'приём, визит', 'an appointment', 'Pani *wizyta* w piątek jest nieaktualna.'),
@@ -269,7 +298,8 @@ export const vocabulary: Word[][] = [
       'zapisać się',
       'записаться',
       'to sign up',
-      'Halo, tu Szarlotka! *Zapisałam się* na wszystko!'
+      'Halo, tu Szarlotka! *Zapisałam się* na wszystko!',
+      { pair: 'zapisywać się' }
     ),
     other('nieaktualny', 'уже не в силе', 'no longer valid', 'Ten termin jest już *nieaktualny*.', {
       also: ['nieaktualna', 'nieaktualne'],
@@ -281,8 +311,17 @@ export const vocabulary: Word[][] = [
       'Kurs punktualności przesuwamy o *kwadrans*.'
     ),
     noun('szachy', 'шахматы', 'chess', 'Taniec, *szachy* i pływanie.'),
-    verb('wyschnąć', 'высохнуть', 'to dry off', 'Bo muszę *wyschnąć*.', { like: ['schnąć'] }),
-    verb('zauważyć', 'заметить', 'to notice', 'Kto nie *zauważy* zmiany, będzie ćwiczył w glinie.'),
+    verb('wyschnąć', 'высохнуть', 'to dry off', 'Bo muszę *wyschnąć*.', {
+      pair: 'schnąć',
+      like: ['schnąć'],
+    }),
+    verb(
+      'zauważyć',
+      'заметить',
+      'to notice',
+      'Kto nie *zauważy* zmiany, będzie ćwiczył w glinie.',
+      { pair: 'zauważać' }
+    ),
     other('samotny', 'одинокий', 'lonely', 'Spotkanie klubu *samotnych* jest odwołane.', {
       also: ['samotna', 'samotne'],
     }),
@@ -330,9 +369,15 @@ export const vocabulary: Word[][] = [
       'Dziś czytam najgorsze *wymówki* naszych słuchaczy.',
       { also: ['wykręt'] }
     ),
-    verb('odmawiać', 'отказываться', 'to say no', 'Halo! Ja nigdy nie *odmawiam*!'),
-    verb('obrażać się', 'обижаться', 'to take offence', '*Obrażasz się* na mnie?'),
-    verb('schnąć', 'сохнуть', 'to dry', 'Niestety moje futro *schnie* trzy dni.'),
+    verb('odmawiać', 'отказываться', 'to say no', 'Halo! Ja nigdy nie *odmawiam*!', {
+      pair: 'odmówić',
+    }),
+    verb('obrażać się', 'обижаться', 'to take offence', '*Obrażasz się* na mnie?', {
+      pair: 'obrazić się',
+    }),
+    verb('schnąć', 'сохнуть', 'to dry', 'Niestety moje futro *schnie* trzy dni.', {
+      pair: 'wyschnąć',
+    }),
     noun('suszarka', 'фен', 'a hairdryer', 'Mam *suszarkę*!', { also: ['suszarka do włosów'] }),
     noun('cisza', 'тишина', 'silence', 'Sobota, dziesiąta, kawa, *cisza*.'),
     noun('turniej', 'турнир', 'a tournament', 'Jestem chory. Ominie mnie cały *turniej*!'),
@@ -343,7 +388,9 @@ export const vocabulary: Word[][] = [
       'Dziękuję za zaproszenie, ale *nie dam rady* przyjść.',
       { also: ['nie będę mógł', 'nie będę mogła'] }
     ),
-    verb('przydać się', 'пригодиться', 'to come in handy', 'Włosy jeszcze mi *się przydadzą*.'),
+    verb('przydać się', 'пригодиться', 'to come in handy', 'Włosy jeszcze mi *się przydadzą*.', {
+      pair: 'przydawać się',
+    }),
     noun(
       'ślub',
       'церемония бракосочетания',

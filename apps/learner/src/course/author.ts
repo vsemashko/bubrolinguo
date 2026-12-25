@@ -5,6 +5,7 @@ import {
   type Lesson,
   type LessonKind,
   type Line,
+  type Reply,
   type Task,
 } from '../concert/schema.ts';
 import type { Unit } from './course.ts';
@@ -28,7 +29,7 @@ export function lesson(
   title: Pair,
   goal: Pair,
   drafts: Draft[],
-  more: Pick<Lesson, 'glossary' | 'once'> = {}
+  more: Pick<Lesson, 'glossary' | 'once' | 'bye'> = {}
 ): Lesson {
   return {
     id,
@@ -40,6 +41,11 @@ export function lesson(
     ...more,
   };
 }
+
+/** An exercise for a learner who is still shaky here. */
+export const easier = (d: Draft): Draft => ({ ...d, level: 1 });
+/** An exercise for a learner who finds the lesson easy. */
+export const harder = (d: Draft): Draft => ({ ...d, level: 3 });
 
 /** Pick the Polish definition. The expression itself has no tap translation. */
 export const meaning = (
@@ -135,7 +141,7 @@ export const scene = (
 export const translate = (source: Pair, answers: string[], hint: Pair, why: Pair): Draft => ({
   part: 'own',
   kind: 'type',
-  prompt: bi('Скажи это по-польски.', 'Say it in Polish.'),
+  prompt: bi('Как это по-польски?', 'How do you say it in Polish?'),
   context: both(source),
   answers,
   hint: both(hint),
@@ -169,11 +175,14 @@ export const talk = (
   goal: string,
   hint: Pair,
   why: Pair,
-  lines: Line[]
+  lines: Line[],
+  /** What a caller answers when there is no tutor. */
+  replies?: Reply[]
 ): Draft => ({
   kind: 'talk',
   prompt: both(prompt),
   lines,
+  ...(replies && { replies }),
   sample,
   goal,
   hint: both(hint),
@@ -213,18 +222,48 @@ function needed(t: Task): string {
   }
   return 'answers' in t ? t.answers[0] : '';
 }
-export const about = (t: Task, expressions: Unit['expressions']) =>
-  Object.keys(expressions).filter((name) =>
-    expressions[name].some((form) => plain(needed(t)).includes(plain(form)))
+/** Which expressions an exercise needs. Their forms are prepared once for hundreds of exercises. */
+export function about(expressions: Unit['expressions']) {
+  const names = Object.keys(expressions).map(
+    (name) => [name, expressions[name].map(plain)] as const
   );
+  return (t: Task) => {
+    const words = plain(needed(t));
+    return names.flatMap(([name, forms]) => (forms.some((f) => words.includes(f)) ? name : []));
+  };
+}
 
 /** Mark every exercise with the expressions it needs. */
 export function unit(u: Unit): Unit {
-  const mark = (t: Task): Task => ({ ...t, about: about(t, u.expressions) });
+  const find = about(u.expressions);
+  const mark = (t: Task): Task => ({ ...t, about: find(t) });
   return {
     ...u,
-    lessons: u.lessons.map((l) => ({ ...l, tasks: l.tasks.map(mark) })),
+    lessons: u.lessons.map((l) => ({
+      ...l,
+      tasks: l.tasks.map(mark),
+      ...(l.variants && { variants: l.variants.map((row) => row.map(mark)) }),
+    })),
     reserve: u.reserve.map(mark),
     ...(u.extra && { extra: { ...u.extra, tasks: u.extra.tasks.map(mark) } }),
   };
 }
+
+/** Give every place of a lesson more exercises to pick from: an easier, a similar and a harder one. */
+export const vary = (
+  u: Unit,
+  stock: Record<string, Draft[][]>,
+  /** Words that have another meaning in one of the lessons. */
+  glossaries: Record<string, Lesson['glossary']> = {}
+): Unit =>
+  unit({
+    ...u,
+    lessons: u.lessons.map((l) => {
+      const id = (i: number, n: number) => l.tasks[i]?.id + 'abcdef'[n];
+      const variants = stock[l.id]?.map((row, i) =>
+        row.map((d, n) => ({ ...d, id: id(i, n) }) as Task)
+      );
+      const glossary = glossaries[l.id] && { ...l.glossary, ...glossaries[l.id] };
+      return { ...l, ...(glossary && { glossary }), ...(variants && { variants }) };
+    }),
+  });

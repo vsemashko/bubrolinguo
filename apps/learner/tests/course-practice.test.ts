@@ -1,10 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { practiceSets, type Practice } from '../src/course/practice.ts';
-import { path } from '../src/course/course.ts';
+import { path, tasksOf } from '../src/course/course.ts';
 import { topic01 } from '../src/course/topic-01/index.ts';
-import { advance, initial, start, type Profile } from '../src/concert/engine.ts';
+import { advance, arguable, initial, modeOf, start, type Profile } from '../src/concert/engine.ts';
 import { isHeard, PAUSE } from '../src/concert/pause.ts';
+import type { Lesson } from '../src/concert/schema.ts';
 
 const topics = [topic01];
 const all = path(topics);
@@ -21,6 +22,8 @@ const sets = (p: Profile) =>
     Practice
   >;
 const ids = (s: Practice) => s.lesson.tasks.map((t) => t.id);
+/** The exercise in a lesson that this one was made of. */
+const origin = (id: string) => id.replace(/^ear\./, '');
 
 test('mistakes come newest first, from stories and broadcasts too, ten at a time', () => {
   const mistakes = ['t01u1l4.02', 't01u1l1.03', 'gone', 't01u1l2.01'];
@@ -59,6 +62,42 @@ test('a mistake leaves the list when it is solved at the first try', () => {
   assert.deepEqual(again.profile.mistakes, ['t01u1l1.03', 't01u1l1.02']);
 });
 
+test('an answer that was not checked waits in practice with its words, unlike a call', () => {
+  const p = after(6);
+  assert.equal(sets(p).drafts, undefined, 'usually there are none');
+  const own = all[5].tasks.find((t) => t.kind === 'write')!;
+  const call = topic01.units[0].call!;
+  const session = (lesson: Lesson, id: string, text: string) => {
+    const s = start(lesson, p);
+    return { ...s, queue: [id], input: { ...s.input, text } };
+  };
+  let later = advance(p, session(all[5], own.id, 'Nie dam rady.'), { verdict: 'compare' }, all);
+  later = advance(
+    later.profile,
+    session(call, call.tasks[0].id, 'Czwartek!'),
+    { verdict: 'compare' },
+    all
+  );
+  const { drafts } = sets(later.profile);
+  assert.deepEqual(ids(drafts), [own.id]);
+  assert.equal(drafts.count, 1);
+  const again = start(drafts.lesson, later.profile);
+  assert.equal(again.input.text, 'Nie dam rady.');
+  const { profile } = advance(later.profile, again, { verdict: 'correct' }, all);
+  assert.equal(sets(profile).drafts, undefined);
+});
+
+test('a sentence of tiles waits for its check as a text', () => {
+  const p = after(6);
+  const t = all[0].tasks.find((x) => x.kind === 'order')!;
+  const s = { ...start(all[0], p), queue: [t.id] };
+  const picks = [2, 0, 1];
+  const later = advance(p, { ...s, input: { ...s.input, picks } }, { verdict: 'compare' }, all);
+  const { input } = start(sets(later.profile).drafts.lesson, later.profile);
+  assert.equal(input.text, picks.map((i) => t.words[i]).join(' '));
+  assert.equal(modeOf(t, input), 'keys');
+});
+
 test('without mistakes there is nothing to correct', () => {
   assert.equal(sets(after(3)).mistakes.count, 0);
   assert.equal(sets(after(3)).mistakes.lesson.tasks.length, 0);
@@ -70,11 +109,11 @@ test('listening and speaking use finished lessons only and take what was met lon
     const { listen, speak } = sets(p);
     const open = topic01.units.filter((u) => u.lessons.every((l) => p.completed.includes(l.id)));
     const known = [
-      ...all.slice(0, n).flatMap((l) => l.tasks),
+      ...all.slice(0, n).flatMap(tasksOf),
       ...open.flatMap((u) => [...u.reserve, ...(u.extra?.tasks ?? [])]),
     ].map((t) => t.id);
     for (const set of [listen, speak]) {
-      assert(ids(set).every((id) => known.includes(id)));
+      assert(ids(set).every((id) => known.includes(origin(id))));
       assert.equal(new Set(ids(set)).size, ids(set).length);
       assert(ids(set).length >= 4 && ids(set).length <= 10, set.lesson.id + ' after ' + n);
     }
@@ -90,14 +129,48 @@ test('listening and speaking use finished lessons only and take what was met lon
   assert(!ids(second.speak).some((id) => ids(first.speak).includes(id)));
 });
 
+test('a set comes from many places, not from the variants of one', () => {
+  const { listen, speak } = sets(after(12));
+  for (const set of [listen, speak]) {
+    const places = ids(set).map((id) => origin(id).replace(/[a-z]$/, ''));
+    assert.equal(new Set(places).size, 10, set.lesson.id);
+    assert(new Set(places.map((id) => id.split('.')[0])).size >= 4, places.join(' '));
+  }
+});
+
+test('practice follows the level of the learner too', () => {
+  const levels = (level: number) => {
+    const { listen, speak } = sets(after(30, { level }));
+    return [...listen.lesson.tasks, ...speak.lesson.tasks].map((t) => t.level ?? 2);
+  };
+  assert(!levels(1.2).includes(3));
+  assert(!levels(2.8).includes(1));
+  assert.equal(new Set(levels(2)).size, 3);
+});
+
 test('a dictation hides the text and does not count as knowing the expression', () => {
   const tasks = sets(after(6)).listen.lesson.tasks.filter((t) => t.kind === 'order');
   assert(tasks.length >= 3);
   for (const t of tasks) {
-    assert(t.kind === 'order' && t.answers[0] === t.listen);
+    assert(t.kind === 'order');
+    assert.deepEqual(t.answers, [t.listen], 'what was not said is not right');
     assert.equal(t.context, undefined);
     assert.equal(t.about, undefined);
+    // Another order has the same words, but nobody has said it.
+    const picks = [...t.words.keys()].filter((i) => t.answers[0].includes(t.words[i]));
+    assert(!arguable(t, { picks, text: '', helped: false }));
   }
+});
+
+test('a dictation is a mistake of its own, and does not solve the translation', () => {
+  const dictated = (p: Profile) => sets(p).listen.lesson.tasks.find((t) => t.kind === 'order')!;
+  const p = after(6);
+  const heard = dictated(p);
+  const translation = all.concat(topic01.units[0].reserve as never[]);
+  assert(!translation.some((x) => x.id === heard.id));
+  const session = start(sets(p).listen.lesson, p);
+  const wrong = advance(p, { ...session, queue: [heard.id] }, { verdict: 'retry' }, all).profile;
+  assert.deepEqual(sets(wrong).mistakes.lesson.tasks[0], heard, 'it comes back as it was');
 });
 
 test('a pause leaves its exercises out of mistakes, but a list of nothing else stays', () => {

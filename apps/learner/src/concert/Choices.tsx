@@ -1,17 +1,35 @@
 import React, { useEffect, useRef, useState, type ReactNode } from 'react';
-import { Image, PanResponder, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import {
+  Image,
+  PanResponder,
+  Platform,
+  Pressable,
+  StyleSheet,
+  View,
+  type TextStyle,
+} from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { Key, toneInk, toneLine, type Tone } from '../ui/Key';
+import { motion } from '../ui/motion';
+import { c } from '../ui/paint';
+import { Picture as LivingPicture } from '../ui/Picture';
+import { Text } from '../ui/Text';
+import { useRoom, useWide } from '../ui/Theme';
+import { reveal } from '../ui/reveal';
+import { useFlight } from '../ui/useFlight';
 import { tileWord } from './words';
-import { matchWord } from './grade';
+import { begins, matchWord } from './grade';
 import { focus, hasKeys, release, useKeys } from './keys';
 import { pictures } from './pictures';
 import { dropIndex, moveTo, type Box } from './reorder';
-import { bi, local, type Lang, type Option, type Picture, type Task } from './schema';
+import { bi, local, type Lang, type Picture, type Task, type Tile as TileOption } from './schema';
 
 type Props = {
   task: Task;
   /** Tiles to build the answer from, when the learner is not typing it. */
   words?: string[];
+  /** Smaller tiles, because there are many, and how many rows wait for the answer. */
+  bank?: { small: boolean; rows: number };
   lang: Lang;
   picks: number[];
   /** Wrong options that were already tried. */
@@ -21,7 +39,10 @@ type Props = {
   play: (text: string) => void;
   showText: boolean;
   say: (word: string) => void;
-  pairSound: (correct: boolean) => void;
+  /** Which tiles of a wrong answer are right. */
+  marked?: boolean[];
+  /** `n`: the number of pairs found so far. */
+  pairSound: (match: boolean, n?: number) => void;
 };
 
 const descriptions = {
@@ -37,34 +58,115 @@ const descriptions = {
   table: bi('Стол', 'Table'),
 } satisfies Record<Picture, ReturnType<typeof bi>>;
 
-type TileProps = Pick<Props, 'lang' | 'disabled' | 'play' | 'showText'> & {
-  option: Option;
+const digit = (n: number) => (n === 10 ? '0' : String(n));
+
+/** The number on the keyboard that presses this key. Phones have none. */
+function Shortcut({ n, tone }: { n: number; tone: Tone }) {
+  if (!hasKeys) return null;
+  return (
+    <View style={[s.badge, { borderColor: toneLine(tone) }]}>
+      <Text style={[s.num, tone !== 'plain' && { color: toneInk(tone) }]}>{digit(n)}</Text>
+    </View>
+  );
+}
+
+type Card = Pick<Props, 'lang' | 'disabled'> & {
   index: number;
+  tone: Tone;
   selected: boolean;
+  /** The answer is in, and this option is neither right nor chosen. */
+  faded?: boolean;
   onSelect: () => void;
-  mode: 'single' | 'multi' | 'pair';
-  wrong?: boolean;
-  /** The right option, shown after a wrong choice. */
-  right?: boolean;
-  done?: boolean;
-  shortcut?: string;
 };
+type TileProps = Card &
+  Pick<Props, 'play' | 'showText'> & {
+    option: TileOption;
+    n: number;
+    mode: 'single' | 'multi' | 'pair';
+  };
+
+/**
+ * A picture to choose. It comes to life under the pointer. Once the answer is in, the right one
+ * plays its story, and all of them tell their words.
+ */
+function PictureCard({
+  word,
+  index,
+  tone,
+  selected,
+  faded,
+  disabled,
+  onSelect,
+  lang,
+}: Card & { word: string }) {
+  const wide = useWide();
+  const [near, setNear] = useState(false);
+  const told = disabled;
+  const label = (lang === 'ru' ? 'Картинка ' : 'Picture ') + (index + 1);
+  return (
+    <View
+      style={[
+        s.pictureCard,
+        wide && s.wideCard,
+        faded && s.faded,
+        tone === 'right' && motion.hop,
+        tone === 'wrong' && motion.shake,
+      ]}
+    >
+      <Key
+        tone={tone}
+        round={20}
+        accessibilityRole="radio"
+        aria-checked={selected}
+        accessibilityLabel={told ? label + ': ' + word : label}
+        disabled={disabled}
+        onHoverIn={() => setNear(true)}
+        onHoverOut={() => setNear(false)}
+        onPress={() => {
+          release();
+          onSelect();
+        }}
+        style={s.pictureBody}
+      >
+        <LivingPicture name={word} live={told ? tone === 'right' : near} style={s.living} />
+        {told || hasKeys ? (
+          <View style={hasKeys ? s.strip : s.caption}>
+            {told ? (
+              <Text
+                style={[
+                  s.captionText,
+                  motion.appear as TextStyle,
+                  tone !== 'plain' && { color: toneInk(tone) },
+                ]}
+              >
+                {word}
+              </Text>
+            ) : (
+              <Shortcut n={index + 1} tone={tone} />
+            )}
+          </View>
+        ) : null}
+      </Key>
+    </View>
+  );
+}
 
 function Tile({
   option,
   index,
+  n,
   mode,
-  shortcut,
+  tone,
   selected,
-  wrong,
-  right,
-  done,
+  faded,
   disabled,
   onSelect,
   lang,
   play,
   showText,
 }: TileProps) {
+  const wide = useWide();
+  const low = useRoom() !== 'full';
   const image = typeof option === 'object' && 'image' in option ? option.image : null;
   const audio = typeof option === 'object' && 'audio' in option ? option.audio : null;
   const recording = (lang === 'ru' ? 'Запись ' : 'Clip ') + (index + 1);
@@ -77,41 +179,44 @@ function Tile({
           ? option.audio
           : recording;
   const pair = mode === 'pair';
-  const marker = mode === 'multi' ? 'checkbox' : 'checkmark-circle';
-  const emptyMarker = mode === 'multi' ? 'square-outline' : 'ellipse-outline';
+  const color = toneInk(tone);
+  const box = useRef<View>(null);
+  // Below a long verdict the list may have to scroll. The right answer stays in sight.
+  const found = tone === 'right' && !pair;
+  useEffect(() => {
+    if (found) reveal(box.current);
+  }, [found]);
   return (
     <View
+      ref={box}
       style={[
         s.tile,
         pair && s.half,
         image && s.pictureTile,
-        selected && (pair ? s.active : s.selected),
-        right && s.selected,
-        wrong && s.wrong,
-        done && s.done,
+        tone === 'right' && motion.hop,
+        tone === 'wrong' && motion.shake,
+        faded && s.faded,
       ]}
     >
-      <Pressable
+      <Key
+        tone={tone}
         accessibilityRole={pair ? 'button' : mode === 'multi' ? 'checkbox' : 'radio'}
-        accessibilityState={pair ? { disabled, selected } : { disabled, checked: selected }}
+        {...(pair ? ({ 'aria-pressed': selected } as object) : { 'aria-checked': selected })}
         accessibilityLabel={label}
         disabled={disabled}
         onPress={() => {
           release();
           onSelect();
         }}
-        style={({ pressed }) => [
+        style={[
           s.body,
           pair && s.pairBody,
+          pair && (wide ? s.widePair : !hasKeys && s.middle),
+          low && (pair ? s.lowPair : s.lowBody),
           image && s.imageBody,
-          pressed && s.pressed,
         ]}
       >
-        {hasKeys && shortcut ? (
-          <View style={s.badge}>
-            <Text style={s.num}>{shortcut}</Text>
-          </View>
-        ) : null}
+        <Shortcut n={n} tone={tone} />
         {image ? (
           <Image
             accessible={false}
@@ -119,37 +224,37 @@ function Tile({
             resizeMode="contain"
             source={pictures[image]}
           />
-        ) : !pair || !audio || showText ? (
-          <Text style={[s.label, { flex: 1 }, pair && s.small]}>{label}</Text>
+        ) : pair && audio && !showText ? (
+          <Ionicons accessible={false} name="volume-high" size={24} color={c.soundText} />
         ) : (
-          <Ionicons accessible={false} name="volume-high" size={21} color="#244437" />
+          <Text style={[s.label, { color }, pair && s.pairLabel, pair && !hasKeys && s.centered]}>
+            {label}
+          </Text>
         )}
-        {!pair && (
+        {mode === 'multi' ? (
           <Ionicons
             accessible={false}
-            name={wrong ? 'close-circle' : selected || right ? marker : emptyMarker}
-            size={23}
-            color={wrong ? '#a24f21' : selected || right ? '#256a4c' : '#829b90'}
+            name={selected ? 'checkbox' : 'square-outline'}
+            size={24}
+            color={color}
           />
-        )}
-      </Pressable>
-      {audio && (
+        ) : null}
+      </Key>
+      {audio ? (
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={(lang === 'ru' ? 'Повторить запись ' : 'Replay clip ') + (index + 1)}
           onPress={() => play(audio)}
-          style={({ pressed }) => [s.replay, pressed && s.pressed]}
+          style={s.replay}
         >
-          <Ionicons accessible={false} name="refresh" size={21} color="#286c51" />
+          <Ionicons accessible={false} name="volume-high" size={22} color={c.soundText} />
         </Pressable>
-      )}
+      ) : null}
     </View>
   );
 }
 
-const digit = (n: number) => (n === 10 ? '0' : String(n));
-
-/** Each pair answers at once: a match locks, a miss flashes and lets go. */
+/** Each pair answers at once: a match locks, a miss shakes and lets go. */
 function PairGrid({
   task,
   picks,
@@ -162,7 +267,7 @@ function PairGrid({
   pairSound,
 }: Props & { task: Extract<Task, { kind: 'pairs' }> }) {
   const [chosen, setChosen] = useState<{ side: 0 | 1; row: number } | null>(null);
-  const [miss, setMiss] = useState<[number, number] | null>(null);
+  const [flash, setFlash] = useState<{ tone: 'right' | 'wrong'; rows: [number, number] }>();
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
   const [rights] = useState(() => {
@@ -182,21 +287,21 @@ function PairGrid({
     if (word) say(word);
     if (typeof option === 'object' && 'audio' in option) play(option.audio);
     clearTimeout(timer.current);
-    setMiss(null);
+    setFlash(undefined);
     if (!chosen || chosen.side === side) {
       setChosen(chosen?.row === row && chosen.side === side ? null : { side, row });
       return;
     }
     setChosen(null);
     const [left, right] = side === 0 ? [row, chosen.row] : [chosen.row, row];
-    pairSound(rights[right] === left);
-    if (rights[right] === left) {
-      onPicks(task.pairs.map((_, i) => (i === left ? left : (picks[i] ?? -1))));
-      return;
-    }
-    setMiss([left, right]);
-    timer.current = setTimeout(() => setMiss(null), 700);
+    const match = rights[right] === left;
+    pairSound(match, match ? picks.filter((i) => i >= 0).length + 1 : undefined);
+    if (match) onPicks(task.pairs.map((_, i) => (i === left ? left : (picks[i] ?? -1))));
+    setFlash({ tone: match ? 'right' : 'wrong', rows: [left, right] });
+    timer.current = setTimeout(() => setFlash(undefined), match ? 420 : 700);
   }
+  const wide = useWide();
+  const low = useRoom() !== 'full';
   const count = task.pairs.length;
   useKeys((key) => {
     if (disabled || focus() === 'text' || !/^\d$/.test(key)) return;
@@ -207,30 +312,35 @@ function PairGrid({
     choose(side, row);
     return true;
   });
+  function toneOf(side: 0 | 1, row: number): Tone {
+    if (flash?.rows[side] === row) return flash.tone;
+    if (matched(side, row)) return 'off';
+    return chosen?.side === side && chosen.row === row ? 'chosen' : 'plain';
+  }
   const tile = (side: 0 | 1, row: number) => (
     <Tile
       {...{ lang, play, showText }}
       mode="pair"
       option={side === 0 ? task.pairs[row][0] : task.pairs[rights[row]][1]}
       index={row}
-      shortcut={digit(side === 0 ? row + 1 : count + row + 1)}
+      n={side === 0 ? row + 1 : count + row + 1}
+      tone={toneOf(side, row)}
       disabled={disabled || matched(side, row)}
-      done={matched(side, row)}
+      faded={matched(side, row) && flash?.rows[side] !== row}
       selected={chosen?.side === side && chosen.row === row}
-      wrong={miss?.[side] === row}
       onSelect={() => choose(side, row)}
     />
   );
   return (
-    <View style={s.grid}>
+    <View style={[s.grid, low && s.lowGrid]}>
       {rights.map((_, row) => (
-        <View key={row} style={s.row}>
+        <View key={row} style={[s.row, wide && s.wideRow]}>
           {tile(0, row)}
           {tile(1, row)}
         </View>
       ))}
-      <Text style={s.live} accessibilityLiveRegion="polite">
-        {miss ? local(bi('Не та пара', 'Not a match'), lang) : ' '}
+      <Text style={s.heard} accessibilityLiveRegion="polite">
+        {flash?.tone === 'wrong' ? local(bi('Не та пара', 'Not a match'), lang) : ''}
       </Text>
     </View>
   );
@@ -240,10 +350,13 @@ type Drag = { start: () => void; move: (dx: number, dy: number) => void; end: ()
 
 /** A tile that can be dragged. A short press still goes to the button inside. */
 function Movable({
+  row,
   drag,
   hold,
   children,
 }: {
+  /** The height of a row in the answer. */
+  row: number;
   /** Nothing while the answer cannot be changed. */
   drag?: Drag;
   hold: (view: View | null) => void;
@@ -265,7 +378,11 @@ function Movable({
     })
   );
   return (
-    <View ref={hold} style={[s.movable, drag && s.grab]} {...pan.panHandlers}>
+    <View
+      ref={hold}
+      style={[s.movable, s.laid, { minHeight: row }, drag && s.grab]}
+      {...pan.panHandlers}
+    >
       {children}
     </View>
   );
@@ -277,12 +394,22 @@ function Movable({
  */
 function WordBank({
   words,
+  bank = { small: false, rows: 2 },
   picks,
   onPicks,
   disabled,
   lang,
   say,
-}: Pick<Props, 'say' | 'picks' | 'onPicks' | 'disabled' | 'lang'> & { words: string[] }) {
+  right,
+  marked,
+}: Pick<Props, 'say' | 'picks' | 'onPicks' | 'disabled' | 'lang' | 'marked' | 'bank'> & {
+  words: string[];
+  /** Once the answer is in. */
+  right?: boolean;
+}) {
+  const wide = useWide();
+  const low = useRoom() !== 'full';
+  const { small } = bank;
   const [typed, setTyped] = useState('');
   /** The tile in the hand. Its own place in the answer stays behind as a shadow. */
   const [held, setHeld] = useState<{ word: number; box: Box; dx: number; dy: number }>();
@@ -291,11 +418,15 @@ function WordBank({
   const frame = useRef<View>(null);
   /** The browser sends a click after a drag. It must not remove the tile. */
   const dropped = useRef(0);
+  const place = useFlight((i) =>
+    i < words.length ? (picks.includes(i) ? 'answer' : 'bank') + i : ''
+  );
   const order = picks.join(' ');
   const holding = !!held;
+  /** Where the tiles come to rest, even while they are still flying there. */
   function measure() {
     for (const [word, view] of views.current)
-      view.measureInWindow((x, y, width, height) =>
+      view.measure((_x, _y, width, height, x, y) =>
         boxes.current.set(word, { x, y, width, height })
       );
   }
@@ -351,18 +482,19 @@ function WordBank({
       return true;
     }
   });
-  const word = (i: number, remove: boolean) => {
-    const used = !remove && picks.includes(i);
+  function word(i: number, remove: boolean) {
     const action = remove ? bi('Убрать', 'Remove') : bi('Добавить', 'Add');
-    const hinted =
-      !remove && !used && !!typed && words[i].toLowerCase().startsWith(typed.toLowerCase());
+    const hinted = !remove && !!typed && begins(words[i], typed);
+    const fits = right === undefined || marked?.[picks.indexOf(i)];
+    const verdict = right ? 'right' : fits ? 'plain' : 'wrong';
+    const tone: Tone = remove ? verdict : hinted ? 'chosen' : 'plain';
     return (
-      <Pressable
-        key={i}
-        accessibilityRole="button"
+      <Key
+        tone={tone}
+        lip={3}
+        round={13}
         accessibilityLabel={`${local(action, lang)} ${words[i]}`}
-        disabled={disabled || used}
-        accessibilityState={{ disabled: disabled || used }}
+        disabled={disabled}
         onPress={() => {
           if (Date.now() - dropped.current < 250) return;
           release();
@@ -370,25 +502,23 @@ function WordBank({
           say(words[i]);
           onPicks(remove ? picks.filter((x) => x !== i) : [...picks, i]);
         }}
-        style={({ pressed }) => [
-          s.word,
-          hinted && s.selected,
-          (used || (remove && held?.word === i)) && s.used,
-          pressed && s.pressed,
-        ]}
+        style={[s.word, small && s.smallWord, remove && held?.word === i && s.shadow]}
       >
-        <Text style={s.label}>{words[i]}</Text>
-      </Pressable>
+        <Text style={[s.label, small && s.smallLabel, { color: toneInk(tone) }]}>{words[i]}</Text>
+      </Key>
     );
-  };
+  }
+  const row = small ? 47 : low ? 55 : ROW;
   return (
-    <View style={{ gap: 18 }}>
-      <View ref={frame} style={[s.bank, s.sentence, holding && s.above]}>
+    <View ref={place('frame')} style={[s.bankFrame, (low || small) && s.lowFrame]}>
+      <View ref={frame} style={[s.sentence, ruled(row, bank.rows), holding && s.above]}>
         {picks.map((i) => (
           <Movable
             key={i}
+            row={row}
             drag={disabled ? undefined : drag(i)}
             hold={(view) => {
+              place('answer' + i)(view);
               if (view) views.current.set(i, view);
               else views.current.delete(i);
             }}
@@ -396,30 +526,46 @@ function WordBank({
             {word(i, true)}
           </Movable>
         ))}
-        {typed ? <Text style={s.typed}>{typed}</Text> : null}
+        {typed ? <Text style={[s.typed, { lineHeight: row }]}>{typed}</Text> : null}
         {held ? (
           <View
             aria-hidden
             pointerEvents="none"
             style={[
               s.word,
+              small && s.smallWord,
               s.held,
               { left: held.box.x + held.dx, top: held.box.y + held.dy, minWidth: held.box.width },
             ]}
           >
-            <Text style={s.label}>{words[held.word]}</Text>
+            <Text style={[s.label, small && s.smallLabel]}>{words[held.word]}</Text>
           </View>
         ) : null}
       </View>
-      <View style={[s.bank, { justifyContent: 'center' }]}>
-        {words.map((_, i) => word(i, false))}
-      </View>
+      {right !== undefined && !wide ? null : (
+        <View style={[s.bank, small && s.smallBank]}>
+          {words.map((text, i) => (
+            // The place of a used tile stays, so the others keep theirs.
+            <View key={i} ref={place('bank' + i)} style={s.movable}>
+              {picks.includes(i) ? (
+                <View aria-hidden style={[s.word, small && s.smallWord, s.slot]}>
+                  <Text style={[s.label, small && s.smallLabel, s.unseen]}>{text}</Text>
+                </View>
+              ) : (
+                word(i, false)
+              )}
+            </View>
+          ))}
+        </View>
+      )}
     </View>
   );
 }
 
-export function Choices(props: Props) {
-  const { task, picks, gone, onPicks, disabled, lang, play, showText, words, say } = props;
+export function Choices(props: Props & { right?: boolean }) {
+  const { task, picks, gone, onPicks, disabled, lang, play, showText, say, right, marked } = props;
+  const { words, bank } = props;
+  const low = useRoom() !== 'full';
   const options = 'options' in task ? task.options : [];
   const correct = 'options' in task ? task.correct : [];
   const multi = task.kind === 'multi';
@@ -439,22 +585,55 @@ export function Choices(props: Props) {
     return true;
   });
   if (task.kind === 'pairs') return <PairGrid key={task.id} {...props} task={task} />;
-  if (words) return <WordBank key={task.id} {...{ words, picks, onPicks, disabled, lang, say }} />;
+  if (words)
+    return (
+      <WordBank
+        key={task.id}
+        {...{ words, bank, picks, onPicks, disabled, lang, say, right, marked }}
+      />
+    );
+  function toneOf(i: number): Tone {
+    const selected = picks.includes(i);
+    if (disabled && correct.includes(i)) return 'right';
+    if (gone?.includes(i) || (disabled && selected)) return 'wrong';
+    return selected ? 'chosen' : 'plain';
+  }
   const images = options.every((o) => typeof o === 'object' && 'image' in o);
+  const living = options.flatMap((o) => (typeof o === 'object' && 'shows' in o ? o.shows : []));
+  if (living.length)
+    return (
+      <View style={s.gallery}>
+        {living.map((word, i) => {
+          const tone = toneOf(i);
+          return (
+            <PictureCard
+              key={word}
+              {...{ word, tone, lang }}
+              index={i}
+              selected={picks.includes(i)}
+              faded={disabled && tone === 'plain'}
+              disabled={disabled || !!gone?.includes(i)}
+              onSelect={() => choose(i)}
+            />
+          );
+        })}
+      </View>
+    );
   return (
-    <View style={images ? s.bank : s.grid}>
+    <View style={images ? s.bank : [s.grid, low && s.lowGrid]}>
       {options.map((option, i) => {
-        const selected = picks.includes(i);
+        if (typeof option === 'object' && 'shows' in option) return null;
+        const tone = toneOf(i);
         return (
           <Tile
             key={i}
             index={i}
+            n={i + 1}
             option={option}
-            shortcut={digit(i + 1)}
             mode={multi ? 'multi' : 'single'}
-            selected={selected}
-            wrong={gone?.includes(i) || (disabled && selected && !correct.includes(i))}
-            right={disabled && !selected && correct.includes(i)}
+            tone={tone}
+            selected={picks.includes(i)}
+            faded={disabled && tone === 'plain'}
             {...{ lang, play, showText }}
             disabled={disabled || !!gone?.includes(i)}
             onSelect={() => choose(i)}
@@ -465,80 +644,114 @@ export function Choices(props: Props) {
   );
 }
 
+/** One row of tiles with the line under it. */
+const ROW = 60;
+const ruled = (row: number, rows: number) => ({
+  minHeight: row * rows,
+  ...(Platform.select({
+    web: {
+      backgroundImage: `repeating-linear-gradient(transparent 0 ${row - 2}px, ${c.outline} ${row - 2}px ${row}px)`,
+    },
+    default: { borderBottomWidth: 2, borderColor: c.outline },
+  }) as object),
+});
+
 const s = StyleSheet.create({
-  grid: { gap: 10 },
-  row: { flexDirection: 'row', gap: 8 },
-  tile: {
-    flexDirection: 'row',
-    backgroundColor: '#fffefa',
-    borderWidth: 2,
-    borderRadius: 16,
-    borderColor: '#dae4dc',
-  },
+  grid: { gap: 11 },
+  lowGrid: { gap: 8 },
+  lowBody: { minHeight: 50, paddingVertical: 7 },
+  lowPair: { minHeight: 46, paddingVertical: 6 },
+  row: { flexDirection: 'row', gap: 10 },
+  wideRow: { gap: 20 },
+  tile: { flexDirection: 'row', alignItems: 'center' },
   body: {
     flex: 1,
     minWidth: 0,
-    minHeight: 52,
+    minHeight: 58,
     flexDirection: 'row',
-    gap: 10,
+    gap: 14,
     alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingVertical: 12,
+    paddingVertical: 11,
     paddingHorizontal: 15,
-    borderRadius: 14,
   },
-  half: { flex: 1, minWidth: 0 },
-  pairBody: { paddingHorizontal: 8, gap: 6, justifyContent: 'flex-start' },
+  // Two cards of a pair are equally high, even if one of them needs two lines.
+  half: { flex: 1, minWidth: 0, alignItems: 'stretch' },
+  pairBody: { minHeight: 56, paddingHorizontal: 12, paddingVertical: 8 },
+  middle: { justifyContent: 'center' },
+  widePair: { minHeight: 52, paddingHorizontal: 14 },
   pictureTile: { flexGrow: 1, flexBasis: 84 },
   imageBody: { flexDirection: 'column', paddingHorizontal: 6, gap: 6 },
   picture: { width: '100%', height: 94 },
-  replay: {
-    width: 44,
-    minHeight: 44,
+  gallery: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
+  pictureCard: { flexGrow: 1, flexBasis: '46%' },
+  wideCard: { flexBasis: '23%' },
+  pictureBody: { padding: 4 },
+  living: { borderRadius: 14 },
+  strip: { minHeight: 40, paddingTop: 4, alignItems: 'center', justifyContent: 'center' },
+  caption: {
+    position: 'absolute',
+    left: 8,
+    right: 8,
+    bottom: 10,
     alignItems: 'center',
-    justifyContent: 'center',
-    borderLeftWidth: 1,
-    borderLeftColor: '#dae4dc',
   },
-  label: { fontSize: 17, fontWeight: '600', lineHeight: 23, color: '#244437', flexShrink: 1 },
-  small: { fontSize: 15, lineHeight: 20 },
-  live: { color: '#a24f21', fontSize: 14, lineHeight: 20, textAlign: 'center' },
+  captionText: {
+    maxWidth: '100%',
+    paddingHorizontal: 10,
+    paddingVertical: 3,
+    borderRadius: 10,
+    overflow: 'hidden',
+    backgroundColor: c.card,
+    fontSize: 15,
+    lineHeight: 20,
+    fontWeight: '800',
+    textAlign: 'center',
+  },
+  faded: { opacity: 0.6 },
+  replay: { width: 48, minHeight: 48, alignItems: 'center', justifyContent: 'center' },
+  label: { fontSize: 18, lineHeight: 24, fontWeight: '600', flexShrink: 1 },
+  pairLabel: { fontSize: 16, lineHeight: 21 },
+  centered: { textAlign: 'center' },
+  heard: { position: 'absolute', opacity: 0 },
   badge: {
-    minWidth: 26,
-    minHeight: 26,
-    borderRadius: 8,
-    borderWidth: 1.5,
-    borderColor: '#dae4dc',
+    minWidth: 28,
+    height: 28,
+    borderRadius: 9,
+    borderWidth: 2,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  num: { fontWeight: '700', fontSize: 13, color: '#6b8377' },
+  num: { fontWeight: '800', fontSize: 14, lineHeight: 18, color: c.muted },
+  bankFrame: { gap: 18 },
+  lowFrame: { gap: 12 },
+  smallBank: { rowGap: 6, columnGap: 7 },
   bank: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: 8,
-    alignItems: 'center',
+    justifyContent: 'center',
+    columnGap: 8,
+    rowGap: 8,
   },
   word: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-    minHeight: 46,
     maxWidth: '100%',
     paddingHorizontal: 13,
     paddingVertical: 9,
-    borderRadius: 14,
-    backgroundColor: '#fffefa',
-    borderColor: '#dae4dc',
     borderWidth: 2,
+    borderRadius: 13,
   },
+  smallWord: { paddingHorizontal: 10, paddingVertical: 7 },
+  smallLabel: { fontSize: 16, lineHeight: 22 },
+  slot: { marginBottom: 3, borderColor: c.soft, backgroundColor: c.soft },
+  unseen: { opacity: 0 },
   sentence: {
-    minHeight: 64,
-    paddingVertical: 8,
-    borderBottomWidth: 2,
-    borderColor: '#dce7dc',
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignContent: 'flex-start',
+    alignItems: 'flex-start',
+    columnGap: 7,
   },
   movable: { maxWidth: '100%' },
+  laid: { justifyContent: 'center' },
   // The browser would scroll the page or select the text instead of dragging.
   grab: {
     ...(Platform.select({
@@ -546,22 +759,14 @@ const s = StyleSheet.create({
     }) as object),
   },
   above: { zIndex: 1 },
+  shadow: { opacity: 0.35 },
   held: {
     position: 'absolute',
     maxWidth: undefined,
-    borderColor: '#318361',
-    transform: [{ rotate: '-2deg' }, { scale: 1.04 }],
-    shadowColor: '#244437',
-    shadowOpacity: 0.2,
-    shadowRadius: 10,
-    shadowOffset: { width: 0, height: 5 },
-    elevation: 6,
+    borderColor: c.sound,
+    backgroundColor: c.card,
+    transform: [{ rotate: '-2deg' }, { scale: 1.05 }],
+    boxShadow: '0 10px 24px rgba(16,32,24,0.28)',
   },
-  typed: { fontSize: 17, lineHeight: 23, color: '#6b8377', paddingHorizontal: 4 },
-  done: { opacity: 0.4, borderColor: '#318361', backgroundColor: '#e3f5eb' },
-  wrong: { backgroundColor: '#fff1dc', borderColor: '#d68b45' },
-  selected: { backgroundColor: '#e3f5eb', borderColor: '#318361' },
-  active: { borderColor: '#184e37', backgroundColor: '#c6ecd8' },
-  used: { opacity: 0.36 },
-  pressed: { opacity: 0.75, transform: [{ translateY: 1 }] },
+  typed: { fontSize: 18, fontWeight: '700', color: c.muted },
 });
