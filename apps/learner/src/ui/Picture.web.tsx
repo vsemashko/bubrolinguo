@@ -43,7 +43,9 @@ export function Picture({ name, live, style }: PictureProps) {
         width="100%"
         height="100%"
         focusable="false"
-        style={{ display: 'block' }}
+        // A living picture changes under the pointer, and a press that began on a leaf that is gone
+        // would be lost. So the press belongs to what the picture lies on.
+        style={{ display: 'block', pointerEvents: 'none' }}
         dangerouslySetInnerHTML={{ __html: still }}
       />
     </View>
