@@ -1,5 +1,6 @@
 // The bakery of Szarlotka's grandmother. By day the sun comes in under the striped awning and the oven
-// glows. In the evening the oven and the lamp light the room.
+// glows. In the evening the oven and the lamp light the room. The wide stage shows the whole shop: her
+// grandmother looks down from the wall, and the pie cools on a stool in front of the oven.
 
 const tau = 2 * Math.PI;
 const n = (v) => Math.round(v * 100) / 100;
@@ -131,11 +132,9 @@ function brushes(scope, night) {
   return k;
 }
 
-/** Wallpaper above, glazed tiles below, terracotta in front. */
-function room(k) {
-  const { path, box, line, down } = k;
-  // The big surfaces have evening colours of their own: raspberry and plum, never grey.
-  const [paper, print, tiles, joint, glaze, trim, base, floor, grout, seam] = k.night
+// The big surfaces have evening colours of their own: raspberry and plum, never grey.
+const walls = ({ night }) =>
+  night
     ? [
         ['#6a2a58', '#9a4562'],
         '#b2566a',
@@ -160,6 +159,13 @@ function room(k) {
         '#f4c8aa',
         '#7d3f35',
       ];
+const apples =
+  'M22 22C16 16 8 20 9 29C10 38 17 41 22 38C27 41 34 38 35 29C36 20 28 16 22 22ZM22 20Q22 13 29 11Q29 18 22 20ZM64 66C58 60 50 64 51 73C52 82 59 85 64 82C69 85 76 82 77 73C78 64 70 60 64 66ZM64 64Q64 57 71 55Q71 62 64 64Z';
+
+/** Wallpaper above, glazed tiles below, terracotta in front. */
+function room(k) {
+  const { path, box, line, down } = k;
+  const [paper, print, tiles, joint, glaze, trim, base, floor, grout, seam] = walls(k);
   const joints = (x, y) =>
     range(18)
       .map((i) => `M${x + 52 * i} 470V674`)
@@ -171,8 +177,6 @@ function room(k) {
   const planks = range(23).map(
     (i) => `M${floorX(78 * (i - 11), 700)} 700L${floorX(78 * (i - 11), 900)} 900`
   );
-  const apples =
-    'M22 22C16 16 8 20 9 29C10 38 17 41 22 38C27 41 34 38 35 29C36 20 28 16 22 22ZM22 20Q22 13 29 11Q29 18 22 20ZM64 66C58 60 50 64 51 73C52 82 59 85 64 82C69 85 76 82 77 73C78 64 70 60 64 66ZM64 64Q64 57 71 55Q71 62 64 64Z';
   return k.under(
     false,
     () =>
@@ -190,10 +194,8 @@ function room(k) {
   );
 }
 
-/** The market square on the other side of the window, and the awning that keeps the sun off the cakes. */
-function square(k) {
-  const { path, box, down, night, oval, halo, line } = k;
-  const tones = night
+const houses = ({ night }) =>
+  night
     ? {
         mint: '#3f5794',
         peach: '#6a4a92',
@@ -216,6 +218,11 @@ function square(k) {
         ground: '#f6e2bf',
         leaf: '#86b872',
       };
+
+/** The market square on the other side of the window, and the awning that keeps the sun off the cakes. */
+function square(k) {
+  const { path, box, down, night, oval, halo, line } = k;
+  const tones = houses(k);
   const rows = (xs, ys) => xs.flatMap((x) => ys.map((y) => [x, y]));
   const panes = [
     ...rows([379, 399], [276, 304, 332]),
@@ -313,30 +320,31 @@ function outside(k, t) {
   );
 }
 
+// By day the sun lights the left side of the thick wall, in the evening the lamp lights the right.
+const frames = ({ night, across }) =>
+  night
+    ? [
+        across('#f2a88f', '#bd6880', '#85456f'),
+        '#5a2a5c',
+        '#8c4663',
+        '#5f2c57',
+        '#d07f7c',
+        across('#f4bda2', '#a9709a'),
+        '#7d4470',
+      ]
+    : [
+        across('#fbb7ae', '#f4a49e'),
+        '#d98482',
+        '#cf9280',
+        '#fff0c8',
+        '#b9786c',
+        '#fffaf0',
+        '#ecd0a6',
+      ];
+
 function windowed(k) {
-  const { path, box, solid, under, night, across } = k;
-  // By day the sun lights the left side of the thick wall, in the evening the lamp lights the right.
-  const tones = () =>
-    night
-      ? [
-          across('#f2a88f', '#bd6880', '#85456f'),
-          '#5a2a5c',
-          '#8c4663',
-          '#5f2c57',
-          '#d07f7c',
-          across('#f4bda2', '#a9709a'),
-          '#7d4470',
-        ]
-      : [
-          across('#fbb7ae', '#f4a49e'),
-          '#d98482',
-          '#cf9280',
-          '#fff0c8',
-          '#b9786c',
-          '#fffaf0',
-          '#ecd0a6',
-        ];
-  const [frame, edge, above, left, right, sash, sill] = under(false, tones);
+  const { path, box, solid, under, night } = k;
+  const [frame, edge, above, left, right, sash, sill] = under(false, () => frames(k));
   return under(
     false,
     () =>
@@ -405,57 +413,62 @@ function pie(k) {
   );
 }
 
-/** Bread, and what is dear to her. The lamp hangs on the right, so it is brighter there. */
-function shelves(k) {
-  const { box, line, path, solid, at, down, across, stamp, under, night } = k;
-  const tones = () =>
-    night
-      ? [
-          across('#a65a4c', '#ec9f6c'),
-          '#743743',
-          across('#c0745a', '#ffbd84'),
-          '#8f4a44',
-          across('#83405c', '#e08e6c'),
-          '#4a1c44',
-          across('#d79a94', '#ffe3bd'),
-        ]
-      : [
-          '#e8ad6a',
-          '#b9773a',
-          '#f7ca90',
-          '#c78746',
-          down('#e59893', '#f7c9c0'),
-          '#a5504c',
-          '#fffaf0',
-        ];
-  const [wood, edge, board, low, back, dark, lace] = under(false, tones);
-  const loaf = () =>
-    solid(
-      'M-44-2C-52-22-38-46 0-47C38-46 52-22 44-2Q42 0 38 0H-38Q-42 0-44-2Z',
-      '#dd9850',
-      '#a9632b',
-      5,
-      5
-    ) + line('M-24-34Q-14-22-16-10M-2-40Q8-28 5-12M20-37Q30-26 25-12', '#ffe3ad', 6);
-  const braid = () =>
-    stamp(
-      '<path d="M-21 6C-26-10-12-24 6-24C20-24 26-12 18-4C8 6-8 16-21 6Z"/>' +
-        line('M-12-4Q-6-15 6-17', '#ffe0a0', 4, 0.8),
-      [
-        [150, 256, 0, 0.95, '#c97a34'],
-        [220, 258, 24, 0.9, '#c97a34'],
-        [164, 254, 0, 1.08, '#e39a48'],
-        [184, 252, 0, 1.18, '#dd9240'],
-        [205, 254, 6, 1.08, '#e39a48'],
+// The lamp hangs on the right of the shelf, so it is brighter there.
+const woods = ({ night, across, down }) =>
+  night
+    ? [
+        across('#a65a4c', '#ec9f6c'),
+        '#743743',
+        across('#c0745a', '#ffbd84'),
+        '#8f4a44',
+        across('#83405c', '#e08e6c'),
+        '#4a1c44',
+        across('#d79a94', '#ffe3bd'),
       ]
-    );
-  const babka = () =>
-    solid('M-29 0C-34-20-28-46-12-52H12C28-46 34-20 29 0Z', '#c9793f', '#965026', 5, 0) +
-    line('M-15-6Q-18-26-10-40M0-6V-42M15-6Q18-26 10-40', '#965026', 3, 0.5) +
-    path(
-      'M-20-38C-20-54-8-56 0-56C8-56 20-54 20-38C20-30 13-30 12-37C10-30 3-26 0-35C-3-26-11-28-12-36C-14-29-20-30-20-38Z',
-      '#fff6ea'
-    );
+    : [
+        '#e8ad6a',
+        '#b9773a',
+        '#f7ca90',
+        '#c78746',
+        down('#e59893', '#f7c9c0'),
+        '#a5504c',
+        '#fffaf0',
+      ];
+
+const loaf = ({ solid, line }) =>
+  solid(
+    'M-44-2C-52-22-38-46 0-47C38-46 52-22 44-2Q42 0 38 0H-38Q-42 0-44-2Z',
+    '#dd9850',
+    '#a9632b',
+    5,
+    5
+  ) + line('M-24-34Q-14-22-16-10M-2-40Q8-28 5-12M20-37Q30-26 25-12', '#ffe3ad', 6);
+
+const braid = ({ stamp, line }) =>
+  stamp(
+    '<path d="M-21 6C-26-10-12-24 6-24C20-24 26-12 18-4C8 6-8 16-21 6Z"/>' +
+      line('M-12-4Q-6-15 6-17', '#ffe0a0', 4, 0.8),
+    [
+      [150, 256, 0, 0.95, '#c97a34'],
+      [220, 258, 24, 0.9, '#c97a34'],
+      [164, 254, 0, 1.08, '#e39a48'],
+      [184, 252, 0, 1.18, '#dd9240'],
+      [205, 254, 6, 1.08, '#e39a48'],
+    ]
+  );
+
+const babka = ({ solid, line, path }) =>
+  solid('M-29 0C-34-20-28-46-12-52H12C28-46 34-20 29 0Z', '#c9793f', '#965026', 5, 0) +
+  line('M-15-6Q-18-26-10-40M0-6V-42M15-6Q18-26 10-40', '#965026', 3, 0.5) +
+  path(
+    'M-20-38C-20-54-8-56 0-56C8-56 20-54 20-38C20-30 13-30 12-37C10-30 3-26 0-35C-3-26-11-28-12-36C-14-29-20-30-20-38Z',
+    '#fff6ea'
+  );
+
+/** Bread, and what is dear to her. */
+function shelves(k) {
+  const { box, line, path, solid, at, under, night } = k;
+  const [wood, edge, board, low, back, dark, lace] = under(false, () => woods(k));
   return under(
     false,
     () =>
@@ -468,9 +481,9 @@ function shelves(k) {
       box(54, 190, 232, 210, 4, back) +
       box(54, 190, 232, 15, 4, dark, 0.28) +
       box(54, 190, 9, 210, 4, dark, 0.2) +
-      under('#cf9680', () => at(96, 268, loaf())) +
-      under('#e8ae8a', braid) +
-      under('#ffd2a6', () => at(254, 268, babka(), 0, 0.9)) +
+      under('#cf9680', () => at(96, 268, loaf(k))) +
+      under('#e8ae8a', () => braid(k)) +
+      under('#ffd2a6', () => at(254, 268, babka(k), 0, 0.9)) +
       box(54, 268, 232, 12, 0, board) +
       box(54, 290, 232, 12, 0, dark, 0.2) +
       path(`M44 280${'a10.5 11 0 0 0 21 0'.repeat(12)}Z`, lace) +
@@ -563,29 +576,30 @@ function dome(k) {
   );
 }
 
-function chimney(k) {
-  const { path, line, across, solid, oval, at, stamp, under, night } = k;
-  const pan = (r) =>
-    line(`M0 0V${n(-2.55 * r)}`, '#8a4a34', 0.24 * r) +
-    line(`M0 0V${n(-1.2 * r)}`, '#c9683c', 0.34 * r) +
-    solid(`M0 ${-r}A${r} ${r} 0 1 1-.1 ${-r}Z`, '#d9774a', '#a34a2c', 0.12 * r, 0.14 * r) +
-    oval(-0.03 * r, -0.03 * r, 0.76 * r, 0.76 * r, '#ec9a68') +
-    line(
-      `M${n(-0.52 * r)} ${n(0.06 * r)}A${n(0.52 * r)} ${n(0.52 * r)} 0 0 1 ${n(-0.08 * r)} ${n(-0.52 * r)}`,
-      '#ffd9b0',
-      0.13 * r,
-      0.9
-    ) +
-    (night
-      ? under(false, () =>
-          line(
-            `M${n(-0.86 * r)} ${n(0.4 * r)}A${n(0.95 * r)} ${n(0.95 * r)} 0 0 0 ${n(0.5 * r)} ${n(0.81 * r)}`,
-            '#ff9d4f',
-            0.08 * r,
-            0.85
-          )
+const pan = ({ line, solid, oval, under, night }, r) =>
+  line(`M0 0V${n(-2.55 * r)}`, '#8a4a34', 0.24 * r) +
+  line(`M0 0V${n(-1.2 * r)}`, '#c9683c', 0.34 * r) +
+  solid(`M0 ${-r}A${r} ${r} 0 1 1-.1 ${-r}Z`, '#d9774a', '#a34a2c', 0.12 * r, 0.14 * r) +
+  oval(-0.03 * r, -0.03 * r, 0.76 * r, 0.76 * r, '#ec9a68') +
+  line(
+    `M${n(-0.52 * r)} ${n(0.06 * r)}A${n(0.52 * r)} ${n(0.52 * r)} 0 0 1 ${n(-0.08 * r)} ${n(-0.52 * r)}`,
+    '#ffd9b0',
+    0.13 * r,
+    0.9
+  ) +
+  (night
+    ? under(false, () =>
+        line(
+          `M${n(-0.86 * r)} ${n(0.4 * r)}A${n(0.95 * r)} ${n(0.95 * r)} 0 0 0 ${n(0.5 * r)} ${n(0.81 * r)}`,
+          '#ff9d4f',
+          0.08 * r,
+          0.85
         )
-      : '');
+      )
+    : '');
+
+function chimney(k) {
+  const { path, line, across, at, stamp, under, night } = k;
   const hood = under(false, () =>
     night ? across('#cf817a', '#9a5570', '#673663') : across('#fff4e0', '#fbe4c4', '#e8bd92')
   );
@@ -616,7 +630,7 @@ function chimney(k) {
     ) +
     under(
       '#dca596',
-      () => at(700, 338, pan(45), -2) + at(776, 318, pan(34), 1) + at(826, 296, pan(24), 2)
+      () => at(700, 338, pan(k, 45), -2) + at(776, 318, pan(k, 34), 1) + at(826, 296, pan(k, 24), 2)
     )
   );
 }
@@ -733,49 +747,43 @@ function lamp(k) {
   return at(326, 182, art);
 }
 
-function floorThings(k) {
-  const { path, line, solid, stamp, shadow, under, box } = k;
+const apple =
+  '<path d="M0-15C-9-22-22-16-21-1C-20 14-8 21 0 16C8 21 20 14 21-1C22-16 9-22 0-15Z"/>' +
+  '<path d="M13-15C22-14 22 2 17 9C10 19 3 18 0 16C-8 21-15 14-18 8C-6 14 14 10 13-15Z" fill="#7a1f2c" fill-opacity=".22"/>' +
+  '<path d="M-14-3Q-14-10-8-12" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="4" stroke-linecap="round"/>' +
+  '<path d="M0-13Q0-18 2-20" fill="none" stroke="#6d3a24" stroke-width="3.5" stroke-linecap="round"/>';
+const leaf = '<path d="M0 0C2-9 12-12 20-9C17-1 8 4 0 0Z"/>';
+const paw =
+  '<path d="M0-3C6-3 9 1 8 4C6 7-6 7-8 4C-9 1-6-3 0-3ZM-9-4a3 2.2 0 1 1 .1 0ZM-3.5-7a3 2.2 0 1 1 .1 0ZM3.5-7a3 2.2 0 1 1 .1 0ZM9-4a3 2.2 0 1 1 .1 0Z"/>';
+
+const sack = ({ path, line, solid, shadow, under }) =>
+  shadow(374, 772, 62, 11) +
+  under(
+    '#dfac9c',
+    () =>
+      solid(
+        'M342 772C326 736 332 698 350 674C340 664 342 652 354 652Q376 646 398 652C410 652 412 664 402 674C420 698 426 736 410 772Q376 780 342 772Z',
+        '#f8e6c6',
+        '#d3b083',
+        8,
+        2
+      ) +
+      path('M352 660C356 636 396 636 400 660Q376 670 352 660Z', '#ffffff') +
+      line('M351 663Q376 673 401 663', '#e6cba0', 6) +
+      line('M354 678Q376 686 398 678', '#c98a5a', 3, 0.7) +
+      path(
+        'M376 744C362 734 356 726 358 717C361 709 371 708 376 716C381 708 391 709 394 717C396 726 390 734 376 744Z',
+        '#ec8683'
+      )
+  );
+
+/** One more may lie somewhere else: it is cheaper to draw all of them together. */
+function basket(k, more = []) {
+  const { line, solid, stamp, shadow, under, box } = k;
   const withe = (x, y) =>
     box(x, y, 28, 12, 6, '#dfa35c') + box(x + 5, y + 2, 17, 3.5, 1.7, '#f9d59c', 0.8);
   const weave = () => k.pattern(30, 27, withe(1, 1) + withe(-14, 14.5) + withe(16, 14.5));
-  const apple =
-    '<path d="M0-15C-9-22-22-16-21-1C-20 14-8 21 0 16C8 21 20 14 21-1C22-16 9-22 0-15Z"/>' +
-    '<path d="M13-15C22-14 22 2 17 9C10 19 3 18 0 16C-8 21-15 14-18 8C-6 14 14 10 13-15Z" fill="#7a1f2c" fill-opacity=".22"/>' +
-    '<path d="M-14-3Q-14-10-8-12" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="4" stroke-linecap="round"/>' +
-    '<path d="M0-13Q0-18 2-20" fill="none" stroke="#6d3a24" stroke-width="3.5" stroke-linecap="round"/>';
-  const leaf = '<path d="M0 0C2-9 12-12 20-9C17-1 8 4 0 0Z"/>';
-  const paw =
-    '<path d="M0-3C6-3 9 1 8 4C6 7-6 7-8 4C-9 1-6-3 0-3ZM-9-4a3 2.2 0 1 1 .1 0ZM-3.5-7a3 2.2 0 1 1 .1 0ZM3.5-7a3 2.2 0 1 1 .1 0ZM9-4a3 2.2 0 1 1 .1 0Z"/>';
   return (
-    // Somebody with four paws helped with the flour.
-    under('#c391a0', () =>
-      stamp(paw, [
-        [350, 788, 104, 1.1, '#fff6ea'],
-        [386, 786, 118, 1.15, '#fff6ea'],
-        [412, 806, 112, 1.2, '#fff6ea'],
-        [450, 806, 122, 1.25, '#fff6ea'],
-        [478, 830, 116, 1.3, '#fff6ea'],
-      ])
-    ) +
-    shadow(374, 772, 62, 11) +
-    under(
-      '#dfac9c',
-      () =>
-        solid(
-          'M342 772C326 736 332 698 350 674C340 664 342 652 354 652Q376 646 398 652C410 652 412 664 402 674C420 698 426 736 410 772Q376 780 342 772Z',
-          '#f8e6c6',
-          '#d3b083',
-          8,
-          2
-        ) +
-        path('M352 660C356 636 396 636 400 660Q376 670 352 660Z', '#ffffff') +
-        line('M351 663Q376 673 401 663', '#e6cba0', 6) +
-        line('M354 678Q376 686 398 678', '#c98a5a', 3, 0.7) +
-        path(
-          'M376 744C362 734 356 726 358 717C361 709 371 708 376 716C381 708 391 709 394 717C396 726 390 734 376 744Z',
-          '#ec8683'
-        )
-    ) +
     shadow(500, 788, 116, 14) +
     under(
       '#e4a888',
@@ -796,6 +804,7 @@ function floorThings(k) {
           [488, 702, -10, 1.1, '#f2b25a'],
           [526, 704, 12, 1.1, '#e2574a'],
           [560, 712, -6, 1.02, '#f08a5a'],
+          ...more,
         ]) +
         solid(
           'M406 710H594L576 780Q574 788 566 788H434Q426 788 424 780Z',
@@ -813,16 +822,373 @@ function floorThings(k) {
           5
         ) +
         line('M414 707H480', '#ffe3b8', 3, 0.8)
+    )
+  );
+}
+
+function floorThings(k) {
+  const { stamp, shadow, under } = k;
+  return (
+    // Somebody with four paws helped with the flour.
+    under('#c391a0', () =>
+      stamp(paw, [
+        [350, 788, 104, 1.1, '#fff6ea'],
+        [386, 786, 118, 1.15, '#fff6ea'],
+        [412, 806, 112, 1.2, '#fff6ea'],
+        [450, 806, 122, 1.25, '#fff6ea'],
+        [478, 830, 116, 1.3, '#fff6ea'],
+      ])
     ) +
+    sack(k) +
+    basket(k) +
     shadow(640, 784, 26, 6) +
     under('#ffb698', () => stamp(apple, [[638, 768, 24, 0.95, '#e2574a']]))
   );
 }
 
+// ------------------------------------------------------------ the wide stage
+function wideRoom(k) {
+  const { path, box, line, down, night } = k;
+  const [, print, tiles, joint, glaze, trim, base, floor, grout, seam] = walls(k);
+  const tile = () =>
+    k.pattern(
+      52,
+      50,
+      line('M12 0V50M0 26H52', joint, 2.5, 0.42) +
+        line('M14 0V50M0 28H52', glaze, 1.5, night ? 0.3 : 0.6)
+    );
+  const floorX = (c, y) => n(450 + (c * (y - 420)) / 280);
+  const planks = range(19).map(
+    (i) => `M${floorX(82 * (i - 9), 700)} 700L${floorX(82 * (i - 9), 870)} 870`
+  );
+  return k.under(
+    false,
+    () =>
+      // A deeper yellow than on the square: here her white head stands in front of it.
+      box(
+        -230,
+        250,
+        1360,
+        290,
+        0,
+        night ? down('#5c2352', '#8f3f5e') : down('#fdc96c', '#ffdf98')
+      ) +
+      box(-230, 250, 1360, 276, 0, k.pattern(84, 88, path(apples, print)), 0.4) +
+      box(-230, 536, 1360, 140, 0, down(...tiles)) +
+      box(-230, 540, 1360, 136, 0, tile()) +
+      box(-230, 524, 1360, 20, 0, down(...trim)) +
+      box(-230, 544, 1360, 8, 0, seam, 0.24) +
+      box(-230, 672, 1360, 30, 0, down(...base)) +
+      path('M-230 700H1130V880H-230Z', down(...floor)) +
+      line(planks.join('') + 'M-230 728H1130M-230 762H1130M-230 806H1130', grout, 2.5, 0.42) +
+      box(-230, 700, 1360, 11, 0, seam, 0.28)
+  );
+}
+
+/** More of the same square, with the town hall in the middle. */
+function street(k) {
+  const { path, box, down, night, oval, halo, line } = k;
+  const tones = houses(k);
+  const panes = [
+    [387, 460],
+    [368, 480],
+    [432, 452],
+    [457, 468],
+    [485, 468],
+    [540, 484],
+    [596, 480],
+    [622, 460],
+    // The rest of them go to bed early.
+    [368, 460],
+    [387, 480],
+    [413, 452],
+    [413, 472],
+    [432, 472],
+    [471, 468],
+    [540, 466],
+    [596, 460],
+    [640, 460],
+    [622, 480],
+    [640, 480],
+  ];
+  const all = (tone, list) => path(list.map(([x, y]) => `M${x} ${y}h9v12h-9Z`).join(''), tone);
+  return (
+    box(
+      356,
+      366,
+      310,
+      150,
+      0,
+      night ? down('#161f5c', '#3c3f92', '#a77bb8') : down('#8fcfeb', '#cfeaea', '#fff0c8')
+    ) +
+    path('M360 506V454L382 433L404 454V506Z', tones.mint) +
+    path(
+      'M404 506V446H410V438H416V431H438V438H444V446H450V506ZM534 506V460Q553 434 572 460V506Z',
+      tones.peach
+    ) +
+    path('M450 506V458H502V506Z', tones.gold) +
+    path('M446 460L457 440H495L506 460ZM503 440L518 402L533 440Z', tones.roof) +
+    path('M506 506V438H530V506Z', tones.gold) +
+    path('M572 506V452L592 432L612 452V506Z', tones.mint) +
+    path(
+      'M612 506V454Q621 452 625 442Q630 431 640 431Q650 431 655 442Q659 452 668 454V506Z',
+      tones.sky
+    ) +
+    oval(518, 451, 7.5, 7.5, tones.trim) +
+    line('M518 447V451H521', tones.pane, 1.6) +
+    all(night ? '#ffd98a' : tones.pane, panes.slice(0, 8)) +
+    all(tones.pane, panes.slice(8)) +
+    (night ? line('M372 424v.1M464 426v.1M546 430v.1M610 424v.1', '#fff6dc', 2.6) : '') +
+    path('M512 506V484a6 6 0 0 1 12 0V506ZM466 506V490a6 6 0 0 1 12 0V506Z', tones.pane, 0.8) +
+    box(356, 502, 310, 14, 0, tones.ground) +
+    line('M574 504V484', tones.roof, 4) +
+    path(
+      'M574 492C556 494 554 476 563 472C562 460 580 459 583 467C595 467 595 491 574 492Z',
+      tones.leaf
+    ) +
+    (night
+      ? line('M526 504V474', '#272b62', 3) +
+        halo(526, 470, 26, 26, ['#ffe2a0', 0.75]) +
+        oval(526, 470, 4.5, 5.5, '#fff0c4')
+      : '')
+  );
+}
+
+function wideWindow(k) {
+  const { path, box, solid, under, night } = k;
+  const [frame, edge, above, left, right, sash, sill] = under(false, () => frames(k));
+  return under(
+    false,
+    () =>
+      box(322, 356, 382, 180, 26, night ? '#3a1440' : '#c07a4a', night ? 0.3 : 0.2) +
+      solid('M352 350H668Q692 350 692 374V528H328V374Q328 350 352 350Z', frame, edge, 5, 0) +
+      path('M340 528V380Q340 361 358 361H662Q680 361 680 380V528Z', above) +
+      path('M340 528V378Q340 366 345 363L358 376V520Z', left) +
+      path('M680 528V378Q680 366 675 363L662 376V520Z', right) +
+      box(354, 366, 312, 156, 8, sash) +
+      box(320, 536, 380, 10, 5, night ? '#3a1440' : '#a55c50', 0.4) +
+      solid(
+        'M320 512H700Q708 512 708 520V530Q708 538 700 538H320Q312 538 312 530V520Q312 512 320 512Z',
+        sash,
+        sill,
+        0,
+        8
+      )
+  );
+}
+
+function wideOutside(k, t) {
+  const { path, under, night, line, clip } = k;
+  const edges = range(11).map((i) => {
+    const [near, far] = [350 + 32 * i, 372 + 27.6 * i];
+    return { near, far, low: far + 2.6 * swing(t, 2, -0.13 * i) };
+  });
+  const stripe = (i) => {
+    const [a, b] = [edges[i], edges[i + 1]];
+    return (
+      path(`M${a.near} 366H${b.near}L${n(b.far)} 390H${n(a.far)}Z`, i % 2 ? '#fff6e0' : '#ff9d97') +
+      path(
+        `M${n(a.far)} 390H${n(b.far)}L${n(b.low)} 402A13.8 13 0 0 1 ${n(a.low)} 402Z`,
+        i % 2 ? '#ffeccb' : '#f07f80'
+      )
+    );
+  };
+  const awning = () => range(10).map(stripe).join('') + line('M372 390H648', '#d9666c', 2.5, 0.6);
+  return under(false, () =>
+    clip(
+      'M364 382Q364 376 370 376H650Q656 376 656 382V512H364Z',
+      street(k) +
+        under('#e8a894', awning) +
+        path(
+          'M480 376H524L436 512H398ZM656 384L590 512H568L642 376H656Z',
+          night ? '#ffcf85' : '#ffffff',
+          night ? 0.08 : 0.17
+        )
+    )
+  );
+}
+
+/** A small cupboard for the bread of the day, and for the best piece. */
+function wideShelves(k) {
+  const { box, line, path, solid, at, under, night } = k;
+  const [wood, edge, board, low, back, dark, lace] = under(false, () => woods(k));
+  return under(
+    false,
+    () =>
+      path(
+        'M730 364H886V542H740Q730 542 730 532Z',
+        night ? '#3a1440' : '#c07a4a',
+        night ? 0.35 : 0.26
+      ) +
+      solid('M722 366Q722 352 736 352H864Q878 352 878 366V530H722Z', wood, edge, 5, 0) +
+      box(733, 363, 134, 158, 4, back) +
+      box(733, 363, 134, 9, 3, dark, 0.28) +
+      box(733, 363, 7, 158, 3, dark, 0.2) +
+      under('#f2c4a6', () => at(776, 442, dome(k), 0, 0.76)) +
+      under('#ffd2a6', () => at(842, 442, babka(k), 0, 0.74)) +
+      box(733, 442, 134, 11, 0, board) +
+      box(733, 462, 134, 9, 0, dark, 0.2) +
+      path(`M724 453${'a9.5 9.5 0 0 0 19 0'.repeat(8)}Z`, lace) +
+      line(`M733.5 456v.1${'m19 0v.1'.repeat(7)}`, night ? '#a65a6c' : '#e79f98', 3.6) +
+      under('#e8ae8a', () => at(594, 230, braid(k), 0, 1.09)) +
+      solid(
+        'M718 520H882Q888 520 888 526V530Q888 536 882 536H718Q712 536 712 530V526Q712 520 718 520Z',
+        board,
+        low,
+        0,
+        5
+      )
+  );
+}
+
+function wideChimney(k) {
+  const { path, line, across, at, stamp, under, night } = k;
+  const hood = under(false, () =>
+    night ? across('#cf817a', '#9a5570', '#673663') : across('#fff4e0', '#fbe4c4', '#e8bd92')
+  );
+  return (
+    under(
+      false,
+      () =>
+        path('M1036 250H1062L1090 532H1060Z', night ? '#3c1a45' : '#c07a4a', night ? 0.75 : 0.42) +
+        path('M934 250H1048L1068 532H914Z', hood)
+    ) +
+    under('#cf8c8c', () =>
+      stamp('<rect x="-14" y="-6" width="28" height="12" rx="3"/>', [
+        [966, 296, 0, 1, '#eba287'],
+        [998, 296, 0, 1, '#e2937a'],
+        [982, 312, 0, 1, '#e79a80'],
+        [1038, 494, 0, 1, '#eba287'],
+        [1022, 510, 0, 1, '#e2937a'],
+      ])
+    ) +
+    under(
+      '#b98078',
+      () =>
+        line('M922 362H1064', '#7a4a3a', 6) +
+        line('M922 360H1064', '#b87c62', 2.2) +
+        line('M950 364V372M998 364V374M1038 364V376', '#5c372c', 3)
+    ) +
+    under(
+      '#dca596',
+      () =>
+        at(950, 428, pan(k, 23), -2) + at(998, 416, pan(k, 18), 1) + at(1038, 408, pan(k, 13.5), 2)
+    )
+  );
+}
+
+/** Straight out of the oven, because on this stage the window is far away. */
+function stool(k, t) {
+  const { path, solid, shadow, under, box, at } = k;
+  const check = () =>
+    k.pattern(
+      18,
+      18,
+      box(0, 0, 18, 18, 0, '#fffaf0') +
+        box(0, 0, 9, 18, 0, '#ec7f80', 0.5) +
+        box(0, 0, 18, 9, 0, '#ec7f80', 0.5)
+    );
+  return (
+    shadow(806, 814, 84, 12, 0.5) +
+    under(
+      '#ecae88',
+      () =>
+        path(
+          'M758 752H774L762 816H750ZM838 752H854L862 816H850ZM800 752H812L811 806H801Z',
+          '#a5632f'
+        ) +
+        solid(
+          'M738 744H874Q880 744 880 750Q880 760 866 760H746Q732 760 732 750Q732 744 738 744Z',
+          '#d68f50',
+          '#a5632f',
+          0,
+          6
+        ) +
+        path(
+          'M740 742H872L880 772Q868 782 856 772Q842 788 826 775Q810 790 792 776Q776 788 760 773Q746 782 732 771Z',
+          check()
+        ) +
+        at(806, 745, pie(k), 0, 0.86)
+    ) +
+    steam(k, 786, 672, t, 100, 12) +
+    steam(k, 828, 674, t + 0.29, 84, 10)
+  );
+}
+
+function drawWide(k, t) {
+  const { halo, glow, path, down, at, under, box, night, stamp, shadow } = k;
+  const corners = night ? '#1c0a2a' : '#e8923c';
+  const beam = (i) =>
+    path(
+      `M${336 - 9 * i} 540H${656 + 9 * i}L${586 + 9 * i} 754L${520 + 9 * i} 804H${206 - 9 * i}Z`,
+      down(['#fff1b8', 0, 0.13], ['#fff1b8', 1, 0.05])
+    );
+  const shaft = () =>
+    night
+      ? k.cone(
+          'M270 410H358L620 800H8Z',
+          314,
+          404,
+          440,
+          ['#ffe9b0', 0, 0.6],
+          ['#ffcb80', 0.2, 0.3],
+          ['#ffa070', 0.6, 0.12],
+          ['#ff8f70', 1, 0]
+        )
+      : range(3).map(beam).join('');
+  const patch = () => path(`M272 754H580L512 806${'a19 9 0 0 0-38 0'.repeat(8)}Z`, '#ffeeb0', 0.8);
+  const light = night
+    ? halo(314, 470, 480, 400, ['#ffcf85', 0.62], ['#ff9a66', 0.32, 0.3], ['#ee5f86', 0.15, 0.65]) +
+      halo(990, 740, 420, 300, ['#ffb24d', 0.75], ['#f2793a', 0.3, 0.4], ['#d9483a', 0, 1]) +
+      halo(314, 790, 320, 46, ['#ffb488', 0.42], ['#f07f70', 0.2, 0.5])
+    : halo(560, 430, 350, 230, ['#fffdf0', 0.6]) +
+      halo(980, 800, 230, 60, ['#ffb35c', 0.7]) +
+      under(false, patch);
+  const haze = (...where) => (night ? halo(...where) : '');
+  const art =
+    wideRoom(k) +
+    under(false, () =>
+      box(-230, 250, 1360, 630, 0, glow([corners, 0.55, 0], [corners, 1, night ? 0.45 : 0.26]))
+    ) +
+    light +
+    wideWindow(k) +
+    wideShelves(k) +
+    wideChimney(k) +
+    at(416.7, 194, oven(k, t), 0, 0.78) +
+    under(false, shaft) +
+    under('#c58c92', () => at(-155, 448, granny(k))) +
+    at(-12, 174, lamp(k)) +
+    haze(314, 414, 230, 170, ['#ffe2a0', 0.42], ['#ffab63', 0.1, 0.4]) +
+    wideOutside(k, t) +
+    at(-537, 40, sack(k), 0, 1) +
+    shadow(912, 832, 26, 6) +
+    at(130, 126, basket(k, [[897, 793, 24, 1.09, '#ea5f50']]), 0, 0.87) +
+    // Somebody with four paws went from the flour straight to the pie.
+    under('#c391a0', () =>
+      stamp(
+        `<g transform="translate(0 -9) rotate(96)">${paw}</g><g transform="translate(50 9) rotate(86)">${paw}</g>`,
+        [
+          [-92, 812, 10, 1.05, '#fff6ea'],
+          [24, 829, 4, 1.1, '#fff6ea'],
+          [146, 836, -4, 1.15, '#fff6ea'],
+          [270, 826, -2, 1.1, '#fff6ea'],
+          [388, 830, 6, 1.15, '#fff6ea'],
+          [514, 840, -2, 1.15, '#fff6ea'],
+          [644, 830, -14, 1.1, '#fff6ea'],
+        ]
+      )
+    ) +
+    stool(k, t) +
+    haze(990, 740, 250, 160, ['#ffb24d', 0.3], ['#ff8a3d', 0.12, 0.5]);
+  return `<g stroke-linecap="round" stroke-linejoin="round">${k.defs()}${art}</g>`;
+}
+
 export const place = {
   ms: 8000,
-  draw(t, scope, { night = false } = {}) {
+  wide: true,
+  draw(t, scope, { night = false, wide = false } = {}) {
     const k = brushes(scope, night);
+    if (wide) return drawWide(k, t);
     const { halo, glow, path, down, at, under, box } = k;
     const corners = night ? '#1c0a2a' : '#e8923c';
     // The sun ends where the shadow of the awning begins, scallop by scallop.

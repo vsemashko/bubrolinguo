@@ -23,6 +23,7 @@ type Shared = {
 export function SpokenLine({
   line,
   onSlow,
+  soon,
   lang,
   voice,
   speak,
@@ -31,6 +32,7 @@ export function SpokenLine({
   line: Line;
   /** Reads it slowly. */
   onSlow?: () => void;
+  soon?: boolean;
 }) {
   const [actor, text] = line;
   return (
@@ -50,7 +52,7 @@ export function SpokenLine({
             {'\u00a0½\u00a0 '}
           </Span>
         ) : null}
-        <Following talking={voice.speaking} reached={voice.reached}>
+        <Following talking={voice.speaking || !!soon} reached={voice.reached}>
           {(upTo) => gloss(text, upTo)}
         </Following>
       </Said>
@@ -81,6 +83,7 @@ export function Sentence({
   actor,
   word,
   small,
+  soon,
   reduced,
   lang,
   voice,
@@ -93,6 +96,8 @@ export function Sentence({
   word?: string;
   /** The answers need the room. */
   small?: boolean;
+  /** It is read aloud in a moment. */
+  soon?: boolean;
   reduced?: boolean;
 }) {
   const text = t.context ?? t.prompt;
@@ -118,7 +123,16 @@ export function Sentence({
       ) : (
         <Span style={ui.filled}>{word}</Span>
       )}
-      {gloss(part)}
+      {part === heard ? (
+        <Following
+          talking={soon || (voice.speaking && voice.activeLine?.[1] === heard)}
+          reached={voice.reached}
+        >
+          {(upTo) => gloss(part, upTo)}
+        </Following>
+      ) : (
+        gloss(part)
+      )}
     </Fragment>
   ));
   if (!heard || !voice.canSpeak)

@@ -42,9 +42,12 @@ export function moodOf(s: Session): Mood {
 
 const wordCount = (text: string) => text.split(/\s+/).filter((w) => /\p{L}/u.test(w)).length;
 
-/** Expressions met for the first time between two moments. */
-const fresh = (before: Known, after: Known) =>
-  Object.keys(after.memory ?? {}).filter((name) => !before.memory?.[name]);
+/** Expressions met for the first time in this lesson. */
+function fresh({ lesson, log }: Session, before: Known, after: Known) {
+  const met = lesson.tasks.filter((t) => log.some((a) => a.id === t.id));
+  const names = [...new Set(met.flatMap((t) => t.about ?? []))];
+  return names.filter((name) => after.memory?.[name] && !before.memory?.[name]);
+}
 
 /** Old mistakes that this lesson has taken off the list. */
 const gone = ({ log }: Session, before: Known, after: Known) =>
@@ -77,7 +80,7 @@ export type Fact = {
 /** Something to be proud of besides the score: what is new, what is gone, how much Polish it was. */
 function gain(s: Session, before: Known, after: Known): Fact | undefined {
   const { lesson, log } = s;
-  const [learned, solved] = [fresh(before, after).length, gone(s, before, after).length];
+  const [learned, solved] = [fresh(s, before, after).length, gone(s, before, after).length];
   if (learned || solved)
     return learned >= solved ? { kind: 'fresh', value: learned } : { kind: 'gone', value: solved };
   if (uses.includes(lesson.kind)) {
@@ -216,10 +219,18 @@ export function comesBack(s: Session, { memory = {} }: Known, now: number) {
 export type Learned = { name: string; pl: string; note: string };
 type Word = { name: string; pl: string; ru: string; en: string };
 /** The words of the course that a lesson has brought. */
-export const learnedIn = (words: Word[], before: Known, after: Known, lang: Lang): Learned[] =>
-  words
-    .filter((w) => fresh(before, after).includes(w.name))
+export function learnedIn(
+  words: Word[],
+  s: Session,
+  before: Known,
+  after: Known,
+  lang: Lang
+): Learned[] {
+  const names = fresh(s, before, after);
+  return words
+    .filter((w) => names.includes(w.name))
     .map((w) => ({ name: w.name, pl: w.pl, note: w[lang] }));
+}
 /** Three of them for the end of the lesson. A word with a picture goes before one without. */
 export const chosen = (words: Learned[], drawn: (pl: string) => boolean): Learned[] => {
   const shown = words.filter(({ pl }) => drawn(pl));

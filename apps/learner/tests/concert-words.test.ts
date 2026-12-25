@@ -91,43 +91,56 @@ test('tile speech ignores translations, clock choices, pictures and character cl
   assert.equal(tileWord({ shows: 'mieć na myśli' }), 'mieć na myśli', 'a picture says its word');
 });
 
-test('character speech has priority and word playback precedes feedback without blocking input', () => {
+/** Lesson sounds whose clips end when the test says so. */
+function listening() {
   const played: Clip[] = [];
+  const stopped: Clip[] = [];
   const finishes: (() => void)[] = [];
-  let stopped = 0;
   const sounds = lessonSounds((clip, ended) => {
     played.push(clip);
     finishes.push(ended);
-    return () => {
-      stopped++;
-    };
+    return () => stopped.push(clip);
   });
+  return { sounds, played, stopped, end: (i: number) => finishes[i]() };
+}
+
+test('a verdict sounds at once, whoever is speaking', () => {
+  const { sounds, played, stopped } = listening();
   sounds.word('stary');
   sounds.setBusy(true);
-  assert.equal(stopped, 1);
+  assert.deepEqual(stopped, [{ word: 'stary' }], 'the character has priority over a word');
+  sounds.cue('right');
+  sounds.cue('finished');
+  assert.deepEqual(played.slice(1), [{ cue: 'right' }, { cue: 'finished' }]);
+  sounds.setBusy(true);
+  assert.equal(stopped.length, 1, 'and none over a verdict');
+});
+
+test('only the last word waits for the character and for the verdict', () => {
+  const { sounds, played, end } = listening();
+  sounds.cue('wrong');
+  sounds.setBusy(true);
   sounds.word('pierwszy');
   sounds.word('ostatni');
-  sounds.cue('right');
-  sounds.cue('wrong');
-  sounds.cue('finished');
-  assert.equal(played.length, 1);
   sounds.setBusy(false);
-  finishes[0]();
-  assert.equal(played.length, 2);
-  finishes[1]();
-  finishes[2]();
-  finishes[3]();
-  assert.deepEqual(played, [
-    { word: 'stary' },
-    { word: 'ostatni' },
-    { cue: 'right' },
-    { cue: 'wrong' },
-    { cue: 'finished' },
-  ]);
+  assert.equal(played.length, 1, 'the verdict has not ended');
+  end(0);
+  assert.deepEqual(played[1], { word: 'ostatni' });
+  sounds.word('nowy');
+  assert.deepEqual(played[2], { word: 'nowy' }, 'a new word takes the place of the old one');
+  end(1);
+  end(2);
+  assert.equal(played.length, 3);
+});
+
+test('a closed lesson is silent', () => {
+  const { sounds, played, stopped, end } = listening();
   sounds.cue('right');
+  sounds.word('późny');
   sounds.clear();
-  finishes[4]();
-  assert.equal(played.length, 5);
+  assert.deepEqual(stopped, [{ cue: 'right' }]);
+  end(0);
+  assert.equal(played.length, 1);
 });
 
 test('missing browser clips use Polish speech and ignore late playback errors', async (t) => {

@@ -124,7 +124,7 @@ export function practiceSets(topics: Topic[], p: Profile, now: number, clear?: C
     const title = bi(ru, en);
     return { lesson: { id, kind, actor, title, goal: title, tasks }, count };
   };
-  return [
+  const sets = [
     set(
       'mistakes',
       'review',
@@ -154,4 +154,9 @@ export function practiceSets(topics: Topic[], p: Profile, now: number, clear?: C
         ]
       : []),
   ];
+  // What was left halfway goes on, so the page has to speak of the same exercises.
+  return sets.map(({ lesson, count }) => ({
+    lesson: p.sessions[lesson.id]?.lesson ?? lesson,
+    count,
+  }));
 }

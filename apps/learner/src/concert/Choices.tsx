@@ -10,7 +10,7 @@ import {
 } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Key, toneInk, toneLine, type Tone } from '../ui/Key';
-import { motion } from '../ui/motion';
+import { motion, web } from '../ui/motion';
 import { c } from '../ui/paint';
 import { Picture as LivingPicture } from '../ui/Picture';
 import { Text } from '../ui/Text';
@@ -18,6 +18,7 @@ import { useRoom, useWide } from '../ui/Theme';
 import { reveal } from '../ui/reveal';
 import { useFlight } from '../ui/useFlight';
 import { tileWord } from './words';
+import { instant } from './engine';
 import { begins, matchWord } from './grade';
 import { focus, hasKeys, release, useKeys } from './keys';
 import { pictures } from './pictures';
@@ -283,19 +284,21 @@ function PairGrid({
   function choose(side: 0 | 1, row: number) {
     if (disabled || matched(side, row)) return;
     const option = side === 0 ? task.pairs[row][0] : task.pairs[rights[row]][1];
-    const word = tileWord(option, true);
-    if (word) say(word);
     if (typeof option === 'object' && 'audio' in option) play(option.audio);
     clearTimeout(timer.current);
     setFlash(undefined);
+    const word = tileWord(option, true);
     if (!chosen || chosen.side === side) {
+      if (word) say(word);
       setChosen(chosen?.row === row && chosen.side === side ? null : { side, row });
       return;
     }
     setChosen(null);
     const [left, right] = side === 0 ? [row, chosen.row] : [chosen.row, row];
     const match = rights[right] === left;
+    // The verdict first, and then the word.
     pairSound(match, match ? picks.filter((i) => i >= 0).length + 1 : undefined);
+    if (word) say(word);
     if (match) onPicks(task.pairs.map((_, i) => (i === left ? left : (picks[i] ?? -1))));
     setFlash({ tone: match ? 'right' : 'wrong', rows: [left, right] });
     timer.current = setTimeout(() => setFlash(undefined), match ? 420 : 700);
@@ -572,7 +575,8 @@ export function Choices(props: Props & { right?: boolean }) {
   function choose(i: number) {
     const option = options[i];
     const word = tileWord(option);
-    if (word) say(word);
+    // One tap answers most of them, and the verdict comes first.
+    if (word && !instant(task)) say(word);
     if (typeof option === 'object' && 'audio' in option) play(option.audio);
     onPicks(!multi ? [i] : picks.includes(i) ? picks.filter((x) => x !== i) : [...picks, i]);
   }
@@ -663,7 +667,8 @@ const s = StyleSheet.create({
   lowPair: { minHeight: 46, paddingVertical: 6 },
   row: { flexDirection: 'row', gap: 10 },
   wideRow: { gap: 20 },
-  tile: { flexDirection: 'row', alignItems: 'center' },
+  // The verdict does not touch the right answer when the list is scrolled to it.
+  tile: { flexDirection: 'row', alignItems: 'center', ...web({ scrollMarginBottom: 16 }) },
   body: {
     flex: 1,
     minWidth: 0,

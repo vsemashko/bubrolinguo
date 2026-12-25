@@ -132,6 +132,9 @@ export function RoadView({
       const goal = at(target);
       const house = at(places.home);
       if (!goal || (opens && recall && !next)) return 0;
+      // The last call has just begun to ring. The road after it can wait.
+      const ringing = opens && !next && begin?.call && at(places.call);
+      if (ringing) return Math.max(0, ringing.y - valance - 14);
       if (!next || !here || !house) return closing(goal, height);
       /** Where something begins, with the air above it. */
       const top = (place: typeof end, air: number) => {
@@ -276,12 +279,12 @@ export function RoadView({
         >
           <View style={{ width }}>
             {winter && reduced === false ? <Weather reach={reach} /> : null}
-            {recall ? (
+            {recall && !next ? (
               <Aside
                 lesson={recall}
                 tag={tr('Проверка памяти', 'Memory check')}
                 action={wayTo(recall, 0, lang)}
-                wayOn={!next}
+                wayOn
                 lang={lang}
                 onOpen={() => open(recall)}
               />

@@ -1,6 +1,7 @@
 // The study of Profesor Żubrowski under the roof: deep green and gold, with a window in the slope for
 // his telescope. By day the sun falls through it in rays across the room. In the evening the sky is
 // full of stars, the moon comes in, and the lamp with the green shade keeps the books warm.
+// On a wide stage the window runs along the whole slope, and his armchair stands by the books.
 const tau = 2 * Math.PI;
 const n = (v) => Math.round(v * 100) / 100;
 const range = (count) => Array.from({ length: count }, (_, i) => i);
@@ -17,6 +18,9 @@ const oval = (x, y, rx, ry, fill, opacity = 1) =>
   `<ellipse cx="${n(x)}" cy="${n(y)}" rx="${n(rx)}" ry="${n(ry)}" fill="${fill}"${seen(opacity)}/>`;
 const at = (x, y, art, { angle = 0, scale = 1, opacity = 1 } = {}) =>
   `<g transform="translate(${n(x)} ${n(y)})${angle ? ` rotate(${n(angle)})` : ''}${scale === 1 ? '' : ` scale(${scale})`}"${seen(opacity)}>${art}</g>`;
+/** Takes what stands on one point of the square room to another point, in another size. */
+const moved = (art, [x, y], [toX, toY], scale) =>
+  at(toX - scale * x, toY - scale * y, art, { scale });
 /** A star with four points. */
 const glint = (x, y, r) => {
   const near = 0.14 * r;
@@ -81,7 +85,7 @@ const paints = {
 };
 
 /** The colours of the hour: paints as gradients with their light at the top left, and plain ones. */
-function light(scope, night) {
+function light(scope, night, wide) {
   const by = (day, evening) => (night ? evening : day);
   const c = { night, by, id: (name) => scope + name };
   const define = (kind, name, stops, more = '') => {
@@ -158,7 +162,7 @@ function light(scope, night) {
         [0.5, c.dim, 0],
         [1, c.dim, by(0.42, 0.75)],
       ],
-      `gradientUnits="userSpaceOnUse" cx="${by(330, 500)}" cy="400" r="780"`
+      `gradientUnits="userSpaceOnUse" ${wide ? `cx="${by(330, 640)}" cy="480" r="980"` : `cx="${by(330, 500)}" cy="400" r="780"`}`
     ) +
     define(
       'linear',
@@ -167,7 +171,7 @@ function light(scope, night) {
         [0, by('#fff0ac', '#86a4ff'), by(0.8, 0.34)],
         [1, by('#ffe07c', '#86a4ff'), 0],
       ],
-      'gradientUnits="userSpaceOnUse" x1="250" y1="250" x2="600" y2="740"'
+      `gradientUnits="userSpaceOnUse" ${wide ? 'x1="0" y1="400" x2="50" y2="786"' : 'x1="250" y1="250" x2="600" y2="740"'}`
     ) +
     `<pattern id="${scope}stars" width="88" height="76" patternUnits="userSpaceOnUse">${path(
       glint(22, 20, 6) + glint(66, 58, 6),
@@ -243,15 +247,8 @@ function rays(c) {
 }
 
 /** Dust that dances in the sun, where nothing stands in front of the wall. */
-const dust = (t) =>
-  [
-    [500, 134],
-    [470, 282],
-    [518, 276],
-    [488, 336],
-    [576, 286],
-    [610, 280],
-  ]
+const dust = (t, places) =>
+  places
     .map(([x, y], i) => {
       const r = 1.8 + 0.4 * (i % 3);
       const [dx, dy] = [10 * swing(t, 1, 0.3 * i), 10 * swing(t, 1, 0.37 * i)];
@@ -260,7 +257,7 @@ const dust = (t) =>
     .join('');
 
 /** By day a cloud goes by like many others. He has written a paper on it. */
-function daySky(c, t) {
+function cloud() {
   const puffs = [
     [-48, -8, 26],
     [-20, -16, 28],
@@ -271,23 +268,24 @@ function daySky(c, t) {
     [74, 8, 13],
     [57, 21, 13],
   ];
-  const cloud =
+  return (
     line('M-54 12V40M-36 12V42M16 14V42M34 14V40', '#e2f1f7', 14) +
     line('M-72-8Q-86 6-80 24', '#fff', 6) +
     path('M52-18Q44-40 62-52Q58-38 70-24Z', '#fff') +
     puffs.map(([x, y, r]) => oval(x, y, r, r, '#fff')).join('') +
     path('M-66 8Q-40 30-8 26Q20 34 46 18Q24 24 8 14Q-10 22-28 12Q-46 18-66 8Z', '#c5e2f0', 0.8) +
-    oval(64, -8, 2.6, 2.6, '#a5cbe0');
-  return (
-    oval(232, 104, 210, 150, c.glow, 0.95) +
-    path('M60 392C120 352 190 372 240 352C300 336 340 356 420 330V400H60Z', '#fff', 0.35) +
-    at(184 + 10 * swing(t), 288, cloud, { scale: 0.86, opacity: 0.94 })
+    oval(64, -8, 2.6, 2.6, '#a5cbe0')
   );
 }
 
+const daySky = (c, t) =>
+  oval(232, 104, 210, 150, c.glow, 0.95) +
+  path('M60 392C120 352 190 372 240 352C300 336 340 356 420 330V400H60Z', '#fff', 0.35) +
+  at(184 + 10 * swing(t), 288, cloud(), { scale: 0.86, opacity: 0.94 });
+
 /** Whoever looks for the Great Bear here finds the animal from the cloud again. */
-function nightSky(t) {
-  const bison = [
+function bison(t, calm) {
+  const corners = [
     [66, -46],
     [54, -26],
     [74, 0],
@@ -300,6 +298,38 @@ function nightSky(t) {
     [-28, -34],
     [18, -58],
   ];
+  return (
+    line('M' + corners.map((p) => p.join(' ')).join('L') + 'Z', '#d5dcff', 1.8, 0.65) +
+    // On the wide stage, where more moves, only his four big stars twinkle.
+    (calm
+      ? path(corners.map(([x, y], i) => (i % 3 ? glint(x, y, 7) : '')).join(''), '#fffbe6', 0.85)
+      : '') +
+    corners
+      .map(([x, y], i) =>
+        calm && i % 3
+          ? ''
+          : path(glint(x, y, i % 3 ? 7 : 10), '#fffbe6', 0.8 + 0.2 * swing(t, 2, 0.13 * i))
+      )
+      .join('')
+  );
+}
+
+const starry = (stars, t) =>
+  stars
+    .map(([x, y, r], i) => oval(x, y, r, r, '#fff8dc', 0.65 + 0.35 * swing(t, 2, 0.17 * i)))
+    .join('');
+
+/** Once in a round a star falls. */
+function falling(t, x, y) {
+  const u = (t - 0.62) / 0.08;
+  return u > 0 && u < 1
+    ? at(x - 96 * u, y + 48 * u, path('M0 0L44-24L3 4Q-2 6 0 0Z', '#fffbe6'), {
+        opacity: Math.sin(Math.PI * u),
+      })
+    : '';
+}
+
+function nightSky(t) {
   const stars = [
     [118, 372, 2.4],
     [250, 118, 2.8],
@@ -314,30 +344,13 @@ function nightSky(t) {
     const off = ((i * 47) % 64) - 32;
     return `M${n(452 - 10.3 * i + off)} ${n(80 + 11 * i + 0.6 * off)}v.1`;
   });
-  // Once in a round a star falls.
-  const u = (t - 0.62) / 0.08;
-  const falling = path('M0 0L44-24L3 4Q-2 6 0 0Z', '#fffbe6');
   return (
     line('M460 60Q310 190 150 410', '#a99af0', 96, 0.13) +
     line('M460 60Q310 190 150 410', '#cdbbff', 46, 0.15) +
     line(milky.join(''), '#efe9ff', 2.4, 0.75) +
-    stars
-      .map(([x, y, r], i) => oval(x, y, r, r, '#fff8dc', 0.65 + 0.35 * swing(t, 2, 0.17 * i)))
-      .join('') +
-    at(
-      184,
-      290,
-      line('M' + bison.map((p) => p.join(' ')).join('L') + 'Z', '#d5dcff', 1.8, 0.65) +
-        bison
-          .map(([x, y], i) =>
-            path(glint(x, y, i % 3 ? 7 : 10), '#fffbe6', 0.8 + 0.2 * swing(t, 2, 0.13 * i))
-          )
-          .join(''),
-      { scale: 0.84 }
-    ) +
-    (u > 0 && u < 1
-      ? at(432 - 96 * u, 200 + 48 * u, falling, { opacity: Math.sin(Math.PI * u) })
-      : '')
+    starry(stars, t) +
+    at(184, 290, bison(t), { scale: 0.84 }) +
+    falling(t, 432, 200)
   );
 }
 
@@ -519,7 +532,7 @@ function ladder(c) {
   );
 }
 
-function telescope(c) {
+function telescope(c, tilt = 40, long = 394, stride = 11) {
   // Every leg hangs from the head of the tripod: a wide half, a collar, a narrow half, a foot.
   const leg = (angle, long) =>
     at(
@@ -547,13 +560,13 @@ function telescope(c) {
     path('M98-11L118-16Q123 0 118 16L98 11Z', c.brass) +
     line('M-144-20H-110M-92-17H-34M-12-14H54', '#fff', 3.5, c.by(0.75, 0.55));
   return (
-    oval(408, 770, 108, 15, c.under, 0.85) +
-    leg(-1, 372) +
-    leg(10.4, 394) +
-    leg(-11, 394) +
+    oval(408, 376 + long, 108, 15, c.under, 0.85) +
+    leg(-1, long - 22) +
+    leg(stride - 0.6, long) +
+    leg(-stride, long) +
     path('M382 392L388 366H420L426 392Q404 402 382 392Z', c.brass) +
     path('M392 370L396 312H412L416 370Z', c.brass) +
-    at(404, 312, tube, { angle: 40 }) +
+    at(404, 312, tube, { angle: tilt }) +
     oval(404, 312, 13, 13, c.brass) +
     oval(404, 312, 5, 5, c.ground, 0.4)
   );
@@ -644,12 +657,295 @@ function globe(c) {
   );
 }
 
+// ------------------------------------------------------------ the wide stage
+// Here the window in the slope has no end on the left. Its sill lies at 492, and what leans with the
+// roof moves to the right above it.
+const sill = 492;
+const lean = (x, y) => n(x + slope * (sill - y));
+const leaned = (art) => `<g transform="matrix(1 0 ${-slope} 1 ${n(sill * slope)} 0)">${art}</g>`;
+/** The middle of every bar between two panes, on the sill. */
+const bars = [-10, 175, 360];
+
+function wideRoom(c) {
+  const panels = range(18).map((i) => `M${-206 + 46 * i} 500V704`);
+  const planks = range(15).map((i) => {
+    const x = (i - 7) * 108;
+    return `M${450 + x} 736L${n(450 + 1.34 * x)} 880`;
+  });
+  const ring = (rx, ry, width, more) =>
+    `<ellipse cx="640" cy="806" rx="${rx}" ry="${ry}" fill="none" stroke="${c.metal}" stroke-width="${width}" ${more}/>`;
+  const landed = [
+    [376, 0, 0.62],
+    [566, 0, 0.62],
+    [436, 0.7, 1],
+    [626, 0.7, 1],
+  ].map(
+    ([x, far, near]) =>
+      `M${n(x + 210 * far)} ${n(766 + 84 * far)}h176L${n(x + 176 + 210 * near)} ${n(766 + 84 * near)}h-176Z`
+  );
+  return (
+    box(-230, 250, 1360, 490, c.wall) +
+    box(600, 250, 530, 456, c.stars, 0, c.by(0.3, 0.22)) +
+    box(-230, 490, 834, 250, c.knee) +
+    box(602, 500, 6, 206, c.dim, 0, 0.2) +
+    line(panels.join(''), c.dim, 2, 0.14) +
+    box(-230, 250, 1360, 490, c.corner) +
+    box(-230, 706, 1360, 30, c.beam) +
+    line('M-230 709H1130', c.edge, 2, 0.25) +
+    box(-230, 736, 1360, 140, c.floor) +
+    line(planks.join(''), c.ground, 2, 0.22) +
+    box(-230, 734, 1360, 7, c.ground, 0, 0.25) +
+    oval(640, 806, 440, 50, c.rug) +
+    ring(416, 42, 4, 'opacity=".75"') +
+    ring(384, 32, 6, 'stroke-dasharray=".1 21" opacity=".6"') +
+    path(landed.join(''), c.by('#ff9a68', '#8fa9ff'), c.by(0.46, 0.14)) +
+    (c.night ? oval(860, 790, 380, 90, c.pool) + oval(800, 410, 480, 380, c.glow) : '')
+  );
+}
+
+function wideRays(c) {
+  const ray = (x, w) => `M${x} ${sill}H${x + w}L${x + w + 216} 780H${x + 216}Z`;
+  return c.night
+    ? path([-4, 181].map((x) => ray(x, 173)).join(''), c.ray)
+    : path([-189, -4, 181, 366].map((x) => ray(x, 173)).join(''), c.ray, 0.9);
+}
+
+/** So much sky that there is room for the moon, and for a cloud that means nothing. */
+function wideSky(c, t) {
+  if (!c.night)
+    return (
+      oval(150, 310, 330, 190, c.glow, 0.95) +
+      path(
+        'M-230 480V430C-150 410-90 440-20 424C80 400 150 440 240 432C340 420 420 452 640 420V480Z',
+        '#fff',
+        0.35
+      ) +
+      at(
+        300 - 8 * swing(t),
+        410,
+        path(
+          'M-46 14A15 15 0 0 1-40-14A24 24 0 0 1 4-24A19 19 0 0 1 36-10A13 13 0 0 1 42 14Z',
+          '#fff'
+        ),
+        { opacity: 0.6 }
+      ) +
+      at(480 + 4 * swing(t), 402, cloud(), { scale: 0.76, opacity: 0.94 })
+    );
+  const milky = range(13).map((i) => {
+    const off = ((i * 47) % 64) - 32;
+    return `M${392 - 45 * i + off} ${n(300 + 14 * i + 0.8 * off)}v.1`;
+  });
+  return (
+    line('M420 290Q180 350-160 490', '#a99af0', 96, 0.13) +
+    line('M420 290Q180 350-160 490', '#cdbbff', 46, 0.15) +
+    line(milky.join(''), '#efe9ff', 2.4, 0.75) +
+    starry(
+      [
+        [-190, 366, 2.4],
+        [-68, 330, 2.8],
+        [128, 340, 2.2],
+        [214, 366, 2.8],
+      ],
+      t
+    ) +
+    oval(300, 392, 44, 44, '#aab0ff', 0.2) +
+    oval(300, 392, 24, 24, '#fff3cf') +
+    path('M308 370A24 24 0 0 1 286 411A26 26 0 0 0 308 370Z', '#e6c9a0', 0.7) +
+    at(470, 400, bison(t, true), { scale: 0.76 }) +
+    falling(t, 262, 370)
+  );
+}
+
+function wideRoof(c, t) {
+  const top = 304;
+  const glass = `M-420 ${top}H${lean(545, top)}L${lean(545, 480)} 480H-420Z`;
+  const planks = range(22).map((i) => `M${-420 + 48 * i} 250V${sill}`);
+  return (
+    path(`M-230 250H${lean(604, 250)}L604 ${sill}H-230Z`, c.roof) +
+    leaned(line(planks.join(''), c.dim, 2.5, 0.32)) +
+    `<clipPath id="${c.id('pane')}"><path d="${glass}"/></clipPath>` +
+    `<g clip-path="url(#${c.id('pane')})">` +
+    path(glass, c.sky) +
+    wideSky(c, t) +
+    leaned(
+      path(
+        `M20 ${top}h60V480h-60ZM100 ${top}h16V480h-16ZM196 ${top}h36V480h-36Z`,
+        '#fff',
+        c.by(0.2, 0.05)
+      )
+    ) +
+    '</g>' +
+    leaned(
+      path(`M-420 ${top - 20}H566V${sill}H545V${top}H-420Z`, c.oak) +
+        path(`M-420 ${top - 7}H552V${top}H-420Z`, c.dim, 0.35) +
+        line(`M-420 ${top - 17}H563`, c.edge, 2.5, 0.75) +
+        bars.map((x) => box(x - 6, top, 12, 480 - top, c.oak)).join('') +
+        line(bars.map((x) => `M${x - 4} ${top}V480`).join(''), c.edge, 1.8, 0.7) +
+        box(566, 240, 40, 252, c.beam) +
+        line('M569 240V486', c.grain, 3, 0.7)
+    ) +
+    path(`M-230 480H552L566 ${sill}H-230Z`, c.oak) +
+    box(-230, 490, 842, 28, c.beam, 6) +
+    line('M-230 494H606', c.grain, 2.5, 0.8) +
+    path('M-230 518H606L592 531H-230Z', c.dim, 0.2)
+  );
+}
+
+function wideShelf(c) {
+  return (
+    row(c, 834, 424, [
+      [26, 71, 'green'],
+      [18, 58, 'gold', 1],
+      [28, 75, 'wine', 2],
+    ]) +
+    moved(bust(c), [609, 236], [946, 424], 0.68) +
+    row(c, 982, 424, [[25, 72, 'navy', 1]]) +
+    row(c, 1070, 424, [[38, 74, 'cream']]) +
+    path('M698 438H1130V456H712Z', c.dim, 0.28) +
+    box(690, 424, 440, 17, c.oak, 6) +
+    line('M698 428H1130', c.edge, 2, 0.7)
+  );
+}
+
+/** Whoever leans back here with horns on his head leaves two holes, and the stuffing comes out. */
+function chair(c) {
+  const arm = (x) =>
+    path(
+      `M${x - 25} 698A25 25 0 0 1 ${x + 25} 698Q${x + 25} 714 ${x + 18} 726L${x + 16} 786Q${x} 791 ${x - 16} 786L${x - 18} 726Q${x - 25} 714 ${x - 25} 698Z`,
+      c.wine
+    ) +
+    line(
+      `M${x - 13} 698A13 13 0 1 1 ${x} 711M${x - 10} 730V780M${x + 10} 730V780`,
+      dark,
+      2.6,
+      0.6
+    ) +
+    line(`M${x - 15} 686Q${x - 9} 677 ${x + 1} 677`, '#fff', 4.5, 0.4) +
+    oval(x, 698, 4.5, 4.5, c.metal);
+  const hole = (x, y) =>
+    path(`M${x - 13} ${y + 2}l9-7l17 5l-4 12l-15 3Z`, c.ground, 0.75) +
+    path(`M${x - 9} ${y + 5}q-9-5-2-12q0-10 10-7q8-7 12 2q10 2 5 10q1 9-8 8q-8 6-17-1Z`, c.cream);
+  const dark = c.by('#5c1626', '#260f20');
+  const buttons = 'M882 622v.1M920 616v.1M958 622v.1M901 652v.1M939 652v.1';
+  return (
+    oval(920, 794, 136, 15, c.under) +
+    path('M824 780H844L840 802H831ZM996 780H1016L1009 802H1000Z', c.beam) +
+    path(
+      'M836 706C818 640 822 588 842 566C866 544 974 544 998 566C1018 588 1022 640 1004 706Z',
+      c.wine
+    ) +
+    line(
+      'M860 706C846 650 848 604 864 588C884 572 956 572 976 588C992 604 994 650 980 706',
+      dark,
+      9,
+      0.5
+    ) +
+    path(
+      'M860 706C846 650 848 604 864 588C884 572 956 572 976 588C992 604 994 650 980 706Z',
+      c.wine
+    ) +
+    line(
+      'M882 622Q872 604 872 588M882 622Q866 634 855 636M882 622Q896 634 901 652Q906 630 920 616Q904 604 900 580M920 616Q934 630 939 652Q944 634 958 622Q968 604 968 588M920 616Q936 604 940 580M958 622Q974 634 985 636M901 652Q888 668 884 692M939 652Q952 668 956 692M901 652Q920 664 939 652',
+      dark,
+      2.6,
+      0.6
+    ) +
+    line(buttons, c.metal, 7) +
+    line('M838 600Q842 580 856 571Q876 560 912 558', '#fff', 4, 0.35) +
+    hole(850, 580) +
+    hole(990, 582) +
+    path('M842 740H998V783Q920 791 842 783Z', c.wine) +
+    path('M842 740H998V756H842Z', dark, 0.5) +
+    path(
+      'M842 722Q842 698 866 696H974Q998 698 998 722Q998 748 980 749Q920 754 860 749Q842 748 842 722Z',
+      c.wine
+    ) +
+    line('M850 716Q848 697 870 696H970Q992 697 990 716', dark, 3, 0.6) +
+    line('M874 707Q900 704 936 705', '#fff', 5, 0.3) +
+    arm(838) +
+    arm(1002)
+  );
+}
+
+/** Rolled maps of the sky, all drawn by himself. */
+function maps(c) {
+  const roll = (x, y, long, angle, tone) =>
+    at(
+      x,
+      y,
+      box(-9, -long, 18, long, c[tone], 6) +
+        oval(0, 3 - long, 8.4, 4.4, c.by('#e7d3a4', '#9c8464')) +
+        oval(0, 3 - long, 4, 2, c.dim, 0.5) +
+        box(-9, -0.5 * long, 18, 6, c.wine),
+      { angle }
+    );
+  return (
+    oval(398, 797, 62, 11, c.under) +
+    roll(384, 740, 86, -13, 'cream') +
+    roll(414, 740, 78, 12, 'gold') +
+    roll(398, 740, 98, 1, 'cream') +
+    path('M364 712H432L425 794Q398 800 371 794Z', c.green) +
+    path('M362 706H434V717H362Z', c.brass) +
+    path(glint(398, 754, 15), c.metal)
+  );
+}
+
+/** The same ladder, but it goes on through the hatch in the roof. */
+function wideLadder(c) {
+  const rungs = (dy) =>
+    range(8)
+      .map((i) => `M1016 ${266 + 66 * i + dy}h46`)
+      .join('');
+  return (
+    path('M1024 240H1030L1034 772H1022ZM1072 240H1078L1088 772H1076Z', c.dim, 0.22) +
+    line(rungs(0), c.by('#d19a49', '#8a6040'), 12) +
+    line(rungs(-3), c.edge, 2, 0.5) +
+    path('M1008 240H1021L1016 772Q1010 777 1003 772Z', c.oak) +
+    path('M1058 240H1071L1077 772Q1070 777 1063 772Z', c.oak) +
+    line('M1011 240L1006 764M1061 240L1066 764', c.edge, 2, 0.55)
+  );
+}
+
+function drawWide(t, c) {
+  return (
+    wideRoom(c) +
+    wideRays(c) +
+    wideRoof(c, t) +
+    wideShelf(c) +
+    moved(lamp(c), [560, 398], [786, 424], 0.8) +
+    wideLadder(c) +
+    moved(grass(c), [306, 397], [-152, 492], 1) +
+    moved(telescope(c, 22, 470, 10), [404, 312], [655, 420], 0.7) +
+    oval(-158, 799, 68, 11, c.under) +
+    pile(c, 800, [
+      [-208, 100, 24, 'green'],
+      [-198, 84, 20, 'gold', true],
+      [-204, 90, 22, 'navy'],
+    ]) +
+    moved(saturn(c), [536, 186], [-158, 734], 1) +
+    maps(c) +
+    at(-20, 0, chair(c)) +
+    moved(tea(c, t), [562, 774], [738, 802], 0.86) +
+    moved(globe(c), [752, 776], [1052, 814], 0.86) +
+    (c.night
+      ? ''
+      : dust(t, [
+          [610, 556],
+          [690, 330],
+          [718, 384],
+        ]))
+  );
+}
+
 export const place = {
   ms: 12000,
-  draw(t, scope, { night = false } = {}) {
-    const c = light(scope, night);
+  wide: true,
+  draw(t, scope, { night = false, wide = false } = {}) {
+    const c = light(scope, night, wide);
+    const open = `<defs>${c.defs}</defs><g stroke-linecap="round" stroke-linejoin="round">`;
+    if (wide) return open + drawWide(t, c) + '</g>';
     return (
-      `<defs>${c.defs}</defs><g stroke-linecap="round" stroke-linejoin="round">` +
+      open +
       room(c) +
       rays(c) +
       roof(c, t) +
@@ -669,7 +965,16 @@ export const place = {
       ]) +
       tea(c, t) +
       globe(c) +
-      (night ? '' : dust(t)) +
+      (night
+        ? ''
+        : dust(t, [
+            [500, 134],
+            [470, 282],
+            [518, 276],
+            [488, 336],
+            [576, 286],
+            [610, 280],
+          ])) +
       '</g>'
     );
   },

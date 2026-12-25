@@ -50,10 +50,10 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 export const useWide = () => useWindowDimensions().width >= 900;
 /**
  * How much height there is: enough, less than that beside the bars of a phone browser, or only what
- * the keyboard of a phone leaves.
+ * the keyboard of a phone or a tablet leaves.
  */
 export function useRoom(): 'full' | 'low' | 'tight' {
-  const { width, height } = useWindowDimensions();
-  if (width < 900 && height < 540) return 'tight';
+  const { height } = useWindowDimensions();
+  if (height < 540) return 'tight';
   return height < 720 ? 'low' : 'full';
 }

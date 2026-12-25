@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  begunIn,
   currentTask,
   initial,
   open,
@@ -69,4 +70,20 @@ test('a look ahead is over as soon as the lesson is next', () => {
     now.queue,
     tasks.map((t) => t.id)
   );
+});
+
+test('a look ahead does not choose the exercises of the real lesson', () => {
+  const ahead = open(initial('ru'), lesson, true);
+  assert.equal(begunIn(holding(ahead), lesson, true), ahead);
+  assert.equal(begunIn(holding(ahead), lesson, false), undefined);
+  const real = start(lesson, initial('ru'));
+  assert.equal(begunIn(holding(real), lesson, true), real);
+});
+
+test('a lesson remembers what was known when it began', () => {
+  const p = { ...initial('ru'), mistakes: ['a'], memory: { już: { step: 0, due: 1 } } };
+  const session = start(lesson, p);
+  const more = { ...p, mistakes: [], memory: { ...p.memory, jeszcze: { step: 0, due: 1 } } };
+  const again = open({ ...more, sessions: { [lesson.id]: session } }, lesson, false);
+  assert.deepEqual(again.before, { mistakes: ['a'], memory: p.memory });
 });

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { sameWords } from './grade.ts';
 import { hush, read } from './reader.ts';
 import type { Failure, Listening } from './voice.ts';
-import { clipKey, profiles } from './voice-profiles.ts';
+import { clipKey, profiles, voiceOf } from './voice-profiles.ts';
 import type { Actor, Line } from './schema.ts';
 
 type Mode = 'speaking' | 'listening' | Failure | null;
@@ -120,11 +120,10 @@ export function browserVoice(
       });
       try {
         const utterance = new Utterance(text);
-        const polish = synth.getVoices?.().filter((v) => /^pl(?:[-_]|$)/i.test(v.lang)) ?? [];
-        const device = polish.find((v) => v.localService) ?? polish[0];
-        if (device) utterance.voice = device;
+        const own = voiceOf(actor, synth.getVoices?.() ?? []);
+        if (own) utterance.voice = own.voice;
         utterance.lang = 'pl-PL';
-        utterance.pitch = profiles[actor].pitch;
+        utterance.pitch = own?.pitch ?? profiles[actor].pitch;
         utterance.rate = speed;
         utterance.onboundary = ({ charIndex, charLength }) => {
           if (playback.current()) said = () => charIndex + (charLength || 1);

@@ -1,5 +1,8 @@
 // Pan Rudek's kitchen in an old tenement house. By day the sun comes in from the courtyard and warms
 // his armchair. In the evening the lamp behind the armchair takes over.
+// It is drawn twice: on 900 × 900, and as a strip for a laptop (x -210 to 1110, y 260 to 864). On
+// the strip nothing starts above 343, and what matters is above 450 or below 640, because the
+// speech bubble is between them. What repeats is a pattern or a stamp there, to keep it short.
 
 const tau = 2 * Math.PI;
 const n = (v) => Math.round(v * 100) / 100;
@@ -127,23 +130,29 @@ function brushes(scope, night) {
 }
 
 /** Wallpaper above, painted boards below, chequered tiles in front. */
-function room(k) {
+function room(k, wide) {
   const { path, box, line, down, at } = k;
+  const [left, top, width, rail, half] = wide ? [-230, 240, 1360, 562, 10] : [0, 0, 900, 418, 6];
+  const x = (c, r) => 450 + (84 * (c - 0.3)) / (1 - 0.1 * r);
   const tile = (row, col) => {
     const y = (r) => 420 + 280 / (1 - 0.1 * r);
-    const x = (c, r) => 450 + (84 * (c - 0.3)) / (1 - 0.1 * r);
     const p = (c, r) => n(x(c, r)) + ' ' + n(y(r));
+    if (wide)
+      return `M${p(col, row)}H${n(x(col + 1, row))}L${p(col + 1, row + 1)}H${n(x(col, row + 1))}Z`;
     return `M${p(col, row)}L${p(col + 1, row)}L${p(col + 1, row + 1)}L${p(col, row + 1)}Z`;
   };
-  const tiles = range(5).flatMap((row) =>
-    range(12)
+  const tiles = range(wide ? 4 : 5).flatMap((row) =>
+    range(2 * half)
       .filter((col) => (row + col) % 2)
-      .map((col) => tile(row, col - 6))
+      .map((col) => col - half)
+      .filter((col) => !wide || Math.abs(x(col + 0.5, row + 1) - 450) < 740)
+      .map((col) => tile(row, col))
   );
   const boards = (from) =>
     range(19)
       .map((i) => `M${from + 48 * i} 446V670`)
       .join('');
+  const plank = () => line('M10-9V90', groove, 2.5, 0.55) + line('M13-9V90', edge, 1.5, 0.55);
   // Leaves? No, fish.
   const fish = 'M-12 0Q-1-9 9-1L17-6L15 1L18 8L9 3Q-1 9-12 0Z';
   // The big surfaces have evening colours of their own: deep and full, never grey.
@@ -173,27 +182,28 @@ function room(k) {
   return k.under(false, () => {
     const shoal = at(24, 24, path(fish, print), -58) + at(67, 70, path(fish, print), -122);
     return (
-      box(0, 0, 900, 440, 0, down(...wall)) +
-      box(0, 0, 900, 420, 0, k.pattern(86, 92, shoal), 0.5) +
-      box(0, 430, 900, 260, 0, down(...wood)) +
-      line(boards(20), groove, 2.5, 0.55) +
-      line(boards(23), edge, 1.5, 0.55) +
-      box(0, 418, 900, 20, 0, down(...trim)) +
-      box(0, 438, 900, 8, 0, groove, 0.45) +
-      box(0, 672, 900, 30, 0, down(...base)) +
-      box(0, 682, 900, 2.5, 0, groove, 0.3) +
-      path('M0 700H900V900H0Z', down(...floor)) +
+      box(left, top, width, rail + 22 - top, 0, down(...wall)) +
+      box(left, top, width, rail + 2 - top, 0, k.pattern(86, 92, shoal), 0.5) +
+      box(left, rail + 12, width, 678 - rail, 0, down(...wood)) +
+      (wide
+        ? at(left, 590, box(0, 0, width, 80, 0, k.pattern(48, 80, plank())))
+        : line(boards(20), groove, 2.5, 0.55) + line(boards(23), edge, 1.5, 0.55)) +
+      box(left, rail, width, 20, 0, down(...trim)) +
+      box(left, rail + 20, width, 8, 0, groove, 0.45) +
+      box(left, 672, width, 30, 0, down(...base)) +
+      box(left, 682, width, 2.5, 0, groove, 0.3) +
+      path(`M${left} 700H${left + width}V900H${left}Z`, down(...floor)) +
       path(tiles.join(''), down(...tint)) +
-      box(0, 700, 900, 10, 0, groove, 0.4)
+      box(left, 700, width, 10, 0, groove, 0.4)
     );
   });
 }
 
 /** The neighbours' washing: whoever knows the town knows whose it is. */
-function washing(k) {
+function washing(k, wide) {
   const { path, line, at } = k;
   return (
-    line('M480 230Q560 250 616 224', '#6d7f86', 1.5) +
+    line(wide ? 'M480 230Q560 250 632 220' : 'M480 230Q560 250 616 224', '#6d7f86', 1.5) +
     at(
       525,
       239,
@@ -218,8 +228,8 @@ function washing(k) {
   );
 }
 
-function courtyard(k) {
-  const { path, box, line, down, halo, oval, night } = k;
+function courtyard(k, wide) {
+  const { path, box, line, down, halo, oval, night, at } = k;
   const tones = night
     ? {
         near: ['#3b4680', '#2b3468'],
@@ -241,41 +251,42 @@ function courtyard(k) {
         pane: '#7399a0',
         leaf: ['#7fb673', '#a3d189'],
       };
-  const panes = [
-    [398, 236],
-    [438, 236],
-    [398, 302],
-    [438, 302],
-    [596, 312],
-  ];
+  const panes = [[398, 236], [438, 236], [398, 302], [438, 302], ...(wide ? [] : [[596, 312]])];
+  const [end, moon, high] = wide ? [670, 556, 204] : [620, 540, 163];
+  const spire = path(
+    'M576 300V196Q576 190 580 188Q574 180 580 172Q585 166 586 152Q587 166 592 172Q598 180 592 188Q596 190 596 196V300Z',
+    tones.haze
+  );
+  const cloud = path(
+    'M396 176C392 164 404 156 414 160C420 144 446 144 452 158C466 156 472 168 466 178Z',
+    '#ffffff',
+    0.9
+  );
   const each = (draw) => panes.map(([x, y]) => draw(x, y)).join('');
   return (
     box(
       380,
       100,
-      240,
+      end - 380,
       310,
       0,
       night ? down('#141f56', '#33428c', '#9a83c4') : down('#8fcfeb', '#cdeaea', '#fff0c8')
     ) +
     (night
-      ? halo(540, 163, 54, 54, ['#93a9ff', 0.66]) +
-        oval(540, 163, 17, 17, '#fff4cf') +
-        oval(535, 159, 4, 4, '#ecd9a4', 0.7) +
-        oval(546, 168, 3, 3, '#ecd9a4', 0.7) +
-        line('M401 158v.1M436 144v.1M468 170v.1M598 142v.1', '#ffffff', 3) +
-        line('M418 172v.1M455 156v.1M516 192v.1M562 196v.1', '#ffffff', 2, 0.7)
-      : path(
-          'M396 176C392 164 404 156 414 160C420 144 446 144 452 158C466 156 472 168 466 178Z',
-          '#ffffff',
-          0.9
-        )) +
-    path(
-      'M576 300V196Q576 190 580 188Q574 180 580 172Q585 166 586 152Q587 166 592 172Q598 180 592 188Q596 190 596 196V300Z',
-      tones.haze
-    ) +
-    path('M506 400V296H620V400Z', down(...tones.far)) +
-    path('M498 298L522 264H620V298Z', tones.roof) +
+      ? halo(moon, high, 54, 54, ['#93a9ff', 0.66]) +
+        oval(moon, high, 17, 17, '#fff4cf') +
+        oval(moon - 5, high - 4, 4, 4, '#ecd9a4', 0.7) +
+        oval(moon + 6, high + 5, 3, 3, '#ecd9a4', 0.7) +
+        (wide
+          ? line('M502 196v.1M524 236v.1M588 192v.1', '#ffffff', 3)
+          : line('M401 158v.1M436 144v.1M468 170v.1M598 142v.1', '#ffffff', 3) +
+            line('M418 172v.1M455 156v.1M516 192v.1M562 196v.1', '#ffffff', 2, 0.7))
+      : wide
+        ? at(150, 40, cloud)
+        : cloud) +
+    (wide ? at(-86, 48, spire) : spire) +
+    path(`M${wide ? 512 : 506} 400V296H${end}V400Z`, down(...tones.far)) +
+    path(`M${wide ? 512 : 498} 298L522 264H${end}V298Z`, tones.roof) +
     path('M380 400V216H468V400Z', down(...tones.near)) +
     path('M468 216H484V400H468Z', tones.side) +
     path('M408 186V160H426V186Z', tones.side) +
@@ -302,15 +313,17 @@ function courtyard(k) {
       tones.trim,
       2.5
     ) +
-    washing(k) +
-    path(
-      'M452 412C436 392 444 368 464 368C466 346 498 340 510 358C530 352 542 368 538 386C548 394 546 412 536 412Z',
-      tones.leaf[0]
-    ) +
-    path(
-      'M462 388C456 374 470 362 482 370C488 356 508 360 508 374C498 370 492 376 488 384C478 378 468 382 462 388Z',
-      tones.leaf[1]
-    )
+    (wide
+      ? at(33, 2, washing(k, wide))
+      : washing(k) +
+        path(
+          'M452 412C436 392 444 368 464 368C466 346 498 340 510 358C530 352 542 368 538 386C548 394 546 412 536 412Z',
+          tones.leaf[0]
+        ) +
+        path(
+          'M462 388C456 374 470 362 482 370C488 356 508 360 508 374C498 370 492 376 488 384C478 378 468 382 462 388Z',
+          tones.leaf[1]
+        ))
   );
 }
 
@@ -358,9 +371,15 @@ function bird(k, t) {
   );
 }
 
+/** Two places for a stamp, side by side. */
+const pair = (apart) => [
+  [0, 0, 0, 1],
+  [apart, 0, 0, 1],
+];
+
 /** Bird? What bird? And yet these hang where a paw finds them at once. */
-function binoculars(k) {
-  const { line, solid, oval, box } = k;
+function binoculars(k, wide) {
+  const { stamp, line, solid, oval, box } = k;
   const barrel = (x) =>
     solid(
       `M${x - 7} 334H${x + 7}L${x + 10} 364Q${x + 10} 369 ${x + 5} 369H${x - 5}Q${x - 10} 369 ${x - 10} 364Z`,
@@ -373,13 +392,42 @@ function binoculars(k) {
     oval(x, 367, 8.5, 3, '#8fc4d8');
   return (
     line('M498 300C490 308 484 318 485 330M498 300C506 308 512 318 511 330', '#8a5a3c', 3) +
-    barrel(486) +
-    barrel(510) +
+    (wide ? stamp(barrel(486), pair(24)) : barrel(486) + barrel(510)) +
     box(493, 342, 10, 9, 3, '#d9a441')
   );
 }
 
-function windowed(k, t) {
+/** The outlines of the window, from the shadow around it to the edges that the lamp lights. */
+const windows = {
+  square: {
+    around: 'M328 424V122Q498 56 672 122V432Z',
+    frame: 'M338 420V120Q498 66 658 120V420Z',
+    hollow: 'M352 420V128Q498 80 644 128V420Z',
+    left: 'M352 420V128L374 141V412Z',
+    right: 'M622 141L644 128V420L622 412Z',
+    sash: 'M374 412V141Q498 98 622 141V412Z',
+    glass: 'M387 400V150Q498 112 609 150V400Z',
+    glare: 'M470 120H494L387 330V282ZM609 214L506 400H474L609 156Z',
+    seam: 'M388.5 400V151Q498 113.5 607.5 151',
+    sill: 'M334 406H662Q670 406 670 414V424Q670 432 662 432H334Q326 432 326 424V414Q326 406 334 406Z',
+    gleam: 'M657 124V402M643 134V404',
+  },
+  wide: {
+    around: 'M534 560V368Q725 322 922 368V572Z',
+    frame: 'M544 556V366Q725 330 906 366V556Z',
+    hollow: 'M558 556V374Q725 342 892 374V556Z',
+    left: 'M558 556V374L580 386V548Z',
+    right: 'M870 386L892 374V556L870 548Z',
+    sash: 'M580 548V386Q725 356 870 386V548Z',
+    glass: 'M593 536V395Q725 370 857 395V536Z',
+    glare: 'M690 360H714L615 548H567ZM857 424L790 548H758L857 366Z',
+    seam: 'M594.5 536V396Q725 371.5 855.5 396',
+    sill: 'M540 542H910Q918 542 918 550V560Q918 568 910 568H540Q532 568 532 560V550Q532 542 540 542Z',
+    gleam: 'M905 370V538M891 380V540',
+  },
+};
+
+function windowed(k, t, wide) {
   const { path, box, line, down, across, clip, at, solid, under, night } = k;
   // By day the sun lights the right side of the thick wall, in the evening the lamp lights the left.
   const [frame, sash, seam, hollow, left, right, shade] = night
@@ -401,41 +449,42 @@ function windowed(k, t) {
         ['#fff8de', '#fbdf9c'],
         '#dccfae',
       ];
+  const cut = windows[wide ? 'wide' : 'square'];
+  const bars = () =>
+    wide
+      ? box(716, 368, 18, 178, 4, down(...sash)) + box(732, 372, 3, 172, 0, seam, 0.7)
+      : box(374, 204, 248, 15, 3, down(...sash)) +
+        box(374, 218, 248, 4, 0, seam, 0.7) +
+        box(489, 122, 18, 290, 4, down(...sash)) +
+        box(505, 126, 3, 282, 0, seam, 0.7);
+  const handle = () => line('M498 292V304', '#d9a441', 7) + under(0.36, () => binoculars(k, wide));
   return under(
     false,
     () =>
-      path('M328 424V122Q498 56 672 122V432Z', k.night ? '#0d3431' : '#5f8767', 0.24) +
-      path('M338 420V120Q498 66 658 120V420Z', down(...frame)) +
-      path('M352 420V128Q498 80 644 128V420Z', hollow) +
-      path('M352 420V128L374 141V412Z', across(...left)) +
-      path('M622 141L644 128V420L622 412Z', across(...right)) +
-      path('M374 412V141Q498 98 622 141V412Z', down(...sash)) +
+      path(cut.around, k.night ? '#0d3431' : '#5f8767', 0.24) +
+      path(cut.frame, down(...frame)) +
+      path(cut.hollow, hollow) +
+      path(cut.left, across(...left)) +
+      path(cut.right, across(...right)) +
+      path(cut.sash, down(...sash)) +
       clip(
-        'M387 400V150Q498 112 609 150V400Z',
-        courtyard(k) +
-          at(564, 402, bird(k, t)) +
-          path(
-            'M470 120H494L387 330V282ZM609 214L506 400H474L609 156Z',
-            night ? '#ffe2a0' : '#ffffff',
-            night ? 0.07 : 0.16
-          )
+        cut.glass,
+        (wide ? at(207, 200, courtyard(k, wide)) : courtyard(k)) +
+          (wide ? at(822, 541, bird(k, t), 0, 0.86) : at(564, 402, bird(k, t))) +
+          path(cut.glare, night ? '#ffe2a0' : '#ffffff', night ? 0.07 : 0.16)
       ) +
-      line('M388.5 400V151Q498 113.5 607.5 151', seam, 3, 0.8) +
-      box(374, 204, 248, 15, 3, down(...sash)) +
-      box(374, 218, 248, 4, 0, seam, 0.7) +
-      box(489, 122, 18, 290, 4, down(...sash)) +
-      box(505, 126, 3, 282, 0, seam, 0.7) +
-      box(334, 430, 328, 13, 6, k.night ? '#0d3431' : '#5f8767', 0.4) +
-      solid(
-        'M334 406H662Q670 406 670 414V424Q670 432 662 432H334Q326 432 326 424V414Q326 406 334 406Z',
-        sash[0],
-        shade,
-        0,
-        8
+      line(cut.seam, seam, 3, 0.8) +
+      bars() +
+      box(
+        ...(wide ? [540, 566, 370] : [334, 430, 328]),
+        13,
+        6,
+        k.night ? '#0d3431' : '#5f8767',
+        0.4
       ) +
-      (night ? k.gleam('M657 124V402M643 134V404', 2.5, 0.5) : '') +
-      line('M498 292V304', '#d9a441', 7) +
-      under(0.36, () => binoculars(k))
+      solid(cut.sill, sash[0], shade, 0, 8) +
+      (night ? k.gleam(cut.gleam, 2.5, 0.5) : '') +
+      (wide ? at(227, 84, handle()) : handle())
   );
 }
 
@@ -498,7 +547,7 @@ function cup(k, tone, dark, band) {
   );
 }
 
-function plant(k) {
+function plant(k, wide) {
   const { line, solid, at } = k;
   const [pale, leaf, shady] = ['#86c283', '#69ab74', '#4d8f62'];
   return (
@@ -507,7 +556,7 @@ function plant(k) {
       [196, 112, -50, 1.1, leaf],
       [232, 112, 40, 1.1, shady],
       [214, 110, -8, 1.3, pale],
-      [206, 114, -28, 0.95, leaf],
+      ...(wide ? [] : [[206, 114, -28, 0.95, leaf]]),
       [226, 112, 22, 1, leaf],
       [252, 128, 62, 0.95, shady],
       [257, 152, 118, 1, pale],
@@ -531,28 +580,81 @@ function plant(k) {
   );
 }
 
-function cupboard(k) {
-  const { box, down, oval, at, path, line, solid, under, night, halo } = k;
+function plates(k) {
+  const { box, down, oval, solid, under } = k;
   const plate = (x, r, tone) =>
     oval(x + 2, 285 - r, r, r, '#c9b388') +
     oval(x, 284 - r, r, r, down('#ffffff', '#f0e4c9')) +
     oval(x, 284 - r, 0.72 * r, 0.72 * r, tone) +
     oval(x, 284 - r, 0.62 * r, 0.62 * r, '#fffaf0');
+  return (
+    under('#fff1d2', () => plate(106, 32, '#6fa3c4') + plate(148, 25, '#d98268')) +
+    under(
+      '#f4d3a8',
+      () =>
+        solid(
+          'M180 286Q174 286 174 279V244Q174 234 182 232H214Q222 234 222 244V279Q222 286 216 286Z',
+          '#d2854f',
+          '#9a5533',
+          8,
+          0
+        ) + box(177, 224, 42, 12, 5, down('#fff3d8', '#e3cfa4'))
+    )
+  );
+}
+
+const cups = (k) =>
+  k.under(
+    '#f6e2c6',
+    () =>
+      k.at(87, 388, cup(k, '#fff6e0', '#dcc190', '#3f7a5c'), 0, 0.88) +
+      k.at(142, 388, cup(k, '#ef8a6c', '#bf5542'), 0, 0.88) +
+      k.at(197, 388, cup(k, '#8fc0e2', '#5b90be'), 0, 0.88)
+  );
+
+/**
+ * The cupboard with the plates above and the cups below. On the strip it is a sideboard, and there
+ * they stand side by side.
+ */
+function cupboard(k, wide) {
+  const { box, down, path, line, solid, at, under, night, halo } = k;
   // In the evening a small lamp under each of the boards shines on what stands there.
   const [front, shade, board, niche, seam] = night
     ? ['#5c9f8b', '#2f6b5c', '#79b69d', ['#ffe5a4', '#cba350', '#6c7640'], '#5d6a2c']
     : ['#fdf6e4', '#dcc89c', '#fffaf0', ['#5f866a', '#7ea283', '#98b896'], '#47694f'];
   const shelf = (y, h) =>
     box(62, y, 172, h, 5, down(...niche)) +
-    line(
-      `M96 ${y + 4}v${h - 6}M131 ${y + 4}v${h - 6}M166 ${y + 4}v${h - 6}M201 ${y + 4}v${h - 6}`,
-      seam,
-      2,
-      0.28
-    ) +
+    (wide
+      ? ''
+      : line(
+          `M96 ${y + 4}v${h - 6}M131 ${y + 4}v${h - 6}M166 ${y + 4}v${h - 6}M201 ${y + 4}v${h - 6}`,
+          seam,
+          2,
+          0.28
+        )) +
     (night
       ? box(110, y, 76, 6, 3, '#fff6d4') + halo(148, y, 96, 74, ['#fff0b4', 0.75])
       : box(62, y, 172, 13, 5, seam, 0.4) + box(62, y, 9, h, 4, seam, 0.3));
+  if (wide)
+    return under(
+      false,
+      () =>
+        k.shadow(-34, 752, 184, 13, 0.5) +
+        line('M-176 730L-180 748M106 730L110 748', night ? '#6f4426' : '#8a5632', 12) +
+        solid('M-194 612H124V726Q124 736 114 736H-184Q-194 736-194 726Z', front, shade, 7, 6) +
+        at(-228, 389, shelf(298, 90) + cups(k), 0, 0.8) +
+        at(-80, 467.4, shelf(200, 88) + plates(k), 0, 0.8) +
+        solid(
+          'M-196 598H126Q135 598 133 606L130 616Q128 621 121 621H-191Q-198 621-200 616L-203 606Q-205 598-196 598Z',
+          board,
+          shade,
+          3,
+          7
+        ) +
+        (night ? halo(-42, 664, 270, 150, ['#ffdf94', 0.3], ['#ffd27a', 0.12, 0.55]) : '') +
+        under(0.2, () => at(32, 466, plant(k, wide), 0, -0.85, 0.85)) +
+        under('#e9cfa6', () => notebook(k))
+    );
   return under(
     false,
     () =>
@@ -564,27 +666,10 @@ function cupboard(k) {
       solid('M46 180H250V396Q250 406 240 406H56Q46 406 46 396Z', front, shade, 7, 5) +
       shelf(200, 88) +
       shelf(298, 90) +
-      under('#fff1d2', () => plate(106, 32, '#6fa3c4') + plate(148, 25, '#d98268')) +
-      under(
-        '#f4d3a8',
-        () =>
-          solid(
-            'M180 286Q174 286 174 279V244Q174 234 182 232H214Q222 234 222 244V279Q222 286 216 286Z',
-            '#d2854f',
-            '#9a5533',
-            8,
-            0
-          ) + box(177, 224, 42, 12, 5, down('#fff3d8', '#e3cfa4'))
-      ) +
+      plates(k) +
       box(58, 286, 180, 12, 3, board) +
       box(62, 294, 172, 4, 0, shade, 0.6) +
-      under(
-        '#f6e2c6',
-        () =>
-          at(87, 388, cup(k, '#fff6e0', '#dcc190', '#3f7a5c'), 0, 0.88) +
-          at(142, 388, cup(k, '#ef8a6c', '#bf5542'), 0, 0.88) +
-          at(197, 388, cup(k, '#8fc0e2', '#5b90be'), 0, 0.88)
-      ) +
+      cups(k) +
       solid(
         'M42 156H254Q262 156 260 164L256 180Q254 186 246 186H50Q42 186 40 180L36 164Q34 156 42 156Z',
         board,
@@ -597,6 +682,44 @@ function cupboard(k) {
           halo(148, 296, 210, 190, ['#ffdf94', 0.3], ['#ffd27a', 0.12, 0.55])
         : '') +
       under(0.16, () => plant(k))
+  );
+}
+
+/** He writes something down in it, and nobody knows what. */
+const notebook = ({ box, line }) =>
+  box(30, 588, 66, 10, 2, '#a23b34') +
+  box(34, 590, 62, 5, 1, '#fff3d8') +
+  line('M46 584L84 583', '#e8b04a', 5) +
+  line('M46 584L41 584.5', '#3a2c2a', 3);
+
+/** His greatest catch. It got away from the plate, but not from him. */
+function trophy(k) {
+  const { at, solid, path, line, oval } = k;
+  const board =
+    'M-84-30C-60-40 60-40 84-30C92-12 92 12 84 30C60 40-60 40-84 30C-92 12-92-12-84-30Z';
+  return at(
+    368,
+    386,
+    path('M-80-24C-56-34 70-36 92-24C100-8 98 22 90 38C66 48-56 48-78 38Z', '#2c4a3c', 0.22) +
+      solid(board, '#b9794c', '#7d4a30', 5, 5) +
+      line(
+        'M-74-23C-54-31 54-31 74-23C80-8 80 8 74 23C54 31-54 31-74 23C-80 8-80-8-74-23Z',
+        '#8f5838',
+        2.5,
+        0.6
+      ) +
+      line(
+        'M-26 0Q10 5 46 0M-14-15Q-8 0-14 16M2-14Q8 1 2 16M18-12Q24 1 18 14M33-9Q38 1 33 10',
+        '#fff0d2',
+        5
+      ) +
+      path(
+        'M-62 6C-56-18-34-20-24-12C-20-4-20 6-24 13C-34 20-50 18-58 12L-46 6ZM42 0L66-17Q58 0 66 17Z',
+        '#fff0d2'
+      ) +
+      oval(-40, -4, 4.5, 4.5, '#7d4a30'),
+    -4,
+    0.88
   );
 }
 
@@ -759,7 +882,7 @@ function plaid(k) {
   );
 }
 
-function floorLamp(k) {
+function floorLamp(k, wide) {
   const { path, line, across, night, at } = k;
   // Two or three tassels were too tempting.
   const tassels = range(20).filter((i) => ![14, 15, 17].includes(i));
@@ -778,11 +901,11 @@ function floorLamp(k) {
     line('M-78 4H78', '#cf9444', 8) +
     line(tassels.map((i) => `M${8 * i - 76} 8v10`).join('') + 'M52 8Q56 22 50 32', '#e6b05a', 3.8) +
     line('M-40-108H40', '#cf9444', 6);
-  return at(768, 402, art);
+  return wide ? at(992, 440, art, 0, 0.8) : at(768, 402, art);
 }
 
-function radiator(k) {
-  const { box, across, solid, line, path, oval, under, night } = k;
+function radiator(k, wide) {
+  const { at, box, across, solid, line, path, oval, under, night } = k;
   const rib = night
     ? under(false, () => across('#2c6557', '#4d8a76', '#d6c98e'))
     : across('#fffdf6', '#f8f1df', '#cdc8ab');
@@ -791,12 +914,26 @@ function radiator(k) {
     line('M352 690V740M352 690H368', '#cfcbb0', 8) +
     line('M345 678H359', '#c2543f', 8) +
     box(368, 664, 200, 60, 6, '#a9b295') +
-    range(8)
-      .map(
-        (i) =>
-          box(363 + 26 * i, 648, 25, 90, 12, rib) + box(372.5 + 26 * i, 670, 5, 44, 2.5, '#a9b295')
-      )
-      .join('') +
+    (wide
+      ? at(
+          363,
+          648,
+          box(
+            0,
+            0,
+            208,
+            90,
+            0,
+            k.pattern(26, 90, box(0, 0, 25, 90, 12, rib) + box(9.5, 22, 5, 44, 2.5, '#a9b295'))
+          )
+        )
+      : range(8)
+          .map(
+            (i) =>
+              box(363 + 26 * i, 648, 25, 90, 12, rib) +
+              box(372.5 + 26 * i, 670, 5, 44, 2.5, '#a9b295')
+          )
+          .join('')) +
     box(364, 648, 206, 14, 6, '#4c5a3c', 0.3) +
     under(
       '#e0ab90',
@@ -823,17 +960,30 @@ function radiator(k) {
   );
 }
 
+/** It rolled away from the armchair. Nobody pushed it. */
+const wool = (k) =>
+  k.shadow(604, 822, 34, 7) +
+  k.line('M622 812C660 836 690 796 726 812S800 838 884 790', '#c2543f', 3.5) +
+  k.oval(600, 798, 24, 24, '#93362c') +
+  k.oval(598, 796, 22, 22, '#dd6a52') +
+  k.oval(600, 798, 24, 24, k.volume()) +
+  k.line(
+    'M582 790Q600 776 618 786M578 800Q602 786 623 798M586 814Q590 792 612 778',
+    '#ffb396',
+    2.5,
+    0.7
+  );
+
 /** A mouse whose nose holds the whiskers, and they tell the time. */
-function mouseClock(k, t) {
-  const { oval, line, at, solid } = k;
+function mouseClock(k, t, wide) {
+  const { stamp, oval, line, at, solid } = k;
   const ear = (x) =>
     solid(`M${x} 278A18 18 0 1 1 ${x - 0.1} 278Z`, '#a3b6c4', '#7f94a8', 3, 3) +
     oval(x, 297, 10, 10, '#f4b6a8');
   return (
     k.path('M262 330A38 38 0 0 0 336 344Q330 378 298 374Q268 370 262 330Z', '#6f8f72', 0.25) +
     at(296, 356, line('M0 0C-8 24 14 40 4 62C-4 78-18 74-16 64', '#ea9f90', 5.5), 9 * swing(t, 3)) +
-    ear(272) +
-    ear(320) +
+    (wide ? stamp(ear(272), pair(48)) : ear(272) + ear(320)) +
     solid('M296 288A38 38 0 1 1 295.9 288Z', '#aebfcc', '#7f94a8', 5, 5) +
     oval(296, 326, 29, 29, '#e6dcc0') +
     oval(297, 327, 28, 28, '#fffaf0') +
@@ -869,21 +1019,76 @@ function slippers(k) {
   );
 }
 
+/** It gets darker toward the corners of the picture. */
+function corners({ under, box, glow, night }, ...picture) {
+  const tone = night ? '#062a2a' : '#3d8a62';
+  return under(false, () =>
+    box(...picture, 0, glow([tone, 0.5, 0], [tone, 1, night ? 0.42 : 0.3]))
+  );
+}
+
+/**
+ * What the sun or the moon throws into the room: a patch on the floor, and the way from the window
+ * to it, four times, so that its edges are soft.
+ */
+function fallen({ path, down, night }, patch, beam) {
+  const air = night ? '#5fc6ff' : '#fff3c2';
+  const fill = () => down([air, 0, night ? 0.06 : 0.19], [air, 1, night ? 0.02 : 0.07]);
+  return (
+    path(patch, air, night ? 0.2 : 0.8) +
+    [-9, 0, 9, 18].map((more) => path(beam(more), fill())).join('')
+  );
+}
+
+/** The kitchen as a strip: a sideboard, much wall, the window, and the armchair under its lamp. */
+function strip(k, t) {
+  const { halo, at, under, night } = k;
+  const beam = (more) =>
+    `M${590 - more} 566H${862 + more}L${1076 + more} 823H${735 - more}L${640 - more} 756Z`;
+  const light = night
+    ? halo(
+        992,
+        400,
+        560,
+        400,
+        ['#fff0b8', 0.9],
+        ['#f8cf70', 0.55, 0.2],
+        ['#c3c25e', 0.26, 0.5],
+        ['#7fb37a', 0, 1]
+      ) +
+      halo(-42, 640, 330, 220, ['#ffd884', 0.45], ['#b9bd5c', 0.2, 0.5], ['#7fb37a', 0, 1]) +
+      halo(960, 785, 350, 66, ['#ffe09a', 0.6], ['#e9c36c', 0.26, 0.5], ['#a8bf6c', 0, 1])
+    : halo(725, 460, 480, 300, ['#fffbe6', 0.8]) + halo(10, 480, 300, 240, ['#fffbe6', 0.8]);
+  const patch = 'M640 752H768L856 823H735ZM782 752H926L1085 823H872Z';
+  const art =
+    room(k, true) +
+    corners(k, -230, 240, 1360, 660) +
+    light +
+    under('#cfc7ae', () => trophy(k)) +
+    windowed(k, t, true) +
+    under(0.2, () => at(636, 550, moka(k), 0, -0.8, 0.8)) +
+    steam(k, 668, 476, t, 110, 13) +
+    under('#cfc7ae', () => at(-407, 114, mouseClock(k, t, true), 0, 0.85)) +
+    cupboard(k, true) +
+    under('#93b0a0', () => at(314, 180, radiator(k, true), 0, 0.77)) +
+    under(false, () => fallen(k, patch, beam) + floorLamp(k, true)) +
+    under('#c2a478', () => wool(k)) +
+    under(false, () => at(337, 126, armchair(k), 0, 0.85)) +
+    under('#c2a478', () => at(338, 94, slippers(k), 0, 0.9)) +
+    (night ? halo(992, 404, 210, 190, ['#ffe6a6', 0.4], ['#ffd27a', 0.12, 0.45]) : '');
+  return `<g stroke-linecap="round" stroke-linejoin="round">${k.defs()}${art}</g>`;
+}
+
 export const place = {
   ms: 9000,
-  draw(t, scope, { night = false } = {}) {
+  wide: true,
+  draw(t, scope, { night = false, wide = false } = {}) {
     const k = brushes(scope, night);
-    const { halo, glow, path, down, at, under, box } = k;
-    const corners = night ? '#062a2a' : '#3d8a62';
-    const air = night ? '#5fc6ff' : '#fff3c2';
+    if (wide) return strip(k, t);
+    const { halo, at, under } = k;
     const patch = 'M475 752L590 752L668 823H545ZM604 752L742 752L888 823H684Z';
-    // The way from the window to the patch on the floor, four times, so that its edges are soft.
     const beam = (more) =>
       `M${392 - more} 430H${640 + more}L${872 + more} 823H${581 - more}L${475 - more} 756Z`;
-    const beams = () => {
-      const fill = down([air, 0, night ? 0.06 : 0.19], [air, 1, night ? 0.02 : 0.07]);
-      return [-9, 0, 9, 18].map((more) => path(beam(more), fill)).join('');
-    };
     const light = night
       ? halo(
           768,
@@ -900,9 +1105,7 @@ export const place = {
       : halo(498, 260, 380, 330, ['#fffbe6', 0.8]);
     const art =
       room(k) +
-      under(false, () =>
-        box(0, 0, 900, 900, 0, glow([corners, 0.5, 0], [corners, 1, night ? 0.42 : 0.3]))
-      ) +
+      corners(k, 0, 0, 900, 900) +
       light +
       windowed(k, t) +
       under(0.2, () => at(424, 412, moka(k), 0, -1, 1)) +
@@ -910,7 +1113,7 @@ export const place = {
       cupboard(k) +
       under('#cfc7ae', () => mouseClock(k, t)) +
       under('#93b0a0', () => radiator(k)) +
-      under(false, () => path(patch, air, night ? 0.2 : 0.8) + beams() + floorLamp(k)) +
+      under(false, () => fallen(k, patch, beam) + floorLamp(k)) +
       under(false, () => armchair(k)) +
       under('#c2a478', () => slippers(k)) +
       // The lamp also shines into the air in front of it.

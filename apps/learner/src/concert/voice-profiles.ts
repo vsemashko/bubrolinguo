@@ -13,6 +13,37 @@ export const profiles = {
   dzejson: { pitch: 0.765, rate: 1.07 },
 } satisfies Record<Actor, { pitch: number; rate: number }>;
 
+const men: Actor[] = ['teodor', 'rudek', 'professor', 'dzejson'];
+/** The Polish men among the voices of Apple, Microsoft and others. All the rest are women. */
+const manly = /krzysztof|marek|jacek|adam|mężczyzna|(^|[^e])male/i;
+/** Voices that were downloaded on purpose sound better than the ones that were there. */
+type Device = Pick<SpeechSynthesisVoice, 'name' | 'lang' | 'localService'>;
+const rank = ({ name, localService }: Device) =>
+  (localService ? 0 : 2) + (/premium|enhanced|neural/i.test(name) ? 0 : 1);
+
+/**
+ * Who reads for a character: a Polish voice of the same sex, and another one for the next character
+ * if there are several. With a single voice only the pitch tells them apart.
+ */
+export function voiceOf<Voice extends Device>(
+  actor: Actor,
+  voices: Voice[]
+): { voice: Voice; pitch: number } | undefined {
+  const polish = voices
+    .filter((v) => /^pl(?:[-_]|$)/i.test(v.lang))
+    .sort((a, b) => rank(a) - rank(b));
+  const man = men.includes(actor);
+  const own = polish.filter((v) => manly.test(v.name) === man);
+  // A voice from the network is better than none, but it needs a moment to begin.
+  const near = own.filter((v) => v.localService || !polish.some((x) => x.localService));
+  const pool = near.length ? near : polish.slice(0, 1);
+  if (!pool.length) return undefined;
+  const same = (Object.keys(actors) as Actor[]).filter((a) => men.includes(a) === man);
+  const voice = pool[same.indexOf(actor) % pool.length];
+  const { pitch } = profiles[actor];
+  return { voice, pitch: man && manly.test(voice.name) ? Math.min(1.05, pitch + 0.1) : pitch };
+}
+
 export const clipKey = (actor: Actor, text: string) => JSON.stringify([actor, text]);
 
 // Reviews and saved sessions can move a task to a different host.

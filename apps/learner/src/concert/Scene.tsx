@@ -54,12 +54,12 @@ export function Scene({
         onLayout={held ? undefined : (e) => setLast({ height: e.nativeEvent.layout.height, page })}
         style={[
           ui.scene,
-          wide && [ui.framed, { maxHeight: heights[size] }],
+          wide && [ui.framed, { maxHeight: room === 'tight' ? 128 : heights[size] }],
           kept !== undefined && [ui.held, { flexBasis: kept }],
         ]}
       >
-        <View style={[ui.room, wide && ui.wideRoom]}>
-          <Place id={id} moving={reduced === false} />
+        <View style={wide ? StyleSheet.absoluteFill : ui.room}>
+          <Place id={id} moving={reduced === false} wide={wide} />
         </View>
         <View
           pointerEvents="none"
@@ -122,10 +122,19 @@ export function Sheet({
   children: ReactNode;
 }) {
   const wide = useWide();
+  const tight = useRoom() === 'tight';
   const box = useRef<View>(null);
   useGrowth(box, content);
   return (
-    <View ref={box} style={[ui.sheet, dense && ui.denseSheet, wide && ui.wideSheet]}>
+    <View
+      ref={box}
+      style={[
+        ui.sheet,
+        dense && ui.denseSheet,
+        wide && ui.wideSheet,
+        wide && tight && ui.tightSheet,
+      ]}
+    >
       {children}
     </View>
   );
@@ -159,7 +168,6 @@ const ui = StyleSheet.create({
     aspectRatio: 1,
     minHeight: '116%',
   },
-  wideRoom: { left: 0, right: 0 },
   veil: { ...StyleSheet.absoluteFillObject, backgroundColor: c.page, opacity: 0.32 },
   nightVeil: { opacity: 0.44 },
   lit: { opacity: 0 },
@@ -211,4 +219,5 @@ const ui = StyleSheet.create({
     paddingBottom: 28,
     backgroundColor: 'transparent',
   },
+  tightSheet: { paddingTop: 12, paddingBottom: 12 },
 });

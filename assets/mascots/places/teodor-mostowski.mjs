@@ -1,6 +1,10 @@
 // The studio of Teodor Mostowski, the architect: slate blue walls, sand-coloured wood, and a toy town
 // on the shelf that a tram can reach. By day the sun comes through the window on the left. In the
 // evening the globe lamp is the moon of the little town, and somebody is at home in its houses.
+//
+// The wide stage of a laptop has room for a longer bridge: it hangs above the longest sentence, the
+// beaver's lodge stays on the window sill at the left, and the tram now starts in a tunnel that he has
+// gnawed through his thickest books. The palace is too tall for that shelf and stands on the floor.
 const tau = 2 * Math.PI;
 const n = (v) => Math.round(v * 100) / 100;
 const clamp = (v) => Math.max(0, Math.min(1, v));
@@ -67,10 +71,22 @@ const paints = {
   ],
 };
 
+/** The same thing in another place: what was at `from` comes to `to`. */
+const put = (art, [x, y], [toX, toY], scale = 1) =>
+  at(toX - scale * x, toY - scale * y, art, { scale });
+
 /** The colours of the hour: paints as gradients with their light at the top left, and plain ones. */
-function light(scope, night) {
+function light(scope, night, wide) {
   const by = (day, evening) => (night ? evening : day);
-  const c = { night, by, id: (name) => scope + name };
+  const c = { night, wide, by, id: (name) => scope + name };
+  // What is there several times is drawn once on the wide stage, and then only shown again.
+  const known = new Set();
+  c.stamp = (name, art) => {
+    if (!wide) return art;
+    if (known.has(name)) return `<use href="#${scope}${name}"/>`;
+    known.add(name);
+    return `<g id="${scope}${name}">${art}</g>`;
+  };
   const define = (kind, name, stops, more = '') => {
     c[name] = `url(#${scope}${name})`;
     const list = stops.map(
@@ -117,7 +133,9 @@ function light(scope, night) {
         [0.5, dim, 0],
         [1, dim, by(0.55, 0.7)],
       ],
-      `gradientUnits="userSpaceOnUse" cx="${by(300, 560)}" cy="400" r="800"`
+      wide
+        ? `gradientUnits="userSpaceOnUse" cx="${by(240, 620)}" cy="430" r="960"`
+        : `gradientUnits="userSpaceOnUse" cx="${by(300, 560)}" cy="400" r="800"`
     ) +
     // The shade under a thing: dark in the middle, gone at the edge.
     define('radial', 'under', [
@@ -158,7 +176,9 @@ function light(scope, night) {
             [0.5, '#ffeec6', 0.6],
             [1, '#ffeec6', 0],
           ],
-          'gradientUnits="userSpaceOnUse" x1="230" y1="250" x2="600" y2="754"'
+          wide
+            ? 'gradientUnits="userSpaceOnUse" x1="230" y1="250" x2="620" y2="640"'
+            : 'gradientUnits="userSpaceOnUse" x1="230" y1="250" x2="600" y2="754"'
         ));
   // Windows and doors of the models: holes by day, light in the evening, or nobody is at home.
   c.pane = by('#86613f', '#ffe49a');
@@ -173,44 +193,51 @@ function light(scope, night) {
 
 /** The wall of big panels, the floor of planks, and the light that lies on them. */
 function room(c) {
+  const [left, top, right] = c.wide ? [-230, 240, 1130] : [0, 0, 900];
+  const width = right - left;
+  const columns = c.wide ? [-160, 90, 340, 590, 840, 1090] : [90, 340, 590, 840];
   const joints = (dx, y) =>
-    [90, 340, 590, 840].map((x) => `M${x + dx} 0V708`).join('') + `M0 ${y}H900`;
-  const screws = range(12).map((i) => {
-    const [x, y] = [90 + 250 * (i % 4), [14, 550, 576][Math.floor(i / 4)]];
-    return `M${x - 14} ${y}v.1M${x + 16} ${y}v.1`;
-  });
-  const planks = range(11).map((i) => {
-    const x = (i - 5) * 92;
+    columns.map((x) => `M${x + dx} ${top}V708`).join('') + `M${left} ${y}H${right}`;
+  const screws = (c.wide ? [550, 576] : [14, 550, 576])
+    .flatMap((y) => columns.map((x) => `M${x - 14} ${y}v.1M${x + 16} ${y}v.1`))
+    .join('');
+  const planks = range(c.wide ? 17 : 11).map((i) => {
+    const x = (i - (c.wide ? 8 : 5)) * 92;
     return `M${450 + x} 736L${n(450 + 1.42 * x)} 900`;
   });
   // Where the sun lands, pane by pane.
+  const [from, slant] = c.wide ? [66, 300] : [372, 236];
   const landed = range(4).map((i) => {
-    const p = (u, v) => `${n(372 + 210 * u + 236 * v)} ${n(764 + 92 * v)}`;
-    const [left, near] = [0.52 * (i % 2), i < 2 ? 0 : 0.56];
+    const p = (u, v) => `${n(from + 210 * u + slant * v)} ${n(764 + 92 * v)}`;
+    const [side, near] = [0.52 * (i % 2), i < 2 ? 0 : 0.56];
     const far = near + (i < 2 ? 0.5 : 0.44);
-    return `M${p(left, near)}L${p(left + 0.48, near)}L${p(left + 0.48, far)}L${p(left, far)}Z`;
+    return `M${p(side, near)}L${p(side + 0.48, near)}L${p(side + 0.48, far)}L${p(side, far)}Z`;
   });
+  const [glow, pool] = c.wide
+    ? [c.by([-90, 376, 560, 440], [1052, 388, 520, 470]), [820, 800, 520, 90]]
+    : [c.by([178, 226, 560, 440], [668, 200, 560, 540]), [600, 790, 520, 100]];
   return (
-    box(0, 0, 900, 740, c.wall) +
+    box(left, top, width, 740 - top, c.wall) +
     line(joints(0, 562), c.shade, 2, 0.13) +
     line(joints(2, 564), '#fff', 1.5, c.by(0.22, 0.05)) +
-    line(screws.join(''), c.shade, 5, 0.22) +
-    (c.night ? oval(668, 200, 560, 540, c.glow) : oval(178, 226, 560, 440, c.glow)) +
-    box(0, 710, 900, 26, c.paper) +
-    box(0, 0, 900, 736, c.corner) +
-    box(0, 736, 900, 164, c.floor) +
+    line(screws, c.shade, 5, 0.22) +
+    oval(...glow, c.glow) +
+    box(left, 710, width, 26, c.paper) +
+    box(left, top, width, 736 - top, c.corner) +
+    box(left, 736, width, 164, c.floor) +
     line(planks.join(''), c.ground, 2, 0.16) +
-    box(0, 734, 900, 7, c.ground, 0, 0.2) +
-    (c.night ? oval(600, 790, 520, 100, c.pool) : path(landed.join(''), '#fff3cf', 0.62))
+    box(left, 734, width, 7, c.ground, 0, 0.2) +
+    (c.night ? oval(...pool, c.pool) : path(landed.join(''), '#fff3cf', 0.62))
   );
 }
 
 /** The sun between the bars of the window, from `top` down to the floor. */
 function rays(c, top = 0) {
-  const slant = 0.73;
+  // On the wide stage the sun is lower, and the floor is nearer to the window.
+  const [slant, floor] = c.wide ? [1.15, 620] : [0.73, 770];
   const along = (x, y, to) => `${n(x + Math.max(0, to - y) * slant)} ${Math.max(y, to)}`;
   const ray = ([x1, y1, x2, y2]) =>
-    `M${along(x1, y1, top)}L${along(x2, y2, top)}L${along(x2, y2, 770)}L${along(x1, y1, 770)}Z`;
+    `M${along(x1, y1, top)}L${along(x2, y2, top)}L${along(x2, y2, floor)}L${along(x1, y1, floor)}Z`;
   const whole = [
     [82, 388, 288, 388],
     [288, 388, 288, 104],
@@ -247,24 +274,34 @@ const dust = (t) =>
 // the right one stands at 272.
 const cableAt = (u) => -114 + 360 * u * (1 - u);
 const deckAt = (u) => -40 * u * (1 - u);
-const cable = 'M-92 0Q-44-62 0-114Q136 66 272-114';
-const deck = 'M-98-1H0Q136-21 272-1H300V9H272Q136-11 0 9H-98Z';
-const ropes =
-  range(15)
-    .map((i) => `M${17 * (i + 1)} ${n(cableAt((i + 1) / 16))}V${n(deckAt((i + 1) / 16))}`)
-    .join('') + 'M-24-76V0M-48-46V0M-70-20V0';
-const truss =
-  'M0 7' +
-  range(16)
-    .map((i) => {
-      const [low, high] = [deckAt((i + 0.5) / 16) + 16, deckAt((i + 1) / 16) + 7];
-      return `L${17 * i + 8.5} ${n(low)}L${17 * (i + 1)} ${n(high)}`;
-    })
-    .join('') +
-  'M8 16Q136 6 264 16';
-const bulbs = range(7)
-  .map((i) => `M${34 * (i + 1)} ${n(cableAt((i + 1) / 8))}v.1`)
-  .join('');
+/** The lines of a bridge with so many ropes less one. The one on the wide stage is twice as long. */
+function span(cells) {
+  const end = 17 * cells;
+  return {
+    end,
+    cable: `M-92 0Q-44-62 0-114Q${end / 2} 66 ${end}-114`,
+    deck: `M-98-1H0Q${end / 2}-21 ${end}-1H${end + 28}V9H${end}Q${end / 2}-11 0 9H-98Z`,
+    ropes:
+      range(cells - 1)
+        .map((i) => (i + 1) / cells)
+        .map((u) => `M${n(end * u)} ${n(cableAt(u))}V${n(deckAt(u))}`)
+        .join('') + 'M-24-76V0M-48-46V0M-70-20V0',
+    truss:
+      'M0 7' +
+      range(cells)
+        .map((i) => {
+          const [low, high] = [deckAt((i + 0.5) / cells) + 16, deckAt((i + 1) / cells) + 7];
+          return `L${17 * i + 8.5} ${n(low)}L${17 * (i + 1)} ${n(high)}`;
+        })
+        .join('') +
+      `M8 16Q${end / 2} 6 ${end - 8} 16`,
+    bulbs: range(cells / 2 - 1)
+      .map((i) => `M${34 * (i + 1)} ${n(cableAt((2 * i + 2) / cells))}v.1`)
+      .join(''),
+  };
+}
+const short = span(16);
+const long = span(32);
 
 /** How far the tram has come. One round takes it from the lodge into the gate. */
 const ride = (t) => (t + 0.6) % 1;
@@ -272,14 +309,15 @@ const ride = (t) => (t + 0.6) % 1;
 /** A tram with its wheels on 0 0, 50 long. */
 function tram(c) {
   const windows = range(4).map((i) => `M${n(-20 + 10.4 * i)}-23h8v8.5h-8Z`);
-  return (
+  return c.stamp(
+    'tram',
     line('M-6-27L2-34L10-27', c.shade, 2) +
-    box(-19, -5, 13, 6, '#33302f', 3) +
-    box(7, -5, 13, 6, '#33302f', 3) +
-    box(-25, -27, 50, 24, c.birch, 6) +
-    path('M-25-13H25V-8Q25-3 20-3H-20Q-25-3-25-8Z', c.red) +
-    path(windows.join(''), c.by('#c4e2ee', '#ffeeb4')) +
-    line('M-20-25H18', '#fff', 1.6, c.by(0.9, 0.4))
+      box(-19, -5, 13, 6, '#33302f', 3) +
+      box(7, -5, 13, 6, '#33302f', 3) +
+      box(-25, -27, 50, 24, c.birch, 6) +
+      path('M-25-13H25V-8Q25-3 20-3H-20Q-25-3-25-8Z', c.red) +
+      path(windows.join(''), c.by('#c4e2ee', '#ffeeb4')) +
+      line('M-20-25H18', '#fff', 1.6, c.by(0.9, 0.4))
   );
 }
 
@@ -308,6 +346,7 @@ function view(c, t) {
     line('M205 342V332', foam, 1.6) +
     box(199, 338, 9, 6, c.by('#fff', '#ffe49a'), 1) +
     path('M192 344H220L215 352H197Z', c.red);
+  const { cable, ropes, truss, deck, bulbs } = short;
   const bridge =
     line(cable, steel, 5) +
     line(ropes, steel, 2, 0.8) +
@@ -349,12 +388,26 @@ function casement(c, t) {
   );
 }
 
+const pane = (x, y, w = 8, h = 11) => `M${x} ${y}h${w}v${h}h${-w}Z`;
+const arch = (x, y, w, h) =>
+  `M${x - w / 2} ${y}V${y - h + w / 2}a${w / 2} ${w / 2} 0 0 1 ${w} 0V${y}Z`;
+
+/** The Palace of Culture, 174 high. */
+const palace = (c) =>
+  path('M752 396V356L758 353V396ZM762 353V306L767 303V353ZM771 303V276L775 274V303Z', c.honey) +
+  path('M758 353H767V303H775V274H777L783 222L789 274H791V303H799V353H808V396H758Z', c.walnut) +
+  path(
+    'M777 274L783 222V274ZM756 354L760 338L764 354ZM802 354L806 338L810 354ZM765 304L768 290L771 304ZM795 304L798 290L801 304Z',
+    c.honey
+  ) +
+  line('M758 353H808M767 303H799M775 274H791', c.by('#e7b679', '#c1946f'), 3) +
+  path([772, 781, 790].map((x) => pane(x, 312, 4, 34)).join(''), c.pane) +
+  path([764, 773, 797].map((x) => pane(x, 362, 5, 28)).join(''), c.pane) +
+  path(arch(787, 396, 12, 24), c.fire);
+
 /** The toy town. Its houses are blocks with a front and, towards the window, a narrow side. */
 function town(c, t) {
   const side = c.by('#fff8e4', '#c1946f');
-  const pane = (x, y, w = 8, h = 11) => `M${x} ${y}h${w}v${h}h${-w}Z`;
-  const arch = (x, y, w, h) =>
-    `M${x - w / 2} ${y}V${y - h + w / 2}a${w / 2} ${w / 2} 0 0 1 ${w} 0V${y}Z`;
   // In the evening somebody comes home or goes to bed now and then.
   const during = (from, to) => t > from && t < to;
   const glass = (on) => (on ? c.pane : c.gone);
@@ -389,17 +442,6 @@ function town(c, t) {
     path(pane(737, 349, 7, 10), glass(!during(0.2, 0.64))) +
     path(pane(726, 349, 7, 10), glass(during(0.3, 0.75))) +
     path(arch(730, 396, 16, 18), c.fire);
-  const palace =
-    path('M752 396V356L758 353V396ZM762 353V306L767 303V353ZM771 303V276L775 274V303Z', c.honey) +
-    path('M758 353H767V303H775V274H777L783 222L789 274H791V303H799V353H808V396H758Z', c.walnut) +
-    path(
-      'M777 274L783 222V274ZM756 354L760 338L764 354ZM802 354L806 338L810 354ZM765 304L768 290L771 304ZM795 304L798 290L801 304Z',
-      c.honey
-    ) +
-    line('M758 353H808M767 303H799M775 274H791', c.by('#e7b679', '#c1946f'), 3) +
-    path([772, 781, 790].map((x) => pane(x, 312, 4, 34)).join(''), c.pane) +
-    path([764, 773, 797].map((x) => pane(x, 362, 5, 28)).join(''), c.pane) +
-    path(arch(787, 396, 12, 24), c.fire);
   const opera =
     path('M814 396V350L819 347V396Z', side) +
     box(819, 347, 32, 49, c.birch) +
@@ -413,14 +455,33 @@ function town(c, t) {
     oval(x - 0.3 * r, 396 - 2.7 * r, 0.45 * r, 0.4 * r, '#fff', 0.35);
   const shadow =
     'M602 390V316L618 308L634 264H658L674 308L697 292L716 330L732 338L745 314L760 345L774 361L779 311L787 282L795 230L803 282L811 311V345L827 357Q828 342 846 322Q864 342 866 357V390Z';
+  const { telescope, cat, neighbours } = friends(c);
+  if (c.wide)
+    return (
+      path(
+        'M615 390V330L640 294H662L676 316L697 292L716 330L732 338L745 314L760 345V356L784 322L806 350V390Z',
+        c.shade,
+        0.15
+      ) +
+      put(gate + cat, [654, 396], [654, 396], 0.75) +
+      stepped +
+      pointed +
+      at(-50, 0, opera) +
+      telescope +
+      neighbours +
+      tree(660, 9) +
+      tree(760, 8)
+    );
   return (
     path(shadow, c.shade, 0.15) +
     gate +
     stepped +
     pointed +
     opera +
-    palace +
-    friends(c) +
+    palace(c) +
+    telescope +
+    cat +
+    neighbours +
     tree(660, 9) +
     tree(812, 10)
   );
@@ -441,15 +502,16 @@ function friends(c) {
       .filter((i) => i % 2 === odd)
       .map((i) => `M${719 + 4.4 * i} 366h4.4L${n(717.2 + 5.2 * (i + 1))} 376a2.6 2.6 0 0 1-5.2 0Z`)
       .join('');
-  return (
-    at(
-      680,
-      306,
-      box(-16, -4.5, 6, 9, brass, 1) + box(-10, -3.5, 10, 7, green) + box(0, -3, 7, 6, brass, 1),
-      { angle: 42 }
-    ) +
+  const telescope = at(
+    680,
+    306,
+    box(-16, -4.5, 6, 9, brass, 1) + box(-10, -3.5, 10, 7, green) + box(0, -3, 7, 6, brass, 1),
+    { angle: 42 }
+  );
+  const cat =
     path('M637 336V329L637.5 323L640.5 326H643.5L646.5 323V336Z', fur) +
-    line('M640.5 330v.1M643.5 330v.1', '#3a1d14', 1.4) +
+    line('M640.5 330v.1M643.5 330v.1', '#3a1d14', 1.4);
+  const neighbours =
     path(awning(0), red) +
     path(awning(1), white) +
     box(741, 322, 6, 20, c.walnut) +
@@ -460,8 +522,8 @@ function friends(c) {
     line('M750 303L756 305', red, 2) +
     box(749, 370, 7, 24, white, 2) +
     line('M750 378L755 374M750 385L755 381M750 392L755 388', red, 2.2) +
-    line('M750 369H755M750 395H755', brass, 3)
-  );
+    line('M750 369H755M750 395H755', brass, 3);
+  return { telescope, cat, neighbours };
 }
 
 /** Home of a beaver, the most careful of all his models. */
@@ -497,10 +559,12 @@ function lodge(c) {
   );
 }
 
-/** The road from the window sill over the bridge to the shelf. */
+/** The road from the window sill over the bridge to the shelf, or on the wide stage from the books. */
 function crossing(c, t) {
-  const x = 100 + 526 * ride(t);
-  const u = clamp((x - 306) / 272);
+  const { end, cable, ropes, truss, deck, bulbs } = c.wide ? long : short;
+  const [foot, ground, scale] = c.wide ? [372, rail, 0.68] : [306, 396, 1];
+  const x = c.wide ? 284 + 504 * ride(t) : 100 + 526 * ride(t);
+  const u = clamp((x - foot) / (scale * end));
   const tilt = u > 0 && u < 1 ? -8 * (1 - 2 * u) : 0;
   const tower = (foot) =>
     path(`M${foot - 10} 0L${foot - 7}-116H${foot + 7}L${foot + 10} 0Z`, c.honey) +
@@ -508,19 +572,26 @@ function crossing(c, t) {
     box(foot - 12, -44, 24, 6, c.birch, 2) +
     box(foot - 11, -86, 22, 6, c.birch, 2) +
     box(foot - 12, -122, 24, 9, c.birch, 3);
+  const strings = line(cable, c.string, 5) + line(ropes, c.string, 2);
   return (
-    at(314, 391, line(cable, c.string, 4) + line(ropes, c.string, 1.6), { opacity: 0.4 }) +
-    at(x, 394 + deckAt(u), tram(c), { angle: tilt }) +
+    (c.wide
+      ? ''
+      : at(314, 391, line(cable, c.string, 4) + line(ropes, c.string, 1.6), { opacity: 0.4 })) +
+    at(x, ground - 2 + scale * deckAt(u), tram(c), {
+      angle: tilt * (c.wide ? 0.5 : 1),
+      scale: c.wide ? 0.82 : 1,
+    }) +
     at(
-      306,
-      396,
-      line(truss, c.by('#b77d48', '#94664f'), 3) +
+      foot,
+      ground,
+      (c.wide ? at(8, -6, c.stamp('strings', strings), { opacity: 0.35 }) : '') +
+        line(truss, c.by('#b77d48', '#94664f'), 3) +
         path(deck, c.honey) +
-        line(cable, c.string, 5) +
-        line(ropes, c.string, 2) +
+        c.stamp('strings', strings) +
         (c.night ? line(bulbs, '#ffcf80', 16, 0.35) + line(bulbs, '#fff3c4', 8) : '') +
         tower(0) +
-        tower(272)
+        tower(end),
+      { scale }
     )
   );
 }
@@ -532,6 +603,53 @@ function shelf(c) {
     box(558, 396, 310, 19, c.honey, 6) +
     line('M612 408H664M690 411H752M780 407H834', c.ground, 1.6, 0.2) +
     line('M566 400H858', c.edge, 2.5, 0.7)
+  );
+}
+
+/** The height of the shelf on the wide stage: the roofs still fit under the edge of the usual one. */
+const rail = 428;
+
+/** A board on the wall, with its upper side at 0. */
+const board = (c, x, w) =>
+  path(`M${x + 8} 14H${x + w + 6}L${x + w - 8} 30H${x + 20}Z`, c.shade, 0.2) +
+  path(`M${x} 2L${x + 12}-7H${x + w - 12}L${x + w} 2Z`, c.birch) +
+  box(x - 2, 0, w + 4, 17, c.honey, 6) +
+  line(`M${x + 6} 4H${x + w - 6}`, c.edge, 2.5, 0.7);
+
+/** Four thick books, and the tunnel that he has gnawed for the tram. */
+function books(c) {
+  const [bare, bitten] = c.by(['#fff0cd', '#d9ab72'], ['#e8bd8b', '#9c7060']);
+  const spine = (x, w, h, paint, mark) =>
+    box(x, -h, w, h, paint, 2.5) +
+    line(`M${x + 1} ${8 - h}h${w - 2}M${x + 1} ${14 - h}h${w - 2}`, mark, 2, 0.8);
+  return (
+    path('M58 0V-68L68-60V0Z', c.shade, 0.2) +
+    spine(0, 14, 66, c.slate, c.edge) +
+    spine(14, 18, 78, c.red, c.edge) +
+    spine(32, 13, 62, c.paper, bitten) +
+    spine(45, 15, 72, c.deep, c.edge) +
+    path('M9 0Q5-7 11-12Q9-20 17-23Q19-32 28-30Q36-35 42-28Q50-26 49-18Q55-12 50-7L52 0Z', bitten) +
+    path('M11 0Q8-7 13-11Q12-19 19-21Q22-29 29-27Q36-31 41-25Q47-23 46-17Q52-11 48-6L50 0Z', bare) +
+    path('M17 0V-10a13 13 0 0 1 26 0V0Z', c.fire)
+  );
+}
+
+/** The newest house gets its roof. */
+function crane(c, t) {
+  const yellow = c.by('#eaa93a', '#c98a4c');
+  const roof =
+    line('M0 0V16M0 14L-9 24M0 14L9 24', c.by('#4a6480', '#1c2b55'), 1.4) +
+    path('M-16 34L-9 22H9L16 34Z', c.red);
+  return (
+    box(-41, -22, 26, 22, c.birch) +
+    path('M-41-22v-5h5v5zM-31-22v-5h6v5zM-20-22v-5h5v5z', c.birch) +
+    path(pane(-36, -16, 6, 9) + pane(-26, -16, 6, 9), c.gone) +
+    line('M-4 0V-70M4 0V-70M-4-2L4-12L-4-22L4-32L-4-42L4-52L-4-62', yellow, 2.4) +
+    line('M-36-66H26M-34-66L0-82L24-66M0-82V-66', yellow, 2.4) +
+    box(14, -66, 13, 11, c.deep, 2) +
+    box(-6, -66, 12, 12, c.red, 2) +
+    box(-9, -4, 18, 4, c.deep, 1) +
+    at(-28, -66, roof, { angle: 4 * swing(t, 2) })
   );
 }
 
@@ -574,14 +692,10 @@ function globe(c) {
 
 /** Drawers with plans, and next to them the rolls. Three of the rolls are his lunch. */
 function sideboard(c) {
-  const drawers = range(6).map((i) => {
-    const [x, y] = [72 + 134 * (i % 2), 648 + 29 * Math.floor(i / 2)];
-    return (
-      box(x, y, 128, 25, c.slate, 4) +
-      line(`M${x + 5} ${y + 2}H${x + 121}`, '#fff', 2, c.by(0.35, 0.12)) +
-      box(x + 50, y + 9, 28, 8, c.birch, 3, 0.85)
-    );
-  });
+  const drawer = (x, y) =>
+    box(x, y, 128, 25, c.slate, 4) +
+    line(`M${x + 5} ${y + 2}H${x + 121}`, '#fff', 2, c.by(0.35, 0.12)) +
+    box(x + 50, y + 9, 28, 8, c.birch, 3, 0.85);
   const roll = (x, y, r, blue) => {
     const turn = (a) => `M${n(x + a)} ${y}a${n(a)} ${n(a)} 0 1 0 ${n(-a)} ${n(a)}`;
     return (
@@ -594,18 +708,52 @@ function sideboard(c) {
     oval(x, y, 0.78 * r, 0.78 * r, c.honey) +
     `<circle cx="${x}" cy="${y}" r="${n(0.42 * r)}" fill="none" stroke="#a0673a" stroke-width="2"/>` +
     oval(x, y, 1.8, 1.8, '#a0673a');
-  const cells = [
-    roll(17, 30, 13) + roll(46, 31, 12.5, true),
-    roll(16, 32, 11.5, true) + roll(43, 27, 16),
-    roll(16, 32, 11.5) + roll(39, 32, 11.5) + roll(28, 14, 10.5, true),
-    roll(31, 28, 15.5, true),
-    log(17, 32, 12) + log(43, 32, 12) + log(30, 12, 11.5),
-    roll(17, 29, 14) + roll(46, 31, 12, true),
-  ].map((art, i) =>
+  const back = box(0, 0, 63, 44, c.deep, 3) + box(0, 0, 63, 9, c.shade, 3, 0.4);
+  // Where they lie in the six cells: x, y, radius, and whether the paper is blue.
+  const [rolls, lunch] = [
+    [
+      [
+        [17, 30, 13],
+        [46, 31, 12.5, true],
+      ],
+      [
+        [16, 32, 11.5, true],
+        [43, 27, 16],
+      ],
+      [
+        [16, 32, 11.5],
+        [39, 32, 11.5],
+        [28, 14, 10.5, true],
+      ],
+      [[31, 28, 15.5, true]],
+      [],
+      [
+        [17, 29, 14],
+        [46, 31, 12, true],
+      ],
+    ],
+    [
+      [17, 32, 12],
+      [43, 32, 12],
+      [30, 12, 11.5],
+    ],
+  ];
+  const again = (name, art, size) => (x, y, r, blue) =>
+    c.wide
+      ? at(x, y, c.stamp(name + (blue ? 'blue' : ''), art(0, 0, size, blue)), {
+          scale: r ? n(r / size) : 1,
+        })
+      : art(x, y, r, blue);
+  const drawers = range(6).map((i) =>
+    again('drawer', drawer)(72 + 134 * (i % 2), 648 + 29 * Math.floor(i / 2))
+  );
+  const cells = rolls.map((list, i) =>
     at(
       344 + 66 * (i % 3),
       643 + 47 * Math.floor(i / 3),
-      box(0, 0, 63, 44, c.deep, 3) + box(0, 0, 63, 9, c.shade, 3, 0.4) + art
+      c.stamp('cell', back) +
+        list.map((one) => again('roll', roll, 14)(...one)).join('') +
+        (i === 4 ? lunch.map((one) => again('log', log, 12)(...one)).join('') : '')
     )
   );
   return (
@@ -630,10 +778,10 @@ function tools(c) {
     line(`M${x + 11} ${top + 5}V600`, c.shade, 1.6, 0.3) +
     oval(x + 8, top + 2, 8, 4, blue ? '#a6cae6' : rim) +
     line(`M${x + 4} ${top + 2}h7`, c.shade, 1.6, 0.4);
-  return (
-    path('M457 562L474 574V618H457ZM548 526L564 546V618H548Z', c.shade, 0.18) +
+  const square =
     path('M470 618H548V522ZM504 605L535 568V605Z', c.honey) +
-    line('M476 616L546 530', c.edge, 2, 0.7) +
+    line('M476 616L546 530', c.edge, 2, 0.7);
+  const crate =
     roll(374, 520) +
     box(410, 474, 9, 130, c.honey, 2) +
     box(393, 466, 43, 12, c.walnut, 3) +
@@ -643,8 +791,13 @@ function tools(c) {
     roll(434, 512, true) +
     box(369, 556, 88, 62, c.walnut, 4) +
     line('M371 577H455M371 598H455', c.ground, 2.5, 0.45) +
-    line('M373 559H453', c.by('#dba878', '#b98562'), 3)
-  );
+    line('M373 559H453', c.by('#dba878', '#b98562'), 3);
+  return c.wide
+    ? // The crate stands on the floor, the set square on the sideboard.
+      put(path('M548 526L564 546V618H548Z', c.shade, 0.18) + square, [548, 618], [150, 676], 0.76) +
+        oval(552, 791, 70, 11, c.under) +
+        put(crate, [369, 618], [508, 794], 0.86)
+    : path('M457 562L474 574V618H457ZM548 526L564 546V618H548Z', c.shade, 0.18) + square + crate;
 }
 
 /** A plan that was not good enough. */
@@ -653,20 +806,31 @@ function crumpled(c, x, y, r, paper, angle = 0) {
     x,
     y,
     path('M-10-1Q-9-6-6-7L-2-6L1-10L5-8Q9-8 9-5L8-1L10 4L6 6Q4 10 1 9L-3 7L-8 8Q-9 4-7 3Z', paper) +
-      path('M-1-1L8-1L10 4L6 6L2 5ZM-7 3L-1-1L-3 7L-8 8Z', c.shade, 0.16) +
-      path('M-1-1L2 5L1 9L-3 7Z', c.shade, 0.3) +
-      line('M-6-7L-1-1L5-8M-1-1L8-1', c.shade, 0.7, 0.3),
+      c.stamp(
+        'folds',
+        path('M-1-1L8-1L10 4L6 6L2 5ZM-7 3L-1-1L-3 7L-8 8Z', c.shade, 0.16) +
+          path('M-1-1L2 5L1 9L-3 7Z', c.shade, 0.3) +
+          line('M-6-7L-1-1L5-8M-1-1L8-1', c.shade, 0.7, 0.3)
+      ),
     { angle, scale: r / 10 }
   );
 }
 
 function table(c) {
+  // So much wider on the wide stage.
+  const more = c.wide ? 100 : 0;
+  const far = (x) => x + more;
   const [bare, bitten] = c.by(['#fff0cd', '#c99a63'], ['#e8bd8b', '#8f665a']);
   const chip = (x, y, angle, scale) =>
-    at(x, y, path('M-9 3L-4-3L7-1L10 5L1 8Z', bitten) + path('M-9 2L-4-5L7-3L10 3L1 5Z', bare), {
-      angle,
-      scale,
-    });
+    at(
+      x,
+      y,
+      c.stamp(
+        'chip',
+        path('M-9 3L-4-3L7-1L10 5L1 8Z', bitten) + path('M-9 2L-4-5L7-3L10 3L1 5Z', bare)
+      ),
+      { angle, scale }
+    );
   // One leg has been tasted: the bites run down its left side and up its right one.
   const left =
     'Q605 693 603 701Q610 703 608 712Q615 715 611 724Q614 732 607 737Q608 744 602 748Q603 754 598 758';
@@ -692,32 +856,34 @@ function table(c) {
       return line(`M${x} 642h30`, color, 4.5) + line(`M${x + 34} 642h4`, bare, 3.5);
     })
     .join('');
-  const grid = 'M650 580H796M641 603H812M632 625H823M684 570L668 634M726 570V634M768 570L784 634';
+  const grid = `M650 580H${far(796)}M641 603H${far(812)}M632 625H${far(823)}M684 570L668 634M726 570V634M${far(768)} 570L${far(784)} 634`;
   const plan =
-    'M664 614Q726 560 788 614M650 616H802M684 616V601M705 616V592M726 616V588M747 616V592M768 616V601';
+    'M664 614Q726 560 788 614' +
+    (more ? 'M788 614Q838 578 888 614M808 616V604M838 616V597M868 616V604' : '') +
+    `M650 616H${far(802)}M684 616V601M705 616V592M726 616V588M747 616V592M768 616V601`;
   return (
-    oval(724, 777, 184, 20, c.under, 0.85) +
+    oval(724 + more / 2, 777, 184 + more / 2, 20, c.under, 0.85) +
     box(642, 664, 20, 88, c.walnut) +
-    box(792, 664, 20, 88, c.walnut) +
-    bin +
+    box(far(792), 664, 20, 88, c.walnut) +
+    (more ? at(56, 0, bin) : bin) +
     crumpled(c, 672, 770, 15, c.paper, 70) +
     leg +
-    box(816, 664, 34, 110, c.honey, 3) +
-    path('M598 664H632V676H598ZM816 664H850V676H816Z', c.ground, 0.25) +
+    box(far(816), 664, 34, 110, c.honey, 3) +
+    path(`M598 664H632V676H598ZM${far(816)} 664H${far(850)}V676H${far(816)}Z`, c.ground, 0.25) +
     chip(578, 772, 12, 1.1) +
     chip(596, 783, -20, 0.9) +
     chip(646, 780, 30, 1) +
     chip(634, 770, -8, 0.8) +
     chip(560, 785, -34, 0.8) +
     chip(612, 776, 8, 1.2) +
-    path('M628 556H822L860 650H590Z', c.birch) +
-    path('M646 567H806L833 636H619Z', c.blueprint) +
+    path(`M628 556H${far(822)}L${far(860)} 650H590Z`, c.birch) +
+    path(`M646 567H${far(806)}L${far(833)} 636H619Z`, c.blueprint) +
     line(grid, '#bcd9ec', 1.2, 0.4) +
     line(plan, '#eef7fc', 2.8) +
     pencils +
-    box(582, 646, 284, 22, c.honey, 7) +
-    line('M616 659H690M716 662H770M792 658H846', c.ground, 1.6, 0.2) +
-    line('M592 651H854', c.edge, 2.5, 0.75)
+    box(582, 646, far(284), 22, c.honey, 7) +
+    line(`M616 659H690M716 662H${far(770)}M${far(792)} 658H${far(846)}`, c.ground, 1.6, 0.2) +
+    line(`M592 651H${far(854)}`, c.edge, 2.5, 0.75)
   );
 }
 
@@ -746,8 +912,39 @@ function lamp(c) {
 
 export const place = {
   ms: 12000,
-  draw(t, scope, { night = false } = {}) {
-    const c = light(scope, night);
+  wide: true,
+  draw(t, scope, { night = false, wide = false } = {}) {
+    const c = light(scope, night, wide);
+    if (wide) {
+      const sunny = (art) => at(-296, 150, art);
+      const low = (art) => put(art, [582, 774], [634, 812], 0.8);
+      return (
+        `<defs>${c.defs}<clipPath id="${scope}front">${box(-198, 675, 368, 97, '#000')}</clipPath></defs>` +
+        '<g stroke-linecap="round" stroke-linejoin="round">' +
+        room(c) +
+        (night ? '' : sunny(rays(c))) +
+        sunny(casement(c, t)) +
+        at(-276, 150, lodge(c)) +
+        put(picture(c), [442, 234], [996, 538], 0.82) +
+        put(globe(c), [668, 200], [1052, 388], 0.76) +
+        at(0, rail, board(c, 246, 136) + board(c, 732, 262)) +
+        crossing(c, t) +
+        at(255, rail + 1, books(c), { scale: 0.95 }) +
+        put(town(c, t), [606, 396], [768, rail], 0.74) +
+        at(962, rail, crane(c, t), { scale: 0.95 }) +
+        put(sideboard(c), [50, 756], [-206, 782], 0.76) +
+        tools(c) +
+        (night
+          ? ''
+          : `<g clip-path="url(#${scope}front)">${sunny(at(0, 0, rays(c, 525), { opacity: 0.3 }))}</g>`) +
+        oval(1066, 794, 66, 12, c.under) +
+        box(1022, 784, 84, 11, c.birch, 3) +
+        put(palace(c), [783, 396], [1066, 785], 1.14) +
+        low(table(c) + at(88, 0, lamp(c))) +
+        (night ? '' : at(-290, 190, dust(t))) +
+        '</g>'
+      );
+    }
     return (
       `<defs>${c.defs}</defs><g stroke-linecap="round" stroke-linejoin="round">` +
       room(c) +

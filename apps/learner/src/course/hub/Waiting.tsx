@@ -2,35 +2,38 @@ import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { s } from '../../concert/design';
-import { local, type Lang, type Lesson } from '../../concert/schema';
-import { Key } from '../../ui/Key';
+import type { Lang } from '../../concert/schema';
+import { Key, type Glyph } from '../../ui/Key';
 import { c } from '../../ui/paint';
 import { Text } from '../../ui/Text';
 import { counted } from '../album/collection';
 
-/** Answers that AI has not read yet. Only a row, because on most days there are none. */
+/** How many answers AI has not read yet. */
+export const unread = (n: number, lang: Lang) =>
+  lang === 'ru'
+    ? counted(n, 'текст ждёт', 'текста ждут', 'текстов ждут') + ' преподавателя'
+    : counted(n, 'text is', 'texts are', 'texts are') + ' waiting for the teacher';
+
+/** Something that waits only now and then. It is a row, because on most days there is none. */
 export function Waiting({
-  lesson,
-  lang,
-  onOpen,
+  icon,
+  title,
+  note,
+  onPress,
 }: {
-  lesson: Lesson;
-  lang: Lang;
-  onOpen: (l: Lesson) => void;
+  icon: Glyph;
+  title: string;
+  note: string;
+  onPress: () => void;
 }) {
-  const n = lesson.tasks.length;
   return (
-    <Key lip={3} round={20} onPress={() => onOpen(lesson)} style={ui.row}>
+    <Key lip={3} round={20} onPress={onPress} style={ui.row}>
       <View style={ui.sign}>
-        <Ionicons aria-hidden name="create" size={22} color={c.goldText} />
+        <Ionicons aria-hidden name={icon} size={22} color={c.goldText} />
       </View>
       <View style={ui.words}>
-        <Text style={ui.name}>{local(lesson.title, lang)}</Text>
-        <Text style={s.small}>
-          {lang === 'ru'
-            ? counted(n, 'текст ждёт', 'текста ждут', 'текстов ждут') + ' преподавателя'
-            : counted(n, 'text is', 'texts are', 'texts are') + ' waiting for the teacher'}
-        </Text>
+        <Text style={ui.name}>{title}</Text>
+        <Text style={s.small}>{note}</Text>
       </View>
       <Ionicons aria-hidden name="chevron-forward" size={20} color={c.muted} />
     </Key>

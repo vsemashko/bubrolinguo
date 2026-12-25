@@ -36,6 +36,7 @@ export function Album({
   profile,
   clips,
   lesson,
+  now,
   onOpen,
   onPath,
 }: {
@@ -44,6 +45,8 @@ export function Album({
   clips: Record<string, string>;
   /** Five words to learn. */
   lesson: Lesson;
+  /** When the words were last counted. */
+  now: number;
   onOpen: (l: Lesson) => void;
   /** Back to the lessons, as long as all words are asleep. */
   onPath: () => void;
@@ -55,7 +58,6 @@ export function Album({
   const { width } = useWindowDimensions();
   const columns = wide ? 4 : width >= 560 ? 3 : 2;
   const scroller = useRef<ScrollView>(null);
-  const [now] = useState(Date.now);
   const [filter, setFilter] = useState(place.filter);
   const [text, setText] = useState(place.text);
   const [word, setWord] = useState(place.word);

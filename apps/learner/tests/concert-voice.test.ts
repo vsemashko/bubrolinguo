@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test, type TestContext } from 'node:test';
 import { browserVoice } from '../src/concert/voice.web.ts';
-import { clipKey, profiles } from '../src/concert/voice-profiles.ts';
+import { clipKey, profiles, voiceOf } from '../src/concert/voice-profiles.ts';
 import type { Line } from '../src/concert/schema.ts';
 
 type Heard = { transcript: string };
@@ -361,4 +361,22 @@ test('the voice tells how far it has come, or nothing when nobody knows', () => 
   assert.equal(voice.reached(), 9);
   voice.stop();
   assert.equal(voice.reached(), undefined);
+});
+
+test('every character has a voice of its own sex, when the device has one', () => {
+  const [zosia, ewa, krzysztof] = ['Zosia', 'Ewa (Premium)', 'Krzysztof (Enhanced)'].map(
+    (name) => ({ name, lang: 'pl-PL', localService: true })
+  );
+  const google = { name: 'Google polski', lang: 'pl-PL', localService: false };
+  const names = (voices: (typeof google)[]) =>
+    (['teodor', 'karolina', 'szarlotka'] as const).map((a) => voiceOf(a, voices)?.voice.name);
+  assert.deepEqual(names([google, zosia]), ['Zosia', 'Zosia', 'Zosia'], 'one for all');
+  assert.deepEqual(names([zosia, krzysztof])[0], krzysztof.name);
+  assert.notEqual(names([zosia, ewa, krzysztof])[1], names([zosia, ewa, krzysztof])[2]);
+  assert.equal(voiceOf('teodor', []), undefined);
+  assert.equal(voiceOf('teodor', [{ ...google, lang: 'ru-RU' }]), undefined);
+  // A woman's voice is lowered for a man. A man's own voice needs less of that.
+  const pitch = (voices: (typeof google)[]) => voiceOf('rudek', voices)!.pitch;
+  assert.equal(pitch([zosia]), profiles.rudek.pitch);
+  assert(pitch([zosia, krzysztof]) > pitch([zosia]));
 });

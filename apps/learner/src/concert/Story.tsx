@@ -97,13 +97,14 @@ export function Story({
     set(right ? { solved: true } : { misses: [...misses, i] });
   }
   function step() {
+    // The text moves, and a translation would stand above another word.
+    hide();
     if (!ready) {
       set({ shown: shown + 1 });
       if (!quiet) speak(task.lines![shown]);
       return;
     }
     if (!solved) return;
-    hide();
     advance({ verdict: misses.length ? 'retry' : 'correct' });
   }
   useKeys((key) => {
@@ -255,7 +256,7 @@ const ui = StyleSheet.create({
     flexGrow: 0,
     ...web({ maskImage: 'linear-gradient(transparent, black 22px)' }),
   },
-  lines: { gap: 14, paddingTop: 18, paddingHorizontal: 16, paddingBottom: 14 },
+  lines: { gap: 14, paddingTop: 18, paddingHorizontal: 16, paddingBottom: 18 },
   wideLines: { paddingHorizontal: 0 },
   question: { gap: 14, paddingTop: 8 },
 });

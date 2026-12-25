@@ -1,7 +1,9 @@
-import React, { lazy, Suspense, useEffect, useState } from 'react';
+import React, { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Platform } from 'react-native';
 import { Concert } from './src/concert/Concert';
-import { CourseScreen } from './src/course/CourseScreen';
+import { restore } from './src/concert/engine';
+import { load } from './src/concert/store';
+import { COURSE, CourseScreen } from './src/course/CourseScreen';
 import { useReducedMotion } from './src/mascots/motion';
 import { followKeyboard } from './src/ui/keyboard';
 import { Rescue } from './src/ui/Rescue';
@@ -19,6 +21,15 @@ function requested(): Screen {
   return query.has('concert') ? 'concert' : 'course';
 }
 
+/** The language of the interface, when nothing but the saved progress can tell. */
+function chosenLanguage() {
+  try {
+    return restore(load(COURSE + 'guest'), 'ru').lang;
+  } catch {
+    return 'ru';
+  }
+}
+
 /** The course opens straight away. Progress stays on the device, so there is nothing to sign in to. */
 export default function App() {
   const [screen, setScreen] = useState(requested);
@@ -31,9 +42,21 @@ export default function App() {
       });
     }
   }, []);
+  const shown = useRef(screen);
+  /** The address names the open screen, also after a step back in the history. */
+  function name() {
+    if (shown.current !== 'account')
+      window.history.replaceState(window.history.state, '', '/?' + shown.current + '=1');
+  }
+  useEffect(() => {
+    if (Platform.OS !== 'web') return;
+    window.addEventListener('popstate', name);
+    return () => window.removeEventListener('popstate', name);
+  }, []);
   function show(next: 'course' | 'concert') {
     setScreen(next);
-    if (Platform.OS === 'web') window.history.replaceState(null, '', '/?' + next + '=1');
+    shown.current = next;
+    if (Platform.OS === 'web') name();
   }
   if (screen === 'account')
     return (
@@ -44,7 +67,7 @@ export default function App() {
   const shared = { owner: 'guest', language: 'ru', reduced } as const;
   return (
     <ThemeProvider>
-      <Rescue lang={shared.language}>
+      <Rescue lang={chosenLanguage}>
         {screen === 'concert' ? (
           <Concert {...shared} onExit={() => show('course')} />
         ) : (

@@ -2,6 +2,9 @@
 // By day the sun falls through the shop window on the left and lies on the tiles. By night the bulbs
 // of the mirrors and the lit pole are the lamps, and the moon takes the way of the sun. What hangs is
 // at y 150 to 410, above the speech bubble. The big things stand at the lower right.
+// It is drawn a second time as a strip for a laptop, x -210 to 1110 and y 260 to 864. There only the
+// bag starts above 343, and the jokes are above 450, below 640 or behind his left shoulder, because
+// the speech bubble is between them.
 const tau = 2 * Math.PI;
 // Things that stand still are drawn to a tenth, turns and movements to a hundredth.
 const n = (v) => Math.round(v * 10) / 10;
@@ -89,7 +92,7 @@ const ways = {
 };
 
 /** The gradients of a frame: the materials, the kinds of light and the kinds of shade. */
-function paints(scope, night) {
+function paints(scope, night, wide) {
   const stops = (list) =>
     list
       .map(
@@ -107,7 +110,8 @@ function paints(scope, night) {
     return line(name, ways[name] ?? 'x2=".4" y2="1"', even);
   });
   /** The way of the light from the window to the floor. */
-  const way = 'gradientUnits="userSpaceOnUse" x1="200" y1="230" x2="560" y2="770"';
+  const from = wide ? 'x1="0" y1="380" x2="250" y2="770"' : 'x1="200" y1="230" x2="560" y2="770"';
+  const way = `gradientUnits="userSpaceOnUse" ${from}`;
   const byDay = () =>
     glow('sun', [
       [0, '#fff3e0', 0.95],
@@ -261,62 +265,79 @@ const eyes = 330;
 const edge = 740;
 const depth = (row) => n(eyes + ((edge - eyes) * 900) / (900 - 72 * row));
 const across = (col, y) => n(450 + (col * 72 * (y - eyes)) / (edge - eyes));
-const checks = range(4)
-  .flatMap((row) =>
-    range(8).map((i) => {
-      const col = 2 * i - 8 + (row % 2);
+const chequered = (rows, count, reach = Infinity) =>
+  range(rows)
+    .flatMap((row) => range(count).map((i) => [row, 2 * i - count + (row % 2)]))
+    .filter(([row, col]) => Math.abs(across(col + 0.5, depth(row + 1)) - 450) < reach)
+    .map(([row, col]) => {
       const [far, near] = [depth(row), depth(row + 1)];
       return `M${across(col, far)} ${far}H${across(col + 1, far)}L${across(col + 1, near)} ${near}H${across(col, near)}Z`;
     })
-  )
-  .join('');
+    .join('');
+const checks = { square: chequered(4, 8), wide: chequered(3, 10, 740) };
 
 // Where the light of the window lands: two panes, because the window has one bar.
-const landed = [
-  [0, 0.64],
-  [0.72, 1],
-]
-  .map(([near, far]) => {
-    const p = (u, v) => `${n(330 + 236 * u + 250 * v)} ${n(754 + 96 * v)}`;
-    return `M${p(0, near)}L${p(1, near)}L${p(1, far)}L${p(0, far)}Z`;
-  })
-  .join('');
+const land = (left, width) =>
+  [
+    [0, 0.64],
+    [0.72, 1],
+  ]
+    .map(([near, far]) => {
+      const p = (u, v) => `${n(left + width * u + 250 * v)} ${n(754 + 96 * v)}`;
+      return `M${p(0, near)}L${p(1, near)}L${p(1, far)}L${p(0, far)}Z`;
+    })
+    .join('');
+
+const landed = { square: land(330, 236), wide: land(286, 300) };
 
 /** The wall with its striped paper, the panels below it and the floor. */
-function room(k) {
+function room(k, wide) {
+  const form = wide ? 'wide' : 'square';
+  const [left, top, width, count] = wide ? [-240, 240, 1380, 11] : [0, 0, 900, 7];
   const [panel, putPanel] = k.motif(
     k.box(0, 0, 112, 78, 12, k.pick('#5585bd', '#0f1c48'), 0.4) +
       k.box(3, 3, 109, 75, 11, k.pick('#c6e0f3', '#3451a0'), 0.7) +
       k.box(3, 3, 106, 72, 10, 'panel')
   );
-  const panels = range(7).map((i) => putPanel([132 * i - 4, 622]));
-  const stripes = range(10).map((i) => block(24 + 96 * i, 0, 48, 592));
-  const [tiles, lay] = k.shape(checks);
+  const panels = range(count).map((i) => putPanel([left + 132 * i - 4, 622]));
+  const stripes = range(wide ? 14 : 10).map((i) => block(left + 24 + 96 * i, top, 48, 592 - top));
+  const [tiles, lay] = k.shape(checks[form]);
   // The same tiles again where the sun or the moon lies on them.
   const lit =
     k.box(320, 740, 520, 130, 0, k.pick('#fffbe2', '#7289cc')) + lay(k.pick('#bdd6f1', '#4059a6'));
   return (
-    k.box(0, 0, 900, 900, 0, 'wall') +
+    k.box(left, top, width, 900 - top, 0, 'wall') +
     k.path(stripes.join(''), k.pick('#fff', '#8ea6ff'), k.pick(0.15, 0.06)) +
-    k.pick(k.oval(134, 250, 380, 380, 'air') + k.oval(456, 575, 230, 230, 'air', 0.55), '') +
-    k.box(0, 604, 900, 114, 0, 'panel') +
+    k.pick(
+      wide
+        ? k.oval(40, 440, 420, 330, 'air') + k.oval(520, 590, 300, 230, 'air', 0.55)
+        : k.oval(134, 250, 380, 380, 'air') + k.oval(456, 575, 230, 230, 'air', 0.55),
+      ''
+    ) +
+    k.box(left, 604, width, 114, 0, 'panel') +
     panel +
     panels.join('') +
-    k.box(0, 604, 900, 16, 0, 'under') +
-    k.box(0, 590, 900, 14, 0, 'rail') +
-    k.box(0, edge, 900, 900 - edge, 0, 'tile') +
+    k.box(left, 604, width, 16, 0, 'under') +
+    k.box(left, 590, width, 14, 0, 'rail') +
+    k.box(left, edge, width, 900 - edge, 0, 'tile') +
     tiles +
     lay('check') +
-    k.clip(landed, lit) +
-    k.box(0, edge, 900, 24, 0, 'under') +
-    k.box(0, edge - 24, 900, 24, 0, 'rail')
+    k.clip(landed[form], lit) +
+    k.box(left, edge, width, 24, 0, 'under') +
+    k.box(left, edge - 24, width, 24, 0, 'rail')
   );
 }
 
-const mirrors = [
-  [445, 272],
-  [710, 272],
-];
+const mirrors = {
+  square: [
+    [445, 272],
+    [710, 272],
+  ],
+  wide: [
+    [772, 446],
+    [958, 446],
+  ],
+};
 
 // The light between the bars of the window: under its sill, and along its side to the right.
 const slant = 0.72;
@@ -331,11 +352,28 @@ const shafts = [
 ]
   .map(falling)
   .join('');
+/** On the strip the window is low, so the light falls flatter. Its bar and its corner stay dark. */
+const slants = [
+  'M-176 566H-60L200 768H84Z',
+  'M-46 566H100V500L446 768H214Z',
+  'M100 470V360L627 768H485Z',
+];
 /** The light on the wall and the floor: by night cool on the left and warm around the mirrors. */
-function light(k) {
+function light(k, wide) {
+  if (wide)
+    return (
+      k.pick(
+        '',
+        k.oval(60, 520, 400, 330, 'moon') +
+          mirrors.wide.map(([x]) => k.oval(x, 450, 360, 330, 'lamp')).join('') +
+          k.oval(850, 804, 440, 60, 'gloss')
+      ) +
+      k.path('M-184 566H100V356L632 768H76Z', 'ray', 0.45) +
+      k.path(slants.join(''), 'ray', 0.6)
+    );
   const lamps =
     k.oval(190, 560, 330, 330, 'moon') +
-    mirrors.map(([x]) => k.oval(x, 300, 380, 380, 'lamp')).join('') +
+    mirrors.square.map(([x]) => k.oval(x, 300, 380, 380, 'lamp')).join('') +
     k.oval(578, 800, 420, 66, 'gloss');
   return (
     k.pick('', lamps) +
@@ -345,7 +383,7 @@ function light(k) {
 }
 
 /** The other side of the street, with the bakery. That is where he runs to every morning. */
-function street(k) {
+function street(k, wide) {
   const [cream, rose, butter, roof, tower, dim, lit, frame] = k.pick(
     ['#fdeccb', '#f7bfac', '#fcd982', '#e18f74', '#abd0ed', '#8bb8dc', '#8bb8dc', '#fffaf0'],
     ['#54478f', '#6d4690', '#a0628f', '#38275f', '#5c4da0', '#3a3178', '#ffd880', '#a07fc4']
@@ -362,20 +400,39 @@ function street(k) {
   const lobes = range(9).map((i) => lobe(101.7 + 11.3 * i));
   const buns = disc(120, 367, 8, 5.5) + disc(136, 367, 8, 5.5) + disc(128, 360, 8, 5.5);
   const cloud = 'M176 214a12 12 0 0 1 4-23a19 19 0 0 1 35-6a14 14 0 0 1 19 14v15z';
-  return (
-    k.box(40, 106, 194, 280, 0, 'sky') +
+  // On the strip the house on the left stands at the right end of the street.
+  const [x, far, end] = wide ? [84, 298, 252] : [40, 0, 240];
+  const [sun, moon, high] = wide ? [320, 292, 222] : [64, 206, 190];
+  const sky = () =>
     k.pick(
-      k.oval(64, 126, 150, 150, 'sun') + k.path(cloud, '#fff', 0.85),
-      k.oval(206, 190, 60, 60, 'moon') + k.oval(206, 190, 13, 13, '#fff0c9')
+      k.oval(sun, 126, 150, 150, 'sun') +
+        (wide ? k.at(172, 8, k.path(cloud, '#fff', 0.85)) : k.path(cloud, '#fff', 0.85)),
+      k.oval(moon, high, 60, 60, 'moon') + k.oval(moon, high, 13, 13, '#fff0c9')
+    );
+  const spire = k.path('M58 390V206L69 172L80 206V390Z', tower);
+  return (
+    k.box(x, 106, wide ? 326 : 194, 280, 0, 'sky') +
+    sky() +
+    (wide ? k.at(202, 30, spire) : spire) +
+    k.path(
+      `M${30 + far} 276L${52 + far} 246H${92 + far}L${108 + far} 276ZM186 288L204 258H${end}V288Z`,
+      roof
     ) +
-    k.path('M58 390V206L69 172L80 206V390Z', tower) +
-    k.path('M30 276L52 246H92L108 276ZM186 288L204 258H240V288Z', roof) +
-    k.path(block(34, 274, 68, 116), cream) +
-    k.path(block(190, 286, 50, 104), rose) +
+    k.path(block(34 + far, 274, 68, 116), cream) +
+    k.path(block(190, 286, end - 190, 104), rose) +
     k.path(gable, butter) +
-    k.path(block(92, 276, 7, 114) + block(196, 288, 8, 102), k.ink, 0.12) +
-    windows(dim, [46, 288], [72, 288], [46, 322], [206, 300], [206, 334], [111, 262], [171, 262]) +
-    windows(lit, [72, 322], [141, 262]) +
+    k.path(block(92 + far, 276, 7, 114) + block(196, 288, 8, 102), k.ink, 0.12) +
+    windows(
+      dim,
+      [46 + far, 288],
+      [72 + far, 288],
+      [46 + far, 322],
+      [206, 300],
+      [206, 334],
+      [111, 262],
+      [171, 262]
+    ) +
+    windows(lit, [72 + far, 322], [141, 262]) +
     k.path(disc(147, 226, 8), dim) +
     k.pick('', k.oval(131, 350, 62, 48, 'sun', 0.6)) +
     k.box(108, 334, 46, 46, 3, k.pick('#fff3c9', '#ffd474')) +
@@ -385,10 +442,28 @@ function street(k) {
     k.path(range(5).map(stripe).join(''), k.pick('#ef7f88', '#c04c7a')) +
     k.oval(147, 298, 12, 12, k.pick('#f78fa9', '#ff9ab3')) +
     k.oval(147, 298, 4.5, 4.5, butter) +
-    k.box(40, 372, 194, 12, 0, k.pick('#dfe3ea', '#4c417e')) +
+    k.box(x, 372, wide ? 326 : 194, 12, 0, k.pick('#dfe3ea', '#4c417e')) +
     k.pick('', k.path('M108 372H154L166 384H96Z', '#ffa868', 0.85))
   );
 }
+
+/** The window of the strip is broad, and the bakery stands where he does not hide it. */
+const broadWindow = (k) =>
+  k.box(-178, 368, 294, 212, 20, k.ink, 0.12) +
+  k.box(-192, 350, 296, 216, 18, 'navy') +
+  k.clip(
+    'M-168 366H80Q88 366 88 374V546H-176V374Q-176 366-168 366Z',
+    k.at(-254, 218, street(k, true), { scale: 0.85 }) +
+      k.path(
+        'M-176 500L-64 360H-24L-160 546H-176ZM-136 546L8 360H20L-124 546Z',
+        '#fff',
+        k.pick(0.2, 0.05)
+      ) +
+      k.path('M78 360H88V546H-176V538H70Q78 538 78 530Z', k.pick('#fff6ea', '#5868b0')) +
+      k.path('M78 360H88V546L78 538Z', k.pick('#e6dfe6', '#43529a'))
+  ) +
+  k.box(-42, 360, 9, 190, 0, 'navy') +
+  k.box(-202, 550, 318, 17, 8, 'rail');
 
 /** The window to the street, in a thick wall. */
 function shopWindow(k) {
@@ -411,16 +486,18 @@ function shopWindow(k) {
 }
 
 /** The pole of the barbers. It always turns, and by night it is a lamp. */
-function pole(k, t) {
+function pole(k, t, wide) {
   const stripes = (tone, late) => {
     const band = (i) =>
       `M276 ${n(166 + late + 60 * (i - ((4 * t) % 1)))}q18 2 38-32v20q-20 34-38 32z`;
     return k.path(range(5).map(band).join(''), tone);
   };
   const cap = (ball, r, dome, rim) =>
-    k.solid(disc(294, ball, r), 'gold', 2.5) +
-    k.solid(dome, 'gold', 3) +
-    k.solid(`M276 ${rim}h36q6 0 6 6v4q0 6-6 6h-36q-6 0-6-6v-4q0-6 6-6z`, 'gold', 3);
+    wide
+      ? k.oval(294, ball, r, r, 'gold') + k.path(dome, 'gold') + k.box(270, rim, 48, 16, 6, 'gold')
+      : k.solid(disc(294, ball, r), 'gold', 2.5) +
+        k.solid(dome, 'gold', 3) +
+        k.solid(`M276 ${rim}h36q6 0 6 6v4q0 6-6 6h-36q-6 0-6-6v-4q0-6 6-6z`, 'gold', 3);
   return (
     k.pick(k.box(292, 172, 28, 226, 14, k.ink, 0.1), k.oval(294, 276, 105, 190, 'moon')) +
     k.clip(
@@ -436,7 +513,7 @@ function pole(k, t) {
 }
 
 /** Two round mirrors with bulbs. On the first one he has drawn a heart: he loves what he sees. */
-function mirrorsWithBulbs(k) {
+function mirrorsWithBulbs(k, wide) {
   const glare = 'M-72 60L18-100H54L-36 80ZM-16 90L80-84H92L-4 96Z';
   const heart = 'M0 14C-20-2-16-17-6-17C-2-17 0-13 0-11C0-13 2-17 6-17C16-17 20-2 0 14Z';
   const [mirror, hang] = k.motif(
@@ -453,15 +530,28 @@ function mirrorsWithBulbs(k) {
       k.oval(0, 0, 9.5, 9.5, k.pick('#fff7e2', '#ffe7a2')) +
       k.oval(-2, -2, 4, 4, '#fff')
   );
-  const ring = mirrors.flatMap(([x, y]) =>
+  const bulbs = ([x, y]) =>
     range(12).map((i) => {
       const a = (tau * (i + 0.5)) / 12;
       return screwIn([x + 99.5 * Math.sin(a), y - 99.5 * Math.cos(a)]);
-    })
-  );
+    });
+  if (wide) {
+    const [whole, put] = k.motif(hang([0, 0]) + bulbs([0, 0]).join(''));
+    const [first, second] = mirrors.wide.map(([x, y], i) =>
+      k.at(
+        x,
+        y,
+        put([0, 0]) +
+          (i ? k.at(36, -46, k.line(heart, '#fff', 4.5, k.pick(0.95, 0.5)), { angle: 12 }) : ''),
+        { scale: 0.74 }
+      )
+    );
+    return mirror + bulb + whole + first + second;
+  }
+  const ring = mirrors.square.flatMap(bulbs);
   return (
     mirror +
-    mirrors.map(hang).join('') +
+    mirrors.square.map(hang).join('') +
     k.at(479, 228, k.line(heart, '#fff', 4.5, k.pick(0.95, 0.5)), { angle: 12 }) +
     bulb +
     ring.join('')
@@ -558,6 +648,20 @@ function bust(k) {
   );
 }
 
+/** On the strip they stand further apart, and all of them above the speech bubble. */
+const smallShelf = (k) =>
+  k.at(
+    416,
+    428,
+    k.oval(8, 18, 180, 26, 'shade', 0.5) +
+      k.solid('M-168 0H168q6 0 6 6v4q0 6-6 6H-168q-6 0-6-6v-4q0-6 6-6z', 'navy', 4) +
+      k.box(-170, 1, 340, 3, 1.5, '#fff', 0.35) +
+      k.at(-120, 0, trophy(k), { scale: 0.92 }) +
+      k.at(-26, 0, hairTonic(k)) +
+      k.at(98, 0, bust(k), { scale: 1.07 }),
+    { scale: 0.64 }
+  );
+
 /** Trophies and hair tonic side by side. */
 const shelf = (k) =>
   k.oval(494, 412, 172, 32, 'shade', 0.6) +
@@ -568,7 +672,7 @@ const shelf = (k) =>
   k.at(562, 396, bust(k), { scale: 1.2 });
 
 /** The punch bag hangs before the second mirror like a customer. It sways a little. */
-function punchBag(k, t) {
+function punchBag(k, t, wide) {
   const leather =
     'M-52 178C-50 160 50 160 52 178C56 250 56 330 53 388C50 412-50 412-53 388C-56 330-56 250-52 178Z';
   const chrome = k.pick('#8ba0c4', '#a0aeda');
@@ -579,8 +683,10 @@ function punchBag(k, t) {
     k.box(-60, 150, 120, 270, 0, 'round');
   const straps = 'M0 124L-44 172M0 124L44 172M0 124L-15 166M0 124L15 166';
   return (
-    k.oval(738, 414, 74, 26, 'shade', k.pick(0.5, 0.3)) +
-    `<g transform="rotate(${fine(0.9 * swing(t, 2))} 710 0) translate(710)">` +
+    (wide
+      ? `<g transform="translate(772 254) rotate(${fine(0.9 * swing(t, 2))}) scale(.7)">`
+      : k.oval(738, 414, 74, 26, 'shade', k.pick(0.5, 0.3)) +
+        `<g transform="rotate(${fine(0.9 * swing(t, 2))} 710 0) translate(710)">`) +
     k.line('M0-20V108', chrome, 5) +
     k.line(straps, k.pick('#3a5491', '#26376f'), 6) +
     k.line(disc(0, 120, 9), chrome, 5) +
@@ -717,22 +823,57 @@ function weightAtTheWall(k) {
   );
 }
 
+/** Father, mother and child. All of them have the moustache. */
+function kettlebells(k) {
+  const [bell, put] = k.motif(
+    k.oval(4, 0, 44, 7, 'shade') +
+      k.line('M-17-52C-32-104 32-104 17-52', k.pick('#8ba0c4', '#a0aeda'), 11) +
+      k.line('M-20-62C-24-92 4-96 14-84', '#fff', 2.5, k.pick(0.8, 0.45)) +
+      k.solid('M-18 2C-52-14-42-68 0-68C42-68 52-14 18 2Z', 'navy', 6) +
+      k.at(0, -30, k.path(moustache, 'cream'), { scale: 1.05 })
+  );
+  return (
+    bell +
+    k.at(-2, 772, put([0, 0]), { scale: 1.1 }) +
+    k.at(90, 775, put([0, 0]), { scale: 0.86 }) +
+    k.at(230, 792, put([0, 0]), { scale: 0.62 })
+  );
+}
+
 /**
  * The spot of light that a mirror throws on a wall is a bunny in Polish and in Russian: zajączek,
  * зайчик. So here it is one. It trembles beside the chair and has its eye on the doughnuts.
  */
-function bunny(k, t) {
+function bunny(k, t, wide) {
   const hare =
     'M-34-44C-36-52-30-60-20-61C-22-72-18-90-8-94C-2-86-4-72-9-62C-6-70 4-84 16-84C18-74 8-62-2-55C2-50 4-46 6-42C20-42 36-30 36-12C42-16 48-10 44-5C42-1 36-1 33-3C31 0 26 0 20 0H-16C-24 0-26-6-20-8C-16-14-16-20-17-26C-28-26-33-34-34-44Z';
-  const [x, y] = [566 + 4 * swing(t, 2), 730 + 2 * swing(t, 3, 0.2)];
+  const [x, y] = [(wide ? 796 : 566) + 4 * swing(t, 2), 730 + 2 * swing(t, 3, 0.2)];
   const glow = k.pick('#fffbe4', '#d3dbff');
   const spot =
     k.oval(4, -44, 74, 74, k.pick('air', 'moon'), 0.7) + k.path(hare, glow, k.pick(0.9, 0.5));
-  return k.at(x, y, spot, { angle: 1.6 * swing(t, 2, 0.1) });
+  return k.at(x, y, spot, { angle: 1.6 * swing(t, 2, 0.1), scale: wide ? 0.86 : 1 });
 }
 
-function draw(t, scope, { night = false } = {}) {
+function draw(t, scope, { night = false, wide = false } = {}) {
   const k = brushes(scope, night);
+  if (wide)
+    return (
+      paints(scope, night, wide) +
+      '<g stroke-linecap="round" stroke-linejoin="round">' +
+      room(k, wide) +
+      light(k, wide) +
+      broadWindow(k) +
+      smallShelf(k) +
+      k.at(814, 213.4, pole(k, t, wide), { scale: 0.9 }) +
+      mirrorsWithBulbs(k, wide) +
+      punchBag(k, t, wide) +
+      bunny(k, t, wide) +
+      k.at(-156, 738, weightAtTheWall(k), { scale: 0.86 }) +
+      kettlebells(k) +
+      k.at(650, 752, dumbbell(k), { angle: -4, scale: 0.9 }) +
+      k.at(936, 794, chair(k), { scale: 0.86 }) +
+      '</g>'
+    );
   return (
     paints(scope, night) +
     '<g stroke-linecap="round" stroke-linejoin="round">' +
@@ -751,4 +892,4 @@ function draw(t, scope, { night = false } = {}) {
   );
 }
 
-export const place = { ms: 9000, draw };
+export const place = { ms: 9000, wide: true, draw };

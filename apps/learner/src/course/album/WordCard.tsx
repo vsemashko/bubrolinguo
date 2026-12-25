@@ -20,6 +20,7 @@ import { useWide } from '../../ui/Theme';
 import { useWayBack } from '../../ui/useWayBack';
 import { prose } from './collection';
 import type { Topic } from '../course';
+import { isIdle } from '../onstage';
 import { noRing, READER, WordHead } from './WordParts';
 import { WordPicture } from './WordPicture';
 
@@ -53,9 +54,9 @@ export function WordCard({
   useWayBack(() => onClose());
   // It lies above the exercise, so it is asked first.
   useKeys((key) => {
-    if (key === 'Escape' || key === 'Enter') onClose();
+    if (key === 'Escape' || (key === 'Enter' && isIdle(card))) onClose();
     // Letters, numbers and Backspace would answer the exercise behind the card.
-    else if (key === ' ' || (key.length > 1 && key !== 'Backspace')) return;
+    else if ([' ', 'Enter'].includes(key) || (key.length > 1 && key !== 'Backspace')) return;
     return true;
   }, true);
   return (

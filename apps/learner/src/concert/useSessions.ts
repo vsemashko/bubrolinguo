@@ -50,11 +50,11 @@ export function useSessions(
   const [failed, setFailed] = useState(loaded.failed);
   const [id, setId] = useState<string>();
   const [done, setDone] = useState<Session>();
-  /** The profile from the moment the lesson was opened. The end of it says what is new. */
-  const [before, setBefore] = useState(loaded.profile);
   /** The pause that has just begun. The lesson says so until the next answer. */
   const [notice, setNotice] = useState<Skill>();
   const active = id ? profile.sessions[id] : undefined;
+  // Another tab has finished it. The next time it is opened there, it does not open here.
+  if (id && !active) setId(undefined);
   const shown = useRef(0);
   const place = active && active.lesson.id + '/' + active.log.length + '/' + active.queue[0];
   const { paused } = profile;
@@ -131,7 +131,6 @@ export function useSessions(
   }
   return {
     profile,
-    before,
     sounds,
     active,
     done,
@@ -139,8 +138,7 @@ export function useSessions(
     notice,
     update,
     open(l: Lesson, opts: Options = {}) {
-      setBefore(profile);
-      sounds.clear();
+      sounds.begin();
       setNotice(undefined);
       const ahead = path.some((lesson) => lesson.id === l.id) && !canOpen(profile, l);
       const out = enter(profile, open(profile, l, ahead, opts), Date.now());
@@ -168,13 +166,13 @@ export function useSessions(
       const out = pause(profile, active, skill, now, path);
       setNotice(skill);
       if (!out.leave) return settle(out, now);
-      sounds.clear();
+      sounds.end();
       setProfile(out.profile);
       setId(undefined);
     },
     /** Pause the open lesson, or close the result. */
     leave() {
-      sounds.clear();
+      sounds.end();
       setNotice(undefined);
       setId(undefined);
       setDone(undefined);

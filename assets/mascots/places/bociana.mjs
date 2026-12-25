@@ -1,6 +1,7 @@
 /**
  * Bociana's dressing room at the opera. By day the sun comes in from the left, in the evening the
- * bulbs around the mirror are on, and light from the stage falls through the curtain.
+ * bulbs around the mirror are on, and light from the stage falls through the curtain. On a wide stage
+ * the way out to the audience is in the middle, between her window and her mirror.
  */
 const n = (v) => Math.round(v * 100) / 100;
 const range = (count) => Array.from({ length: count }, (_, i) => i);
@@ -50,7 +51,8 @@ const [room, warm, dusk] = ['#8f5f7c', '#ecbda2', '#4d4a86'];
 
 export const place = {
   ms: 12000,
-  draw(t, scope, { night = false } = {}) {
+  wide: true,
+  draw(t, scope, { night = false, wide = false } = {}) {
     let named = 0;
     const url = (name) => `url(#${scope}${name})`;
     const stops = (list) =>
@@ -151,25 +153,22 @@ export const place = {
         path('M90 296C120 288 170 290 240 298C190 304 130 306 90 296Z', '#c56a86', 0.55)
       : at(108, 262, path(cloud, white, 0.9), { scale: 0.8 }) +
         at(180, 240, path(cloud, white, 0.65), { scale: 0.6 });
-    const view =
-      `<clipPath id="${scope}pane"><path d="${pane}"/></clipPath><g clip-path="${url('pane')}">` +
-      box(90, 190, 150, 220, 0, url('sky')) +
-      sky +
+    const river =
       path('M90 352Q130 332 170 344T240 338V360H90Z', q('#a3d6c3', '#5a4f8c')) +
       box(90, 354, 150, 30, 0, night ? '#7a5f94' : '#8fd6d2') +
-      boat +
+      (wide ? at(12, 0, boat) : boat) +
       path('M90 404V384L112 370L138 388V404Z', q('#d9694c', dusk)) +
       path('M186 404V376L214 358L240 374V404Z', q('#c9563f', dusk)) +
       path('M200 404V386h10v18zM218 404V386h10v18z', night ? '#ffd277' : '#ffe3b4') +
-      nest +
-      line(pane, shadow, 14, 0.2, ' transform="translate(4 6)"') +
-      '</g>';
+      nest;
+    const seen = (outline, art) =>
+      `<clipPath id="${scope}pane"><path d="${outline}"/></clipPath><g clip-path="${url('pane')}">${art}${line(outline, shadow, 14, 0.2, ' transform="translate(4 6)"')}</g>`;
     const jamb = 'M84 408V262A80 80 0 0 1 244 262V408Z';
     const casement =
       at(6, 8, path(jamb, shadow, 0.18)) +
       path(jamb, q('#e8c49a', '#a87890')) +
       at(-2, -2, path(jamb, cream)) +
-      view +
+      seen(pane, box(90, 190, 150, 220, 0, url('sky')) + sky + river) +
       line('M98 262H230M164 262V196M164 262L118 214M164 262L210 214', cream, 5) +
       path('M150 262A14 14 0 0 1 178 262Z', cream) +
       line(pane, q('#e8c49a', '#86608c'), 3) +
@@ -299,8 +298,7 @@ export const place = {
         ? put('socket', x, y) + `<g opacity="${n(on)}">${put('bulb', x, y)}</g>`
         : put('socket', x, y) + put('bulb', x, y);
     };
-    const mirror =
-      at(7, 9, path(arch(172, 596), shadow, 0.2)) +
+    const crown =
       path(
         'M446 236C420 226 404 238 412 250C424 244 434 246 440 256ZM554 236C580 226 596 238 588 250C576 244 566 246 560 256Z',
         amber
@@ -309,7 +307,18 @@ export const place = {
         'M500 238C478 236 462 226 458 208C468 210 474 206 476 194C486 200 492 194 500 182C508 194 514 200 524 194C526 206 532 210 542 208C538 226 522 236 500 238Z',
         url('gold')
       ) +
-      line('M500 228V196M486 226L474 208M514 226L526 208', brown, 3, 0.45, round) +
+      line('M500 228V196M486 226L474 208M514 226L526 208', brown, 3, 0.45, round);
+    const heart = line(
+      'M441 372C420 356 414 338 426 332C434 328 440 336 442 342C444 334 452 326 460 331C472 339 460 358 441 372',
+      '#d8384a',
+      5.5,
+      night ? 0.9 : 0.85,
+      round + ' stroke-linejoin="round"'
+    );
+    // On the wide stage it stands lower, without the crown, and the heart sits where one can see it.
+    const mirror =
+      at(7, 9, path(arch(172, 596), shadow, 0.2)) +
+      (wide ? '' : crown) +
       path(arch(172, 596), brown) +
       path(arch(170, 596), url('gold')) +
       path(arch(133, 596), brown, 0.8) +
@@ -322,18 +331,12 @@ export const place = {
       ) +
       line(arch(128, 610), shadow, 16, 0.16, ' transform="translate(4 6)"') +
       '</g>' +
-      line(
-        'M441 372C420 356 414 338 426 332C434 328 440 336 442 342C444 334 452 326 460 331C472 339 460 358 441 372',
-        '#d8384a',
-        5.5,
-        night ? 0.9 : 0.85,
-        round + ' stroke-linejoin="round"'
-      ) +
+      (wide ? at(24, -50, heart) : heart) +
       line('M332 584V394A169 169 0 0 1 669 394V584', '#fff6dc', 2.5, night ? 0.5 : 0.7) +
       range(15).map(lamp).join('');
     const helmet = at(
-      664,
-      352,
+      wide ? 622 : 664,
+      wide ? 282 : 352,
       path(
         'M-40 24C-42-12-22-32 2-32C26-32 46-12 44 24ZM-34 4C-58 6-70-16-60-42Q-48-20-30-16ZM36 4C62 6 74-16 64-42Q52-20 34-16Z',
         shadow,
@@ -351,15 +354,15 @@ export const place = {
         box(-45, 14, 90, 14, 7, brown) +
         box(-45, 12, 90, 13, 6.5, gold) +
         line('M-34 18.5h.1M-17 18.5h.1M0 18.5h.1M17 18.5h.1M34 18.5h.1', '#fff3cc', 6, 0.9, round),
-      { angle: 10 }
+      { angle: wide ? 28 : 10 }
     );
 
     // ------------------------------------------------------------- the stage
     // The curtain hangs still at the rod and moves in the draught below it. The slant is in degrees: as
     // a plain factor it is so small that rounding would make the cloth jump.
     const draught = swing(t, 2);
-    const drape = (way) =>
-      `<g transform="translate(${n(-2.71 * draught)} 0) skewX(${n(0.5 * draught)})">${path(way, night ? '#8f2238' : '#c23a4a')}${path(way, url('folds'))}${path(way, url('dim'))}</g>`;
+    const drape = (way, still = 2.71) =>
+      `<g transform="translate(${n(-still * draught)} 0) skewX(${n(0.5 * draught)})">${path(way, night ? '#8f2238' : '#c23a4a')}${path(way, url('folds'))}${path(way, url('dim'))}</g>`;
     const left =
       'M688 310H792C791 400 792 452 780 520C770 580 752 640 740 764Q730 772 720 764T688 764Z';
     const right =
@@ -746,7 +749,8 @@ export const place = {
               [0.45, '#dc9097'],
               [1, '#a04a60'],
             ],
-        ' cx=".42" cy=".5" r=".74"'
+        // On the wide stage the lightest place is far from her white head.
+        wide ? ' cx=".64" cy=".5" r=".8"' : ' cx=".42" cy=".5" r=".74"'
       ) +
       fade(
         'sky',
@@ -825,6 +829,111 @@ export const place = {
       `<g id="${scope}socket">${oval(1, 2, 16, 16, brown, 0.55)}${oval(0, 0, 15, 15, night ? '#8a5334' : '#f7dca0')}${oval(0, 0, 12.5, 12.5, night ? '#c08f68' : '#f6e6c4')}${oval(-4, -4.5, 4, 3, white, 0.6)}</g>` +
       `<g id="${scope}bulb">${oval(0, 0, night ? 52 : 24, night ? 52 : 24, url('halo'))}${oval(0, 0, 12.5, 12.5, night ? '#fff9e4' : '#fffbea')}${oval(-4, -4.5, 4, 3, white)}</g>` +
       `<pattern id="${scope}paper" width="64" height="88" patternUnits="userSpaceOnUse">${path('M32 6C46 20 46 34 32 48C18 34 18 20 32 6ZM32 17C25 24 25 30 32 37C39 30 39 24 32 17ZM0 47C13 61 13 74 0 87C-13 74-13 61 0 47ZM64 47C77 61 77 74 64 87C51 74 51 61 64 47Z', night ? '#ffb09a' : '#fff4ea', 0.13)}</pattern>`;
+
+    if (wide) {
+      const swag =
+        path('M-6-30V44Q112 148 231 44V-30Z', url('swag')) +
+        line('M6 30Q112 112 219 30M16 14Q112 76 209 14', night ? '#3f0a22' : '#7a1c30', 5, 0.4) +
+        line('M2 40Q112 130 223 40', night ? '#c9414f' : '#ec6f6f', 4, 0.5) +
+        line('M-2 46Q112 148 227 46', gold, 13, 1, ' stroke-dasharray="4 1.4"') +
+        line('M-2 39Q112 140 227 39', amber, 4) +
+        path('M214 58Q225 48 236 58L239 104Q225 110 211 104Z', url('gold')) +
+        oval(225, 48, 10, 10, gold) +
+        box(214, 58, 22, 5, 2, brown, 0.6);
+      const glassed = 'M276 500V420A56 56 0 0 1 388 420V500Z';
+      const outer = 'M264 508V420A68 68 0 0 1 400 420V508Z';
+      const wideCasement =
+        at(6, 8, path(outer, shadow, 0.18)) +
+        path(outer, q('#e8c49a', '#a87890')) +
+        at(-2, -2, path(outer, cream)) +
+        seen(
+          glassed,
+          box(270, 360, 124, 145, 0, url('sky')) +
+            at(176, 119, at(night ? -15 : -40, night ? 43 : 36, sky) + river, { scale: 0.95 })
+        ) +
+        line('M276 452H388M332 452V500', cream, 5) +
+        line(glassed, q('#e8c49a', '#86608c'), 3) +
+        box(262, 516, 146, 14, 6, shadow, 0.18) +
+        box(254, 500, 156, 19, 8, q('#e8c49a', '#a87890')) +
+        box(254, 498, 156, 14, 7, cream);
+      const wideCurtain =
+        box(560, 440, 150, 320, 0, url('stage')) +
+        drape(
+          'M480 366H634C633 450 634 500 618 566C604 620 588 670 578 766Q568 774 558 766T520 766T480 766Z',
+          3.2
+        ) +
+        drape(
+          'M632 366H770V766Q756 774 744 766T706 766T688 766C678 670 662 620 648 566C632 500 633 450 632 366Z',
+          3.2
+        ) +
+        oval(633, 640, 96, 160, url('halo'), night ? 0.62 : 0.5) +
+        box(480, 366, 290, 16, 0, shadow, 0.35) +
+        box(470, 354, 312, 11, 5.5, url('gold')) +
+        range(12)
+          .map((i) => box(490 + 24.4 * i, 350, 8, 22, 4, amber))
+          .join('') +
+        oval(470, 359, 11, 11, gold) +
+        oval(782, 359, 11, 11, gold) +
+        oval(467, 356, 4, 4, '#fff3cc', 0.8);
+      const wideFloor =
+        box(-230, 690, 1360, 56, 0, q('#ffeedd', '#a86c80')) +
+        box(-230, 690, 1360, 5, 0, gold, night ? 0.5 : 0.9) +
+        box(-230, 698, 1360, 2, 0, shadow, 0.16) +
+        box(-230, 741, 1360, 6, 0, shadow, 0.2) +
+        box(-230, 746, 1360, 134, 0, url('floor')) +
+        line(
+          range(19)
+            .map((i) => `M${i * 70 - 180} 747L${n(450 + (i * 70 - 630) * 1.5)} 880`)
+            .join(''),
+          q('#b97a58', '#8f6070'),
+          2,
+          0.35
+        ) +
+        oval(650, 806, 430, 44, night ? '#5a1830' : '#a9324a') +
+        (night
+          ? oval(650, 800, 380, 62, url('warm'), 0.6) + oval(633, 770, 120, 30, url('warm'), 0.75)
+          : '') +
+        `<ellipse cx="650" cy="805" rx="404" ry="36" fill="none" stroke="${gold}" stroke-width="4" opacity="${night ? 0.6 : 0.85}"/>`;
+      const wideSun = night
+        ? ''
+        : `<g transform="matrix(1 0 .62 1 -310 0)">${box(272, 514, 120, 240, 0, url('ray'))}</g>` +
+          path('M430 754H550L618 864H498Z', '#fff3c4', 0.42);
+      // Somebody in the stalls has clapped until the flowers flew.
+      const thrown =
+        path('M582 764H684L742 864H546Z', '#ffd98a', night ? 0.2 : 0.3) +
+        line('M666 826Q700 822 738 802M752 834Q716 842 684 836', shadow, 6, 0.3, round) +
+        line(
+          'M664 822Q700 816 736 798M754 830Q716 838 684 832',
+          q('#4f9a6c', warm),
+          4.5,
+          1,
+          round
+        ) +
+        put('leaf', 704, 813, { angle: -62, scale: 0.8 }) +
+        put('leaf', 722, 835, { angle: 20, scale: 0.8 }) +
+        rose(742, 795, 0.95, 40, red) +
+        rose(676, 832, 0.95, 160, pink) +
+        path('M640 806q9-7 14 1q-7 7-14-1ZM774 816q6-8 13-2q-4 9-13 2Z', milk);
+      return (
+        `<defs>${defs}<g id="${scope}swag2">${swag}</g></defs>` +
+        box(-230, 250, 1360, 630, 0, url('wall')) +
+        box(-230, 250, 1360, 450, 0, url('paper')) +
+        [-225, 0, 225, 450, 675, 900].map((x) => put('swag2', x, 222)).join('') +
+        wideCasement +
+        at(-614, 253, posters, { scale: 0.64 }) +
+        wideFloor +
+        wideCurtain +
+        at(-232, 10, screen + cloak) +
+        at(229.5, 146, bundle, { scale: 0.72 }) +
+        (night ? oval(935, 500, 420, 340, url('warm'), 0.6) : '') +
+        at(535, 178.4, mirror + table + bottles + vase + helmet, { scale: 0.8 }) +
+        wideSun +
+        thrown +
+        at(422, 136, pouf, { scale: 0.85 }) +
+        at(-144, 134, trunk, { scale: 0.85 }) +
+        at(-50, 92, roses, { scale: 0.9 })
+      );
+    }
 
     return (
       `<defs>${defs}</defs>` +

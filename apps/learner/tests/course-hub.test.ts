@@ -50,6 +50,19 @@ test('nobody is asked to listen when that is impossible now', () => {
   assert.equal(next(p).lesson?.id, 'speak');
 });
 
+test('nobody is sent to exercises that are on pause', () => {
+  const listen = now + PAUSE / 2;
+  const { id } = all.flatMap((l) => l.tasks).find((t) => t.listen)!;
+  const heard = after(4, { mistakes: [id], paused: { listen } });
+  assert.equal(next({ ...heard, paused: {} }).lesson?.id, 'mistakes');
+  assert.notEqual(next(heard).lesson?.id, 'mistakes');
+  // An exercise that can be read is left.
+  assert.equal(next({ ...heard, mistakes: [id, 't01u1l1.03'] }).lesson?.id, 'mistakes');
+  // Everything is on pause, and no word is due. Words can always be read.
+  const quiet = known(after(6, { paused: { listen, speak: listen } }));
+  assert.equal(next(quiet).lesson?.id, 'words');
+});
+
 test('before the first lesson there is nothing to practise, and the professor says so', () => {
   const nothing = next(after(0));
   assert.equal(nothing.lesson, undefined);

@@ -12,7 +12,7 @@ import { motion } from '../ui/motion';
 import { c } from '../ui/paint';
 import { Span, Text } from '../ui/Text';
 import { glossParts, joined, translation, type Words } from './words';
-import { release } from './keys';
+import { pressedAt, release } from './keys';
 import type { Lang, Lesson, Task } from './schema';
 
 /** The dictionary of the whole course. */
@@ -32,6 +32,8 @@ export function useGloss(lesson: Lesson, task: Task, lang: Lang, say: (word: str
   const frame = useRef<View>(null);
   const [bubble, setBubble] = useState<{
     label: string;
+    /** The word it stands above, which is marked meanwhile. */
+    spot: string;
     page?: string;
     /** In the frame. */
     place: { left: number; top?: number; bottom?: number };
@@ -39,11 +41,11 @@ export function useGloss(lesson: Lesson, task: Task, lang: Lang, say: (word: str
     corner: [number, number];
   }>();
   const hide = () => setBubble(undefined);
-  function showWord(e: GestureResponderEvent, key: string) {
+  function showWord(e: GestureResponderEvent, key: string, spot: string) {
     e.stopPropagation();
     release();
     say(key);
-    const { pageX, pageY } = e.nativeEvent;
+    const [pageX, pageY] = pressedAt(e);
     const label = translation(key, lesson, words)![lang];
     const page = pages?.find(key);
     frame.current?.measureInWindow((x, y, width, height) => {
@@ -51,7 +53,7 @@ export function useGloss(lesson: Lesson, task: Task, lang: Lang, say: (word: str
       const top = pageY - y;
       const place = top < 120 ? { left, top: top + 18 } : { left, bottom: height - top + 36 };
       const corner = pageY + (top < 120 ? 18 : -36 - HEIGHT);
-      setBubble({ label, page, place, corner: [x + left, corner] });
+      setBubble({ label, spot, page, place, corner: [x + left, corner] });
     });
   }
   /** A touch puts the bubble away, unless it is on its key. */
@@ -79,15 +81,16 @@ export function useGloss(lesson: Lesson, task: Task, lang: Lang, say: (word: str
       // Every word is a box of its own, so that a phrase can go on in the next line.
       // Punctuation stays with the word it stands at.
       const all = part.split(' ');
+      const spot = i + ' ' + text;
       return (
-        <Span key={i} style={waits}>
+        <Span key={i} style={[waits, bubble?.spot === spot && ui.told]}>
           {all.map((word, n) => (
             <Fragment key={n}>
               {n ? <Span style={ui.gloss}> </Span> : null}
               <Span
                 accessibilityRole="button"
                 style={[ui.tap, ui.together]}
-                onPress={(e) => showWord(e, key)}
+                onPress={(e) => showWord(e, key, spot)}
               >
                 {n ? null : before}
                 <Span style={ui.gloss}>{word}</Span>
@@ -133,6 +136,7 @@ export function useGloss(lesson: Lesson, task: Task, lang: Lang, say: (word: str
 
 const ui = StyleSheet.create({
   together: Platform.select({ web: { whiteSpace: 'nowrap' }, default: {} }) as TextStyle,
+  told: { backgroundColor: c.goldSoft, borderRadius: 6 },
   gloss: {
     textDecorationLine: 'underline',
     textDecorationStyle: 'dotted',

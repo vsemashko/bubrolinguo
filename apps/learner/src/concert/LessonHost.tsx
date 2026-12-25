@@ -127,7 +127,7 @@ export function LessonHost({
             <Finish
               session={done}
               profile={profile}
-              before={course.before}
+              before={done.before}
               learned={learned}
               clips={clips ?? {}}
               talked={talked}

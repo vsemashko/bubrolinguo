@@ -180,3 +180,13 @@ test('a pause leaves its exercises out of mistakes, but a list of nothing else s
   assert(!ids(some).includes(heard));
   assert(ids(sets(after(6, { mistakes: [heard], paused })).mistakes).includes(heard));
 });
+
+test('practice that was left halfway goes on, even when nothing new would be in it', () => {
+  const p = after(1, { mistakes: ['t01u1l1.03'] });
+  const { lesson } = sets(p).mistakes;
+  const saved = { ...start(lesson, p), queue: [] };
+  const later = { ...after(1), sessions: { mistakes: saved } };
+  assert.equal(ids(sets(after(1)).mistakes).length, 0);
+  assert.deepEqual(ids(sets(later).mistakes), ids({ lesson, count: 1 }));
+  assert.equal(sets(later).mistakes.count, 0, 'the number still says how many are left');
+});

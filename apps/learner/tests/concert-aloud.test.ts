@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { beside, solved } from '../src/concert/aloud.ts';
+import { arriving, beside, solved } from '../src/concert/aloud.ts';
 import type { Task } from '../src/concert/schema.ts';
 
 const rest = { id: 't.01', hint: '', why: '' };
@@ -73,4 +73,22 @@ test('nothing is read after one word, a picture or something the learner has sai
     solved({ ...rest, kind: 'speak', prompt: '', answers: ['Pasuje mi.'] }, 'Pasuje mi.'),
     undefined
   );
+});
+
+test('a character says its sentence when an exercise with options opens', () => {
+  const plain = { ...gap, context: 'Pasuje mi czwartek.' };
+  assert.equal(arriving(plain), 'Pasuje mi czwartek.');
+  assert.equal(arriving({ ...gap, lines: [['teodor', 'Wracam o siódmej.']] }), 'Wracam o siódmej.');
+});
+
+test('nothing is said that would give the answer away or is heard anyway', () => {
+  assert.equal(arriving(gap), undefined);
+  assert.equal(arriving(translation), undefined);
+  assert.equal(arriving({ ...translation, context: 'Kiedy masz czas?' }), undefined);
+  assert.equal(arriving({ ...gap, context: undefined, listen: 'Dzień dobry.' }), undefined);
+  const talk: Task['lines'] = [
+    ['teodor', 'Cześć.'],
+    ['karolina', 'Hej!'],
+  ];
+  assert.equal(arriving({ ...gap, lines: talk }), undefined, 'a talk is read line by line');
 });

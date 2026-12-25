@@ -33,6 +33,8 @@ export type Session = {
   preview?: boolean;
   /** Time spent on the answers so far. */
   ms?: number;
+  /** What was known when it began. The end of the lesson says what is new. */
+  before?: Pick<Profile, 'mistakes' | 'memory'>;
 };
 export type Profile = {
   lang: Lang;
@@ -134,6 +136,7 @@ export function start(
     queue,
     log: [],
     input: blank(lesson, queue, p),
+    before: { mistakes: p.mistakes, memory: p.memory },
     preview: opts.preview,
     firstScore: opts.firstScore,
     deadline:
@@ -149,9 +152,17 @@ export function resume(s: Session, lesson: Lesson): Session {
 }
 
 /**
- * The lesson the learner has tapped on: the one they left, or a new one. `ahead`: the path has not
- * come to it yet, so it is only a preview. A preview is over once the path is there. What was begun
- * for real stays real, even when the path has moved back behind it at the end of a pause.
+ * The lesson as it was left, if it goes on now. `ahead`: the path has not come to it yet, so it can
+ * only be looked at. Such a look is over once the path is there.
+ */
+export function begunIn(p: Profile, { id }: Lesson, ahead: boolean): Session | undefined {
+  const saved = p.sessions[id];
+  return saved?.preview && !ahead ? undefined : saved;
+}
+
+/**
+ * The lesson the learner has tapped on: the one they left, or a new one. What was begun for real
+ * stays real, even when the path has moved back behind it at the end of a pause.
  */
 export function open(
   p: Profile,
@@ -159,8 +170,7 @@ export function open(
   ahead: boolean,
   opts: Omit<Parameters<typeof start>[2] & object, 'preview'> = {}
 ): Session {
-  const saved = p.sessions[lesson.id];
-  const begun = saved?.preview && !ahead ? undefined : saved;
+  const begun = begunIn(p, lesson, ahead);
   const preview = ahead && (!begun || !!begun.preview);
   return begun ? { ...resume(begun, lesson), preview } : start(lesson, p, { ...opts, preview });
 }

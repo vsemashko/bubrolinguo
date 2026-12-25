@@ -85,6 +85,13 @@ test('an unclear picture is not asked about, and two that fit never stand side b
   assert.equal(alone.length, 0, 'three pictures are not enough');
 });
 
+test('one or two words are not enough for pairs', () => {
+  const memory = { 'mieć okienko': { step: 0, due: dayOf(now) } };
+  const alone = lesson({ ...initial('ru'), memory });
+  assert(alone.length > 0);
+  assert(!alone.some((t) => t.kind === 'pairs'));
+});
+
 test('the word one has to say in Polish is shown in a picture', () => {
   for (const { pl, tasks } of knownWords(topics, after(30))) {
     assert.equal(tasks.pick.shows, pl);

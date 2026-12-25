@@ -256,6 +256,7 @@ export function wordLesson(topics: Topic[], p: Profile, now: number, clear = non
     actor: 'szarlotka',
     title: bi('Слова', 'Words'),
     goal: bi('Выучи новые и вспомни старые.', 'Learn new ones and recall the old ones.'),
-    tasks: batch.length ? [...first, pairs, ...last] : [],
+    // Two pairs would be a guess, and one is none at all.
+    tasks: [...first, ...(batch.length > 2 ? [pairs] : []), ...last],
   };
 }

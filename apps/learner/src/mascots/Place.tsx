@@ -5,7 +5,14 @@ import { cast } from './cast';
 import { roomColors } from './plain-room';
 
 /** The rooms are drawn for browsers. A phone shows a plain one in the character's colour. */
-export function Place({ id }: { id: MascotId; moving: boolean; blurred?: boolean }) {
+export function Place({
+  id,
+}: {
+  id: MascotId;
+  moving: boolean;
+  wide?: boolean;
+  blurred?: boolean;
+}) {
   const { wall, light, skirting, floor } = roomColors(cast[id].color);
   return (
     <View aria-hidden style={[ui.room, { backgroundColor: wall[0] }]}>

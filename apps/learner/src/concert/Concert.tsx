@@ -6,6 +6,7 @@ import { LessonHost } from './LessonHost';
 import { nextName } from './finish/opening-facts';
 import { Trail, type Tab } from './Trail';
 import { useClips, useSessions } from './useSessions';
+import { useWayBack } from '../ui/useWayBack';
 
 const packs = ['concert-audio'];
 const canOpen = (p: Profile, l: Lesson) =>
@@ -24,6 +25,7 @@ export function Concert({
 }) {
   const course = useSessions('bubrolinguo:concert:v1:' + owner, language, lessons, canOpen);
   const clips = useClips(packs);
+  useWayBack(onExit);
   const [tab, setTab] = useState<Tab>(() =>
     Platform.OS === 'web' && new URLSearchParams(window.location.search).get('concert') === 'voices'
       ? 'practice'

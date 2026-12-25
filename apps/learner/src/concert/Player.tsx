@@ -9,7 +9,7 @@ import { motion } from '../ui/motion';
 import { c } from '../ui/paint';
 import { Span, Text } from '../ui/Text';
 import { useRoom, useWide } from '../ui/Theme';
-import { solved } from './aloud';
+import { arriving, solved } from './aloud';
 import { keyText } from './answer-text';
 import { Choices } from './Choices';
 import { LessonHead, s } from './design';
@@ -47,6 +47,14 @@ import { useTutor } from './useTutor';
 import { Verdict } from './Verdict';
 import { useVoice } from './voice';
 import { companion, taskActor } from './voice-profiles';
+import { tileWord } from './words';
+
+/** An exercise has slid in, and then there is a breath. */
+const ARRIVAL = 480;
+/** From here on nothing has to share its line. */
+const AIRY = 760;
+/** The verdict has been heard. */
+const ECHO = 480;
 
 /** Polish inside a question in another language stands out. */
 const quoted = (text: string) =>
@@ -93,7 +101,7 @@ export function Player({
   const { lesson, input, result, log, deadline, preview } = session;
   const t = currentTask(session);
   const tr = (ru: string, en: string) => (lang === 'ru' ? ru : en);
-  const { width } = useWindowDimensions();
+  const { width, height } = useWindowDimensions();
   const wide = useWide();
   const room = useRoom();
   const [heard, setHeard] = useState('');
@@ -136,9 +144,17 @@ export function Player({
     sounds.setBusy(true);
     voice.speak(lines, slow);
   }
+  /** Whoever taps a word wants to hear it now, and not the rest of the sentence. */
+  function tapped(word: string) {
+    clearTimeout(echo.current);
+    setSoon(false);
+    if (voice.speaking) voice.stop();
+    sounds.setBusy(false);
+    sounds.word(word);
+  }
   // The expression in question can be translated once the answer is in.
   const asked = result ? { ...t, noGloss: undefined } : t;
-  const { frame, gloss, tooltip, open, hide, touch } = useGloss(lesson, asked, lang, sounds.word);
+  const { frame, gloss, tooltip, open, hide, touch } = useGloss(lesson, asked, lang, tapped);
   const [remaining, setRemaining] = useState(() =>
     deadline ? Math.max(0, Math.ceil((deadline - Date.now()) / 1000)) : 0
   );
@@ -158,17 +174,28 @@ export function Player({
   const actor = alone ? companion(t) : taskActor(t, lesson);
   const onStage = actors[(isAudio && voice.activeActor) || actor];
   const sound: Line[] | undefined = t.listen ? [[actor, t.listen]] : isAudio ? t.lines : undefined;
+  const check = lesson.id === 'jump';
+  const timed = !!deadline;
+  const first = arriving(t);
+  /** The character is about to say its sentence. */
+  const [soon, setSoon] = useState(
+    !!first && !result && !quiet && !check && !timed && sounds.enabled && voice.canSpeak
+  );
   const opening = useRef(() => {
-    if (sound && !result && !quiet) speak(sound);
+    if (soon) {
+      echo.current = setTimeout(() => {
+        setSoon(false);
+        speak([[actor, first!]]);
+      }, ARRIVAL);
+    } else if (sound && !result && !quiet) speak(sound);
   });
-  // A recording starts by itself. The player is mounted anew for every exercise.
+  // A recording starts by itself, and so does a sentence. The player is mounted anew for every
+  // exercise.
   useEffect(() => opening.current(), []);
   const hasAudioChoice = hasClips(t);
   const tutor = useTutor(isOpen);
   const { waiting } = tutor;
   const dialogue = t.kind === 'talk';
-  const check = lesson.id === 'jump';
-  const timed = !!deadline;
   const disabled = waiting || !!result;
   const words = tiles(t);
   const mode = modeOf(t, input);
@@ -188,6 +215,8 @@ export function Player({
   function answer(r: Result, next: Input = input) {
     Keyboard.dismiss();
     if (voice.listening) voice.stop();
+    clearTimeout(echo.current);
+    setSoon(false);
     hide();
     if (deadline && Date.now() >= deadline) return expire();
     if (t.kind !== 'pairs' && r.verdict !== 'compare') {
@@ -199,7 +228,12 @@ export function Player({
     // The whole sentence is worth hearing, with the right word in it.
     const whole = r.verdict === 'correct' && solved(t, r.answer ?? said(t, next));
     if (whole && sounds.enabled && !quiet)
-      echo.current = setTimeout(() => speak([[actor, whole]]), 700);
+      echo.current = setTimeout(() => speak([[actor, whole]]), ECHO);
+    // Otherwise the chosen word is heard, after the verdict.
+    else if (instant(t) && 'options' in t) {
+      const word = tileWord(t.options[next.picks[0]]);
+      if (word) sounds.word(word);
+    }
   }
   function pick(picks: number[]) {
     const next = { ...input, picks };
@@ -216,7 +250,8 @@ export function Player({
     // stands, unless there is none, or the learner has put the check off.
     void tutor.ask(session, lang, (opinion, skipped) => {
       if (opinion) return answer({ ...opinion, learn: opinion.verdict === 'correct' && !dialogue });
-      if (!isOpen && !skipped) return answer(r);
+      // Here the answers wait for a check, so without one they go on waiting.
+      if (!isOpen && !skipped && lesson.id !== 'drafts') return answer(r);
       const feedback = [
         skipped ? '' : tr('AI сейчас недоступен.', 'AI is unavailable now.'),
         preview
@@ -297,7 +332,7 @@ export function Player({
 
   /** What the character says. */
   function speech() {
-    const shared = { lang, voice, speak, gloss };
+    const shared = { lang, voice, speak, gloss, soon };
     if (sound && t.listen && withText)
       return <SpokenLine {...shared} line={sound[0]} onSlow={() => speak(sound, true)} />;
     if (sound)
@@ -439,10 +474,12 @@ export function Player({
             : tr('Проверить', 'Check')}
       </MainKey>
     );
-  const tall = room !== 'full' || crowd || (!!bank && (bank.small || bank.rows > 2));
+  /** Most phones have room for three rows of an answer and for the big key too. */
+  const airy = height >= AIRY && (bank?.rows ?? 0) < 4;
+  const tall = room !== 'full' || crowd || (!!bank && (bank.small || bank.rows > 2) && !airy);
   const inline = tall && !wide && !!action && !result && !tutor.slow;
   /** While the learner is typing on a phone, there is no room for anything but the button. */
-  const typed = room === 'tight' && !!action;
+  const typed = room === 'tight' && !wide && !!action;
   /** Tiles say themselves what to do with them. */
   const cramped = !wide && room !== 'full' && !!bank?.small;
   // The more there is to read, the more of the stage belongs to it.
@@ -475,11 +512,11 @@ export function Player({
           speech()
         )}
       </Scene>
-      <Sheet content={transcript} dense={bank?.small}>
+      <Sheet content={transcript} dense={bank?.small || room === 'tight'}>
         <Scroller
           testID="answers"
           style={wide && ui.wideScroll}
-          contentContainerStyle={[ui.answers, wide && ui.wideAnswers]}
+          contentContainerStyle={[ui.answers, wide && ui.wideAnswers, !!result && ui.done]}
           onScroll={open ? hide : undefined}
           keyboardShouldPersistTaps="handled"
         >
@@ -502,7 +539,7 @@ export function Player({
             <Text
               style={[
                 s.title,
-                wide ? ui.wideTitle : (crowd || room !== 'full') && ui.lowTitle,
+                wide && room !== 'tight' ? ui.wideTitle : (crowd || room !== 'full') && ui.lowTitle,
                 local(t.prompt, lang).length > 60 && ui.longTitle,
               ]}
             >
@@ -610,7 +647,7 @@ export function Player({
             onPress={tutor.skip}
           />
         ) : typed ? null : (
-          help(inline || room === 'tight')
+          help(inline || (room === 'tight' && !wide))
         )}
       </Foot>
       {tooltip}
@@ -623,6 +660,8 @@ const ui = StyleSheet.create({
   wideScroll: { marginHorizontal: -8 },
   answers: { gap: 14, paddingHorizontal: 16, paddingBottom: 6 },
   wideAnswers: { gap: 16, paddingHorizontal: 8 },
+  // Air between the last answer and the verdict.
+  done: { paddingBottom: 16 },
   wideTitle: { fontSize: 29, lineHeight: 36 },
   lowTitle: { fontSize: 22, lineHeight: 28 },
   // A whole instruction, and not a headline.

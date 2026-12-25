@@ -20,7 +20,7 @@ import { Badge, Name, Note, PhotoKey } from './PhotoKey';
 import type { Practice } from '../practice';
 import { Shelf } from './Shelf';
 import { WORDS } from '../vocabulary';
-import { Waiting } from './Waiting';
+import { unread, Waiting } from './Waiting';
 import { Window } from './Window';
 import { WordPicture } from '../album/WordPicture';
 
@@ -39,6 +39,7 @@ export function PracticeView({
   replays,
   calls,
   paused,
+  recall,
   started,
   lang,
   onOpen,
@@ -53,6 +54,8 @@ export function PracticeView({
   calls: Lesson[];
   /** What the learner cannot do right now. */
   paused?: Paused;
+  /** Ten expressions from memory, a week after a topic. */
+  recall?: Lesson;
   started: (id: string) => boolean;
   lang: Lang;
   onOpen: (l: Lesson) => void;
@@ -109,7 +112,22 @@ export function PracticeView({
           </Window>
           {broad ? null : <View style={ui.foot}>{key}</View>}
         </View>
-        {waiting ? <Waiting lesson={waiting.lesson} lang={lang} onOpen={onOpen} /> : null}
+        {recall ? (
+          <Waiting
+            icon="sparkles"
+            title={tr('Проверка памяти', 'Memory check')}
+            note={tr('Прошла неделя. Что осталось в голове?', 'It’s been a week. What has stayed?')}
+            onPress={() => onOpen(recall)}
+          />
+        ) : null}
+        {waiting ? (
+          <Waiting
+            icon="create"
+            title={local(waiting.lesson.title, lang)}
+            note={unread(waiting.lesson.tasks.length, lang)}
+            onPress={() => onOpen(waiting.lesson)}
+          />
+        ) : null}
         <View style={{ gap: 12 }}>
           {awake ? null : (
             <View style={ui.asleep}>

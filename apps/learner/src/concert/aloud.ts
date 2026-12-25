@@ -16,6 +16,15 @@ export function beside(t: Task) {
 }
 
 /**
+ * What the character says by itself when an exercise opens. Somebody who builds or types an answer
+ * is thinking of his own words, and a sentence with a gap cannot be read yet.
+ */
+export function arriving(t: Task) {
+  if (t.kind !== 'choice' && t.kind !== 'action') return undefined;
+  return t.lines?.length === 1 && !t.listen ? t.lines[0][1] : beside(t);
+}
+
+/**
  * What is worth hearing after a right answer. `given`: the answer of the learner as a text. With two
  * gaps nobody knows which word of it goes where.
  */

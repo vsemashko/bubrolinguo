@@ -8,14 +8,15 @@ import { Text } from './Text';
  * When something breaks while the page is drawn, React takes the whole page away. Here the learner
  * finds a way back instead. Every answer has been saved by then.
  */
-export class Rescue extends Component<{ lang: 'ru' | 'en'; children: ReactNode }> {
+export class Rescue extends Component<{ lang: () => 'ru' | 'en'; children: ReactNode }> {
   state = { broken: false };
   static getDerivedStateFromError() {
     return { broken: true };
   }
   render() {
     if (!this.state.broken) return this.props.children;
-    const tr = (ru: string, en: string) => (this.props.lang === 'ru' ? ru : en);
+    const lang = this.props.lang();
+    const tr = (ru: string, en: string) => (lang === 'ru' ? ru : en);
     return (
       <SafeAreaView style={ui.page}>
         <View style={ui.middle}>

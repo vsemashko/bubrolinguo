@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { s } from '../concert/design';
 import type { Lang, Lesson, Task } from '../concert/schema';
-import type { Profile } from '../concert/engine';
+import { begunIn, type Profile } from '../concert/engine';
 import { blocked, waits } from '../concert/pause';
 import { learnedIn } from '../concert/finish/finish-facts';
 import { Pages } from '../concert/Gloss';
@@ -29,6 +29,8 @@ import { useToday } from './useToday';
 import { courseWords, lemmas, wordCounts, WORDS } from './vocabulary';
 import { WordCard } from './album/WordCard';
 
+/** Where the progress is kept, with the name of the learner behind it. */
+export const COURSE = 'bubrolinguo:course:v1:';
 const topics = [topic01, topic02];
 const lessons = path(topics);
 const calls = topics.flatMap((t) => t.units).flatMap(({ call }) => call ?? []);
@@ -42,7 +44,7 @@ const canOpen = (p: Profile, l: Lesson) => isOpen(topics, p.completed, l, later(
 /** A lesson picks its exercises when it opens. A review is written by what has been done so far. */
 function fill(l: Lesson, p: Profile): Lesson {
   const unit = unitOf(topics, l.id);
-  const saved = p.sessions[l.id];
+  const saved = begunIn(p, l, !canOpen(p, l));
   if (l.variants) return saved ? renew(saved.lesson, l) : compose(l, p);
   if (l.tasks.length || !unit) return l;
   const fits = (t: Task) => !blocked(t, l.kind, p.paused);
@@ -60,9 +62,7 @@ export function CourseScreen({
   onConcert: () => void;
   reduced?: boolean;
 }) {
-  const course = moving(
-    useSessions('bubrolinguo:course:v1:' + owner, language, lessons, canOpen, rate)
-  );
+  const course = moving(useSessions(COURSE + owner, language, lessons, canOpen, rate));
   const clips = useClips(packs);
   const wide = useWide();
   const { profile, done, active } = course;
@@ -98,7 +98,16 @@ export function CourseScreen({
       : done?.lesson.id === 'mistakes' && sets[0].count > 0
         ? { label: lang === 'ru' ? 'Ещё ошибки' : 'More mistakes', lesson: sets[0].lesson }
         : undefined;
-  const tabs = { tab, lang, mistakes: sets[0].count, due: counts.due, onTab: showTab };
+  /** Ten expressions from memory, a week after a topic. */
+  const recall = recallLesson(topics, profile, made.now);
+  const tabs = {
+    tab,
+    lang,
+    mistakes: sets[0].count,
+    due: counts.due,
+    recall: !!recall,
+    onTab: showTab,
+  };
   const views = {
     path: () => (
       <RoadView
@@ -106,7 +115,7 @@ export function CourseScreen({
         profile={profile}
         next={next}
         canOpen={(l) => canOpen(profile, l)}
-        recall={recallLesson(topics, profile, made.now)}
+        recall={recall}
         sets={sets}
         counts={counts}
         onOpen={open}
@@ -121,6 +130,7 @@ export function CourseScreen({
         replays={lessons.filter((l) => l.once && completed.includes(l.id))}
         calls={calls.filter((l) => profile.stats?.[l.id])}
         paused={profile.paused}
+        recall={recall}
         started={(id) => !!profile.sessions[id]}
         lang={lang}
         onOpen={open}
@@ -134,6 +144,7 @@ export function CourseScreen({
         profile={profile}
         clips={clips ?? {}}
         lesson={wordSet}
+        now={made.now}
         onOpen={open}
         onPath={() => showTab('path')}
       />
@@ -146,7 +157,9 @@ export function CourseScreen({
         clips={clips}
         reduced={reduced}
         words={words}
-        learned={done && learnedIn(courseWords(topics), course.before, profile, lang)}
+        learned={
+          done && learnedIn(courseWords(topics), done, done.before ?? profile, profile, lang)
+        }
         onNext={goNext ? () => open(next) : more && (() => open(more.lesson))}
         nextLabel={goNext ? nextName(next, lang) : more?.label}
       >

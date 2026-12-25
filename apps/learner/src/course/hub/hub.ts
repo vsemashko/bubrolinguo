@@ -22,9 +22,11 @@ export type Advice = {
 /** Mistakes first, then words that are due, then new ones. When all is well, there is listening. */
 export function advice(sets: Practice[], { fresh, due }: Counts, paused?: Paused): Advice {
   const set = (id: string) => sets.find(({ lesson }) => lesson.id === id)!;
+  /** There is something in it, and nothing keeps the learner from it now. */
+  const open = ({ tasks, ...l }: Lesson) => tasks.length > 0 && !waits({ tasks, ...l }, paused);
   const { count: wrong, lesson: mistakes } = set('mistakes');
   const words = set(WORDS).lesson;
-  if (wrong)
+  if (wrong && open(mistakes))
     return {
       about: 'mistakes',
       said: bi(
@@ -69,7 +71,7 @@ export function advice(sets: Practice[], { fresh, due }: Counts, paused?: Paused
     };
   const listen = set('listen').lesson;
   const speak = set('speak').lesson;
-  if (listen.tasks.length && !waits(listen, paused))
+  if (open(listen))
     return {
       about: 'sound',
       said: bi(
@@ -80,7 +82,7 @@ export function advice(sets: Practice[], { fresh, due }: Counts, paused?: Paused
       lesson: listen,
       doing: 'listen',
     };
-  if (speak.tasks.length)
+  if (open(speak))
     return {
       about: 'sound',
       said: bi(
@@ -90,6 +92,17 @@ export function advice(sets: Practice[], { fresh, due }: Counts, paused?: Paused
       action: bi('Сказать вслух', 'Say it aloud'),
       lesson: speak,
       doing: 'mic',
+    };
+  if (open(words))
+    return {
+      about: 'sound',
+      said: bi(
+        'Тихий режим? Тогда повторим слова глазами.',
+        'Quiet mode? Then let’s go over the words by eye.'
+      ),
+      action: bi('Повторить слова', 'Go over words'),
+      lesson: words,
+      doing: 'read',
     };
   return {
     about: 'nothing',

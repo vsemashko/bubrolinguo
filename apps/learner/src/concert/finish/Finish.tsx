@@ -144,7 +144,7 @@ export function Finish({
   session: Session;
   /** The profile after the lesson, and as it was when the lesson was opened. */
   profile: Profile;
-  before?: Profile;
+  before?: Session['before'];
   /** The new words of this lesson. Three of them are shown. */
   learned?: Learned[];
   clips: Record<string, string>;

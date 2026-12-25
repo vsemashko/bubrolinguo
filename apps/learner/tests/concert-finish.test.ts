@@ -221,15 +221,21 @@ test('the album takes three words that were new, those with a picture first', ()
   }));
   const before = { ...initial('ru'), memory: { okienko: { step: 0, due: 1 } } };
   const l = lesson([gap('a', ['okienko', 'zajęty', 'dopiero']), own('b', ['już', 'jeszcze'])]);
-  const { after } = play(l, ['yes', 'yes'], before);
-  const learned = learnedIn(words, before, after, 'en');
+  const { session, after } = play(l, ['yes', 'yes'], before);
+  const learned = learnedIn(words, session, before, after, 'en');
   const names = (drawn: string[]) => chosen(learned, (pl) => drawn.includes(pl)).map((w) => w.name);
   assert.deepEqual(learned[0], { name: 'zajęty', pl: 'zajęty', note: 'zajęty en' });
   assert.equal(learned.length, 4);
   assert.deepEqual(names(['zajęty', 'dopiero', 'już', 'jeszcze']), ['zajęty', 'dopiero', 'już']);
   assert.deepEqual(names(['jeszcze', 'okienko']), ['jeszcze'], 'an empty frame shows nothing');
   assert.deepEqual(names([]), ['zajęty', 'dopiero', 'już'], 'then the words do without');
-  assert.deepEqual(learnedIn(words, after, after, 'en'), []);
+  assert.deepEqual(learnedIn(words, session, after, after, 'en'), []);
+});
+
+test('words of another lesson that was done meanwhile do not count', () => {
+  const { session, before, after } = play(lesson([gap('a', ['okienko'])]), ['yes']);
+  const more = { ...after, memory: { ...after.memory, zajęty: { step: 0, due: 1 } } };
+  assert.deepEqual(facts({ session, before, after: more }).at(-1), ['fresh', 1]);
 });
 
 test('a number says in a word or two what it is about', () => {

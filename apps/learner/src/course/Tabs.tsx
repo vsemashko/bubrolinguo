@@ -18,11 +18,21 @@ type Props = {
   /** How many mistakes are left, and how many words are due. */
   mistakes: number;
   due: number;
+  /** The memory check after a topic is waiting. */
+  recall: boolean;
   onTab: (tab: Tab) => void;
 };
 
 /** The road, practice, and the dictionary: under the page on a phone, beside it on a laptop. */
-export function Tabs({ tab, lang, mistakes, due, onTab, rail }: Props & { rail?: boolean }) {
+export function Tabs({
+  tab,
+  lang,
+  mistakes,
+  due,
+  recall,
+  onTab,
+  rail,
+}: Props & { rail?: boolean }) {
   const tr = (ru: string, en: string) => (lang === 'ru' ? ru : en);
   const [chosen, setChosen] = useState<Tab>();
   const names: Record<Tab, string> = {
@@ -32,7 +42,15 @@ export function Tabs({ tab, lang, mistakes, due, onTab, rail }: Props & { rail?:
   };
   /** What waits behind a tab. */
   const waits: Partial<Record<Tab, { count: number; label: string }>> = {
-    practice: { count: mistakes, label: tr('ошибок: ', 'mistakes: ') + mistakes },
+    practice: {
+      count: mistakes + (recall ? 1 : 0),
+      label: [
+        mistakes && tr('ошибок: ', 'mistakes: ') + mistakes,
+        recall && tr('проверка памяти', 'memory check'),
+      ]
+        .filter(Boolean)
+        .join(', '),
+    },
     words: { count: due, label: tr('пора вспомнить: ', 'due today: ') + due },
   };
   return (
