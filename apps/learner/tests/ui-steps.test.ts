@@ -97,6 +97,21 @@ test('a page that gives way to the next one leaves its step to it', () => {
   assert.deepEqual(closed, ['lesson']);
 });
 
+test('a page that opens a little after the last one has gone stays open', () => {
+  const { history, steps, closed, open, back } = app();
+  open('guide');
+  steps.pages.pop();
+  steps.settle();
+  // The browser is still on its way back when the lesson comes in with its movement.
+  open('lesson');
+  history.arrive(steps.back);
+  assert.deepEqual(closed, []);
+  assert.equal(history.state, 1);
+  back();
+  assert.deepEqual(closed, ['lesson']);
+  assert.equal(history.state, null);
+});
+
 test('a step that is left from before a reload is used again', () => {
   const { history, open } = app(1);
   open('page');
