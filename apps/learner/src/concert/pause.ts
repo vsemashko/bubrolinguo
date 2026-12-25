@@ -17,7 +17,9 @@ export const isHeard = (t: Task, kind: LessonKind) =>
 
 export function needs(t: Task, kind: LessonKind, skill: Skill) {
   if (skill === 'speak') return ['speak', 'respond', 'talk'].includes(t.kind);
-  return !!t.listen || isHeard(t, kind) || hasClips(t);
+  // The words to listen for belong to the broadcast after them, so they wait with it.
+  const before = kind === 'radio' && t.kind === 'pairs';
+  return !!t.listen || before || isHeard(t, kind) || hasClips(t);
 }
 
 const skills = (paused?: Paused) => Object.keys(paused ?? {}) as Skill[];

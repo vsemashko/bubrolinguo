@@ -9,6 +9,7 @@ import {
   scene,
   sort,
   tiles,
+  tuneIn,
   translate,
   unit,
   write,
@@ -286,155 +287,214 @@ const radio = lesson(
   id + 'l4',
   'radio',
   'karolina',
-  ['Кто к парикмахеру?', 'Who needs a haircut?'],
-  ['Слушатели записываются к одному парикмахеру.', 'Listeners try to book the same hairdresser.'],
+  ['Одно окошко на всех', 'One slot for everyone'],
   [
-    scene(
-      'Dlaczego Dzejson nie strzyże szybciej?',
-      {
-        lines: [
-          [
-            'karolina',
-            'Dzień dobry, tu Karolina. Dziś gościem jest Dzejson, fryzjer z naszej ulicy.',
-          ],
-          ['dzejson', 'Najlepszy fryzjer z naszej ulicy.'],
-          [
-            'karolina',
-            'Jest też jedyny, dlatego tak trudno się do niego dostać. Ilu klientów przyjmujesz dziennie?',
-          ],
-          [
-            'dzejson',
-            'Najwyżej dwunastu, bo ja nie tylko strzygę, ale też słucham. Klient siada na chwilę, a po kwadransie wiem już wszystko o jego szefie, teściowej i kolanie.',
-          ],
-          [
-            'dzejson',
-            'Gdybym nie zadawał pytań, przyjąłbym dwa razy więcej osób. Tylko że wtedy strzygłbym same głowy, a nie ludzi. Dlatego każdemu, kto się spieszy, mówię od razu: najpierw rozmowa, potem nożyczki.',
-          ],
-        ],
-      },
-      ['Dopiero uczy się zawodu.', 'Rozmowa jest dla niego ważna.', 'Ma za mało nożyczek.'],
-      1,
-      [
-        'Что было бы, если бы он не задавал вопросов?',
-        'What would happen if he didn’t ask any questions?',
-      ],
-      [
-        'Gdybym nie zadawał pytań, przyjąłbym… – «если бы не спрашивал, принял бы больше». Но стричь «одни головы» он не хочет.',
-        'Gdybym nie zadawał pytań, przyjąłbym…: without the questions he’d see twice as many people. But he wants people, not just heads.',
-      ]
+    'У Джейсона освободился один час, и теперь об этом знает весь город.',
+    'Dzejson has one free hour, and now the whole town knows about it.',
+  ],
+  [
+    tuneIn(
+      ['okienko', 'окошко, свободное время', 'a free slot'],
+      ['wcisnąć', 'втиснуть, найти место', 'to squeeze in'],
+      ['nożyczki', 'ножницы', 'scissors'],
+      ['w peruce', 'в парике', 'in a wig']
     ),
     scene(
-      'Dlaczego Teodorowi pasuje czwartek?',
+      'Dlaczego Karolina zaprosiła Dzejsona do studia?',
       {
         lines: [
-          ['karolina', 'Kto chce się dziś wcisnąć do Dzejsona? Dzwońcie!'],
           [
-            'teodor',
-            'Dzień dobry, tu Teodor. Chciałbym się ostrzyc, zanim włosy zaczną mi wpadać do kleju. Czy jutro o czternastej jest miejsce?',
+            'karolina',
+            'Dzień dobry, tu Karolina i „Gość w studiu”. Dziś przyszedł do mnie Dzejson, jedyny fryzjer na naszej ulicy. Przyznaję, zaprosiłam go nie bez powodu. Od dwóch miesięcy pytam, czy da radę mnie gdzieś wcisnąć!',
           ],
-          ['dzejson', 'O czternastej strzygę. Mam okienko dopiero o szesnastej trzydzieści.'],
           [
-            'teodor',
-            'Wtedy będę już na budowie. Do domu wracam najwcześniej o osiemnastej. A w czwartek?',
+            'dzejson',
+            'Siema! A ja od dwóch miesięcy odpowiadam, że jestem zajęty do końca stycznia.',
           ],
-          ['dzejson', 'W czwartek mógłbym otworzyć salon już o ósmej rano.'],
+          ['karolina', 'Gdybyś mniej rozmawiał, miałbyś więcej czasu na strzyżenie.'],
           [
-            'teodor',
-            'Pasuje mi. Pracę zaczynam wtedy dopiero o dziesiątej, więc zdążymy nawet porozmawiać.',
+            'dzejson',
+            'Bez rozmowy się nie da! Pierwszy kwadrans gadamy, a dopiero potem biorę nożyczki. Klient, z którym nie porozmawiałem, to dla mnie tylko głowa. Gdybym strzygł same głowy, po tygodniu umarłbym z nudów.',
           ],
         ],
       },
       [
-        'Rano ma jeszcze czas przed pracą.',
-        'W czwartki nie chodzi do pracy.',
-        'Po pracy salon jest otwarty dłużej.',
+        'Chce się u niego ostrzyc.',
+        'Chce mu pomóc znaleźć klientów.',
+        'Chce, żeby mniej rozmawiał.',
       ],
       0,
-      ['Дождись слов pasuje mi: причина сразу за ними.', 'Wait for pasuje mi: the reason follows.'],
+      ['Чего Каролина добивается уже два месяца?', 'What has Karolina been after for two months?'],
       [
-        'В четверг он начинает только в десять, а Джейсон откроет в восемь. Успеют и постричься, и поговорить.',
-        'On Thursday he only starts at ten, and Dzejson will open at eight. That leaves time for a haircut and a chat.',
+        'Czy da radę mnie gdzieś wcisnąć – найдёт ли он для неё хоть немного времени. Приглашение на радио – последняя попытка подстричься.',
+        'Czy da radę mnie gdzieś wcisnąć: whether he can squeeze her in. Inviting him on air is her last hope of a haircut.',
       ]
     ),
     scene(
-      'Która z tych godzin będzie dla Bociany dobra?',
+      'Dlaczego Karolina prosi, żeby Dzejson mówił ciszej?',
+      {
+        lines: [
+          [
+            'karolina',
+            'To może zdradzisz mi… to znaczy naszym słuchaczom, kiedy masz najbliższe okienko?',
+          ],
+          [
+            'dzejson',
+            'Najwcześniej w lutym. Chociaż nie, czekaj! Dziś o trzeciej miał przyjść pan Rudek, ale rano odwołał wizytę. Twierdzi, że futra się nie strzyże. Trzeba poczekać do wiosny, to samo wypadnie.',
+          ],
+          [
+            'karolina',
+            'Dzejson, ciszej! O trzeciej akurat kończę audycję, więc bardzo mi to pasuje. Tylko nikomu ani słowa!',
+          ],
+          [
+            'dzejson',
+            'Spokojna głowa! Halo, słuchacze, dziś o trzeciej mam wolny fotel! Kto pierwszy, ten lepszy!',
+          ],
+          ['karolina', 'Dziękuję ci, Dzejson. Teraz wie już o tym całe miasto.'],
+        ],
+      },
+      [
+        'Nie chce zdradzać, co mówił pan Rudek.',
+        'Audycja za chwilę się skończy.',
+        'Sama ma ochotę na ten termin.',
+      ],
+      2,
+      ['Что она говорит о трёх часах дня?', 'What does she say about three o’clock?'],
+      [
+        'Bardzo mi to pasuje: это время ей очень подходит. Поэтому nikomu ani słowa, пока кто-нибудь его не занял.',
+        'Bardzo mi to pasuje: the time suits her perfectly. So nikomu ani słowa, before somebody else takes it.',
+      ]
+    ),
+    scene(
+      'Dlaczego wolny termin Bocianie nie wystarcza?',
       {
         lines: [
           [
             'bociana',
-            'Tu Bociana. Potrzebuję fryzury na premierę! O siedemnastej muszę już być w teatrze.',
+            'Halo, kochani, tu Bociana! Biorę ten termin! Wieczorem śpiewam na premierze, a na głowie mam istne gniazdo!',
           ],
-          ['dzejson', 'To może o piętnastej?'],
+          [
+            'dzejson',
+            'Siema, Bociano! O trzeciej mam dla ciebie godzinę, bo potem jestem zajęty do siódmej.',
+          ],
           [
             'bociana',
-            'Kochany, gdybym miała zwykłe włosy, dwie godziny na pewno by wystarczyły. Moje jednak potrzebują trzech.',
+            'Godzinę? Kochany, gdybym miała zwykłe włosy, na pewno by to wystarczyło. Moje potrzebują trzech! Odwołaj po prostu wszystkich, którzy przychodzą po mnie, a ja na przeprosiny im zaśpiewam.',
           ],
-          ['dzejson', 'Trzech godzin? To już nie fryzura, to remont.'],
+          ['karolina', 'Bociano, to jest okienko, a nie brama! Trzech godzin tam nie wciśniesz.'],
         ],
       },
-      ['Piętnasta.', 'Siedemnasta.', 'Trzynasta.'],
-      2,
       [
-        'Сколько времени займёт причёска и когда ей надо быть в театре?',
-        'How long does her hair take, and when must she be at the theatre?',
+        'O trzeciej musi już być w teatrze.',
+        'Jej fryzura wymaga dużo pracy.',
+        'Musi najpierw przeprosić klientów.',
+      ],
+      1,
+      [
+        'Сравни: сколько времени есть у Джейсона и сколько нужно ей?',
+        'Compare the time Dzejson has with the time she needs.',
       ],
       [
-        'В пять она должна быть в театре, а причёска займёт три часа. Из трёх вариантов подходит час дня.',
-        'She has to be at the theatre at five and needs three hours, so only one o’clock works.',
-      ]
-    ),
-    scene(
-      'Dlaczego wizyta pana Rudka trwałaby tak krótko?',
-      {
-        lines: [
-          ['rudek', 'Rudek. Ile to trwa?'],
-          ['dzejson', 'U pana dziesięć minut, bo pan przecież nic nie mówi.'],
-          ['rudek', 'Za długo. Po dziesięciu minutach to ja już dawno śpię.'],
-        ],
-      },
-      ['Ma bardzo krótkie włosy.', 'Nie traciłby czasu na rozmowę.', 'Dzejson akurat się spieszy.'],
-      1,
-      ['Вспомни, на что у Джейсона уходит время.', 'Remember what takes up Dzejson’s time.'],
-      [
-        'Рудек молчит, поэтому хватит десяти минут. Но и это для него za długo: он успеет заснуть.',
-        'Rudek never says a word, so ten minutes will do. Even that is za długo: he’d be asleep by then.',
+        'Gdybym miała zwykłe włosy, na pewno by to wystarczyło: были бы волосы обычные, часа хватило бы. А её волосам нужно три.',
+        'Gdybym miała zwykłe włosy, na pewno by to wystarczyło: with ordinary hair an hour would do. Hers takes three.',
       ]
     ),
     fact(
-      'Dzejson będzie strzygł Szarlotkę w tramwaju.',
+      'Pan Rudek jednak chce się dziś ostrzyc.',
       [
-        ['szarlotka', 'Tu Szarlotka! Dasz radę mnie wcisnąć jutro przed pracą?'],
-        ['dzejson', 'O której zaczynasz?'],
         [
-          'szarlotka',
-          'O dziewiątej! Ale o siódmej mam jeszcze basen, a o ósmej norweski, na który zapisałam się przez pomyłkę!',
+          'rudek',
+          'Dzień dobry, tu Rudek. Skoro o moją godzinę walczą dwie panie, to musi być dobra. Biorę ją z powrotem.',
         ],
-        ['dzejson', 'To kiedy mam cię strzyc?'],
-        ['szarlotka', 'W tramwaju! Mam tam okienko!'],
+        ['karolina', 'Panie Rudku, przecież pan ją odwołał!'],
+        [
+          'rudek',
+          'Odwołałem strzyżenie. Fotel dalej mi pasuje. Chciałbym w nim posiedzieć z zamkniętymi oczami, ponieważ w domu nie da się spać. Pani Bociana od tygodnia ćwiczy tę samą arię.',
+        ],
+        [
+          'bociana',
+          'Bo dziś premiera, panie Rudku! Jeśli odda mi pan ten fotel, od jutra będzie u mnie cicho jak w bibliotece!',
+        ],
+        ['rudek', 'Cicho? W takim razie proszę siedzieć, jak długo pani chce.'],
       ],
-      'unknown',
-      ['Чьи слова звучат последними?', 'Who has the last word?'],
+      false,
       [
-        'Трамвай предлагает Шарлотка, а ответа Джейсона мы не слышим. О чём не сказано, то nie wiadomo.',
-        'The tram is Szarlotka’s idea, and we never hear Dzejson’s answer. What isn’t said is nie wiadomo.',
+        'Что именно он отменил, а что ему всё ещё нужно?',
+        'What did he cancel, and what does he still want?',
+      ],
+      [
+        'Odwołałem strzyżenie. Fotel dalej mi pasuje: стрижку он отменил, а вот кресло ему подходит, чтобы вздремнуть.',
+        'Odwołałem strzyżenie. Fotel dalej mi pasuje: the haircut is off, but the chair would do nicely for a nap.',
       ]
     ),
     scene(
-      'Za co Dzejson lubi swoje lustro?',
+      'Dlaczego Bociana w końcu rezygnuje?',
       {
         lines: [
-          ['karolina', 'Dzejson, a kiedy masz czas dla siebie?'],
-          ['dzejson', 'Dopiero po dwudziestej. Zamykam salon i sam się strzygę.'],
-          ['karolina', 'I kto ci mówi, że ładnie?'],
-          ['dzejson', 'Lustro. Nigdzie się nie spieszy, na nic nie narzeka i zawsze ma okienko.'],
+          [
+            'bociana',
+            'Wygrałam, kochani! Dzejson, do zobaczenia o trzeciej! Trudno, niech będzie godzina. Resztę włosów schowam pod kapeluszem.',
+          ],
+          [
+            'karolina',
+            'Gratuluję, Bociano… A mnie zostaje luty. Drodzy słuchacze, jest za pięć trzecia, więc powoli się żegnamy.',
+          ],
+          [
+            'dzejson',
+            'Już za pięć?! Przecież stąd do salonu mam pół godziny drogi! Będę tam najwcześniej o wpół do czwartej, a o czwartej przychodzi następna klientka.',
+          ],
+          [
+            'bociana',
+            'Czyli zostaje mi pół godziny? Kochany, w pół godziny to ja najwyżej zdejmę kapelusz! Nie dam rady. Trudno, zaśpiewam w peruce.',
+          ],
         ],
       },
-      ['Jest cierpliwe.', 'Dobrze zna się na modzie.', 'Mówi mu całą prawdę.'],
-      0,
-      ['Чего зеркало никогда не делает?', 'What does the mirror never do?'],
       [
-        'Не спешит, не жалуется и всегда свободно: идеальный клиент. Sam się strzygę – стригу себя сам.',
-        'It’s never in a hurry, never complains and is always free: the perfect client. Sam się strzygę: I cut my own hair.',
+        'Zostało za mało czasu.',
+        'Premiera zaczyna się o trzeciej.',
+        'Kapelusz podoba jej się bardziej.',
+      ],
+      0,
+      ['Когда Джейсон доберётся до салона?', 'When will Dzejson get to his salon?'],
+      [
+        'Będę tam najwcześniej o wpół do czwartej: раньше ему не успеть. От часа остаётся половина, и Бочана говорит: nie dam rady.',
+        'Będę tam najwcześniej o wpół do czwartej: he can’t be there any sooner. Only half of the hour is left, so Bociana says nie dam rady.',
+      ]
+    ),
+    scene(
+      'Dlaczego Dzejson może od razu wziąć nożyczki?',
+      {
+        lines: [
+          [
+            'karolina',
+            'Czyli cały program walczyliśmy o to okienko, a teraz przepadnie? Zaraz się rozpłaczę, i to na żywo.',
+          ],
+          [
+            'dzejson',
+            'Spokojna głowa! Fotel tu stoi, a nożyczki noszę zawsze w kieszeni. Siadaj, zaczynamy!',
+          ],
+          ['karolina', 'Tutaj? W studiu? A kwadrans rozmowy, bez którego nie umiesz strzyc?'],
+          [
+            'dzejson',
+            'A co my robimy od kwadransa? Rozmowę mamy już za sobą! Nie ruszaj się… Ojej.',
+          ],
+          ['karolina', 'Dzejson? Co to znaczy „ojej”?'],
+          ['dzejson', 'Nic takiego. Dobrze, że to radio. Nikt nie widzi.'],
+        ],
+      },
+      [
+        'Dla Karoliny łamie swoją zasadę.',
+        'Karolina nie lubi rozmawiać.',
+        'Już się z nią nagadał.',
+      ],
+      2,
+      [
+        'Без чего он обычно не начинает стричь? И было ли это сегодня?',
+        'What does he need before he starts cutting? And has it happened today?',
+      ],
+      [
+        'Rozmowę mamy już za sobą: разговор уже позади, они болтали в эфире. Правило соблюдено, осталась стрижка.',
+        'Rozmowę mamy już za sobą: the chat is behind them, they’ve just had it on air. The rule is kept, and only the haircut is left.',
       ]
     ),
   ],

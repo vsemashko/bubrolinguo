@@ -9,6 +9,7 @@ import {
   sort,
   talk,
   tiles,
+  tuneIn,
   translate,
   unit,
   write,
@@ -317,162 +318,186 @@ const radio = lesson(
   id + 'l4',
   'radio',
   'karolina',
-  ['Худшие отговорки', 'The worst excuses'],
+  ['Лучшая отговорка', 'The best excuse'],
   [
-    'Слушатели присылают отговорки, а Каролина читает.',
-    'Listeners send in excuses and Karolina reads them out.',
+    'Теодор рассказывает в эфире, как увильнул от концерта. И тут звонит певица.',
+    'Teodor tells the listeners how he got out of a concert. Then the singer rings in.',
   ],
   [
+    tuneIn(
+      ['wymówka', 'отговорка', 'an excuse'],
+      ['nagroda', 'приз, награда', 'a prize'],
+      ['mam już plany', 'у меня уже есть планы', 'I’ve already got plans'],
+      ['innym razem', 'в другой раз', 'some other time']
+    ),
     scene(
-      'Co to jest „wymówka”?',
+      'Dlaczego Teodor wolałby ukryć swoje imię?',
       {
         lines: [
           [
             'karolina',
-            'Dzień dobry, tu Karolina. Dziś czytam najgorsze wymówki naszych słuchaczy. Przyszło ich ponad dwieście, z czego co trzecia dotyczy kota.',
+            'Dzień dobry, tu Karolina i konkurs na najlepszą wymówkę. Opowiedzcie, jak odmówiliście komuś tak, żeby się nie obraził. Nagroda czeka w kopercie, a co to jest, nie wiem nawet ja. Halo, kto dzwoni?',
           ],
           [
-            'karolina',
-            'Na przykład: chętnie bym przyszedł na kolację, ale mój kot ma wtedy urodziny i byłoby mu przykro.',
+            'teodor',
+            'Dzień dobry, tu Teodor. Mam doskonałą wymówkę. Chciałbym jednak pozostać anonimowy, ponieważ osoba, której odmówiłem, czasem słucha radia.',
           ],
+          ['karolina', 'Teodorze, właśnie się przedstawiłeś.'],
+          ['teodor', 'Rzeczywiście. To mów do mnie „słuchaczu numer jeden”.'],
         ],
       },
       [
-        'Zaproszenie na przyjęcie.',
-        'Powód wymyślony po to, żeby odmówić.',
-        'Życzenia, które składa się na urodziny.',
+        'Nie lubi występować w radiu.',
+        'Ktoś mógłby odkryć prawdę.',
+        'Nagroda jest tylko dla anonimowych.',
       ],
       1,
-      ['Суди по примеру с котом.', 'Judge by the example with the cat.'],
+      ['Кто ещё может слушать эту передачу?', 'Who else might be listening?'],
       [
-        'Wymówka – отговорка, предлог, чтобы чего-то не делать. Co trzecia – каждая третья.',
-        'A wymówka is an excuse people give to get out of something. Co trzecia is every third one.',
+        'Osoba, której odmówiłem, czasem słucha radia: тот, кому он отказал, может услышать, что это была отговорка.',
+        'Osoba, której odmówiłem, czasem słucha radia: the person he turned down might hear that it was only an excuse.',
+      ]
+    ),
+    scene(
+      'Jaki jest prawdziwy powód odmowy?',
+      {
+        lines: [
+          ['karolina', 'Dobrze, słuchaczu numer jeden. Komu odmówiłeś?'],
+          [
+            'teodor',
+            'Pewna śpiewaczka zaprosiła mnie dziś na koncert, który trwa pięć godzin bez przerwy. Odpowiedziałem: chętnie bym przyszedł, ale niestety zachorował mi fikus i muszę przy nim siedzieć.',
+          ],
+          ['karolina', 'Fikus?'],
+          [
+            'teodor',
+            'Gdybym miał chwilę do namysłu, wymyśliłbym coś lepszego. Ale ona uwierzyła! Powiedziała nawet, że mam dobre serce, i teraz trochę mi głupio.',
+          ],
+          ['karolina', 'A co mu dolega?'],
+          ['teodor', 'Nic. Nie mam fikusa.'],
+        ],
+      },
+      ['Musi zająć się chorą rośliną.', 'Musi dłużej zostać w pracy.', 'Nie wytrzymałby tak długo.'],
+      2,
+      [
+        'Сколько длится концерт? И есть ли фикус?',
+        'How long is the concert? And is there a rubber plant?',
+      ],
+      [
+        'Pięć godzin bez przerwy – вот настоящая причина. Nie mam fikusa: больной фикус – чистая отговорка.',
+        'Pięć godzin bez przerwy is the real reason. Nie mam fikusa: the sick rubber plant is just an excuse.',
+      ]
+    ),
+    scene(
+      'Skąd wiadomo, że ten znajomy słucha audycji?',
+      {
+        lines: [
+          [
+            'bociana',
+            'Halo, kochani, tu Bociana! Włączyłam radio dopiero przed chwilą, ale już wiem, że wygram!',
+          ],
+          ['karolina', 'Bociana?! Ojej. To znaczy… słuchamy, słuchaczko numer dwa!'],
+          [
+            'bociana',
+            'Pewien znajomy zaprosił mnie na dzisiejszy wieczór, żeby pokazać mi zdjęcia z wakacji. A na nich same mosty! Trzy tysiące mostów! Bardzo go lubię, jednak nawet przyjaźń ma swoje granice.',
+          ],
+          ['teodor', 'Trzy tysiące dwanaście.'],
+          ['bociana', 'Kto to powiedział?'],
+          ['karolina', 'Nikt, kochana! Coś trzeszczy na linii!'],
+        ],
+      },
+      [
+        'Sam podaje dokładną liczbę zdjęć.',
+        'Bociana wita się z nim na antenie.',
+        'Karolina podaje jego imię.',
+      ],
+      0,
+      ['Кто поправляет Бочану?', 'Who corrects Bociana?'],
+      [
+        'Trzy tysiące dwanaście: точное число мостов знает только тот, кто их снимал. Он не выдержал и поправил.',
+        'Trzy tysiące dwanaście: only the man who took the photos knows the exact number. He couldn’t help correcting her.',
+      ]
+    ),
+    scene(
+      'Po co Bociana zaprosiła znajomego na koncert?',
+      {
+        lines: [
+          ['karolina', 'Mów dalej, Bociano. Jak mu odmówiłaś?'],
+          [
+            'bociana',
+            'Powiedziałam, że chętnie bym przyszła, ale niestety mam już plany, bo śpiewam. A żeby brzmiało to prawdziwie, sama zaprosiłam go na ten koncert. Pięć godzin bez przerwy! Wiedziałam, że nikt normalny się na to nie zgodzi.',
+          ],
+          ['karolina', 'Czyli dziś wieczorem nie ma żadnego koncertu?'],
+          [
+            'bociana',
+            'Oczywiście, że nie! Siedzę w kapciach i jem zupę. Tylko trochę mi go szkoda, bo został sam z chorym fikusem.',
+          ],
+          ['teodor', 'Bociano, nie ma żadnego fikusa!'],
+        ],
+      },
+      [
+        'Chciała mu poprawić humor.',
+        'Chciała, żeby jej uwierzył.',
+        'Chciała zaśpiewać dla przyjaciela.',
+      ],
+      1,
+      ['Что стоит после слов a żeby?', 'What comes after a żeby?'],
+      [
+        'Żeby brzmiało to prawdziwie – чтобы звучало правдоподобно. Концерта нет, это тоже отговорка.',
+        'Żeby brzmiało to prawdziwie: to make it sound true. There is no concert, that was an excuse as well.',
       ]
     ),
     fact(
-      'Wujek obiecuje przyjść, jeśli ślub będzie za rok.',
+      'Zdaniem pana Rudka można odmówić bez tłumaczenia.',
       [
+        ['bociana', 'Teodor?! To ty? Jak to nie ma fikusa? Cały dzień się o niego martwiłam!'],
+        ['teodor', 'A ja cały dzień żałowałem, że ominie mnie twój koncert. No, prawie cały.'],
         [
           'karolina',
-          'Następną napisano bardzo oficjalnie. „Szanowni Państwo, w związku z zaproszeniem uprzejmie informuję, co następuje. Niestety nie dam rady przyjść na ślub. Mam już plany na ten rok”.',
+          'Kochani, spokojnie! Dwie wymówki, obie znakomite. Kto powinien wygrać? Zapytajmy słuchacza. Halo?',
         ],
-        [
-          'karolina',
-          '„Gdyby uroczystość została przełożona o rok, chętnie bym się zjawił, jednak niczego nie obiecuję. Prezent, który dla Państwa kupiłem, zostaje na razie u mnie. Z poważaniem, wujek Staszek”.',
-        ],
-        ['karolina', 'Dobrze, że to plany na rok, a nie na całe życie.'],
+        ['rudek', 'Tu Rudek. Obie są za długie. Moja wymówka ma trzy litery: „nie”.'],
+        ['karolina', 'I nikt się na pana nie obraża, panie Rudku?'],
+        ['rudek', 'Nikt już nie pyta.'],
       ],
-      false,
-      ['Что он пишет сразу после слова jednak?', 'What does he write right after jednak?'],
+      true,
+      ['Что ему не нравится в обеих отговорках?', 'What does he dislike about both excuses?'],
       [
-        'Chętnie bym się zjawił, jednak niczego nie obiecuję: рад бы, но ничего не обещает. Зато подарок уже куплен.',
-        'Chętnie bym się zjawił, jednak niczego nie obiecuję: he’d love to, but he promises nothing. At least the present is bought.',
-      ],
-      true
-    ),
-    scene(
-      'Dlaczego Dzejson jest spokojny?',
-      {
-        lines: [
-          [
-            'dzejson',
-            'Tu Dzejson. Mój klient powiedział: chętnie bym się ostrzygł, ale włosy jeszcze mi się przydadzą.',
-          ],
-          ['karolina', 'I co mu odpowiedziałeś?'],
-          [
-            'dzejson',
-            'Że może innym razem. Nie nalegałem, bo uciekał tak szybko, że zostawił u mnie czapkę, a od jutra zapowiadają mróz. Wróci.',
-          ],
-        ],
-      },
-      [
-        'Klientowi będzie zimno w głowę.',
-        'Klient już zapłacił za wizytę.',
-        'Klient obiecał jutro zadzwonić.',
-      ],
-      0,
-      [
-        'Что клиент забыл и какой прогноз на завтра?',
-        'What did the client leave behind, and what’s the forecast?',
-      ],
-      [
-        'Zostawił czapkę, a zapowiadają mróz: шапка осталась в салоне, а обещают мороз. Вернётся как миленький.',
-        'Zostawił czapkę, a zapowiadają mróz: his hat is in the salon and frost is forecast. He’ll be back.',
+        'Moja wymówka ma trzy litery: „nie”. Ни фикуса, ни концерта, ни объяснений. Правда, и не приглашает его больше никто.',
+        'Moja wymówka ma trzy litery: „nie”. No rubber plant, no concert, no explanation. And no more invitations either.',
       ]
     ),
     scene(
-      'Na co Szarlotka nie miała czasu?',
-      {
-        lines: [
-          ['szarlotka', 'Halo! Ja nigdy nie odmawiam! W sobotę byłam na trzech urodzinach naraz!'],
-          ['karolina', 'Naraz? Jak ci się to udało?'],
-          [
-            'szarlotka',
-            'Biegałam! Na pierwszych złożyłam życzenia, na drugich zaśpiewałam, a na trzecich pomogłam w sprzątaniu. Niestety, mimo że byłam wszędzie, ominęły mnie wszystkie torty!',
-          ],
-        ],
-      },
-      ['Na składanie życzeń.', 'Na próbowanie tortu.', 'Na sprzątanie po gościach.'],
-      1,
-      ['Что значит ominęły mnie?', 'What does ominęły mnie mean?'],
-      [
-        'Ominęły mnie torty – торты прошли мимо меня, я их пропустила. Naraz – одновременно.',
-        'Ominęły mnie torty: I missed the cakes. Naraz means “at the same time”.',
-      ]
-    ),
-    scene(
-      'Jaki jest skutek metody pana Rudka?',
-      {
-        lines: [
-          [
-            'rudek',
-            'Rudek. Nie rozumiem, po co wymyślać kotu urodziny. Moja metoda jest prosta. Mówię „nie”.',
-          ],
-          ['karolina', 'I nikt się nie obraża?'],
-          ['rudek', 'Nikt już nie pyta.'],
-        ],
-      },
-      [
-        'Wszyscy go przepraszają.',
-        'Musi się długo tłumaczyć.',
-        'Nikt go już nigdzie nie zaprasza.',
-      ],
-      2,
-      ['Почему его больше не спрашивают?', 'Why don’t people ask him any more?'],
-      [
-        'Nikt już nie pyta – никто больше не спрашивает. Самого Рудека это устраивает.',
-        'Nikt już nie pyta: nobody asks any more. That suits Rudek fine.',
-      ]
-    ),
-    scene(
-      'Dlaczego Karolina ma teraz kłopot?',
+      'Dlaczego tym razem wymówki nie pomogą?',
       {
         lines: [
           [
             'karolina',
-            'Pozdrawiam moją mamę, która nas teraz słucha. Mamo, chętnie bym przyjechała w niedzielę na obiad, ale niestety mam audycję.',
+            'W takim razie mamy remis i nagroda jest dla was obojga. Otwieram kopertę… Kolacja dla dwojga, dziś o dziewiętnastej!',
           ],
-          ['szarlotka', 'Karolino, przecież w niedzielę nie ma audycji!'],
-          ['karolina', 'Szarlotko… Jesteśmy na żywo. Powinnaś była mi to powiedzieć po audycji.'],
+          ['teodor', 'Razem? Chętnie bym poszedł, ale niestety…'],
+          ['bociana', 'Dzięki, że o nas pomyślałaś, kochana, ale może innym razem, bo ja akurat…'],
+          ['karolina', 'Co akurat? Koncertu nie ma, fikusa też nie, a słyszało to całe miasto!'],
+          [
+            'teodor',
+            'Rzeczywiście. No dobrze, przyjdę. Przyniosę zdjęcia, żebyśmy mieli o czym rozmawiać.',
+          ],
+          ['bociana', 'Cudownie, kochany! A ja między zupą a deserem zaśpiewam!'],
         ],
       },
       [
-        'W niedzielę musi pracować.',
-        'Jej wymówka właśnie się wydała.',
-        'Audycję trzeba przełożyć.',
+        'Wszyscy wiedzą, że mają czas.',
+        'Nagrody nie można już oddać.',
+        'Kolacja jest dopiero wieczorem.',
       ],
-      1,
-      ['Кто слушает прямой эфир?', 'Who is listening live?'],
+      0,
+      ['Что уже услышал весь город?', 'What has the whole town heard?'],
       [
-        'Na żywo – в прямом эфире, и мама всё слышала. Wydać się – раскрыться, стать известным.',
-        'Na żywo is “live”, so her mum heard everything. Wydać się here means to come out.',
+        'Koncertu nie ma, fikusa też nie: обе отговорки разоблачены в эфире. Теперь его ждут пять арий, а её – три тысячи мостов.',
+        'Koncertu nie ma, fikusa też nie: both excuses were exposed on air. Now he’ll get his arias and she’ll get her bridges.',
       ]
     ),
   ],
-  {
-    once: true,
-    glossary: { 'szanowni państwo': bi('уважаемые дамы и господа', 'Dear Sir or Madam') },
-  }
+  { once: true }
 );
 
 const review = lesson(

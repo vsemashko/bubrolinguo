@@ -52,5 +52,4 @@ export const glossaries: Record<string, Lesson['glossary']> = {
     'na jutro': bi('на завтра', 'for tomorrow'),
   },
   t01u3l3: { pies: bi('пёс', 'the dog'), projekt: bi('проект', 'the design') },
-  t01u5l4: { 'na co': bi('на что', 'for what') },
 };

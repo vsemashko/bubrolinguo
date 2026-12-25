@@ -41,6 +41,22 @@ Take one or two of them for a lesson, inside the joke. Recognising comes first, 
 
 **One longer text in a unit.** The last lesson of a unit has a notice, a letter, an ad or a message of 60 to 90 words, and two exercises about it: the main idea or a fitting title, and a detail that has to be worked out, or „Nie wiadomo”, when the text does not say.
 
+## A broadcast is one story
+
+The learner about the lesson with the hairdresser: every fragment was tied to the others only by the hairdresser, and one connected story would be better. So all ten broadcasts were written again. `src/course/radio-check.ts` checks what a machine can check.
+
+1. **One show, one plot.** Somebody wants something, something gets in the way, it gets worse, it turns. The last piece pays off a line from the first or second: Dzejson never cuts before he has talked for a quarter of an hour, and at the end they have been talking on the air for just that long.
+2. **The same two or three people** from beginning to end. A fourth may ring in once. Each piece begins where the last one stopped. If two pieces can change places, it is no story, and „a teraz następny słuchacz” is the sign of it.
+3. **It is heard, not read.** Whoever comes in gives a name or is called by it. There is no narrator and nothing that works only on paper.
+4. **Seven tasks:** first the pairs, four expressions exactly as they will be heard, then six pieces with a question each. No pair gives the plot away.
+5. **Length:** a piece has 3 to 7 lines and 45 to 100 words, a broadcast 330 to 520. At least two people develop a thought.
+6. **The expressions of the unit carry the plot.** At least four are heard, or all if the unit has fewer, and at least three questions need one.
+7. **A question is answered from its own piece,** because it comes back in reviews without the others. Read it alone and try to defend a second option.
+8. **Ask what follows,** why, or what has changed. Once or twice in a broadcast the question is true or false. The right option is never the longest one, and it says in other words what the talk has said, while the wrong ones repeat its words.
+9. **Let the learner know more than the host.** The best pieces hide the answer in the open: a watch that is half an hour fast, or a ginger cat who is grey today.
+
+A reviewer who did not know the key answered all 60 questions from the text alone, and all 60 agreed with it. They found what a machine cannot. Rudek's questions had the same answer seven times, „he wants peace and quiet”, so knowing him was enough: ask about something else in the last piece. A line can be right on paper and wrong by ear: „na nie tylko jedna osoba” is heard as „nie tylko”. And whoever rings from a flat without power needs a mobile phone.
+
 ## The second round
 
 The same day, after all 30 debuts had been written, new judges compared three of them blind with the lessons they replaced. The teacher and the learner both chose the new ones, by 3 points out of 5: "one plot with a payoff". An examiner found no story and no broadcast below B1 any more, nine at B1 and seven at B1+. Two solvers answered all 277 choices of the debuts, stories and broadcasts from the Polish text alone, and all 277 agreed with the key.

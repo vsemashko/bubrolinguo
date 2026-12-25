@@ -5,6 +5,7 @@ import { linesOf } from '../concert/tale.ts';
 import { glossParts, wordKey, type Words } from '../concert/words.ts';
 import { tasksOf, type Topic, type Unit } from './course.ts';
 import { debutProblems } from './debut-check.ts';
+import { radioProblems } from './radio-check.ts';
 import { FACT, isFact, storyProblems, UNKNOWN } from './story-check.ts';
 import { courseWords } from './vocabulary.ts';
 
@@ -16,10 +17,10 @@ const mix = (meaning: number, tiles: number, form: number, context: number, own:
 const [STORY, RADIO, REVIEW] = [1, 3, 4];
 const plan: Mix[][] = [
   [mix(4, 4, 1, 1, 0), mix(3, 4, 3, 0, 0)],
-  // A story has rules of its own.
+  // A story and a broadcast have rules of their own.
   [],
   [mix(0, 5, 3, 2, 0)],
-  [mix(0, 0, 0, 6, 0)],
+  [],
   [mix(0, 0, 0, 0, 0), mix(0, 4, 2, 2, 2)],
   [mix(0, 5, 1, 2, 2)],
 ];
@@ -120,7 +121,7 @@ function taskProblems(t: Task): string[] {
 
 function lessonProblems(l: Lesson, i: number): string[] {
   const found: string[] = [];
-  if (i !== STORY) {
+  if (plan[i].length) {
     const n = counts(l.tasks);
     const size = Object.values(plan[i][0]).reduce((a, b) => a + b, 0) || 10;
     if (l.tasks.length !== size && !(i === REVIEW && !l.tasks.length))
@@ -203,6 +204,7 @@ export function problems(unit: Unit): string[] {
   if (reserve.length < 10 || spare.own < 4 || spare.tiles + spare.form < 6)
     found.push(unit.id + 'r: needs at least 10 tasks, 4 of them own');
 
+  found.push(...radioProblems(lessons[RADIO], unit.expressions));
   found.push(...lessons.flatMap(variantProblems));
   if (unit.call) found.push(...callProblems(unit.call));
 
@@ -229,8 +231,6 @@ export function problems(unit: Unit): string[] {
     if (twin && /[a-z]$/.test(t.id)) found.push(t.id + ': already asked in ' + twin);
     else met.set(key, t.id);
   }
-  for (const t of lessons[RADIO].tasks)
-    if (!t.lines?.length) found.push(t.id + ': has no lines of its own');
 
   const choices = all.filter((t) => t.kind === 'choice');
   for (const place of [0, 1, 2]) {

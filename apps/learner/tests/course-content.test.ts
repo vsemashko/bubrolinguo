@@ -7,6 +7,7 @@ import { topic01 } from '../src/course/topic-01/index.ts';
 import { topic02 } from '../src/course/topic-02/index.ts';
 import {
   bi,
+  type Actor,
   type Lesson,
   type LessonKind,
   type Line,
@@ -83,9 +84,34 @@ function tale(id: string): Lesson {
   });
   return l;
 }
+const WORDS = 'Pasuje mi środa, bo mam wtedy okienko.';
+/** A broadcast as short as it may be: the pairs, and six pieces of one talk. */
+function broadcast(id: string): Lesson {
+  const l = lesson(id, 'radio', 'cccccc');
+  const pieces = l.tasks as Choice[];
+  for (const [i, t] of pieces.entries()) {
+    t.id = id + '.' + String(i + 2).padStart(2, '0');
+    // A thought of two people, and somebody new in the middle.
+    t.lines = [
+      ['karolina', [WORDS, WORDS, WORDS, WORDS].join(' ')],
+      [i === 2 ? 'rudek' : 'teodor', [WORDS, WORDS, WORDS, WORDS].join(' ')],
+      ['karolina', 'Pasuje.'],
+    ];
+  }
+  pieces[3].options = ['Prawda', 'Fałsz'];
+  pieces[3].correct = [0];
+  l.tasks.unshift({
+    ...help,
+    id: id + '.01',
+    kind: 'pairs',
+    prompt: bi('Составь пары.', 'Match the pairs.'),
+    pairs: ['środa', 'pasuje mi', 'okienko', 'wtedy'].map((pl) => [pl, bi(pl + '!', pl + '?')]),
+  });
+  return l;
+}
 function unit(): Unit {
   const story = tale('t01u2l2');
-  const radio = lesson('t01u2l4', 'radio', 'cccccc');
+  const radio = broadcast('t01u2l4');
   return {
     id: 't01u2',
     title: bi('Время', 'Time'),
@@ -219,7 +245,114 @@ test('a story has a real length and every question brings its own lines', () => 
   story((t) => (t[LAST].lines = talk(12)), 't01u2l2', /lines/);
   story((t) => (t[LAST].lines = undefined), 't01u2l2.06', /no lines/);
   one((u) => (u.lessons[1].once = false), 't01u2l2', /once/);
-  one((u) => (u.lessons[3].tasks[2].lines = undefined), 't01u2l4.03', /lines/);
+  one((u) => (u.lessons[3].once = false), 't01u2l4', /once/);
+});
+
+/** The sample broadcast with one thing spoiled. */
+const radio = (change: (tasks: Choice[], u: Unit) => void, id: string, what: RegExp) =>
+  one((u) => change(u.lessons[3].tasks as Choice[], u), id, what);
+const long = Array(60).fill('środa').join(' ');
+
+test('a broadcast has six pieces, and the words to listen for come before them', () => {
+  radio((t) => t.pop(), 't01u2l4', /seven tasks/);
+  radio((t) => t.push(...t.splice(0, 1)), 't01u2l4', /pairs first/);
+  radio((t) => (t[0] as unknown as { pairs: unknown[] }).pairs.pop(), 't01u2l4.01', /four/);
+  const pairs = (t: Choice[]) => (t[0] as unknown as { pairs: [string, unknown][] }).pairs;
+  radio((t) => (pairs(t)[1][0] = 'nożyczki'), 't01u2l4.01', /nobody says "nożyczki"/);
+  // The heard form counts, and not the beginning of a longer word.
+  radio((t) => (pairs(t)[1][0] = 'okien'), 't01u2l4.01', /nobody says/);
+  radio((t) => (t[0].lines = talk(1)), 't01u2l4.01', /before the first piece/);
+});
+
+test('a piece is long enough to hear a thought and short enough to keep in mind', () => {
+  radio((t) => (t[3].lines = undefined), 't01u2l4.04', /lines/);
+  radio((t) => (t[3].lines = [...t[3].lines!.slice(0, 2)]), 't01u2l4.04', /lines/);
+  radio((t) => t[3].lines!.push(...talk(5)), 't01u2l4.04', /lines/);
+  radio((t) => (t[3].lines![0][1] = 'Pasuje.'), 't01u2l4.04', /words/);
+  radio((t) => (t[3].lines![2][1] = long), 't01u2l4.04', /words/);
+  radio(
+    (t) => {
+      for (const { lines } of t.slice(1)) lines![2][1] = Array(32).fill('środa').join(' ');
+    },
+    't01u2l4',
+    /words/
+  );
+});
+
+test('the same two or three people talk from beginning to end', () => {
+  const cast =
+    (...second: Actor[]) =>
+    (t: Choice[]) =>
+      t.slice(1).forEach(({ lines }, i) => (lines![1][0] = second[i]));
+  // Three carry the talk, and a fourth rings in once.
+  assert.deepEqual(
+    spoil((u) =>
+      cast(...(['teodor', 'teodor', 'rudek', 'bociana', 'bociana', 'teodor'] as const))(
+        u.lessons[3].tasks as Choice[]
+      )
+    ),
+    []
+  );
+  const crowds: Actor[][] = [
+    ['teodor', 'teodor', 'rudek', 'bociana', 'teodor', 'teodor'],
+    ['teodor', 'rudek', 'bociana', 'teodor', 'rudek', 'bociana'],
+    ['teodor', 'rudek', 'bociana', 'dzejson', 'szarlotka', 'professor'],
+  ];
+  for (const crowd of crowds) radio(cast(...crowd), 't01u2l4', /people/);
+  radio((t) => (t[3].lines![2][0] = 'narrator'), 't01u2l4.04', /narrator/);
+  radio(
+    (t) => {
+      for (const line of t[3].lines!) line[0] = 'rudek';
+    },
+    't01u2l4.04',
+    /first piece/
+  );
+  radio(
+    (t) => {
+      for (const { lines } of t.slice(1)) lines!.splice(1, 1, ...split(lines![1]));
+    },
+    't01u2l4',
+    /thought/
+  );
+});
+/** The same words in three short lines. */
+function split([who, text]: Line): Line[] {
+  const words = text.split(' ');
+  return [0, 1, 2].map((i) => [who, words.slice(i * 10, i * 10 + 10).join(' ')]);
+}
+
+test('the questions of a broadcast have no pattern that gives the answer away', () => {
+  radio((t) => (t[4].options = ['na', 'po', 'od']), 't01u2l4', /true or false/);
+  radio(
+    (t) => {
+      for (const i of [1, 2]) [t[i].options, t[i].correct] = [['Prawda', 'Fałsz'], [i - 1]];
+    },
+    't01u2l4',
+    /true or false/
+  );
+  radio((t) => (t[1].options = ['najdłuższe', 'po', 'od']), 't01u2l4.02', /longest/);
+  radio(
+    (t) => {
+      for (const i of [1, 2, 3]) t[i].correct = [0];
+    },
+    't01u2l4',
+    /place/
+  );
+});
+
+test('a broadcast uses what the unit teaches', () => {
+  const teach = (...names: string[]) => Object.fromEntries(names.map((n) => [n, [n]]));
+  assert.deepEqual(
+    spoil((u) => (u.expressions = teach('pasuje', 'okienko', 'środa', 'wtedy', 'nożyczki'))),
+    []
+  );
+  radio(
+    (_, u) => (u.expressions = teach('pasuje', 'okienko', 'środa', 'wcisnąć', 'nożyczki')),
+    't01u2l4',
+    /wcisnąć, nożyczki/
+  );
+  // A unit with three expressions needs all of them.
+  radio((_, u) => (u.expressions = teach('pasuje', 'dopiero', 'środa')), 't01u2l4', /dopiero/);
 });
 
 test('a narrator opens the story and says where it is, who is there and who comes', () => {
@@ -338,6 +471,8 @@ test('every Polish word that can be tapped has a translation, and none is left o
     ...{ teodor: ['Теодор', 'Teodor'], 'pan rudek': ['Рудек', 'Rudek'], i: ['и', 'and'] },
     ...{ jest: ['есть', 'is'], cicho: ['тихо', 'quiet'], koniec: ['конец', 'the end'] },
     ...{ 'mają próbę': ['репетируют', 'rehearse'], wchodzi: ['входит', 'comes in'] },
+    ...{ bo: ['потому что', 'because'], mam: ['у меня', 'I have'], wtedy: ['тогда', 'then'] },
+    ...{ okienko: ['окошко', 'a slot'] },
   };
   const topic = (dictionary: object) => ({
     id: 't01',

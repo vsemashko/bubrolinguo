@@ -255,6 +255,14 @@ export const match = (pairs: [string, ...Pair][], hint: Pair, why: Pair): Draft 
   why: both(why),
 });
 
+/** Before a broadcast: four expressions that will be heard, in the form in which they are said. */
+export const tuneIn = (...pairs: [string, ...Pair][]): Draft =>
+  match(
+    pairs,
+    ['Всё это сейчас прозвучит в эфире.', 'You’ll hear all of these on the air in a moment.'],
+    ['Всё это сейчас прозвучит в эфире.', 'You’ll hear all of these on the air in a moment.']
+  );
+
 /** A free answer. AI compares it with the goal, and the sample is shown without AI. */
 export const write = (
   prompt: Pair,

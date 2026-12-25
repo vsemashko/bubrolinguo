@@ -8,6 +8,7 @@ import {
   scene,
   sort,
   tiles,
+  tuneIn,
   translate,
   unit,
   write,
@@ -303,103 +304,98 @@ const radio = lesson(
   'radio',
   'szarlotka',
   ['Голосовое от Рудека', 'A voice message from Rudek'],
-  ['Одно сообщение и четыре пересказа.', 'One message, retold four times.'],
   [
+    'Рудек просит не стучать. А потом с ним прощается вся улица.',
+    'Rudek asks people not to knock. Then the whole street comes to say goodbye.',
+  ],
+  [
+    tuneIn(
+      ['pukać', 'стучать в дверь', 'to knock'],
+      ['się wyprowadza', 'съезжает с квартиры', 'is moving out'],
+      ['walizkę', 'чемодан', 'a suitcase'],
+      ['nieporozumienie', 'недоразумение', 'a misunderstanding']
+    ),
     scene(
       'O co prosi pan Rudek?',
       {
         lines: [
           [
             'karolina',
-            'Dzień dobry, tu Karolina. Mamy dziś wiadomość głosową od pana Rudka. Mówi o niej już cała ulica, więc posłuchajmy.',
+            'Dzień dobry, tu Karolina i „Poczta głosowa”. Dziś mamy tylko jedną wiadomość, za to mówi o niej cała ulica. Nagrał ją pan Rudek. Posłuchajmy.',
           ],
           [
             'rudek',
             'Tu Rudek. W czwartek nie będzie mnie w domu. Proszę nie pukać, ponieważ i tak nikt nie otworzy. A kiedy będę, też proszę nie pukać.',
           ],
+          [
+            'karolina',
+            'Czyli wszystko jasne. W studiu jest Szarlotka, która miała przekazać to sąsiadom. Udało się?',
+          ],
+          ['szarlotka', 'Pewnie, Karolino! Powtórzyłam wszystkim, i to własnymi słowami!'],
+          ['karolina', 'Tego się właśnie bałam.'],
         ],
       },
       [
-        'Żeby nigdy do niego nie pukać.',
+        'Żeby zawsze dawać mu spokój.',
         'Żeby nie pukać tylko w czwartek.',
-        'Żeby ktoś na niego poczekał.',
+        'Żeby ktoś otworzył mu drzwi.',
       ],
       0,
-      ['Последнее предложение сообщения.', 'The last sentence of his message.'],
       [
-        'Kiedy będę, też proszę nie pukać: и когда он дома, стучать тоже не надо. Зато честно.',
-        'Kiedy będę, też proszę nie pukać: don’t knock when he’s at home either. At least he’s honest.',
-      ]
-    ),
-    scene(
-      'Czego pan Rudek wcale nie powiedział?',
-      {
-        lines: [
-          ['karolina', 'Szarlotko, komu powtórzyłaś tę wiadomość?'],
-          [
-            'szarlotka',
-            'Tylko Teodorowi! Powiedziałam, że pan Rudek wyjeżdża w czwartek. Na długo!',
-          ],
-          ['karolina', 'Na długo? Przecież on tego nie powiedział.'],
-          [
-            'szarlotka',
-            'Ale miał taki smutny głos! Jakby żegnał się z całą ulicą. I jeszcze westchnął, a tak wzdycha się tylko przed daleką podróżą!',
-          ],
-          [
-            'szarlotka',
-            'Poza tym prosił, żeby nie pukać. Gdyby miał zaraz wrócić, wcale by o to nie prosił, prawda? Ja po prostu umiem usłyszeć to, czego ludzie nie mówią.',
-          ],
-        ],
-      },
-      ['Że w czwartek wychodzi z domu.', 'Że nie wolno do niego pukać.', 'Że długo go nie będzie.'],
-      2,
-      ['Сравни с тем, что сказал сам Рудек.', 'Compare it with what Rudek himself said.'],
-      [
-        'Рудек говорил только про четверг и стук. Na długo Шарлотка «услышала» в его голосе и вздохе.',
-        'Rudek only mentioned Thursday and the knocking. Szarlotka heard na długo in his voice and his sigh.',
-      ]
-    ),
-    scene(
-      'Dlaczego Teodor zrobił walizkę?',
-      {
-        lines: [
-          ['teodor', 'Tu Teodor. Dobrze zrozumiałem, że pan Rudek się wyprowadza?'],
-          ['karolina', 'Nie! Skąd ten pomysł?'],
-          [
-            'teodor',
-            'Szarlotka powiedziała, że wyjeżdża na długo. Kto wyjeżdża na długo, ten zabiera ze sobą meble, czyli się wyprowadza. Zrobiłem mu już walizkę. Z drewna.',
-          ],
-        ],
-      },
-      [
-        'Sam wyjeżdża na długo.',
-        'Myślał, że pan Rudek zmienia mieszkanie.',
-        'Pan Rudek go o to poprosił.',
+        'Дослушай до конца: что будет, когда он дома?',
+        'Listen to the end: what about when he’s in?',
       ],
-      1,
-      ['Какой вывод Теодор сделал после czyli?', 'What did Teodor conclude after czyli?'],
       [
-        'Wyprowadzać się – съезжать, переезжать. Уезжает надолго, значит, съезжает, решил Теодор.',
-        'Wyprowadzać się is to move out. Away for long, so he must be moving out, Teodor decided.',
+        'A kiedy będę, też proszę nie pukać: когда он дома, стучать тоже не надо. То есть никогда.',
+        'A kiedy będę, też proszę nie pukać: when he’s in, please don’t knock either. In other words, never.',
+      ]
+    ),
+    scene(
+      'Skąd Szarlotka wzięła, że pan Rudek wyjeżdża na długo?',
+      {
+        lines: [
+          ['karolina', 'A jakie to były słowa, Szarlotko?'],
+          ['szarlotka', 'Powiedziałam Teodorowi, że w czwartek pan Rudek wyjeżdża. Na długo!'],
+          ['karolina', 'Na długo? Chyba się przesłyszałaś. On tego nie powiedział!'],
+          [
+            'szarlotka',
+            'Wcale się nie przesłyszałam! Ale miał taki smutny głos, jakby żegnał się z całą ulicą. Gdyby wychodził na godzinę, niczego by nie nagrywał, prawda? Ja po prostu umiem usłyszeć to, czego ludzie nie mówią.',
+          ],
+          ['karolina', 'Powinnaś pracować w radiu. Tylko nie w wiadomościach.'],
+        ],
+      },
+      ['Powiedział jej o tym Teodor.', 'Sama to wymyśliła.', 'Te słowa padły w nagraniu.'],
+      1,
+      ['Что она умеет «услышать»?', 'What is it that she can “hear”?'],
+      [
+        'Umiem usłyszeć to, czego ludzie nie mówią: она слышит то, чего никто не говорил. В записи этих слов нет.',
+        'Umiem usłyszeć to, czego ludzie nie mówią: she hears what nobody has said. It isn’t in the recording.',
       ]
     ),
     fact(
-      'O Ameryce Bociana usłyszała od Teodora.',
+      'Teodor powiedział Bocianie o Ameryce.',
       [
-        ['bociana', 'Tu Bociana. Pan Rudek płynie do Ameryki!'],
+        ['bociana', 'Halo, kochani, tu Bociana! Pan Rudek płynie do Ameryki!'],
         ['karolina', 'Do Ameryki?! Kto ci to powiedział?'],
         [
           'bociana',
-          'Teodor opowiedział mi tylko o walizce, ale to przecież wystarczy. Z drewnianą walizką płynie się wyłącznie do Ameryki! Mam już pieśń na pożegnanie, która trwa czterdzieści minut.',
+          'Nikt, kochana, sama się domyśliłam! Teodor słyszał od Szarlotki, że pan Rudek wyjeżdża na długo, czyli się wyprowadza. Dlatego zrobił mu walizkę, i to z drewna. A z drewnianą walizką płynie się wyłącznie do Ameryki!',
+        ],
+        ['karolina', 'Czy dobrze rozumiem, że widziałaś tylko walizkę?'],
+        [
+          'bociana',
+          'To zupełnie wystarczy! Mam już pieśń na pożegnanie, która trwa czterdzieści minut. Zaraz do niego zapukam!',
         ],
       ],
       false,
-      ['Что на самом деле рассказал ей Теодор?', 'What did Teodor actually tell her?'],
       [
-        'Tylko o walizce: Теодор сказал лишь о чемодане. Америку Бочана додумала сама.',
-        'Tylko o walizce: Teodor only mentioned the suitcase. Bociana came up with America herself.',
+        'Что рассказал Теодор, а что додумала Бочана?',
+        'What did Teodor tell her, and what did she add?',
       ],
-      true
+      [
+        'Nikt, sama się domyśliłam: Америку она придумала сама. От Теодора были только слова o wyprowadzce и деревянный чемодан.',
+        'Nikt, sama się domyśliłam: America was her own idea. All she had from Teodor was a wooden suitcase and the news that Rudek was moving out.',
+      ]
     ),
     scene(
       'Dlaczego sąsiadka oddała parasol właśnie teraz?',
@@ -407,46 +403,84 @@ const radio = lesson(
         lines: [
           [
             'rudek',
-            'Rudek. Od rana wszyscy się ze mną żegnają. Dzejson nawet płakał, a sąsiadka oddała mi parasol, który pożyczyła dziesięć lat temu. O co chodzi?',
+            'Dzień dobry, tu Rudek. Prosiłem, żeby nie pukać. Od rana puka do mnie cała ulica.',
+          ],
+          ['karolina', 'Ojej, panie Rudku. A czego chcą?'],
+          [
+            'rudek',
+            'Pożegnać się. Pan Dzejson płakał. Sąsiadka oddała mi parasol, który pożyczyła dziesięć lat temu i o którym nigdy nie chciała rozmawiać. O co chodzi?',
           ],
           [
             'karolina',
-            'To jedno wielkie nieporozumienie, panie Rudku. Dokąd pan jedzie w czwartek?',
+            'To jedno wielkie nieporozumienie. Ludzie myślą, że w czwartek płynie pan do Ameryki.',
           ],
-          ['rudek', 'Nigdzie nie jadę. Idę do dentysty. Na godzinę.'],
+          ['rudek', 'Do Ameryki. A zdążę wrócić na obiad?'],
         ],
       },
       [
-        'W czwartek ma padać deszcz.',
-        'Pan Rudek ją o to poprosił.',
-        'Myślała, że pan Rudek już nie wróci.',
+        'Uznała, że to ostatnia okazja.',
+        'Znalazła go dopiero dziś rano.',
+        'Pan Rudek chciał go zabrać do Ameryki.',
       ],
-      2,
-      ['Что делают с Рудеком все соседи с утра?', 'What has everybody been doing since morning?'],
+      0,
+      ['Зачем соседи пришли к Рудеку?', 'Why have the neighbours come to see Rudek?'],
       [
-        'Wszyscy się ze mną żegnają: с ним прощаются навсегда, вот и долги вернули. А он уходит на час, к зубному.',
-        'Wszyscy się ze mną żegnają: they’re saying goodbye for good, so debts get settled. He’ll be out for an hour, at the dentist’s.',
+        'Pożegnać się: все решили, что он уезжает навсегда. Раз так, зонт надо вернуть сейчас, другого случая не будет.',
+        'Pożegnać się: they think he’s leaving for good. So the umbrella has to go back now, because there won’t be another chance.',
       ]
     ),
     scene(
-      'Jak Szarlotka zrozumiała słowa „tylko jeden ząb”?',
+      'Jak Szarlotka zrozumiała słowa „tylko jeden”?',
       {
         lines: [
-          ['karolina', 'Szarlotko, co teraz powiesz wszystkim?'],
-          [
-            'szarlotka',
-            'Prawdę! Że pan Rudek ma poważną operację! I że potem długo będzie odpoczywał!',
-          ],
-          ['rudek', 'Proszę pani, to tylko jeden ząb.'],
-          ['szarlotka', 'Słyszeliście? Został mu tylko jeden ząb!'],
+          ['karolina', 'To dokąd pan właściwie jedzie, panie Rudku?'],
+          ['rudek', 'Nigdzie nie jadę. Idę do dentysty. Na godzinę.'],
+          ['szarlotka', 'Do dentysty?! Ojej! To znaczy, że jest pan poważnie chory!'],
+          ['rudek', 'Nie to miałem na myśli, pani Szarlotko. Chodzi o jeden ząb. Tylko jeden.'],
+          ['szarlotka', 'Słyszeliście? Panu Rudkowi został tylko jeden ząb! Jak on teraz je?'],
+          ['karolina', 'Szarlotko, błagam cię, nikomu tego nie powtarzaj!'],
+          ['szarlotka', 'Za późno! Napisałam już wszystkim, żeby gotowali mu zupę!'],
         ],
       },
-      ['Że boli go jeden ząb.', 'Że nie ma innych zębów.', 'Że wizyta będzie krótka.'],
-      1,
-      ['Что значит został mu?', 'What does został mu mean?'],
+      ['Że boli go jeden ząb.', 'Że wizyta potrwa godzinę.', 'Że nie ma innych zębów.'],
+      2,
+      ['Зачем ему, по её мнению, суп?', 'Why does she think he needs soup?'],
       [
-        'Został mu jeden ząb – у него остался один зуб. А Рудек говорил, что лечить нужно только один.',
-        'Został mu jeden ząb: he has one tooth left. Rudek meant that only one needs fixing.',
+        'Chodzi o jeden ząb – «речь об одном зубе». А Шарлотка услышала został tylko jeden ząb: «остался только один».',
+        'Chodzi o jeden ząb: it’s about one tooth. What Szarlotka heard was został tylko jeden ząb: only one tooth is left.',
+      ]
+    ),
+    scene(
+      'Co Szarlotka chce powiedzieć na końcu?',
+      {
+        lines: [
+          [
+            'karolina',
+            'Panie Rudku, bardzo pana przepraszam. Zaraz powiem wszystkim, że to nieporozumienie i że nigdzie się pan nie wybiera.',
+          ],
+          [
+            'rudek',
+            'Proszę chwilę poczekać. Pod drzwiami stoi walizka. Obok jedenaście garnków zupy. A pani Bociana śpiewa na schodach i mówi, że to dopiero wstęp.',
+          ],
+          ['karolina', 'Czyli co mam powiedzieć?'],
+          ['rudek', 'Że wyjeżdżam. Zaraz po dentyście. Na długo.'],
+          ['karolina', 'Ale przecież mówił pan, że…'],
+          ['szarlotka', 'A nie mówiłam?'],
+        ],
+      },
+      [
+        'Że miała rację.',
+        'Że niczego nie mówiła.',
+        'Że to wszystko jej wina.',
+      ],
+      0,
+      [
+        'Что она говорила о Рудеке с самого начала?',
+        'What has she been saying about Rudek from the start?',
+      ],
+      [
+        'A nie mówiłam? – «А я что говорила!» Так радуются своей правоте. И ведь права: выдумка стала правдой.',
+        'A nie mówiłam? means “I told you so!” She’s pleased to be right. And she is: the story she made up has come true.',
       ]
     ),
   ],

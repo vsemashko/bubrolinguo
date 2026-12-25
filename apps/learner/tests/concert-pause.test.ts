@@ -115,6 +115,21 @@ test('choosing a lesson of nothing else ends that pause, and only that one', () 
   assert.deepEqual(enter(p, start(call, p), now).profile.paused, { listen: now + 1000 });
 });
 
+test('the words before a broadcast wait together with it', () => {
+  const words: Task = { ...help, id: '0', kind: 'pairs', pairs: [['środa', 'среда']] };
+  assert(needs(words, 'radio', 'listen'));
+  assert(!needs(words, 'mixed', 'listen'), 'elsewhere pairs are only read');
+  const show = make([words, hear('1'), hear('2')], { kind: 'radio' });
+  assert(waits(show, { listen: 1 }), 'the path goes on without it');
+  const met: Answer = { ...answered, id: '0' };
+  const session = { ...start(show, initial('ru')), queue: ['1', '2'], log: [met] };
+  const out = pause(initial('ru'), session, 'listen', now, [show]);
+  assert.equal(out.leave, true, 'nobody has heard it yet, so it is not done');
+  assert.deepEqual(out.profile.completed, []);
+  const p = quiet({ listen: now + 1000 });
+  assert.deepEqual(enter(p, start(show, p), now).session.queue, ['0', '1', '2']);
+});
+
 test('after fifteen minutes everything is back', () => {
   assert.deepEqual(still({ listen: now, speak: now + 1 }, now), { speak: now + 1 });
   assert.deepEqual(still(undefined, now), {});

@@ -8,6 +8,7 @@ import {
   scene,
   sort,
   tiles,
+  tuneIn,
   translate,
   unit,
   write,
@@ -311,152 +312,184 @@ const radio = lesson(
   id + 'l4',
   'radio',
   'karolina',
-  ['Изменения на неделю', 'This week’s changes'],
+  ['Курс пунктуальности', 'The punctuality course'],
   [
-    'Дом культуры объявляет, что куда перенесли.',
-    'The community centre explains what has moved where.',
+    'Преподаватель опаздывает, и расписание рассыпается прямо в эфире.',
+    'The teacher is running late, and the whole timetable falls apart on air.',
   ],
   [
+    tuneIn(
+      ['przesunąć', 'сдвинуть, отложить', 'to put back, to delay'],
+      ['odwołany', 'отменён', 'cancelled'],
+      ['inny termin', 'другое время', 'another time'],
+      ['zegarek', 'наручные часы', 'a watch']
+    ),
     scene(
-      'Dlaczego trzeba zapisywać ołówkiem?',
+      'Kto ma kłopot z punktualnością?',
       {
         lines: [
           [
             'karolina',
-            'Dzień dobry, tu dom kultury. Podajemy zmiany, które wprowadzono w planie na ten tydzień.',
+            'Dzień dobry, tu Karolina i „Co się zmieniło”, czyli plan domu kultury na dziś. Radzę zapisywać go ołówkiem, ponieważ wczoraj zmieniły się nawet zmiany. Za pół godziny, o osiemnastej, zaczyna się kurs punktualności. Kto się spóźni, nie dostanie certyfikatu! Natomiast spotkanie klubu samotnych jest odwołane, bo zapisała się tylko jedna osoba.',
           ],
           [
-            'karolina',
-            'Prosimy zapisywać je ołówkiem, ponieważ w zeszłym tygodniu zmieniono także zmiany.',
+            'professor',
+            'Halo, pani Karolino? Tu profesor Żubrowski. To ja prowadzę ten kurs. Obawiam się, że się spóźnię.',
           ],
+          ['karolina', 'Pan? Na własny kurs?'],
         ],
       },
       [
-        'Plan może się jeszcze zmienić.',
-        'Ogłoszono konkurs rysunku.',
-        'W domu kultury nie ma długopisów.',
+        'Osoba zapisana do klubu samotnych.',
+        'Osoba, która uczy innych.',
+        'Osoba, która czyta plan.',
       ],
-      0,
-      ['Чем карандаш удобнее ручки?', 'What can you do with a pencil but not with a pen?'],
+      1,
+      ['Кем профессор будет на этом курсе?', 'What is the professor’s part in the course?'],
       [
-        'Zmieniono także zmiany – изменили и сами изменения. Карандаш можно стереть, если это повторится.',
-        'Zmieniono także zmiany: even the changes were changed. You can rub out pencil if it happens again.',
+        'To ja prowadzę ten kurs: он сам ведёт занятия. Ученики без сертификата ещё не остались, а учитель уже опаздывает.',
+        'To ja prowadzę ten kurs: he teaches it himself. Not one student is late yet, but the teacher is.',
       ]
     ),
     scene(
-      'Kto będzie ćwiczył w glinie?',
+      'Co się zmieni w planie po tej rozmowie?',
       {
         lines: [
+          ['karolina', 'Jak to, panie profesorze? Coś panu wypadło?'],
           [
-            'karolina',
-            'Joga z wtorku została przełożona na środę, natomiast ceramika ze środy na wtorek. Obie grupy spotykają się w tej samej sali. Kto nie zauważy zmiany, będzie ćwiczył w glinie.',
+            'professor',
+            'Niestety tak. Wyszedłem z domu bardzo wcześnie, żeby na pewno zdążyć. Po drodze trafiłem jednak na księgarnię, w której jeszcze nigdy nie byłem. A teraz patrzę na zegarek i widzę, że powinienem już zaczynać! Czy dałoby się przesunąć początek o kwadrans?',
           ],
           [
             'karolina',
-            'Kursu gotowania nie będzie, gdyż trwa remont kuchni. Osoby, które zapłaciły z góry, otrzymają zwrot pieniędzy albo trzy słoiki zupy ugotowanej na poprzednich zajęciach. Do tej pory nikt nie poprosił o zupę.',
+            'O kwadrans? Jasne, da się! Uwaga, słuchacze: początek kursu punktualności zostaje przesunięty. Reszta planu jest aktualna!',
           ],
         ],
       },
       [
-        'Ten, kto zapisał się na ceramikę.',
-        'Ten, kto przyjdzie na jogę w środę.',
-        'Ten, kto przyjdzie na jogę we wtorek.',
+        'Kurs zacznie się później.',
+        'Kurs odbędzie się innego dnia.',
+        'Kurs odbędzie się w innej sali.',
+      ],
+      0,
+      [
+        'Что профессор просит сделать с началом?',
+        'What does the professor want done with the start?',
+      ],
+      [
+        'Przesunąć o kwadrans – сдвинуть на четверть часа: день тот же, длина та же, только начало позже. А задержал профессора книжный.',
+        'Przesunąć o kwadrans: to put back by a quarter of an hour. Same day, same length, just a later start. It was a bookshop that held him up.',
+      ]
+    ),
+    scene(
+      'Na czym polega nowy problem?',
+      {
+        lines: [
+          [
+            'dzejson',
+            'Siema, Karolina, tu Dzejson! Jak to przesunięty? Przecież miał trwać tylko do dziewiętnastej, bo potem prowadzę w tej samej sali jogę!',
+          ],
+          [
+            'karolina',
+            'W tej samej sali? Ojej, nie zauważyłam. To przekładamy jogę z dzisiaj na jutro.',
+          ],
+          ['dzejson', 'Jutro jest tam ceramika. Mam kłaść ludzi w glinie?'],
+          ['karolina', 'W takim razie ceramikę przekładamy z jutra na dziś.'],
+          [
+            'dzejson',
+            'Spokojna głowa, mnie pasuje! Tylko powiedz mi jedno. Skoro ceramika będzie dziś i o tej samej godzinie co joga, to gdzie się podzieje kurs punktualności?',
+          ],
+        ],
+      },
+      [
+        'Dzejson nie chce prowadzić jogi jutro.',
+        'Jutro joga i ceramika odbędą się razem.',
+        'Dwie grupy znowu mają jedną salę.',
       ],
       2,
       [
-        'Занятия поменялись днями, а зал остался прежним.',
-        'The two classes have swapped days, but the room is the same.',
+        'Следи за z… na…: что на какой день перенесли?',
+        'Follow z… na…: what has moved to which day?',
       ],
       [
-        'По вторникам теперь керамика, и пришедший по старой памяти на йогу окажется в глине: w glinie.',
-        'Tuesday is now for ceramics, so whoever turns up for yoga out of habit will find clay: glina.',
+        'Йогу перенесли z dzisiaj na jutro, зато керамику z jutra na dziś. Зал снова один, а занятий в нём снова два.',
+        'Yoga moves z dzisiaj na jutro, but pottery moves z jutra na dziś. Once again there’s one room and two classes in it.',
+      ]
+    ),
+    scene(
+      'Co powinni teraz zrobić uczestnicy kursu?',
+      {
+        lines: [
+          [
+            'professor',
+            'Pani Karolino, to znowu ja, Żubrowski. Siedziałem już w tramwaju, ale na przystanku wysiadłem na chwilę, żeby przepuścić panią z wózkiem. Tramwaj odjechał beze mnie. Idę pieszo, więc kwadrans nie wystarczy. Czy ma pani inny termin?',
+          ],
+          [
+            'karolina',
+            'W tym tygodniu ani jednego! Przykro mi, panie profesorze, ale kurs punktualności jest odwołany z powodu spóźnienia nauczyciela. Nie wierzę, że to mówię.',
+          ],
+          ['dzejson', 'Karolina, to co w tym planie jest jeszcze aktualne?'],
+          ['karolina', 'Chyba tylko data.'],
+        ],
+      },
+      ['Przyjść kwadrans później.', 'Zostać w domu.', 'Poczekać pod salą na profesora.'],
+      1,
+      ['Что Каролина объявляет о курсе?', 'What does Karolina announce about the course?'],
+      [
+        'Kurs jest odwołany: не перенесён, а отменён совсем. Идти никуда не нужно.',
+        'Kurs jest odwołany: it isn’t moved, it’s cancelled. There’s nowhere to go.',
       ]
     ),
     fact(
-      'Prowadzący kurs punktualności spóźnia się co tydzień.',
+      'Profesor zapomniał, że sam przestawił zegarek.',
       [
         [
-          'karolina',
-          'Kurs punktualności przesuwamy o kwadrans. Prowadzący, który mieszka za miastem, nie zdąży dojechać na czas.',
+          'professor',
+          'Pani Karolino, doszedłem! Stoję przed salą, a zegar na ścianie pokazuje za dziesięć osiemnastą. Bardzo dziwne.',
         ],
+        ['karolina', 'Za dziesięć? To pan się wcale nie spóźnił! A my odwołaliśmy pół planu!'],
         [
-          'karolina',
-          'Od uczestników wymaga się jednak punktualności. Osoby spóźnione nie otrzymają certyfikatu.',
+          'professor',
+          'Najmocniej przepraszam. Miesiąc temu przestawiłem zegarek o pół godziny do przodu, żeby nigdzie się nie spóźniać. Metoda działa doskonale, pod warunkiem że się o niej pamięta.',
         ],
+        ['dzejson', 'Czyli przełożyłem jogę, bo pan profesor przyszedł za wcześnie?'],
       ],
-      'unknown',
-      ['Что мы знаем о других неделях?', 'What do we know about the other weeks?'],
+      true,
+      ['При каком условии работает его метод?', 'On what condition does his method work?'],
       [
-        'Известно только, что ведущий, prowadzący, опоздает в этот раз. Как бывает обычно, не сказано.',
-        'We only know that the prowadzący, the person running it, will be late this time. Nobody says what usually happens.',
+        'Pod warunkiem że się o niej pamięta – «при условии, что о нём помнишь». А он забыл и решил, что опаздывает.',
+        'Pod warunkiem że się o niej pamięta: provided you remember it. He forgot, so he thought he was late.',
       ]
     ),
     scene(
-      'Co myśli o tym pan Rudek?',
+      'Dlaczego pan Rudek dostaje certyfikat?',
       {
         lines: [
           [
             'karolina',
-            'Spotkanie klubu samotnych jest odwołane. Zapisała się tylko jedna osoba. Gdyby zgłosił się ktoś jeszcze, spotkanie mogłoby się odbyć w piątek.',
+            'Trudno, bierzemy ołówek i gumkę do ścierania! Plan, który podałam na początku, jest znowu aktualny. Panie profesorze, czy ktoś w ogóle przyszedł na kurs?',
           ],
-          ['rudek', 'Ta osoba to ja. Proszę nikogo nie namawiać. Właśnie o to mi chodziło.'],
-        ],
-      },
-      [
-        'Jest mu przykro, że nikt nie przyjdzie.',
-        'Liczy na to, że zgłosi się ktoś jeszcze.',
-        'Cieszy się, że będzie zupełnie sam.',
-      ],
-      2,
-      ['Что значит o to mi chodziło?', 'What does o to mi chodziło mean?'],
-      [
-        'Właśnie o to mi chodziło – именно этого я и хотел. Идеальный клуб одиноких: в нём один Рудек.',
-        'Właśnie o to mi chodziło: that’s exactly what I wanted. A club for loners with one member is perfect.',
-      ]
-    ),
-    scene(
-      'Czego Szarlotka nie zauważyła?',
-      {
-        lines: [
+          ['professor', 'Jedna osoba. Pan Rudek!'],
+          ['rudek', 'Dzień dobry. Siedzę tu od szesnastej. Na spotkaniu klubu samotnych.'],
+          ['karolina', 'Panie Rudku, przecież je odwołaliśmy! Zapisał się pan jako jedyny!'],
+          ['rudek', 'Dlatego przyszedłem.'],
           [
-            'szarlotka',
-            'Halo, tu Szarlotka! Zapisałam się na wszystko! Nie mogłam się zdecydować, które zajęcia są najciekawsze. Co mam w czwartek o szóstej?',
+            'professor',
+            'Dwie godziny przed czasem! Panie Rudku, certyfikat punktualności należy się panu!',
           ],
-          ['karolina', 'Taniec, szachy i pływanie.'],
-          ['szarlotka', 'A da się przesunąć szachy o pięć minut? Bo muszę wyschnąć.'],
+          ['rudek', 'Dziękuję. Tylko że jak na klub samotnych zrobiło się tu trochę tłoczno.'],
         ],
       },
       [
-        'Że w czwartek basen jest nieczynny.',
-        'Że pięć minut nie rozwiąże problemu.',
-        'Że nie zapisała się na szachy.',
+        'Ukończył kurs u profesora.',
+        'Był na miejscu dużo wcześniej.',
+        'Założył w domu kultury własny klub.',
       ],
       1,
-      ['Сколько занятий у неё в шесть?', 'How many classes does she have at six?'],
+      ['Во сколько он пришёл и во сколько начало?', 'When did he come, and when does it start?'],
       [
-        'Танцы, шахматы и плавание – всё в шесть. Пяти минут ей хватит только высохнуть.',
-        'Dancing, chess and swimming are all at six. Five minutes is only enough to dry off.',
-      ]
-    ),
-    scene(
-      'Co będzie jutro?',
-      {
-        lines: [
-          ['karolina', 'Jutro nie będzie audycji o zmianach, bo coś mi wypadło.'],
-          ['professor', 'Pani Karolino, czyli jutro nic się nie zmieni?'],
-          ['karolina', 'Zmieni się, i to sporo. Tylko nikt się o tym nie dowie.'],
-        ],
-      },
-      [
-        'Zmiany nastąpią bez zapowiedzi.',
-        'Plan zostanie taki jak dziś.',
-        'Audycja będzie o innej porze.',
-      ],
-      0,
-      ['Что отменили: изменения или передачу?', 'What’s off: the changes or the programme?'],
-      [
-        'Не будет только передачи. Изменения останутся, просто о них никто не узнает.',
-        'Only the programme is off. The changes will still happen, and nobody will hear about them.',
+        'Siedzę tu od szesnastej, а начало в восемнадцать: dwie godziny przed czasem. Только пришёл он не на курс, а в клуб одиноких, где никого больше не ждал.',
+        'Siedzę tu od szesnastej, and it starts at six: dwie godziny przed czasem. Only he didn’t come for the course, but for the club for lonely people, where he expected nobody else.',
       ]
     ),
   ],
