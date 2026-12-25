@@ -6,7 +6,7 @@ import type { Cue } from '../../mascots/show';
 import { rain } from '../../ui/burst';
 import { MainKey, Pill } from '../../ui/Key';
 import { after, motion, web } from '../../ui/motion';
-import { c } from '../../ui/paint';
+import { c, display } from '../../ui/paint';
 import { Text } from '../../ui/Text';
 import { useRoom, useWide } from '../../ui/Theme';
 import { onClick, polish } from '../call/call-parts';
@@ -355,7 +355,7 @@ const ui = StyleSheet.create({
   line: {
     fontSize: 20,
     lineHeight: 27,
-    fontWeight: '800',
+    ...display,
     textAlign: 'center',
     ...web({ textWrap: 'balance' }),
   },

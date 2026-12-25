@@ -7,6 +7,7 @@ import { c } from '../ui/paint';
 import { Text, TextInput } from '../ui/Text';
 import { useRoom } from '../ui/Theme';
 import { s } from './design';
+import { THINKING } from './ear';
 import { hasKeys } from './keys';
 import type { Lang } from './schema';
 
@@ -50,7 +51,10 @@ export function Microphone({
         </Key>
       </View>
       <Text style={hearing ? ui.hearing : s.small}>
-        {hearing || (listening ? t('Слушаю…', 'Listening…') : t('Нажми и говори', 'Tap and speak'))}
+        {hearing === THINKING
+          ? t('Разбираю…', 'One moment…')
+          : hearing ||
+            (listening ? t('Слушаю…', 'Listening…') : t('Нажми и говори', 'Tap and speak'))}
       </Text>
     </View>
   );
@@ -138,8 +142,8 @@ export function Field({
       {heard && !mark ? (
         <Text style={s.small}>
           {t(
-            'Так расслышал браузер. Можно поправить или сказать ещё раз.',
-            'This is what the browser heard. Edit it or say it again.'
+            'Вот что услышано. Можно поправить или сказать ещё раз.',
+            'This is what was heard. Edit it or say it again.'
           )}
         </Text>
       ) : null}

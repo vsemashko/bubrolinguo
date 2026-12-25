@@ -1,7 +1,7 @@
 import React, { Component, type ReactNode } from 'react';
 import { Platform, SafeAreaView, StyleSheet, View } from 'react-native';
 import { MainKey } from './Key';
-import { c } from './paint';
+import { c, display } from './paint';
 import { Text } from './Text';
 
 /**
@@ -46,6 +46,6 @@ const ui = StyleSheet.create({
     backgroundColor: c.page,
   },
   middle: { width: '100%', maxWidth: 360, padding: 24, gap: 12 },
-  title: { fontSize: 24, lineHeight: 30, fontWeight: '800', textAlign: 'center' },
+  title: { fontSize: 24, lineHeight: 30, ...display, textAlign: 'center' },
   text: { fontSize: 17, lineHeight: 25, textAlign: 'center', marginBottom: 8 },
 });

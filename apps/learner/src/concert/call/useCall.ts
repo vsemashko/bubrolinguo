@@ -124,6 +124,8 @@ export function useCall({
     return () => subscription.remove();
   }, []);
   useEffect(warm, [session.log.length]);
+  const { prepare } = voice;
+  useEffect(() => prepare(), [prepare]);
 
   const line = call.step === 'speaking' ? call.lines[call.at] : undefined;
   useEffect(() => {

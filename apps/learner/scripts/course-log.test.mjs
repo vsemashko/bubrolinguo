@@ -60,6 +60,20 @@ test('other sites, large bodies and unknown fields never reach the file', async 
   assert.equal(existsSync(file), false);
 });
 
+test('spoken sentences are kept as text and show who understands the learner better', async () => {
+  const file = place();
+  const log = createLog(file, () => 0);
+  const spoken = { kind: 'speech', task: 't01u1l1.s08', expected: 'Nie dam rady.' };
+  const entry = { ...spoken, browser: 'nie dam rana', own: 'Nie dam rady' };
+  assert.equal(await post(log, entry), 204);
+  assert.equal(await post(log, { ...entry, own: 'a'.repeat(2001) }), 400);
+  assert.equal(await post(log, { ...entry, audio: 'AAAA' }), 400);
+  const text = summary([entry, { ...entry, browser: 'nie dam rady' }, { ...entry, expected: '' }]);
+  assert.match(text, /spoken sentences: 2/);
+  assert.match(text, /browser got right: 1/);
+  assert.match(text, /Whisper got right: +2/);
+});
+
 test('the summary shows minutes, mistakes and reported exercises', () => {
   const at = '2027-01-05T10:00:00.000Z';
   const text = summary([

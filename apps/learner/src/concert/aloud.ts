@@ -1,3 +1,4 @@
+import { sameWords } from './grade.ts';
 import type { Task } from './schema.ts';
 
 /** The place of a word that is missing in a sentence. */
@@ -15,12 +16,21 @@ export function beside(t: Task) {
   return text && !gap.test(text) ? text : undefined;
 }
 
+/** A letter, a notice or an ad: longer than anything one would say in one breath. */
+export const isLetter = (t: Task) => (written(t)?.length ?? 0) > 220;
+/** The greeting and the signature get lines of their own. Every letter keeps its place. */
+export const laidOut = (text: string) =>
+  text
+    .replace(/^((?:Szanown|Drod|Droga|Drogi|Uwaga|Kochani)[^.!?,:]*[.!?,:]) /, '$1\n')
+    .replace(/ (?=(?:Z poważaniem|Z wyrazami|Pozdrawiam|Z góry dziękuję)[^.!?]*$)/, '\n');
+
 /**
  * What the character says by itself when an exercise opens. Somebody who builds or types an answer
  * is thinking of his own words, and a sentence with a gap cannot be read yet.
  */
 export function arriving(t: Task) {
   if (t.kind !== 'choice' && t.kind !== 'action') return undefined;
+  if (isLetter(t)) return undefined;
   return t.lines?.length === 1 && !t.listen ? t.lines[0][1] : beside(t);
 }
 
@@ -37,4 +47,15 @@ export function solved(t: Task, given: string): string | undefined {
   if (gaps) return gaps > 1 ? undefined : text!.replace(gap, word);
   // Who has just said it aloud does not need an echo.
   return 'answers' in t && t.kind !== 'speak' && word.includes(' ') ? word : undefined;
+}
+
+/**
+ * The same in the spelling of the author: tiles have neither capitals nor commas. A sentence can be
+ * right in many orders, but only the first one is recorded in the voice of the character.
+ */
+export function echoOf(t: Task, given: string, recorded: (text: string) => boolean) {
+  const answers = 'answers' in t ? t.answers : [];
+  const own = solved(t, answers.find((a) => sameWords(a, given)) ?? given);
+  const main = answers.length ? solved(t, answers[0]) : own;
+  return own && !recorded(own) && main && recorded(main) ? main : own;
 }

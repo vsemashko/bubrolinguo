@@ -5,6 +5,8 @@ import { c } from './paint';
 import { Text } from './Text';
 import { useRoom, useWide } from './Theme';
 
+/** Over the head of somebody who stands on this side. */
+type Hangs = 'over-left' | 'over-middle' | 'over-right';
 /** What a character says. The tail points at the one who speaks. */
 export function Bubble({
   children,
@@ -12,12 +14,12 @@ export function Bubble({
   style,
 }: {
   children: ReactNode;
-  tail?: 'left' | 'right' | 'none';
+  tail?: 'left' | 'right' | 'none' | Hangs;
   style?: StyleProp<ViewStyle>;
 }) {
   return (
     <View style={[ui.bubble, style]}>
-      {tail === 'none' ? null : <View style={[ui.tail, tail === 'left' ? ui.left : ui.right]} />}
+      {tail === 'none' ? null : <View style={[ui.tail, tails[tail]]} />}
       {children}
     </View>
   );
@@ -68,7 +70,18 @@ const ui = StyleSheet.create({
   },
   left: { left: -7 },
   right: { right: -7 },
-  text: { fontSize: 20, lineHeight: 30, fontWeight: '600' },
+  overLeft: { top: 'auto', bottom: -7, left: 34 },
+  overMiddle: { top: 'auto', bottom: -7, left: '50%', marginLeft: -9 },
+  overRight: { top: 'auto', bottom: -7, right: 34 },
+  text: { fontSize: 20, lineHeight: 30, fontWeight: '500' },
   medium: { fontSize: 18, lineHeight: 28 },
   long: { fontSize: 16, lineHeight: 25 },
 });
+
+const tails = {
+  left: ui.left,
+  right: ui.right,
+  'over-left': ui.overLeft,
+  'over-middle': ui.overMiddle,
+  'over-right': ui.overRight,
+};

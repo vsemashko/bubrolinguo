@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import type { Glyph } from '../../ui/Key';
 import { after, theatre, web } from '../../ui/motion';
-import { c } from '../../ui/paint';
+import { c, display } from '../../ui/paint';
 import { Text } from '../../ui/Text';
 import { Art } from './Art';
 import { caption, fitting, type Fact } from './finish-facts';
@@ -187,7 +187,7 @@ const ui = StyleSheet.create({
   title: {
     fontSize: 15,
     lineHeight: 20,
-    fontWeight: '800',
+    ...display,
     textAlign: 'center',
     color: c.goldInk,
     ...web({ textWrap: 'balance' }),
@@ -217,12 +217,12 @@ const ui = StyleSheet.create({
   number: {
     fontSize: 24,
     lineHeight: 29,
-    fontWeight: '800',
+    ...display,
     fontVariant: ['tabular-nums'],
     color: c.goldInk,
   },
   cup: { marginRight: 6 },
-  caption: { fontSize: 13, lineHeight: 16, fontWeight: '700', color: c.goldInk },
+  caption: { fontSize: 14, lineHeight: 16, fontWeight: '600', color: c.goldInk },
   centered: { textAlign: 'center' },
   // It covers the whole ring, and its ribbons hang over the edge: it was the last thing to come.
   seal: {

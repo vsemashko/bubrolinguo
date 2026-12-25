@@ -9,6 +9,11 @@ export const c = Object.fromEntries(
   Object.keys(palette).map((name) => [name, `var(--${name})`])
 ) as Record<Paint, string>;
 export const face = { fontFamily: 'Nunito, ui-rounded, system-ui, sans-serif' };
+/** Titles, verdicts and the main keys. Sentences are read in the other face. */
+export const display = {
+  fontFamily: 'Geologica, Nunito, ui-rounded, system-ui, sans-serif',
+  fontWeight: '800',
+} as const;
 export const hasThemes = true;
 
 const dark = matchMedia('(prefers-color-scheme: dark)');

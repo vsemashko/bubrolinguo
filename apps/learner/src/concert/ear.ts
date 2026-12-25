@@ -1,0 +1,43 @@
+/** What the microphone notices: a pause after speech, nobody speaking at all, or no permission. */
+export type Notice = 'pause' | 'silence' | 'refused';
+/** A second listener, on the computer of the learner. It understands more than a browser does. */
+export type Ear = {
+  /** Starts to record. */
+  open: (tell: (notice: Notice) => void) => {
+    /** Everything said so far, taken down. */
+    text: () => Promise<string>;
+    /** Closes the microphone and forgets the recording. */
+    drop: () => void;
+  };
+};
+
+/** Whoever looks for a word in a foreign language is silent for longer than a browser waits. */
+export const PAUSE = 1400;
+const SILENCE = 8000;
+/** Stands for the words while the second listener is at work and the browser has heard nothing. */
+export const THINKING = '…';
+/** A voice is so much louder than the room, and never quieter than this. */
+const [OVER, LEAST] = [2.5, 0.006];
+
+/** Follows the loudness of a room, from 0 to 1, and notices pauses. */
+export function pauses() {
+  let room: number | undefined;
+  let started: number | undefined;
+  let last: number | undefined;
+  let told = false;
+  return (level: number, at: number): Notice | undefined => {
+    started ??= at;
+    // The room gets louder slowly and quieter at once, so a voice does not count as the room.
+    room = room === undefined || level < room ? level : room + (level - room) * 0.002;
+    if (level > Math.max(LEAST, room * OVER)) {
+      last = at;
+      told = false;
+      return undefined;
+    }
+    if (told) return undefined;
+    const since = at - (last ?? started);
+    if (since < (last === undefined ? SILENCE : PAUSE)) return undefined;
+    told = true;
+    return last === undefined ? 'silence' : 'pause';
+  };
+}

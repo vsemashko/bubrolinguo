@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { arriving, beside, solved } from '../src/concert/aloud.ts';
-import type { Task } from '../src/concert/schema.ts';
+import { arriving, beside, echoOf, isLetter, laidOut, solved } from '../src/concert/aloud.ts';
+import type { Line, Task } from '../src/concert/schema.ts';
+import { framed } from '../src/concert/tale.ts';
 
 const rest = { id: 't.01', hint: '', why: '' };
 const gap: Task = {
@@ -91,4 +92,66 @@ test('nothing is said that would give the answer away or is heard anyway', () =>
     ['karolina', 'Hej!'],
   ];
   assert.equal(arriving({ ...gap, lines: talk }), undefined, 'a talk is read line by line');
+});
+
+test('the answer that is read again has the spelling of its author, and a recording if there is one', () => {
+  const t: Task = { ...translation, answers: ['Pasuje mi czwartek.', 'Czwartek mi pasuje.'] };
+  const none = () => false;
+  assert.equal(echoOf(t, 'pasuje mi czwartek', none), 'Pasuje mi czwartek.');
+  assert.equal(echoOf(t, 'czwartek mi pasuje', none), 'Czwartek mi pasuje.');
+  const only = (text: string) => text === 'Pasuje mi czwartek.';
+  assert.equal(echoOf(t, 'czwartek mi pasuje', only), 'Pasuje mi czwartek.');
+  assert.equal(echoOf(t, 'mi czwartek pasuje', none), 'mi czwartek pasuje');
+  assert.equal(echoOf(gap, '', none), 'Umówiłem się do fryzjera.');
+  assert.equal(echoOf({ ...gap, listen: 'Dzień dobry.' }, '', only), undefined);
+});
+
+test('a talk is a picture of a comic: they stand in the order of speaking, each under his words', () => {
+  const lines: Line[] = [
+    ['narrator', 'Jest ósma.'],
+    ['dzejson', 'Halo?'],
+    ['karolina', 'Gdzie jesteś?'],
+    ['dzejson', 'Dopiero wychodzę!'],
+  ];
+  const picture = framed(lines)!;
+  assert.deepEqual(picture.on, ['dzejson', 'karolina']);
+  assert.deepEqual(picture.sides, [undefined, 'left', 'right', 'left']);
+  const three = framed([...lines, ['teodor', 'Cicho!']])!;
+  assert.deepEqual(three.on, ['dzejson', 'karolina', 'teodor']);
+  assert.deepEqual(three.sides, [undefined, 'left', 'middle', 'left', 'right']);
+  const alone = framed(lines.slice(0, 2))!;
+  assert.deepEqual([alone.on, alone.sides], [['dzejson'], [undefined, 'middle']]);
+});
+
+test('a talk that is too long, or has too many people, stays a list', () => {
+  assert.equal(framed([['narrator', 'Cisza.']]), undefined);
+  assert.equal(
+    framed([
+      ['teodor', 'a'.repeat(150)],
+      ['rudek', 'b'.repeat(80)],
+    ]),
+    undefined
+  );
+  const four = (['teodor', 'rudek', 'bociana', 'karolina'] as const).map(
+    (who): Line => [who, 'Tak.']
+  );
+  assert.equal(framed(four), undefined);
+});
+
+test('a letter is read by the learner, and laid out like a letter', () => {
+  const text =
+    'Szanowni Państwo! ' +
+    'Proszę o zwrot drabiny, którą ktoś pożyczył w poniedziałek i której do dziś nie oddał. '.repeat(
+      3
+    ) +
+    'Z poważaniem, Rudek';
+  const letter = { ...gap, context: text };
+  assert.equal(isLetter(letter), true);
+  assert.equal(arriving(letter), undefined, 'nobody reads it aloud before the learner does');
+  assert.equal(beside(letter), text, 'but a tap plays it');
+  const page = laidOut(text);
+  assert.equal(page.length, text.length, 'the words keep their places');
+  assert.match(page, /^Szanowni Państwo!\nProszę/);
+  assert.match(page, /oddał\.\nZ poważaniem, Rudek$/);
+  assert.equal(isLetter({ ...gap, context: 'Pasuje mi czwartek.' }), false);
 });

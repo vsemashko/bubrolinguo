@@ -27,6 +27,8 @@ import { bi, local, type Lang, type Picture, type Task, type Tile as TileOption 
 
 type Props = {
   task: Task;
+  /** A long story stands above: the options are lower and closer together. */
+  dense?: boolean;
   /** Tiles to build the answer from, when the learner is not typing it. */
   words?: string[];
   /** Smaller tiles, because there are many, and how many rows wait for the answer. */
@@ -80,7 +82,7 @@ type Card = Pick<Props, 'lang' | 'disabled'> & {
   onSelect: () => void;
 };
 type TileProps = Card &
-  Pick<Props, 'play' | 'showText'> & {
+  Pick<Props, 'play' | 'showText' | 'dense'> & {
     option: TileOption;
     n: number;
     mode: 'single' | 'multi' | 'pair';
@@ -165,9 +167,10 @@ function Tile({
   lang,
   play,
   showText,
+  dense,
 }: TileProps) {
   const wide = useWide();
-  const low = useRoom() !== 'full';
+  const low = useRoom() !== 'full' || dense;
   const image = typeof option === 'object' && 'image' in option ? option.image : null;
   const audio = typeof option === 'object' && 'audio' in option ? option.audio : null;
   const recording = (lang === 'ru' ? 'Запись ' : 'Clip ') + (index + 1);
@@ -266,6 +269,7 @@ function PairGrid({
   showText,
   say,
   pairSound,
+  dense,
 }: Props & { task: Extract<Task, { kind: 'pairs' }> }) {
   const [chosen, setChosen] = useState<{ side: 0 | 1; row: number } | null>(null);
   const [flash, setFlash] = useState<{ tone: 'right' | 'wrong'; rows: [number, number] }>();
@@ -304,7 +308,7 @@ function PairGrid({
     timer.current = setTimeout(() => setFlash(undefined), match ? 420 : 700);
   }
   const wide = useWide();
-  const low = useRoom() !== 'full';
+  const low = useRoom() !== 'full' || dense;
   const count = task.pairs.length;
   useKeys((key) => {
     if (disabled || focus() === 'text' || !/^\d$/.test(key)) return;
@@ -322,7 +326,7 @@ function PairGrid({
   }
   const tile = (side: 0 | 1, row: number) => (
     <Tile
-      {...{ lang, play, showText }}
+      {...{ lang, play, showText, dense }}
       mode="pair"
       option={side === 0 ? task.pairs[row][0] : task.pairs[rights[row]][1]}
       index={row}
@@ -567,8 +571,8 @@ function WordBank({
 
 export function Choices(props: Props & { right?: boolean }) {
   const { task, picks, gone, onPicks, disabled, lang, play, showText, say, right, marked } = props;
-  const { words, bank } = props;
-  const low = useRoom() !== 'full';
+  const { words, bank, dense } = props;
+  const low = useRoom() !== 'full' || dense;
   const options = 'options' in task ? task.options : [];
   const correct = 'options' in task ? task.correct : [];
   const multi = task.kind === 'multi';
@@ -638,7 +642,7 @@ export function Choices(props: Props & { right?: boolean }) {
             tone={tone}
             selected={picks.includes(i)}
             faded={disabled && tone === 'plain'}
-            {...{ lang, play, showText }}
+            {...{ lang, play, showText, dense }}
             disabled={disabled || !!gone?.includes(i)}
             onSelect={() => choose(i)}
           />
@@ -714,7 +718,7 @@ const s = StyleSheet.create({
   },
   faded: { opacity: 0.6 },
   replay: { width: 48, minHeight: 48, alignItems: 'center', justifyContent: 'center' },
-  label: { fontSize: 18, lineHeight: 24, fontWeight: '600', flexShrink: 1 },
+  label: { fontSize: 18, lineHeight: 24, fontWeight: '500', flexShrink: 1 },
   pairLabel: { fontSize: 16, lineHeight: 21 },
   centered: { textAlign: 'center' },
   heard: { position: 'absolute', opacity: 0 },

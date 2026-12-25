@@ -7,7 +7,7 @@ import { friendsOf } from '../mascots/show';
 import { burst } from '../ui/burst';
 import { Pill, type Glyph } from '../ui/Key';
 import { after, motion } from '../ui/motion';
-import { c } from '../ui/paint';
+import { c, display } from '../ui/paint';
 import { Text } from '../ui/Text';
 import { useRoom, useWide } from '../ui/Theme';
 import { useGrowth } from '../ui/useGrowth';
@@ -27,6 +27,7 @@ export function Foot({
   mood,
   opened,
   low,
+  slim,
   dense,
   inline,
   above,
@@ -37,6 +38,8 @@ export function Foot({
   mood?: Mood;
   /** Only as high as its button. */
   low?: boolean;
+  /** Only a hint, in one line. */
+  slim?: boolean;
   /** The answers above need the room. */
   dense?: boolean;
   /** Help is a few signs beside the button. */
@@ -55,13 +58,20 @@ export function Foot({
   return (
     <View
       ref={box}
-      style={[ui.band, !full && ui.denseBand, wide && ui.wideBand, low && ui.lowBand]}
+      style={[
+        ui.band,
+        !full && ui.denseBand,
+        wide && ui.wideBand,
+        low && ui.lowBand,
+        slim && ui.slimBand,
+      ]}
     >
       <View
         key={mood ?? 'open'}
         style={[
           ui.inner,
           wide && ui.wideInner,
+          slim && ui.slimInner,
           mood && [ui.verdict, motion.rise, { backgroundColor: moods[mood].ground }],
           mood && !full && ui.denseVerdict,
         ]}
@@ -121,12 +131,16 @@ export function Outcome({
   );
 }
 
-/** A quiet action under the answers: a hint, "I can't listen now". `bare`: only its sign. */
+/**
+ * A quiet action under the answers: a hint, "I can't listen now". `bare`: only its sign, `flat`:
+ * the sign and the word in one line.
+ */
 export function Tool({
   bare,
+  flat,
   ...props
-}: Omit<React.ComponentProps<typeof Pill>, 'stacked'> & { bare?: boolean }) {
-  return <Pill {...props} stacked={!useWide()} bare={bare} />;
+}: Omit<React.ComponentProps<typeof Pill>, 'stacked'> & { bare?: boolean; flat?: boolean }) {
+  return <Pill {...props} stacked={!useWide() && !flat} bare={bare} />;
 }
 
 /** Opens the explanation of a right answer. */
@@ -156,7 +170,9 @@ const ui = StyleSheet.create({
   denseBand: { minHeight: 82 },
   wideBand: { minHeight: 98, marginTop: 'auto', borderTopWidth: 2, borderColor: c.outline },
   lowBand: { minHeight: 84 },
+  slimBand: { minHeight: 56 },
   inner: { flexGrow: 1, paddingTop: 10, paddingHorizontal: 16, paddingBottom: 14 },
+  slimInner: { paddingTop: 2, paddingBottom: 8 },
   wideInner: { justifyContent: 'center', paddingHorizontal: 24 },
   // It slides up too far and comes back, so it goes on below the edge of the screen.
   verdict: { paddingTop: 16, paddingBottom: 38, marginBottom: -24 },
@@ -183,7 +199,7 @@ const ui = StyleSheet.create({
   },
   words: { flex: 1, gap: 4 },
   line: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 42 },
-  title: { flex: 1, fontSize: 23, lineHeight: 28, fontWeight: '800' },
+  title: { flex: 1, fontSize: 23, lineHeight: 28, ...display },
   why: { minHeight: 36, borderRadius: 18, borderWidth: 2, borderColor: c.rightLine },
   friends: {
     position: 'absolute',

@@ -23,6 +23,8 @@ export function Spoken({
   fresh = false,
   whole = false,
   small = false,
+  under,
+  beside,
   onPlay,
   children,
 }: {
@@ -37,6 +39,10 @@ export function Spoken({
   whole?: boolean;
   /** Many lines have to share a phone with the answers. */
   small?: boolean;
+  /** Who says it stands on this side of the picture, below the words. */
+  under?: 'left' | 'middle' | 'right';
+  /** They stand on both sides of the words, and not below them. */
+  beside?: boolean;
   onPlay: () => void;
   /** The text, with the part that has been read already. */
   children: (upTo?: number) => ReactNode;
@@ -56,12 +62,19 @@ export function Spoken({
   );
   return (
     <Pressable
-      style={[ui.row, fresh && motion.appear]}
+      style={[ui.row, under && places[under], fresh && motion.appear]}
       accessibilityRole="button"
       accessibilityLabel={nameOf(who) + ' · ' + text}
       onPress={onPlay}
     >
-      {id ? (
+      {under ? (
+        <Bubble
+          tail={beside && under !== 'middle' ? under : `over-${under}`}
+          style={[ui.bubble, small && ui.smallBubble]}
+        >
+          {words}
+        </Bubble>
+      ) : id ? (
         <>
           <View style={[ui.face, small && ui.smallFace, { backgroundColor: cast[id].color }]}>
             {talking ? (
@@ -73,7 +86,7 @@ export function Spoken({
           <Bubble style={[ui.bubble, small && ui.smallBubble]}>{words}</Bubble>
         </>
       ) : (
-        <View style={ui.told}>{words}</View>
+        <View style={[ui.told, beside && ui.broad]}>{words}</View>
       )}
     </Pressable>
   );
@@ -86,5 +99,18 @@ const ui = StyleSheet.create({
   smallFace: { width: 42, height: 42 },
   bubble: { flexShrink: 1, paddingVertical: 10 },
   smallBubble: { paddingVertical: 6 },
-  told: { flexShrink: 1, paddingHorizontal: 4 },
+  // A caption, for the picture behind it is colourful.
+  told: {
+    flexShrink: 1,
+    paddingVertical: 5,
+    paddingHorizontal: 12,
+    borderRadius: 12,
+    backgroundColor: c.goldSoft,
+  },
+  // It hangs above everybody, so it may be broader than the talk between them.
+  broad: { marginHorizontal: -70 },
+  left: { justifyContent: 'flex-start', paddingRight: 28 },
+  middle: { justifyContent: 'center' },
+  right: { justifyContent: 'flex-end', paddingLeft: 28 },
 });
+const places = { left: ui.left, middle: ui.middle, right: ui.right };

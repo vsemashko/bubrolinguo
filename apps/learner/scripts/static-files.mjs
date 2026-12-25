@@ -26,8 +26,11 @@ function part(range, size) {
   return { first, last: from && to ? Math.min(Number(to), size - 1) : size - 1 };
 }
 
-/** Gives away the files of the exported app. The code is large, so it travels packed. */
-export function createFiles(root) {
+/**
+ * Gives away the files of the exported app. The code is large, so it travels packed. `live`: folders
+ * that grow between two exports, by the beginning of their address.
+ */
+export function createFiles(root, live = {}) {
   const packed = new Map();
   async function smaller(file, { mtimeMs, size }) {
     const known = packed.get(file);
@@ -39,8 +42,10 @@ export function createFiles(root) {
   return async (req, res) => {
     try {
       const path = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
-      let file = resolve(root, '.' + path);
-      if (file !== root && !file.startsWith(root + '/')) {
+      const lead = Object.keys(live).find((x) => path.startsWith(x)) ?? '/';
+      const base = live[lead] ?? root;
+      let file = resolve(base, './' + path.slice(lead.length));
+      if (file !== base && !file.startsWith(base + '/')) {
         res.writeHead(403);
         res.end();
         return;

@@ -8,7 +8,7 @@ import {
 } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { motion } from './motion';
-import { c } from './paint';
+import { c, display } from './paint';
 import { Text } from './Text';
 
 export type Glyph = React.ComponentProps<typeof Ionicons>['name'];
@@ -151,7 +151,7 @@ const ui = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  label: { fontSize: 18, lineHeight: 24, fontWeight: '800', textAlign: 'center' },
+  label: { fontSize: 18, lineHeight: 24, ...display, textAlign: 'center' },
   pill: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -164,5 +164,5 @@ const ui = StyleSheet.create({
   stacked: { flexDirection: 'column', gap: 2, minHeight: 52, paddingHorizontal: 8 },
   bare: { minWidth: 46, paddingHorizontal: 0 },
   quiet: { fontSize: 15, lineHeight: 20, fontWeight: '700', flexShrink: 1 },
-  caption: { fontSize: 13, lineHeight: 17, textAlign: 'center' },
+  caption: { fontSize: 14, lineHeight: 17, textAlign: 'center' },
 });

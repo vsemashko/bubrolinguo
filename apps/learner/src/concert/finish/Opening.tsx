@@ -4,7 +4,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { Performer } from '../../mascots/Mascot';
 import { Key } from '../../ui/Key';
 import { after, motion, theatre, web } from '../../ui/motion';
-import { c } from '../../ui/paint';
+import { c, display } from '../../ui/paint';
 import { Text } from '../../ui/Text';
 import { useWide } from '../../ui/Theme';
 import { Art } from './Art';
@@ -234,7 +234,7 @@ const ui = StyleSheet.create({
   title: {
     fontSize: 34,
     lineHeight: 40,
-    fontWeight: '800',
+    ...display,
     color: 'white',
     textAlign: 'center',
     ...web({ textWrap: 'balance' }),
@@ -249,7 +249,7 @@ const ui = StyleSheet.create({
     ...web({ textWrap: 'balance' }),
   },
   facts: { flexDirection: 'row', alignItems: 'center', gap: 7, marginTop: 4 },
-  fact: { fontSize: 15, lineHeight: 21, fontWeight: '700', color: 'rgba(255,255,255,0.78)' },
+  fact: { fontSize: 15, lineHeight: 21, fontWeight: '600', color: 'rgba(255,255,255,0.78)' },
   // The brightest thing in the dark, in both themes.
   key: {
     alignSelf: 'center',
@@ -263,6 +263,6 @@ const ui = StyleSheet.create({
     borderColor: c.live,
   },
   wideKey: { maxWidth: 300 },
-  start: { fontSize: 18, lineHeight: 24, fontWeight: '800', color: c.liveInk },
+  start: { fontSize: 18, lineHeight: 24, ...display, color: c.liveInk },
   close: { position: 'absolute', top: 10, left: 10 },
 });

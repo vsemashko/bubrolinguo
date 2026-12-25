@@ -9,6 +9,8 @@ export type Listening = {
   complete?: (text: string) => boolean;
   /** The microphone stays open after a pause, and the learner can go on. */
   stays?: boolean;
+  /** What the browser has heard, and what the second listener has. */
+  compare?: (browser: string, own: string) => void;
 };
 
 /** No voice, no microphone, or a microphone that has heard nothing. */
@@ -103,6 +105,7 @@ export function useVoice(
     listening: false,
     hearing: '',
     enough: stop,
+    prepare: () => undefined,
     canListen: false,
     canSpeak: Object.keys(clips).length > 0,
     error,

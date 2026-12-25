@@ -6,7 +6,7 @@ import { cast } from '../../mascots/cast';
 import { Performer } from '../../mascots/Mascot';
 import { Place } from '../../mascots/Place';
 import { motion, web } from '../../ui/motion';
-import { c } from '../../ui/paint';
+import { c, display } from '../../ui/paint';
 import { Text } from '../../ui/Text';
 import { Rings, Round } from './call-parts';
 import { s } from '../design';
@@ -153,7 +153,7 @@ const ui = StyleSheet.create({
   who: { alignItems: 'center', gap: 8 },
   kind: { flexDirection: 'row', alignItems: 'center', gap: 7 },
   tag: { ...StyleSheet.flatten(s.tag), color: c.bright },
-  name: { fontSize: 36, lineHeight: 43, fontWeight: '800', color: c.bright, textAlign: 'center' },
+  name: { fontSize: 36, lineHeight: 43, ...display, color: c.bright, textAlign: 'center' },
   goal: {
     fontSize: 18,
     lineHeight: 25,

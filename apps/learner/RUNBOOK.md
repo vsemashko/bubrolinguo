@@ -14,11 +14,16 @@ explains the levels and lesson types.
 - Lessons are data in [topic-01](src/course/topic-01/) and [topic-02](src/course/topic-02/). A unit has six short ones, ten
   exercises in each apart from the story and radio. `npm test` checks every unit:
   counts, the mix of exercises, buildable tiles, both languages and both genders.
-- An ordinary lesson, the 1st, 3rd and 6th of a unit, is never the same twice.
-  Each of its ten places has four exercises: the one in `unit-N.ts`, and an easier,
-  a similar and a harder one in `variants/`. When the lesson opens,
-  [variety.ts](src/course/variety.ts) takes one the learner has not met yet. How
-  hard it is follows the last answers: a mistake counts as much as four right ones.
+- An ordinary lesson, the 1st, 3rd and 6th of a unit, begins with its **debut**: ten
+  exercises in `debut/uNlM.ts` that tell one small comic story, from understanding to
+  a free answer. [What makes a lesson good](../../content/course/lessons.md) has the
+  rules and says where they come from, and `npm test` applies those in
+  [debut-check.ts](src/course/debut-check.ts).
+- After its debut a lesson is never the same twice. Each of its ten places has four
+  exercises: the one in `unit-N.ts`, and an easier, a similar and a harder one in
+  `variants/`. When the lesson opens, [variety.ts](src/course/variety.ts) takes one the
+  learner has not met yet. How hard it is follows the last answers: a mistake counts as
+  much as four right ones. Reviews take from the same stock.
 - The review in a unit is put together when it opens: mistakes first, then the
   expressions that are due, then new sentences and whatever was met longest ago.
   An expression comes back after 1, 3, 7, 16 and 35 days, and the day after a mistake.
@@ -74,7 +79,9 @@ explains the levels and lesson types.
 - Colours are pairs, light and dark, in [palette.ts](src/ui/palette.ts), and `npm test`
   checks their contrast. The browser gets them as CSS variables, and phones stay light.
   The switch is in the settings; without a choice the device decides.
-- The font is Nunito, under the Open Font License, in `public/fonts`.
+- Sentences are set in Nunito, titles, verdicts and the main keys in Geologica (`display`
+  in [paint.web.ts](src/ui/paint.web.ts)). Both are under the Open Font License, in
+  `public/fonts`, and have Polish and Russian letters. No label is smaller than 14 px.
 - Characters, their homes, the road and the word pictures are SVG drawn by code:
   `assets/mascots/`, `assets/scenery/`, `assets/words/`. The native app has fewer of
   them, because it has no SVG.
@@ -89,8 +96,37 @@ explains the levels and lesson types.
 - The local server writes lesson times and reported exercises to
   `apps/learner/course-log.jsonl`, which git ignores. Print a summary with
   `node apps/learner/scripts/course-log.mjs`.
-- New lines have no recordings yet. The browser reads them in its own Polish
-  voice, and native devices show the text.
+
+### Speech
+
+- What the learner says is taken down by Whisper on this Mac. Install it once with
+  `npm run speech:install --workspace @bubrolinguo/learner`: it needs Apple silicon,
+  Python 3.10 to 3.13, ffmpeg and 4 GB, and keeps everything in `.speech`, which git
+  ignores. The local server finds it by itself. A sentence takes about 1.5 seconds. The
+  model loads when an exercise that can be spoken opens, and leaves the memory after
+  fifteen idle minutes.
+- The browser's own recognition runs beside it, where there is one. It shows the words
+  while they are said, and a right answer is accepted at once. Otherwise Whisper has the
+  last word. Without it the browser decides alone, as before.
+- The recording goes to the local server only and is not kept. What both listeners have
+  understood is written to `course-log.jsonl` as text, and the summary counts who was
+  right. The recognition of Chrome sends the sound to Google.
+- Chrome's recognition ignores a fake microphone and takes the real one. Automated tests
+  have to replace `webkitSpeechRecognition` before the page loads.
+
+### Voices
+
+- Every character has a voice of its own: a sample and its text in `scripts/voices/`.
+  [course-voices.py](scripts/course-voices.py) reads a line after the sample with
+  VoxCPM2, an open model (Apache 2.0) that runs on this Mac, lets Whisper write it down
+  again and repeats what has come out wrong. The files go to `public/course-audio/`,
+  which git ignores.
+- `node --experimental-strip-types scripts/course-voices.mjs` counts what is ready,
+  `--missing t01u1` lists the lines of a unit for the generator, and `--prune` forgets
+  the recordings of lines that nobody says any more. A second of speech takes about a
+  second and a half. The local server gives away new recordings at once, without an
+  export: reload the page.
+- What has no recording is read by the browser in its own Polish voice.
 
 ## Cichy koncert
 
@@ -192,6 +228,7 @@ as separate cues in one Sound take, trimmed and leveled as mono WAVs.
 
 ### Dictation and writing
 
+With Whisper installed, see [Speech](#speech), it takes the dictation.
 Browser dictation is started only on request, may depend on the browser vendor's speech service
 and fills an editable text field. Keyboard input is always available. On
 native devices, use keyboard dictation. Native clips use the configured

@@ -127,6 +127,40 @@ export function Between({ sides, children }: { sides: ReactNode; children: React
   );
 }
 
+/** A picture of a comic: the words hang over those who say them. */
+export function Frame({
+  people,
+  crowd,
+  beside,
+  children,
+}: {
+  people: ReactNode;
+  /** Three of them take the whole width. */
+  crowd: boolean;
+  /** Two of them stand at the edges, for their words need the middle down to the floor. */
+  beside?: boolean;
+  children: ReactNode;
+}) {
+  const wide = useWide();
+  if (beside)
+    return (
+      <View style={ui.between}>
+        <View style={[ui.sides, ui.wideSides]}>{people}</View>
+        <View style={[ui.words, ui.wideWords, ui.middleWords]}>{children}</View>
+      </View>
+    );
+  return (
+    <View style={ui.frame}>
+      <View style={[ui.words, wide && ui.wideWords, wide && !crowd && ui.closeWords]}>
+        {children}
+      </View>
+      <View style={ui.ground}>
+        <View style={ui.people}>{people}</View>
+      </View>
+    </View>
+  );
+}
+
 /**
  * Under the stage: the question and the answers, near the thumb. When the content changes, the
  * sheet grows to its new height, and the stage above it gives way.
@@ -153,7 +187,7 @@ export function Sheet({
         ui.sheet,
         dense && ui.denseSheet,
         wide && ui.wideSheet,
-        wide && tight && ui.tightSheet,
+        wide && (tight || dense) && ui.tightSheet,
         flat && ui.flatSheet,
       ]}
     >
@@ -229,6 +263,15 @@ const ui = StyleSheet.create({
   // Below the faces.
   center: { zIndex: 1, paddingTop: 48 },
   wideCenter: { paddingTop: 12 },
+  frame: { flex: 1 },
+  words: { gap: 11, paddingHorizontal: 16, paddingTop: 8, zIndex: 1 },
+  wideWords: { gap: 10, paddingHorizontal: 0, paddingTop: 12 },
+  // Two stand near the middle of a wide stage, and their words stay over them.
+  closeWords: { width: '100%', maxWidth: 580, alignSelf: 'center' },
+  middleWords: { width: '100%', maxWidth: 420, paddingBottom: 12 },
+  // At least the heads and the shoulders. With more room they are seen whole.
+  ground: { flexGrow: 1, minHeight: 100 },
+  people: { position: 'absolute', top: 2, left: 0, right: 0, height: '100%', minHeight: 176 },
   // A little lower than the middle, so that the sentence is near the answers.
   side: { flex: 1, justifyContent: 'center', paddingRight: 16, paddingTop: 12, zIndex: 1 },
   sheet: {

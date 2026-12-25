@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'rea
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Pill, type Glyph } from '../ui/Key';
 import { motion } from '../ui/motion';
-import { c, face } from '../ui/paint';
+import { c, display, face } from '../ui/paint';
 import { Text } from '../ui/Text';
 import { release } from './keys';
 import type { Lang, LessonKind } from './schema';
@@ -202,14 +202,14 @@ export const s = StyleSheet.create({
     borderColor: c.outline,
     backgroundColor: c.page,
   },
-  title: { ...face, fontSize: 25, lineHeight: 31, fontWeight: '800', color: c.ink },
+  title: { fontSize: 27, lineHeight: 33, ...display, color: c.ink },
   name: { ...face, fontSize: 18, lineHeight: 24, fontWeight: '700', color: c.ink },
   text: { ...face, fontSize: 17, lineHeight: 24, fontWeight: '500', color: c.ink },
   small: { ...face, fontSize: 15, lineHeight: 21, fontWeight: '600', color: c.muted },
   tag: {
     ...face,
-    fontWeight: '800',
-    fontSize: 13,
+    fontWeight: '700',
+    fontSize: 14,
     lineHeight: 18,
     color: c.muted,
     letterSpacing: 0.8,
@@ -227,7 +227,7 @@ export const s = StyleSheet.create({
     color: c.goldText,
     fontSize: 15,
     lineHeight: 20,
-    fontWeight: '700',
+    fontWeight: '600',
   },
   link: { ...face, fontSize: 15, lineHeight: 21, fontWeight: '700', color: c.main, flexShrink: 1 },
   tap: { paddingHorizontal: 10 },

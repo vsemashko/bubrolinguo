@@ -6,10 +6,10 @@ import { Performer } from '../mascots/Mascot';
 import type { Cue } from '../mascots/show';
 import { MainKey, Pill } from '../ui/Key';
 import { motion } from '../ui/motion';
-import { c } from '../ui/paint';
+import { c, face } from '../ui/paint';
 import { Span, Text } from '../ui/Text';
 import { useRoom, useWide } from '../ui/Theme';
-import { arriving, solved } from './aloud';
+import { arriving, echoOf, isLetter } from './aloud';
 import { keyText } from './answer-text';
 import { Choices } from './Choices';
 import { LessonHead, s } from './design';
@@ -32,17 +32,17 @@ import { Foot, Friends, Tool, type Mood } from './Foot';
 import { hostOf } from './finish/opening-facts';
 import { useGloss } from './Gloss';
 import { focus, release, useKeys } from './keys';
-import { localServer } from './log';
+import { localServer, log as note } from './log';
 import { marks } from './marks';
 import { hasClips, isHeard, needs, type Skill } from './pause';
 import { pictures } from './pictures';
 import { Recording } from './Recording';
-import { Alone, Between, Scene, Sheet, useBody } from './Scene';
+import { Alone, Between, Frame, Scene, Sheet, useBody } from './Scene';
 import { Scroller } from './Scroller';
 import { actors, local, type Lang, type Line } from './schema';
-import { Sentence, SpokenLine } from './Speech';
+import { Letter, Sentence, SpokenLine } from './Speech';
 import { Spoken } from './Spoken';
-import { completed, isActor, onAir } from './tale';
+import { completed, framed, isActor, onAir } from './tale';
 import { Troupe } from './Troupe';
 import { withBlanks } from './Blank';
 import { tileRows } from './tile-rows';
@@ -50,13 +50,13 @@ import type { useSounds } from './useSounds';
 import { useTutor } from './useTutor';
 import { Verdict } from './Verdict';
 import { useVoice } from './voice';
-import { companion, taskActor } from './voice-profiles';
+import { clipKey, companion, taskActor } from './voice-profiles';
 import { tileWord } from './words';
 
 /** An exercise has slid in, and then there is a breath. */
 const ARRIVAL = 480;
 /** From here on nothing has to share its line. */
-const AIRY = 760;
+const AIRY = 810;
 /** The verdict has been heard. */
 const ECHO = 480;
 /** While a new exercise slides in, a tap decides nothing. */
@@ -142,6 +142,10 @@ export function Player({
         // The browser often finds the right ending of the last word a moment later.
         return verdict === 'correct' && !note;
       },
+      compare(browser, own) {
+        const expected = t.kind === 'speak' ? t.answers[0] : '';
+        void note({ kind: 'speech', task: t.id, expected, browser, own });
+      },
     }
   );
   const { setBusy } = sounds;
@@ -149,6 +153,11 @@ export function Player({
     setBusy(voice.speaking || voice.listening);
   }, [setBusy, voice.speaking, voice.listening, voice.error]);
   useEffect(() => () => setBusy(false), [setBusy]);
+  const { prepare } = voice;
+  const speaks = !('options' in t) && !['pairs', 'order'].includes(t.kind);
+  useEffect(() => {
+    if (speaks) prepare();
+  }, [speaks, prepare]);
   function speak(lines: Line[], slow = false) {
     sounds.setBusy(true);
     voice.speak(lines, slow);
@@ -240,7 +249,8 @@ export function Player({
     if (check || timed) return advance(r, next);
     update({ ...session, input: next, result: r });
     // The whole sentence is worth hearing, with the right word in it.
-    const whole = r.verdict === 'correct' && solved(t, r.answer ?? said(t, next));
+    const recorded = (text: string) => !!clips[clipKey(actor, text)];
+    const whole = r.verdict === 'correct' && echoOf(t, r.answer ?? said(t, next), recorded);
     if (whole && sounds.enabled && !quiet)
       echo.current = setTimeout(() => speak([[actor, whole]]), ECHO);
     // Otherwise the chosen word is heard, after the verdict.
@@ -328,9 +338,23 @@ export function Player({
   const told = [...(t.lines ?? []), ...(t.fill ? [(result && completed(t)) || t.fill] : [])];
   const talk = !isAudio && told.length > 1 ? told : undefined;
   const spoken = t.lines && !talk && !isAudio ? t.lines[0] : undefined;
+  const letter = isLetter(t);
+  /** Two lines of a headline would push the answers off a phone. */
+  const headline = local(t.prompt, lang).length;
   /** So many lines that a phone needs all its room. */
   const crowd = !wide && !!talk && talk.length > 2;
-  const list = (lines: Line[]) =>
+  /** A story above three answers: on a phone all of them have to be in sight. */
+  const story = !wide && oneTap && !paired && (!!talk || letter);
+  /** With enough room a short talk is a picture of a comic. */
+  const picture = talk && room === 'full' ? framed(talk) : undefined;
+  /** On a laptop two people make room for a longer talk between them. */
+  const beside = wide && picture?.on.length === 2 && talk!.length > 2;
+  const tallest = !!picture && (picture.on.length > 2 || (beside && talk!.length > 3));
+  /** The window of a laptop is not high enough for the talk and for three big options. */
+  const snug = wide && (!!talk || letter) && height < 860;
+  const lowWindow = wide && height < 780;
+  const low = crowd || room !== 'full' || ((!!picture || letter) && headline > 26);
+  const list = (lines: Line[], sides?: NonNullable<typeof picture>['sides']) =>
     lines.map((line, i) => (
       <Spoken
         key={i}
@@ -339,6 +363,8 @@ export function Player({
         talking={voice.speaking && voice.activeLine === line}
         reached={voice.reached}
         small={crowd}
+        under={sides?.[i]}
+        beside={beside}
         onPlay={() => speak([line])}
       >
         {(upTo) => withBlanks(line[1], (part) => gloss(part, upTo))}
@@ -466,7 +492,7 @@ export function Player({
   const help = (bare: boolean) => (
     <View style={[ui.pills, wide && ui.widePills]}>
       {tools().map(({ spare: _, ...tool }) => (
-        <Tool key={tool.icon} {...tool} bare={bare} />
+        <Tool key={tool.icon} {...tool} bare={bare} flat={story} />
       ))}
     </View>
   );
@@ -493,7 +519,12 @@ export function Player({
     );
   /** Most phones have room for three rows of an answer and for the big key too. */
   const airy = height >= AIRY && (bank?.rows ?? 0) < 4;
-  const tall = room !== 'full' || crowd || (!!bank && (bank.small || bank.rows > 2) && !airy);
+  const tall =
+    room !== 'full' ||
+    crowd ||
+    story ||
+    (paired && !wide) ||
+    (!!bank && (bank.small || bank.rows > 2) && !airy);
   const inline = tall && !wide && !!action && !result && !tutor.slow;
   /** While the learner is typing on a phone, there is no room for anything but the button. */
   const typed = room === 'tight' && !wide && !!action;
@@ -512,9 +543,9 @@ export function Player({
         reduced={reduced}
         lit={!!mood && mood !== 'wrong'}
         held={!!result}
-        size={paired || gallery ? 'low' : 'usual'}
+        size={paired || gallery ? 'low' : tallest ? 'high' : 'usual'}
         narrow={narrow}
-        figure={talk || paired || pair ? undefined : figure}
+        figure={talk || paired || pair || letter ? undefined : figure}
         head={
           <LessonHead
             {...{ lang, onExit, sounds, run }}
@@ -525,8 +556,29 @@ export function Player({
           />
         }
       >
-        {talk ? (
+        {talk && picture ? (
+          <Frame
+            crowd={picture.on.length > 2}
+            beside={beside}
+            people={
+              <Troupe
+                stage={{ at: picture.on[0], on: picture.on }}
+                apart={beside}
+                speaker={voice.activeActor ?? picture.on[0]}
+                talking={voice.speaking}
+                {...{ reduced, cue }}
+                busy={feels || undefined}
+              />
+            }
+          >
+            {list(talk, picture.sides)}
+          </Frame>
+        ) : talk ? (
           <View style={[ui.talk, crowd && ui.crowd]}>{list(talk)}</View>
+        ) : letter ? (
+          <View style={ui.talk}>
+            <Letter task={t} {...{ actor, lang, voice, speak, gloss }} />
+          </View>
         ) : paired ? (
           <Alone>{figure}</Alone>
         ) : pair ? (
@@ -547,7 +599,7 @@ export function Player({
           speech()
         )}
       </Scene>
-      <Sheet content={transcript} dense={bank?.small || room === 'tight'}>
+      <Sheet content={transcript} dense={bank?.small || room === 'tight' || snug}>
         <Scroller
           testID="answers"
           style={wide && ui.wideScroll}
@@ -574,8 +626,8 @@ export function Player({
             <Text
               style={[
                 s.title,
-                wide && room !== 'tight' ? ui.wideTitle : (crowd || room !== 'full') && ui.lowTitle,
-                local(t.prompt, lang).length > 60 && ui.longTitle,
+                wide && room !== 'tight' ? ui.wideTitle : low && ui.lowTitle,
+                headline > 60 && ui.longTitle,
               ]}
             >
               {title}
@@ -614,6 +666,7 @@ export function Player({
               task={t}
               picks={input.picks}
               onPicks={pick}
+              dense={story || snug || lowWindow}
               words={isText ? words : undefined}
               bank={bank}
               right={result ? right : undefined}
@@ -651,6 +704,7 @@ export function Player({
       <Foot
         mood={mood}
         low={room === 'tight'}
+        slim={(story || lowWindow) && oneTap && !result}
         dense={tall}
         opened={why}
         action={action}
@@ -697,10 +751,10 @@ const ui = StyleSheet.create({
   wideAnswers: { gap: 16, paddingHorizontal: 8 },
   // Air between the last answer and the verdict.
   done: { paddingBottom: 16 },
-  wideTitle: { fontSize: 29, lineHeight: 36 },
+  wideTitle: { fontSize: 32, lineHeight: 39 },
   lowTitle: { fontSize: 22, lineHeight: 28 },
-  // A whole instruction, and not a headline.
-  longTitle: { fontSize: 20, lineHeight: 27, fontWeight: '700' },
+  // A whole instruction, and not a headline: it is read like a sentence.
+  longTitle: { ...face, fontSize: 20, lineHeight: 27, fontWeight: '700' },
   talk: { flex: 1, gap: 10, paddingHorizontal: 16, paddingTop: 8 },
   crowd: { gap: 6, paddingTop: 4 },
   image: { width: '100%', height: 150, borderRadius: 20 },

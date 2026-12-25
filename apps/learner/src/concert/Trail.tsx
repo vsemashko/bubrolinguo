@@ -8,7 +8,7 @@ import { VoicePreview } from './VoicePreview';
 import { actors, local, type Lesson } from './schema';
 import { lessons, nextIndex, placement, practice, timers, type Profile } from './engine';
 import { green, muted, gold, pale, line, s, icons, Tap, Close, Meter } from './design';
-import { c } from '../ui/paint';
+import { c, display } from '../ui/paint';
 
 export type Tab = 'trail' | 'practice' | 'all';
 export function Trail({
@@ -317,7 +317,7 @@ const ui = StyleSheet.create({
     paddingHorizontal: 15,
     backgroundColor: gold,
     color: c.goldInk,
-    fontWeight: '800',
+    ...display,
     borderRadius: 11,
     overflow: 'hidden',
   },

@@ -76,6 +76,7 @@ export function Troupe({
   reduced,
   cue,
   busy,
+  apart,
 }: {
   stage: Stage;
   speaker: Speaker;
@@ -83,6 +84,8 @@ export function Troupe({
   reduced?: boolean;
   cue?: Cue;
   busy?: Mood;
+  /** At the edges of the stage. */
+  apart?: boolean;
 }) {
   const everybody = everybodyOn(stage);
   const many = everybody.length > 2;
@@ -91,7 +94,7 @@ export function Troupe({
     return on.map((actor, i) => {
       const speaks = actor === speaker;
       return (
-        <View key={actor} style={[ui.cell, motion.enter, speaks && ui.first]}>
+        <View key={actor} style={[ui.cell, apart && ui.edgeCell, motion.enter, speaks && ui.first]}>
           <View style={[ui.light, motion.dim, speaks && ui.lit]} />
           <View
             style={[
@@ -121,7 +124,9 @@ export function Troupe({
   const { on, far } = stage;
   return (
     <View style={ui.halves}>
-      <View style={[ui.row, part(on)]}>{row(on, faces(on, speaker, far && 'right'))}</View>
+      <View style={[ui.row, apart && ui.apart, part(on)]}>
+        {row(on, faces(on, speaker, far && 'right'))}
+      </View>
       {far ? (
         <View style={[ui.row, ui.other, part(far.on), motion.enter]}>
           {row(far.on, faces(far.on, speaker, 'left'))}
@@ -149,8 +154,10 @@ const ui = StyleSheet.create({
     ...web({ clipPath: `polygon(${SLANT}px 0, 100% 0, 100% 100%, 0 100%)` }),
   },
   row: { flex: 1, flexDirection: 'row', justifyContent: 'center', paddingHorizontal: 6 },
+  apart: { justifyContent: 'space-between', paddingHorizontal: 0 },
   other: { paddingLeft: SLANT },
   cell: { flex: 1, maxWidth: 230 },
+  edgeCell: { maxWidth: 178 },
   first: { zIndex: 1 },
   figure: { ...StyleSheet.absoluteFillObject, transformOrigin: 'bottom' },
   // Many stand close together.

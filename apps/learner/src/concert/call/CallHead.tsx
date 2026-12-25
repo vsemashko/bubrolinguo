@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { c } from '../../ui/paint';
+import { c, display } from '../../ui/paint';
 import { Text } from '../../ui/Text';
 import { night, Round, Waves } from './call-parts';
 import { clock } from './call-steps';
@@ -92,7 +92,7 @@ const ui = StyleSheet.create({
     // The way out stays free, however long the subtitles are.
     zIndex: 1,
   },
-  name: { fontSize: 22, lineHeight: 27, fontWeight: '800', color: c.bright },
+  name: { fontSize: 22, lineHeight: 27, ...display, color: c.bright },
   time: {
     flexDirection: 'row',
     alignItems: 'center',

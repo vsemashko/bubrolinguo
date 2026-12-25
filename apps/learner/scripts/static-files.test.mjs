@@ -16,9 +16,9 @@ writeFileSync(join(root, '_expo/static/index-61cdd6.js'), script);
 writeFileSync(join(root, 'line.m4a'), Buffer.from(Array.from({ length: 5000 }, (_, i) => i % 256)));
 
 const files = createFiles(root);
-async function get(url, headers = {}) {
+async function get(url, headers = {}, from = files) {
   const out = {};
-  await files(
+  await from(
     { url, headers },
     {
       writeHead: (status, head) => Object.assign(out, { status, head }),
@@ -87,4 +87,18 @@ test('a new export is seen at once, and a name with a hash is loaded once', asyn
   assert.match((await get('/_expo/static/index-61cdd6.js')).head['Cache-Control'], /immutable/);
   writeFileSync(join(root, 'index.html'), '<title>Bubrolinguo 2</title>');
   assert.match(String(gunzipSync((await get('/', all)).body)), /Bubrolinguo 2/);
+});
+
+test('recordings are heard as soon as they are made, without a new export', async () => {
+  const made = join(folder, 'public/course-audio');
+  mkdirSync(made, { recursive: true });
+  mkdirSync(join(root, 'course-audio'));
+  writeFileSync(join(root, 'course-audio/index.json'), '{"old":1}');
+  const live = createFiles(root, { '/course-audio/': made });
+  assert.equal((await get('/course-audio/index.json', {}, live)).status, 404);
+  writeFileSync(join(made, 'index.json'), '{"new":1}');
+  const { status, head, body } = await get('/course-audio/index.json', {}, live);
+  assert.deepEqual([status, head['Cache-Control'], String(body)], [200, 'no-cache', '{"new":1}']);
+  assert.match(String((await get('/', {}, live)).body), /Bubrolinguo/);
+  assert.equal((await get('/course-audio/..%2f..%2fsecret.json', {}, live)).status, 403);
 });

@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { PAUSE, THINKING, type Ear } from './ear.ts';
+import { findEar, localEar, wakeEar } from './ear.web.ts';
 import { sameWords } from './grade.ts';
 import { hush, read } from './reader.ts';
 import type { Failure, Listening } from './voice.ts';
@@ -23,8 +25,8 @@ type Browser = Partial<
   webkitSpeechRecognition?: new () => Recognition;
   navigator?: { userAgent: string };
 };
-/** Whoever looks for a word in a foreign language is silent for longer than a browser waits. */
-const PAUSE = 1400;
+/** So long the second listener may think. */
+const SECOND = 12000;
 /** Nobody has to wait for an operation that never ends. */
 const LIMIT = 60000;
 /** So long the slowest voice may take for a line. */
@@ -35,7 +37,9 @@ export function browserVoice(
   browser: Browser,
   update: (mode: Mode, actor?: Speaker, line?: Line) => void,
   /** What has been understood while the learner is still speaking. */
-  hear: (text: string) => void = () => undefined
+  hear: (text: string) => void = () => undefined,
+  /** The second listener, where there is one. */
+  ear: () => Ear | undefined = () => undefined
 ) {
   const { Audio, speechSynthesis: synth, SpeechSynthesisUtterance: Utterance } = browser;
   const Recognizer = browser.SpeechRecognition ?? browser.webkitSpeechRecognition;
@@ -153,35 +157,93 @@ export function browserVoice(
   /**
    * Takes down what the learner says, and hands it over at a pause. Chrome on Android repeats the same
    * words again and again in a long recording, so there the browser itself stops at the first pause.
+   * With a second listener on this computer the browser only shows the words while they are said.
    */
-  function listen(onText: (text: string) => void, { complete, stays }: Listening = {}) {
-    if (!Recognizer) {
+  function listen(onText: (text: string) => void, { complete, stays, compare }: Listening = {}) {
+    const second = ear();
+    if (!Recognizer && !second) {
       cancel?.();
       update('mic');
       return;
     }
     const patient = !/Android/.test(browser.navigator?.userAgent ?? '');
     let recognition: Recognition | undefined;
+    let recording: ReturnType<Ear['open']> | undefined;
     let silence: ReturnType<typeof setTimeout> | undefined;
     let text = '';
     let told = '';
-    function tell() {
-      if (sameWords(text, told)) return;
-      told = text;
-      onText(text);
+    /** The second listener is at work on what has been said up to here. */
+    let working = false;
+    /** What it has made of the words of the browser. */
+    let better: { of: string; text: string } | undefined;
+    const shown = () => (better && sameWords(better.of, text) ? better.text : text);
+    function tell(words = text) {
+      if (sameWords(words, told)) return;
+      told = words;
+      onText(words);
+    }
+    function finish(words: string, refused = false) {
+      capture.finish(words ? null : refused ? 'mic' : 'silent');
+      if (words) tell(words);
+    }
+    /** The opinion of the second listener, or nothing when it takes too long. */
+    async function taken({ text: takeDown }: NonNullable<typeof recording>) {
+      let timer: ReturnType<typeof setTimeout> | undefined;
+      const late = new Promise<string>((done) => (timer = setTimeout(done, SECOND, '')));
+      const words = await Promise.race([takeDown().catch(() => ''), late]);
+      clearTimeout(timer);
+      return words;
+    }
+    /** Somebody has come to an end, or only takes a breath. */
+    async function settle(over: boolean) {
+      if (!capture.current() || working) return;
+      if (!recording) return over ? finish(text) : tell();
+      working = true;
+      clearTimeout(silence);
+      const of = text;
+      if (!of) hear(THINKING);
+      const own = await taken(recording);
+      if (!capture.current()) return;
+      working = false;
+      if (own) {
+        compare?.(of, own);
+        better = { of, text: own };
+      }
+      // Somebody has gone on speaking meanwhile, and the next pause brings all of it.
+      if (!over && !sameWords(of, text)) return wait();
+      if (over) return finish(own || of);
+      hear(own || of);
+      if (own || of) tell(own || of);
+    }
+    function wait() {
+      clearTimeout(silence);
+      silence = setTimeout(settle, PAUSE, !stays);
     }
     function close(event?: { error?: string }) {
       if (!capture.current()) return;
-      const refused = event?.error && event.error !== 'no-speech';
-      capture.finish(text ? null : refused ? 'mic' : 'silent');
-      tell();
+      const refused = !!event?.error && event.error !== 'no-speech';
+      if (recording && event?.error !== 'not-allowed') {
+        // The second listener goes on alone. It notices the end by itself.
+        recognition = undefined;
+        if (text) void settle(true);
+        return;
+      }
+      finish(text, refused);
     }
     const release = () => {
       clearTimeout(silence);
       recognition?.abort();
+      recording?.drop();
     };
-    const capture = start('listening', release, { late: close });
-    enough = () => (text ? close() : stop());
+    const capture = start('listening', release, { late: () => void settle(true) });
+    enough = () => (text || recording ? void settle(true) : stop());
+    recording = second?.open((notice) => {
+      if (!capture.current()) return;
+      if (notice === 'refused') return Recognizer ? (recording = undefined) : finish('', true);
+      // The browser has noticed the same pause, unless it has heard nothing.
+      if (!text) void settle(notice === 'silence' || !stays);
+    });
+    if (!Recognizer) return;
     try {
       recognition = new Recognizer();
       recognition.lang = 'pl-PL';
@@ -193,14 +255,21 @@ export function browserVoice(
           .join(' ')
           .replace(/\s+/g, ' ')
           .trim();
-        if (complete?.(text)) return close();
-        hear(text);
+        if (complete?.(text)) {
+          const done = recording;
+          recording = undefined;
+          const words = text;
+          finish(words);
+          if (done && compare) void taken(done).then((own) => own && compare(words, own));
+          done?.drop();
+          return;
+        }
+        hear(shown());
         // The browser goes over the last words once more. That is not speech.
         if (sameWords(text, before)) return;
         // Even words that were told already are new after a stray one that the browser took back.
         told = '';
-        clearTimeout(silence);
-        silence = setTimeout(stays ? tell : close, PAUSE);
+        wait();
       };
       recognition.onerror = close;
       recognition.onend = () => close();
@@ -218,7 +287,9 @@ export function browserVoice(
     enough: () => enough?.(),
     reached: () => said(),
     dispose: () => cancel?.(),
-    canListen: !!Recognizer,
+    get canListen() {
+      return !!Recognizer || !!ear();
+    },
     canSynthesize: !!(synth && Utterance),
   };
 }
@@ -245,10 +316,13 @@ export function useVoice(
           setActiveLine(line);
           setHearing('');
         },
-        setHearing
+        setHearing,
+        localEar
       ),
     []
   );
+  const [, setFound] = useState(false);
+  useEffect(() => void findEar().then(setFound), []);
   useEffect(() => {
     const pause = () => {
       if (document.hidden) voice.stop();
@@ -270,8 +344,11 @@ export function useVoice(
       voice.listen((text) => latest.current.onText(text), {
         complete: (text) => !!latest.current.how?.complete?.(text),
         stays: how?.stays,
+        compare: (browser, own) => latest.current.how?.compare?.(browser, own),
       }),
     enough: voice.enough,
+    /** The second listener needs some seconds to get ready. */
+    prepare: wakeEar,
     /** What has been understood so far. It can still change. */
     hearing,
     speaking: mode === 'speaking',

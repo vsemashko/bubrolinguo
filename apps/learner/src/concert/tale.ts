@@ -90,3 +90,19 @@ export function onAir(lines: Line[], host?: Actor): (Stage & { at: Actor }) | un
   const at = host ?? first;
   return { at, on: [first], far: { at, on: voices.filter((who) => who !== first) } };
 }
+
+/** Longer talks need the room of the picture for their words. */
+const [WORDS, TALKERS] = [210, 3];
+type Under = 'left' | 'middle' | 'right';
+/**
+ * A short talk as a picture of a comic: who stands there, in the order of speaking, and over whom
+ * each line hangs. The narrator has no place in it, only a caption.
+ */
+export function framed(lines: Line[]): { on: Actor[]; sides: (Under | undefined)[] } | undefined {
+  const on = [...new Set(lines.map(([who]) => who).filter(isActor))];
+  const long = lines.reduce((sum, [, text]) => sum + text.length, 0) > WORDS;
+  if (!on.length || on.length > TALKERS || long) return undefined;
+  const places: Under[][] = [['middle'], ['left', 'right'], ['left', 'middle', 'right']];
+  const place = (who: Actor) => places[on.length - 1][on.indexOf(who)];
+  return { on, sides: lines.map(([who]) => (isActor(who) ? place(who) : undefined)) };
+}

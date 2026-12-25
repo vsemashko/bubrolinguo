@@ -58,6 +58,10 @@ apps/learner/android/
 supabase/.temp/
 supabase/.branches/
 apps/learner/.native-build/
+# Whisper for the speech of the learner, see scripts/speech-install.sh
+apps/learner/.speech/
+# The voices of the course are made on this computer, see scripts/course-voices.py
+apps/learner/public/course-audio/
 
 # Local coordination state and Python caches
 .omx/metrics.json
