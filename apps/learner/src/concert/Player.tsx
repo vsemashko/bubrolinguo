@@ -57,6 +57,8 @@ const ARRIVAL = 480;
 const AIRY = 760;
 /** The verdict has been heard. */
 const ECHO = 480;
+/** While a new exercise slides in, a tap decides nothing. */
+const STRAY = 250;
 
 /** Polish inside a question in another language stands out. */
 const quoted = (text: string) =>
@@ -178,6 +180,7 @@ export function Player({
   const onStage = actors[isAudio && isActor(voice.activeActor) ? voice.activeActor : actor];
   const sound: Line[] | undefined = t.listen ? [[actor, t.listen]] : isAudio ? t.lines : undefined;
   const check = lesson.id === 'jump';
+  const [born] = useState(() => Date.now());
   const timed = !!deadline;
   const first = arriving(t);
   /** The character is about to say its sentence. */
@@ -239,6 +242,8 @@ export function Player({
     }
   }
   function pick(picks: number[]) {
+    // Nobody has read it yet: this tap was meant for the exercise before.
+    if (instant(t) && Date.now() - born < STRAY) return;
     const next = { ...input, picks };
     if (oneTap && ready(t, next)) return answer(evaluate(t, next), next);
     setInput({ picks });

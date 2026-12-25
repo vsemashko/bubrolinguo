@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import type { Lang } from '../concert/schema';
-import { motion } from '../ui/motion';
+import { motion, web } from '../ui/motion';
 import { c } from '../ui/paint';
 import { Text } from '../ui/Text';
 import { useTheme } from '../ui/Theme';
@@ -199,7 +199,15 @@ const ui = StyleSheet.create({
   corner: { position: 'absolute', left: '50%', top: 1, marginLeft: 13 },
   count: { fontSize: 13, lineHeight: 17, fontWeight: '800', color: c.wrong },
   settings: { flexDirection: 'row', alignItems: 'center', marginLeft: -3, marginRight: -10 },
-  setting: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
+  // The ring of the keyboard stays inside: there is no room for it above.
+  setting: {
+    width: 44,
+    height: 44,
+    borderRadius: 14,
+    alignItems: 'center',
+    justifyContent: 'center',
+    ...web({ outlineOffset: -3 }),
+  },
   lang: {
     minWidth: 34,
     height: 26,

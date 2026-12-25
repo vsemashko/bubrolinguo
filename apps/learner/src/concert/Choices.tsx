@@ -185,7 +185,7 @@ function Tile({
   // Below a long verdict the list may have to scroll. The right answer stays in sight.
   const found = tone === 'right' && !pair;
   useEffect(() => {
-    if (found) reveal(box.current);
+    return found ? reveal(box.current) : undefined;
   }, [found]);
   return (
     <View
