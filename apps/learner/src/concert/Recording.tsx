@@ -6,10 +6,10 @@ import { Key, Pill } from '../ui/Key';
 import { after, motion } from '../ui/motion';
 import { c } from '../ui/paint';
 import { s } from './design';
-import type { Lang, Line } from './schema';
+import type { Actor, Lang, Line } from './schema';
 import { nameOf } from './speaker';
 import { Text } from '../ui/Text';
-import { useRoom } from '../ui/Theme';
+import { useRoom, useWide } from '../ui/Theme';
 import type { useVoice } from './voice';
 
 /** Heights of a voice, from edge to edge. */
@@ -21,6 +21,7 @@ export function Recording({
   sound,
   voice,
   speak,
+  left,
   onText,
   note,
 }: {
@@ -28,16 +29,22 @@ export function Recording({
   sound: Line[];
   voice: ReturnType<typeof useVoice>;
   speak: (lines: Line[], slow?: boolean) => void;
+  /** Who stands to its left when two talk. The others are to its right. */
+  left?: Actor;
   /** Opens the words. */
   onText?: () => void;
   note?: string;
 }) {
   const tr = (ru: string, en: string) => (lang === 'ru' ? ru : en);
-  const speaker = nameOf(voice.activeActor ?? sound[0][0]);
+  const now = voice.activeActor;
+  const tail = !left ? 'left' : !now ? 'none' : now === left ? 'left' : 'right';
+  const speaker = left && !now ? tr('Разговор', 'A talk') : nameOf(now ?? sound[0][0]);
+  // Between two of them there is little room on a phone.
+  const small = !useWide() && !!left;
   const full = useRoom() === 'full';
   const label = voice.speaking ? tr('Стоп', 'Stop') : tr('Слушать', 'Play');
   return (
-    <Bubble style={motion.appear}>
+    <Bubble tail={tail} style={motion.appear}>
       {full ? <Text style={s.tag}>{speaker}</Text> : null}
       <View style={ui.keys}>
         <Key
@@ -55,14 +62,20 @@ export function Recording({
             color={c.soundInk}
           />
         </Key>
-        <View style={ui.voice} aria-hidden>
-          {bars.map((height, i) => (
-            <View
-              key={i}
-              style={[ui.bar, { height }, voice.speaking ? [motion.wave, after(i, 70)] : ui.quiet]}
-            />
-          ))}
-        </View>
+        {small ? null : (
+          <View style={ui.voice} aria-hidden>
+            {bars.map((height, i) => (
+              <View
+                key={i}
+                style={[
+                  ui.bar,
+                  { height },
+                  voice.speaking ? [motion.wave, after(i, 70)] : ui.quiet,
+                ]}
+              />
+            ))}
+          </View>
+        )}
         <Key
           tone="sound"
           lip={4}

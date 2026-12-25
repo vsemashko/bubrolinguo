@@ -78,3 +78,15 @@ export function faces(on: Actor[], speaker: Speaker, beyond?: Side): Side[] {
     return i < at ? 'right' : 'left';
   });
 }
+
+/**
+ * Those who talk in a recording stand on both sides of it, all the time: first the host of the
+ * broadcast, or whoever begins. Nothing for a single voice.
+ */
+export function onAir(lines: Line[], host?: Actor): (Stage & { at: Actor }) | undefined {
+  const voices = [...new Set(lines.map(([who]) => who).filter(isActor))];
+  if (voices.length < 2) return undefined;
+  const first = host && voices.includes(host) ? host : voices[0];
+  const at = host ?? first;
+  return { at, on: [first], far: { at, on: voices.filter((who) => who !== first) } };
+}

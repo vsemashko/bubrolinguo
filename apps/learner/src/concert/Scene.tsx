@@ -116,6 +116,17 @@ export const Alone = ({ children }: { children: ReactNode }) => (
   </View>
 );
 
+/** Those who talk stand on both sides of what one hears. */
+export function Between({ sides, children }: { sides: ReactNode; children: ReactNode }) {
+  const wide = useWide();
+  return (
+    <View style={ui.between}>
+      <View style={[ui.sides, wide && ui.wideSides]}>{sides}</View>
+      <View style={[ui.center, wide && ui.wideCenter]}>{children}</View>
+    </View>
+  );
+}
+
 /**
  * Under the stage: the question and the answers, near the thumb. When the content changes, the
  * sheet grows to its new height, and the stage above it gives way.
@@ -211,6 +222,13 @@ const ui = StyleSheet.create({
   wideFigure: { top: 10, left: -44, right: -44 },
   middle: { flex: 1, flexDirection: 'row', justifyContent: 'center', paddingHorizontal: 8 },
   alone: { flex: 1, maxWidth: 340 },
+  between: { flex: 1, justifyContent: 'center', alignItems: 'center' },
+  // On a phone they stand at the edges, for the drawings have air on both sides.
+  sides: { position: 'absolute', top: 4, bottom: 0, left: -54, right: -54 },
+  wideSides: { top: 10, left: 0, right: 0 },
+  // Below the faces.
+  center: { zIndex: 1, paddingTop: 48 },
+  wideCenter: { paddingTop: 12 },
   // A little lower than the middle, so that the sentence is near the answers.
   side: { flex: 1, justifyContent: 'center', paddingRight: 16, paddingTop: 12, zIndex: 1 },
   sheet: {

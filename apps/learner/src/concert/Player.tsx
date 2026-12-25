@@ -29,6 +29,7 @@ import {
 } from './engine';
 import { Field, Microphone } from './Field';
 import { Foot, Friends, Tool, type Mood } from './Foot';
+import { hostOf } from './finish/opening-facts';
 import { useGloss } from './Gloss';
 import { focus, release, useKeys } from './keys';
 import { localServer } from './log';
@@ -36,12 +37,13 @@ import { marks } from './marks';
 import { hasClips, isHeard, needs, type Skill } from './pause';
 import { pictures } from './pictures';
 import { Recording } from './Recording';
-import { Alone, Scene, Sheet, useBody } from './Scene';
+import { Alone, Between, Scene, Sheet, useBody } from './Scene';
 import { Scroller } from './Scroller';
 import { actors, local, type Lang, type Line } from './schema';
 import { Sentence, SpokenLine } from './Speech';
 import { Spoken } from './Spoken';
-import { completed, isActor } from './tale';
+import { completed, isActor, onAir } from './tale';
+import { Troupe } from './Troupe';
 import { withBlanks } from './Blank';
 import { tileRows } from './tile-rows';
 import type { useSounds } from './useSounds';
@@ -177,8 +179,12 @@ export function Player({
   // The one the learner sees is the one who reads.
   const alone = !t.listen && !t.lines && !hasClips(t);
   const actor = alone ? companion(t) : taskActor(t, lesson);
-  const onStage = actors[isAudio && isActor(voice.activeActor) ? voice.activeActor : actor];
   const sound: Line[] | undefined = t.listen ? [[actor, t.listen]] : isAudio ? t.lines : undefined;
+  /** A broadcast comes from one studio, whoever is talking. */
+  const host = lesson.kind === 'radio' ? hostOf(lesson) : undefined;
+  const pair = sound && onAir(sound, host);
+  const home = pair?.at ?? host;
+  const onStage = actors[isAudio && isActor(sound?.[0][0]) ? sound[0][0] : actor];
   const check = lesson.id === 'jump';
   const [born] = useState(() => Date.now());
   const timed = !!deadline;
@@ -348,6 +354,7 @@ export function Player({
       return (
         <Recording
           {...{ lang, sound, voice, speak }}
+          left={pair?.on[0]}
           // On a phone it is one of the tools under the answers, until the verdict takes their place.
           onText={unread && (wide || check || timed || result) ? reveal : undefined}
           note={check ? tr('без балла', 'no point') : undefined}
@@ -500,13 +507,13 @@ export function Player({
       onStartShouldSetResponderCapture={touch}
     >
       <Scene
-        id={onStage}
+        id={home ? actors[home] : onStage}
         reduced={reduced}
         lit={!!mood && mood !== 'wrong'}
         held={!!result}
         size={paired || gallery ? 'low' : 'usual'}
         narrow={narrow}
-        figure={talk || paired ? undefined : figure}
+        figure={talk || paired || pair ? undefined : figure}
         head={
           <LessonHead
             {...{ lang, onExit, sounds, run }}
@@ -521,6 +528,20 @@ export function Player({
           <View style={[ui.talk, crowd && ui.crowd]}>{list(talk)}</View>
         ) : paired ? (
           <Alone>{figure}</Alone>
+        ) : pair ? (
+          <Between
+            sides={
+              <Troupe
+                stage={pair}
+                speaker={voice.activeActor ?? 'narrator'}
+                talking={voice.speaking}
+                {...{ reduced, cue }}
+                busy={feels || undefined}
+              />
+            }
+          >
+            {speech()}
+          </Between>
         ) : (
           speech()
         )}

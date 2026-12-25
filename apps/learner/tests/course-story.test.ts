@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { reveal } from '../src/concert/reveal.ts';
-import { completed, faces, linesOf, playersOf, stageAfter } from '../src/concert/tale.ts';
+import { completed, faces, linesOf, onAir, playersOf, stageAfter } from '../src/concert/tale.ts';
 import { path } from '../src/course/course.ts';
 import { topic01 } from '../src/course/topic-01/index.ts';
 import { topic02 } from '../src/course/topic-02/index.ts';
@@ -86,6 +86,23 @@ test('everybody looks at the one who speaks, and the speaker at the others', () 
   assert.deepEqual(faces(['karolina'], 'karolina'), ['right']);
   assert.deepEqual(faces(['karolina', 'teodor'], 'rudek', 'left'), ['left', 'left']);
   assert.deepEqual(faces(['rudek'], 'karolina', 'left'), ['left']);
+});
+
+test('those who talk in a recording stand on both sides of it, the host always first', () => {
+  const talk: Line[] = [
+    ['rudek', 'Halo?'],
+    ['karolina', 'Tu radio.'],
+    ['rudek', 'Nie zamawiałem.'],
+  ];
+  assert.deepEqual(onAir(talk, 'karolina'), {
+    at: 'karolina',
+    on: ['karolina'],
+    far: { at: 'karolina', on: ['rudek'] },
+  });
+  assert.deepEqual(onAir(talk)?.on, ['rudek']);
+  assert.deepEqual(onAir(talk, 'bociana')?.at, 'bociana', 'her studio, although she is silent');
+  assert.deepEqual(onAir(talk, 'bociana')?.on, ['rudek']);
+  assert.equal(onAir(talk.slice(0, 1), 'karolina'), undefined, 'one voice is no talk');
 });
 
 test('every story of the course can be read to the end one line at a time', () => {
