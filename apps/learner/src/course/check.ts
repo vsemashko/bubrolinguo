@@ -287,7 +287,10 @@ export function wordProblems(topic: Topic, others: Words = {}): string[] {
     ...(u.extra ? [u.extra] : []),
     ...(u.call ? [withEveryWord(u.call)] : []),
   ]);
-  const examples = courseWords([topic]).map((w) => w.tasks.meaning);
+  const examples = courseWords([topic]).flatMap(({ tasks: { meaning, gap: missing } }) => [
+    meaning,
+    ...(missing ? [missing] : []),
+  ]);
   if (examples.length)
     lessons.push({ ...units[0].lessons[0], glossary: undefined, tasks: examples });
   for (const l of lessons) {

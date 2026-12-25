@@ -104,11 +104,15 @@ export function WordTexts({
         }
       >
         {page.examples.map((p, i) => sentence(faces[i], p.pl, p[lang]))}
-        <Text style={[s.small, ui.source]}>
-          {story
-            ? tr('Из урока «', 'From the lesson “') + local(story.lesson.title, lang) + tr('»', '”')
-            : tr('Из урока', 'From a lesson')}
-        </Text>
+        {word.unit.lessons.length ? (
+          <Text style={[s.small, ui.source]}>
+            {story
+              ? tr('Из урока «', 'From the lesson “') +
+                local(story.lesson.title, lang) +
+                tr('»', '”')
+              : tr('Из урока', 'From a lesson')}
+          </Text>
+        ) : null}
         {sentence(teach, word.example)}
       </Section>
       {page.together?.length ? (

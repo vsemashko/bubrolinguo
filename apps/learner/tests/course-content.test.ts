@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { problems, wordProblems } from '../src/course/check.ts';
 import type { Unit } from '../src/course/course.ts';
 import { problemsOf } from '../src/course/dictionary.ts';
+import { more } from '../src/course/themes/index.ts';
 import { topic01 } from '../src/course/topic-01/index.ts';
 import { topic02 } from '../src/course/topic-02/index.ts';
 import {
@@ -371,6 +372,7 @@ test('every Polish word that can be tapped has a translation, and none is left o
 test('every word of the course is translated', () => {
   assert.deepEqual(wordProblems(topic01), []);
   assert.deepEqual(wordProblems(topic02, topic01.words), []);
+  assert.deepEqual(wordProblems(more, { ...topic01.words, ...topic02.words }), []);
 });
 
 test('every unit of the course is complete', () => {

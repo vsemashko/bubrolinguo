@@ -40,6 +40,7 @@ export const WordTile = memo(function WordTile({
   first,
   large,
   grows,
+  choosing,
   scroller,
   onOpen,
   onLook,
@@ -53,6 +54,11 @@ export const WordTile = memo(function WordTile({
   large: boolean;
   /** This picture turns into the one of the open page, and back. */
   grows: boolean;
+  /**
+   * On the right of the picture there is a key that adds the word. It says enough about whether the
+   * word sleeps, and nobody wants to choose from grey pictures.
+   */
+  choosing?: boolean;
   scroller: RefObject<ScrollView | null>;
   onOpen: (name: string) => void;
   onLook: (name?: string) => void;
@@ -60,7 +66,7 @@ export const WordTile = memo(function WordTile({
   const frame = useRef<View>(null);
   const near = useNear(frame, scroller, first);
   const { pl, stage, level, form } = word;
-  const asleep = stage === 'asleep';
+  const asleep = stage === 'asleep' && !choosing;
   const meaning = lang === 'ru' ? word.ru : word.en;
   return (
     <PhotoKey
@@ -78,7 +84,7 @@ export const WordTile = memo(function WordTile({
       picture={
         near || grows ? <WordPicture {...{ live, asleep }} name={pl} style={ui.picture} /> : null
       }
-      corner={stage === 'due' ? <Due /> : null}
+      corner={stage === 'due' ? <Due left={choosing} /> : null}
       part={level / LEVELS}
     >
       <View style={ui.line}>

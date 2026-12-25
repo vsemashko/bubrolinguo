@@ -51,6 +51,11 @@ export type Profile = {
   stats?: Record<string, { at: number; ms: number; wrong: string[] }>;
   /** When each expression is due again, as a day number, and how many times it came back. */
   memory?: Record<string, { step: number; due: number }>;
+  /**
+   * Words the learner has added to those to learn, and `false` for words they have taken off. All
+   * others come from finished lessons.
+   */
+  study?: Record<string, boolean>;
   /** How sure the learner is, from 1 to 3. It chooses between easier and harder exercises. */
   level?: number;
   /** Exercises the learner cannot do now, and until when. */

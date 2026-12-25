@@ -23,11 +23,12 @@ import { c } from '../../ui/paint';
 import { Text } from '../../ui/Text';
 import { useFlat, useWide } from '../../ui/Theme';
 import { useWayBack } from '../../ui/useWayBack';
-import { comesBack, neighbours, strengths, wordTraining, type AlbumUnit } from './collection';
+import { comesBack, neighbours, strengths, type AlbumUnit, type AlbumWord } from './collection';
 import type { Topic } from '../course';
 import type { Forms } from '../dictionary';
 import { isIdle, useCover } from '../onstage';
 import { noRing, READER, Strength, WordHead, type Say } from './WordParts';
+import { StudyKey } from './Study';
 import { WordPicture } from './WordPicture';
 import { WordTexts } from './WordTexts';
 
@@ -51,11 +52,18 @@ export function WordPage({
   clips,
   now,
   reduced,
+  theme,
+  lessonFor,
   onWord,
   onClose,
   onOpen,
+  onStudy,
 }: {
   name: string;
+  /** The words of the theme from which the page was opened. The arrows lead through them. */
+  theme?: string[];
+  /** A lesson of ten with this word in it. */
+  lessonFor: (name: string) => Lesson;
   units: AlbumUnit[];
   forms: Record<string, Forms>;
   topics: Topic[];
@@ -67,6 +75,7 @@ export function WordPage({
   /** `moved` when the browser has already shown the way back. */
   onClose: (moved?: boolean) => void;
   onOpen: (l: Lesson) => void;
+  onStudy: (words: AlbumWord[], on: boolean) => void;
 }) {
   const { lang } = profile;
   const tr = (ru: string, en: string) => (lang === 'ru' ? ru : en);
@@ -78,7 +87,7 @@ export function WordPage({
   useWayBack(onClose);
   const word = units.flatMap((u) => u.words).find((w) => w.pl === name)!;
   const page = topics.map((t) => t.pages?.[name]).find(Boolean);
-  const { n, of, before, next } = neighbours(units, name);
+  const { n, of, before, next } = neighbours(units, name, theme);
   /** The word whose picture and name are out of sight, because the learner reads further down. */
   const [passed, setPassed] = useState<string>();
   const below = passed === name;
@@ -110,14 +119,14 @@ export function WordPage({
     if (Math.abs(x) < 60 || Math.abs(x) < 2.5 * Math.abs(y)) return;
     turn(x < 0 ? next : before);
   }
-  const lesson = wordTraining(word, profile);
+  const start = () => onOpen(lessonFor(name));
   useKeys((key) => {
     if (key === 'Escape') {
       if (open) hide();
       else onClose();
     } else if (key === 'ArrowLeft') turn(before);
     else if (key === 'ArrowRight') turn(next);
-    else if (key === 'Enter' && isIdle(frame)) onOpen(lesson);
+    else if (key === 'Enter' && isIdle(frame)) start();
     else return;
     return true;
   });
@@ -136,10 +145,10 @@ export function WordPage({
   const dock = (
     <View style={ui.dock}>
       {arrow(tr('Предыдущее слово', 'Previous word'), 'arrow-back', before)}
-      <MainKey onPress={() => onOpen(lesson)} style={ui.main}>
-        {profile.sessions[lesson.id]
+      <MainKey onPress={start} style={ui.main}>
+        {profile.sessions['word.' + name]
           ? tr('Продолжить', 'Continue')
-          : tr('Потренировать слово', 'Practise this word')}
+          : tr('Урок с этим словом', 'A lesson with this word')}
       </MainKey>
       {arrow(tr('Следующее слово', 'Next word'), 'arrow-forward', next)}
     </View>
@@ -159,12 +168,18 @@ export function WordPage({
       <WordHead {...{ word, forms, lang, speaking, say }} />
       <View style={ui.known}>
         <Strength word={word} lang={lang} />
-        <View style={{ flexShrink: 1 }}>
+        <View style={{ flex: 1 }}>
           {word.level ? (
             <Text style={[s.text, ui.strength]}>{local(strengths[word.level], lang)}</Text>
           ) : null}
           <Text style={s.small}>{local(comesBack(word, profile, now), lang)}</Text>
         </View>
+        <StudyKey
+          name={name}
+          on={word.stage !== 'asleep'}
+          lang={lang}
+          onChange={(on) => onStudy([word], on)}
+        />
       </View>
     </>
   );

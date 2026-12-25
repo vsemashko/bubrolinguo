@@ -11,7 +11,7 @@ export async function splitAll() {
   const add = (set, text) => split(text).forEach((word) => set.add(word));
   for (const task of [...lessons, placement].flatMap((lesson) => lesson.tasks))
     for (const text of task.answers ?? []) add(answers, text);
-  for (const name of readdirSync(course).filter((n) => /^topic-\d+$/.test(n))) {
+  for (const name of readdirSync(course).filter((n) => /^(topic-\d+|themes)$/.test(n))) {
     const index = new URL(name + '/index.ts', course);
     if (!existsSync(index)) continue;
     const topic = Object.values(await import(index.href)).find((x) => x?.units);

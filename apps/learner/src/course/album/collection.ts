@@ -1,20 +1,23 @@
 import type { Profile } from '../../concert/engine.ts';
 import { dayOf, dueDay, STEPS } from '../../concert/memory.ts';
-import { blocked } from '../../concert/pause.ts';
 import { actors, bi, type Actor, type Label, type Lesson } from '../../concert/schema.ts';
 import { canSay, isActor, linesOf } from '../../concert/tale.ts';
-import { finished, type Topic, type Unit } from '../course.ts';
+import type { Topic, Unit } from '../course.ts';
 import { formsIn, lookup, type Forms } from '../dictionary.ts';
-import { courseWords, level, type Clear, type KnownWord } from '../vocabulary.ts';
+import { isStudied, level } from '../study.ts';
+import { wordsOf, type Theme } from '../themes/index.ts';
+import { courseWords, type Clear, type KnownWord } from '../vocabulary.ts';
+import { wordsIn } from '../word-lesson.ts';
 
-/** Where the learner is with a word. It sleeps until its unit begins. */
+/** Where the learner is with a word. It sleeps until a lesson or the learner wakes it. */
 export type Stage = 'asleep' | 'fresh' | 'due' | 'known';
 export type AlbumWord = KnownWord & {
   stage: Stage;
   /** From 0, never answered, to 5. */
   level: number;
 };
-export type AlbumUnit = { unit: Unit; n: number; words: AlbumWord[] };
+/** `n`: its place on the path. The words that only a theme has are no unit of the path. */
+export type AlbumUnit = { unit: Unit; n?: number; words: AlbumWord[] };
 export const filters = ['all', 'fresh', 'due', 'known'] as const;
 export type Filter = (typeof filters)[number];
 export const LEVELS = STEPS.length;
@@ -25,26 +28,48 @@ export const cardId = (name: string) => 'card-' + name;
 export function album(topics: Topic[], p: Profile, now: number, clear?: Clear): AlbumUnit[] {
   const words = courseWords(topics, clear).map((w): AlbumWord => {
     const known = level(p, w.name);
-    const stage = known
-      ? dueDay(p, w.name, now) === undefined
-        ? 'known'
-        : 'due'
-      : finished(w.unit, p).length
+    const stage = !isStudied(w, p)
+      ? 'asleep'
+      : !known
         ? 'fresh'
-        : 'asleep';
+        : dueDay(p, w.name, now) === undefined
+          ? 'known'
+          : 'due';
     return { ...w, level: known, stage };
   });
   return topics
     .flatMap((t) => t.units)
-    .map((unit, i) => ({ unit, n: i + 1, words: words.filter((w) => w.unit === unit) }))
+    .map((unit, i) => ({
+      unit,
+      ...(unit.lessons.length && { n: i + 1 }),
+      words: words.filter((w) => w.unit === unit),
+    }))
     .filter((u) => u.words.length);
 }
 
-/** The words of one kind. Units without any are left out. */
+/**
+ * The words of one kind. Units without any are left out. Words that only a theme has are shown once
+ * somebody has added them: until then they wait in their theme.
+ */
 export const shelves = (units: AlbumUnit[], filter: Filter) =>
   units
-    .map((u) => ({ ...u, words: u.words.filter((w) => filter === 'all' || w.stage === filter) }))
+    .map((u) => ({
+      ...u,
+      words: u.words.filter((w) =>
+        filter === 'all' ? u.n !== undefined || w.stage !== 'asleep' : w.stage === filter
+      ),
+    }))
     .filter((u) => u.words.length);
+
+/** The words of a theme, how many of them are learned, and how many are in the memory already. */
+export function themeOf(theme: Theme, units: AlbumUnit[]) {
+  const words = wordsOf(
+    theme,
+    units.flatMap((u) => u.words)
+  );
+  const studied = words.filter((w) => w.stage !== 'asleep');
+  return { words, studied: studied.length, known: studied.filter((w) => w.level).length };
+}
 
 /** How people type when they are in a hurry: no capitals, no marks above and below the letters. */
 const bare = (text: string) =>
@@ -119,8 +144,11 @@ export const strengths: Label[] = [
 
 /** When a word returns by itself. */
 export function comesBack(w: AlbumWord, p: Profile, now: number): Label {
+  if (p.study?.[w.pl] === false) return bi('Снято с изучения', 'You’ve taken it off your list');
   if (w.stage === 'asleep')
-    return bi('Проснётся, когда начнёшь его раздел', 'Wakes up when you start its unit');
+    return w.lesson
+      ? bi('Проснётся, когда встретится в уроке', 'Wakes up when you meet it in a lesson')
+      : bi('Пока не изучается', 'Not on your list yet');
   if (w.stage === 'fresh') return bi('Ещё не в памяти', 'Not in your memory yet');
   if (w.stage === 'due') return bi('Пора вспомнить', 'Time to recall it');
   const days = p.memory![w.name].due - dayOf(now);
@@ -132,16 +160,16 @@ export function comesBack(w: AlbumWord, p: Profile, now: number): Label {
   );
 }
 
+const urgency: Stage[] = ['due', 'fresh', 'known', 'asleep'];
 /**
  * The words of a word lesson, the ones that cannot wait first. Before the first lesson of the course
  * they are the ones that will wake up first.
  */
 export function batchOf(lesson: Lesson, units: AlbumUnit[]): AlbumWord[] {
   const words = units.flatMap((u) => u.words);
-  if (words.every((w) => w.stage === 'asleep')) return words.slice(0, 5);
-  return lesson.tasks
-    .flatMap((t) => (t.kind === 'pairs' ? t.pairs : []))
-    .flatMap(([pl]) => words.find((w) => w.pl === pl) ?? []);
+  if (words.every((w) => w.stage === 'asleep') && !lesson.tasks.length) return words.slice(0, 5);
+  const rank = (w: AlbumWord) => urgency.indexOf(w.stage);
+  return wordsIn(lesson, words).sort((a, b) => rank(a) - rank(b));
 }
 
 /**
@@ -163,6 +191,9 @@ export function doubles(cards: number, columns: number): boolean[] {
   return places;
 }
 
+/** One word, though it has a hyphen: the line must not end in the middle of it. */
+export const SOON = 'вот-\u2060вот';
+
 /** What the next words are: some that slip away, new ones, old friends, or all asleep. */
 export function nextUp(words: AlbumWord[]): { title: Label; note?: Label; action: Label } {
   const count = (stage: Stage) => words.filter((w) => w.stage === stage).length;
@@ -170,14 +201,17 @@ export function nextUp(words: AlbumWord[]): { title: Label; note?: Label; action
   if (count('asleep'))
     return {
       title: bi('Все слова ещё спят', 'All the words are asleep'),
-      note: bi('Их разбудит первый урок.', 'The first lesson will wake them.'),
+      note: bi(
+        'Их разбудит первый урок. Или начни с темы ниже.',
+        'The first lesson will wake them. Or start with a theme below.'
+      ),
       action: bi('К первому уроку', 'To the first lesson'),
     };
   if (due)
     return {
       title: bi(
         counted(due, 'слово', 'слова', 'слов') +
-          ' вот-вот ' +
+          ` ${SOON} ` +
           agree(due, 'забудется', 'забудутся', 'забудутся'),
         counted(due, 'word is', 'words are', 'words are') + ' about to slip away'
       ),
@@ -212,28 +246,16 @@ export function nextUp(words: AlbumWord[]): { title: Label; note?: Label; action
   };
 }
 
-/** The place of a word in its unit, and the words beside it. */
-export function neighbours(units: AlbumUnit[], pl: string) {
-  const { words } = units.find((u) => u.words.some((w) => w.pl === pl))!;
-  const i = words.findIndex((w) => w.pl === pl);
+/** The place of a word in its unit or in the theme one looks at, and the words beside it. */
+export function neighbours(units: AlbumUnit[], pl: string, theme?: string[]) {
+  const unit = units.find((u) => u.words.some((w) => w.pl === pl))!;
+  const words = theme?.includes(pl) ? theme : unit.words.map((w) => w.pl);
+  const i = words.indexOf(pl);
   return {
     n: i + 1,
     of: words.length,
-    ...(i > 0 && { before: words[i - 1].pl }),
-    ...(i + 1 < words.length && { next: words[i + 1].pl }),
-  };
-}
-
-/** A short lesson about one word: in a picture or a sentence, by ear, from three, from memory. */
-export function wordTraining(w: KnownWord, { paused }: Pick<Profile, 'paused'>): Lesson {
-  const { look, meaning, ear, pick, card } = w.tasks;
-  return {
-    id: 'word.' + w.pl,
-    kind: 'words',
-    actor: 'szarlotka',
-    title: w.pl,
-    goal: bi('Четыре упражнения с одним словом.', 'Four exercises with one word.'),
-    tasks: [look ?? meaning, ear, pick, card].filter((t) => !blocked(t, 'words', paused)),
+    ...(i > 0 && { before: words[i - 1] }),
+    ...(i + 1 < words.length && { next: words[i + 1] }),
   };
 }
 

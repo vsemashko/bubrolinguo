@@ -1,11 +1,19 @@
 import type { Profile } from '../concert/engine.ts';
 import { dueDay } from '../concert/memory.ts';
-import { blocked } from '../concert/pause.ts';
-import { bi, type Lesson, type Task } from '../concert/schema.ts';
+import { actors, bi, type Actor, type Task } from '../concert/schema.ts';
+import { canSay } from '../concert/tale.ts';
 import type { Words } from '../concert/words.ts';
-import { finished, type Topic, type Unit } from './course.ts';
+import type { Topic, Unit } from './course.ts';
 import type { Forms } from './dictionary.ts';
+import { metIn } from './met.ts';
+import { isStudied, level } from './study.ts';
 
+/**
+ * A sentence with ___ where a word is missing, and the three words to choose from: 'latarkę |
+ * suszarkę | wiertarkę'. The first one is right, and the others neither make sense nor give
+ * themselves away by their ending. `who` says it, if it is not for anybody.
+ */
+export type Gap = readonly [text: string, options: string, who?: Actor];
 /** A word worth keeping, in its basic form. */
 export type Word = {
   pl: string;
@@ -22,6 +30,7 @@ export type Word = {
   pair?: string;
   /** Words so close in meaning that they cannot stand beside it as a wrong answer. */
   like?: string[];
+  gap?: Gap;
 };
 type Exercise = 'meaning' | 'ear' | 'pick' | 'card';
 /**
@@ -34,15 +43,13 @@ export type KnownWord = Word & {
   /** What the memory calls it. */
   name: string;
   unit: Unit;
+  /** The lesson that brings it. A word that is only in a theme has none. */
+  lesson?: string;
   like: string[];
   /** A word is looked for among pictures only when its own one is clear. */
-  tasks: Record<Exercise, Task> & { look?: Task };
+  tasks: Record<Exercise, Task> & { look?: Task; gap?: Task };
 };
 
-export const WORDS = 'words';
-const NEW = 5;
-/** The rest of the lesson is for new words, however many old ones are waiting. */
-const OLD = 3;
 const places = [
   [0, 1, 2],
   [1, 2, 0],
@@ -82,6 +89,30 @@ const wanted = (word: Word, forms?: Forms) =>
     ? ' (' + (forms.aspect === 'perf' ? 'done once' : 'in progress or often') + ')'
     : '';
 
+const everyone = Object.keys(actors) as Actor[];
+/** The word has to be found in a sentence, by its meaning. */
+function missing({ pl, ru, en, gap }: Word, about: string[], id: string, place: number) {
+  if (!gap) return;
+  const [context, list, who] = gap;
+  const options = list.split(' | ');
+  const whole = context.replace('___', options[0]);
+  // The words fit the one who says them, and it is not always the same one.
+  const fit = everyone.filter((actor) => canSay(actor, whole));
+  const task: Task = {
+    id: id + 'gap',
+    kind: 'choice',
+    about,
+    actor: who ?? fit[whole.length % fit.length],
+    prompt: bi('Какое слово здесь пропущено?', 'Which word is missing here?'),
+    context,
+    options: places[place].map((n) => options[n]),
+    correct: [places[place].indexOf(0)],
+    hint: bi('Нужно слово со значением «' + ru + '».', 'You need the word for “' + en + '”.'),
+    why: bi(pl + ' – ' + ru, pl + ': ' + en),
+  };
+  return task;
+}
+
 function exercises(
   word: Word,
   i: number,
@@ -105,7 +136,9 @@ function exercises(
   const why = bi(pl + ' – ' + ru, pl + ': ' + en);
   const seen = bi('В примере: ' + plain(example), 'In a sentence: ' + plain(example));
   const four = gallery(word, unit.vocabulary!, clear);
+  const gap = missing(word, about, id, (place + pl.length) % 3);
   return {
+    ...(gap && { gap }),
     ...(four && {
       look: {
         id: id + 'look',
@@ -171,11 +204,13 @@ function exercises(
 }
 
 function describe(unit: Unit, all: Word[], forms: Topic['forms'], clear: Clear): KnownWord[] {
+  const met = metIn(unit, forms);
   return (unit.vocabulary ?? []).map((word, i) => {
     const like = all.filter((a) => a.like?.includes(word.pl) || word.like?.includes(a.pl));
     return {
       ...word,
       unit,
+      lesson: met[word.pl],
       name: word.about ?? word.pl,
       like: like.flatMap((a) => [a.pl, a.ru]),
       tasks: exercises(word, i, unit, all, forms, clear),
@@ -183,22 +218,23 @@ function describe(unit: Unit, all: Word[], forms: Topic['forms'], clear: Clear):
   });
 }
 
-/** Every word of the course with its exercises. */
+const made = new WeakMap<Topic[], Map<Clear, KnownWord[]>>();
+/** Every word of the course with its exercises. They are always the same, so they are made once. */
 export function courseWords(topics: Topic[], clear = none): KnownWord[] {
+  const known = made.get(topics)?.get(clear);
+  if (known) return known;
   const all = topics.flatMap((t) => t.units).flatMap((u) => u.vocabulary ?? []);
-  return topics.flatMap((t) => t.units.flatMap((u) => describe(u, all, t.forms, clear)));
+  const words = topics.flatMap((t) => t.units.flatMap((u) => describe(u, all, t.forms, clear)));
+  made.set(topics, (made.get(topics) ?? new Map<Clear, KnownWord[]>()).set(clear, words));
+  return words;
 }
 
-/** From 0, never answered, to 5, which is asked about once in a month. */
-export const level = ({ memory }: Pick<Profile, 'memory'>, name: string) =>
-  memory?.[name] ? memory[name].step + 1 : 0;
-
-/** The words of the units the learner has started, and those practised early in the dictionary. */
+/** The words the learner learns: from finished lessons, and those they have chosen. */
 export const knownWords = (
   topics: Topic[],
-  p: Pick<Profile, 'completed' | 'memory'>,
+  p: Pick<Profile, 'completed' | 'memory' | 'study'>,
   clear = none
-) => courseWords(topics, clear).filter((w) => finished(w.unit, p).length || level(p, w.name));
+) => courseWords(topics, clear).filter((w) => isStudied(w, p));
 
 /** Translations of the basic forms, for a tap after the answer. */
 export const lemmas = (topics: Topic[]): Words =>
@@ -211,52 +247,5 @@ export function wordCounts(topics: Topic[], p: Profile, now: number) {
     all: words.length,
     fresh: words.filter((w) => !level(p, w.name)).length,
     due: words.filter((w) => dueDay(p, w.name, now) !== undefined).length,
-  };
-}
-
-/**
- * Five words, new ones and those that are due: first in a sentence, in a picture or by ear, then
- * all in pairs, then in Polish. A new word is chosen from three, a familiar one is recalled.
- */
-export function wordLesson(topics: Topic[], p: Profile, now: number, clear = none): Lesson {
-  const words = knownWords(topics, p, clear);
-  const day = (w: KnownWord) => p.memory?.[w.name]?.due ?? 0;
-  const sooner = (a: KnownWord, b: KnownWord) => day(a) - day(b);
-  const fresh = words.filter((w) => !level(p, w.name));
-  const due = words.filter((w) => dueDay(p, w.name, now) !== undefined).sort(sooner);
-  const later = words
-    .filter((w) => level(p, w.name) && dueDay(p, w.name, now) === undefined)
-    .sort(sooner);
-  const batch = [...due.slice(0, OLD), ...fresh, ...due.slice(OLD), ...later].slice(0, NEW);
-  const known = (w: KnownWord) => level(p, w.name) > 0;
-  const best = batch.reduce<KnownWord | undefined>(
-    (a, b) => (a && level(p, a.name) >= level(p, b.name) ? a : b),
-    undefined
-  );
-  const heard = (w: KnownWord) => known(w) && !blocked(w.tasks.ear, 'words', p.paused);
-  const opening = batch.filter((w) => w !== best);
-  // Every other word is found among pictures, so that the translations are read as well.
-  const drawn = opening.filter((w) => !heard(w) && w.tasks.look).filter((_, i) => i % 2 === 0);
-  const first = opening.map(
-    (w) => (drawn.includes(w) ? w.tasks.look : undefined) ?? w.tasks[heard(w) ? 'ear' : 'meaning']
-  );
-  const pairs: Task = {
-    id: 'words.pairs',
-    kind: 'pairs',
-    prompt: bi('Составь пары.', 'Match the pairs.'),
-    pairs: batch.map(({ pl, ru, en }) => [pl, bi(ru, en)]),
-    hint: bi('Начни со слов, в которых нет сомнений.', 'Start with the words you’re sure of.'),
-    why: bi('Все пять слов вместе.', 'All five words together.'),
-  };
-  const shifted = [...batch.slice(2), ...batch.slice(0, 2)];
-  const last = shifted.map((w) => w.tasks[known(w) ? 'card' : 'pick']);
-  return {
-    id: WORDS,
-    kind: 'words',
-    actor: 'szarlotka',
-    title: bi('Слова', 'Words'),
-    goal: bi('Выучи новые и вспомни старые.', 'Learn new ones and recall the old ones.'),
-    // Two pairs would be a guess, and one is none at all.
-    tasks: [...first, ...(batch.length > 2 ? [pairs] : []), ...last],
   };
 }

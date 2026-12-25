@@ -114,7 +114,7 @@ export function Filters({
  */
 export function UnitHead({ unit: { unit, n, words }, lang }: { unit: AlbumUnit; lang: Lang }) {
   const tr = (ru: string, en: string) => (lang === 'ru' ? ru : en);
-  const id = actors[unit.lessons[0].actor];
+  const id = actors[unit.lessons[0]?.actor ?? 'szarlotka'];
   const asleep = words.every((w) => w.stage === 'asleep');
   const learned = words.filter((w) => w.level).length;
   return (
@@ -127,7 +127,9 @@ export function UnitHead({ unit: { unit, n, words }, lang }: { unit: AlbumUnit; 
         />
       </View>
       <View style={{ flex: 1 }}>
-        <Text style={s.tag}>{tr('Раздел ', 'Unit ') + n}</Text>
+        <Text style={s.tag}>
+          {n ? tr('Раздел ', 'Unit ') + n : tr('Из темы', 'From the theme')}
+        </Text>
         <Text
           accessibilityRole="header"
           numberOfLines={1}

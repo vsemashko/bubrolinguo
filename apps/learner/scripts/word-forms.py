@@ -5,6 +5,8 @@ Run it after a change of a topic's vocabulary, from apps/learner:
 
     uv venv /tmp/morfeusz && uv pip install --python /tmp/morfeusz/bin/python morfeusz2 && \\
     /tmp/morfeusz/bin/python scripts/word-forms.py topic-01
+
+The words that no unit teaches are in the folder „themes”.
 """
 
 import json
@@ -17,13 +19,16 @@ CASES = ['nom', 'gen', 'dat', 'acc', 'inst', 'loc']
 # Marked by SGJP as old, bookish or rare. The usual form wins when there is one.
 MARKED = {'daw.', 'przest.', 'arch.', 'rzad.', 'char.', 'książk.', 'pot.'}
 # The gender people use when the dictionary allows two.
-GENDER = {'pączek': 'm3', 'kwadrans': 'm3', 'kaloryfer': 'm3', 'grafik': 'm3', 'kapeć': 'm3'}
+GENDER = {'pączek': 'm3', 'kwadrans': 'm3', 'kaloryfer': 'm3', 'grafik': 'm3', 'kapeć': 'm3', 'lek': 'm3', 'katar': 'm3'}
+# A person and a thing at once. The table shows the person, and a tap finds the thing too.
+BOTH = {'przewodnik'}
 # Two verbs in one: przestanę, to stop, and not przestoję, to stand through.
 TWINS = {'przestać': '~anę'}
 # Correct, but hardly anybody says them.
 RARE = {
     *('piętr', 'lokatorowie', 'zaleli', 'grzeli', 'podleli'),
     *('szepcę', 'szepcesz', 'szepce', 'szepcemy', 'szepcecie', 'szepcą'),
+    *('przeziąb', 'przeziąbmy', 'przeziąbcie'),
 }
 # Words that are inflected through one of their parts.
 HEADS = {
@@ -33,13 +38,15 @@ HEADS = {
     'ominie mnie': 'ominąć',
     'kapcie': 'kapeć',
     'słuchawki': 'słuchawka',
+    'nadgodziny': 'nadgodzina',
 }
-ONLY_PLURAL = {'plany', 'kapcie', 'słuchawki'}
+ONLY_PLURAL = {'plany', 'kapcie', 'słuchawki', 'nadgodziny'}
 # A noun with its adjective: both change. The adjective, the noun, and which of them comes first.
 PAIRS = {
     'złota rączka': ('złoty', 'rączka', True),
     'cisza nocna': ('nocny', 'cisza', False),
     'klatka schodowa': ('schodowy', 'klatka', False),
+    'rozmowa kwalifikacyjna': ('kwalifikacyjny', 'rozmowa', False),
 }
 # An adjective that the dictionary keeps as a form of its verb.
 MADE_OF = {'umeblowany': 'umeblować'}
@@ -125,7 +132,8 @@ def noun(word):
         # The table shows only „them”, but a tap on one slipper finds the page as well.
         single = rest_of([x for x in mine if 'sg' in x[1][1]], many)
         return {'kind': 'noun', 'gender': 'pl', 'pl': many, **single}
-    return {'kind': 'noun', 'gender': gender[0], 'sg': one, 'pl': many}
+    thing = rest_of(all_, one + many) if word in BOTH else {}
+    return {'kind': 'noun', 'gender': gender[0], 'sg': one, 'pl': many, **thing}
 
 
 def verb(word):
