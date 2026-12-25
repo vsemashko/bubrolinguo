@@ -125,9 +125,17 @@ explains the levels and lesson types.
   which git ignores.
 - `node --experimental-strip-types scripts/course-voices.mjs` counts what is ready,
   `--missing t01u1` lists the lines of a unit for the generator, and `--prune` forgets
-  the recordings of lines that nobody says any more. A second of speech takes about a
-  second and a half. The local server gives away new recordings at once, without an
-  export: reload the page.
+  the recordings of lines that nobody says any more. A unit takes about 45 minutes, and
+  it can be stopped at any time. In `apps/learner`:
+
+  ```bash
+  node --experimental-strip-types scripts/course-voices.mjs --missing t01u2 \
+    | .speech/voice-venv/bin/python scripts/course-voices.py .speech/voice-model .speech/model
+  ```
+
+- That environment is Python 3.11 with `mlx-audio==0.6.13` and `mlx-whisper==0.4.3`, and
+  the model is `VoxCPM2-8bit` of the MLX community on Hugging Face, 3 GB.
+- The local server gives away new recordings at once, without an export: reload the page.
 - What has no recording is read by the browser in its own Polish voice.
 - A talk whose lines are all recorded begins by itself and stops at the answer. After a
   right answer the character says the line that has been chosen for him.
