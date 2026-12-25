@@ -3,8 +3,11 @@
 ## Try the course
 
 After the build and server steps below, open
-[the learner](http://127.0.0.1:8086/). It starts with Meetings and plans. No
-account is needed. Unit 1 is ready.
+[the learner](http://127.0.0.1:8086/). No account is needed. The first two
+topics, Meetings and plans, and Home and neighbours, are complete: 60 lessons,
+whose exercises change every time they are opened, video calls with the
+characters, a practice hub and a dictionary with a living picture for every word. The [runbook](apps/learner/RUNBOOK.md#the-course)
+says how it works and how to add to it.
 
 ## Try Cichy koncert
 
@@ -22,8 +25,11 @@ and start the learner from the root.
 ```sh
 npm run concert:audio -w @bubrolinguo/learner
 npm run learner:export
-node apps/learner/scripts/serve.mjs
+npm run learner:serve
 ```
+
+The server starts anew after every export, so the page and the server always fit
+each other. Until an export is whole, it gives out the one before.
 
 See the [pilot runbook](apps/learner/RUNBOOK.md#cichy-koncert) for offline
 use, voice input, AI checks and limits.

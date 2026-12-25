@@ -1,36 +1,82 @@
 # Bubrolinguo learner — bounded feasibility candidate
 
-## Meetings and plans
+## The course
 
 The [B1 course](http://127.0.0.1:8086/) opens without an account. The screen with
 accounts and the sample course is at [?account](http://127.0.0.1:8086/?account).
-The course starts with one topic. It uses
-the same player, checks and server as Cichy koncert and keeps its own progress
+It has two
+topics, Meetings and plans, and Home and neighbours. It uses the same player, checks and server as Cichy koncert and keeps its own progress
 on the device. The [course plan](../../docs/superpowers/specs/2026-12-24-course-plan-design.md)
 explains the levels and lesson types.
 
-- Lessons are data in [src/course](src/course/). A unit has six short ones, ten
+### Lessons
+
+- Lessons are data in [topic-01](src/course/topic-01/) and [topic-02](src/course/topic-02/). A unit has six short ones, ten
   exercises in each apart from the story and radio. `npm test` checks every unit:
   counts, the mix of exercises, buildable tiles, both languages and both genders.
-- Every Polish word in a question, text or line opens its translation. They are in
-  [words.ts](src/course/topic-01/words.ts), and `npm test` names the missing ones.
-- **Can't listen now** and **Can't speak now** put such exercises off for 15
-  minutes. Opening a lesson that has nothing else ends the pause. Radio does not
-  hold up the path meanwhile.
-- The **Practice hub** (Центр занятий) is beside the path and never moves it: the
-  learner’s mistakes, words, dictations and dialogues by ear, phrases aloud, and
-  finished stories and radio. A mistake leaves the list once it is solved at the
-  first try without a hint. [practice.ts](src/course/practice.ts) builds the sets
-  from finished lessons.
-- **Words** lists what the units met so far teach, 19 or 20 words in each. A
-  lesson takes five: at most three that are due, then new ones. A new word is
-  chosen from three, a familiar one is recalled. Words of a new unit go into its
-  [vocabulary.ts](src/course/topic-01/vocabulary.ts).
+- An ordinary lesson, the 1st, 3rd and 6th of a unit, is never the same twice.
+  Each of its ten places has four exercises: the one in `unit-N.ts`, and an easier,
+  a similar and a harder one in `variants/`. When the lesson opens,
+  [variety.ts](src/course/variety.ts) takes one the learner has not met yet. How
+  hard it is follows the last answers: a mistake counts as much as four right ones.
 - The review in a unit is put together when it opens: mistakes first, then the
   expressions that are due, then new sentences and whatever was met longest ago.
   An expression comes back after 1, 3, 7, 16 and 35 days, and the day after a mistake.
-- Words of an answer can be dragged to another place in it.
+- After each unit a character may [call](src/course/topic-01/calls.ts). A call has
+  five turns and holds nothing up. The learner speaks or types. The microphone waits
+  out a pause, shows the words as it hears them, and a tap sends them at once. The AI
+  answers in character. Without it the replies in `calls.ts` listen for a day, an hour
+  or a word.
 - A week after a topic the path offers ten expressions from memory.
+- **Can't listen now** and **Can't speak now** put such exercises off for 15
+  minutes. Opening a lesson that has nothing else ends the pause. Radio does not
+  hold up the path meanwhile.
+- Words of an answer can be dragged to another place in it.
+- A typed answer may have one wrong letter in a word, unless that makes another
+  word: `włącz` is not a slip in `wyłącz`. The pairs are in `src/concert/twins.ts`.
+
+### Words
+
+- Every Polish word in a question, text or line opens its translation. `npm test`
+  names the missing ones, and those that two topics translate in different ways.
+  From there **More** opens the card of a word that has a page.
+- A unit teaches 19 to 21 words. They are in `vocabulary.ts`, and a new unit adds
+  its own there. Every word has a page in `dictionary/unit-N.ts` with an
+  explanation, short phrases, examples and the usual mistake.
+- Endings are never typed by hand. After a change of the vocabulary run
+  [word-forms.py](scripts/word-forms.py). After new exercises run
+  [word-twins.py](scripts/word-twins.py). Both use the grammatical dictionary SGJP
+  through Morfeusz 2 and say at the top how to install it. Then run prettier.
+- Every word has a living picture in `assets/words/`, drawn in code. `clear.mjs`
+  names the ones that two strangers matched with their words without a doubt, and
+  the pictures one could take for them. An exercise asks only about a clear picture,
+  and a double never stands beside it.
+- The **Practice hub** (Центр занятий) is beside the path and never moves it: the
+  learner’s mistakes, words, dictations and dialogues by ear, phrases aloud, and
+  finished stories, radio and calls. A mistake leaves the list once it is solved at
+  the first try without a hint. [practice.ts](src/course/practice.ts) builds the
+  sets from finished lessons.
+- A word lesson takes five words: at most three that are due, then new ones. A new
+  word is chosen from three, a familiar one is recalled. The **Dictionary** is an
+  album of all words. Those of a unit that has not begun are asleep.
+
+### Look
+
+- Colours are pairs, light and dark, in [palette.ts](src/ui/palette.ts), and `npm test`
+  checks their contrast. The browser gets them as CSS variables, and phones stay light.
+  The switch is in the settings; without a choice the device decides.
+- The font is Nunito, under the Open Font License, in `public/fonts`.
+- Characters, their homes, the road and the word pictures are SVG drawn by code:
+  `assets/mascots/`, `assets/scenery/`, `assets/words/`. The native app has fewer of
+  them, because it has no SVG.
+- During an exercise a character does something that fits it: reads, builds, listens,
+  writes. After an answer it stays glad or sorry until the learner goes on. Which
+  scene comes next is decided in [show.ts](src/mascots/show.ts).
+- The icon is Teodor. There is no web app manifest on purpose: an app that is
+  installed from Safari has a storage of its own and would begin without the progress.
+
+### Data
+
 - The local server writes lesson times and reported exercises to
   `apps/learner/course-log.jsonl`, which git ignores. Print a summary with
   `node apps/learner/scripts/course-log.mjs`.
@@ -177,7 +223,7 @@ bash supabase/scripts/local.sh start
 node apps/learner/scripts/configure-local.mjs
 npm run learner:export
 node apps/learner/scripts/readiness.mjs
-node apps/learner/scripts/serve.mjs
+npm run learner:serve
 ```
 
 For editing, `npm run learner:web` starts Metro web8085. **Offline browser restart requires the exported preview8086**, including its service worker. First load installs the shell. Online, a page load takes the current export; offline, or when the server does not answer within 2.5 seconds, it takes the saved shell. Starting a lesson verifies the bundle, media bytes and SHA256, and shell before labeling it offline-ready. Corrupt/missing media, storage errors and incomplete shell remain recoverable errors/online-only states.

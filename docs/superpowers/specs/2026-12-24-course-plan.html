@@ -71,6 +71,9 @@ em.r{border-color:var(--c3)}.map em{display:inline-block;margin-top:4px}
 .opt{border:1.5px dashed var(--line);border-radius:var(--r);padding:14px 16px;margin-top:16px;font-size:15.5px}.opt .seg{margin:10px 0 0}
 .ex{display:grid;grid-template-columns:1fr 1fr;gap:4px 22px;list-style:none;margin:8px 0 14px;padding:0}
 .ex li{padding:9px 0;border-top:1px solid var(--line)}.ex b{display:block}.ex span{color:var(--mut);font-size:15px}
+.again{border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;min-height:112px}
+.again small{display:block;color:var(--mut);font-size:13.5px}.again b{display:block;margin:4px 0 6px;font-weight:600}.again .pl{display:block}
+#more{background:var(--main);color:var(--onmain);border-color:var(--main)}
 /* ответы */
 .ans{list-style:none;margin:12px 0;padding:0;border-top:1px solid var(--line)}
 .ans li{display:grid;grid-template-columns:112px 1fr 1.05fr;gap:4px 14px;padding:10px 0;border-bottom:1px solid var(--line);align-items:baseline}
@@ -141,6 +144,21 @@ em.r{border-color:var(--c3)}.map em{display:inline-block;margin-top:4px}
 </section>
 
 <section>
+<h2>Один и тот же урок каждый раз другой</h2>
+<p class="mut">На каждом из десяти мест лежат четыре задания об одном и том же: основное, легче, похожее и труднее. Урок берёт то, что ещё не попадалось, и смотрит на последние ответы.</p>
+<p style="margin:0">Как шли последние ответы?</p>
+<div class="seg" id="lvl" role="group" aria-label="Как шли последние ответы" style="margin-top:8px"></div>
+<div class="again" aria-live="polite"><small id="vk"></small><b id="vr"></b><span class="pl" id="vp" lang="pl"></span></div>
+<div class="seg"><button type="button" id="more">Открыть урок ещё раз</button></div>
+<p class="mut" style="font-size:14px">Место 5 урока «Когда же?» в четвёртом разделе. Правильный ответ приближает к трудным заданиям, ошибка возвращает к лёгким вчетверо быстрее.</p>
+<div class="three">
+<div><small>Словарь</small><b>Страница у каждого слова</b>Живая картинка, объяснение без терминов, формы в коротких фразах, три примера и типичная ошибка.</div>
+<div><small>После раздела, по желанию</small><b>Видеозвонок героя</b>Пять реплик. Говоришь, печатаешь или берёшь готовый ответ, AI отвечает в характере героя.</div>
+<div><small>Центр занятий</small><b>То, что просится повторить</b>Ошибки, слова, задания на слух и вслух, пройденные истории, радио и звонки.</div>
+</div>
+</section>
+
+<section>
 <h2>Ответ не обязан совпасть слово в слово</h2>
 <p>Задание: «Давай встретимся в среду». Образец: <span class="pl" lang="pl">Spotkajmy się w środę.</span></p>
 <ul class="ans">
@@ -177,9 +195,10 @@ em.r{border-color:var(--c3)}.map em{display:inline-block;margin-top:4px}
 <section>
 <h2>Что дальше</h2>
 <ol class="steps">
-<li><span>Делаю целиком первую тему, «Встречи и планы»: 5 разделов, 30 уроков.</span></li>
-<li><span>Ты проходишь её. Смотрим, сколько занимает раздел и хочется ли открыть следующую тему.</span></li>
-<li><span>Делаю по одному пробному разделу из частей 2, 3 и 4. По ним видно, правда ли каждая часть труднее.</span></li>
+<li><span>Первая тема, «Встречи и планы», готова целиком: 30 уроков, по три запасных задания на каждое место, словарь на 96 слов с картинками и пять видеозвонков.</span></li>
+<li><span>Вторая тема, «Дом и соседи», тоже готова: 30 уроков с запасными заданиями, словарь на 101 слово с картинками и пять видеозвонков.</span></li>
+<li><span>Ты проходишь первую тему. Смотрим, сколько занимает раздел и хочется ли открыть следующую.</span></li>
+<li><span>По одному пробному разделу из частей 2, 3 и 4. По ним видно, правда ли каждая часть труднее.</span></li>
 <li><span>Потом остальные темы первой части, по четыре-пять за раз.</span></li>
 </ol>
 </section>
@@ -207,5 +226,11 @@ const N=['понять по толкованию','собрать из плит�
 const K={"a": ["Новые слова", [4, 4, 1, 1, 0]], "b": ["Новая конструкция", [3, 4, 3, 0, 0]], "p": ["Закрепление", [0, 5, 3, 2, 0]], "c": ["Повторение", [0, 4, 2, 2, 2]], "d": ["Итог", [0, 5, 1, 2, 2]]};let kind='a';
 function bar(){const v=K[kind][1];$('bar').innerHTML=v.map((n,i)=>('<span style="background:var('+C[i]+')"></span>').repeat(n)).join('');$('leg').innerHTML=v.map((n,i)=>n?'<li><i style="background:var('+C[i]+')"></i><b>'+n+'</b><span>'+(kind==='b'&&i===0?'сравнить примеры':N[i])+'</span></li>':'').join('')}
 seg($('kinds'),Object.entries(K).map(([k,v])=>[k,v[0]]),()=>kind,v=>{kind=v;bar()});bar();
+const V=[[2,'основное','Поезд отменили, поедем автобусом.','Odwołali pociąg, pojedziemy autobusem.'],[1,'легче','Ура, уроки отменили из-за снега!','Hurra, odwołali lekcje przez śnieg!'],[2,'похожее','Экскурсию отменили или все проспали?','Odwołali wycieczkę czy wszyscy zaspali?'],[3,'труднее','Маскарад отменили, когда я уже ехал в трамвае в костюме пингвина.','Bal przebierańców odwołali, kiedy jechałem już tramwajem w stroju pingwina.']];
+const CH={1:[.6,.4,0],2:[.25,.5,.25],3:[0,.4,.6]};let lvl=2,met=[];
+function take(){let r=V.filter(v=>!met.includes(v));if(!r.length){met=met.slice(-1);r=V.filter(v=>!met.includes(v))}
+ const w=r.map(v=>CH[lvl][v[0]-1]/r.filter(x=>x[0]===v[0]).length+.01);let n=Math.random()*w.reduce((a,b)=>a+b),v=r.find((_,i)=>(n-=w[i])<0)||r[0];
+ met.push(v);$('vk').textContent='Собери перевод · задание '+v[1];$('vr').textContent=v[2];$('vp').textContent=v[3]}
+seg($('lvl'),[[1,'Много ошибок'],[2,'Нормально'],[3,'Всё легко']],()=>lvl,v=>{lvl=v;met=[];take()});$('more').onclick=take;take();
 </script>
 </body></html>
