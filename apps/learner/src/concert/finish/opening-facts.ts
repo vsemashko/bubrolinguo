@@ -1,6 +1,7 @@
 import type { MascotId } from '../../mascots/assignment.ts';
 import { friendsOf } from '../../mascots/show.ts';
 import type { Session } from '../engine.ts';
+import { isActor, linesOf } from '../tale.ts';
 import { actors, type Actor, type Lang, type Lesson, type LessonKind } from '../schema.ts';
 
 /** What a lesson is, in a word: for a title and for the button that leads to it. */
@@ -27,7 +28,8 @@ export const kinds: Record<LessonKind, readonly [ru: string, en: string]> = {
 export const nextName = ({ kind }: Lesson, lang: Lang) =>
   lang === 'ru' ? 'Дальше: ' + kinds[kind][0] : 'Next: ' + kinds[kind][1];
 
-const lines = (l: Lesson) => l.tasks.flatMap((t) => t.lines ?? []);
+const lines = (l: Lesson) => l.tasks.flatMap(linesOf);
+const voices = (l: Lesson) => lines(l).flatMap(([who]) => (isActor(who) ? who : []));
 
 /** A story and a broadcast are announced before their first line, and not again in the middle. */
 export const opens = ({ lesson, log }: Session) =>
@@ -35,11 +37,11 @@ export const opens = ({ lesson, log }: Session) =>
 
 /** A broadcast belongs to the one who opens it, every other lesson to its host. */
 export const hostOf = (l: Lesson): Actor =>
-  l.kind === 'radio' ? (lines(l)[0]?.[0] ?? l.actor) : l.actor;
+  l.kind === 'radio' ? (voices(l)[0] ?? l.actor) : l.actor;
 
 /** Who stands on the stage: the host, then those who speak most. */
 export function castOf(l: Lesson, most = 4): Actor[] {
-  const said = lines(l).map(([actor]) => actor);
+  const said = voices(l);
   const host = hostOf(l);
   const often = (actor: Actor) =>
     said.filter((x) => x === actor).length + (actor === host ? said.length : 0);

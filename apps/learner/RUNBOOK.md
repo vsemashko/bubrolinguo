@@ -22,6 +22,15 @@ explains the levels and lesson types.
 - The review in a unit is put together when it opens: mistakes first, then the
   expressions that are due, then new sentences and whatever was met longest ago.
   An expression comes back after 1, 3, 7, 16 and 35 days, and the day after a mistake.
+- The second lesson of a unit is a story, in `stories.ts` of the topic. A narrator
+  tells it, and everybody in the scene, four at most, stands on the stage above the
+  text. A narrator's line may carry a `Stage`: the place, who is there, who is at
+  the other end of the phone (`far`) and whether it is `dark` outside. Six questions
+  in between ask what comes next, which word is missing or whether something is
+  true, and the pairs of words close it. `npm test` applies
+  [story-check.ts](src/course/story-check.ts): nobody speaks who is not there, and
+  the narrator names everyone who comes in. Rooms are those of the characters and
+  the sets in [sets.ts](src/mascots/sets.ts), drawn in `assets/mascots/places/`.
 - After each unit a character may [call](src/course/topic-01/calls.ts). A call has
   five turns and holds nothing up. The learner speaks or types. The microphone waits
   out a pause, shows the words as it hears them, and a tap sends them at once. The AI

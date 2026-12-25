@@ -1,6 +1,7 @@
 import { currentTask, type Answer, type Profile, type Session } from '../engine.ts';
 import { dayOf } from '../memory.ts';
 import { local, type Lang, type LessonKind, type Option } from '../schema.ts';
+import { linesOf } from '../tale.ts';
 
 type Known = Pick<Profile, 'mistakes' | 'memory'>;
 
@@ -90,10 +91,7 @@ function gain(s: Session, before: Known, after: Known): Fact | undefined {
   }
   if (told.includes(lesson.kind)) {
     const tasks = lesson.tasks.filter((t) => log.some((a) => a.id === t.id));
-    const lines = tasks.flatMap((t) => [
-      t.listen ?? '',
-      ...(t.lines ?? []).map(([, text]) => text),
-    ]);
+    const lines = tasks.flatMap((t) => [t.listen ?? '', ...linesOf(t).map(([, text]) => text)]);
     const value = wordCount(lines.join(' '));
     const aloud = ['radio', 'listen'].includes(lesson.kind);
     if (value) return { kind: aloud ? 'heard' : 'read', value };
@@ -154,6 +152,8 @@ export const fitting = <T>(parts: T[], width = ROOMY) =>
 
 export type Slip = {
   id: string;
+  /** What somebody has said, if the question is about it. */
+  heard?: string;
   /** What was asked. A sentence with a gap says it itself. */
   ask?: string;
   /** The right answer, with the rest of its sentence before and after it. */
@@ -192,9 +192,10 @@ export function slipsOf(s: Session, lang: Lang): Slip[] {
       // Only a translation is not in Polish.
       polish: !options.some((o) => typeof o === 'object' && 'ru' in o),
       ...(shows && { shows }),
+      ...(t.lines?.length === 1 && !t.fill && { heard: t.lines[0][1] }),
       why,
     };
-    const context = t.context && local(t.context, lang);
+    const context = t.fill?.[1] ?? (t.context && local(t.context, lang));
     const [head, ...tail] = context?.split(/_{2,}/) ?? [];
     if (tail.length && right) return { id, text: [head, right, tail.join('')], ...more };
     // The task itself says little when there is a sentence it is about.

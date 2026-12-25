@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, type ReactNode } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import type { MascotId } from '../mascots/assignment';
 import { Performer } from '../mascots/Mascot';
@@ -94,13 +94,17 @@ export function Outcome({
   children?: ReactNode;
 }) {
   const mark = useRef<View>(null);
-  const dense = useRoom() !== 'full';
+  const room = useRoom();
+  const { height } = useWindowDimensions();
   const { ink, icon } = moods[mood];
   useEffect(() => {
     if (paper) burst(mark.current, paper);
   }, [paper]);
   return (
-    <ScrollView style={[ui.scroll, dense && ui.lowScroll]} contentContainerStyle={ui.outcome}>
+    <ScrollView
+      style={[ui.scroll, room !== 'full' && ui.lowScroll, height < 600 && ui.tightScroll]}
+      contentContainerStyle={ui.outcome}
+    >
       <View ref={mark} style={[ui.mark, motion.pop, { backgroundColor: ink }]}>
         <Ionicons accessible={false} name={icon} size={26} color={moods[mood].ground} />
       </View>
@@ -167,6 +171,8 @@ const ui = StyleSheet.create({
   action: { width: 230 },
   scroll: { maxHeight: 260, flexGrow: 0 },
   lowScroll: { maxHeight: 208 },
+  // The main key has to stay on the screen.
+  tightScroll: { maxHeight: 148 },
   outcome: { flexDirection: 'row', gap: 12 },
   mark: {
     width: 42,

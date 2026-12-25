@@ -21,7 +21,7 @@ import { Key, MainKey, type Glyph } from '../../ui/Key';
 import { motion, web } from '../../ui/motion';
 import { c } from '../../ui/paint';
 import { Text } from '../../ui/Text';
-import { useWide } from '../../ui/Theme';
+import { useFlat, useWide } from '../../ui/Theme';
 import { useWayBack } from '../../ui/useWayBack';
 import { comesBack, neighbours, strengths, wordTraining, type AlbumUnit } from './collection';
 import type { Topic } from '../course';
@@ -70,7 +70,9 @@ export function WordPage({
 }) {
   const { lang } = profile;
   const tr = (ru: string, en: string) => (lang === 'ru' ? ru : en);
-  const wide = useWide();
+  const flat = useFlat();
+  /** An open book. On a phone on its side it fills the screen. */
+  const wide = useWide() || flat;
   const { width, height } = useWindowDimensions();
   useCover();
   useWayBack(onClose);
@@ -202,8 +204,12 @@ export function WordPage({
   );
 
   // The book is as high as the window. Below the picture there has to be room for the word.
-  const book = { width: Math.min(1180, width - 40), height: Math.min(900, height - 40) };
-  const left = Math.min(book.width / 2, book.height * 0.66);
+  const book = flat
+    ? { flex: 1, alignSelf: 'stretch' as const, borderRadius: 0 }
+    : { width: Math.min(1180, width - 40), height: Math.min(900, height - 40) };
+  const left = flat
+    ? Math.min(height * 0.95, width * 0.45)
+    : Math.min(book.width! / 2, book.height! * 0.66);
   return (
     <Modal transparent visible onRequestClose={Platform.OS === 'web' ? undefined : () => onClose()}>
       <SafeAreaView id="word-page" style={[s.root, !wide && ui.open, motion.page]}>
@@ -226,9 +232,11 @@ export function WordPage({
                     {picture}
                     {touched(StyleSheet.absoluteFill)}
                   </View>
-                  <ScrollView style={s.body} contentContainerStyle={[ui.leftText, ui.texts]}>
-                    {about}
-                  </ScrollView>
+                  {flat ? null : (
+                    <ScrollView style={s.body} contentContainerStyle={[ui.leftText, ui.texts]}>
+                      {about}
+                    </ScrollView>
+                  )}
                 </View>
                 {dock}
               </View>
@@ -241,6 +249,7 @@ export function WordPage({
                 onScroll={open ? hide : undefined}
                 scrollEventThrottle={60}
               >
+                {flat ? about : null}
                 {texts}
               </ScrollView>
             </View>

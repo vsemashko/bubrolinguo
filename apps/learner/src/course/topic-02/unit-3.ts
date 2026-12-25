@@ -13,6 +13,7 @@ import {
   write,
 } from '../author.ts';
 import type { Unit } from '../course.ts';
+import { twoInTheMorning } from './stories.ts';
 
 const id = 't02u3';
 
@@ -210,142 +211,6 @@ const polite = lesson(
       ]
     ),
   ]
-);
-
-const story = lesson(
-  id + 'l2',
-  'story',
-  'rudek',
-  ['Два часа ночи', 'Two in the morning'],
-  [
-    'Глубокая ночь, а соседи не спят. Кто начал?',
-    'It’s the middle of the night, and the neighbours are wide awake. Who started it?',
-  ],
-  [
-    scene(
-      'Po co pan Rudek przyszedł do Karoliny?',
-      {
-        lines: [
-          ['karolina', 'Pan Rudek? O drugiej w nocy? Co u pana słychać?'],
-          ['rudek', 'Przepraszam, że przeszkadzam. U mnie słychać pani muzykę. Całą.'],
-          ['karolina', 'Ojej! Dlaczego pan wcześniej nie zapukał?'],
-          ['rudek', 'Pukałem. Łyżką w kaloryfer. Trzy razy.'],
-          ['karolina', 'Nic nie słyszałam, muzyka była za głośna!'],
-          ['rudek', 'No właśnie. Czy mogłaby pani trochę ściszyć muzykę?'],
-        ],
-      },
-      ['Żeby pożyczyć łyżkę.', 'Żeby poprosić o ciszę.', 'Żeby posłuchać muzyki.'],
-      1,
-      ['О чём он просит в самом конце?', 'What does he ask for at the very end?'],
-      [
-        'На co słychać? Рудек отвечает дословно: слышно музыку. А жалуется по всем правилам: извинение, факт, просьба.',
-        'Rudek takes co słychać? word for word: he can hear her music. And he complains by the book: sorry, fact, request.',
-      ]
-    ),
-    scene(
-      'Co się stanie, kiedy Karolina ściszy muzykę?',
-      {
-        lines: [
-          ['karolina', 'Chętnie bym ściszyła, ale wtedy słychać Bocianę. Proszę posłuchać.'],
-          ['rudek', 'Rzeczywiście. Myślałem, że to kot.'],
-          ['karolina', 'Bociano! Mogłabyś śpiewać trochę ciszej?'],
-          ['bociana', 'Kochana, ja po dziewiątej nigdy nie śpiewam! Ja protestuję!'],
-          ['karolina', 'Protestujesz? Dlaczego?'],
-          ['bociana', 'Bo nade mną ktoś chodzi! W butach! Od pierwszej w nocy!'],
-        ],
-      },
-      [
-        'Bociana będzie słyszeć Karolinę.',
-        'Pan Rudek od razu zaśnie.',
-        'Karolina będzie słyszeć Bocianę.',
-      ],
-      2,
-      ['Каролина включила музыку не просто так.', 'Karolina has a reason for playing music.'],
-      [
-        'Słychać Bocianę – слышно Бочану. Тот, кого слышно, стоит в винительном падеже.',
-        'Słychać Bocianę: you can hear Bociana. The one who is heard stands in the accusative.',
-      ]
-    ),
-    scene(
-      'Kto budzi profesora?',
-      {
-        lines: [
-          [
-            'karolina',
-            'Panie profesorze, przepraszam, że tak późno. Czy mógłby pan chodzić trochę ciszej?',
-          ],
-          [
-            'professor',
-            'Najmocniej państwa przepraszam! Od soboty co noc ktoś do mnie puka. Zawsze trzy razy.',
-          ],
-          ['karolina', 'I dlatego chodzi pan w butach?'],
-          [
-            'professor',
-            'Nie mogę przecież przyjąć gościa w kapciach! Ale zanim założę buty, już nikogo nie ma.',
-          ],
-          ['karolina', 'Dziwny gość.'],
-          ['professor', 'Bardzo dziwny. Moim zdaniem puka łyżką.'],
-        ],
-      },
-      ['Pan Rudek.', 'Karolina.', 'Bociana.'],
-      0,
-      ['Кто сегодня уже говорил про ложку?', 'Who has already mentioned a spoon tonight?'],
-      [
-        'Три раза и ложкой: так стучал Рудек, только не в дверь, а по батарее. Трубы разносят звук по всему дому.',
-        'Three times, with a spoon: that was Rudek, only on a radiator and not on a door. The pipes carry it through the whole house.',
-      ]
-    ),
-    scene(
-      'Dlaczego sąsiedzi nie śpią?',
-      {
-        lines: [
-          ['bociana', 'Łyżką? A ja myślałam, że to brawa!'],
-          ['karolina', 'Panie Rudku, dlaczego pan patrzy w sufit?'],
-          ['rudek', 'Ładny sufit.'],
-          [
-            'karolina',
-            'Czyli pan puka, profesor chodzi, Bociana protestuje, a ja puszczam muzykę…',
-          ],
-          ['rudek', '…a ja pukam. Rozumiem.'],
-        ],
-      },
-      [
-        'Karolina zaprosiła sąsiadów na imprezę.',
-        'Każdy hałasuje, bo słyszy kogoś innego.',
-        'Kaloryfery same zaczęły stukać.',
-      ],
-      1,
-      ['Каролина перечисляет всех по порядку.', 'Karolina goes through everybody in order.'],
-      [
-        'Это круг: Рудека будит музыка Каролины, профессора – стук Рудека, Бочану – шаги профессора, а Каролину – Бочана.',
-        'It’s a circle: Karolina’s music wakes Rudek, his knocking wakes the professor, the professor’s footsteps wake Bociana, and Bociana wakes Karolina.',
-      ]
-    ),
-    scene(
-      'Dlaczego prośba pana Rudka jest zabawna?',
-      {
-        lines: [
-          ['professor', 'Proponuję tak: na trzy wszyscy przestajemy. Raz, dwa, trzy!'],
-          ['szarlotka', 'Ale cisza! Właśnie wstałam! To szybko opowiem o pralce…'],
-          ['karolina', 'Nie teraz, Szarlotko!'],
-          ['bociana', 'Kochani, teraz jest za cicho. W ogóle nie zasnę.'],
-          ['rudek', 'Pani Bociano… Czy mogłaby pani zaśpiewać kołysankę? Tylko cicho.'],
-        ],
-      },
-      [
-        'Myśli, że Bociana jest kotem.',
-        'Nie zna żadnej kołysanki.',
-        'Przyszedł po ciszę, a prosi o śpiew.',
-      ],
-      2,
-      ['Зачем он сегодня поднялся по лестнице?', 'Why did he climb the stairs tonight?'],
-      [
-        'Kołysanka – колыбельная. Рудек терпеть не может шум, но в полной тишине не спится даже ему.',
-        'A kołysanka is a lullaby. Rudek can’t stand noise, but not even he can sleep in total silence.',
-      ]
-    ),
-  ],
-  { once: true, glossary: { raz: bi('раз', 'one') } }
 );
 
 const practice = lesson(
@@ -1013,7 +878,7 @@ export const unit3: Unit = unit({
     słychać: ['słychać'],
     'przepraszam, że': ['przepraszam że', 'przepraszamy że'],
   },
-  lessons: [polite, story, practice, radio, review, final],
+  lessons: [polite, twoInTheMorning, practice, radio, review, final],
   reserve: group(id + 'r', [
     tiles(
       ['Простите, что столько раз извиняюсь.', 'I’m sorry for apologising so many times.'],
@@ -1458,7 +1323,6 @@ export const unit3: Unit = unit({
 
 /** Translations that topic 1 does not have, or has with another meaning. */
 export const words: Words = {
-  'ale cisza': ['какая тишина', 'what silence'],
   anonimowo: ['анонимно', 'anonymously'],
   'aparat słuchowy': ['слуховой аппарат', 'a hearing aid'],
   autobusie: ['автобусе', 'a bus'],
@@ -1471,19 +1335,13 @@ export const words: Words = {
   całą: ['всю', 'all of it'],
   'całą drogę': ['всю дорогу', 'all the way'],
   'całe przedszkole': ['весь детский сад', 'the whole nursery school'],
-  'chętnie bym ściszyła': ['я бы с радостью сделала тише', 'I’d love to turn it down'],
   chodzi: ['ходит', 'is walking'],
-  'chodzi pan': ['вы ходите', 'you’re walking about'],
   chodzić: ['ходить', 'walk'],
   ciekawe: ['интересно', 'I wonder'],
   ciężary: ['штангу и гири', 'the weights'],
   'cisza nocna': ['ночная тишина (с 22 до 6)', 'quiet hours at night'],
   ciszej: ['тише', 'more quietly'],
   'co szef o nas myśli': ['что шеф о нас думает', 'what the boss thinks of us'],
-  'co u pana słychać': [
-    'как у вас дела (дословно: что у вас слышно)',
-    'how are you (literally: what can you hear at your place)',
-  ],
   codziennie: ['каждый день', 'every day'],
   częściej: ['чаще', 'more often'],
   'czy mogliby państwo': ['не могли бы вы (нескольким людям)', 'could you (to several people)'],
@@ -1501,7 +1359,6 @@ export const words: Words = {
   'do mnie puka': ['стучит ко мне в дверь', 'knocks at my door'],
   'do nas': ['нам', 'to us'],
   dziecko: ['ребёнок', 'the baby'],
-  dziwny: ['странный', 'strange'],
   'dzwoni budzik': ['звонит будильник', 'the alarm rings'],
   'dzwoni pół godziny': ['звонит полчаса', 'it rings for half an hour'],
   głośniej: ['громче', 'louder'],
@@ -1511,7 +1368,6 @@ export const words: Words = {
   hałasować: ['шуметь', 'making noise'],
   'inni pasażerowie': ['другие пассажиры', 'the other passengers'],
   'jaki piękny list': ['какое прекрасное письмо', 'what a beautiful letter'],
-  'już nikogo nie ma': ['уже никого нет', 'there’s nobody there any more'],
   klaskać: ['хлопать', 'clap'],
   kołysankę: ['колыбельную', 'a lullaby'],
   'koncert życzeń': ['концерт по заявкам', 'the request show'],
@@ -1534,7 +1390,6 @@ export const words: Words = {
   mógłbyś: ['не мог бы ты', 'could you'],
   'mówi o wiele': ['говорит намного', 'speaks much'],
   mówimy: ['говорим', 'we say'],
-  muzyka: ['музыка', 'the music'],
   muzyką: ['музыкой', 'the music'],
   muzykę: ['музыку', 'the music'],
   muzyki: ['музыки', 'music'],
@@ -1570,7 +1425,6 @@ export const words: Words = {
   'o pralce': ['о стиральной машине', 'about the washing machine'],
   'o swoim głosie': ['о своём голосе', 'about his voice'],
   'od dwudziestej drugiej': ['с 22 часов', 'from 10 p.m.'],
-  'od pierwszej w nocy': ['с часу ночи', 'since one in the morning'],
   'od soboty co noc': ['с субботы каждую ночь', 'every night since Saturday'],
   oddychać: ['дышать', 'breathe'],
   odkładać: ['опускать на пол', 'put down'],
@@ -1583,7 +1437,6 @@ export const words: Words = {
   'pani muzykę': ['вашу музыку', 'your music'],
   perkusję: ['барабанную установку', 'a drum kit'],
   pilota: ['пульт', 'the remote'],
-  'po dziewiątej': ['после девяти', 'after nine'],
   'po tygodniu': ['через неделю', 'after a week'],
   podpis: ['подпись', 'signed'],
   podpisu: ['подписи', 'a signature'],
@@ -1591,15 +1444,12 @@ export const words: Words = {
   'poszło o ciszę nocną': ['поссорились из-за ночной тишины', 'they fell out over quiet hours'],
   powoli: ['медленно', 'slowly'],
   'pół roku': ['полгода', 'six months'],
-  profesora: ['профессора', 'the professor'],
   proponuję: ['предлагаю', 'I suggest'],
   prosił: ['просил', 'asked'],
   'proszę państwa': ['дамы и господа', 'ladies and gentlemen'],
   'proszę posłuchać': ['послушайте', 'have a listen'],
-  'prośba pana rudka': ['просьба пана Рудека', 'Mr Rudek’s request'],
   prośby: ['просьбы', 'requests'],
   protestuje: ['протестует', 'is protesting'],
-  protestujesz: ['протестуешь', 'you’re protesting'],
   protestuję: ['протестую', 'I’m protesting'],
   przeczytać: ['прочитать', 'read'],
   przeczytam: ['прочитаю', 'I’ll read out'],
@@ -1607,10 +1457,7 @@ export const words: Words = {
   przestajemy: ['перестаём', 'we stop'],
   przeszkadzam: ['мешаю', 'I’m disturbing you'],
   'przyjąć gościa': ['принять гостя', 'receive a guest'],
-  'przyszedł do karoliny': ['пришёл к Каролине', 'came to see Karolina'],
-  puka: ['стучит', 'knocks'],
   pukałem: ['я стучал', 'I did knock'],
-  pukam: ['стучу', 'I knock'],
   'pusta kartka': ['пустой лист', 'a blank sheet'],
   puszczam: ['включаю', 'I put on'],
   radio: ['радио', 'the radio'],
@@ -1626,7 +1473,6 @@ export const words: Words = {
   'skąd wiemy': ['откуда мы знаем', 'how do we know'],
   'słabo cię słychać': ['тебя плохо слышно', 'I can barely hear you'],
   słuchawki: ['наушники', 'headphones'],
-  słychać: ['слышно', 'you can hear'],
   słyszałam: ['я слышала', 'I heard'],
   słyszy: ['слышит', 'he hears'],
   spadają: ['падают', 'are falling down'],
@@ -1639,22 +1485,17 @@ export const words: Words = {
   szepcze: ['шепчет', 'whispers'],
   szepczę: ['шепчу', 'I’m whispering'],
   'szukam go od soboty': ['ищу его с субботы', 'I’ve been looking for it since Saturday'],
-  ściszy: ['сделает тише', 'turns down'],
   ściszyć: ['сделать тише', 'turn down'],
   ściszyliśmy: ['мы сделали тише', 'we turned down'],
   ściszył: ['сделал тише', 'turned down'],
   śpiewasz: ['поёшь', 'you sing'],
-  'tak późno': ['так поздно', 'so late'],
   tańczymy: ['танцуем', 'we’re dancing'],
   telewizor: ['телевизор', 'the television'],
   'ten program': ['эта передача', 'this programme'],
   'tę bajkę': ['этот мультик', 'this cartoon'],
-  'to brawa': ['это аплодисменты', 'it was applause'],
   'to jest': ['это', 'this is'],
-  'to kot': ['это кот', 'it was a cat'],
   'to miało być': ['это должно было быть', 'it was supposed to be'],
   'to od pana': ['это от вас', 'is this from you'],
-  trochę: ['немного', 'a bit'],
   'tu nic nie ma': ['здесь ничего нет', 'there’s nothing here'],
   'u fryzjera': ['у парикмахера', 'at the hairdresser’s'],
   'u nas': ['у нас', 'at our place'],
@@ -1668,16 +1509,12 @@ export const words: Words = {
   'w sufit': ['в потолок', 'at the ceiling'],
   wasze: ['ваши', 'your'],
   wiertarkę: ['дрель', 'a drill'],
-  'właśnie wstałam': ['я только что встала', 'I’ve just got up'],
   'wstydzicie się': ['вы стесняетесь', 'are you too shy'],
   'z trzeciego piętra': ['с четвёртого этажа', 'on the third floor'],
   'z wyrazami szacunku': ['с уважением', 'yours respectfully'],
   'za cicho': ['слишком тихо', 'too quiet'],
-  'za głośna': ['слишком громкая', 'too loud'],
-  zabawna: ['забавная', 'funny'],
   zabrakło: ['не хватило', 'was missing'],
   zadowolony: ['доволен', 'pleased'],
-  założę: ['надену', 'I put on'],
   założyć: ['надеть', 'put on'],
   zaprosił: ['пригласил', 'has invited'],
   zapukać: ['постучать', 'to knock'],

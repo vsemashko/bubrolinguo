@@ -188,6 +188,27 @@ test('a mistake comes with its question, the right answer and the reason', () =>
   assert(!translated.polish, 'a translation is not read aloud');
 });
 
+test('a mistake about what somebody has said shows these words again', () => {
+  const slip = (t: Partial<Task>) =>
+    slipsOf(
+      play(lesson([{ ...gap('a'), context: undefined, ...t } as Task]), ['no', 'yes']).session,
+      'ru'
+    )[0];
+  const prompt = 'Kto śpi?';
+  const said = slip({ prompt, lines: [['rudek', 'Śpię.']] });
+  assert.deepEqual([said.heard, said.ask], ['Śpię.', 'Kto śpi?']);
+  const talk = slip({
+    prompt,
+    lines: [
+      ['karolina', 'Gdzie jest pan Rudek?'],
+      ['teodor', 'Śpi.'],
+    ],
+  });
+  assert.equal(talk.heard, undefined, 'a talk is too long for it');
+  const line = slip({ prompt, lines: [], fill: ['rudek', 'Mam ___ o szóstej.'] });
+  assert.deepEqual(line.text, ['Mam ', 'okienko', ' o szóstej.']);
+});
+
 test('a mistake with a picture shows the picture again', () => {
   const shown = (t: Partial<Task>) =>
     slipsOf(

@@ -12,6 +12,7 @@ import {
   write,
 } from '../author.ts';
 import type { Unit } from '../course.ts';
+import { nextFriday } from './stories.ts';
 
 const id = 't01u3';
 
@@ -160,126 +161,6 @@ const words = lesson(
       ]
     ),
   ]
-);
-
-const story = lesson(
-  id + 'l2',
-  'story',
-  'professor',
-  ['В следующую пятницу', 'Next Friday'],
-  ['Профессор всех пригласил. Но когда?', 'The professor has invited everyone. But when?'],
-  [
-    scene(
-      'Dziś jest środa. Który piątek ma na myśli profesor?',
-      {
-        lines: [
-          ['professor', 'Zapraszam na mój wykład w przyszły piątek. Będzie ciasto.'],
-          ['karolina', 'W przyszły piątek, czyli pojutrze?'],
-          ['professor', 'Nie, nie. Mam na myśli przyszły, a nie najbliższy.'],
-          ['dzejson', 'Dla mnie najbliższy to przyszły. Przecież jeszcze go nie było.'],
-          ['professor', 'Panie Dzejsonie, to jest logika, a nie siłownia.'],
-          ['dzejson', 'A ciasto? Też dopiero w przyszłym tygodniu?'],
-        ],
-      },
-      ['Piątek w tym tygodniu.', 'Piątek w następnym tygodniu.', 'Każdy piątek miesiąca.'],
-      1,
-      ['Что профессор ответил на pojutrze?', 'What did the professor say to pojutrze?'],
-      [
-        'Ближайшая пятница – послезавтра, а он говорит о следующей. Przyszły piątek поляки и сами часто уточняют.',
-        'The nearest Friday is in two days, and he means the one after. Poles often have to check przyszły piątek too.',
-      ]
-    ),
-    scene(
-      'Co pomylił Dzejson?',
-      {
-        lines: [
-          ['dzejson', 'Halo, Karolina? Jestem pod uniwersytetem. Gdzie wy wszyscy jesteście?'],
-          ['karolina', 'W domu. Wykład jest dopiero za tydzień.'],
-          ['dzejson', 'Jak to? Profesor powiedział: w piątek. A dziś jest piątek.'],
-          ['karolina', 'Chodziło mu o następny.'],
-          ['dzejson', 'Ale ja już przyniosłem widelec!'],
-        ],
-      },
-      ['Godzinę wykładu.', 'Miejsce wykładu.', 'Tydzień.'],
-      2,
-      ['День недели он запомнил верно.', 'He got the day of the week right.'],
-      [
-        'Место и день верные, но он пришёл на неделю раньше.',
-        'The place and the day are right, but he’s a week early.',
-      ]
-    ),
-    scene(
-      'Jak Teodor tłumaczy zamknięte drzwi?',
-      {
-        lines: [
-          ['karolina', 'Dziwne. Jest piątek, jest osiemnasta, a drzwi są zamknięte.'],
-          ['teodor', 'Może się przesłyszeliśmy? Może chodziło o szóstą rano?'],
-          ['karolina', 'Teodorze, nikt nie prowadzi wykładów o szóstej rano.'],
-          ['teodor', 'Ja prowadzę. Dla siebie. Przed lustrem.'],
-          ['karolina', 'Dzwonię do profesora.'],
-        ],
-      },
-      [
-        'Może źle usłyszeli godzinę.',
-        'Może profesor zgubił klucz.',
-        'Może wykład już się skończył.',
-      ],
-      0,
-      ['Что значит przesłyszeliśmy się?', 'What does przesłyszeliśmy się mean?'],
-      [
-        'Шесть вечера – osiemnasta, а просто szósta может быть и утром. Теодор думает, что они ослышались.',
-        'Six in the evening is osiemnasta, while szósta alone can be the morning. Teodor thinks they misheard.',
-      ]
-    ),
-    scene(
-      'Dlaczego nikt nie wiedział o sobocie?',
-      {
-        lines: [
-          ['karolina', 'Panie profesorze, stoimy pod drzwiami. Gdzie pan jest?'],
-          ['professor', 'W domu. Piekę ciasto na jutro.'],
-          ['karolina', 'Na jutro? Czyli wykład jest w sobotę?!'],
-          ['professor', 'Oczywiście. W piątek sala była zajęta. Nie pisałem o tym?'],
-          ['karolina', 'Nie, panie profesorze. Nie pisał pan.'],
-          ['professor', 'Hm. Napisać napisałem. Ale chyba nie wysłałem.'],
-        ],
-      },
-      [
-        'Karolina nie przeczytała wiadomości.',
-        'Wiadomość nie została wysłana.',
-        'Profesor dopiero dziś zmienił zdanie.',
-      ],
-      1,
-      ['Что стало с его сообщением?', 'What happened to his message?'],
-      [
-        'Napisać napisałem – написать-то написал. Но, похоже, так и не отправил.',
-        'Napisać napisałem means “I did write it”. Apparently, he never sent it.',
-      ]
-    ),
-    scene(
-      'Dlaczego temat wykładu jest zabawny?',
-      {
-        lines: [
-          ['professor', 'Witam państwa! Temat wykładu: „Jak unikać nieporozumień”.'],
-          ['karolina', 'Pan żartuje, prawda?'],
-          ['professor', 'Skądże. Pracuję nad tym od dwudziestu lat.'],
-          ['dzejson', 'A gdzie ciasto?'],
-          ['professor', 'Ciasto? Ciasto będzie w przyszły piątek.'],
-        ],
-      },
-      [
-        'Bo profesor zapomniał, o czym mówi.',
-        'Bo profesor sam wywołał całe to nieporozumienie.',
-        'Bo wykład jest tylko o cieście.',
-      ],
-      1,
-      ['Из-за кого все перепутали день?', 'Who made everyone get the day wrong?'],
-      [
-        'Он учит избегать недоразумений, а сам только что запутал всех. И с пирогом всё начинается снова.',
-        'He teaches people to avoid misunderstandings and has just caused one. And with the cake it starts all over.',
-      ]
-    ),
-  ],
-  { once: true }
 );
 
 const practice = lesson(
@@ -733,7 +614,7 @@ export const unit3: Unit = unit({
     'przesłyszeć się': ['przesłyszałem', 'przesłyszał', 'przesłyszała'],
     nieporozumienie: ['nieporozumienie', 'nieporozumienia'],
   },
-  lessons: [words, story, practice, radio, review, final],
+  lessons: [words, nextFriday, practice, radio, review, final],
   reserve: group(id + 'r', [
     tiles(
       ['Ты имеешь в виду старый адрес?', 'Do you mean the old address?'],

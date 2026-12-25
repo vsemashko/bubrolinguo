@@ -3,7 +3,7 @@ import { sameWords } from './grade.ts';
 import { hush, read } from './reader.ts';
 import type { Failure, Listening } from './voice.ts';
 import { clipKey, profiles, voiceOf } from './voice-profiles.ts';
-import type { Actor, Line } from './schema.ts';
+import type { Line, Speaker } from './schema.ts';
 
 type Mode = 'speaking' | 'listening' | Failure | null;
 type Recognition = {
@@ -33,7 +33,7 @@ const enoughFor = (text: string, rate: number) => 8000 + (text.length * 250) / r
 /** One audio owner per lesson. A cancelled request must never update a later answer. */
 export function browserVoice(
   browser: Browser,
-  update: (mode: Mode, actor?: Actor, line?: Line) => void,
+  update: (mode: Mode, actor?: Speaker, line?: Line) => void,
   /** What has been understood while the learner is still speaking. */
   hear: (text: string) => void = () => undefined
 ) {

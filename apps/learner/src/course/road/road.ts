@@ -8,6 +8,7 @@ import {
 } from '../../concert/schema.ts';
 import type { Doing } from '../../mascots/show.ts';
 import type { Paint } from '../../ui/palette.ts';
+import { isActor } from '../../concert/tale.ts';
 import type { Unit } from '../course.ts';
 
 /** On the left or on the right. */
@@ -326,7 +327,7 @@ export const hostOf = ({ call, lessons }: Pick<Unit, 'call' | 'lessons'>): Actor
 
 /** Who waits at the stone of a lesson: its actor, or somebody else in it if that one is at home. */
 export function waitingFor({ actor, tasks }: Lesson, host: Actor): Actor {
-  const talking = tasks.flatMap((t) => t.lines ?? []).map(([who]) => who);
+  const talking = tasks.flatMap((t) => t.lines ?? []).flatMap(([who]) => (isActor(who) ? who : []));
   return [actor, ...talking, ...everybody].find((who) => who !== host)!;
 }
 

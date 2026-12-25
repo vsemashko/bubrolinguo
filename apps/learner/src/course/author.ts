@@ -6,6 +6,7 @@ import {
   type LessonKind,
   type Line,
   type Reply,
+  type Speaker,
   type Task,
 } from '../concert/schema.ts';
 import type { Unit } from './course.ts';
@@ -136,6 +137,74 @@ export const scene = (
   correct: [correct],
   hint: both(hint),
   why: both(why),
+});
+
+type Said = [who: Speaker, text: string];
+const nextOf: Record<Speaker, string> = {
+  narrator: 'Co będzie dalej?',
+  karolina: 'Co odpowie Karolina?',
+  teodor: 'Co odpowie Teodor?',
+  rudek: 'Co odpowie pan Rudek?',
+  professor: 'Co odpowie profesor?',
+  szarlotka: 'Co odpowie Szarlotka?',
+  bociana: 'Co odpowie Bociana?',
+  dzejson: 'Co odpowie Dzejson?',
+};
+/** In a story: the right option is the next line, and `who` says it. */
+export const next = (
+  lines: Line[],
+  who: Speaker,
+  options: string[],
+  correct: number,
+  hint: Pair,
+  why: Pair
+): Draft => ({ ...scene(nextOf[who], { lines }, options, correct, hint, why), fill: [who, '___'] });
+
+/** In a story: a word is missing in the next line. */
+export const missing = (
+  lines: Line[],
+  fill: Said,
+  options: string[],
+  correct: number,
+  hint: Pair,
+  why: Pair
+): Draft => ({
+  ...scene(
+    options.some((o) => o.includes(' ')) ? 'Czego tu brakuje?' : 'Którego słowa brakuje?',
+    { lines },
+    options,
+    correct,
+    hint,
+    why
+  ),
+  fill,
+});
+
+/** In a story: is it so? */
+export const fact = (
+  statement: string,
+  lines: Line[],
+  isTrue: boolean,
+  hint: Pair,
+  why: Pair
+): Draft =>
+  scene(
+    'Prawda czy fałsz? ' + statement,
+    { lines },
+    ['Prawda', 'Fałsz'],
+    isTrue ? 0 : 1,
+    hint,
+    why
+  );
+
+/** The last lines of a story, and the words that are worth taking along. */
+export const finale = (lines: Line[], pairs: [string, ...Pair][]): Draft => ({
+  kind: 'pairs',
+  prompt: bi('Составь пары.', 'Match the pairs.'),
+  lines,
+  pairs: pairs.map(([pl, ru, en]) => [pl, bi(ru, en)]),
+  hint: bi('Все эти слова были в истории.', 'All of these words were in the story.'),
+  why: bi('Все эти слова были в истории.', 'All of these words were in the story.'),
 });
 
 export const translate = (source: Pair, answers: string[], hint: Pair, why: Pair): Draft => ({

@@ -14,6 +14,7 @@ import {
   write,
 } from '../author.ts';
 import type { Unit } from '../course.ts';
+import { pageSeventeen } from './stories.ts';
 
 const id = 't02u1';
 
@@ -182,154 +183,6 @@ const before = lesson(
     ),
   ],
   { glossary: { zdążymy: bi('успеем', 'we’ll have time to') } }
-);
-
-const story = lesson(
-  id + 'l2',
-  'story',
-  'szarlotka',
-  ['Страница семнадцать', 'Page seventeen'],
-  [
-    'Шарлотка дома одна, а из-под стиральной машины льётся вода.',
-    'Szarlotka is home alone, and water is pouring out from behind the washing machine.',
-  ],
-  [
-    scene(
-      'Dlaczego Szarlotka dzwoni do Teodora?',
-      {
-        lines: [
-          ['szarlotka', 'Halo, Teodor? W naszej łazience pływa dywanik!'],
-          ['teodor', 'Jak to pływa? Szarlotko, jest szósta rano, siedzę w pociągu.'],
-          [
-            'szarlotka',
-            'Chciałam zrobić pranie, zanim wstanie słońce. Odpadła jakaś rura i zza pralki leje się woda!',
-          ],
-          [
-            'teodor',
-            'Spokojnie. Mamy na to instrukcję. Zielony segregator, strona siedemnasta. Leży na pralce.',
-          ],
-          ['szarlotka', 'Już nie leży! Właśnie przepłynął obok mnie!'],
-        ],
-      },
-      ['Nie może znaleźć segregatora.', 'W łazience leje się woda.', 'Boi się, że Teodor zaśpi.'],
-      1,
-      ['Почему поплыл коврик?', 'Why is the bath mat floating?'],
-      [
-        'Zza pralki leje się woda – из-за стиральной машины льётся вода. А папку искать не надо: она только что проплыла мимо.',
-        'Zza pralki leje się woda: water is pouring out from behind the washing machine. She doesn’t need to look for the binder. It’s just floated past.',
-      ]
-    ),
-    scene(
-      'Co trzeba było zrobić najpierw?',
-      {
-        lines: [
-          ['teodor', 'Nie szkodzi, znam tę stronę na pamięć. Słuchaj. Zanim wyłączysz prąd…'],
-          ['szarlotka', 'Wyłączyłam!'],
-          ['teodor', '…znajdź latarkę.'],
-          ['szarlotka', 'Aha. Teodorze? Nic nie widzę.'],
-          ['teodor', 'Proszę cię, słuchaj do końca!'],
-        ],
-      },
-      ['Znaleźć latarkę.', 'Wyłączyć prąd.', 'Zapalić światło.'],
-      0,
-      [
-        'Дослушай Теодора до конца. Шарлотка не смогла.',
-        'Listen to Teodor right to the end. Szarlotka couldn’t.',
-      ],
-      [
-        'Zanim wyłączysz prąd, znajdź latarkę: сначала фонарик, потом электричество. Шарлотка сделала то, что услышала первым.',
-        'Zanim wyłączysz prąd, znajdź latarkę: first the torch, then the power. Szarlotka did whatever she heard first.',
-      ]
-    ),
-    scene(
-      'Dlaczego woda jest już w kuchni?',
-      {
-        lines: [
-          ['teodor', 'Punkt drugi. Zanim otworzysz drzwi…'],
-          ['szarlotka', 'Otworzyłam! Od razu coś widać!'],
-          ['teodor', '…połóż ręczniki na progu.'],
-          ['szarlotka', 'Ojej. Woda już płynie do kuchni. Razem z dywanikiem.'],
-        ],
-      },
-      [
-        'Ręczniki na progu były za mokre.',
-        'Teodor zapomniał zamknąć drzwi.',
-        'Szarlotka za wcześnie otworzyła drzwi.',
-      ],
-      2,
-      ['Что Теодор не успел договорить?', 'What didn’t Teodor get to say in time?'],
-      [
-        'Próg – порог. Сначала полотенца, потом дверь, но Шарлотка снова оказалась быстрее инструкции.',
-        'Próg is the threshold. First the towels, then the door, but Szarlotka was quicker than the instructions again.',
-      ]
-    ),
-    scene(
-      'Dlaczego rada Karoliny pomogła?',
-      {
-        lines: [
-          [
-            'karolina',
-            'Halo, tu Karolina! Mam jedną minutę, zaraz wchodzę na antenę. Dlaczego pan Rudek pisze, że słyszy morze?',
-          ],
-          ['teodor', 'Karolino, jesteśmy dopiero przy punkcie drugim.'],
-          [
-            'karolina',
-            'Szarlotko, zakręć zawór za pralką, zanim zalejemy sąsiadów! To mieszkanie pana Rudka! Nie odda nam kaucji!',
-          ],
-          ['szarlotka', 'Zakręciłam! Już nie leci!'],
-          ['teodor', 'Ale zawór jest dopiero w punkcie dziewiątym…'],
-        ],
-      },
-      [
-        'Karolina sama zakręciła zawór.',
-        'Najważniejsza rzecz była na początku.',
-        'Karolina przeczytała całą instrukcję.',
-      ],
-      1,
-      [
-        'С чего начинает Каролина, а с чего Теодор?',
-        'How does Karolina start her sentence, and how does Teodor?',
-      ],
-      [
-        'Каролина начала с главного: zakręć zawór. А zanim оставила на конец, когда Шарлотка уже сделала то, что нужно.',
-        'Karolina started with what mattered, zakręć zawór, and left zanim for the end. By then Szarlotka had already done the right thing.',
-      ]
-    ),
-    scene(
-      'Jak pan Rudek mówi o wodzie w kuchni?',
-      {
-        lines: [
-          ['szarlotka', 'Tylko że pokrętło zostało mi w łapie. Co mam z nim zrobić?'],
-          ['karolina', 'Nie teraz, Szarlotko! Ktoś puka. To na pewno on!'],
-          ['rudek', 'Dzień dobry. W mojej kuchni pada.'],
-          ['szarlotka', 'Ojej, panie Rudku! Bardzo przepraszam! Już wycieram!'],
-          ['rudek', 'Proszę się nie spieszyć. Zanim pani skończy, dopiję kawę. Pod parasolem.'],
-          ['karolina', 'Szarlotko, dlaczego tam tak cicho? Co on robi?'],
-          ['szarlotka', 'Zapisuje coś w zeszycie…'],
-          ['rudek', 'Nic takiego. Miłego dnia.'],
-        ],
-      },
-      ['Spokojnie i z ironią.', 'Głośno i ze złością.', 'Wesoło, bo lubi deszcz.'],
-      0,
-      [
-        'Кофе под зонтом. Похоже на крик?',
-        'Coffee under an umbrella. Does that sound like shouting?',
-      ],
-      [
-        'W mojej kuchni pada – «у меня на кухне идёт дождь». Юмор у Рудека сухой, в отличие от кухни.',
-        'W mojej kuchni pada: “It’s raining in my kitchen”. Rudek’s humour is dry. His kitchen isn’t.',
-      ]
-    ),
-  ],
-  {
-    once: true,
-    glossary: {
-      'jak pan rudek': bi('как пан Рудек', 'how Mr Rudek'),
-      pisze: bi('пишет', 'writes'),
-      pływa: bi('плавает', 'is floating'),
-      pomogła: bi('помог', 'helped'),
-    },
-  }
 );
 
 const practice = lesson(
@@ -944,7 +797,7 @@ export const unit1: Unit = unit({
     cieknie: ['cieknie', 'ciekną', 'ciekło', 'ciekł', 'ciekła', 'ciekły', 'ciec', 'cieknąć'],
     'na wszelki wypadek': ['na wszelki wypadek'],
   },
-  lessons: [before, story, practice, radio, review, final],
+  lessons: [before, pageSeventeen, practice, radio, review, final],
   reserve: group(id + 'r', [
     tiles(
       [
@@ -1401,13 +1254,11 @@ export const words: Words = {
   'ci krew': ['у тебя кровь', 'your blood'],
   cieknie: ['течёт, протекает', 'is leaking'],
   'co mam z nim zrobić': ['что мне с ней делать', 'what should I do with it'],
-  'co trzeba było zrobić': ['что нужно было сделать', 'what should have been done'],
   'coś widać': ['что-то видно', 'I can see something'],
   'czy o czymś zapomniałem': ['я ничего не забыл?', 'have I forgotten anything?'],
   'dbają o głos': ['берегут голос', 'look after their voices'],
   'do pracy': ['на работу', 'to work'],
   dopiję: ['допью', 'I’ll finish'],
-  dywanik: ['коврик', 'the bath mat'],
   dywanikiem: ['ковриком', 'the bath mat'],
   fontanny: ['фонтаны', 'fountains'],
   gaz: ['газ', 'the gas'],
@@ -1443,7 +1294,6 @@ export const words: Words = {
   melisę: ['мелиссу, чай для спокойствия', 'lemon balm tea, for the nerves'],
   mieliśmy: ['у нас было', 'we had'],
   'miłego dnia': ['хорошего дня', 'have a nice day'],
-  minutę: ['минуту', 'minute'],
   miodem: ['мёдом', 'honey'],
   mocniej: ['крепче, сильнее', 'tighter'],
   możesz: ['можешь', 'you can'],
@@ -1452,7 +1302,6 @@ export const words: Words = {
   'na trzecim piętrze': ['на четвёртом этаже', 'on the third floor'],
   'na wszelki wypadek': ['на всякий случай', 'just in case'],
   'nad nami': ['над нами', 'above us'],
-  nam: ['нам', 'us, to us'],
   'naprawdę dobrze trzyma': ['и правда хорошо держит', 'it really does hold well'],
   'naszej kamienicy': ['нашего старого городского дома', 'of our tenement house'],
   następnej: ['следующей', 'the next one'],
@@ -1473,7 +1322,6 @@ export const words: Words = {
   parasolem: ['зонтом', 'an umbrella'],
   pić: ['пить', 'drink'],
   pierwsze: ['первое', 'the first'],
-  piją: ['пьют', 'drink'],
   'po raz pierwszy': ['в первый раз', 'for the first time'],
   podłodze: ['полу', 'the floor'],
   pokłócić: ['поссориться', 'to quarrel'],
@@ -1492,7 +1340,6 @@ export const words: Words = {
   'punkt drugi': ['пункт второй', 'point two'],
   pytam: ['спрашиваю', 'I’m asking'],
   pytanie: ['вопрос', 'a question'],
-  rada: ['совет', 'advice'],
   'razem z': ['вместе с', 'together with'],
   ręczniki: ['полотенца', 'towels'],
   robicie: ['вы делаете', 'you do'],
@@ -1505,10 +1352,7 @@ export const words: Words = {
   segregator: ['папка-регистратор', 'ring binder'],
   'się nie spieszyć': ['не торопиться', 'take your time'],
   skleić: ['склеить', 'to glue together'],
-  słońce: ['солнце', 'the sun'],
-  słuchaj: ['слушай', 'listen'],
   'słyszy bociana': ['слышит Бочана', 'Bociana hears'],
-  'słyszy morze': ['слышит море', 'he can hear the sea'],
   sofą: ['диваном', 'the sofa'],
   spakowałem: ['я упаковал', 'I’ve packed'],
   'spodoba się': ['понравится', 'will please'],
@@ -1525,7 +1369,6 @@ export const words: Words = {
   termos: ['термос', 'a thermos'],
   'tę stronę': ['эту страницу', 'that page'],
   'to nie są': ['это не', 'those aren’t'],
-  trochę: ['немного', 'a bit'],
   'trzaskasz drzwiami': ['хлопаешь дверью', 'you slam the door'],
   'tuż przed wyjściem': ['перед самым выходом', 'right before going out'],
   'tylko że': ['только вот', 'except that'],
@@ -1536,16 +1379,13 @@ export const words: Words = {
   'w nagrodę': ['в награду', 'as a reward'],
   'w punkcie dziewiątym': ['в пункте девятом', 'in point nine'],
   wazon: ['вазу', 'a vase'],
-  'wchodzę na antenę': ['выхожу в эфир', 'I’m going on air'],
   wejść: ['войти', 'come in'],
   weszła: ['вошла', 'came in'],
   'weźmiesz prysznic': ['примешь душ', 'you take a shower'],
   widzę: ['вижу', 'I can see'],
   wiedzieć: ['знать', 'to know'],
   włączysz: ['включишь', 'you switch on'],
-  'woda już płynie': ['вода уже течёт', 'the water is already flowing'],
   wraca: ['возвращается', 'goes back'],
-  wstanie: ['встанет', 'rises'],
   'wszedł na ring': ['вышел на ринг', 'stepped into the ring'],
   wychodzi: ['выходит, уходит', 'goes out, leaves'],
   wycieram: ['вытираю', 'I’m wiping it up'],

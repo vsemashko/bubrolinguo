@@ -12,6 +12,7 @@ import {
   write,
 } from '../author.ts';
 import type { Unit } from '../course.ts';
+import { threePosters } from './stories.ts';
 
 const id = 't01u4';
 
@@ -157,124 +158,6 @@ const words = lesson(
       ]
     ),
   ]
-);
-
-const story = lesson(
-  id + 'l2',
-  'story',
-  'bociana',
-  ['Три афиши', 'Three posters'],
-  ['Бочана переносит концерт. Опять.', 'Bociana is moving her concert. Again.'],
-  [
-    scene(
-      'Dlaczego Bociana nie chce śpiewać w sobotę?',
-      {
-        lines: [
-          ['bociana', 'Kochani, sobota jest nieaktualna! Musimy przełożyć mój koncert.'],
-          ['karolina', 'Dlaczego? Plakaty już wiszą.'],
-          ['bociana', 'W sobotę jest mecz. Kto wtedy przyjdzie do opery?'],
-          ['karolina', 'No dobrze. Na kiedy chcesz go przełożyć?'],
-          ['bociana', 'Na niedzielę. Teodorze, nowe plakaty!'],
-        ],
-      },
-      ['Boi się pustej sali.', 'Nie ma jeszcze plakatów.', 'Sama chce obejrzeć mecz.'],
-      0,
-      [
-        'Kto wtedy przyjdzie? Что она имеет в виду?',
-        'Kto wtedy przyjdzie? What is she getting at?',
-      ],
-      [
-        'Она думает, что все выберут матч и в оперу никто не придёт.',
-        'She thinks everyone will choose the match and nobody will come to the opera.',
-      ]
-    ),
-    scene(
-      'Co wypadło Bocianie w niedzielę?',
-      {
-        lines: [
-          ['teodor', 'Gotowe! Pięćdziesiąt plakatów: niedziela, dziewiętnasta.'],
-          ['bociana', 'Piękne! Ale niedziela jest już nieaktualna.'],
-          ['teodor', 'Od kiedy?!'],
-          ['bociana', 'Od rana. Coś mi wypadło. Mam sesję zdjęciową.'],
-          ['teodor', 'Jaką sesję?'],
-          ['bociana', 'Do plakatu.'],
-        ],
-      },
-      ['Drugi koncert.', 'Rodzinny obiad.', 'Zdjęcia do plakatu.'],
-      2,
-      ['Что такое sesja zdjęciowa?', 'What is a sesja zdjęciowa?'],
-      [
-        'Sesja zdjęciowa – фотосессия. Из-за фото для афиши афиши снова устарели.',
-        'Sesja zdjęciowa is a photo shoot. A photo for the poster has made the posters out of date.',
-      ]
-    ),
-    scene(
-      'Co poszło nie tak z godziną?',
-      {
-        lines: [
-          ['karolina', 'To może poniedziałek? W poniedziałek nikt nic nie ma.'],
-          ['bociana', 'Idealnie! Poniedziałek o dwudziestej!'],
-          ['dzejson', 'O dwudziestej nie dam rady. Da się to przesunąć o godzinę?'],
-          ['bociana', 'Dla ciebie, kochany, nawet o dwie! Zaczynamy o osiemnastej.'],
-          ['dzejson', 'Ale ja miałem na myśli później…'],
-        ],
-      },
-      [
-        'Bociana przesunęła koncert w złą stronę.',
-        'Dzejson przesłyszał się i zapisał dziewiętnastą.',
-        'Karolina nie może w poniedziałek.',
-      ],
-      0,
-      ['Джейсону нужно раньше или позже?', 'Does Dzejson need it earlier or later?'],
-      [
-        'O godzinę не говорит, в какую сторону. Джейсон хотел позже, а Бочана сделала раньше.',
-        'O godzinę doesn’t say which way. Dzejson wanted later, and Bociana made it earlier.',
-      ]
-    ),
-    scene(
-      'Dlaczego poniedziałek też jest nieaktualny?',
-      {
-        lines: [
-          [
-            'teodor',
-            'Trzecia seria plakatów gotowa. Poniedziałek, osiemnasta. Nic już nie zmieniamy, prawda?',
-          ],
-          ['bociana', 'Oczywiście, że nie. Tylko jedna mała rzecz.'],
-          ['teodor', 'Nie…'],
-          ['bociana', 'W poniedziałki opera jest zamknięta.'],
-          ['teodor', 'Czyli mam sto pięćdziesiąt plakatów i ani jednego koncertu.'],
-        ],
-      },
-      ['Zabrakło plakatów.', 'Bociana jest chora.', 'Opera wtedy nie działa.'],
-      2,
-      ['Что с оперой по понедельникам?', 'What about the opera on Mondays?'],
-      [
-        'Ani jednego koncertu – ни одного концерта. Три раза по пятьдесят афиш, и все мимо.',
-        'Ani jednego koncertu: not a single concert. Three times fifty posters, all useless.',
-      ]
-    ),
-    scene(
-      'Co teraz musi zrobić Teodor?',
-      {
-        lines: [
-          ['bociana', 'Mam! Przełożymy koncert na sobotę!'],
-          ['karolina', 'Na sobotę? Przecież od soboty zaczęliśmy! A mecz?'],
-          ['bociana', 'Mecz odwołali. Pada.'],
-          ['teodor', 'Całe szczęście, że nie wyrzuciłem pierwszych plakatów.'],
-          ['rudek', 'Ja wyrzuciłem. Wszystkie. Zasłaniały mi okno.'],
-          ['bociana', 'Teodorze, kochany…'],
-        ],
-      },
-      ['Odwołać mecz.', 'Znowu zrobić plakaty.', 'Umyć okno pana Rudka.'],
-      1,
-      ['Зачем Бочана зовёт Теодора в конце?', 'Why does Bociana turn to Teodor at the end?'],
-      [
-        'Концерт снова в субботу, но первые афиши Рудек выбросил. Придётся печатать их в четвёртый раз.',
-        'The concert is back on Saturday, but Rudek threw away the first posters. They’ll have to be printed for the fourth time.',
-      ]
-    ),
-  ],
-  { once: true }
 );
 
 const practice = lesson(
@@ -750,7 +633,7 @@ export const unit4: Unit = unit({
     'inny termin': ['inny termin', 'inny wolny termin', 'termin mi nie pasuje'],
     aktualne: ['aktualne', 'aktualna', 'aktualny', 'nieaktualna', 'nieaktualny'],
   },
-  lessons: [words, story, practice, radio, review, final],
+  lessons: [words, threePosters, practice, radio, review, final],
   reserve: group(id + 'r', [
     tiles(
       ['Матч перенесли на воскресенье.', 'They’ve moved the match to Sunday.'],

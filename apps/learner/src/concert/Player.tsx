@@ -36,11 +36,13 @@ import { marks } from './marks';
 import { hasClips, isHeard, needs, type Skill } from './pause';
 import { pictures } from './pictures';
 import { Recording } from './Recording';
-import { Pair, Scene, Sheet } from './Scene';
+import { Alone, Scene, Sheet, useBody } from './Scene';
 import { Scroller } from './Scroller';
 import { actors, local, type Lang, type Line } from './schema';
 import { Sentence, SpokenLine } from './Speech';
 import { Spoken } from './Spoken';
+import { completed, isActor } from './tale';
+import { withBlanks } from './Blank';
 import { tileRows } from './tile-rows';
 import type { useSounds } from './useSounds';
 import { useTutor } from './useTutor';
@@ -103,6 +105,7 @@ export function Player({
   const tr = (ru: string, en: string) => (lang === 'ru' ? ru : en);
   const { width, height } = useWindowDimensions();
   const wide = useWide();
+  const body = useBody();
   const room = useRoom();
   const [heard, setHeard] = useState('');
   const [why, setWhy] = useState(false),
@@ -172,7 +175,7 @@ export function Player({
   // The one the learner sees is the one who reads.
   const alone = !t.listen && !t.lines && !hasClips(t);
   const actor = alone ? companion(t) : taskActor(t, lesson);
-  const onStage = actors[(isAudio && voice.activeActor) || actor];
+  const onStage = actors[isAudio && isActor(voice.activeActor) ? voice.activeActor : actor];
   const sound: Line[] | undefined = t.listen ? [[actor, t.listen]] : isAudio ? t.lines : undefined;
   const check = lesson.id === 'jump';
   const timed = !!deadline;
@@ -309,7 +312,8 @@ export function Player({
   const master = lesson.id === '09c' && t.id === '09.11';
 
   // One line belongs into the bubble of the one who says it. A longer talk is a list.
-  const talk = t.lines && !isAudio && t.lines.length > 1 ? t.lines : undefined;
+  const told = [...(t.lines ?? []), ...(t.fill ? [(result && completed(t)) || t.fill] : [])];
+  const talk = !isAudio && told.length > 1 ? told : undefined;
   const spoken = t.lines && !talk && !isAudio ? t.lines[0] : undefined;
   /** So many lines that a phone needs all its room. */
   const crowd = !wide && !!talk && talk.length > 2;
@@ -324,7 +328,7 @@ export function Player({
         small={crowd}
         onPlay={() => speak([line])}
       >
-        {(upTo) => gloss(line[1], upTo)}
+        {(upTo) => withBlanks(line[1], (part) => gloss(part, upTo))}
       </Spoken>
     ));
   const title = typeof t.prompt === 'string' ? gloss(t.prompt) : quoted(local(t.prompt, lang));
@@ -485,7 +489,11 @@ export function Player({
   // The more there is to read, the more of the stage belongs to it.
   const narrow = bank?.small || (!sound && local(t.context ?? '', lang).length > 110);
   return (
-    <View ref={frame} style={[s.body, motion.screen]} onStartShouldSetResponderCapture={touch}>
+    <View
+      ref={frame}
+      style={[s.body, body, motion.screen]}
+      onStartShouldSetResponderCapture={touch}
+    >
       <Scene
         id={onStage}
         reduced={reduced}
@@ -507,7 +515,7 @@ export function Player({
         {talk ? (
           <View style={[ui.talk, crowd && ui.crowd]}>{list(talk)}</View>
         ) : paired ? (
-          <Pair left={figure} />
+          <Alone>{figure}</Alone>
         ) : (
           speech()
         )}

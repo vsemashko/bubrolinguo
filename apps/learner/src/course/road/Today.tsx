@@ -68,7 +68,7 @@ export function Today({
       {figure}
       <View style={[ui.card, small && ui.smallCard]}>
         <Text accessibilityRole="header" style={small ? s.name : s.title}>
-          {tr('Сегодня', 'Today')}
+          {tr('Твой курс', 'Your course')}
         </Text>
         <Pressable
           accessibilityRole="button"

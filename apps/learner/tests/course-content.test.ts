@@ -5,13 +5,21 @@ import type { Unit } from '../src/course/course.ts';
 import { problemsOf } from '../src/course/dictionary.ts';
 import { topic01 } from '../src/course/topic-01/index.ts';
 import { topic02 } from '../src/course/topic-02/index.ts';
-import { bi, type Lesson, type LessonKind, type Line, type Task } from '../src/concert/schema.ts';
+import {
+  bi,
+  type Lesson,
+  type LessonKind,
+  type Line,
+  type Stage,
+  type Task,
+} from '../src/concert/schema.ts';
 import type { Words } from '../src/concert/words.ts';
 
 const help = { hint: bi('Когда?', 'When?'), why: bi('В среду.', 'On Wednesday.') };
 const talk = (n: number): Line[] =>
   Array.from({ length: n }, () => ['karolina', 'Pasuje mi środa.']);
 
+type Choice = Extract<Task, { kind: 'choice' | 'multi' | 'action' }>;
 function make(id: string, part: Task['part'], i: number): Task {
   const base = { ...help, id, part, prompt: bi('Выбери.', 'Choose.') };
   if (part === 'tiles')
@@ -46,9 +54,37 @@ function lesson(id: string, kind: LessonKind, parts: string): Lesson {
     ),
   };
 }
+const studio: Stage = { at: 'karolina', on: ['karolina', 'teodor'] };
+const visit: Stage = { at: 'karolina', on: ['karolina', 'teodor', 'rudek'] };
+/** A story as short as it may be, with every kind of question. */
+function tale(id: string): Lesson {
+  const l = lesson(id, 'story', 'cccccc');
+  l.tasks.forEach((t) => (t.lines = talk(3)));
+  const [first, second, third, fourth, fifth, sixth] = l.tasks as Choice[];
+  first.lines = [['narrator', 'Karolina i Teodor mają próbę.', studio], ...talk(3)];
+  second.fill = ['teodor', '___'];
+  second.options = ['Nie pasuje mi.', 'Pasuje mi środa.', 'Jest środa.'];
+  third.fill = ['teodor', 'Pasuje ___ środa.'];
+  third.options = ['mnie', 'ja', 'mi'];
+  third.correct = [2];
+  third.lines = talk(8);
+  fourth.options = ['Prawda', 'Fałsz'];
+  fourth.correct = [0];
+  fourth.lines = [['narrator', 'Wchodzi pan Rudek.', visit], ['rudek', 'Jest środa.'], ...talk(1)];
+  fifth.lines = [['narrator', 'Jest cicho.'], ...talk(2)];
+  sixth.lines = [['narrator', 'Jest cicho.'], ...talk(2)];
+  l.tasks.push({
+    ...help,
+    id: id + '.07',
+    kind: 'pairs',
+    prompt: bi('Составь пары.', 'Match the pairs.'),
+    pairs: ['środa', 'pasuje', 'jest', 'pan'].map((pl) => [pl, bi(pl + '!', pl + '?')]),
+    lines: [['narrator', 'Koniec.']],
+  });
+  return l;
+}
 function unit(): Unit {
-  const story = lesson('t01u2l2', 'story', 'ccccc');
-  story.tasks.forEach((t, i) => (t.lines = talk(i ? 5 : 6)));
+  const story = tale('t01u2l2');
   const radio = lesson('t01u2l4', 'radio', 'cccccc');
   return {
     id: 't01u2',
@@ -174,10 +210,46 @@ test('a choice is made from the Polish text alone', () => {
   );
 });
 
+const [START, NEXT, GAP, FACT, LAST, PAIRS] = [0, 1, 2, 3, 5, 6];
+/** The sample story with one thing spoiled. */
+const story = (change: (tasks: Choice[]) => void, id: string, what: RegExp) =>
+  one((u) => change(u.lessons[1].tasks as Choice[]), id, what);
+
 test('a story has a real length and every question brings its own lines', () => {
-  one((u) => (u.lessons[1].tasks[0].lines = talk(2)), 't01u2l2', /lines/);
+  story((t) => (t[LAST].lines = talk(12)), 't01u2l2', /lines/);
+  story((t) => (t[LAST].lines = undefined), 't01u2l2.06', /no lines/);
   one((u) => (u.lessons[1].once = false), 't01u2l2', /once/);
   one((u) => (u.lessons[3].tasks[2].lines = undefined), 't01u2l4.03', /lines/);
+});
+
+test('a narrator opens the story and says where it is, who is there and who comes', () => {
+  story((t) => t[START].lines!.unshift(...talk(1)), 't01u2l2', /narrator/);
+  story((t) => (t[START].lines![1] = ['bociana', 'Pasuje mi środa.']), 't01u2l2.01', /bociana/);
+  story((t) => (t[FACT].lines![0][1] = 'Jest cicho.'), 't01u2l2.04', /rudek/);
+  const crowd: Stage = { ...visit, on: [...visit.on, 'bociana', 'szarlotka'] };
+  story(
+    (t) => (t[FACT].lines![0] = ['narrator', 'Wchodzą pan Rudek, Bociana i Szarlotka.', crowd]),
+    't01u2l2',
+    /four/
+  );
+  const alone: Stage = {
+    ...visit,
+    on: ['karolina', 'teodor'],
+    far: { at: 'rudek', on: ['rudek'] },
+  };
+  assert.deepEqual(
+    spoil((u) => (u.lessons[1].tasks[FACT].lines![0] = ['narrator', 'Dzwoni pan Rudek.', alone])),
+    []
+  );
+});
+
+test('the questions of a story differ, and pairs of its words are the last ones', () => {
+  story((t) => (t[NEXT].fill = undefined), 't01u2l2', /next line/);
+  story((t) => (t[GAP].fill = undefined), 't01u2l2', /missing word/);
+  story((t) => (t[FACT].options = ['Tak', 'Nie', 'Nie wiem']), 't01u2l2', /true or false/);
+  story((t) => t.splice(PAIRS, 1), 't01u2l2', /pairs/);
+  story((t) => (t[GAP].fill = ['teodor', 'Pasuje mi środa.']), 't01u2l2.03', /one gap/);
+  story((t) => (t[FACT].options = ['Fałsz', 'Prawda']), 't01u2l2.04', /Prawda/);
 });
 
 test('optional tasks are checked too, but have no fixed mix', () => {
@@ -254,6 +326,9 @@ test('every Polish word that can be tapped has a translation, and none is left o
   const rest = {
     ...{ umówmy: ['давай', 'let’s'], się: ['-ся', 'oneself'], środę: ['среду', 'Wed'] },
     ...{ co: ['что', 'what'], mówi: ['говорит', 'says'], karolina: ['Каролина', 'Karolina'] },
+    ...{ teodor: ['Теодор', 'Teodor'], 'pan rudek': ['Рудек', 'Rudek'], i: ['и', 'and'] },
+    ...{ jest: ['есть', 'is'], cicho: ['тихо', 'quiet'], koniec: ['конец', 'the end'] },
+    ...{ 'mają próbę': ['репетируют', 'rehearse'], wchodzi: ['входит', 'comes in'] },
   };
   const topic = (dictionary: object) => ({
     id: 't01',

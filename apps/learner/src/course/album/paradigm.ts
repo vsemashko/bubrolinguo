@@ -109,8 +109,8 @@ export function tables(f: Forms, name = ''): Table[] {
       title: once ? bi('В будущем', 'In the future') : bi('Сейчас или обычно', 'Now or usually'),
       ...(once && {
         note: bi(
-          'Это про готовый результат, поэтому «сейчас» так не говорят.',
-          'It’s about a finished result, so it can’t be happening now.'
+          'Это готовый результат: что сделаю, а не что делаю сейчас.',
+          'A finished result: what I’ll have done, not what I’m doing now.'
         ),
       }),
       rows: [

@@ -4,6 +4,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { Mascot } from '../mascots/Mascot';
 import { cast } from '../mascots/cast';
 import { actors, type Lang } from './schema';
+import { isActor } from './tale';
 import { c } from '../ui/paint';
 import { useVoice } from './voice';
 import { examples, soundcheck } from './voice-profiles';
@@ -22,7 +23,8 @@ export function VoicePreview({ clips, lang, reduced }: Props) {
   useEffect(() => {
     if (active >= 0) setIndex(active);
   }, [active]);
-  const [actor, line] = lines[current];
+  const [who, line] = lines[current];
+  const actor = isActor(who) ? who : 'karolina';
   const id = actors[actor];
   const name = cast[id].short;
 

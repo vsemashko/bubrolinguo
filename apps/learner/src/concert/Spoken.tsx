@@ -8,10 +8,15 @@ import { motion } from '../ui/motion';
 import { c } from '../ui/paint';
 import { Following } from './Following';
 import { actors, type Line } from './schema';
+import { nameOf } from './speaker';
+import { isActor } from './tale';
 
-/** One line of a talk beside the face of who says it. A tap plays it, a tap on a word translates. */
+/**
+ * One line of a talk beside the face of who says it. A tap plays it, a tap on a word translates.
+ * What the narrator says has no face and no bubble.
+ */
 export function Spoken({
-  line: [actor, text],
+  line: [who, text],
   reduced,
   talking = false,
   reached,
@@ -36,33 +41,40 @@ export function Spoken({
   /** The text, with the part that has been read already. */
   children: (upTo?: number) => ReactNode;
 }) {
-  const id = actors[actor];
+  const id = isActor(who) && actors[who];
   const size = small ? 58 : 76;
+  const words = (
+    <Said length={small ? 200 : Math.max(100, text.length)}>
+      <Ionicons
+        accessible={false}
+        name={talking ? 'volume-high' : 'volume-medium'}
+        size={19}
+        color={c.sound}
+      />{' '}
+      <Following talking={talking && !whole} {...{ reached, children }} />
+    </Said>
+  );
   return (
     <Pressable
       style={[ui.row, fresh && motion.appear]}
       accessibilityRole="button"
-      accessibilityLabel={cast[id].short + ' · ' + text}
+      accessibilityLabel={nameOf(who) + ' · ' + text}
       onPress={onPlay}
     >
-      <View style={[ui.face, small && ui.smallFace, { backgroundColor: cast[id].color }]}>
-        {talking ? (
-          <Performer presenter={{ id, reduced }} size={size} talking />
-        ) : (
-          <Mascot presenter={{ id, reduced: true }} size={size} reaction="welcome" />
-        )}
-      </View>
-      <Bubble style={[ui.bubble, small && ui.smallBubble]}>
-        <Said length={small ? 200 : Math.max(100, text.length)}>
-          <Ionicons
-            accessible={false}
-            name={talking ? 'volume-high' : 'volume-medium'}
-            size={19}
-            color={c.sound}
-          />{' '}
-          <Following talking={talking && !whole} {...{ reached, children }} />
-        </Said>
-      </Bubble>
+      {id ? (
+        <>
+          <View style={[ui.face, small && ui.smallFace, { backgroundColor: cast[id].color }]}>
+            {talking ? (
+              <Performer presenter={{ id, reduced }} size={size} talking />
+            ) : (
+              <Mascot presenter={{ id, reduced: true }} size={size} reaction="welcome" />
+            )}
+          </View>
+          <Bubble style={[ui.bubble, small && ui.smallBubble]}>{words}</Bubble>
+        </>
+      ) : (
+        <View style={ui.told}>{words}</View>
+      )}
     </Pressable>
   );
 }
@@ -74,4 +86,5 @@ const ui = StyleSheet.create({
   smallFace: { width: 42, height: 42 },
   bubble: { flexShrink: 1, paddingVertical: 10 },
   smallBubble: { paddingVertical: 6 },
+  told: { flexShrink: 1, paddingHorizontal: 4 },
 });

@@ -140,9 +140,10 @@ function Heard({ text: [head, part, tail], say }: { text: [string, string, strin
 
 /** What went wrong in the lesson. This is where one really learns. */
 const Slips = ({ slips, say }: { slips: Slip[]; say: Say }) =>
-  slips.map(({ id, ask, text, polish: spoken, shows, why }) => (
+  slips.map(({ id, heard, ask, text, polish: spoken, shows, why }) => (
     <View key={id} style={[s.card, ui.slip]}>
       <View style={ui.grows}>
+        {heard ? <Heard text={[heard, '', '']} say={say} /> : null}
         {ask ? <Text style={s.small}>{ask}</Text> : null}
         {text ? <Heard text={text} say={spoken ? say : undefined} /> : null}
         <Text selectable style={s.text}>
@@ -288,6 +289,7 @@ export function NewWords({
           </View>
         </Pressable>
       ))}
+      {words.length > length ? <Text style={ui.others}>+{words.length - length}</Text> : null}
     </View>
   );
 }
@@ -324,6 +326,7 @@ const ui = StyleSheet.create({
   },
   words: { flexDirection: 'row', justifyContent: 'center', gap: 10 },
   word: { flex: 1, maxWidth: 176, gap: 6 },
+  others: { alignSelf: 'center', fontSize: 20, lineHeight: 26, fontWeight: '800', color: c.muted },
   lowWord: { maxWidth: 128 },
   // A word whose picture is not drawn yet does without an empty frame.
   plain: {

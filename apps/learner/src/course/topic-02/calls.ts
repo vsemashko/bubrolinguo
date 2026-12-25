@@ -553,7 +553,7 @@ export const calls: Record<string, Lesson> = {
       talk(
         ['Спроси, помогает ли. Рудек вообще спит?', 'Ask if it works. Does Rudek get any sleep?'],
         'Po dwie godziny? I co, pan Rudek zasypia?',
-        'Ask whether the lullaby works or whether Rudek sleeps, or react to the news with surprise. Background: on that Wednesday it was too quiet for Rudek, who hates noise, and he asked for one lullaby. Whether he sleeps is said in her next line.',
+        'Ask whether the lullaby works or whether Rudek sleeps, or react to the news with surprise. Background: on that Wednesday it was suddenly too quiet for Bociana, and Rudek asked her for one lullaby. Everybody fell asleep on the stairs within a minute. Whether he sleeps is said in her next line.',
         begin('I co, pan Rudek…?'),
         [
           'I co? – «ну и как?» Она поёт co noc, каждую ночь, поэтому zasypia, а не zaśnie.',
@@ -594,7 +594,7 @@ export const calls: Record<string, Lesson> = {
         [
           [
             'bociana',
-            'Ani razu nie zasnął! Leży i słucha. A dziś przysłał mi nuty: pustą kartkę! Co on ma na myśli?',
+            'W środę zasnął po minucie, a potem już ani razu! Leży i słucha. A dziś przysłał mi nuty: pustą kartkę! Co on ma na myśli?',
           ],
         ],
         [
@@ -931,7 +931,7 @@ export const calls: Record<string, Lesson> = {
           ['ile', 'Dobre pytanie. Zaraz otworzę zeszyt.'],
           ['przepraszam', 'Przeprosiny przyjmuję. Gotówkę też.'],
           ['pan powinien|powinien pan|pan mi', 'Ja mam płacić tobie. Odważnie.'],
-          ['umow*|podpis*', 'Umowa. Teodor byłby z ciebie dumny.'],
+          ['umow*|podpis*', 'Umowa. Karolina byłaby z ciebie dumna.'],
           ['kaw*|herbat*|ciast*|obiad*|kolacj*|ryb*|mlek*', 'To też jest waluta. Słucham dalej.'],
           ['pieniądz*|pieniędz*|nie mam', 'Nikt nie ma. Dlatego liczę dokładnie.'],
           ['polsk*|uczę|kurs*|lekcj*', 'Lekcje z kotem. Rzadka okazja.'],
@@ -950,8 +950,8 @@ export const calls: Record<string, Lesson> = {
         'Suggest who pays for what, for example half and half, or refuse with a reason. Paying with coffee or cake is fine too. Background: the flood came from the flat above him, Rudek himself asked Bociana for the lullaby, and the laundry was Karolina’s.',
         begin('Za powódź płacimy po… A skoro…'),
         [
-          'Po połowie – пополам, то есть на двоих. На семерых платят po równo, поровну.',
-          'Po połowie only works for two. Seven people pay po równo, equal shares.',
+          'Po połowie – пополам, то есть на двоих. Если платят трое или больше, говорят po równo, поровну.',
+          'Po połowie only works for two. When three or more people pay, it’s po równo, equal shares.',
         ],
         [
           [
@@ -1054,7 +1054,7 @@ export const calls: Record<string, Lesson> = {
           ['po połowie|połow*|pół|równo|pan też|pan musi', 'Czyli ja też płacę. Śmiała teoria.'],
           [
             'pan powinien|powinien pan|właściciel*|umow*',
-            'Strona piąta umowy. Teodor cię nauczył.',
+            'Strona piąta umowy. Karolina cię nauczyła.',
           ],
           ['za darmo|nie płacę|nie zapłacę|nic nie', 'Za darmo jest tu tylko cisza.'],
           ['odwrotnie|pan płaci|płaci pan|sprawdzam|zamien*', 'Odwrotnie. Szybko się uczysz.'],
@@ -1134,11 +1134,10 @@ export const calls: Record<string, Lesson> = {
 export const words: Words = {
   'a ja się boję': ['а я боюсь', 'and I’m scared'],
   'a ja sobą': ['а я – собой', 'and I’m me'],
+  'a potem już ani razu': ['а потом ни разу', 'and never once since'],
   'a ty portfel': ['а у тебя кошелёк', 'and you’ve got the wallet'],
-  adres: ['адрес', 'an address'],
   'ale długi': ['но длинный', 'but a long one'],
   'ale dobrze się trzymasz': ['но хорошо держишься', 'but you’re holding up well'],
-  'ani razu nie zasnął': ['ни разу не заснул', 'he hasn’t fallen asleep once'],
   'ani to, ani tamto': ['ни то ни другое', 'neither one nor the other'],
   'ani trochę': ['ни капельки', 'not even a little'],
   'aż mi zimno': ['у меня даже мурашки', 'it’s giving me shivers'],
@@ -1160,7 +1159,7 @@ export const words: Words = {
   'by się nie powstydził': ['не постыдился бы', 'wouldn’t be ashamed of that'],
   'by tego nie przeżył': ['этого бы не пережило', 'wouldn’t survive that'],
   'byle nie na głos': ['только не вслух', 'just not out loud'],
-  'byłby z ciebie dumny': ['гордился бы тобой', 'would be proud of you'],
+  'byłaby z ciebie dumna': ['гордилась бы тобой', 'would be proud of you'],
   'cała kamienica': ['весь дом', 'the whole building'],
   'całą minutę': ['целую минуту', 'for a whole minute'],
   'całe życie czekał na': ['всю жизнь ждал', 'all his life he’s been waiting for'],
@@ -1173,7 +1172,7 @@ export const words: Words = {
   ],
   'ciekawy argument': ['интересный аргумент', 'an interesting argument'],
   ciepły: ['тёплый', 'warm'],
-  'cię nauczył': ['тебя научил', 'has taught you'],
+  'cię nauczyła': ['тебя научила', 'has taught you'],
   'co do milimetra': ['с точностью до миллиметра', 'to the millimetre'],
   'co mam zrobić': ['что мне сделать', 'what should I do'],
   'co noc': ['каждую ночь', 'every night'],
@@ -1573,6 +1572,7 @@ export const words: Words = {
   'zaraz wyjaśnię': ['сейчас объясню', 'I’ll explain in a moment'],
   'zaraz zemdleję': ['я сейчас упаду в обморок', 'I’m going to faint'],
   'zaraz, zaraz': ['постой-постой', 'hang on a moment'],
+  'zasnął po minucie': ['уснул через минуту', 'was asleep within a minute'],
   'zasłaniam okna': ['занавешиваю окна', 'I’m drawing the curtains'],
   zaśpiewa: ['споёт', 'will sing'],
   'zaśpiewam dwa razy': ['спою два раза', 'I’ll sing twice'],

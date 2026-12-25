@@ -1,7 +1,10 @@
 import { everyReply } from '../concert/call/call-replies.ts';
 import type { Label, Lesson, Option, Part, Task } from '../concert/schema.ts';
+import { gap } from '../concert/aloud.ts';
+import { linesOf } from '../concert/tale.ts';
 import { glossParts, wordKey, type Words } from '../concert/words.ts';
 import { tasksOf, type Topic, type Unit } from './course.ts';
+import { FACT, isFact, storyProblems } from './story-check.ts';
 import { courseWords } from './vocabulary.ts';
 
 type Mix = Record<Part, number>;
@@ -12,7 +15,8 @@ const mix = (meaning: number, tiles: number, form: number, context: number, own:
 const [STORY, RADIO, REVIEW] = [1, 3, 4];
 const plan: Mix[][] = [
   [mix(4, 4, 1, 1, 0), mix(3, 4, 3, 0, 0)],
-  [mix(0, 0, 0, 5, 0)],
+  // A story has rules of its own.
+  [],
   [mix(0, 5, 3, 2, 0)],
   [mix(0, 0, 0, 6, 0)],
   [mix(0, 0, 0, 0, 0), mix(0, 4, 2, 2, 2)],
@@ -38,7 +42,7 @@ const read = (label: Label | Option) =>
 const spoken = (t: Task) => [
   read(t.context ?? ''),
   t.listen ?? '',
-  ...(t.lines ?? []).map(([, line]) => line),
+  ...linesOf(t).map(([, line]) => line),
 ];
 
 function counts(tasks: Task[]) {
@@ -85,7 +89,9 @@ function taskProblems(t: Task): string[] {
   if (t.kind === 'choice') {
     const n = t.options.length;
     const different = new Set(t.options.map((o) => JSON.stringify(o))).size === n;
-    if (!different || (t.part === 'form' ? n < 2 || n > 4 : n !== 3))
+    if (isFact(t)) {
+      if (String(t.options) !== String(FACT)) found.push('options must be Prawda and Fałsz');
+    } else if (!different || (t.part === 'form' ? n < 2 || n > 4 : n !== 3))
       found.push('options must be three different ones');
     if (t.correct.length !== 1 || !t.options[t.correct[0]]) found.push('one key is needed');
   }
@@ -112,16 +118,15 @@ function taskProblems(t: Task): string[] {
 
 function lessonProblems(l: Lesson, i: number): string[] {
   const found: string[] = [];
-  const n = counts(l.tasks);
-  const size = Object.values(plan[i][0]).reduce((a, b) => a + b, 0) || 10;
-  if (l.tasks.length !== size && !(i === REVIEW && !l.tasks.length))
-    found.push('has ' + l.tasks.length + ' tasks instead of ' + size);
-  else if (!plan[i].some((m) => same(m, n))) found.push('has the mix ' + show(n));
+  if (i !== STORY) {
+    const n = counts(l.tasks);
+    const size = Object.values(plan[i][0]).reduce((a, b) => a + b, 0) || 10;
+    if (l.tasks.length !== size && !(i === REVIEW && !l.tasks.length))
+      found.push('has ' + l.tasks.length + ' tasks instead of ' + size);
+    else if (!plan[i].some((m) => same(m, n))) found.push('has the mix ' + show(n));
+  }
   if (!both(l.title) || !both(l.goal)) found.push('title and goal need both languages');
   if ([STORY, RADIO].includes(i) !== !!l.once) found.push('only a story and radio run once');
-  const lines = l.tasks.reduce((sum, t) => sum + (t.lines?.length ?? 0), 0);
-  if (i === STORY && (lines < 24 || lines > 28))
-    found.push('has ' + lines + ' lines, 24-28 expected');
   const text = tasksOf(l)
     .flatMap(tappable)
     .map((s) => ' ' + words(s) + ' ');
@@ -130,7 +135,7 @@ function lessonProblems(l: Lesson, i: number): string[] {
     else if (!text.some((s) => s.includes(' ' + key + ' ')))
       found.push('glossary entry "' + key + '" is never used');
   }
-  return found.map((p) => l.id + ': ' + p);
+  return [...found.map((p) => l.id + ': ' + p), ...(i === STORY ? storyProblems(l) : [])];
 }
 /** The caller speaks first in every turn and has the last word. */
 const TURNS = 5;
@@ -174,7 +179,7 @@ function variantProblems(l: Lesson): string[] {
 const matter = (t: Task) =>
   wordKey(
     [
-      ...(t.lines ?? []).map(([, line]) => line),
+      ...linesOf(t).map(([, line]) => line),
       t.listen ?? '',
       typeof t.context === 'string' ? t.context : '',
       'answers' in t ? t.answers[0] : '',
@@ -218,9 +223,8 @@ export function problems(unit: Unit): string[] {
     if (twin && /[a-z]$/.test(t.id)) found.push(t.id + ': already asked in ' + twin);
     else met.set(key, t.id);
   }
-  for (const i of [STORY, RADIO])
-    for (const t of lessons[i].tasks)
-      if (!t.lines?.length) found.push(t.id + ': has no lines of its own');
+  for (const t of lessons[RADIO].tasks)
+    if (!t.lines?.length) found.push(t.id + ': has no lines of its own');
 
   const choices = all.filter((t) => t.kind === 'choice');
   for (const place of [0, 1, 2]) {
@@ -244,7 +248,9 @@ export function problems(unit: Unit): string[] {
 const tappable = (t: Task) => [
   ...[t.prompt, t.context].filter((l) => typeof l === 'string'),
   ...(t.listen ? [t.listen] : []),
-  ...(t.lines ?? []).map(([, line]) => line),
+  ...linesOf(t).map(([, line]) => line),
+  // Before the answer there is a hole in it.
+  ...(t.fill?.[1].split(gap) ?? []),
 ];
 
 /** The ready-made replies of a call and its last words can be tapped like its other lines. */

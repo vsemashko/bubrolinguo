@@ -14,6 +14,7 @@ import {
   write,
 } from '../author.ts';
 import type { Unit } from '../course.ts';
+import { notebook } from './stories.ts';
 
 const id = 't02u5';
 
@@ -229,162 +230,6 @@ const given = lesson(
       ]
     ),
   ]
-);
-
-const story = lesson(
-  id + 'l2',
-  'story',
-  'rudek',
-  ['Тетрадь Рудека', 'Rudek’s notebook'],
-  [
-    'Стиральная машина молчит. Кто за неё заплатит?',
-    'The washing machine is silent. Who’s going to pay for it?',
-  ],
-  [
-    scene(
-      'O co się spierają?',
-      {
-        lines: [
-          [
-            'rudek',
-            'Jest piąta. O piątej jem kolację. A dziś stoję w łazience swoich lokatorów. Po kolana w białym praniu.',
-          ],
-          [
-            'karolina',
-            'Bo pralka nie działa. A skoro pralka jest pana, to chyba pan powinien zapłacić za naprawę.',
-          ],
-          [
-            'rudek',
-            'Skoro działała, zanim zalali państwo moją kuchnię, to chyba państwo powinni zapłacić.',
-          ],
-          ['teodor', 'W umowie jest napisane, że za naprawy płaci właściciel. Strona piąta.'],
-          ['rudek', 'A za szkody płacą lokatorzy. Strona szósta.'],
-        ],
-      },
-      [
-        'O to, kto powinien zrobić pranie.',
-        'O to, kto powinien zapłacić za naprawę.',
-        'O to, kto napisał tę umowę.',
-      ],
-      1,
-      [
-        'Сравни, что написано на странице пять и что на странице шесть.',
-        'Compare what page five says with what page six says.',
-      ],
-      [
-        'Каждый доказывает, что платить должен другой: pan powinien, państwo powinni. Договор один, а страниц в нём, как назло, больше одной.',
-        'Each side says that the other one should pay: pan powinien, państwo powinni. It’s the same contract. Unfortunately, it has more than one page.',
-      ]
-    ),
-    scene(
-      'Dlaczego „po połowie” tu nie pasuje?',
-      {
-        lines: [
-          ['dzejson', 'Po co płacić? Zaraz ją naprawię! Raz, dwa, trzy, cztery…'],
-          ['karolina', 'Dzejson, ty ją naprawiasz czy podnosisz?'],
-          ['dzejson', 'Skoro jest taka ciężka, to przy okazji ćwiczę!'],
-          ['bociana', 'Kochani, ona dalej milczy!'],
-          ['dzejson', 'To dogadajmy się: kupujemy nową i wszyscy płacimy po połowie!'],
-          ['professor', 'Panie Dzejsonie, nas jest siedmioro, a połowy są tylko dwie.'],
-        ],
-      },
-      [
-        'Nowa pralka jest dla nich za droga.',
-        'Dzejson nie chce za nią płacić.',
-        'Połowy są dwie, a osób jest siedem.',
-      ],
-      2,
-      ['Профессор считает вслух. Посчитай с ним.', 'The professor is counting. Count along.'],
-      [
-        'Po połowie – «пополам», то есть на двоих. А в ванной siedmioro – семеро. Бицепс Джейсон тренирует чаще, чем дроби.',
-        'Po połowie means half each, so it takes two. In that bathroom there are seven of them: siedmioro. Dzejson trains his biceps more often than his fractions.',
-      ]
-    ),
-    scene(
-      'Dlaczego pralka nie działała?',
-      {
-        lines: [
-          [
-            'professor',
-            'Przepraszam, a co właściwie się zepsuło? Pani Szarlotko, chciała pani coś powiedzieć. Proszę.',
-          ],
-          [
-            'szarlotka',
-            'Nic się nie zepsuło! Zawór jest zakręcony! Od tamtego poniedziałku! A pokrętło mam w kieszeni!',
-          ],
-          ['karolina', 'Szarlotko! Dlaczego nic nie mówiłaś?!'],
-          [
-            'szarlotka',
-            'Mówiłam! Cztery razy! A ty zawsze: „Nie teraz, Szarlotko!” Więc czekałam. I napisałam wszystko w segregatorze, na stronie siedemnastej!',
-          ],
-          ['teodor', 'Ktoś czyta mój segregator…'],
-          ['professor', 'Ciekawy dom. Wszystko słychać, a nikt nie słucha.'],
-        ],
-      },
-      ['Nie miała wody.', 'Dzejson ją zepsuł.', 'Była za stara.'],
-      0,
-      ['Что течёт через вентиль, когда он закрыт?', 'What comes through a valve when it’s closed?'],
-      [
-        'Zawór jest zakręcony – «вентиль закрыт»: воды нет, вот машина и не стирает. Шарлотка знала это целый месяц и честно ждала, когда наступит teraz.',
-        'Zawór jest zakręcony: the valve is closed, and without water the machine won’t wash. Szarlotka has known for a month. She was only waiting for teraz to arrive.',
-      ]
-    ),
-    scene(
-      'Czym był „śnieg” w łazience?',
-      {
-        lines: [
-          ['szarlotka', 'Już odkręcam! Proszę posłuchać! Mruczy jak pan Rudek!'],
-          [
-            'karolina',
-            'Działa! Czyli nikt nie musi płacić. Tylko że pan przez cały miesiąc zapisywał w zeszycie nasze szkody…',
-          ],
-          [
-            'rudek',
-            'Jakie szkody? Zapisywałem pogodę. „Poniedziałek: w kuchni deszcz. Piątek: w piwnicy lato, na górze zima.”',
-          ],
-          ['bociana', '„Środa: w nocy burza.” Och, to o mnie!'],
-          ['rudek', '„Sobota: w łazience śnieg.”'],
-        ],
-      },
-      ['Proszkiem do prania.', 'Białym praniem.', 'Zimną wodą.'],
-      1,
-      [
-        'Вспомни, в чём Рудек стоит по колено.',
-        'Remember what Rudek is standing in, up to his knees.',
-      ],
-      [
-        'Снег – это гора белого белья. Рудек записывал не убытки, а погоду в доме: дождь на кухне, лето в подвале у котла и грозу по имени Бочана.',
-        'The snow is the mountain of white laundry. Rudek wasn’t adding up the damage. He was keeping a weather diary of the house: rain in the kitchen, summer by the boiler and a storm called Bociana.',
-      ]
-    ),
-    scene(
-      'Co pan Rudek naprawdę chce powiedzieć?',
-      {
-        lines: [
-          ['karolina', 'To znaczy, że odda nam pan kaucję?'],
-          ['rudek', 'Nie.'],
-          ['karolina', 'Dlaczego?!'],
-          [
-            'rudek',
-            'Kaucję oddaje się, kiedy ktoś się wyprowadza. Skoro zostajecie, to po co wam kaucja?',
-          ],
-          ['szarlotka', 'Cicho! Coś kapie!'],
-          ['rudek', 'Zapiszę. „Niedziela: słonecznie. W kuchni możliwe opady.”'],
-        ],
-      },
-      ['Nie ma już ich pieniędzy.', 'Chce, żeby się wyprowadzili.', 'Cieszy się, że zostają.'],
-      2,
-      [
-        'Залог возвращают тем, кто уезжает. А эти?',
-        'A deposit goes back to people who leave. And what are these people doing?',
-      ],
-      [
-        'До сих пор он говорил только państwo, а тут вдруг zostajecie и wam – дружеское «вы, ребята». На языке Рудека это объятия.',
-        'Until now it was always państwo. Suddenly he says zostajecie and wam, the way you’d talk to friends. Coming from Rudek, that’s a hug.',
-      ]
-    ),
-  ],
-  { once: true }
 );
 
 const practice = lesson(
@@ -1110,7 +955,7 @@ export const unit5: Unit = unit({
     'po połowie': ['po połowie'],
     'oddać kaucję': ['kaucja', 'kaucję', 'kaucji', 'kaucją'],
   },
-  lessons: [given, story, practice, radio, review, final],
+  lessons: [given, notebook, practice, radio, review, final],
   reserve: group(id + 'r', [
     tiles(
       [
@@ -1756,7 +1601,6 @@ export const words: Words = {
   'blisko autobusu': ['близко к автобусу', 'close to the bus'],
   'blisko centrum': ['близко к центру', 'close to the centre'],
   'blisko mieszkania': ['рядом с квартирой', 'close to the flat'],
-  burza: ['гроза', 'a storm'],
   butelek: ['бутылок', 'bottles'],
   chciałam: ['я хотела', 'I wanted'],
   'chciała pani': ['вы хотели', 'you wanted'],
@@ -1776,7 +1620,6 @@ export const words: Words = {
   'dla tego wysokiego klienta': ['для того высокого клиента', 'for that tall client'],
   'do centrum': ['в центр', 'to the centre'],
   'do mnie': ['ко мне', 'to my place'],
-  'dogadajmy się': ['давайте договоримся', 'let’s come to an agreement'],
   'dogadaliśmy się': ['мы договорились', 'we worked it out'],
   dostała: ['получила', 'get'],
   'druga pizza': ['вторая пицца', 'the second pizza'],
@@ -1793,20 +1636,17 @@ export const words: Words = {
   'i co': ['и что же', 'and what happened'],
   jakich: ['каких', 'what'],
   'jakie szkody': ['какой ущерб', 'what damage'],
-  'jak pan rudek': ['как пан Рудек', 'like Pan Rudek'],
+  'jak pan rudek': ['как пан Рудек', 'like Mr Rudek'],
   'ją zepsuł': ['его сломал', 'broke it'],
   jedenaście: ['одиннадцать', 'eleven'],
   'jedną kawę': ['один кофе', 'one coffee'],
   'jedną ręką': ['одной рукой', 'with one hand'],
   jedziemy: ['едем', 'we’re going'],
-  'jem kolację': ['ужинаю', 'I have dinner'],
   'jesteśmy tu sami': ['мы здесь одни', 'we’re alone here'],
   'jeszcze nie oddał': ['ещё не вернул', 'still hasn’t given back'],
   'jest pana': ['ваша (к мужчине)', 'is yours (to a man)'],
-  'jest piąta': ['пять часов', 'it’s five o’clock'],
   'jest prawie piąta': ['почти пять', 'it’s almost five'],
   'języków obcych': ['иностранных языков', 'foreign languages'],
-  'już odkręcam': ['уже открываю', 'I’m turning it on right now'],
   kapie: ['капает', 'is dripping'],
   karolinę: ['Каролину', 'Karolina'],
   kaucja: ['залог', 'the deposit'],
@@ -1819,7 +1659,6 @@ export const words: Words = {
   kran: ['кран', 'the tap'],
   krzesłem: ['стулом', 'the chair'],
   kuchnię: ['кухню', 'kitchen'],
-  'kupujemy nową': ['покупаем новую', 'we’re buying a new one'],
   kurczaka: ['курица', 'chicken'],
   kurtka: ['куртка', 'the jacket'],
   lato: ['лето', 'summer'],
@@ -1828,7 +1667,6 @@ export const words: Words = {
   leżę: ['лежу', 'I’m lying down'],
   leży: ['лежит', 'is lying'],
   lodówki: ['холодильника', 'the fridge'],
-  logiczne: ['логично', 'that’s logical'],
   logiczny: ['логичен', 'logical'],
   lokatorzy: ['жильцы', 'the tenants'],
   lubią: ['любят', 'they like'],
@@ -1844,20 +1682,13 @@ export const words: Words = {
   'moje ogłoszenie': ['моё объявление', 'my ad'],
   mówiłaś: ['ты говорила', 'did you say'],
   'możliwe opady': ['возможны осадки', 'showers possible'],
-  mruczy: ['мурлычет', 'it’s purring'],
-  'mój segregator': ['мою папку', 'my binder'],
   'na górze': ['наверху', 'upstairs'],
-  'na stronie siedemnastej': ['на странице семнадцать', 'on page seventeen'],
   'na zdjęciach': ['на фотографиях', 'in the photos'],
   'na zmianę': ['по очереди', 'taking turns'],
   'nad jezioro': ['на озеро', 'to a lake'],
-  nam: ['нам', 'us, to us'],
   namiocie: ['палатке', 'a tent'],
-  napisałam: ['я написала', 'I wrote'],
   napisz: ['напиши', 'text'],
   naprawę: ['ремонт', 'the repair'],
-  naprawiasz: ['чинишь', 'are you fixing'],
-  'nas jest siedmioro': ['нас семеро', 'there are seven of us'],
   'nasz dom': ['наш дом', 'our house'],
   'nasze szkody': ['наш ущерб', 'the damage we’ve done'],
   natalia: ['Наталья', 'Natalia'],
@@ -1874,7 +1705,6 @@ export const words: Words = {
   'o piątej': ['в пять', 'at five'],
   'o tej zgodzie': ['об этом согласии', 'about this agreement'],
   'oglądam mieszkanie': ['смотрю квартиру', 'I’m viewing a flat'],
-  'od tamtego poniedziałku': ['с того понедельника', 'since that Monday'],
   oddałam: ['я сдала', 'I took back'],
   'oddaje się': ['возвращают', 'you give back'],
   odśnieżamy: ['убираем снег', 'we clear the snow'],
@@ -1899,15 +1729,12 @@ export const words: Words = {
   'płacimy po': ['платим по', 'we each pay'],
   'płacimy po połowie': ['платим пополам', 'we go halves'],
   'po co wam': ['зачем вам', 'what do you need'],
-  'po kolana': ['по колено', 'up to my knees'],
   'po połowie': ['пополам', 'half and half'],
   'pod domem': ['у дома', 'outside the house'],
   podnieść: ['поднять', 'to lift'],
-  podnosisz: ['поднимаешь', 'lifting'],
   pogodę: ['погоду', 'the weather'],
   pokrętło: ['ручка вентиля', 'the knob'],
   połowa: ['половина', 'half'],
-  połowy: ['половины', 'halves'],
   popilnować: ['присмотреть за', 'look after'],
   potencjał: ['потенциал', 'potential'],
   powiedzieć: ['сказать', 'to say, to tell'],
@@ -1923,11 +1750,9 @@ export const words: Words = {
   punktów: ['пунктов', 'points'],
   puścić: ['поставить', 'put on'],
   rachunki: ['счета', 'the bills'],
-  'raz, dwa, trzy, cztery': ['раз, два, три, четыре', 'one, two, three, four'],
   'rozłączyli się': ['бросили трубку', 'they hung up'],
   rzymie: ['Риме', 'Rome'],
   sąsiadom: ['соседям', 'to the neighbours'],
-  segregatorze: ['папке', 'the binder'],
   'się nie zamyka': ['не закрывается', 'won’t close'],
   'się spierają': ['спорят', 'are they arguing'],
   'się ze mną zamieni': ['поменяется со мной', 'will swap with me'],
@@ -1939,14 +1764,12 @@ export const words: Words = {
   słucha: ['слушает', 'listens'],
   słuchał: ['слушал', 'was listening'],
   słucham: ['слушаю', 'yes, hello'],
-  słychać: ['слышно', 'you can hear'],
   'spokojna głowa': ['не волнуйтесь', 'don’t worry'],
   'spokojnej osoby': ['спокойного человека', 'a quiet person'],
   'stało jedno krzesło': ['стоял один стул', 'there was one chair'],
   stare: ['старая', 'old'],
   'strona piąta': ['страница пять', 'page five'],
   'strona szósta': ['страница шесть', 'page six'],
-  'swoich lokatorów': ['своих жильцов', 'my tenants’'],
   'swoim domu': ['своём доме', 'his house'],
   szepczesz: ['шепчешь', 'are you whispering'],
   szkody: ['ущерб', 'damage'],
@@ -1958,7 +1781,6 @@ export const words: Words = {
   tańsza: ['дешевле', 'cheaper'],
   telewizor: ['телевизор', 'the television'],
   'to ja': ['это я', 'it’s me'],
-  'to o mnie': ['это обо мне', 'that’s about me'],
   'to proste': ['это просто', 'it’s simple'],
   'trudny język': ['трудный язык', 'a difficult language'],
   trzeci: ['третий', 'third'],
@@ -2008,7 +1830,6 @@ export const words: Words = {
   zapiszę: ['запишу', 'I’ll write that down'],
   zapłacić: ['заплатить', 'to pay'],
   zapłacisz: ['заплатишь', 'will you pay'],
-  'zaraz ją naprawię': ['сейчас я её починю', 'I’ll fix it right away'],
   'zaraz jem kolację': ['сейчас буду ужинать', 'I’m about to have dinner'],
   'zaśpiewałam im': ['я спела им', 'I sang to them'],
   zawór: ['вентиль', 'the valve'],

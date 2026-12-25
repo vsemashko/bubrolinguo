@@ -1,8 +1,11 @@
 import assert from 'node:assert/strict';
 import { test, type TestContext } from 'node:test';
 import { browserVoice } from '../src/concert/voice.web.ts';
-import { clipKey, profiles, voiceOf } from '../src/concert/voice-profiles.ts';
-import type { Line } from '../src/concert/schema.ts';
+import { clipKey, companion, profiles, voiceOf } from '../src/concert/voice-profiles.ts';
+import type { Line, Task } from '../src/concert/schema.ts';
+import { canSay } from '../src/concert/tale.ts';
+import { topic01 } from '../src/course/topic-01/index.ts';
+import { topic02 } from '../src/course/topic-02/index.ts';
 
 type Heard = { transcript: string };
 class Recognition {
@@ -379,4 +382,25 @@ test('every character has a voice of its own sex, when the device has one', () =
   const pitch = (voices: (typeof google)[]) => voiceOf('rudek', voices)!.pitch;
   assert.equal(pitch([zosia]), profiles.rudek.pitch);
   assert(pitch([zosia, krzysztof]) > pitch([zosia]));
+});
+
+test('a man does not say what a woman says, and nobody talks about himself by name', () => {
+  assert(canSay('teodor', 'Zapomniałem o tym.') && !canSay('karolina', 'Zapomniałem o tym.'));
+  assert(canSay('karolina', 'Jestem gotowa.') && !canSay('rudek', 'Jestem gotowa.'));
+  assert(!canSay('teodor', 'Teodor śpi.') && canSay('rudek', 'Teodor śpi.'));
+  assert(!canSay('rudek', 'Chętnie bym poszła.') && canSay('bociana', 'Chętnie bym poszła.'));
+  assert(canSay('rudek', 'Karolina otworzyła drzwi.'), 'somebody else has done it');
+  const alone = [topic01, topic02]
+    .flatMap((t) => t.units)
+    .flatMap((u) => [
+      ...u.lessons.flatMap((l) => [...l.tasks, ...(l.variants?.flat() ?? [])]),
+      ...u.reserve,
+    ])
+    .filter((t) => !t.lines && !t.listen && !t.actor);
+  const read = (t: Task) =>
+    [t.context, 'answers' in t ? t.answers[0] : '']
+      .map((text) => (typeof text === 'object' ? text.ru : (text ?? '')))
+      .join(' ');
+  for (const t of alone) assert(canSay(companion(t), read(t)), t.id + ' ' + companion(t));
+  assert.equal(new Set(alone.map(companion)).size, 7);
 });

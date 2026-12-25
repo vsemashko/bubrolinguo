@@ -1,9 +1,9 @@
 # Topic 2, «Дом и соседи» / Home and neighbours
 
-The programme of the season. Five authors write the five units at the same time, each from this file alone, so it settles everything they share: the house, the plot, who knows what, the running jokes, and which words belong to which unit. The model for the format is `apps/learner/src/course/topic-01/`. Read “The season” and your own unit from beginning to end, and skim the other four, so that you do not use their jokes.
+The programme of the season. The five units were written from this file, so it settles everything they share: the house, the plot, who knows what, the running jokes, and which words belong to which unit. The stories were rewritten afterwards: their words are in `apps/learner/src/course/topic-02/stories.ts`, and this file tells only what happens in them. The model for the format is `apps/learner/src/course/topic-01/`. Read “The season” and your own unit from beginning to end, and skim the other four, so that you do not use their jokes.
 
-- **Fixed:** facts, the order of events, who knows what, titles, expressions with their forms, word lists, and every line of dialogue in bold.
-- **Ready to use:** the dialogues of the stories and the radio. Their length already fits the rules. Put a better line in the place of a good one if you have it, but keep what the line does.
+- **Fixed:** facts, the order of events, who knows what, titles, expressions with their forms, word lists, and every line of the radio in bold.
+- **Ready to use:** the dialogues of the radio. Their length already fits the rules. Put a better line in the place of a good one if you have it, but keep what the line does.
 - **To choose from:** the situations. Each is a seed for an exercise, not a finished exercise. Use only the seeds of your own unit.
 
 Speakers are named as in the code: karolina, teodor, rudek, dzejson, professor, szarlotka, bociana. In Russian texts they are Каролина, Теодор, Рудек, Джейсон, профессор, Шарлотка, Бочана.
@@ -14,9 +14,9 @@ Speakers are named as in the code: karolina, teodor, rudek, dzejson, professor, 
 
 ### In short
 
-On a Monday in February a pipe slips off a washing machine in an old house by the river. A month later seven neighbours stand in one small bathroom and argue about who pays. In between, every solution causes the next problem. The flood sends the landlord to the cellar. His warm fur switches off the heating. Back upstairs, he keeps the whole house awake. The night ends in friendship, the friendship in a deal, and the deal leads the landlord straight to the silent washing machine.
+On a Monday in February a pipe slips off a washing machine in an old house by the river. A month later the tenant and the landlord stand knee-deep in laundry in one small bathroom and argue about who pays. In between, every solution causes the next problem. The flood sends the landlord to the cellar. His warm fur switches off the heating. Back upstairs, he keeps the whole house awake. The night ends in friendship, the friendship in a deal, and the deal leads the landlord straight to the silent washing machine.
 
-Two people hold the key all along. Szarlotka knows from the first day why the machine is silent. She starts to say so in every story, hears „Nie teraz” every time, and waits for _teraz_ like a good dog. Pan Rudek, the landlord, writes something in a notebook, and everyone is sure that he is counting the damage.
+Two people hold the key all along. Szarlotka knows from the first day why the machine is silent. She starts to say so again and again, hears „Nie teraz” every time, and waits for _teraz_ like a good dog. Pan Rudek, the landlord, writes something in a notebook, and everyone is sure that he is counting the damage.
 
 These two threads make an adult come back. With Szarlotka the learner knows more than the characters and waits for somebody to listen to her at last. With Rudek the learner knows as little as they do and wants to read that notebook. No radio, no exercise and no explanation closes either of them before story 5.
 
@@ -79,59 +79,57 @@ Nobody is mean. Rudek complains politely, Karolina teases people she likes, and 
 | The week after, Wednesday, two in the morning | **Story 3:** the noisy night.                                                                                                           | 3    |
 | Sunday                                        | **Radio 3:** requests for the neighbours.                                                                                               | 3    |
 | Early March, Friday                           | **Radio 4:** the notice board.                                                                                                          | 4    |
-| Saturday, one in the afternoon                | **Story 4:** whose turn is it?                                                                                                          | 4    |
-| Sunday, five in the afternoon                 | **Story 5:** who pays?                                                                                                                  | 5    |
+| Saturday                                      | **Story 4:** whose turn is it?                                                                                                          | 4    |
+| Sunday                                        | **Story 5:** who pays?                                                                                                                  | 5    |
 | Some day later                                | **Radio 5:** a course in the language of ads.                                                                                           | 5    |
 
-In the dialogues people name days of the week. The only months are February and March in story 4. Never give a date or a year.
+In the dialogues people name days of the week. The only months are January, February and March in story 4. Never give a date or a year.
 
 ### Five episodes
 
-| Story                     | What goes wrong                                                                    | Who they are makes it worse                                                                                                                                                 | How it is solved                                                                                 | What it leaves behind                                                                 |
-| ------------------------- | ---------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------- |
-| **1. Strona siedemnasta** | A pipe slips off the washing machine, and the bathroom of flat 4 fills with water. | Teodor dictates by phone and puts the main thing last. Szarlotka obeys after half a sentence.                                                                               | Karolina says the main thing first: turn off the valve.                                          | The valve is closed, and its handle is in Szarlotka’s pocket. Rudek’s kitchen is wet. |
-| **2. Kaloryfer mówi**     | All radiators have been cold since Tuesday.                                        | Rudek has moved to the warmest place in the house and sleeps against the thermostat. It thinks that the whole house is warm.                                                | Dzejson the hairdresser dries Rudek’s ceiling with six hairdryers.                               | Rudek goes home. Everybody knows that the pipes can speak.                            |
-| **3. Na trzy**            | At two in the morning hardly anybody is asleep.                                    | Everyone makes noise because of somebody else’s noise. Rudek knocks on the radiator instead of on a door, and the professor puts on his shoes for a guest who is not there. | They all stop on the count of three. Then it is too quiet, and Rudek asks Bociana for a lullaby. | Rudek and Bociana are friends now and can make a deal.                                |
-| **4. Podobno moja kolej** | The bathroom of flat 4 is a mess, and Karolina’s mother comes in an hour.          | Everyone has swapped the turn away: Szarlotka to Dzejson, Dzejson to Bociana, Bociana to Rudek.                                                                             | It is not solved. Rudek arrives, for a promise is a promise.                                     | Karolina’s mother has told the landlord all about his washing machine, over a coffee. |
-| **5. Kaucja**             | Who pays for the washing machine?                                                  | Everyone has a perfect argument, and nobody has asked what is broken.                                                                                                       | The professor lets Szarlotka finish her sentence. The valve was closed. Nothing is broken.       | Rudek keeps the deposit, because they are staying.                                    |
+| Story                     | What goes wrong                                                                    | Who they are makes it worse                                                                                                                                                 | How it is solved                                                                                                                               | What it leaves behind                                                                 |
+| ------------------------- | ---------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| **1. Strona siedemnasta** | A pipe slips off the washing machine, and the bathroom of flat 4 fills with water. | Teodor dictates by phone and puts the main thing last. Szarlotka obeys after half a sentence.                                                                               | Karolina says the main thing first: turn off the valve.                                                                                        | The valve is closed, and its handle is in Szarlotka’s pocket. Rudek’s kitchen is wet. |
+| **2. Kaloryfer mówi**     | All radiators have been cold since Tuesday.                                        | Rudek has moved to the warmest place in the house and sleeps against the thermostat. It thinks that the whole house is warm.                                                | Rudek gets up, and the heating starts again. Dzejson the hairdresser offers his six hairdryers for the ceiling.                                | Rudek goes home. Everybody knows that the pipes can speak.                            |
+| **3. Na trzy**            | At two in the morning hardly anybody is asleep.                                    | Everyone makes noise because of somebody else’s noise. Rudek knocks on the radiator instead of on a door, and the professor puts on his shoes for a guest who is not there. | They all stop on the count of three. Then it is too quiet for Bociana, and Rudek asks her for a lullaby. Everybody falls asleep on the stairs. | Rudek and Bociana are friends now and can make a deal.                                |
+| **4. Podobno moja kolej** | The bathroom of flat 4 is a mess, and Karolina’s mother comes in an hour.          | Everyone has swapped the turn away: Szarlotka to Dzejson, Dzejson to Bociana, Bociana to Rudek.                                                                             | It is not solved. Rudek arrives, for a promise is a promise.                                                                                   | Karolina’s mother has told the landlord all about his washing machine, over a coffee. |
+| **5. Kaucja**             | Who pays for the washing machine?                                                  | Karolina and Rudek both have a perfect argument, and neither has asked what is broken.                                                                                      | The professor asks, and Szarlotka may finish her sentence at last. The valve was closed. Nothing is broken.                                    | Rudek keeps the deposit, because they are staying.                                    |
 
 Each story stands alone. Whoever has forgotten the others must still understand it and laugh.
 
 ### Who knows what
 
-| Fact                                                         | Knows it first                                                                                                                                           | Others find out                                                                                                                                                                                                                                                                           |
-| ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| The valve behind the washing machine is still closed.        | Szarlotka: she closed it in story 1.                                                                                                                     | Story 5, everyone. Karolina and Teodor heard on that Monday that she closed it. Later each of them takes it for granted that somebody has opened it again. In story 2 she says it once more, and even Dzejson does not notice.                                                            |
-| The handle came off and is in Szarlotka’s pocket.            | Szarlotka, and the learner, from story 1.                                                                                                                | Story 5, everyone. She starts to tell it in stories 1, 2, 3 and 4 and is cut off. She does not open the valve by herself: she asked what to do with the handle, heard „Nie teraz”, and is still waiting for the answer.                                                                   |
-| It is all written in the green binder, on page seventeen.    | Szarlotka: she writes it there after story 3.                                                                                                            | Story 5, everyone. Nobody opens the binder.                                                                                                                                                                                                                                               |
-| The washing machine does not run.                            | Karolina, Teodor and Szarlotka, a few days after story 1. They hide it from Rudek, and they do not ask Dzejson, for what he knows the whole house hears. | Dzejson and Bociana in story 4. Rudek at the end of story 4, from Karolina’s mother: Karolina has complained to her on the phone, and nobody has told her that it is a secret. The professor in story 5. In units 2 and 3 nobody speaks about it, except Szarlotka, who does not get far. |
-| What Rudek writes in his notebook: the weather in the house. | Rudek.                                                                                                                                                   | Story 5, everyone. Until then Karolina believes that he counts the damage. Units 1 to 4 give no hint.                                                                                                                                                                                     |
-| Rudek sleeps in the cellar, from Tuesday to Friday.          | Rudek.                                                                                                                                                   | Story 2. In radio 1 Karolina sees him with the armchair and thinks nothing of it.                                                                                                                                                                                                         |
-| The handyman of the ad is Dzejson.                           | Dzejson. There is no name on the ad.                                                                                                                     | Flat 4 in story 2, the whole town in radio 2. In unit 1 nobody knows.                                                                                                                                                                                                                     |
-| The pipes carry voices.                                      | Nobody.                                                                                                                                                  | Story 2. From unit 3 on everybody knows and uses it.                                                                                                                                                                                                                                      |
-| Rudek knocks on the radiator with a spoon.                   | Rudek.                                                                                                                                                   | Story 3.                                                                                                                                                                                                                                                                                  |
-| Who has swapped with whom.                                   | Only the two who have made each swap.                                                                                                                    | Story 4.                                                                                                                                                                                                                                                                                  |
+| Fact                                                         | Knows it first                                                                                                                                           | Others find out                                                                                                                                                                                                                                                            |
+| ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The valve behind the washing machine is still closed.        | Szarlotka: she closed it in story 1.                                                                                                                     | Story 5, everyone. Karolina and Teodor heard on that Monday that she closed it. Later each of them takes it for granted that somebody has opened it again. In story 2 she says it once more, and even Dzejson does not notice.                                             |
+| The handle came off and is in Szarlotka’s pocket.            | Szarlotka, and the learner, from story 1. By then Teodor’s train is in a tunnel.                                                                         | Story 5, everyone. She starts to tell it in stories 1, 2, 4 and 5 and is cut off. She does not open the valve by herself: she asked what to do with the handle, heard „Nie teraz”, and is still waiting for the answer.                                                    |
+| The washing machine does not run.                            | Karolina, Teodor and Szarlotka, a few days after story 1. They hide it from Rudek, and they do not ask Dzejson, for what he knows the whole house hears. | Karolina’s mother knows it from her daughter, and nobody has told her that it is a secret. Rudek hears it from her at the end of story 4. The professor in story 5, through the radiator. In units 2 and 3 nobody speaks about it, except Szarlotka, who does not get far. |
+| What Rudek writes in his notebook: the weather in the house. | Rudek.                                                                                                                                                   | Story 5, everyone. Until then Karolina believes that he counts the damage. Units 1 to 4 give no hint.                                                                                                                                                                      |
+| Rudek sleeps in the cellar, from Tuesday to Friday.          | Rudek.                                                                                                                                                   | Story 2. In radio 1 Karolina sees him with the armchair and thinks nothing of it.                                                                                                                                                                                          |
+| The handyman of the ad is Dzejson.                           | Dzejson. There is no name on the ad.                                                                                                                     | Flat 4 in story 2, the whole town in radio 2. In unit 1 nobody knows.                                                                                                                                                                                                      |
+| The pipes carry voices.                                      | Nobody.                                                                                                                                                  | Story 2. From unit 3 on everybody knows and uses it.                                                                                                                                                                                                                       |
+| Rudek knocks on the radiator with a spoon.                   | Rudek.                                                                                                                                                   | Story 3.                                                                                                                                                                                                                                                                   |
+| Who has swapped with whom.                                   | Only the two who have made each swap.                                                                                                                    | Story 4.                                                                                                                                                                                                                                                                   |
 
 ### Running jokes
 
-1. **„Nie teraz, Szarlotko!”** Said by Karolina, once in each of the stories 1 to 4, in exactly these words, just when Szarlotka begins to explain about the washing machine. Szarlotka takes it literally and waits, which is why she never opens the valve herself. The answer comes in story 5: „Mówiłam! Cztery razy!”
-2. **The notebook.** In stories 1, 2 and 4 Rudek writes something down. Asked about it, he gives nothing away: „Nic takiego.” or „Zapiszę.” It is not on stage in story 3. In story 5 he reads it out.
-3. **Page seventeen.** Teodor’s green binder has an instruction for everything, and nobody reads it. Story 1 and story 5.
-4. **The talking pipes.** A voice in the radiator (story 2), a spoon on the radiator (story 3), Dzejson hears his name in the radiator (story 4).
-5. **Szarlotka is too early.** Stories 1, 3 and 4, radio 1, 2 and 3.
+1. **„Nie teraz, Szarlotko!”** Said by Karolina in exactly these words, just when Szarlotka begins to explain about the washing machine: in stories 1 and 2, twice in story 4 and once more in story 5. Szarlotka takes it literally and waits, which is why she never opens the valve herself. The answer comes in story 5: „Mówiłam! Przez cały miesiąc!”
+2. **The notebook.** In stories 1, 2, 4 and 5 Rudek writes something down. Asked about it, he gives nothing away: „Nic takiego.” or „Zapiszę.” It is not on stage in story 3. At the end of story 5 he reads it out.
+3. **Page seventeen.** Teodor’s green binder has an instruction for everything, and nobody reads it. Story 1.
+4. **The talking pipes.** A voice in the radiator (story 2), a spoon on the radiator (story 3), Dzejson hears his name in the radiator (story 4), the professor hears the quarrel (story 5).
+5. **Szarlotka is too early.** Stories 1 and 4, radio 1, 2 and 3.
 6. **Rudek gets his peace.** He has the last word in radio 2, 3 and 5.
-7. **The intercom** rings at Rudek’s. Story 4, and free for exercises in unit 4.
-8. **Applause.** Bociana takes every knock for applause. Radio 1 and story 3.
+7. **The intercom** rings at Rudek’s. Free for exercises in unit 4.
+8. **Applause.** Bociana takes every knock for applause. Radio 1.
 
 The notebook, word for word, as it is read out in story 5:
 
-| Day       | Entry                                              | What happened                         |
-| --------- | -------------------------------------------------- | ------------------------------------- |
-| Monday    | **Poniedziałek: w kuchni deszcz.**                 | Story 1.                              |
-| Friday    | **Piątek: w piwnicy lato, na górze zima.**         | Story 2.                              |
-| Wednesday | **Środa: w nocy burza.**                           | Story 3.                              |
-| Saturday  | **Sobota: w łazience śnieg.**                      | Story 4, a mountain of white laundry. |
-| Sunday    | **Niedziela: słonecznie. W kuchni możliwe opady.** | Story 5.                              |
+| Day      | Entry                                              | What happened                         |
+| -------- | -------------------------------------------------- | ------------------------------------- |
+| Monday   | **Poniedziałek: w kuchni deszcz.**                 | Story 1.                              |
+| Friday   | **Piątek: w piwnicy lato.**                        | Story 2.                              |
+| Saturday | **Sobota: w łazience śnieg.**                      | Story 4, a mountain of white laundry. |
+| Sunday   | **Niedziela: słonecznie. W kuchni możliwe opady.** | Story 5.                              |
 
 ### How it ends
 
@@ -141,16 +139,16 @@ Nothing was broken. The valve is opened, the washing machine starts, and nobody 
 
 An expression is new in one unit only. Before that unit it does not appear in any exercise, after it everyone may use it.
 
-| Language                                                                                         | Unit | Elsewhere                                                                                                                                      |
-| ------------------------------------------------------------------------------------------------ | ---- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| _zanim_ with a perfective verb; _zakręcić, odkręcić; zalać; cieknie; na wszelki wypadek_         | 1    | Free from unit 2 on.                                                                                                                           |
-| _zepsuł mi się; przestać, zacząć_ with an infinitive; _zadzwonić po; zgłosić usterkę_            | 2    | Free from unit 3 on.                                                                                                                           |
-| _Kiedy mógłby pan przyjść?_                                                                      | 2    | One ready phrase, two or three times in unit 2. No exercise asks for its form.                                                                 |
-| _czy mógłby pan, czy mogłaby pani, mógłbyś, mogłabyś; ściszyć; ciszej; słychać; przepraszam, że_ | 3    | Free from unit 4 on. In units 1 and 2 people say _słyszę_, not _słychać_, and nobody greets with _co słychać?_: story 3 needs that joke fresh. |
-| _na zmianę; czyja kolej; umawialiśmy się, że; zamienić się; za mnie_                             | 4    | Free in unit 5.                                                                                                                                |
-| _skoro…, to…; powinien; dogadać się; po połowie; oddać kaucję_                                   | 5    | Not in units 1 to 4. The word _kaucja_ is heard once in story 1 and translated on tap.                                                         |
+| Language                                                                                         | Unit | Elsewhere                                                                                                            |
+| ------------------------------------------------------------------------------------------------ | ---- | -------------------------------------------------------------------------------------------------------------------- |
+| _zanim_ with a perfective verb; _zakręcić, odkręcić; zalać; cieknie; na wszelki wypadek_         | 1    | Free from unit 2 on.                                                                                                 |
+| _zepsuł mi się; przestać, zacząć_ with an infinitive; _zadzwonić po; zgłosić usterkę_            | 2    | Free from unit 3 on.                                                                                                 |
+| _Kiedy mógłby pan przyjść?_                                                                      | 2    | One ready phrase, two or three times in unit 2. No exercise asks for its form.                                       |
+| _czy mógłby pan, czy mogłaby pani, mógłbyś, mogłabyś; ściszyć; ciszej; słychać; przepraszam, że_ | 3    | Free from unit 4 on. The exercises of units 1 and 2 say _słyszę_, not _słychać_; the narrator of story 2 may use it. |
+| _na zmianę; czyja kolej; umawialiśmy się, że; zamienić się; za mnie_                             | 4    | Free in unit 5.                                                                                                      |
+| _skoro…, to…; powinien; dogadać się; po połowie; oddać kaucję_                                   | 5    | Not in units 1 to 4.                                                                                                 |
 
-Some words are heard before the unit that keeps them in its list: _pranie, kaucja_ and _pukać_ in story 1, _kapcie_ in radio 1, _ogłoszenie_ in story 2, _umowa_ in story 4. The author of the earlier unit translates them on tap and leaves them out of the list.
+Some words are heard before the unit that keeps them in its list: _pranie_ and _pukać_ in story 1, _kapcie_ in radio 1, _ogłoszenie_ in story 2, _umowa_ in story 4. The author of the earlier unit translates them on tap and leaves them out of the list.
 
 ### Not in this season
 
@@ -172,7 +170,7 @@ Some words are heard before the unit that keeps them in its list: _pranie, kaucj
 
 ### Before you hand in
 
-- The story has 24 to 28 lines and five questions, the radio six questions.
+- The story has a narrator, at most four characters, 22 to 34 lines, six questions and the pairs of words at the end. Among the questions there is a next line, a missing word and one true or false. The radio has six questions.
 - Every bold line of dialogue stands word for word where it belongs.
 - Every expression is needed by at least three exercises, and every word of the list has its sentence.
 - No exercise gives away a secret of a later story, and none uses an expression of a later unit.
@@ -262,63 +260,13 @@ _Zanim_ carries at least half of lessons 1, 3 and 6. The other four need at leas
 
 ### Story: „Strona siedemnasta”
 
-**Setting.** Monday in early February, six in the morning, still dark. Szarlotka is alone in flat 4. Teodor is on the train to a building site, Karolina is at the radio, Pan Rudek is one floor below. The first four parts are one phone call. In the fifth Rudek stands in the door, and the phone is still on.
+**Where and who.** Monday, six in the morning, in the bathroom of flat 4. Szarlotka is on the phone to Teodor, who sits in a train: the stage is divided. Karolina comes in sleepy, up to her ankles in water, and then Pan Rudek with a coffee and an open umbrella.
 
-**Who wants what.** Szarlotka wants to put everything right before anyone comes home. Teodor wants it done in the right order. Karolina wants to save the deposit. Rudek wants to drink his coffee.
+**The wish and the obstacle.** Szarlotka wants to stop the water before the house wakes up. Teodor dictates an instruction, begins with „Zanim…” and puts the main thing last. Szarlotka does everything after half a sentence.
 
-**The joke.** Teodor begins with „Zanim…”, Szarlotka does it at once, and only then comes what she should have done first. Twice it goes wrong. Karolina turns the sentence round, the main thing first, and it works.
+**The turn.** Karolina says the main thing first: turn off the valve. The train goes into a tunnel, so Teodor does not hear about the handle, and Karolina has no time for it.
 
-**What they know.** Everybody hears that the valve is closed. Szarlotka also says that its handle has come off and asks what to do with it, but nobody takes it in, and nobody answers.
-
-**Part 1. A rug is swimming.** Something has gone wrong, and Teodor has an instruction for it.
-
-- szarlotka: Halo, Teodor? W naszej łazience pływa dywanik!
-- teodor: Jak to pływa? Szarlotko, jest szósta rano, siedzę w pociągu.
-- szarlotka: Chciałam zrobić pranie, zanim wstanie słońce. Odpadła jakaś rura i zza pralki leje się woda!
-- teodor: Spokojnie. Mamy na to instrukcję. **Zielony segregator, strona siedemnasta.** Leży na pralce.
-- szarlotka: Już nie leży! Właśnie przepłynął obok mnie!
-
-**Part 2. The light.** Teodor dictates from memory. The first „zanim”.
-
-- teodor: Nie szkodzi, znam tę stronę na pamięć. Słuchaj. Zanim wyłączysz prąd…
-- szarlotka: Wyłączyłam!
-- teodor: …znajdź latarkę.
-- szarlotka: Aha. Teodorze? Nic nie widzę.
-- teodor: Proszę cię, słuchaj do końca!
-
-**Part 3. The door.** The second „zanim”. Now the water leaves the bathroom.
-
-- teodor: Punkt drugi. Zanim otworzysz drzwi…
-- szarlotka: Otworzyłam! Od razu coś widać!
-- teodor: …połóż ręczniki na progu.
-- szarlotka: Ojej. Woda już płynie do kuchni. Z dywanikiem.
-
-**Part 4. Karolina has one minute.** She says the main thing first, and Szarlotka does the right thing.
-
-- karolina: Halo, tu Karolina! Mam jedną minutę, zaraz wchodzę na antenę. Dlaczego pan Rudek pisze, że słyszy morze?
-- teodor: Karolino, jesteśmy dopiero przy punkcie drugim.
-- karolina: **Szarlotko, zakręć zawór za pralką, zanim zalejemy sąsiadów!** To mieszkanie pana Rudka! Nie odda nam kaucji!
-- szarlotka: Zakręciłam! Już nie leci!
-- teodor: Ale zawór jest dopiero w punkcie dziewiątym…
-
-**Part 5. Rain in the kitchen.** The handle, the refrain, the landlord, the notebook.
-
-- szarlotka: Tylko że **pokrętło zostało mi w łapie**. Co mam z nim zrobić?
-- karolina: **Nie teraz, Szarlotko!** Ktoś puka. To na pewno on!
-- rudek: Dzień dobry. **W mojej kuchni pada.**
-- szarlotka: Ojej, panie Rudku! Bardzo przepraszam! Już wycieram!
-- rudek: Proszę się nie spieszyć. Zanim pani skończy, dopiję kawę. Pod parasolem.
-- karolina: Szarlotko, dlaczego tam tak cicho? Co on robi?
-- szarlotka: Zapisuje coś w zeszycie…
-- rudek: **Nic takiego.** Miłego dnia.
-
-| Checks                    | Question                              | Right answer                           | Wrong answers and what they catch                                                                                           |
-| ------------------------- | ------------------------------------- | -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| 1. Gist                   | Dlaczego Szarlotka dzwoni do Teodora? | W łazience leje się woda.              | _Nie może znaleźć segregatora._ It has just floated past her. _Boi się, że Teodor zaśpi._ He is on the train.               |
-| 2. The expression _zanim_ | Co trzeba było zrobić najpierw?       | Znaleźć latarkę.                       | _Wyłączyć prąd._ That is what one hears first. _Zapalić światło._ Guessed from the dark.                                    |
-| 3. Detail                 | Dlaczego woda jest już w kuchni?      | Szarlotka za wcześnie otworzyła drzwi. | _Ręczniki były za mokre._ There were none yet. _Teodor zapomniał zamknąć drzwi._ He is on the train and wants them shut.    |
-| 4. Inference              | Dlaczego rada Karoliny pomogła?       | Najważniejsza rzecz była na początku.  | _Karolina przeczytała całą instrukcję._ She has one minute. _Karolina sama zakręciła zawór._ She is at the radio.           |
-| 5. Tone                   | Jak pan Rudek mówi o wodzie w kuchni? | Spokojnie i z ironią.                  | _Głośno i ze złością._ What one expects from a flooded neighbour. _Wesoło, bo lubi deszcz._ Takes the umbrella at its word. |
+**The end.** „W mojej kuchni pada.” Rudek writes something down and waits under his umbrella until they have finished.
 
 ### Radio: „Sonda na schodach”
 
@@ -516,66 +464,13 @@ expressions: {
 
 ### Story: „Kaloryfer mówi”
 
-**Setting.** Friday evening of the same week, first in flat 4, then in the cellar. Teodor sits indoors in his coat. Dzejson is still in his salon on the ground floor when the phone rings.
+**Where and who.** Friday evening in flat 4, fourteen degrees. Karolina and Szarlotka sit in their coats. Dzejson is on the phone first, on the other half of the stage, and then in the room: he lives next door. The second scene is in the cellar.
 
-**Who wants what.** Flat 4 wants to be warm. Dzejson wants to be the man who can do everything. Rudek wants to go on sleeping where it is warm and quiet. Szarlotka wants to say something about a valve.
+**The wish and the obstacle.** They want to be warm. The radiator does not heat, but it speaks, and the repairman of the ad turns out to be the hairdresser next door.
 
-**The joke.** The learner sees at once who the famous repairman is, Karolina does not. Then two dates turn out to be the same date, and the hairdresser does repair the heating, with hairdryers.
+**The turn.** In the cellar Pan Rudek sleeps in his armchair against the thermostat. In his kitchen water has been dripping since Monday.
 
-**What they know.** Nobody in flat 4 knows where Rudek has been sleeping since Tuesday, or that Dzejson repairs things. Karolina only says that Rudek has not opened his door since Tuesday. Whoever listens to the days can solve the case before Teodor does. Karolina finds the ad on the notice board: no name, only a number. Rudek does not know what hangs behind his cushion.
-
-**Part 1. Cold.** The radiator does not heat, but it talks.
-
-- karolina: Teodorze, dlaczego siedzisz w domu w płaszczu?
-- teodor: **Kaloryfer przestał grzać we wtorek.** Dziś jest piątek, a w moim pokoju jest czternaście i pół stopnia.
-- szarlotka: Za to zaczął mówić!
-- karolina: Kto zaczął mówić?
-- szarlotka: Kaloryfer! Rano powiedział: „Następny, proszę!”
-
-**Part 2. The call.** Two people who know each other well are very formal, until the radiator gives them away.
-
-- karolina: Kaloryfery nie mówią. A pan Rudek nie otwiera od wtorku, więc dzwonię po fachowca. Na dole wisi ogłoszenie: „Złota rączka. Naprawiam wszystko!”
-- karolina: Dzień dobry, chciałabym zgłosić usterkę. **Kaloryfer przestał grzać. Kiedy mógłby pan przyjść?**
-- dzejson: Dzień dobry! Najwcześniej za dwa tygodnie. Dobry fachowiec jest zawsze zajęty.
-- karolina: Dziwne. Słyszę pana dwa razy: w telefonie i w kaloryferze.
-- dzejson: Karolina?!
-- karolina: Dzejson?! To ty jesteś złotą rączką? Przecież ty jesteś fryzjerem!
-- dzejson: Rano włosy, wieczorem rury. Kto, jak nie ja?
-
-**Part 3. The boiler purrs.** Dzejson comes up, looks and leads everyone downstairs. The refrain.
-
-- dzejson: Kaloryfer jest w porządku. Trzeba sprawdzić piec w piwnicy. Czy ktoś ostatnio zakręcał jakieś zawory?
-- szarlotka: Ja! Ten za pralką! A potem pokrętło…
-- karolina: **Nie teraz, Szarlotko!** Zaraz zamarznę. Idziemy do piwnicy!
-- teodor: Słyszycie? Piec zaczął mruczeć.
-- dzejson: Piece nie mruczą. Koty mruczą.
-
-**Part 4. Tuesday and Tuesday.** Rudek in his armchair, the cushion on the thermostat.
-
-- karolina: Pan Rudek?! Co pan tu robi? I co pan znowu pisze?
-- rudek: **Nic takiego.** W mojej kuchni od poniedziałku kapie z sufitu, więc śpię tutaj. Ciepło, sucho, cicho.
-- dzejson: A co jest za pana poduszką? Termostat! Jest mu ciepło, więc myśli, że w całym domu jest ciepło!
-- teodor: Kiedy pan zaczął tu spać?
-- rudek: We wtorek.
-- teodor: A kiedy kaloryfery przestały grzać?
-- rudek: Dobrze, dobrze. Rozumiem.
-
-**Part 5. Six hairdryers.** The hairdresser is the right repairman after all.
-
-- rudek: Ale w mojej kuchni dalej kapie.
-- dzejson: Spokojna głowa! Jestem fryzjerem, mam sześć suszarek. Za godzinę sufit będzie suchy!
-- karolina: Czyli fryzjer suszy sufit, żeby kaloryfery zaczęły grzać. Nikt mi w to nie uwierzy.
-- rudek: Sześć suszarek. A tu było tak cicho.
-
-| Checks                           | Question                             | Right answer                     | Wrong answers and what they catch                                                                                  |
-| -------------------------------- | ------------------------------------ | -------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| 1. Gist                          | Jaki problem mają mieszkańcy?        | W mieszkaniu jest zimno.         | _Kaloryfer nie chce mówić._ It does nothing else. _Teodor zgubił płaszcz._ He is wearing it.                       |
-| 2. The expression _złota rączka_ | Co robi „złota rączka”?              | Naprawia różne rzeczy.           | _Sprzedaje złoto._ Word for word. _Robi piękne fryzury._ That is Dzejson’s other job.                              |
-| 3. Inference                     | Kto albo co mruczy w piwnicy?        | Kot.                             | _Piec._ Teodor thinks so. _Kaloryfer._ The noise of part 1.                                                        |
-| 4. Detail                        | Dlaczego kaloryfery przestały grzać? | Pan Rudek spał przy termostacie. | _Szarlotka zakręciła zły zawór._ The false trail of part 3. _W piwnicy było za zimno._ The other way round.        |
-| 5. Tone                          | Co pan Rudek myśli o suszarkach?     | Boi się, że będzie za głośno.    | _Cieszy się, że będzie ciepło._ The wish of the others. _Chce kupić jedną dla siebie._ Listens to the number only. |
-
-Question 3 does not name the cat, for the text of part 3 does not either. The learner may guess, and part 4 opens the door.
+**The end.** He gets up, the heating starts again, and Dzejson offers six hairdryers for the ceiling. Rudek looks at his armchair: „A tu było tak cicho.”
 
 ### Radio: „Co się zepsuło?”
 
@@ -711,13 +606,13 @@ _Zacząć_ is an expression here but not in the list, for topic 1 keeps _zaczyna
 
 ### Expressions
 
-| Expression                                      | Meaning                        | Why at this level                                                                                                                                                                                                                            |
-| ----------------------------------------------- | ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| _czy mógłby pan, czy mogłaby pani_ + infinitive | не могли бы вы / could you     | One pattern for shops, offices, trains and neighbours. Learners fall back on _proszę_ + infinitive, which sounds like an order.                                                                                                              |
-| _ściszyć_                                       | сделать тише / to turn down    | One verb for a radio, a television and a phone.                                                                                                                                                                                              |
-| _ciszej_                                        | тише / more quietly            | Goes with every noisy verb: _mówić, chodzić, śpiewać ciszej_.                                                                                                                                                                                |
-| _słychać_                                       | слышно / one can hear          | A sentence without a guilty party. Everybody has known it since the first lesson, from _co słychać?_, and hardly anybody has noticed what that question really asks. Say so in the explanation in lesson 1: the story begins with this joke. |
-| _przepraszam, że…_                              | извините, что / sorry for …ing | The softest way to begin. It is built like _dzięki, że_ from topic 1.                                                                                                                                                                        |
+| Expression                                      | Meaning                        | Why at this level                                                                                                                                                                                           |
+| ----------------------------------------------- | ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| _czy mógłby pan, czy mogłaby pani_ + infinitive | не могли бы вы / could you     | One pattern for shops, offices, trains and neighbours. Learners fall back on _proszę_ + infinitive, which sounds like an order.                                                                             |
+| _ściszyć_                                       | сделать тише / to turn down    | One verb for a radio, a television and a phone.                                                                                                                                                             |
+| _ciszej_                                        | тише / more quietly            | Goes with every noisy verb: _mówić, chodzić, śpiewać ciszej_.                                                                                                                                               |
+| _słychać_                                       | слышно / one can hear          | A sentence without a guilty party. Everybody has known it since the first lesson, from _co słychać?_, and hardly anybody has noticed what that question really asks. Say so in the explanation in lesson 1. |
+| _przepraszam, że…_                              | извините, что / sorry for …ing | The softest way to begin. It is built like _dzięki, że_ from topic 1.                                                                                                                                       |
 
 The request and its parts: _czy_ + _mógłby pan_ (to a man), _mogłaby pani_ (to a woman), _mogliby państwo_ (to several people), _mógłbyś, mogłabyś, moglibyście_ (to friends) + infinitive. The infinitive is perfective for one act (_ściszyć, wyłączyć, przestać_) and imperfective for a way of doing things (_mówić ciszej, chodzić w kapciach_). Short words slip in between: _czy mógłby mi pan pomóc?_ _Trochę_ makes the request softer still.
 
@@ -763,68 +658,13 @@ expressions: {
 
 ### Story: „Na trzy”
 
-**Setting.** The night to Wednesday, two o’clock. Rudek climbs the stairs, and at every door the group grows by one: Karolina on the second floor, Bociana on the third, the professor in the attic. Teodor sleeps with plugs in his ears, Dzejson sleeps because muscles grow at night.
+**Where and who.** Two in the morning, on the stairs. Rudek knocks at Karolina’s door. They go up one floor to Bociana and one more to the professor, so that the stage fills with four people.
 
-**Who wants what.** Everybody wants to sleep. Karolina plays music so as not to hear Bociana. Bociana sings against the footsteps above her. The professor hears somebody knock, puts on his shoes, for one does not receive a guest in slippers, and walks to the door. Szarlotka has just got up, because for her two o’clock is nearly morning.
+**The wish and the obstacle.** Rudek wants to sleep. Behind every door the noise has another reason, one floor higher.
 
-**The joke.** A circle of noise with nobody to blame. In the first part Rudek says himself what he did with the spoon, so the learner solves the case in part 3, one part before the characters do. At the end there is silence, nobody can bear it, and the cat who hates noise asks for a song.
+**The turn.** It is a circle: Rudek himself knocks on the radiator with a spoon, and that is what keeps the professor in his shoes.
 
-The first two lines play with a greeting from the first lesson of any course. _Co u pana słychać?_ means “How are you?”, and Rudek answers what it really asks: what can one hear at your place? The translation on tap gives both meanings.
-
-**What they know.** Everyone has known since Friday that the pipes carry sound. Nobody has ever told anybody what they hear at night.
-
-**Part 1. The guest.** The model of a polite complaint, and the clue.
-
-- karolina: Pan Rudek? O drugiej w nocy? **Co u pana słychać?**
-- rudek: **Przepraszam, że przeszkadzam. U mnie słychać pani muzykę. Całą.**
-- karolina: Ojej! Dlaczego pan wcześniej nie zapukał?
-- rudek: Pukałem. **Łyżką w kaloryfer. Trzy razy.**
-- karolina: Nic nie słyszałam, muzyka była za głośna!
-- rudek: No właśnie. **Czy mogłaby pani trochę ściszyć muzykę?**
-
-**Part 2. One floor up.** Karolina has a reason, and the reason sings.
-
-- karolina: Chętnie bym ściszyła, ale wtedy słychać Bocianę. Proszę posłuchać.
-- rudek: Rzeczywiście. Myślałem, że to kot.
-- karolina: Bociano! Mogłabyś śpiewać trochę ciszej?
-- bociana: Kochana, po dziewiątej ja nigdy nie śpiewam! Ja protestuję!
-- karolina: Protestujesz? Dlaczego?
-- bociana: Bo nade mną ktoś chodzi! W butach! Od pierwszej w nocy!
-
-**Part 3. Under the roof.** The professor has the politest reason of all.
-
-- karolina: Panie profesorze, przepraszam, że tak późno. Czy mógłby pan chodzić trochę ciszej?
-- professor: Najmocniej państwa przepraszam! Od soboty co noc ktoś do mnie puka. Zawsze trzy razy.
-- karolina: I dlatego chodzi pan w butach?
-- professor: Nie mogę przecież przyjąć gościa w kapciach! Ale zanim założę buty, już nikogo nie ma.
-- karolina: Dziwny gość.
-- professor: Bardzo dziwny. **Moim zdaniem puka łyżką.**
-
-**Part 4. The circle closes.** Everyone looks at Rudek.
-
-- bociana: Łyżką? A ja myślałam, że to brawa!
-- karolina: Panie Rudku, dlaczego pan patrzy w sufit?
-- rudek: Ładny sufit.
-- karolina: Czyli pan puka, profesor chodzi, Bociana protestuje, a ja puszczam muzykę…
-- rudek: …a ja pukam. Rozumiem.
-
-**Part 5. Silence.** One, two, three, the refrain, and the request that nobody expected.
-
-- professor: Proponuję tak: na trzy wszyscy przestajemy. Raz, dwa, trzy!
-- szarlotka: Ale cisza! Właśnie wstałam! To szybko opowiem o pralce…
-- karolina: **Nie teraz, Szarlotko!**
-- bociana: Kochani, teraz jest za cicho. W ogóle nie zasnę.
-- rudek: Pani Bociano… Czy mogłaby pani zaśpiewać kołysankę? Tylko cicho.
-
-| Checks                              | Question                                     | Right answer                            | Wrong answers and what they catch                                                                                                                               |
-| ----------------------------------- | -------------------------------------------- | --------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1. Gist                             | Po co pan Rudek przyszedł do Karoliny?       | Żeby poprosić o ciszę.                  | _Żeby pożyczyć łyżkę._ A word from the text. _Żeby posłuchać muzyki._ He has heard all of it already.                                                           |
-| 2. The expression _słychać Bocianę_ | Co się stanie, kiedy Karolina ściszy muzykę? | Karolina będzie słyszeć Bocianę.        | _Bociana będzie słyszeć Karolinę._ Turns round who hears whom. _Pan Rudek od razu zaśnie._ What he hopes.                                                       |
-| 3. Inference                        | Kto budzi profesora?                         | Pan Rudek.                              | _Bociana._ The noise one has just heard, but the professor does not complain about singing. _Karolina._ The first noise of the night, but music does not knock. |
-| 4. Cause                            | Dlaczego sąsiedzi nie śpią?                  | Każdy hałasuje, bo słyszy kogoś innego. | _Karolina zaprosiła sąsiadów na imprezę._ They came by themselves. _Kaloryfery same zaczęły stukać._ Misses the spoon.                                          |
-| 5. Tone                             | Dlaczego prośba pana Rudka jest zabawna?     | Prosi o to, co mu przeszkadzało.        | _Nie zna żadnej kołysanki._ He does not say so. _Myśli, że Bociana jest kotem._ The joke of part 2.                                                             |
-
-Rudek’s notebook is not on stage. He makes his entry for this night later: _w nocy burza_.
+**The end.** On the count of three it is quiet, too quiet for Bociana. Rudek asks her for a lullaby, and a minute later everybody sleeps on the stairs.
 
 ### Radio: „Koncert życzeń”
 
@@ -944,7 +784,7 @@ One sentence for both _hałas_ and _wiercić_: _Przepraszamy za hałas, wiercimy
 | Lesson | Kind, actor        | Title                                        | Goal                                                                                                         |
 | ------ | ------------------ | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
 | 1      | words, karolina    | «По очереди» / “Taking turns”                | «Напомни, как вы договорились.» / “Remind the others what you agreed.”                                       |
-| 2      | story, teodor      | «Чужая ванная» / “Someone else’s bathroom”   | «Убрать ванную обещали все. Кто же её уберёт?» / “Everyone has promised to clean the bathroom. So who will?” |
+| 2      | story, karolina    | «Чужая ванная» / “Someone else’s bathroom”   | «Убрать ванную обещали все. Кто же её уберёт?» / “Everyone has promised to clean the bathroom. So who will?” |
 | 3      | mixed, bociana     | «Поменяемся?» / “Shall we swap?”             | «Договорись, кто что делает и за кого.» / “Settle who does what, and for whom.”                              |
 | 4      | radio, karolina    | «Пресса с лестницы» / “News from the stairs” | «Каролина читает записки с доски в подъезде.» / “Karolina reads the notes on the board downstairs.”          |
 | 5      | review, rudek      | «Вспоминаем» / “Looking back”                | As in topic 1.                                                                                               |
@@ -1003,68 +843,19 @@ expressions: {
 
 ### Story: „Podobno moja kolej”
 
-**Setting.** Saturday in early March, one in the afternoon, the door of the bathroom in flat 4. The bathroom is full of white laundry, for the washing machine has been silent for a month. Karolina’s mother is due in an hour. She is early, as mothers are, and rings at the wrong flat, as everybody does in this house.
+**Where and who.** A Saturday in March in the bathroom of flat 4. Karolina and Szarlotka, then Dzejson, then Pan Rudek with a mop. Teodor is there only through his rota on the wall: January is his month, February Karolina’s, March Szarlotka’s.
 
-**Who wants what.** Karolina wants a clean bathroom before her mother comes. Teodor wants the rota to be respected. Szarlotka wants to have been useful. Dzejson and Bociana want to keep their part of a deal and not to clean. Rudek wants his seven quiet evenings. He does not mind a mess, only cleaning, so the mop in his paw shows what silence is worth to him.
+**The wish and the obstacle.** Karolina’s mother comes in an hour, and the bathroom has to be clean. Everyone has swapped the turn away.
 
-**The joke.** The turn has left the flat. It has gone from Szarlotka to Dzejson and from him to Bociana, every swap was fair, and at the end of the chain stands the owner of the flat, with a mop.
+| Who       | Swapped with | For                                |
+| --------- | ------------ | ---------------------------------- |
+| Szarlotka | Dzejson      | a cake                             |
+| Dzejson   | Bociana      | a new hairdo                       |
+| Bociana   | Pan Rudek    | she does not sing for a whole week |
 
-| Swap      | Gives the turn to | And in return                                       |
-| --------- | ----------------- | --------------------------------------------------- |
-| Szarlotka | Dzejson           | bakes him a cake                                    |
-| Dzejson   | Bociana           | does her hair for the premiere                      |
-| Bociana   | Pan Rudek         | does not sing after seven in the evening for a week |
+**The turn.** So the landlord himself comes to clean, and he must not see that his washing machine does not run. Karolina says that they like to wash by hand.
 
-**What they know.** Flat 4 hides from Rudek that his washing machine does not run. But Karolina has complained to her mother on the phone and has not told her that it is a secret. Dzejson and Bociana hear it here for the first time. Each of them knows only his own swap. Szarlotka has written everything into the binder and tries to say it once more.
-
-**Part 1. One hour.** The problem, the refrain, the rota.
-
-- karolina: Za godzinę przychodzi moja mama, a w łazience leży góra prania!
-- teodor: Bo pralka nie działa. Od miesiąca.
-- szarlotka: Właśnie, pralka! Chciałam wam powiedzieć, że…
-- karolina: **Nie teraz, Szarlotko! Umawialiśmy się, że sprzątamy łazienkę na zmianę. Czyja teraz kolej?**
-- teodor: Chwileczkę, mam grafik. Niebieski to ja, czerwony to ty, żółty to Szarlotka. Marzec jest żółty.
-
-**Part 2. In advance.** Szarlotka has cleaned already, for months to come.
-
-- szarlotka: Ale ja już posprzątałam! Cztery razy w lutym! Na zapas!
-- teodor: Łazienki nie można posprzątać na zapas!
-- szarlotka: Dlaczego? Zupę można ugotować na zapas!
-- karolina: Szarlotko, łazienka to nie zupa. Weź mop, proszę.
-- szarlotka: Nie mogę, to już nie moja kolej! Zamieniłam się z Dzejsonem. Upiekłam mu ciasto, a on posprząta za mnie.
-
-**Part 3. The voice in the radiator.** Dzejson has heard his name, and he has swapped too.
-
-- dzejson: Kto mnie woła? Słyszałem swoje imię w kaloryferze!
-- karolina: Dzejson, dobrze, że jesteś! Podobno dziś ty sprzątasz naszą łazienkę.
-- dzejson: Ja? Nie, ja zamieniłem się z Bocianą. Zrobiłem jej fryzurę na premierę, a ona posprząta za mnie.
-- teodor: Ale Bociana tu nie mieszka!
-- dzejson: Ja też nie.
-
-**Part 4. The last link.** Bociana explains, and flat 4 turns pale.
-
-- bociana: Ja z mopem? Kochani, przecież ja mam skrzydła, nie ręce!
-- karolina: Ale zamieniłaś się z Dzejsonem!
-- bociana: Tak, a potem zamieniłam się z panem Rudkiem! Ja przez tydzień nie śpiewam po siódmej, a on posprząta za mnie.
-- teodor: Z panem Rudkiem?! Przecież to jest jego mieszkanie!
-- karolina: I jego pralka! A on nie wie, że się zepsuła!
-
-**Part 5. A promise is a promise.** The landlord, an innocent question, a bad excuse, the notebook. Then it turns out that the question was not innocent: Rudek comes straight from his coffee with Karolina’s mother.
-
-- rudek: Dzień dobry. **Podobno teraz moja kolej.** Przyniosłem mop.
-- karolina: Panie Rudku, naprawdę nie trzeba! Sami posprzątamy!
-- rudek: Umowa to umowa. A dlaczego pranie leży na pralce, a nie w pralce?
-- karolina: Bo my… lubimy prać ręcznie!
-- rudek: Aha. Zapiszę.
-- rudek: Domofon znowu zadzwonił u mnie. **Pani mama pije moją kawę i bardzo ciekawie opowiada. O mojej pralce. Porozmawiamy jutro.**
-
-| Checks                       | Question                        | Right answer                          | Wrong answers and what they catch                                                                                              |
-| ---------------------------- | ------------------------------- | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| 1. Gist                      | O co chodzi Karolinie?          | Żeby ktoś szybko posprzątał łazienkę. | _Żeby mama naprawiła pralkę._ Mixes the two problems. _Żeby Teodor zmienił kolory._ Listens to the rota only.                  |
-| 2. The expression _na zapas_ | Co znaczy „na zapas”?           | Wcześniej, niż trzeba.                | _Bardzo dokładnie._ Four times sounds like it. _Za kogoś innego._ The next idea of the story.                                  |
-| 3. Detail                    | Co Dzejson zrobił dla Bociany?  | Ładnie ją uczesał.                    | _Upiekł jej ciasto._ That was Szarlotka, for him. _Posprzątał za nią łazienkę._ The wrong way round.                           |
-| 4. Inference                 | Czego boi się Karolina?         | Że pan Rudek zobaczy zepsutą pralkę.  | _Że Bociana będzie śpiewać po siódmej._ She has promised not to. _Że Dzejson zje całe ciasto._ An earlier swap.                |
-| 5. Tone                      | Czy pan Rudek wierzy Karolinie? | Nie, ale nie mówi tego wprost.        | _Tak, bo sam też pierze ręcznie._ Takes „aha” for a yes. _Nie, i bardzo się na nią gniewa._ Her mother is drinking his coffee. |
+**The end.** He goes for a bucket and comes back an hour later without it: Karolina’s mother has got the wrong floor and tells him everything over a coffee. „Porozmawiamy jutro. O mojej pralce.”
 
 ### Radio: „Przegląd prasy”
 
@@ -1262,66 +1053,13 @@ _Skoro_ carries at least half of lessons 1 and 3. In lesson 6 it shares the stag
 
 ### Story: „Kaucja”
 
-**Setting.** Sunday, five in the afternoon, the day after story 4. All seven stand in the bathroom of flat 4, around the washing machine and up to the knees in white laundry. Rudek has his notebook with him, Szarlotka the handle in her pocket.
+**Where and who.** Sunday, in the same bathroom, knee-deep in white laundry. Rudek, Karolina and Szarlotka, and later the professor, who has heard it all through the radiator.
 
-**Who wants what.** Rudek wants to know what is wrong with his washing machine, and his dinner. Karolina wants to save the deposit. Teodor has brought the contract. Dzejson wants to repair the machine. The professor wants to know the facts. Szarlotka wants to finish her sentence.
+**The wish and the obstacle.** Each of them wants the other one to pay. Page five of the contract is for Karolina, page six for Rudek. Half and half does not help: he would take her half out of the deposit.
 
-**The joke.** Everybody proves with _skoro_ that somebody else should pay, and nobody has asked what is broken. The two secrets of the season open one after the other: page seventeen and the notebook. At the end stands the driest declaration of love in the Polish language.
+**The turn.** The professor asks what is broken, and nobody knows. „Teraz” comes at last: Szarlotka takes the handle out of her pocket and opens the valve.
 
-**What they know.** Everybody knows that the machine does not run, since yesterday Rudek and since today the professor. The rest comes out now.
-
-**Part 1. Two pages of one contract.** The model sentence and its perfect answer.
-
-- rudek: Jest piąta. O piątej jem kolację. A dziś stoję w łazience swoich lokatorów, po kolana w białym praniu.
-- karolina: Bo pralka nie działa. A **skoro pralka jest pana, to chyba pan powinien zapłacić za naprawę**.
-- rudek: Skoro działała, zanim zalali państwo moją kuchnię, to chyba państwo powinni zapłacić.
-- teodor: W umowie jest napisane, że za naprawy płaci właściciel. Strona piąta.
-- rudek: A za szkody płacą lokatorzy. Strona szósta.
-
-**Part 2. Half and half, by seven.** Dzejson has two ideas, one worse than the other.
-
-- dzejson: Po co płacić? Zaraz ją naprawię! Raz, dwa, trzy, cztery…
-- karolina: Dzejson, ty ją naprawiasz czy podnosisz?
-- dzejson: Skoro jest taka ciężka, to przy okazji ćwiczę!
-- bociana: Kochani, ona dalej milczy!
-- dzejson: To dogadajmy się: kupujemy nową i wszyscy płacimy po połowie!
-- professor: Panie Dzejsonie, nas jest siedmioro, a połowy są tylko dwie.
-
-**Part 3. Somebody listens.** The professor asks the only question that matters.
-
-- professor: Przepraszam, a co właściwie się zepsuło? Pani Szarlotko, chciała pani coś powiedzieć. Proszę.
-- szarlotka: Nic się nie zepsuło! **Zawór jest zakręcony! Od tamtego poniedziałku! A pokrętło mam w kieszeni!**
-- karolina: Szarlotko! Dlaczego nic nie mówiłaś?!
-- szarlotka: **Mówiłam! Cztery razy! A ty zawsze: „Nie teraz, Szarlotko!” Więc czekałam. I napisałam wszystko w segregatorze, na stronie siedemnastej!**
-- teodor: Ktoś czyta mój segregator…
-- professor: Ciekawy dom. **Wszystko słychać, a nikt nie słucha.**
-
-**Part 4. The notebook.** The machine starts. Now the bill, they think.
-
-- szarlotka: Już odkręcam! Proszę posłuchać!
-- karolina: Działa! Czyli nikt nie musi płacić. Tylko że pan przez cały miesiąc zapisywał w zeszycie nasze szkody…
-- rudek: Jakie szkody? Zapisywałem pogodę. **„Poniedziałek: w kuchni deszcz. Piątek: w piwnicy lato, na górze zima.”**
-- bociana: **„Środa: w nocy burza.”** Och, to o mnie!
-- rudek: **„Sobota: w łazience śnieg.”**
-
-**Part 5. The deposit.** Rudek says _wy_ for the first time. Szarlotka says „Cicho!”, and for the first time everybody listens to her. The forecast ends the season.
-
-- karolina: To znaczy, że odda nam pan kaucję?
-- rudek: Nie.
-- karolina: Dlaczego?!
-- rudek: Kaucję oddaje się, kiedy ktoś się wyprowadza. **Skoro zostajecie, to po co wam kaucja?**
-- szarlotka: Cicho! Coś kapie!
-- rudek: Zapiszę. **„Niedziela: słonecznie. W kuchni możliwe opady.”**
-
-| Checks                         | Question                               | Right answer                        | Wrong answers and what they catch                                                                               |
-| ------------------------------ | -------------------------------------- | ----------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| 1. Gist                        | O co się spierają?                     | Kto powinien zapłacić za naprawę.   | _Kto powinien zrobić pranie._ The laundry is only in the way. _Kto napisał umowę._ Listens to the page numbers. |
-| 2. The expression _po połowie_ | Dlaczego „po połowie” tu nie pasuje?   | Połowy są dwie, a osób jest siedem. | _Nowa pralka jest za droga._ Nobody has named a price. _Dzejson jest za silny._ The joke before.                |
-| 3. Detail                      | Dlaczego pralka nie działała?          | Nie miała wody.                     | _Dzejson ją zepsuł._ He came later. _Była za stara._ Nobody says so.                                            |
-| 4. Inference                   | Czym był „śnieg” w łazience?           | Białym praniem.                     | _Proszkiem do prania._ White too, but nobody mentions it. _Zimną wodą._ That was the rain, in the kitchen.      |
-| 5. Tone                        | Co pan Rudek naprawdę chce powiedzieć? | Cieszy się, że zostają.             | _Nie ma już ich pieniędzy._ Takes the „nie” for the whole answer. _Chce, żeby się wyprowadzili._ The opposite.  |
-
-The explanation to question 5 may point out _zostajecie_ and _wam_: until now it was always _państwo_.
+**The end.** Rudek reads out the notebook. There is only the weather in it. He keeps the deposit, because they are staying, and something drips on the floor above his kitchen.
 
 ### Radio: „Kurs języka ogłoszeń”
 
@@ -1433,7 +1171,7 @@ By ear: _kaucja_ and _kolacja_. „Nie oddał nam kaucji.” – „Kolacji? To 
 | czynsz         | плата за квартиру              | rent                               | noun  |                | exercise 17 | a calendar, the first of the month, a house on a coin               |
 | ogłoszenie     | объявление                     | an ad, a notice                    | noun  |                | radio       | a sheet with strips to tear off                                     |
 | wynajmować     | снимать, сдавать               | to rent (from or to somebody)      | verb  | wynająć        | exercise 17 | a key on its way from one paw to another                            |
-| przy okazji    | заодно                         | while one is at it                 | other |                | story       | one trip downstairs: the dog, the rubbish and the post, all at once |
+| przy okazji    | заодно                         | while one is at it                 | other |                | exercise    | one trip downstairs: the dog, the rubbish and the post, all at once |
 | za darmo       | бесплатно                      | for free                           | other |                | exercise 18 | a price tag with a crossed-out number, an open paw                  |
 | umeblowany     | меблированный                  | furnished                          | other |                | radio       | a sofa, a lamp and a table drop into an empty room                  |
 | rozłączyć się  | положить трубку                | to hang up                         | verb  | rozłączać się  | radio       | a phone goes dark in the middle of a word                           |

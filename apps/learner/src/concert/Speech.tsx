@@ -1,15 +1,16 @@
 import React, { Fragment, type ReactNode } from 'react';
 import { Pressable, StyleSheet } from 'react-native';
-import { cast } from '../mascots/cast';
 import { Bubble, Loud, Said } from '../ui/Bubble';
 import { motion } from '../ui/motion';
 import { c } from '../ui/paint';
 import { hasPicture, Picture } from '../ui/Picture';
 import { Span } from '../ui/Text';
 import { beside, gap, solved } from './aloud';
+import { Blank } from './Blank';
 import { Following } from './Following';
 import type { useGloss } from './Gloss';
-import { actors, local, type Actor, type Lang, type Line, type Task } from './schema';
+import { local, type Actor, type Lang, type Line, type Task } from './schema';
+import { nameOf } from './speaker';
 import type { useVoice } from './voice';
 
 type Shared = {
@@ -36,7 +37,7 @@ export function SpokenLine({
 }) {
   const [actor, text] = line;
   return (
-    <Heard label={cast[actors[actor]].short + ' · ' + text} onPress={() => speak([line])}>
+    <Heard label={nameOf(actor) + ' · ' + text} onPress={() => speak([line])}>
       <Said length={text.length}>
         <Loud on={voice.speaking} />{' '}
         {onSlow ? (
@@ -119,7 +120,7 @@ export function Sentence({
   const words = parts.map((part, i) => (
     <Fragment key={i}>
       {!i ? null : word === undefined || parts.length > 2 ? (
-        <Span style={ui.gap}>{'\u00a0'.repeat(14)}</Span>
+        <Blank />
       ) : (
         <Span style={ui.filled}>{word}</Span>
       )}
@@ -157,13 +158,6 @@ export function Sentence({
 
 const ui = StyleSheet.create({
   picture: { width: 212, maxWidth: '100%' },
-  gap: {
-    borderWidth: 2,
-    borderStyle: 'dashed',
-    borderColor: c.sound,
-    borderRadius: 9,
-    backgroundColor: c.page,
-  },
   filled: { color: c.rightInk, fontWeight: '800' },
   slow: { color: c.soundText, fontWeight: '800' },
 });

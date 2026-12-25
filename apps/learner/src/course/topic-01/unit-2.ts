@@ -13,6 +13,7 @@ import {
   write,
 } from '../author.ts';
 import type { Unit } from '../course.ts';
+import { supperAtSeven } from './stories.ts';
 
 const id = 't01u2';
 
@@ -152,122 +153,6 @@ const already = lesson(
       ]
     ),
   ]
-);
-
-const story = lesson(
-  id + 'l2',
-  'story',
-  'karolina',
-  ['Уже еду!', 'I’m on my way!'],
-  [
-    'Каролина ждёт гостей к семи. Где они на самом деле?',
-    'Karolina is expecting guests at seven. Where are they really?',
-  ],
-  [
-    scene(
-      'Gdzie naprawdę jest Dzejson?',
-      {
-        lines: [
-          ['karolina', 'Halo, Dzejson? Jest już siódma. Gdzie jesteś?'],
-          ['dzejson', 'Już jadę! Będę za pięć minut.'],
-          ['karolina', 'A co tak szumi?'],
-          ['dzejson', 'To… deszcz.'],
-          ['karolina', 'Przecież nie pada. Ty jeszcze jesteś pod prysznicem!'],
-          ['dzejson', 'Ale już bez szamponu!'],
-        ],
-      },
-      ['W samochodzie.', 'Na deszczu.', 'W łazience.'],
-      2,
-      ['Что шумит на самом деле?', 'What is really making that noise?'],
-      [
-        'Он говорит już jadę, но jeszcze jest pod prysznicem: ещё стоит под душем.',
-        'He says już jadę, but he is jeszcze pod prysznicem: still in the shower.',
-      ]
-    ),
-    scene(
-      'Dlaczego Karolina nie widzi Szarlotki?',
-      {
-        lines: [
-          ['karolina', 'Szarlotko, a ty? Też jeszcze w domu?'],
-          ['szarlotka', 'Nie, ja już jestem na miejscu! Stoję pod twoimi drzwiami!'],
-          ['karolina', 'Dziwne. Tu nikogo nie ma.'],
-          ['szarlotka', 'Jak to? Zielone drzwi, ulica Lipowa, numer dwanaście…'],
-          ['karolina', 'Szarlotko, na Lipowej już nie mieszkam. Od dwóch lat!'],
-        ],
-      },
-      [
-        'Szarlotka czeka pod starym adresem.',
-        'Szarlotka jeszcze nie wyszła z domu.',
-        'Szarlotka pomyliła dzień.',
-      ],
-      0,
-      ['Что значит już nie mieszkam?', 'What does już nie mieszkam mean?'],
-      [
-        'Już nie mieszkam – больше не живу. Каролина переехала два года назад.',
-        'Już nie mieszkam: I don’t live there any more. Karolina moved two years ago.',
-      ]
-    ),
-    scene(
-      'Dlaczego pan Rudek nie przyjdzie?',
-      {
-        lines: [
-          ['karolina', 'Panie Rudku, zupa już stygnie!'],
-          ['rudek', 'Spokojnie. Ja już dawno zjadłem.'],
-          ['karolina', 'Jak to? Przecież kolacja zaczyna się dopiero teraz!'],
-          ['rudek', 'U mnie kolacja jest o piątej. O siódmej już śpię.'],
-          ['karolina', 'Przecież pan ze mną rozmawia.'],
-          ['rudek', 'Niestety.'],
-        ],
-      },
-      ['Nie lubi zupy.', 'Dla niego jest już za późno.', 'Nie wie, gdzie mieszka Karolina.'],
-      1,
-      ['Что Рудек обычно делает в семь?', 'What does Rudek usually do at seven?'],
-      [
-        'Рудек обычно ужинает в пять, а в семь уже спит. Для него ужин в семь – слишком поздно.',
-        'Rudek normally has dinner at five and is asleep by seven. A seven o’clock dinner is too late for him.',
-      ]
-    ),
-    scene(
-      'Kiedy Bociana będzie gotowa?',
-      {
-        lines: [
-          ['bociana', 'Kochana, ja jeszcze wybieram szal. Czerwony czy bordowy?'],
-          ['karolina', 'A jaka to różnica?'],
-          ['bociana', 'Ogromna! W czerwonym będę gotowa za godzinę, w bordowym dopiero za dwie.'],
-          ['karolina', 'To czerwony!'],
-          ['bociana', 'Za późno. Już założyłam bordowy.'],
-        ],
-      },
-      ['Za godzinę.', 'Dopiero za dwie godziny.', 'Już jest gotowa.'],
-      1,
-      ['Какой шарф она в итоге надела?', 'Which scarf did she put on in the end?'],
-      [
-        'Она уже надела бордовый, а с ним будет готова dopiero za dwie: не раньше чем через два часа.',
-        'She has already put on the burgundy one, and that means dopiero za dwie: not for two hours.',
-      ]
-    ),
-    scene(
-      'Dlaczego Teodor przyszedł godzinę później?',
-      {
-        lines: [
-          ['teodor', 'Dobry wieczór! Czy już wszystko zjedliście?'],
-          ['karolina', 'Teodorze! Nikogo jeszcze nie ma. Jesteś pierwszy.'],
-          ['teodor', 'Pierwszy? Przecież jest już ósma. Specjalnie przyszedłem godzinę później!'],
-          ['karolina', 'Specjalnie? Dlaczego?'],
-          ['teodor', 'Bo zawsze przychodzę punktualnie i zawsze siedzę sam.'],
-          ['karolina', 'Dziś też. Siadaj. Zupa jest już zimna, ale za to cała dla ciebie.'],
-        ],
-      },
-      ['Nie chciał znowu siedzieć sam.', 'Długo szukał adresu.', 'Zapomniał o kolacji.'],
-      0,
-      ['Что бывает, когда Теодор приходит вовремя?', 'What happens when Teodor is on time?'],
-      [
-        'Когда он приходит punktualnie, вовремя, никого ещё нет. Поэтому он пришёл позже нарочно.',
-        'When he comes punktualnie, on time, nobody is there yet. So he came late on purpose.',
-      ]
-    ),
-  ],
-  { once: true }
 );
 
 const yet = lesson(
@@ -708,7 +593,7 @@ export const unit2: Unit = unit({
     'Explain that it’s still too early or already too late.'
   ),
   expressions: { dopiero: ['dopiero'], jeszcze: ['jeszcze'], już: ['już'] },
-  lessons: [already, story, yet, radio, review, final],
+  lessons: [already, supperAtSeven, yet, radio, review, final],
   reserve: group(id + 'r', [
     gap(
       'Ostatni autobus odjeżdża o dwudziestej trzeciej. O północy ___ nie ma autobusów. Weź taksówkę.',

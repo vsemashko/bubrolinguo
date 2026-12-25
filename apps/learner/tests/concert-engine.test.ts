@@ -87,7 +87,8 @@ test('the concert has nine three-lesson units with all 101 authored prompts and 
       for (const field of [t.prompt, t.hint, t.why]) checkLabel(field);
       if (t.context !== undefined) checkLabel(t.context);
       if (t.listen !== undefined) assert(t.listen.trim());
-      for (const [actor, line] of t.lines ?? []) assert(actors[actor] && line.trim());
+      for (const [actor, line] of t.lines ?? [])
+        assert((actor === 'narrator' || actors[actor]) && line.trim());
       if ('goal' in t) assert(t.sample.trim() && t.goal.trim());
       if ('options' in t) {
         assert(t.correct.length && t.correct.every((i) => t.options[i]));

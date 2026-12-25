@@ -31,7 +31,7 @@ export const vocabulary: Word[][] = [
       'dać radę',
       'справиться, смочь',
       'to manage',
-      'W sobotę *dam radę*, ale dopiero po siódmej wieczorem.',
+      '*Dam radę*. O szóstej dopiero zaczynam nic nie robić.',
       { pair: 'dawać radę', also: ['poradzić sobie', 'zdołać'] }
     ),
     other('zajęty', 'занят', 'busy', 'Ja jestem *zajęty* do dwunastej.', {
@@ -51,7 +51,7 @@ export const vocabulary: Word[][] = [
       'termin',
       'дата или время встречи',
       'a date or time for a meeting',
-      'Słuchajcie, szukam *terminu* na próbę.',
+      'Szukam *terminu* na próbę. Może w środę o szesnastej?',
       { like: ['inny termin', 'wizyta', 'okienko'] }
     ),
     noun(
@@ -71,7 +71,7 @@ export const vocabulary: Word[][] = [
       'podłączyć',
       'подключить',
       'to plug in',
-      'W piętnaście minut to my nawet mikrofonu nie *podłączymy*.',
+      'W dwanaście minut nawet nie *podłączymy* mikrofonu!',
       { pair: 'podłączać' }
     ),
     verb('strzyc', 'стричь', 'to cut hair', 'To kiedy mam cię *strzyc*?', { pair: 'ostrzyc' }),
@@ -106,20 +106,26 @@ export const vocabulary: Word[][] = [
     noun('opóźnienie', 'задержка', 'a delay', 'Pociąg ma godzinę *opóźnienia*.', {
       also: ['spóźnienie'],
     }),
-    verb('stygnąć', 'остывать', 'to get cold', 'Panie Rudku, zupa już *stygnie*!', {
+    verb('stygnąć', 'остывать', 'to get cold', 'Jest już ósma. Zupa *stygnie*.', {
       pair: 'ostygnąć',
     }),
     verb('wybierać', 'выбирать', 'to choose', 'Kochana, ja jeszcze *wybieram* szal.', {
       pair: 'wybrać',
     }),
-    verb('założyć', 'надеть', 'to put on', 'Za późno. Już *założyłam* bordowy.', {
+    verb('założyć', 'надеть', 'to put on', 'Za późno. Już *założyłam* bordowy szal.', {
       pair: 'zakładać',
       also: ['włożyć'],
     }),
-    verb('rozmawiać', 'разговаривать', 'to talk', 'Przecież pan ze mną *rozmawia*.', {
-      pair: 'porozmawiać',
-      also: ['gadać'],
-    }),
+    verb(
+      'rozmawiać',
+      'разговаривать',
+      'to talk',
+      'O jedenastej już nie śpię, ale jeszcze nie *rozmawiam*.',
+      {
+        pair: 'porozmawiać',
+        also: ['gadać'],
+      }
+    ),
     verb('zdążyć', 'успеть', 'to make it in time', 'Na ten pociąg już nie *zdążysz*.'),
     verb(
       'otwierać',
@@ -279,7 +285,7 @@ export const vocabulary: Word[][] = [
     noun('mecz', 'матч', 'a match', 'W sobotę jest *mecz*. Kto wtedy przyjdzie do opery?', {
       like: ['turniej'],
     }),
-    verb('wyrzucić', 'выбросить', 'to throw away', 'Ja *wyrzuciłem*. Wszystkie.', {
+    verb('wyrzucić', 'выбросить', 'to throw away', '*Wyrzuciłem*. Wszystkie. Zasłaniały mi okno.', {
       pair: 'wyrzucać',
       also: ['wywalić'],
     }),
@@ -379,7 +385,7 @@ export const vocabulary: Word[][] = [
       pair: 'wyschnąć',
     }),
     noun('suszarka', 'фен', 'a hairdryer', 'Mam *suszarkę*!', { also: ['suszarka do włosów'] }),
-    noun('cisza', 'тишина', 'silence', 'Sobota, dziesiąta, kawa, *cisza*.'),
+    noun('cisza', 'тишина', 'silence', 'Nareszcie *cisza*. Cudownie.'),
     noun('turniej', 'турнир', 'a tournament', 'Jestem chory. Ominie mnie cały *turniej*!'),
     other(
       'nie dam rady',

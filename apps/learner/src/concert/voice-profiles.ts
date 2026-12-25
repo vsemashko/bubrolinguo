@@ -1,5 +1,6 @@
 import { lessons } from './engine.ts';
-import { actors, type Actor, type Lesson, type Task, type Line } from './schema.ts';
+import { actors, type Actor, type Lesson, type Line, type Speaker, type Task } from './schema.ts';
+import { canSay, isActor, men } from './tale.ts';
 
 // Only used for browser speech when a recording is unavailable, including new AI replies.
 // Pre-recorded dialogue retains its original voice, pitch and delivery.
@@ -11,9 +12,9 @@ export const profiles = {
   szarlotka: { pitch: 1.12, rate: 1.09 },
   bociana: { pitch: 0.98, rate: 0.94 },
   dzejson: { pitch: 0.765, rate: 1.07 },
-} satisfies Record<Actor, { pitch: number; rate: number }>;
+  narrator: { pitch: 1, rate: 0.95 },
+} satisfies Record<Speaker, { pitch: number; rate: number }>;
 
-const men: Actor[] = ['teodor', 'rudek', 'professor', 'dzejson'];
 /** The Polish men among the voices of Apple, Microsoft and others. All the rest are women. */
 const manly = /krzysztof|marek|jacek|adam|mężczyzna|(^|[^e])male/i;
 /** Voices that were downloaded on purpose sound better than the ones that were there. */
@@ -26,7 +27,7 @@ const rank = ({ name, localService }: Device) =>
  * if there are several. With a single voice only the pitch tells them apart.
  */
 export function voiceOf<Voice extends Device>(
-  actor: Actor,
+  actor: Speaker,
   voices: Voice[]
 ): { voice: Voice; pitch: number } | undefined {
   const polish = voices
@@ -38,13 +39,13 @@ export function voiceOf<Voice extends Device>(
   const near = own.filter((v) => v.localService || !polish.some((x) => x.localService));
   const pool = near.length ? near : polish.slice(0, 1);
   if (!pool.length) return undefined;
-  const same = (Object.keys(actors) as Actor[]).filter((a) => men.includes(a) === man);
+  const same = (Object.keys(profiles) as Speaker[]).filter((a) => men.includes(a) === man);
   const voice = pool[same.indexOf(actor) % pool.length];
   const { pitch } = profiles[actor];
   return { voice, pitch: man && manly.test(voice.name) ? Math.min(1.05, pitch + 0.1) : pitch };
 }
 
-export const clipKey = (actor: Actor, text: string) => JSON.stringify([actor, text]);
+export const clipKey = (...[who, text]: Line) => JSON.stringify([who, text]);
 
 // Reviews and saved sessions can move a task to a different host.
 const originalHosts = new Map(
@@ -52,14 +53,22 @@ const originalHosts = new Map(
 );
 
 export function taskActor(task: Task, lesson: Lesson): Actor {
-  return task.actor ?? task.lines?.[0]?.[0] ?? originalHosts.get(task.id) ?? lesson.actor;
+  const talking = task.lines?.map(([who]) => who).find(isActor);
+  return task.actor ?? talking ?? originalHosts.get(task.id) ?? lesson.actor;
 }
 
 const everyone = Object.keys(actors) as Actor[];
-/** Who keeps the learner company in an exercise. It is always the same one. */
-export function companion({ id, actor }: { id: string; actor?: Actor }): Actor {
-  const sum = [...id].reduce((a, c) => a * 31 + c.charCodeAt(0), 7) % 9973;
-  return actor ?? originalHosts.get(id) ?? everyone[sum % everyone.length];
+/**
+ * Who keeps the learner company in an exercise and says its sentence. It is always the same one, and
+ * the words fit: „zapomniałem” is for a man.
+ */
+export function companion(t: Task): Actor {
+  const sum = [...t.id].reduce((a, c) => a * 31 + c.charCodeAt(0), 7) % 9973;
+  const said = [t.context ?? '', 'answers' in t ? t.answers[0] : ''];
+  const text = said.map((label) => (typeof label === 'string' ? label : label.ru)).join(' ');
+  const fit = everyone.filter((actor) => canSay(actor, text));
+  const cast = fit.length ? fit : everyone;
+  return t.actor ?? originalHosts.get(t.id) ?? cast[sum % cast.length];
 }
 
 // Use actual lines from the lessons so the sampler never drifts from playback.

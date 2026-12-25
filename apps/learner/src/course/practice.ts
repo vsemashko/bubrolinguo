@@ -105,7 +105,9 @@ export function practiceSets(topics: Topic[], p: Profile, now: number, clear?: C
     .flatMap((id) => every.get(id) ?? [])
     .filter((t) => t.kind !== 'talk');
 
-  const scenes = oldest(known.filter((t) => t.kind === 'choice' && (t.lines || t.listen)));
+  const scenes = oldest(
+    known.filter((t) => t.kind === 'choice' && (t.lines || t.listen) && !t.fill)
+  );
   const heard = oldest(known.flatMap(dictation));
   const taken = scenes.slice(0, SIZE - Math.min(DICTATIONS, heard.length));
   const listen = heard

@@ -13,6 +13,7 @@ import {
   write,
 } from '../author.ts';
 import type { Unit } from '../course.ts';
+import { riverAtFive } from './stories.ts';
 
 const id = 't01u5';
 
@@ -147,120 +148,6 @@ const would = lesson(
       ]
     ),
   ]
-);
-
-const story = lesson(
-  id + 'l2',
-  'story',
-  'dzejson',
-  ['Река в пять утра', 'The river at five a.m.'],
-  ['Джейсон зовёт всех купаться. В декабре.', 'Dzejson invites everyone for a swim. In December.'],
-  [
-    scene(
-      'Jakie plany ma Karolina na piątą rano?',
-      {
-        lines: [
-          ['dzejson', 'Słuchajcie! W sobotę kąpiemy się w rzece. O piątej rano!'],
-          ['karolina', 'W grudniu?!'],
-          ['dzejson', 'Woda ma cztery stopnie. Ciało pracuje, głowa odpoczywa!'],
-          ['karolina', 'Dzięki, że o mnie pomyślałeś. Chętnie bym poszła, ale mam już plany.'],
-          ['dzejson', 'Na piątą rano?'],
-          ['karolina', 'Tak. Śpię.'],
-        ],
-      },
-      ['Zostaje w łóżku.', 'Idzie do pracy.', 'Jedzie nad rzekę.'],
-      0,
-      ['Это правда планы или отговорка?', 'Are these real plans or an excuse?'],
-      [
-        'Mam już plany подходит всегда. Объяснять, какие именно, не обязательно.',
-        'Mam już plany always works. You don’t have to say what the plans are.',
-      ]
-    ),
-    scene(
-      'Co naprawdę myśli Teodor o kąpieli?',
-      {
-        lines: [
-          ['teodor', 'Ja też bym chętnie poszedł, ale mam problem z uchem.'],
-          ['dzejson', 'Z uchem? Wczoraj słyszałeś przez ścianę, co jem.'],
-          ['teodor', 'No właśnie. Słyszę za dużo. Muszę odpocząć.'],
-          ['dzejson', 'Pod wodą jest bardzo cicho, Teodorze.'],
-          ['teodor', 'Może innym razem. Na przykład w lipcu.'],
-        ],
-      },
-      [
-        'Cieszy się na sobotę.',
-        'Nie chce iść, ale nie mówi tego wprost.',
-        'Pójdzie, jeśli lekarz pozwoli.',
-      ],
-      1,
-      ['Почему он предлагает июль?', 'Why does he suggest July?'],
-      [
-        'Wprost – прямо. Ухо – отговорка, а июль значит «когда вода будет тёплой».',
-        'Wprost is “directly”. The ear is an excuse, and July means “when the water is warm”.',
-      ]
-    ),
-    scene(
-      'Dlaczego profesor odmawia?',
-      {
-        lines: [
-          ['dzejson', 'Panie profesorze, a pan?'],
-          ['professor', 'Chętnie bym się wykąpał. Niestety moje futro schnie trzy dni.'],
-          ['dzejson', 'Mam suszarkę!'],
-          ['professor', 'Ja też miałem. Nie przeżyła.'],
-          ['dzejson', 'To kto pójdzie ze mną?'],
-        ],
-      },
-      ['Nie umie pływać.', 'Boi się ryb.', 'Jego futro bardzo długo schnie.'],
-      2,
-      ['Что происходит с его шерстью после воды?', 'What happens to his fur after a swim?'],
-      [
-        'Schnąć – сохнуть. Три дня мокрым ходить не хочется, а фен его шерсть не пережил.',
-        'Schnąć is to dry. He’d be wet for three days, and his fur was too much for the hairdryer.',
-      ]
-    ),
-    scene(
-      'Czego boi się profesor?',
-      {
-        lines: [
-          ['karolina', 'Sobota, dziesiąta, kawa, cisza. O! Teodor? A twoje ucho?'],
-          ['teodor', 'Karolina?! A twoje plany?'],
-          ['karolina', 'Skończyły się o dziewiątej. O, jest i profesor! Suchy!'],
-          ['professor', 'Dzień dobry państwu. Proszę nikomu nie mówić, że mnie tu widzieliście.'],
-          ['teodor', 'Nikomu. Zwłaszcza Dzejsonowi.'],
-        ],
-      },
-      ['Że Dzejson dowie się prawdy.', 'Że zabraknie dla niego kawy.', 'Że spóźni się na wykład.'],
-      0,
-      ['Кому нельзя рассказывать и почему?', 'Who mustn’t find out, and why?'],
-      [
-        'Все трое отказались под разными предлогами и встретились в одном кафе.',
-        'All three made different excuses and ended up in the same café.',
-      ]
-    ),
-    scene(
-      'Kto w końcu kąpał się w rzece?',
-      {
-        lines: [
-          ['dzejson', 'Dzień dobry! Gorącą czekoladę, proszę. Bardzo gorącą.'],
-          ['karolina', 'Dzejson? A rzeka?'],
-          ['dzejson', 'Chętnie bym się wykąpał, ale miejsce było zajęte.'],
-          ['teodor', 'Jak to zajęte? Rzeka?'],
-          [
-            'dzejson',
-            'Pływał tam pan Rudek. Powiedział, że lubi ciszę. I żebym przyszedł innym razem.',
-          ],
-        ],
-      },
-      ['Nikt.', 'Pan Rudek.', 'Dzejson i pan Rudek.'],
-      1,
-      ['Что Джейсону ответили у реки?', 'What was Dzejson told at the river?'],
-      [
-        'Рудек купался один и предложил Джейсону прийти в другой раз. Тем же innym razem недавно отговорился Теодор.',
-        'Rudek was swimming alone and told Dzejson to come another time. Teodor had used the same innym razem as an excuse.',
-      ]
-    ),
-  ],
-  { once: true }
 );
 
 const practice = lesson(
@@ -774,7 +661,7 @@ export const unit5: Unit = unit({
     'dzięki, że': ['dzięki że'],
     'ominie mnie': ['ominie', 'ominęły', 'ominęło'],
   },
-  lessons: [would, story, practice, radio, review, final],
+  lessons: [would, riverAtFive, practice, radio, review, final],
   reserve: group(id + 'r', [
     tiles(
       ['Мы бы с радостью остались, но уже поздно.', 'We’d love to stay, but it’s already late.'],

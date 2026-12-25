@@ -6,7 +6,7 @@ import React, {
   useSyncExternalStore,
   type ReactNode,
 } from 'react';
-import { useWindowDimensions } from 'react-native';
+import { Platform, useWindowDimensions } from 'react-native';
 import { load, save } from '../concert/store';
 import { follow, hasThemes, showTheme, systemTheme } from './paint';
 import { choice, other, type Theme } from './palette';
@@ -46,8 +46,16 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   );
 }
 
+/** A phone that lies on its side. What stands one above the other elsewhere is side by side there. */
+export function useFlat() {
+  const { width, height } = useWindowDimensions();
+  return Platform.OS === 'web' && height < 480 && width > 1.4 * height;
+}
 /** A window as wide as a laptop's. */
-export const useWide = () => useWindowDimensions().width >= 900;
+export function useWide() {
+  const flat = useFlat();
+  return useWindowDimensions().width >= 900 && !flat;
+}
 /**
  * How much height there is: enough, less than that beside the bars of a phone browser, or only what
  * the keyboard of a phone or a tablet leaves.

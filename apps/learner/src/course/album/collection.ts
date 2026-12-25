@@ -3,6 +3,7 @@ import { tied } from '../../concert/finish/finish-facts.ts';
 import { dayOf, dueDay, STEPS } from '../../concert/memory.ts';
 import { blocked } from '../../concert/pause.ts';
 import { actors, bi, type Actor, type Label, type Lesson } from '../../concert/schema.ts';
+import { canSay, isActor, linesOf } from '../../concert/tale.ts';
 import { finished, type Topic, type Unit } from '../course.ts';
 import { formsIn, lookup, type Forms } from '../dictionary.ts';
 import { courseWords, level, type Clear, type KnownWord } from '../vocabulary.ts';
@@ -237,20 +238,6 @@ export function wordTraining(w: KnownWord, { paused }: Pick<Profile, 'paused'>):
   };
 }
 
-const names: Record<Actor, RegExp> = {
-  teodor: /teodor/i,
-  karolina: /karolin/i,
-  rudek: /rudek|rudk/i,
-  professor: /profesor|żubrowsk/i,
-  szarlotka: /szarlot/i,
-  bociana: /bocian/i,
-  dzejson: /dzejson/i,
-};
-const men: Actor[] = ['teodor', 'rudek', 'professor', 'dzejson'];
-/** "Utknąłem", "jestem zajęty". The other pattern is for "utknęłam" and "jestem zajęta". */
-const his = /\p{L}łem(?!\p{L})|jestem \*?\p{L}+[yi](?!\p{L})/u;
-const hers = /\p{L}łam(?!\p{L})|jestem \*?\p{L}+a(?!\p{L})/u;
-
 /**
  * Who says each of the sentences: somebody else every time. The voice has to fit the verbs, and
  * nobody talks about himself by name. `first` is known when the first one comes from a story.
@@ -259,8 +246,7 @@ export function tellers(texts: string[], n: number, first?: Actor): Actor[] {
   const cast = Object.keys(actors) as Actor[];
   const picked: Actor[] = [];
   for (const text of texts) {
-    const fits = (actor: Actor) =>
-      !names[actor].test(text) && !(men.includes(actor) ? hers : his).test(text);
+    const fits = (actor: Actor) => canSay(actor, text);
     const free = cast.filter((actor) => fits(actor) && !picked.includes(actor));
     const all = free.length ? free : cast.filter(fits);
     picked.push((!picked.length && first) || all[n % all.length]);
@@ -272,8 +258,9 @@ export function tellers(texts: string[], n: number, first?: Actor): Actor[] {
 export function origin({ unit, example }: KnownWord) {
   const sentence = example.replaceAll('*', '');
   for (const lesson of unit.lessons)
-    for (const [actor, line] of lesson.tasks.flatMap((t) => t.lines ?? []))
-      if (lesson.once && line.includes(sentence)) return { lesson, actor };
+    for (const [who, line] of lesson.tasks.flatMap(linesOf))
+      if (lesson.once && line.includes(sentence))
+        return { lesson, ...(isActor(who) && { actor: who }) };
 }
 
 /** Leads from any form in a lesson to the word that has a page. */

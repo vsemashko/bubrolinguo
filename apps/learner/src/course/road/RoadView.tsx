@@ -177,9 +177,12 @@ export function RoadView({
   );
   const side = useSide(target, next?.id, scroller);
   const back = () => show(!reduced);
-  /** After the current lesson the page opens at the next one. After another it stays where it was. */
+  /**
+   * After the current lesson, and after a call, the page opens at the next lesson. After another one
+   * it stays where it was.
+   */
   function open(l: Lesson) {
-    if (l.id !== next?.id) keep();
+    if (l.id !== next?.id && l.kind !== 'call') keep();
     onOpen(l);
   }
 

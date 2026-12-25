@@ -14,6 +14,7 @@ import {
   write,
 } from '../author.ts';
 import type { Unit } from '../course.ts';
+import { whoseTurn } from './stories.ts';
 
 const id = 't02u4';
 
@@ -238,149 +239,6 @@ const turns = lesson(
       ]
     ),
   ]
-);
-
-const story = lesson(
-  id + 'l2',
-  'story',
-  'teodor',
-  ['Чужая ванная', 'Someone else’s bathroom'],
-  [
-    'Убрать ванную обещали все. Кто же её уберёт?',
-    'Everyone has promised to clean the bathroom. So who will?',
-  ],
-  [
-    scene(
-      'O co chodzi Karolinie?',
-      {
-        lines: [
-          ['karolina', 'Za godzinę przychodzi moja mama, a w łazience leży góra prania!'],
-          ['teodor', 'Bo pralka nie działa. Od miesiąca.'],
-          ['szarlotka', 'Właśnie, pralka! Chciałam wam powiedzieć, że…'],
-          [
-            'karolina',
-            'Nie teraz, Szarlotko! Umawialiśmy się, że sprzątamy łazienkę na zmianę. Czyja teraz kolej?',
-          ],
-          [
-            'teodor',
-            'Chwileczkę, mam grafik. Niebieski to ja, czerwony to ty, żółty to Szarlotka. Marzec jest żółty.',
-          ],
-        ],
-      },
-      [
-        'Żeby mama naprawiła pralkę.',
-        'Żeby Teodor zmienił kolory.',
-        'Żeby ktoś szybko posprzątał łazienkę.',
-      ],
-      2,
-      ['Кто придёт через час и что увидит?', 'Who’s coming in an hour, and what will she see?'],
-      [
-        'Czyja teraz kolej? – чья сейчас очередь? Мама будет через час, а в ванной гора белья.',
-        'Czyja teraz kolej? is “Whose turn is it now?”. Her mum is coming in an hour, and there’s a mountain of laundry in the bathroom.',
-      ]
-    ),
-    {
-      ...scene(
-        'Co znaczy „na zapas”?',
-        {
-          lines: [
-            ['szarlotka', 'Ale ja już posprzątałam! Cztery razy w lutym! Na zapas!'],
-            ['teodor', 'Łazienki nie można posprzątać na zapas!'],
-            ['szarlotka', 'Dlaczego? Zupę można ugotować na zapas!'],
-            ['karolina', 'Szarlotko, łazienka to nie zupa. Weź mop, proszę.'],
-            [
-              'szarlotka',
-              'Nie mogę, to już nie moja kolej! Zamieniłam się z Dzejsonem. Upiekłam mu ciasto, a on posprząta za mnie.',
-            ],
-          ],
-        },
-        ['Wcześniej, niż trzeba.', 'Bardzo dokładnie.', 'Za kogoś innego.'],
-        0,
-        ['Зачем варят сразу много супа?', 'Why would you cook a lot of soup in one go?'],
-        [
-          'Na zapas – впрок, заранее. С супом это работает, а с ванной – нет.',
-          'Na zapas is “in advance”, to have a supply. It works for soup, but not for a bathroom.',
-        ]
-      ),
-      noGloss: ['na zapas'],
-    },
-    scene(
-      'Co Dzejson zrobił dla Bociany?',
-      {
-        lines: [
-          ['dzejson', 'Siema! Kto mnie woła? Słyszałem swoje imię w kaloryferze!'],
-          ['karolina', 'Dzejson, dobrze, że jesteś! Podobno dziś ty sprzątasz naszą łazienkę.'],
-          [
-            'dzejson',
-            'Ja? Nie, ja zamieniłem się z Bocianą. Zrobiłem jej fryzurę na premierę, a ona posprząta za mnie.',
-          ],
-          ['teodor', 'Ale Bociana tu nie mieszka!'],
-          ['dzejson', 'Ja też nie.'],
-        ],
-      },
-      ['Upiekł jej ciasto.', 'Ładnie ją uczesał.', 'Posprzątał za nią łazienkę.'],
-      1,
-      ['Чем Джейсон зарабатывает на жизнь?', 'What does Dzejson do for a living?'],
-      [
-        'Zrobiłem jej fryzurę – сделал ей причёску. Пирог пекла Шарлотка, а убирать за Джейсона должна Бочана.',
-        'Zrobiłem jej fryzurę: I did her hair. The cake was Szarlotka’s, and Bociana is the one who has to clean for him.',
-      ]
-    ),
-    scene(
-      'Czego boi się Karolina?',
-      {
-        lines: [
-          ['bociana', 'Ja z mopem? Kochani, przecież ja mam skrzydła, nie ręce!'],
-          ['karolina', 'Ale zamieniłaś się z Dzejsonem!'],
-          [
-            'bociana',
-            'Tak, a potem zamieniłam się z panem Rudkiem! Ja przez tydzień nie śpiewam po siódmej, a on posprząta za mnie.',
-          ],
-          ['teodor', 'Z panem Rudkiem?! Przecież to jego mieszkanie!'],
-          ['karolina', 'I jego pralka! A on nie wie, że się zepsuła!'],
-        ],
-      },
-      [
-        'Że pan Rudek zobaczy zepsutą pralkę.',
-        'Że Bociana będzie śpiewać po siódmej.',
-        'Że Dzejson zje całe ciasto.',
-      ],
-      0,
-      ['Чего ещё не знает хозяин квартиры?', 'What doesn’t the landlord know yet?'],
-      [
-        'On nie wie, że się zepsuła – он не знает, что машина сломалась. А машина его.',
-        'On nie wie, że się zepsuła: he doesn’t know that the washing machine has broken. And it’s his.',
-      ]
-    ),
-    scene(
-      'Czy pan Rudek wierzy Karolinie?',
-      {
-        lines: [
-          ['rudek', 'Dzień dobry. Podobno teraz moja kolej. Przyniosłem mop.'],
-          ['karolina', 'Panie Rudku, naprawdę nie trzeba! Sami posprzątamy!'],
-          ['rudek', 'Umowa to umowa. A dlaczego pranie leży na pralce, a nie w pralce?'],
-          ['karolina', 'Bo my… lubimy prać ręcznie!'],
-          ['rudek', 'Aha. Zapiszę.'],
-          [
-            'rudek',
-            'Domofon znowu zadzwonił u mnie. Pani mama pije moją kawę i bardzo ciekawie opowiada. O mojej pralce. Porozmawiamy jutro.',
-          ],
-        ],
-      },
-      [
-        'Tak, bo sam też pierze ręcznie.',
-        'Nie, i bardzo się na nią gniewa.',
-        'Nie, ale nie mówi tego wprost.',
-      ],
-      2,
-      ['Что рассказала ему мама Каролины?', 'What has Karolina’s mum told him?'],
-      [
-        'Мама уже всё рассказала ему за кофе. Но Рудек не спорит: aha, zapiszę, porozmawiamy jutro.',
-        'Her mum has already told him everything over coffee. He doesn’t argue, though: aha, zapiszę, porozmawiamy jutro.',
-      ]
-    ),
-  ],
-  { once: true }
 );
 
 const practice = lesson(
@@ -1016,7 +874,7 @@ export const unit4: Unit = unit({
       'za wszystkich',
     ],
   },
-  lessons: [turns, story, practice, radio, review, final],
+  lessons: [turns, whoseTurn, practice, radio, review, final],
   reserve: group(id + 'r', [
     tiles(
       [
@@ -1622,7 +1480,6 @@ export const words: Words = {
   biedak: ['бедняга', 'the poor thing'],
   'bierze ślub': ['выходит замуж', 'is getting married'],
   bliźniacy: ['близнецы', 'the twins'],
-  bociany: ['Бочаны', 'Bociana'],
   chciałam: ['я хотела', 'I wanted'],
   ciekawie: ['интересно', 'in an interesting way'],
   czarnym: ['чёрном', 'black'],
@@ -1647,14 +1504,12 @@ export const words: Words = {
   gazety: ['газеты', 'a newspaper'],
   'goście poszli': ['гости ушли', 'the guests have left'],
   gotujesz: ['готовишь', 'you’re cooking'],
-  imię: ['имя', 'name'],
   'ja też nie': ['я тоже нет', 'neither do I'],
   jego: ['его', 'his'],
   'jest czwarta': ['сейчас четыре', 'it’s four o’clock'],
   kanapie: ['диване', 'the sofa'],
   kanapkę: ['бутерброд', 'a sandwich'],
   karo: ['Каро…', 'Karo…'],
-  karolinie: ['Каролине', 'Karolina'],
   katar: ['насморк', 'a cold'],
   'kiwać głową': ['кивать', 'to nod'],
   'klatce schodowej': ['лестничной клетке', 'stairwell'],
@@ -1672,13 +1527,10 @@ export const words: Words = {
   łazienka: ['ванная', 'a bathroom'],
   łazienki: ['ванную', 'a bathroom'],
   łazienkę: ['ванную', 'the bathroom'],
-  mieszka: ['живёт', 'live'],
   mieszkasz: ['живёшь', 'you live'],
-  'moją kawę': ['мой кофе', 'my coffee'],
   mojej: ['моей', 'my'],
   mokniemy: ['мокнем', 'we get wet'],
   mop: ['швабру', 'a mop'],
-  mopem: ['шваброй', 'a mop'],
   'musi jeszcze zrobić': ['ещё должна сделать', 'still has to do'],
   myć: ['мыть', 'to wash'],
   myje: ['моет', 'washes'],
@@ -1690,15 +1542,12 @@ export const words: Words = {
   nacisnąć: ['нажать', 'press'],
   nagle: ['вдруг', 'suddenly'],
   nami: ['нами', 'us'],
-  'naprawdę nie trzeba': ['правда не нужно', 'there’s really no need'],
   naszą: ['нашу', 'our'],
   'nic nie słychać': ['ничего не слышно', 'I can’t hear a thing'],
   'nie mam kiedy': ['мне некогда', 'I have no time'],
   'nie można': ['нельзя', 'you can’t'],
   'nie oszukuj': ['не жульничай', 'don’t cheat'],
-  niebieski: ['синий', 'blue'],
   numerek: ['талончик', 'a queue ticket'],
-  'o co chodzi karolinie': ['чего хочет Каролина', 'what does Karolina want'],
   'o tym': ['об этом', 'about it'],
   obiecałeś: ['ты обещал', 'you promised'],
   'od miesiąca': ['уже месяц', 'for a month'],
@@ -1734,13 +1583,11 @@ export const words: Words = {
   pralce: ['стиральной машине', 'the washing machine'],
   prania: ['белья', 'of laundry'],
   pranie: ['бельё', 'the laundry'],
-  profesora: ['профессора', 'the professor'],
   program: ['программу', 'the programme'],
   'przed północą': ['до полуночи', 'before midnight'],
   przeczytaj: ['прочитай', 'read it'],
   'przegląd prasy': ['обзор прессы', 'a look at the papers'],
   'przez tydzień': ['целую неделю', 'for a week'],
-  przychodzi: ['приходит', 'is coming'],
   przypomnieć: ['напомнить', 'remind'],
   pusta: ['пустая', 'empty'],
   pyszny: ['очень вкусный', 'delicious'],
@@ -1754,14 +1601,12 @@ export const words: Words = {
   'siedzi w domu': ['сидит дома', 'is staying at home'],
   siedzieć: ['сидеть', 'sit'],
   'się zamieniłem': ['я поменялся', 'I’ve swapped'],
-  'się zepsuła': ['сломалась', 'has broken'],
   'się zmienisz': ['изменишься', 'you’d change'],
   słyszałem: ['я слышал', 'I heard'],
   sprzątamy: ['мы убираем', 'we clean'],
   sprzątasz: ['убираешь', 'are cleaning'],
   'swoich drzwi': ['своей двери', 'their own door'],
   swoją: ['свою', 'your'],
-  swoje: ['своё', 'my own'],
   'szkoda schodów': ['жалко лестницу', 'it would be a shame to spoil the stairs'],
   'szukać dalej': ['искать дальше', 'keep looking'],
   'szukają państwo': ['вы ищете', 'are you looking for'],
@@ -1774,8 +1619,6 @@ export const words: Words = {
   'to jak pan wychodzi': ['как же вы выходите', 'then how do you get'],
   'to nie były śmieci': ['это был не мусор', 'wasn’t that rubbish'],
   'to nie zupa': ['это не суп', 'isn’t soup'],
-  'to szarlotka': ['это Шарлотка', 'is Szarlotka'],
-  'to ty': ['это ты', 'is you'],
   tomek: ['Томек', 'Tomek'],
   twoją: ['твоё', 'your'],
   'tylko dlaczego': ['только почему', 'but why'],
@@ -1792,8 +1635,6 @@ export const words: Words = {
   'według grafiku': ['по графику', 'according to the rota'],
   weźmiesz: ['возьмёшь', 'you’ll take'],
   wiadro: ['ведро', 'the bucket'],
-  wierzy: ['верит', 'believe'],
-  woła: ['зовёт', 'is calling'],
   worku: ['мешке', 'bag'],
   wrócisz: ['вернёшься', 'you’d be back'],
   wstajemy: ['мы встаём', 'we get up'],
@@ -1817,7 +1658,6 @@ export const words: Words = {
   'zamienili się': ['поменялись', 'swapped'],
   'zamienisz się': ['поменяешься', 'will you swap'],
   'zamieniłam się': ['я поменялась', 'I’ve swapped'],
-  'zamieniłaś się': ['ты поменялась', 'you swapped'],
   'zamieniłem się': ['я поменялся', 'I’ve swapped'],
   'zamieńmy się': ['давай поменяемся', 'let’s swap'],
   zapiszę: ['запишу', 'I’ll write that down'],
@@ -1829,5 +1669,4 @@ export const words: Words = {
   żart: ['шутка', 'the joke'],
   żartować: ['шутить', 'to joke'],
   'że śpi': ['что спит', 'that he’s asleep'],
-  żółty: ['жёлтый', 'yellow'],
 };

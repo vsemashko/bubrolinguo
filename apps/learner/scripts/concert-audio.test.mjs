@@ -13,7 +13,12 @@ import { collectLines, validatePack } from './concert-audio.mjs';
 
 test('every actor has a fallback profile and an actual sample from a lesson', () => {
   const keys = Object.keys(actors).sort();
-  assert.deepEqual(Object.keys(profiles).sort(), keys);
+  assert.deepEqual(
+    Object.keys(profiles)
+      .filter((who) => who !== 'narrator')
+      .sort(),
+    keys
+  );
   assert.deepEqual(examples.map(([a]) => a).sort(), keys);
   const lines = collectLines(lessons);
   for (const [a, text] of examples) assert(lines.has(clipKey(a, text)));

@@ -14,6 +14,7 @@ import {
   write,
 } from '../author.ts';
 import type { Unit } from '../course.ts';
+import { radiator } from './stories.ts';
 
 const id = 't02u2';
 
@@ -189,163 +190,6 @@ const broken = lesson(
   ],
   // In a hotel pokój is «номер».
   { glossary: { 'w moim pokoju': bi('в моём номере', 'in my room') } }
-);
-
-const story = lesson(
-  id + 'l2',
-  'story',
-  'karolina',
-  ['Батарея заговорила', 'The radiator that talked'],
-  [
-    'В квартире холодно, зато батарея разговаривает.',
-    'The flat is freezing, but at least the radiator talks.',
-  ],
-  [
-    scene(
-      'Jaki problem mają mieszkańcy?',
-      {
-        lines: [
-          ['karolina', 'Teodorze, dlaczego siedzisz w domu w płaszczu?'],
-          [
-            'teodor',
-            'Kaloryfer przestał grzać we wtorek. Dziś jest piątek, a w moim pokoju jest czternaście i pół stopnia.',
-          ],
-          ['szarlotka', 'Za to zaczął mówić!'],
-          ['karolina', 'Kto zaczął mówić?'],
-          ['szarlotka', 'Kaloryfer! Rano powiedział: „Następny, proszę!”'],
-        ],
-      },
-      ['Kaloryfer nie chce mówić.', 'W mieszkaniu jest zimno.', 'Teodor zgubił płaszcz.'],
-      1,
-      ['Почему Теодор сидит дома в пальто?', 'Why is Teodor wearing a coat indoors?'],
-      [
-        'Kaloryfer przestał grzać – батарея перестала греть. Говорить она как раз начала.',
-        'Kaloryfer przestał grzać: the radiator has stopped heating. Talking is what it has started doing.',
-      ]
-    ),
-    // The word in question has no translation until the answer.
-    {
-      ...scene(
-        'Co znaczy „złota rączka”?',
-        {
-          lines: [
-            [
-              'karolina',
-              'Kaloryfery nie mówią. A pan Rudek od wtorku nie otwiera, więc dzwonię po fachowca. Na dole wisi ogłoszenie: „Złota rączka. Naprawiam wszystko!”',
-            ],
-            [
-              'karolina',
-              'Halo? Dzień dobry, chciałabym zgłosić usterkę. Kaloryfer przestał grzać. Kiedy mógłby pan przyjść?',
-            ],
-            [
-              'dzejson',
-              'Dzień dobry! Najwcześniej za dwa tygodnie. Dobry fachowiec jest zawsze zajęty.',
-            ],
-            ['karolina', 'Dziwne. Słyszę pana podwójnie: w telefonie i w kaloryferze.'],
-            ['dzejson', 'Karolina?!'],
-            ['karolina', 'Dzejson?! To ty jesteś złotą rączką? Przecież jesteś fryzjerem!'],
-            ['dzejson', 'Rano włosy, wieczorem rury. Kto, jak nie ja?'],
-          ],
-        },
-        [
-          'Ktoś, kto umie wszystko naprawić.',
-          'Ktoś, kto sprzedaje złoto.',
-          'Ktoś, kto robi piękne fryzury.',
-        ],
-        0,
-        ['Что ещё написано в объявлении?', 'What else does the ad say?'],
-        [
-          'Złota rączka – мастер на все руки, а причёски – другая работа Джейсона. Не путать с Сонькой Золотой Ручкой: после неё чинить было уже нечего.',
-          'A złota rączka, literally a “little golden hand”, is a handyman. Hair is Dzejson’s other job.',
-        ]
-      ),
-      noGloss: ['złota rączka', 'złotą rączką'],
-    },
-    // Nobody has seen who purrs, so the question is what follows from Dzejson’s words.
-    scene(
-      'Kto albo co mruczy, jeśli Dzejson ma rację?',
-      {
-        lines: [
-          [
-            'dzejson',
-            'Kaloryfer jest w porządku. Trzeba sprawdzić piec w piwnicy. Czy ktoś ostatnio zakręcał jakieś zawory?',
-          ],
-          ['szarlotka', 'Ja! Ten za pralką! A potem pokrętło…'],
-          ['karolina', 'Nie teraz, Szarlotko! Zaraz zamarznę. Idziemy do piwnicy!'],
-          ['teodor', 'Słyszycie? Piec zaczął mruczeć.'],
-          ['dzejson', 'Piece nie mruczą. Mruczą koty.'],
-        ],
-      },
-      ['Piec.', 'Kaloryfer.', 'Kot.'],
-      2,
-      ['Что Джейсон отвечает Теодору?', 'What does Dzejson say to Teodor?'],
-      [
-        'Mruczeć – мурлыкать, а котлы, говорит Джейсон, этого не умеют. Значит, в подвале кот. Вопрос только какой.',
-        'Mruczeć is “to purr”, and boilers, says Dzejson, don’t do that. So there must be a cat in the cellar. But which one?',
-      ]
-    ),
-    scene(
-      'Dlaczego kaloryfery przestały grzać?',
-      {
-        lines: [
-          ['karolina', 'Pan Rudek?! Co pan tu robi? I co pan znowu pisze?'],
-          [
-            'rudek',
-            'Nic takiego. W mojej kuchni od poniedziałku kapie z sufitu, więc śpię tutaj. Ciepło, sucho, cicho.',
-          ],
-          [
-            'dzejson',
-            'A co pan ma za poduszką? Termostat! Pan go grzeje, a on myśli, że w całym domu jest ciepło!',
-          ],
-          ['teodor', 'Kiedy pan zaczął tu spać?'],
-          ['rudek', 'We wtorek.'],
-          ['teodor', 'A kiedy kaloryfery przestały grzać?'],
-          ['rudek', 'Też we wtorek. Rozumiem.'],
-        ],
-      },
-      [
-        'Szarlotka zakręciła zły zawór.',
-        'Pan Rudek spał przy termostacie.',
-        'W piwnicy było za zimno.',
-      ],
-      1,
-      ['Сравни два ответа про вторник.', 'Compare the two answers about Tuesday.'],
-      [
-        'Во вторник Рудек перебрался спать в подвал и согрел термостат. Тот решил, что тепло во всём доме, и отключил отопление.',
-        'On Tuesday Rudek moved to the cellar and kept the thermostat warm. It decided the whole house was warm and switched the heating off.',
-      ]
-    ),
-    scene(
-      'Co pan Rudek myśli o suszarkach?',
-      {
-        lines: [
-          ['rudek', 'Ale w mojej kuchni dalej kapie.'],
-          [
-            'dzejson',
-            'Spokojna głowa! Jestem fryzjerem, mam sześć suszarek. Za godzinę sufit będzie suchy!',
-          ],
-          [
-            'karolina',
-            'Czyli fryzjer suszy sufit, żeby kaloryfery zaczęły grzać. Nikt mi w to nie uwierzy.',
-          ],
-          ['rudek', 'Sześć suszarek. A tu było tak cicho.'],
-        ],
-      },
-      [
-        'Boi się, że będzie za głośno.',
-        'Cieszy się, że będzie ciepło.',
-        'Chce kupić jedną dla siebie.',
-      ],
-      0,
-      ['Каким был подвал до фенов?', 'What was the cellar like before the hairdryers?'],
-      [
-        'A tu było tak cicho: он уже скучает по тишине. Шесть фенов сразу – это почти оркестр.',
-        'A tu było tak cicho: he’s already missing the quiet. Six hairdryers at once are nearly an orchestra.',
-      ]
-    ),
-  ],
-  // In unit 5 it is the washing machine that purrs: “it’s purring”.
-  { once: true, glossary: { mruczy: bi('мурлычет', 'is purring') } }
 );
 
 const practice = lesson(
@@ -1071,7 +915,7 @@ export const unit2: Unit = unit({
       'zgłaszam',
     ],
   },
-  lessons: [broken, story, practice, radio, review, final],
+  lessons: [broken, radiator, practice, radio, review, final],
   reserve: group(id + 'r', [
     tiles(
       [
@@ -1668,8 +1512,6 @@ export const words: Words = {
   'co się zepsuło szarlotce': ['что сломалось у Шарлотки', 'what’s broken at Szarlotka’s'],
   'co się zmieniło': ['что изменилось', 'what changed'],
   'co trzeba zrobić': ['что нужно сделать', 'what needs to be done'],
-  'czternaście i pół stopnia': ['четырнадцать с половиной градусов', 'fourteen and a half degrees'],
-  'czy ktoś ostatnio zakręcał': ['кто-нибудь недавно закрывал', 'has anyone recently turned off'],
   dobry: ['хороший', 'a good'],
   'dopiero po ósmej': ['только после восьми', 'not until after eight'],
   'dostała kwiaty': ['получила цветы', 'got flowers'],
@@ -1684,11 +1526,9 @@ export const words: Words = {
   'gramy w': ['играем в', 'we’re playing'],
   gratuluję: ['поздравляю', 'congratulations'],
   hydraulik: ['сантехник', 'the plumber'],
-  'i co pan znowu pisze': ['и что вы опять пишете', 'and what are you writing this time'],
   'idziemy do piwnicy': ['идём в подвал', 'we’re going down to the cellar'],
   'jak na dyskotece': ['как на дискотеке', 'like at a disco'],
   'jaki problem zgłasza': ['о какой проблеме сообщает', 'what problem is being reported by'],
-  jakieś: ['какие-нибудь', 'any'],
   'jest w porządku': ['в порядке', 'is fine'],
   'już do pana idzie': ['уже идёт к вам', 'is on his way to you'],
   'już mnie nie będzie': ['меня уже не будет', 'I’ll be gone'],
@@ -1698,11 +1538,9 @@ export const words: Words = {
   'kapie z sufitu': ['капает с потолка', 'the ceiling has been dripping'],
   'kartę do bankomatu': ['банковскую карту', 'my bank card'],
   kichać: ['чихать', 'to sneeze'],
-  'kiedy mógłby pan przyjść': ['когда вы могли бы прийти', 'when could you come'],
   klimatyzacja: ['кондиционер', 'the air conditioning'],
   'klucze były': ['ключи были', 'the keys were'],
   'kogo interesuje': ['кого интересует', 'who cares about'],
-  koty: ['коты', 'cats'],
   'kto zaczął mówić': ['кто начал говорить', 'who’s started talking'],
   'kto, jak nie ja': ['кто, если не я', 'who else, if not me'],
   'kupiłem nowy': ['купил новое', 'I bought a new one'],
@@ -1710,16 +1548,12 @@ export const words: Words = {
   latarkę: ['фонарик', 'a torch'],
   latarnie: ['фонари', 'the street lights'],
   'lepiej spać': ['лучше спать', 'sleeping better'],
-  'ma rację': ['прав', 'is right'],
   magda: ['Магда', 'Magda'],
-  'mają mieszkańcy': ['у жильцов', 'do the residents have'],
   'mam alergię na': ['у меня аллергия на', 'I’m allergic to'],
-  'mi w to nie uwierzy': ['мне в это не поверит', 'is going to believe me'],
   migać: ['мигать', 'flashing'],
   'moje kolano': ['моё колено', 'my knee'],
   'moje lustro': ['моё зеркало', 'my mirror'],
   mówią: ['говорят', 'talk'],
-  mruczą: ['мурлычут', 'purr'],
   'na dole wisi ogłoszenie': ['внизу висит объявление', 'there’s an ad downstairs'],
   'na krześle': ['на стуле', 'on a chair'],
   'na naszej ulicy': ['на нашей улице', 'in our street'],
@@ -1730,12 +1564,10 @@ export const words: Words = {
   naprawiam: ['чиню', 'I repair'],
   'nic takiego': ['ничего особенного', 'nothing much'],
   'nie działa': ['не работает', 'isn’t working'],
-  'nie otwiera': ['не открывает', 'hasn’t opened the door'],
   'nie słucham': ['не слушаю', 'I’m not listening'],
   'nie teraz': ['не сейчас', 'not now'],
   'nie zdążymy na pociąg': ['мы не успеем на поезд', 'we’ll miss the train'],
   'o dwa milimetry': ['на два миллиметра', 'by two millimetres'],
-  'o suszarkach': ['о фенах', 'about the hairdryers'],
   'od poniedziałku': ['с понедельника', 'since Monday'],
   'od wszystkich sąsiadów': ['от всех соседей', 'from all the neighbours'],
   'od wtorku': ['со вторника', 'since Tuesday'],
@@ -1743,14 +1575,11 @@ export const words: Words = {
   opisujecie: ['описываете', 'describe'],
   'pan go grzeje': ['вы его греете', 'you’re keeping it warm'],
   'pan rudek': ['пан Рудек', 'Mr Rudek'],
-  'pan zaczął': ['вы начали', 'did you start'],
   'pić kawę wieczorem': ['пить кофе вечером', 'drinking coffee in the evening'],
   piec: ['котёл', 'the boiler'],
-  piece: ['котлы', 'boilers'],
   'pierwsza nagroda': ['первый приз', 'first prize'],
   'pierwszą nagrodę': ['первый приз', 'first prize'],
   'pierwszy raz w życiu': ['первый раз в жизни', 'for the first time in your life'],
-  podwójnie: ['дважды', 'double'],
   pokrętło: ['ручка вентиля', 'the knob'],
   powiedziałem: ['я сказал', 'I said'],
   'pół godziny za wcześnie': ['на полчаса раньше', 'half an hour early'],
@@ -1765,7 +1594,6 @@ export const words: Words = {
   'przestało się zamykać': ['перестало закрываться', 'won’t close any more'],
   'przestały grzać': ['перестали греть', 'stopped heating'],
   'rano powiedział': ['утром она сказала', 'this morning it said'],
-  robią: ['делают', 'do'],
   rury: ['трубы', 'pipes'],
   siedzisz: ['сидишь', 'are you sitting'],
   'się spóźniłaś': ['ты опоздала', 'you were late'],
@@ -1783,9 +1611,7 @@ export const words: Words = {
   sucho: ['сухо', 'dry'],
   sufit: ['потолок', 'ceiling'],
   suszarek: ['фенов', 'hairdryers'],
-  suszy: ['сушит', 'is drying'],
   szuflada: ['выдвижной ящик', 'a drawer'],
-  'śpię tutaj': ['сплю здесь', 'I’m sleeping here'],
   śpiewała: ['пела', 'was singing'],
   światło: ['свет', 'light'],
   świeci: ['горит', 'is on'],
@@ -1800,7 +1626,6 @@ export const words: Words = {
   'to proste': ['это просто', 'it’s simple'],
   'to ty jesteś': ['так это ты', 'so you’re'],
   'to u państwa': ['это у вас', 'is it at your place that'],
-  'tu spać': ['тут спать', 'sleeping here'],
   'u profesora': ['у профессора', 'at the professor’s'],
   'ukłoniła się': ['поклонилась', 'took a bow'],
   'usterkę już zgłosiliśmy': ['о поломке мы уже сообщили', 'we’ve already reported the fault'],
@@ -1814,7 +1639,6 @@ export const words: Words = {
   'w ogóle nie świecą': ['совсем не горят', 'aren’t working at all'],
   'w ogóle nie zadzwonił': ['вообще не зазвонил', 'didn’t ring at all'],
   'w piwnicy': ['в подвале', 'in the cellar'],
-  'w płaszczu': ['в пальто', 'in your coat'],
   'w pracy': ['на работе', 'at work'],
   'w telefonie': ['в телефоне', 'on the phone'],
   'w tym quizie': ['в этой викторине', 'in this quiz'],
@@ -1832,12 +1656,10 @@ export const words: Words = {
   'za poduszką': ['за подушкой', 'behind your cushion'],
   'za to zaczął mówić': ['зато начала говорить', 'but it has started talking'],
   'za wcześnie': ['слишком рано', 'too early'],
-  'zaczął mruczeć': ['начал мурлыкать', 'has started purring'],
   'zaczęła klaskać': ['начала хлопать', 'started clapping'],
   'zaczęła się krzywo zamykać': ['начал криво закрываться', 'has started closing crookedly'],
   'zaczęła świecić na czerwono': ['начал гореть красным', 'has started glowing red'],
   zaczęłam: ['я начала', 'I started'],
-  'zaczęły grzać': ['начали греть', 'start heating'],
   zaczyna: ['начинает', 'starts'],
   zadzwonię: ['позвоню', 'I’ll ring'],
   'zadzwonił po ślusarza': ['вызвал слесаря', 'called a locksmith'],
@@ -1845,7 +1667,6 @@ export const words: Words = {
   'zadzwoń po dzejsona': ['вызови Джейсона', 'get Dzejson to come'],
   'zadzwoń po taksówkę': ['вызови такси', 'call a taxi'],
   'zaraz zamarznę': ['я сейчас замёрзну', 'I’m about to freeze'],
-  zawory: ['вентили', 'valves'],
   zepsuł: ['сломался', 'broke'],
   'zepsuł mi się telefon': ['у меня сломался телефон', 'my phone has broken'],
   'zepsuło mi się radio': ['у меня сломалось радио', 'my radio has broken'],

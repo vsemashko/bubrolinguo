@@ -152,10 +152,20 @@ export const motion = StyleSheet.create({
     animationDuration: '420ms',
     animationTimingFunction: gentle,
   }),
-  room: web({
-    transitionProperty: 'max-width',
-    transitionDuration: '420ms',
+  /** Forward when it speaks, back when it listens, and round to whoever speaks now. */
+  steps: web({
+    transitionProperty: 'transform',
+    transitionDuration: '340ms',
     transitionTimingFunction: gentle,
+  }),
+  /** The next place of a story opens like an eye. */
+  unveils: web({
+    animationKeyframes: {
+      from: { clipPath: 'circle(0% at 50% 62%)' },
+      to: { clipPath: 'circle(110% at 50% 62%)' },
+    },
+    animationDuration: '620ms',
+    animationTimingFunction: 'cubic-bezier(0.5,0,0.3,1)',
   }),
   /** The progress bar grows together with the sound of a right answer. */
   grow: web({

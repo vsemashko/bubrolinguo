@@ -938,7 +938,6 @@ export const words: Words = {
   sklepie: ['магазине', 'the shop'],
   'sklepu pilnuje': ['за магазином присматривает', 'is minding the shop'],
   strajkują: ['бастуют', 'go on strike'],
-  studio: ['студия', 'studio'],
   śpiewają: ['поют', 'sing'],
   śpiewamy: ['поём', 'we sing'],
   'szach i mat': ['шах и мат', 'checkmate'],

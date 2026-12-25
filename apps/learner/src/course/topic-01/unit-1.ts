@@ -13,6 +13,7 @@ import {
   write,
 } from '../author.ts';
 import type { Unit } from '../course.ts';
+import { rehearsal } from './stories.ts';
 
 const id = 't01u1';
 
@@ -147,121 +148,6 @@ const words = lesson(
       ]
     ),
   ]
-);
-
-const story = lesson(
-  id + 'l2',
-  'story',
-  'karolina',
-  ['Когда репетиция?', 'When do we rehearse?'],
-  ['Найди время, которое подходит всем.', 'Find a time that works for everyone.'],
-  [
-    scene(
-      'Dlaczego Teodorowi nie pasuje szesnasta?',
-      {
-        lines: [
-          ['karolina', 'Słuchajcie, szukam terminu na próbę. Może w środę o szesnastej?'],
-          ['teodor', 'O szesnastej jeszcze pracuję. Kończę dopiero o osiemnastej.'],
-          ['karolina', 'To o osiemnastej?'],
-          ['dzejson', 'O osiemnastej już jestem na siłowni. Mięśnie nie mogą czekać.'],
-          ['karolina', 'A o której kończysz?'],
-          ['dzejson', 'Najwcześniej o dwudziestej pierwszej. W środę robię nogi.'],
-        ],
-      },
-      ['Ćwiczy wtedy na siłowni.', 'Jest wtedy w pracy.', 'Ma wtedy inną próbę.'],
-      1,
-      ['Что Теодор делает в четыре?', 'What is Teodor doing at four?'],
-      [
-        'В четыре Теодор ещё работает. А в спортзале в шесть будет Джейсон.',
-        'Teodor is still working at four. The one at the gym, at six, is Dzejson.',
-      ]
-    ),
-    scene(
-      'Co robi Bociana o dziesiątej rano?',
-      {
-        lines: [
-          ['bociana', 'Po dwudziestej pierwszej już nie śpiewam. Głos musi odpocząć.'],
-          ['karolina', 'To może rano? O dziesiątej?'],
-          ['bociana', 'O dziesiątej? Kochana, o dziesiątej ja dopiero wstaję.'],
-          ['szarlotka', 'A ja o dziesiątej mam okienko! Całe piętnaście minut!'],
-          ['karolina', 'Szarlotko, w piętnaście minut to my nawet mikrofonu nie podłączymy.'],
-        ],
-      },
-      ['Śpiewa w operze.', 'Podłącza mikrofon.', 'Wstaje z łóżka.'],
-      2,
-      ['Не перепутай Бочану и Шарлотку.', 'Keep Bociana apart from Szarlotka.'],
-      [
-        'Dopiero подчёркивает, что это поздно: в десять она только встаёт.',
-        'Dopiero shows that it’s late for that: at ten she’s only just getting up.',
-      ]
-    ),
-    scene(
-      'Czym jest zajęty pan Rudek przed dwunastą?',
-      {
-        lines: [
-          ['rudek', 'Ja jestem zajęty do dwunastej.'],
-          ['karolina', 'A co pan robi do dwunastej?'],
-          ['rudek', 'Nic. I nie lubię, kiedy ktoś mi przeszkadza.'],
-          [
-            'teodor',
-            'Mogę wcisnąć próbę między obiad a zebranie. Mam dokładnie dwadzieścia minut.',
-          ],
-          ['karolina', 'Teodorze, to jest próba, a nie wizyta u dentysty.'],
-        ],
-      },
-      ['Niczym, chce mieć spokój.', 'Je obiad z Teodorem.', 'Ma wizytę u dentysty.'],
-      0,
-      ['Что отвечает Рудек Каролине?', 'What does Rudek tell Karolina?'],
-      [
-        'Рудек честно говорит nic, «ничего». Просто не любит, когда ему мешают.',
-        'Rudek admits he does nothing. He just doesn’t like being disturbed.',
-      ]
-    ),
-    scene(
-      'Kiedy w sobotę Dzejson może przyjść na próbę?',
-      {
-        lines: [
-          ['karolina', 'Dobrze. A sobota?'],
-          ['dzejson', 'W sobotę dam radę, ale dopiero po siódmej wieczorem.'],
-          ['szarlotka', 'O siódmej wieczorem siedzę już w pociągu do babci!'],
-          ['bociana', 'A w niedzielę mam koncert.'],
-          ['karolina', 'Czyli nie ma ani jednego terminu, który pasuje wszystkim. Cudownie.'],
-        ],
-      },
-      ['Rano, przed siódmą.', 'Po siódmej wieczorem.', 'Cały dzień oprócz wieczora.'],
-      1,
-      ['Какой предлог стоит перед временем?', 'Which preposition comes before the time?'],
-      [
-        'Dopiero po siódmej – только после семи. А Шарлотка в семь уже в поезде.',
-        'Dopiero po siódmej means only after seven. Szarlotka is already on her train at seven.',
-      ]
-    ),
-    scene(
-      'Dlaczego Teodor proponuje szóstą rano?',
-      {
-        lines: [
-          ['teodor', 'Chwileczkę… A szósta rano?'],
-          ['karolina', 'Szósta rano? Przecież wtedy wszyscy jeszcze śpią!'],
-          ['teodor', 'No właśnie. Nikt jeszcze nie pracuje, nie ćwiczy i nie śpiewa.'],
-          ['bociana', 'Dam radę. Po prostu nie pójdę spać.'],
-          ['karolina', 'Dobrze. Środa, szósta rano. Panie Rudku, przyniesie pan kawę?'],
-          ['rudek', 'Nie dam rady. Mówiłem przecież: jestem zajęty do dwunastej.'],
-        ],
-      },
-      [
-        'Bo wszyscy lubią wcześnie wstawać.',
-        'Bo tylko wtedy sala jest wolna.',
-        'Bo prawie wszyscy są wtedy wolni.',
-      ],
-      2,
-      ['Чем заняты друзья в шесть утра?', 'What is everyone doing at six in the morning?'],
-      [
-        'В шесть утра ещё никто не работает и не тренируется. Кроме Рудека: он занят ничегонеделанием.',
-        'At six nobody is working or training yet. Except Rudek, who is busy doing nothing.',
-      ]
-    ),
-  ],
-  { once: true }
 );
 
 const busy = lesson(
@@ -827,7 +713,7 @@ export const unit1: Unit = unit({
     najwcześniej: ['najwcześniej'],
     wcisnąć: ['wcisnąć', 'wcisnę', 'wciśnie'],
   },
-  lessons: [words, story, busy, radio, warmup, final],
+  lessons: [words, rehearsal, busy, radio, warmup, final],
   reserve: group(id + 'r', [
     tiles(
       ['Мне подходит любой день, кроме среды.', 'Any day but Wednesday works for me.'],

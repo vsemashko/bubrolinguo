@@ -1,4 +1,5 @@
 import type { MascotId } from '../mascots/assignment';
+import type { SetId } from '../mascots/sets';
 
 export type Lang = 'ru' | 'en';
 export type Label = string | { ru: string; en: string };
@@ -26,7 +27,22 @@ export type Picture =
   | 'book'
   | 'phone'
   | 'table';
-export type Line = [Actor, string];
+/** Between the lines of the characters somebody tells what happens. */
+export type Speaker = Actor | 'narrator';
+/** Where a story goes on: at the home of a character, or in a set of its own. */
+export type Where = Actor | SetId;
+/** What is seen of a story. It stays like this until a line brings another stage. */
+export type Stage = {
+  at: Where;
+  /** Who is there, from left to right. */
+  on: Actor[];
+  /** Somebody at the other end of the telephone, or on another floor: the other half of the stage. */
+  far?: { at: Where; on: Actor[] };
+  /** It is dark outside. In the dark theme it always is. */
+  dark?: true;
+};
+/** `stage`: the line changes what is seen. Only stories have it. */
+export type Line = [speaker: Speaker, text: string, stage?: Stage];
 /** The words to listen for, and what to say to them. call-replies.ts explains how to write them. */
 export type Reply = readonly [heard: string, say: string];
 export type Tile = Label | { image: Picture } | { audio: string };
@@ -46,6 +62,8 @@ export type Task = {
   context?: Label;
   noGloss?: string[];
   lines?: Line[];
+  /** The line after them, with ___ in it. The right option takes its place. */
+  fill?: Line;
   listen?: string;
   picture?: Picture;
   /** The word whose living picture stands beside the question. */

@@ -14,6 +14,7 @@ import { many, tied } from './finish-facts';
 import { focus, useKeys } from '../keys';
 import { audience, castOf, hostOf, minutesOf } from './opening-facts';
 import { actors, local, type Label, type Lang, type Lesson } from '../schema';
+import { linesOf, placeOf, stageAfter } from '../tale';
 import { amplifier, beam, desk, glow, head, seated, seats, sign } from './stage-art';
 import { across, isLow } from './stage-frame';
 import { apron, Theatre } from './Theatre';
@@ -94,6 +95,7 @@ export function Opening({
   const flat = isLow(box);
   const radio = lesson.kind === 'radio';
   const cast = castOf(lesson);
+  const first = stageAfter(linesOf(lesson.tasks[0]).slice(0, 1));
   const questions = lesson.tasks.length;
   const minutes = minutesOf(lesson);
   const facts = [
@@ -126,7 +128,8 @@ export function Opening({
       >
         <View style={flat ? apron.beside : ui.show}>
           <Theatre
-            id={actors[hostOf(lesson)]}
+            id={placeOf(first?.at ?? hostOf(lesson))}
+            dark={first?.dark}
             reduced={reduced}
             count={cast.length}
             covered={(radio ? 46 : 58) * near}

@@ -180,7 +180,7 @@ export function CallDock({
           <View accessibilityLiveRegion="polite" style={[ui.task, (tight || flat) && ui.line]}>
             {call.step === 'thinking' ? (
               <Text style={[ui.prompt, short && ui.small, ui.status]}>
-                {name + tr(' думает…', ' is thinking…')}
+                {tr('Собеседник думает…', name + ' is thinking…')}
               </Text>
             ) : taskShown(call) ? (
               <>

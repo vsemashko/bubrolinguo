@@ -4,11 +4,17 @@ import type { MascotId } from '../mascots/assignment';
 import { Place } from '../mascots/Place';
 import { motion, web } from '../ui/motion';
 import { c } from '../ui/paint';
-import { useRoom, useTheme, useWide } from '../ui/Theme';
+import { useFlat, useRoom, useTheme, useWide } from '../ui/Theme';
 import { useGrowth } from '../ui/useGrowth';
 
-/** How high the stage may grow on a laptop. */
+/** A lesson on the screen. On a phone that lies on its side the stage is beside the answers. */
+export function useBody() {
+  return useFlat() ? ui.beside : undefined;
+}
+
+/** How high the stage may grow on a laptop, and how high the one of a story always is. */
 const heights = { low: 252, usual: 300, high: 348 } as const;
+const STORY = 224;
 
 /**
  * A small stage: a character at home, and beside it what it says. The picture takes all the room
@@ -16,6 +22,7 @@ const heights = { low: 252, usual: 300, high: 348 } as const;
  */
 export function Scene({
   id,
+  places,
   reduced,
   lit = true,
   held = false,
@@ -27,6 +34,8 @@ export function Scene({
 }: {
   /** Whose home it is. */
   id: MascotId;
+  /** Other places, for a story that goes on somewhere else. It gets the size of a room on a phone. */
+  places?: (room: object) => ReactNode;
   reduced?: boolean;
   /** The light is low while the learner thinks. It goes up when the answer is right. */
   lit?: boolean;
@@ -40,12 +49,13 @@ export function Scene({
   children: ReactNode;
 }) {
   const wide = useWide();
+  const flat = useFlat();
   const room = useRoom();
   const night = useTheme().theme === 'dark';
   const { height: page } = useWindowDimensions();
   const [last, setLast] = useState<{ height: number; page: number }>();
   // When the keyboard goes away, there is room for a higher stage than the one above it.
-  const kept = held && !wide && last?.page === page ? last.height : undefined;
+  const kept = held && !wide && !flat && last?.page === page ? last.height : undefined;
   return (
     <>
       {wide ? head : null}
@@ -56,11 +66,16 @@ export function Scene({
           ui.scene,
           wide && [ui.framed, { maxHeight: room === 'tight' ? 128 : heights[size] }],
           kept !== undefined && [ui.held, { flexBasis: kept }],
+          flat && ui.flat,
         ]}
       >
-        <View style={wide ? StyleSheet.absoluteFill : ui.room}>
-          <Place id={id} moving={reduced === false} wide={wide} />
-        </View>
+        {places ? (
+          places(ui.room)
+        ) : (
+          <View style={wide ? StyleSheet.absoluteFill : ui.room}>
+            <Place id={id} moving={reduced === false} wide={wide} />
+          </View>
+        )}
         <View
           pointerEvents="none"
           style={[ui.veil, motion.dim, night && ui.nightVeil, lit && ui.lit]}
@@ -71,6 +86,7 @@ export function Scene({
           style={[
             ui.stage,
             wide && ui.wideStage,
+            wide && size === 'high' && { minHeight: STORY },
             (narrow || room !== 'full') && ui.lowStage,
             room === 'tight' && ui.tightStage,
           ]}
@@ -91,21 +107,14 @@ export function Scene({
   );
 }
 
-/** Two who talk to each other. The one on the right walks in later, and turns to the left. */
-export function Pair({ left, right }: { left: ReactNode; right?: ReactNode }) {
-  return (
-    <View style={ui.pair}>
-      <View style={[ui.one, motion.room, !right && ui.alone]}>
-        <View style={StyleSheet.absoluteFill}>{left}</View>
-      </View>
-      {right ? (
-        <View style={[ui.one, motion.enter]}>
-          <View style={[StyleSheet.absoluteFill, ui.turned]}>{right}</View>
-        </View>
-      ) : null}
+/** Somebody in the middle of the stage who has nothing to say. */
+export const Alone = ({ children }: { children: ReactNode }) => (
+  <View style={ui.middle}>
+    <View style={ui.alone}>
+      <View style={StyleSheet.absoluteFill}>{children}</View>
     </View>
-  );
-}
+  </View>
+);
 
 /**
  * Under the stage: the question and the answers, near the thumb. When the content changes, the
@@ -123,6 +132,7 @@ export function Sheet({
 }) {
   const wide = useWide();
   const tight = useRoom() === 'tight';
+  const flat = useFlat();
   const box = useRef<View>(null);
   useGrowth(box, content);
   return (
@@ -133,6 +143,7 @@ export function Sheet({
         dense && ui.denseSheet,
         wide && ui.wideSheet,
         wide && tight && ui.tightSheet,
+        flat && ui.flatSheet,
       ]}
     >
       {children}
@@ -141,6 +152,13 @@ export function Sheet({
 }
 
 const ui = StyleSheet.create({
+  beside: web({
+    display: 'grid',
+    gridTemplateColumns: '43% 57%',
+    gridTemplateRows: 'minmax(0, 1fr) auto',
+  }),
+  flat: web({ gridRow: '1 / span 2', gridColumn: '1' }),
+  flatSheet: { marginTop: 0, borderTopLeftRadius: 0, borderTopRightRadius: 0 },
   // The sheet under it gets a crumb of the spare room, and all of it while the stage is held.
   scene: { flexGrow: 10000, flexShrink: 0, overflow: 'hidden' },
   held: {
@@ -191,10 +209,8 @@ const ui = StyleSheet.create({
   // Wider than its cell: the drawings have air on both sides.
   figure: { position: 'absolute', top: 4, bottom: 0, left: -24, right: -26 },
   wideFigure: { top: 10, left: -44, right: -44 },
-  pair: { flex: 1, flexDirection: 'row', justifyContent: 'center', paddingHorizontal: 8 },
-  one: { flex: 1, maxWidth: 230 },
-  alone: { maxWidth: 340 },
-  turned: { transform: [{ scaleX: -1 }] },
+  middle: { flex: 1, flexDirection: 'row', justifyContent: 'center', paddingHorizontal: 8 },
+  alone: { flex: 1, maxWidth: 340 },
   // A little lower than the middle, so that the sentence is near the answers.
   side: { flex: 1, justifyContent: 'center', paddingRight: 16, paddingTop: 12, zIndex: 1 },
   sheet: {

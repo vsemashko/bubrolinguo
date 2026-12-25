@@ -5,6 +5,7 @@ import { placement, practiceLessons, timers } from './practice.ts';
 import { bank, gradeAnswer, split, type Note } from './grade.ts';
 import { blocked, needs, PAUSE, still, waits, type Paused, type Skill } from './pause.ts';
 import { local, type Lang, type Lesson, type Task } from './schema.ts';
+import { linesOf } from './tale.ts';
 
 export const lessons = [...first, ...second, ...third];
 /** The learner can switch between word tiles and typing or speaking, as in Duolingo. */
@@ -320,7 +321,7 @@ export function question(t: Task, lang: Lang) {
   return [
     t.context && local(t.context, lang),
     t.listen,
-    ...(t.lines ?? []).map(([speaker, line]) => speaker + ': ' + line),
+    ...linesOf(t).map(([speaker, line]) => speaker + ': ' + line),
     local(t.prompt, lang),
   ]
     .filter(Boolean)

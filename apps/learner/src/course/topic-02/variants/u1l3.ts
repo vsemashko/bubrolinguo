@@ -750,7 +750,6 @@ export const words: Words = {
   'w butach': ['в обуви', 'in shoes'],
   'w programie': ['в программе', 'on the programme'],
   'w świetnej formie': ['в отличной форме', 'in great shape'],
-  wchodzi: ['входит', 'walks in'],
   'weszłam na scenę': ['я вышла на сцену', 'I came on stage'],
   włożyła: ['положила', 'put'],
   wstawaj: ['вставай', 'get up'],

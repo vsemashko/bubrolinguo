@@ -745,7 +745,6 @@ export const variants: Draft[][] = [
 export const words: Words = {
   'ani razu się nie pokłóciliśmy': ['ни разу не поссорились', 'we’ve never once had a row'],
   'bardzo wygodny': ['очень удобное', 'very comfortable'],
-  bierze: ['берёт', 'is taking'],
   czosnkiem: ['чесноком', 'garlic'],
   'dni parzyste': ['чётные дни', 'even days'],
   dokładkę: ['добавку', 'a second helping'],

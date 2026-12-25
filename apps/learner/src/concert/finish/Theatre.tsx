@@ -6,7 +6,7 @@ import {
   type StyleProp,
   type ViewStyle,
 } from 'react-native';
-import type { MascotId } from '../../mascots/assignment';
+import type { PlaceId } from '../../mascots/sets';
 import { Place } from '../../mascots/Place';
 import { after, motion, theatre, web } from '../../ui/motion';
 import { c } from '../../ui/paint';
@@ -30,6 +30,7 @@ export function Theatre({
   id,
   reduced,
   count,
+  dark,
   covered = 0,
   curtain = true,
   stand = drum,
@@ -38,11 +39,13 @@ export function Theatre({
   aside = 12,
   children,
 }: {
-  /** Whose home it is. */
-  id: MascotId;
+  /** Whose home it is, or where the story begins. */
+  id: PlaceId;
   reduced?: boolean;
   /** How many stand on the stage, from one to four. */
   count: number;
+  /** It is evening there whatever the theme. */
+  dark?: boolean;
   /** How much of its lower edge lies behind something else. */
   covered?: number;
   curtain?: boolean;
@@ -78,7 +81,7 @@ export function Theatre({
     <View style={ui.stage} onLayout={({ nativeEvent }) => setBox(nativeEvent.layout)}>
       <View style={ui.fill} aria-hidden>
         <View style={[ui.room, box && { bottom: -sunken(box, covered) }]}>
-          <Place id={id} moving={reduced === false} />
+          <Place {...{ id, dark }} moving={reduced === false} />
         </View>
         <View style={[ui.fill, ui.light]} />
         {curtain ? both(<Art box="0 0 100 600" stretch draw={drape} />, ui.drape) : null}

@@ -170,7 +170,7 @@ export const vocabulary: Word[][] = [
       also: ['grzejnik'],
       like: ['piec', 'grzać'],
     }),
-    noun('piec', 'котёл, печь', 'a boiler, a stove', 'Słyszycie? *Piec* zaczął mruczeć.', {
+    noun('piec', 'котёл, печь', 'a boiler, a stove', 'W fotelu obok *pieca* śpi pan Rudek.', {
       like: ['grzać'],
     }),
     noun(
@@ -374,7 +374,7 @@ export const vocabulary: Word[][] = [
       'zamienić się',
       'поменяться',
       'to swap',
-      'Nie mogę, to już nie moja kolej! *Zamieniłam się* z Dzejsonem.',
+      'Nie mogę, bo to już nie moja kolej! *Zamieniłam się* z Dzejsonem.',
       { pair: 'zamieniać się' }
     ),
     other(
@@ -397,12 +397,7 @@ export const vocabulary: Word[][] = [
       'Mam *dyżur* w sylwestra. Kto się ze mną zamieni? Dorzucam ciasto!',
       { like: ['grafik'] }
     ),
-    noun(
-      'grafik',
-      'график, расписание дежурств',
-      'a rota',
-      'Chwileczkę, mam *grafik*. Niebieski to ja, czerwony to ty, żółty to Szarlotka.'
-    ),
+    noun('grafik', 'график, расписание дежурств', 'a rota', 'Na ścianie wisi *grafik* Teodora.'),
     noun(
       'klatka schodowa',
       'лестничная клетка',
@@ -551,7 +546,7 @@ export const vocabulary: Word[][] = [
       'przy okazji',
       'заодно',
       'while one is at it',
-      'Skoro jest taka ciężka, to *przy okazji* ćwiczę!'
+      'Skoro ta kanapa jest taka ciężka, to *przy okazji* ćwiczę!'
     ),
     other(
       'za darmo',

@@ -4,6 +4,7 @@ import { replyTo } from './call-replies.ts';
 import { currentTask, tutorRequest, type Session, type Verdict } from '../engine.ts';
 import { sameWords } from '../grade.ts';
 import type { Actor, Label, Lang, Line } from '../schema.ts';
+import { isActor } from '../tale.ts';
 
 /**
  * It rings, and then every turn goes the same way: the character speaks, the learner answers, what
@@ -45,7 +46,7 @@ export const nextLine = (s: Session) =>
     .map(([, text]) => text)
     .join(' ');
 
-const bubble = ([actor, text]: Line): Said => ({ actor, text });
+const bubble = ([who, text]: Line): Said => ({ actor: isActor(who) ? who : undefined, text });
 function speak(call: Call, lines: Line[], asides: number, last = false): Call {
   if (!lines.length) return { ...call, step: 'turn' };
   const said = [...call.said, bubble(lines[0])];

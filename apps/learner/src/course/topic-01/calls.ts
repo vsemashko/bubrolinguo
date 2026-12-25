@@ -719,7 +719,6 @@ export const words: Words = {
   'jeszcze jednej': ['ещё одна', 'one more'],
   'jeszcze raz': ['ещё раз', 'once more'],
   kaczki: ['утки', 'ducks'],
-  kalendarz: ['календарь', 'my diary'],
   kawiarni: ['кофейне', 'the café'],
   'każda po godzinie': ['каждая по часу', 'an hour each'],
   kciuki: ['кулачки', 'fingers crossed'],
