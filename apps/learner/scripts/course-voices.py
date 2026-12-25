@@ -31,6 +31,8 @@ samples = pathlib.Path(sys.argv[3]) if len(sys.argv) > 3 else here / 'voices'
 TRIES = 5
 # Letters per second: slower is a drawl or an echo, faster has swallowed something.
 PACE = (5.5, 24)
+# A line may be higher or lower than the sample, but somebody else must not say it.
+DRIFT = 1.5
 
 said_by = json.loads((samples / 'voices.json').read_text())
 index = out / 'index.json'
@@ -56,6 +58,34 @@ def heard(wave):
         suppress_tokens=[-1, *digits],
     )['text']
     return text.strip()
+
+
+def pitch(wave):
+    """The usual height of a voice in hertz, or nothing for a whisper."""
+    small = resample_poly(wave, 1, rate // 8000)
+    size, found = 512, []
+    frames = np.lib.stride_tricks.sliding_window_view(small, size)[::128]
+    loud = (frames**2).mean(1)
+    for frame in frames[loud > np.median(loud)]:
+        frame = frame - frame.mean()
+        same = np.correlate(frame, frame, 'full')[size - 1 :]
+        same = same / (same[0] + 1e-9) / (1 - np.arange(size) / size + 1e-3)
+        lags = np.arange(8000 // 520, 8000 // 60)
+        best = same[lags].max()
+        if best > 0.55:
+            # The shortest lag that is nearly as good, or the voice seems an octave too low.
+            found.append(8000 / lags[np.argmax(same[lags] > 0.88 * best)])
+    return float(np.median(found)) if len(found) > 5 else None
+
+
+def usual(who):
+    if who not in heights:
+        wave, _ = sf.read(samples / (who + '.flac'), dtype='float32')
+        heights[who] = pitch(resample_poly(wave, rate // 24000, 1))
+    return heights[who]
+
+
+heights = {}
 
 
 def trimmed(wave):
@@ -93,6 +123,9 @@ def attempt(who, text, seed):
     pace = letters / (len(wave) / rate)
     if letters > 12 and not PACE[0] < pace < PACE[1]:
         match *= 0.8
+    height, own = pitch(wave), usual(who)
+    if height and own and not own / DRIFT < height < own * DRIFT:
+        match *= 0.85
     return match, wave, back
 
 
