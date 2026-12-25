@@ -1,13 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { places } from '../../../assets/mascots/places/index.mjs';
-import { mascotIds } from '../src/mascots/assignment.ts';
+import { placeIds } from '../src/mascots/sets.ts';
 import { plainRoom } from '../src/mascots/plain-room.ts';
 
 const room = plainRoom('#f6dcc4');
 
-test('every character has a place, and a plain room until it is drawn', () => {
-  for (const id of mascotIds) {
+test('every character and every story has a place, or a plain room until it is drawn', () => {
+  for (const id of placeIds) {
     const { draw } = places[id] ?? room;
     for (const night of [false, true]) {
       const svg = draw(0, 'here', { night });
@@ -18,7 +18,7 @@ test('every character has a place, and a plain room until it is drawn', () => {
 });
 
 test('every room is also drawn for a wide stage', () => {
-  for (const id of mascotIds) {
+  for (const id of placeIds) {
     const { wide, draw } = places[id]!;
     assert(wide, id);
     const [square, broad] = [false, true].map((w) => draw(0, 'here', { wide: w }));

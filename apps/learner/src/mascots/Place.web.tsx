@@ -2,33 +2,37 @@ import React, { useEffect, useId, useMemo, useRef } from 'react';
 import { canvas, places, type Place as Room } from '../../../../assets/mascots/places/index.mjs';
 import { redraw } from '../ui/redraw';
 import { useTheme } from '../ui/Theme';
-import type { MascotId } from './assignment';
-import { cast } from './cast';
+import { placeColor } from './place-color';
 import { plainRoom } from './plain-room';
+import type { PlaceId } from './sets';
 
 /** Curtains, steam and lamps are slow, so half the frames of a character are plenty. */
 const GAP = 1000 / 16;
 /** The lower part of a room that has no wide drawing. */
 const LOW = '0 425 900 412';
 
-/** The place where a character lives, from edge to edge of its parent. In the dark theme it is evening. */
+/** The place where a character lives, or where a story happens, from edge to edge of its parent. In the dark theme it is evening. */
 export function Place({
   id,
   moving,
   wide,
+  dark,
   blurred,
 }: {
-  id: MascotId;
+  id: PlaceId;
   moving: boolean;
   /** For a stage that is much wider than high. */
   wide?: boolean;
+  /** It is evening there whatever the theme. */
+  dark?: boolean;
   /** Out of focus: something in front of it matters more. */
   blurred?: boolean;
 }) {
   const stage = useRef<SVGSVGElement>(null);
   const scope = 'place-' + useId().replace(/[^a-zA-Z0-9_-]/g, '');
-  const night = useTheme().theme === 'dark';
-  const room = useMemo((): Room => places[id] ?? plainRoom(cast[id].color), [id]);
+  const evening = useTheme().theme === 'dark';
+  const night = evening || !!dark;
+  const room = useMemo((): Room => places[id] ?? plainRoom(placeColor(id)), [id]);
   const broad = !!wide && !!room.wide;
   const first = useMemo(
     () => ({ __html: room.draw(0, scope, { night, wide: broad }) }),
