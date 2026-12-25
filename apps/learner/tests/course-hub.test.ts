@@ -38,10 +38,10 @@ test('one thing at a time: mistakes, then words that are due, new words, listeni
   assert.match(local(next(after(3, { mistakes })).said, 'en'), /2\smistakes/);
   const due = next(known(after(3), 4));
   assert.equal(due.lesson?.id, 'words');
-  assert.match(local(due.said, 'ru'), /^4\sслова вот-вот забудутся/);
+  assert.match(local(due.said, 'ru'), /^4\sслова вот-\u2060вот забудутся/);
   const fresh = next(after(3));
   assert.equal(fresh.lesson?.id, 'words');
-  assert.match(local(fresh.said, 'ru'), /^19\sновых слов ждут\. Начнём с пяти/);
+  assert.match(local(fresh.said, 'ru'), /^13\sновых слов ждут\. Начнём с десяти/);
   assert.equal(next(known(after(3))).lesson?.id, 'listen');
 });
 
@@ -74,7 +74,7 @@ test('one mistake and one word are counted in the singular', () => {
   assert.match(local(one.said, 'ru'), /1\sошибка/);
   assert.match(local(one.said, 'en'), /1\smistake in .* fix it/);
   assert.match(local(next(known(after(3), 1)).said, 'en'), /^1\sword is about to slip away/);
-  assert.match(local(next(known(after(3), 1)).said, 'ru'), /^1\sслово вот-вот забудется/);
+  assert.match(local(next(known(after(3), 1)).said, 'ru'), /^1\sслово вот-\u2060вот забудется/);
 });
 
 test('the line under a kind explains the number on its card', () => {
@@ -87,7 +87,7 @@ test('the line under a kind explains the number on its card', () => {
   assert.equal(note(after(3), 'mistakes'), 'Ни одной ошибки');
   assert.equal(note(known(after(3)), 'mistakes'), 'Ни одной ошибки');
   assert.equal(note(known(after(3), 4), 'words'), 'Пора вспомнить');
-  assert.match(note(after(3), 'words'), /^19\sновых$/);
+  assert.match(note(after(3), 'words'), /^13\sновых$/);
   assert.equal(note(known(after(3)), 'words'), 'Все уже знакомы');
   assert.equal(note(after(3), 'listen'), 'Диктанты и сценки');
   const quiet = after(3, { paused: { listen: now + PAUSE / 2 } });

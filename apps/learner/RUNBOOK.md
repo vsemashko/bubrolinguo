@@ -61,7 +61,7 @@ explains the levels and lesson types.
   [word-forms.py](scripts/word-forms.py). After new exercises run
   [word-twins.py](scripts/word-twins.py). Both use the grammatical dictionary SGJP
   through Morfeusz 2 and say at the top how to install it. Then run prettier.
-- Every word has a living picture in `assets/words/`, drawn in code. `clear.mjs`
+- Every word of a unit has a living picture in `assets/words/`, drawn in code. `clear.mjs`
   names the ones that two strangers matched with their words without a doubt, and
   the pictures one could take for them. An exercise asks only about a clear picture,
   and a double never stands beside it.
@@ -70,9 +70,26 @@ explains the levels and lesson types.
   finished stories, radio and calls. A mistake leaves the list once it is solved at
   the first try without a hint. [practice.ts](src/course/practice.ts) builds the
   sets from finished lessons.
-- A word lesson takes five words: at most three that are due, then new ones. A new
-  word is chosen from three, a familiar one is recalled. The **Dictionary** is an
-  album of all words. Those of a unit that has not begun are asleep.
+- The **Dictionary** is an album of all words. A word sleeps until the first lesson
+  that uses it is finished ([met.ts](src/course/met.ts) finds that lesson), or until
+  the learner adds it. The choice is in `profile.study`, only where it differs from
+  the default, so a profile without it works as before ([study.ts](src/course/study.ts)).
+- A word lesson has ten words: at most six that are due, then new ones, the added
+  ones and those from lessons in turn. Every word is recognised, then stands among
+  pairs, and at last is found in Polish: 22 exercises, four to five minutes. Only the
+  last answer counts for the memory, and the days are 1, 3, 7, 16 and 35. A lesson
+  from the page of a word is the same, with that word in it.
+  [word-lesson.ts](src/course/word-lesson.ts) builds it.
+- Every word has a sentence with a gap in `gaps.ts`: the word that fits first, then
+  two wrong ones in the same form. Exactly one may fit, and a joke counts as fitting.
+  So give new sentences to somebody without the key. `npm test` checks that all of
+  them are there and that their words have a translation, but not the meaning.
+- The **themes** (health, travel, work and nine more) are lists of words in
+  [themes/index.ts](src/course/themes/index.ts). Words that no lesson has are in
+  `themes/vocabulary.ts`, with a page, a sentence with a gap and a sign from Ionicons
+  in `signs.ts` until somebody draws a picture. For them run `word-forms.py themes`.
+  They have no place on the path: `books(topics)` adds them for everything about words,
+  and the road gets the plain topics.
 
 ### Look
 

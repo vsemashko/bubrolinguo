@@ -3,7 +3,8 @@ import { blocked } from '../concert/pause.ts';
 import { bi, type Lesson, type LessonKind, type Task } from '../concert/schema.ts';
 import { finished, isWhole, tasksOf, type Topic } from './course.ts';
 import { START } from './variety.ts';
-import { courseWords, wordCounts, wordLesson, type Clear } from './vocabulary.ts';
+import { courseWords, wordCounts, type Clear } from './vocabulary.ts';
+import { wordLesson } from './word-lesson.ts';
 
 const SIZE = 10;
 /** One exercise in two is a dictation, and the others are scenes. */

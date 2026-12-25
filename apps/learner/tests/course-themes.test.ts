@@ -1,0 +1,78 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { problemsOf } from '../src/course/dictionary.ts';
+import { path } from '../src/course/course.ts';
+import { signs } from '../src/course/themes/signs.ts';
+import { books, more, themes, wordsOf } from '../src/course/themes/index.ts';
+import { topic01 } from '../src/course/topic-01/index.ts';
+import { topic02 } from '../src/course/topic-02/index.ts';
+import { courseWords, knownWords } from '../src/course/vocabulary.ts';
+import { study } from '../src/course/study.ts';
+import { initial } from '../src/concert/engine.ts';
+import { local } from '../src/concert/schema.ts';
+import { pictures } from '../../../assets/words/index.mjs';
+
+const all = books([topic01, topic02]);
+const words = courseWords(all);
+const names = words.map((w) => w.pl);
+
+test('a theme has at least ten words, each of them once, and all of them exist', () => {
+  assert(themes.length >= 8);
+  for (const { id, words: own } of themes) {
+    assert(own.length >= 10, id + ' has only ' + own.length);
+    assert.equal(new Set(own).size, own.length, id);
+    assert.deepEqual(
+      own.filter((w) => !names.includes(w)),
+      [],
+      id
+    );
+  }
+  const ids = themes.map((t) => t.id);
+  assert.equal(new Set(ids).size, ids.length);
+  assert(ids.includes('health') && ids.includes('travel'));
+});
+
+test('the cover of a theme is the living picture of one of its words, and no two are alike', () => {
+  for (const t of themes) {
+    assert(t.words.includes(t.cover) && Object.hasOwn(pictures, t.cover), t.id);
+    assert(local(t.title, 'ru') && local(t.title, 'en'));
+  }
+  assert.equal(new Set(themes.map((t) => t.cover)).size, themes.length);
+});
+
+test('a word that no unit teaches is in a theme, has a page, a sign and no picture yet', () => {
+  const extra = more.units.flatMap((u) => u.vocabulary!);
+  assert(extra.length >= 40);
+  const course = [topic01, topic02].flatMap((t) => t.units).flatMap((u) => u.vocabulary!);
+  for (const { pl } of extra) {
+    assert(!course.some((w) => w.pl === pl), pl + ' is taught in a unit');
+    assert(
+      themes.some((t) => t.words.includes(pl)),
+      pl + ' is in no theme'
+    );
+    assert(Object.hasOwn(signs, pl), pl + ' has no sign');
+    assert(!Object.hasOwn(pictures, pl), pl);
+  }
+  assert.deepEqual(problemsOf(extra, more.pages!, more.forms!), []);
+  for (const w of extra) {
+    if (!w.pl.includes(' ')) assert(more.forms![w.pl], w.pl + ' has no forms');
+    if (w.pair) assert(more.forms![w.pair], w.pair + ' has no forms');
+    assert.equal(w.example.split('*').length, 3, w.pl);
+  }
+});
+
+test('the words of the themes are no part of the path', () => {
+  assert.equal(path(all).length, path([topic01, topic02]).length);
+  assert(words.filter((w) => !w.lesson).length === more.units.flatMap((u) => u.vocabulary!).length);
+});
+
+test('a whole theme is added at once, with the words of units ahead', () => {
+  const health = themes.find((t) => t.id === 'health')!;
+  const p = study(initial('ru'), wordsOf(health, words), true);
+  assert.deepEqual(
+    knownWords(all, p)
+      .map((w) => w.pl)
+      .sort(),
+    [...health.words].sort()
+  );
+});

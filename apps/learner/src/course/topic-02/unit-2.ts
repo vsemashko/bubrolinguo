@@ -466,10 +466,7 @@ const radio = lesson(
       'Za co dziękuje pan Rudek?',
       {
         lines: [
-          [
-            'rudek',
-            'Dzień dobry, tu Rudek. Nie mam żadnej prośby. Chciałem tylko podziękować.',
-          ],
+          ['rudek', 'Dzień dobry, tu Rudek. Nie mam żadnej prośby. Chciałem tylko podziękować.'],
           ['karolina', 'Podziękować? Za co, panie Rudku?'],
           [
             'rudek',
@@ -1712,7 +1709,7 @@ export const words: Words = {
   gada: ['болтает', 'chatters'],
   'zepsuło się panu': ['у вас сломалось', 'your … has broken down'],
   zgadłam: ['я угадала', 'I’ve guessed it'],
-  wygrywa: ['выигрываете', 'you win'],
+  'wygrywa pan': ['вы выигрываете', 'you win'],
   skrzynkę: ['ящик', 'the box'],
   narzędziami: ['инструментами', 'tools'],
   'w jednym domu': ['в одном доме', 'in the same house'],

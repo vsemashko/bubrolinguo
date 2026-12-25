@@ -1,9 +1,9 @@
 import type { Doing } from '../../mascots/show.ts';
 import { waits, type Paused } from '../../concert/pause.ts';
 import { bi, type Label, type Lesson } from '../../concert/schema.ts';
-import { agree, counted } from '../album/collection.ts';
+import { agree, counted, SOON } from '../album/collection.ts';
 import type { Practice } from '../practice.ts';
-import { WORDS } from '../vocabulary.ts';
+import { SIZE, WORDS } from '../word-lesson.ts';
 
 /** New words, and words that are due. */
 export type Counts = { fresh: number; due: number };
@@ -44,7 +44,7 @@ export function advice(sets: Practice[], { fresh, due }: Counts, paused?: Paused
       about: 'due',
       said: bi(
         counted(due, 'слово', 'слова', 'слов') +
-          ' вот-вот ' +
+          ` ${SOON} ` +
           agree(due, 'забудется', 'забудутся', 'забудутся') +
           '. Вспомним?',
         counted(due, 'word is', 'words are', 'words are') +
@@ -60,10 +60,10 @@ export function advice(sets: Practice[], { fresh, due }: Counts, paused?: Paused
       about: 'fresh',
       said: bi(
         counted(fresh, 'новое слово ждёт', 'новых слова ждут', 'новых слов ждут') +
-          (fresh > 5 ? '. Начнём с пяти?' : '. Познакомимся?'),
+          (fresh > SIZE ? '. Начнём с десяти?' : '. Познакомимся?'),
         counted(fresh, 'new word is', 'new words are', 'new words are') +
           ' waiting. ' +
-          (fresh > 5 ? 'Shall we start with five?' : 'Shall we meet?')
+          (fresh > SIZE ? 'Shall we start with ten?' : 'Shall we meet?')
       ),
       action: bi('Учить новые слова', 'Learn new words'),
       lesson: words,

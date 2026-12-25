@@ -1,11 +1,13 @@
 import React, { memo } from 'react';
-import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
-import { web } from '../../ui/motion';
+import { StyleSheet, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
+import Ionicons from '@expo/vector-icons/Ionicons';
+import { motion, web } from '../../ui/motion';
 import { c } from '../../ui/paint';
 import { hasPicture, Picture } from '../../ui/Picture';
 import { Text } from '../../ui/Text';
 import { useTheme } from '../../ui/Theme';
 import { useStory } from '../onstage';
+import { signs } from '../themes/signs';
 
 const stages = [
   { ground: c.goldSoft, ink: c.goldText },
@@ -18,7 +20,30 @@ const stages = [
 /** React puts a drawing in anew each time it renders one, and a story would jump to its beginning. */
 const Drawing = memo(Picture);
 
-/** The picture of a word. Until somebody has drawn it, its first letter stands on the stage. */
+/**
+ * A word that nobody has drawn yet: its sign in the light of a lamp, or its first letter. It is as
+ * large as the stage allows, on a card as well as on a page.
+ */
+function Sign({ name, live }: { name: string; live: boolean }) {
+  const { ground, ink } =
+    stages[[...name].reduce((n, l) => n + l.charCodeAt(0), 0) % stages.length];
+  const sign = Object.hasOwn(signs, name) ? signs[name] : undefined;
+  return (
+    <View aria-hidden style={[StyleSheet.absoluteFill, ui.middle, { backgroundColor: ground }]}>
+      <View style={[ui.floor, { backgroundColor: ink }]} />
+      <View style={ui.lamp} />
+      <View style={[motion.key, live && ui.near]}>
+        {sign ? (
+          <Ionicons accessible={false} name={sign} size={64} color={ink} style={ui.sign} />
+        ) : (
+          <Text style={[ui.letter, { color: ink }]}>{name[0]}</Text>
+        )}
+      </View>
+    </View>
+  );
+}
+
+/** The picture of a word. Until somebody has drawn it, its sign stands on the stage. */
 export function WordPicture({
   name,
   live = false,
@@ -36,13 +61,11 @@ export function WordPicture({
   const drawn = hasPicture(name);
   const plays = useStory(name, live && drawn && !asleep);
   const look = asleep ? sleeps[theme] : style;
-  const { ground, ink } =
-    stages[[...name].reduce((n, l) => n + l.charCodeAt(0), 0) % stages.length];
   const picture = drawn ? (
     <Drawing name={name} live={plays} style={look} />
   ) : (
-    <View aria-hidden style={[ui.stage, ui.middle, { backgroundColor: ground }, look]}>
-      <Text style={[ui.letter, { color: ink }]}>{name[0]}</Text>
+    <View style={[ui.stage, ui.measured, look]}>
+      <Sign name={name} live={live && !asleep} />
     </View>
   );
   return asleep ? <View style={[ui.stage, ui.night, style]}>{picture}</View> : picture;
@@ -51,6 +74,19 @@ export function WordPicture({
 const ui = StyleSheet.create({
   stage: { width: '100%', aspectRatio: 4 / 3 },
   middle: { alignItems: 'center', justifyContent: 'center' },
+  // The sign is measured by the height of the stage.
+  measured: { overflow: 'hidden', borderRadius: 20, ...web({ containerType: 'size' }) },
+  lamp: {
+    position: 'absolute',
+    height: '76%',
+    aspectRatio: 1,
+    borderRadius: 999,
+    backgroundColor: c.card,
+    opacity: 0.6,
+  },
+  floor: { position: 'absolute', left: 0, right: 0, bottom: 0, height: '19%', opacity: 0.13 },
+  sign: web({ fontSize: '42cqh', lineHeight: '46cqh' }) as TextStyle,
+  near: { transform: [{ scale: 1.09 }, { rotate: '-3deg' }] },
   night: { overflow: 'hidden', backgroundColor: c.night },
   sleeps: {
     height: '100%',
@@ -59,6 +95,12 @@ const ui = StyleSheet.create({
     ...web({ filter: 'saturate(0.5)' }),
   },
   dim: { opacity: 0.32 },
-  letter: { fontSize: 72, lineHeight: 88, fontWeight: '800', opacity: 0.45 },
+  letter: {
+    fontSize: 72,
+    lineHeight: 88,
+    fontWeight: '800',
+    opacity: 0.6,
+    ...web({ fontSize: '46cqh', lineHeight: '52cqh' }),
+  },
 });
 const sleeps = { light: ui.sleeps, dark: [ui.sleeps, ui.dim] };

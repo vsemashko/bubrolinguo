@@ -468,11 +468,7 @@ const radio = lesson(
           ['szarlotka', 'A nie mówiłam?'],
         ],
       },
-      [
-        'Że miała rację.',
-        'Że niczego nie mówiła.',
-        'Że to wszystko jej wina.',
-      ],
+      ['Że miała rację.', 'Że niczego nie mówiła.', 'Że to wszystko jej wina.'],
       0,
       [
         'Что она говорила о Рудеке с самого начала?',

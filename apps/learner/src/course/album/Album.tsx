@@ -6,6 +6,7 @@ import { Pages } from '../../concert/Gloss';
 import { hasKeys } from '../../concert/keys';
 import { actors, type Lesson } from '../../concert/schema';
 import { useReducedMotion } from '../../mascots/motion';
+import { web } from '../../ui/motion';
 import { go } from '../../ui/go';
 import { doubles as lookalikes } from '../../ui/Picture';
 import { Text } from '../../ui/Text';
@@ -17,18 +18,32 @@ import {
   doubles,
   search,
   shelves,
+  themeOf,
   wordFinder,
+  type AlbumWord,
   type Filter,
   type Found,
 } from './collection';
 import type { Topic } from '../course';
 import { NextWords } from './NextWords';
 import { returnTo, usePlaying } from '../onstage';
+import { added } from '../study';
+import { themes } from '../themes/index';
+import { ThemePage, ThemeRow } from './Themes';
+import { lessonOf, lessonWith } from '../word-lesson';
 import { WordPage } from './WordPage';
 import { WordTile } from './WordTile';
 
 /** Where the learner has left the album. A lesson closes it, and afterwards it opens there again. */
-const place = { filter: 'all' as Filter, text: '', word: undefined as string | undefined, y: 0 };
+const place = {
+  filter: 'all' as Filter,
+  text: '',
+  word: undefined as string | undefined,
+  y: 0,
+  /** The page of a theme lies over the album, and the learner is somewhere on it. */
+  theme: undefined as string | undefined,
+  themeY: 0,
+};
 
 /** The dictionary: living pictures of all words, unit by unit. */
 export function Album({
@@ -39,17 +54,21 @@ export function Album({
   now,
   onOpen,
   onPath,
+  onStudy,
 }: {
+  /** With the words that only the themes have. */
   topics: Topic[];
   profile: Profile;
   clips: Record<string, string>;
-  /** Five words to learn. */
+  /** Ten words to learn. */
   lesson: Lesson;
   /** When the words were last counted. */
   now: number;
   onOpen: (l: Lesson) => void;
   /** Back to the lessons, as long as all words are asleep. */
   onPath: () => void;
+  /** Words to learn from now on, or not any more. */
+  onStudy: (words: AlbumWord[], on: boolean) => void;
 }) {
   const { lang } = profile;
   const tr = (ru: string, en: string) => (lang === 'ru' ? ru : en);
@@ -61,11 +80,13 @@ export function Album({
   const [filter, setFilter] = useState(place.filter);
   const [text, setText] = useState(place.text);
   const [word, setWord] = useState(place.word);
+  const [themeId, setTheme] = useState(place.theme);
+  const theme = themes.find((t) => t.id === themeId);
   /** The picture that has grown into a page. On the way back it finds its place again. */
   const [grown, setGrown] = useState({ name: place.word, dealt: false });
   useEffect(() => {
-    Object.assign(place, { filter, text, word });
-  }, [filter, text, word]);
+    Object.assign(place, { filter, text, word, theme: themeId });
+  }, [filter, text, word, themeId]);
   useEffect(() => {
     if (place.y) scroller.current?.scrollTo({ y: place.y, animated: false });
   }, []);
@@ -95,7 +116,9 @@ export function Album({
   const deal = useCallback((name: string) => open(name, true), [open]);
   /** The words lie in the album one after another, and its pages turn the way to the new one. */
   function turn(name: string) {
-    const order = units.flatMap((u) => u.words.map((w) => w.pl));
+    const order = theme?.words.includes(name)
+      ? theme.words
+      : units.flatMap((u) => u.words.map((w) => w.pl));
     go(order.indexOf(name) < order.indexOf(word!) ? 'back' : 'forward', () => {
       setGrown({ name, dealt: false });
       setWord(name);
@@ -116,7 +139,7 @@ export function Album({
               live={!word && playing === w.pl}
               first={first && i < 2 * columns}
               large={two[i]}
-              grows={!word && grown.name === w.pl && !grown.dealt}
+              grows={!word && !theme && grown.name === w.pl && !grown.dealt}
               scroller={scroller}
               onOpen={look}
               onLook={play}
@@ -130,11 +153,35 @@ export function Album({
   const field = (
     <Search {...{ text, lang }} onText={setText} onSubmit={() => found[0] && open(found[0].pl)} />
   );
+  const themed = useMemo(
+    () => theme && lessonOf(topics, profile, now, theme, lookalikes),
+    [theme, topics, profile, now]
+  );
   return (
     <View style={s.body}>
+      {theme && themed ? (
+        <ThemePage
+          key={theme.id}
+          lesson={themed}
+          begun={!!profile.sessions[themed.id]}
+          added={added(themeOf(theme, units).words, profile)}
+          covered={!!word}
+          grown={!word ? grown.name : undefined}
+          from={place.themeY}
+          onScroll={(y) => (place.themeY = y)}
+          onWord={look}
+          onStart={() => onOpen(themed)}
+          onClose={() => {
+            place.themeY = 0;
+            setTheme(undefined);
+          }}
+          {...{ theme, units, lang, reduced, columns, onStudy }}
+        />
+      ) : null}
       <ScrollView
         ref={scroller}
-        style={s.body}
+        aria-hidden={!!theme}
+        style={[s.body, !!theme && ui.behind]}
         contentContainerStyle={[ui.page, wide && ui.widePage]}
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="on-drag"
@@ -156,13 +203,14 @@ export function Album({
             <NextWords
               words={batch}
               begun={!!profile.sessions[lesson.id]}
-              quiet={!!word || !!playing}
-              grown={!word && grown.dealt ? grown.name : undefined}
+              quiet={!!word || !!theme || !!playing}
+              grown={!word && !theme && grown.dealt ? grown.name : undefined}
               {...{ lang, reduced }}
               onOpen={deal}
               onStart={awake ? () => onOpen(lesson) : onPath}
             />
           )}
+          {searching ? null : <ThemeRow units={units} lang={lang} onOpen={(t) => setTheme(t.id)} />}
           {searching || !awake ? null : (
             <Filters value={filter} onValue={setFilter} {...{ units, lang }} />
           )}
@@ -182,7 +230,7 @@ export function Album({
         ) : shown.length ? (
           drawn.map((u, i) => (
             <View key={u.unit.id} style={ui.unit}>
-              <UnitHead unit={units.find(({ n }) => n === u.n)!} lang={lang} />
+              <UnitHead unit={u.n ? units.find(({ unit }) => unit === u.unit)! : u} lang={lang} />
               {grid(u.words, i === 0)}
             </View>
           ))
@@ -194,7 +242,9 @@ export function Album({
         <Pages.Provider value={{ find: (form) => without(pageOf(form), word), open: turn }}>
           <WordPage
             name={word}
-            {...{ units, forms, topics, profile, clips, now, reduced }}
+            theme={theme?.words}
+            lessonFor={(name) => lessonWith(topics, profile, now, name, lookalikes)}
+            {...{ units, forms, topics, profile, clips, now, reduced, onStudy }}
             onWord={turn}
             onClose={(moved) => {
               const close = () => setWord(undefined);
@@ -231,8 +281,8 @@ function nothing(filter: Filter, tr: Tr) {
     return tr('Всё на месте, вспоминать пока нечего.', 'Nothing to recall right now. All is well.');
   if (filter === 'fresh')
     return tr(
-      'Новых слов пока нет. Следующий раздел разбудит ещё.',
-      'No new words for now. The next unit will wake more.'
+      'Новых слов пока нет. Их разбудит следующий урок, или загляни в темы.',
+      'No new words for now. The next lesson will wake more, or have a look at the themes.'
     );
   return tr(
     'Здесь поселятся слова, которые уже запомнились.',
@@ -241,6 +291,8 @@ function nothing(filter: Filter, tr: Tr) {
 }
 
 const ui = StyleSheet.create({
+  // It keeps its place, but nothing in it can be reached.
+  behind: web({ visibility: 'hidden' }),
   // The ring around the search field needs a little room above it.
   page: { paddingHorizontal: 16, paddingTop: 6, paddingBottom: 32, gap: 16 },
   widePage: { paddingTop: 20, gap: 20 },

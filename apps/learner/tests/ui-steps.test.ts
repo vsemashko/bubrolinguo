@@ -117,3 +117,34 @@ test('a step that is left from before a reload is used again', () => {
   open('page');
   assert.equal(history.length, 1);
 });
+
+test('two pages that give way to one leave no step too many behind', () => {
+  const { history, steps, closed, open, back } = app();
+  open('theme');
+  open('word');
+  // Both go at once, and each of the three asks for order.
+  steps.pages.length = 0;
+  open('lesson');
+  steps.settle();
+  steps.settle();
+  history.arrive(steps.back);
+  assert.deepEqual(closed, []);
+  assert.equal(history.state, 1);
+  back();
+  assert.deepEqual(closed, ['lesson']);
+  assert.equal(history.state, null);
+});
+
+test('a page that opens while the browser is still going back gets its own step', () => {
+  const { history, steps, closed, open, back } = app();
+  open('theme');
+  open('word');
+  steps.pages.length = 0;
+  steps.settle();
+  open('lesson');
+  history.arrive(steps.back);
+  assert.deepEqual(closed, []);
+  assert.equal(history.state, 1);
+  back();
+  assert.deepEqual(closed, ['lesson']);
+});

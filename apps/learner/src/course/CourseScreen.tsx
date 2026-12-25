@@ -26,17 +26,22 @@ import { RoadView } from './road/RoadView';
 import { WordMark } from './Signs';
 import { Rail, Settings, Tabs, type Tab } from './Tabs';
 import { useToday } from './useToday';
-import { courseWords, lemmas, wordCounts, WORDS } from './vocabulary';
+import { study } from './study';
+import { books } from './themes/index';
+import { courseWords, lemmas, wordCounts } from './vocabulary';
+import { moreAfter, WORDS } from './word-lesson';
 import { WordCard } from './album/WordCard';
 
 /** Where the progress is kept, with the name of the learner behind it. */
 export const COURSE = 'bubrolinguo:course:v1:';
 const topics = [topic01, topic02];
+/** The topics, and the words that only the themes have. */
+const withThemes = books(topics);
 const lessons = path(topics);
 const calls = topics.flatMap((t) => t.units).flatMap(({ call }) => call ?? []);
 const packs = ['concert-audio', 'course-audio'];
-const words = Object.assign(lemmas(topics), ...topics.map((t) => t.words));
-const find = wordFinder(topics);
+const words = Object.assign(lemmas(withThemes), ...withThemes.map((t) => t.words));
+const find = wordFinder(withThemes);
 /** Radio does not hold up the path while the learner cannot listen. */
 const later = (p: Profile) => (l: Lesson) => waits(l, p.paused);
 const canOpen = (p: Profile, l: Lesson) => isOpen(topics, p.completed, l, later(p));
@@ -82,8 +87,8 @@ export function CourseScreen({
   };
   const { sets, counts } = useMemo(
     () => ({
-      sets: practiceSets(topics, made.profile, made.now, doubles),
-      counts: wordCounts(topics, made.profile, made.now),
+      sets: practiceSets(withThemes, made.profile, made.now, doubles),
+      counts: wordCounts(withThemes, made.profile, made.now),
     }),
     [made]
   );
@@ -91,13 +96,13 @@ export function CourseScreen({
   const open = (l: Lesson) => course.open(fill(l, profile));
   const next = nextLesson(topics, profile.completed, later(profile));
   const goNext = !!done && !!next && !done.preview && !!unitOf(topics, done.lesson.id);
-  // More of the same: the mistakes that are left, or five more words.
-  const more =
-    done?.lesson.id === WORDS && counts.fresh + counts.due > 0
-      ? { label: lang === 'ru' ? 'Ещё слова' : 'More words', lesson: wordSet }
-      : done?.lesson.id === 'mistakes' && sets[0].count > 0
-        ? { label: lang === 'ru' ? 'Ещё ошибки' : 'More mistakes', lesson: sets[0].lesson }
-        : undefined;
+  const moreWords = done && moreAfter(withThemes, profile, made.now, done.lesson.id, doubles);
+  // More of the same: the mistakes that are left, or ten more words.
+  const more = moreWords
+    ? { label: lang === 'ru' ? 'Ещё слова' : 'More words', lesson: moreWords }
+    : done?.lesson.id === 'mistakes' && sets[0].count > 0
+      ? { label: lang === 'ru' ? 'Ещё ошибки' : 'More mistakes', lesson: sets[0].lesson }
+      : undefined;
   /** Ten expressions from memory, a week after a topic. */
   const recall = recallLesson(topics, profile, made.now);
   const tabs = {
@@ -141,13 +146,14 @@ export function CourseScreen({
     ),
     words: () => (
       <Album
-        topics={topics}
+        topics={withThemes}
         profile={profile}
         clips={clips ?? {}}
         lesson={wordSet}
         now={made.now}
         onOpen={open}
         onPath={() => showTab('path')}
+        onStudy={(list, on) => course.change((p) => study(p, list, on))}
       />
     ),
   };
@@ -159,7 +165,7 @@ export function CourseScreen({
         reduced={reduced}
         words={words}
         learned={
-          done && learnedIn(courseWords(topics), done, done.before ?? profile, profile, lang)
+          done && learnedIn(courseWords(withThemes), done, done.before ?? profile, profile, lang)
         }
         onNext={goNext ? () => open(next) : more && (() => open(more.lesson))}
         nextLabel={goNext ? nextName(next, lang) : more?.label}
@@ -180,7 +186,7 @@ export function CourseScreen({
       {card ? (
         <WordCard
           name={card}
-          topics={topics}
+          topics={withThemes}
           clips={clips ?? {}}
           lang={lang}
           onClose={() => setCard(undefined)}

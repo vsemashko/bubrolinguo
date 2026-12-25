@@ -376,7 +376,11 @@ const radio = lesson(
           ['teodor', 'Nic. Nie mam fikusa.'],
         ],
       },
-      ['Musi zająć się chorą rośliną.', 'Musi dłużej zostać w pracy.', 'Nie wytrzymałby tak długo.'],
+      [
+        'Musi zająć się chorą rośliną.',
+        'Musi dłużej zostać w pracy.',
+        'Nie wytrzymałby tak długo.',
+      ],
       2,
       [
         'Сколько длится концерт? И есть ли фикус?',

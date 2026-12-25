@@ -588,11 +588,7 @@ const radio = lesson(
           ['rudek', 'Obie. Ale kukułkę można przynajmniej zamknąć.'],
         ],
       },
-      [
-        'Woli jednak śpiewać sama.',
-        'Od razu ją polubiła.',
-        'Chce, żeby ją naprawiono.',
-      ],
+      ['Woli jednak śpiewać sama.', 'Od razu ją polubiła.', 'Chce, żeby ją naprawiono.'],
       1,
       ['Что она отвечает на предложение ściszyć?', 'What does she say when they offer to ściszyć?'],
       [

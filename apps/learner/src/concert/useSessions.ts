@@ -177,6 +177,8 @@ export function useSessions(
       setId(undefined);
       setDone(undefined);
     },
+    /** A choice of the learner outside the lessons. */
+    change: (to: (p: Profile) => Profile) => setProfile(to),
     switchLang: () => setProfile({ ...profile, lang: profile.lang === 'ru' ? 'en' : 'ru' }),
   };
 }

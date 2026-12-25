@@ -12,16 +12,20 @@ import {
   search,
   shelves,
   tellers,
+  themeOf,
   wordFinder,
-  wordTraining,
   type Stage,
 } from '../src/course/album/collection.ts';
 import { path } from '../src/course/course.ts';
 import { topic01 } from '../src/course/topic-01/index.ts';
-import { advance, initial, start, type Profile } from '../src/concert/engine.ts';
-import { dayOf, remember } from '../src/concert/memory.ts';
+import { topic02 } from '../src/course/topic-02/index.ts';
+import { initial, type Profile } from '../src/concert/engine.ts';
+import { dayOf } from '../src/concert/memory.ts';
 import { local } from '../src/concert/schema.ts';
-import { wordCounts, wordLesson } from '../src/course/vocabulary.ts';
+import { study } from '../src/course/study.ts';
+import { books, more, themes } from '../src/course/themes/index.ts';
+import { wordCounts } from '../src/course/vocabulary.ts';
+import { wordLesson } from '../src/course/word-lesson.ts';
 
 const topics = [topic01];
 const all = path(topics);
@@ -41,18 +45,19 @@ const memory = {
   'dać radę': { step: 2, due: today + 5 },
 };
 
-test('every word of the course is in the album, and the units ahead are asleep', () => {
+test('every word of the course is in the album, and the lessons ahead are asleep', () => {
   const none = units(after(0));
   assert.equal(none.length, topic01.units.length);
   assert(none.every((u) => u.words.every((w) => w.stage === 'asleep')));
-  const some = units(after(1, { memory }));
+  const some = units(after(6, { memory }));
   assert.deepEqual(
     some.map((u) => u.words.some((w) => w.stage === 'asleep')),
     [false, true, true, true, true]
   );
   assert.equal(one(after(1, { memory }), 'okienko').stage, 'due');
   assert.equal(one(after(1, { memory }), 'dać radę').stage, 'known');
-  assert.equal(one(after(1, { memory }), 'próba').stage, 'fresh');
+  assert.equal(one(after(1, { memory }), 'zajęty').stage, 'fresh');
+  assert.equal(one(after(1, { memory }), 'próba').stage, 'asleep');
   assert.equal(one(after(1, { memory }), 'dać radę').level, 3);
 });
 
@@ -134,7 +139,9 @@ test('a word says in plain language when it comes back', () => {
   assert.equal(say(21), 'Вспомним через 21\u00a0день');
   assert.equal(say(3, 'en'), 'Coming back in 3\u00a0days');
   assert.equal(local(comesBack(one(after(1), 'okienko'), after(1), now), 'ru'), 'Ещё не в памяти');
-  assert.match(local(comesBack(one(after(1), 'pączek'), after(1), now), 'ru'), /раздел/);
+  assert.match(local(comesBack(one(after(1), 'pączek'), after(1), now), 'ru'), /в уроке/);
+  const off = study(after(1), [one(after(1), 'okienko')], false);
+  assert.match(local(comesBack(one(off, 'okienko'), off, now), 'ru'), /Снято/);
 });
 
 test('numbers and Russian nouns agree', () => {
@@ -152,25 +159,6 @@ test('the arrows lead through the words of one unit', () => {
   assert.deepEqual(neighbours(list, first.pl), { n: 1, of: 19, next: second.pl });
   assert.equal(neighbours(list, last.pl).next, undefined);
   assert.equal(neighbours(list, last.pl).before, list[1].words.at(-2)!.pl);
-});
-
-test('one word can be trained with its four exercises', () => {
-  const p = after(1);
-  const word = one(p, 'okienko');
-  const lesson = wordTraining(word, p);
-  assert.equal(lesson.id, 'word.okienko');
-  assert.equal(lesson.kind, 'words');
-  assert.deepEqual(lesson.tasks, Object.values(word.tasks));
-  let step = { profile: p, session: start(lesson, p) };
-  for (const task of lesson.tasks) {
-    const known = remember(step.profile, task, 'correct', now);
-    step = advance(known, step.session, { verdict: 'correct' }, all);
-  }
-  assert.equal(step.session.queue.length, 0);
-  assert.deepEqual(step.profile.completed, p.completed, 'the path does not move');
-  assert.equal(one(step.profile, 'okienko').stage, 'known');
-  const quiet = wordTraining(word, { ...p, paused: { listen: Date.now() + 60_000 } });
-  assert.equal(quiet.tasks.length, 3);
 });
 
 test('the voice of an example fits its verbs, and nobody talks about himself by name', () => {
@@ -233,13 +221,65 @@ test('a grid has no holes, because some words take two places', () => {
     }
 });
 
-test('the hand holds the five words of the next lesson, and says what is new', () => {
-  const p = after(1, { memory });
+test('the hand holds the ten words of the next lesson, and says what is new', () => {
+  const p = after(6, { memory });
   const list = units(p);
   const hand = batchOf(wordLesson(topics, p, now), list);
-  assert.equal(hand.length, 5);
+  assert.equal(hand.length, 10);
   assert.deepEqual([hand[0].pl, hand[0].stage], ['okienko', 'due']);
   assert(hand.slice(1).every((w) => w.stage === 'fresh'));
+});
+
+test('a lesson of two words has them in the hand too', () => {
+  const p = study(after(0), [one(after(0), 'mecz'), one(after(0), 'ślub')], true);
+  const hand = batchOf(wordLesson(topics, p, now), units(p));
+  assert.deepEqual(hand.map((w) => w.pl).sort(), ['mecz', 'ślub']);
+});
+
+const every = books([topic01, topic02]);
+const shelf = (p: Profile) => album(every, p, now);
+
+test('words that only a theme has are at the end of the album, once somebody has added them', () => {
+  const all = shelf(after(0)).flatMap((u) => u.words);
+  assert(all.some((w) => w.pl === 'recepta' && w.stage === 'asleep'));
+  assert(!shelves(shelf(after(0)), 'all').some((u) => u.words.some((w) => w.pl === 'recepta')));
+  const p = study(after(0), [all.find((w) => w.pl === 'recepta')!], true);
+  const last = shelves(shelf(p), 'all').at(-1)!;
+  assert.deepEqual([last.n, last.words.map((w) => w.pl)], [undefined, ['recepta']]);
+  assert.equal(shelves(shelf(p), 'fresh').length, 1);
+  assert.equal(
+    search(shelf(after(0)), more.forms!)('рецепт')[0].pl,
+    'recepta',
+    'a search finds all'
+  );
+});
+
+test('a theme says how many of its words are learned', () => {
+  const health = themes.find((t) => t.id === 'health')!;
+  const none = themeOf(health, shelf(after(0)));
+  assert.deepEqual([none.words.length, none.studied, none.known], [health.words.length, 0, 0]);
+  const p = study(
+    after(5, { memory: { gorączka: { step: 0, due: today + 1 } } }),
+    none.words.slice(0, 4),
+    true
+  );
+  const some = themeOf(health, shelf(p));
+  assert.deepEqual([some.studied, some.known], [4, 1]);
+  assert.deepEqual(
+    some.words.map((w) => w.pl),
+    health.words
+  );
+});
+
+test('from the page of a theme the arrows lead through the theme', () => {
+  const list = shelf(after(0));
+  const { words: own } = themes.find((t) => t.id === 'health')!;
+  assert.deepEqual(neighbours(list, own[1], own), {
+    n: 2,
+    of: own.length,
+    before: own[0],
+    next: own[2],
+  });
 });
 
 test('the key of the album says what the next words need', () => {
@@ -251,12 +291,12 @@ test('the key of the album says what the next words need', () => {
     );
   };
   assert.deepEqual(say(['due', 'fresh', 'fresh']), [
-    '1 слово вот-вот забудется',
+    '1 слово вот-\u2060вот забудется',
     'И ещё 2 новых на закуску.',
     'Вспомнить 1 слово',
   ]);
   assert.deepEqual(say(['due', 'due']), [
-    '2 слова вот-вот забудутся',
+    '2 слова вот-\u2060вот забудутся',
     undefined,
     'Вспомнить 2 слова',
   ]);
@@ -265,7 +305,7 @@ test('the key of the album says what the next words need', () => {
   assert.equal(say(['known', 'known', 'known'])[2], 'Освежить 3 слова');
   assert.deepEqual(say(['asleep', 'asleep']), [
     'Все слова ещё спят',
-    'Их разбудит первый урок.',
+    'Их разбудит первый урок. Или начни с темы ниже.',
     'К первому уроку',
   ]);
 });

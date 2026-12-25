@@ -19,7 +19,7 @@ import { usePlaying } from '../onstage';
 import { Badge, Name, Note, PhotoKey } from './PhotoKey';
 import type { Practice } from '../practice';
 import { Shelf } from './Shelf';
-import { WORDS } from '../vocabulary';
+import { WORDS } from '../word-lesson';
 import { unread, Waiting } from './Waiting';
 import { Window } from './Window';
 import { WordPicture } from '../album/WordPicture';
