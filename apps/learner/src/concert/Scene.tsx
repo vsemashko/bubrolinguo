@@ -116,16 +116,10 @@ export const Alone = ({ children }: { children: ReactNode }) => (
   </View>
 );
 
-/** Those who talk stand on both sides of what one hears. */
-export function Between({ sides, children }: { sides: ReactNode; children: ReactNode }) {
-  const wide = useWide();
-  return (
-    <View style={ui.between}>
-      <View style={[ui.sides, wide && ui.wideSides]}>{sides}</View>
-      <View style={[ui.center, wide && ui.wideCenter]}>{children}</View>
-    </View>
-  );
-}
+/** Those who talk have all of the stage, because what one hears lies under it. */
+export const Talkers = ({ children }: { children: ReactNode }) => (
+  <View style={[ui.talkers, useWide() && ui.wideTalkers]}>{children}</View>
+);
 
 /** A picture of a comic: the words hang over those who say them. */
 export function Frame({
@@ -145,7 +139,7 @@ export function Frame({
   if (beside)
     return (
       <View style={ui.between}>
-        <View style={[ui.sides, ui.wideSides]}>{people}</View>
+        <View style={ui.sides}>{people}</View>
         <View style={[ui.words, ui.wideWords, ui.middleWords]}>{children}</View>
       </View>
     );
@@ -257,12 +251,10 @@ const ui = StyleSheet.create({
   middle: { flex: 1, flexDirection: 'row', justifyContent: 'center', paddingHorizontal: 8 },
   alone: { flex: 1, maxWidth: 340 },
   between: { flex: 1, justifyContent: 'center', alignItems: 'center' },
-  // On a phone they stand at the edges, for the drawings have air on both sides.
-  sides: { position: 'absolute', top: 4, bottom: 0, left: -54, right: -54 },
-  wideSides: { top: 10, left: 0, right: 0 },
-  // Below the faces.
-  center: { zIndex: 1, paddingTop: 48 },
-  wideCenter: { paddingTop: 12 },
+  sides: { position: 'absolute', top: 10, bottom: 0, left: 0, right: 0 },
+  // The rounded sheet of a phone lies on the lowest part of the stage.
+  talkers: { position: 'absolute', top: 6, bottom: 20, left: 0, right: 0 },
+  wideTalkers: { top: 10, bottom: 0 },
   frame: { flex: 1 },
   words: { gap: 11, paddingHorizontal: 16, paddingTop: 8, zIndex: 1 },
   wideWords: { gap: 10, paddingHorizontal: 0, paddingTop: 12 },

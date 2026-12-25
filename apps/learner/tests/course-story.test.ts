@@ -88,7 +88,7 @@ test('everybody looks at the one who speaks, and the speaker at the others', () 
   assert.deepEqual(faces(['rudek'], 'karolina', 'left'), ['left']);
 });
 
-test('those who talk in a recording stand on both sides of it, the host always first', () => {
+test('those who talk in a recording stand side by side, the host always first', () => {
   const talk: Line[] = [
     ['rudek', 'Halo?'],
     ['karolina', 'Tu radio.'],
@@ -96,12 +96,11 @@ test('those who talk in a recording stand on both sides of it, the host always f
   ];
   assert.deepEqual(onAir(talk, 'karolina'), {
     at: 'karolina',
-    on: ['karolina'],
-    far: { at: 'karolina', on: ['rudek'] },
+    on: ['karolina', 'rudek'],
   });
-  assert.deepEqual(onAir(talk)?.on, ['rudek']);
+  assert.deepEqual(onAir(talk)?.on, ['rudek', 'karolina']);
   assert.deepEqual(onAir(talk, 'bociana')?.at, 'bociana', 'her studio, although she is silent');
-  assert.deepEqual(onAir(talk, 'bociana')?.on, ['rudek']);
+  assert.deepEqual(onAir(talk, 'bociana')?.on, ['rudek', 'karolina']);
   assert.equal(onAir(talk.slice(0, 1), 'karolina'), undefined, 'one voice is no talk');
 });
 

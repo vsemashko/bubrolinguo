@@ -6,7 +6,7 @@ import { Key, Pill } from '../ui/Key';
 import { after, motion } from '../ui/motion';
 import { c } from '../ui/paint';
 import { s } from './design';
-import type { Actor, Lang, Line } from './schema';
+import type { Lang, Line } from './schema';
 import { nameOf } from './speaker';
 import { Text } from '../ui/Text';
 import { useRoom, useWide } from '../ui/Theme';
@@ -15,93 +15,135 @@ import type { useVoice } from './voice';
 /** Heights of a voice, from edge to edge. */
 const bars = [12, 26, 38, 20, 32, 16];
 
-/** A voice instead of a text: a big key to hear it, a smaller one to hear it slowly. */
-export function Recording({
-  lang,
-  sound,
-  voice,
-  speak,
-  left,
-  onText,
-  note,
-}: {
+type Props = {
   lang: Lang;
   sound: Line[];
   voice: ReturnType<typeof useVoice>;
   speak: (lines: Line[], slow?: boolean) => void;
-  /** Who stands to its left when two talk. The others are to its right. */
-  left?: Actor;
   /** Opens the words. */
   onText?: () => void;
   note?: string;
-}) {
-  const tr = (ru: string, en: string) => (lang === 'ru' ? ru : en);
-  const now = voice.activeActor;
-  const tail = !left ? 'left' : !now ? 'none' : now === left ? 'left' : 'right';
-  const speaker = left && !now ? tr('Разговор', 'A talk') : nameOf(now ?? sound[0][0]);
-  // Between two of them there is little room on a phone.
-  const small = !useWide() && !!left;
-  const full = useRoom() === 'full';
-  const label = voice.speaking ? tr('Стоп', 'Stop') : tr('Слушать', 'Play');
+};
+
+/** The key that starts and stops it. */
+function Play({ lang, sound, voice, speak, low }: Props & { low?: boolean }) {
+  const [on, off] = lang === 'ru' ? ['Стоп', 'Слушать'] : ['Stop', 'Play'];
   return (
-    <Bubble tail={tail} style={motion.appear}>
-      {full ? <Text style={s.tag}>{speaker}</Text> : null}
-      <View style={ui.keys}>
-        <Key
-          tone="sound"
-          lip={6}
-          round={26}
-          accessibilityLabel={label}
-          onPress={() => (voice.speaking ? voice.stop() : speak(sound))}
-          style={ui.play}
-        >
-          <Ionicons
-            accessible={false}
-            name={voice.speaking ? 'stop' : 'volume-high'}
-            size={38}
-            color={c.soundInk}
+    <Key
+      tone="sound"
+      lip={low ? 5 : 6}
+      round={low ? 21 : 26}
+      accessibilityLabel={voice.speaking ? on : off}
+      onPress={() => (voice.speaking ? voice.stop() : speak(sound))}
+      style={low ? ui.lowPlay : ui.play}
+    >
+      <Ionicons
+        accessible={false}
+        name={voice.speaking ? 'stop' : 'volume-high'}
+        size={low ? 30 : 38}
+        color={c.soundInk}
+      />
+    </Key>
+  );
+}
+
+const Slow = ({ lang, sound, speak }: Props) => (
+  <Key
+    tone="sound"
+    lip={4}
+    round={18}
+    accessibilityLabel={lang === 'ru' ? 'Медленно' : 'Slow'}
+    onPress={() => speak(sound, true)}
+    style={ui.slow}
+  >
+    <Text style={ui.half}>½</Text>
+  </Key>
+);
+
+/** `short`: beside the name of the speaker a phone has room for one word. */
+const Words = ({
+  lang,
+  onText,
+  note,
+  middle,
+  short,
+}: Props & { middle?: boolean; short?: boolean }) =>
+  onText ? (
+    <Pill
+      icon="document-text-outline"
+      label={
+        short
+          ? lang === 'ru'
+            ? 'Текст'
+            : 'Text'
+          : (lang === 'ru' ? 'Показать текст' : 'Show text') + (note ? ' · ' + note : '')
+      }
+      onPress={onText}
+      style={[ui.text, middle && ui.middle]}
+    />
+  ) : null;
+
+/** The voice as it goes up and down. */
+function Wave({ on, times = 1, low }: { on: boolean; times?: number; low?: boolean }) {
+  return (
+    <View style={[ui.voice, low && ui.lowVoice]} aria-hidden>
+      {Array.from({ length: times }, () => bars)
+        .flat()
+        .map((height, i) => (
+          <View
+            key={i}
+            style={[
+              ui.bar,
+              { height: low ? height * 0.6 : height },
+              on ? [motion.wave, after(i % 7, 70)] : ui.quiet,
+            ]}
           />
-        </Key>
-        {small ? null : (
-          <View style={ui.voice} aria-hidden>
-            {bars.map((height, i) => (
-              <View
-                key={i}
-                style={[
-                  ui.bar,
-                  { height },
-                  voice.speaking ? [motion.wave, after(i, 70)] : ui.quiet,
-                ]}
-              />
-            ))}
-          </View>
-        )}
-        <Key
-          tone="sound"
-          lip={4}
-          round={18}
-          accessibilityLabel={tr('Медленно', 'Slow')}
-          onPress={() => speak(sound, true)}
-          style={ui.slow}
-        >
-          <Text style={ui.half}>½</Text>
-        </Key>
+        ))}
+    </View>
+  );
+}
+
+/** A voice instead of a text: a big key to hear it, a smaller one to hear it slowly. */
+export function Recording(props: Props) {
+  const { sound, voice } = props;
+  const full = useRoom() === 'full';
+  return (
+    <Bubble tail="left" style={motion.appear}>
+      {full ? <Text style={s.tag}>{nameOf(voice.activeActor ?? sound[0][0])}</Text> : null}
+      <View style={ui.keys}>
+        <Play {...props} />
+        <Wave on={voice.speaking} />
+        <Slow {...props} />
       </View>
-      {onText ? (
-        <Pill
-          icon="document-text-outline"
-          label={tr('Показать текст', 'Show text') + (note ? ' · ' + note : '')}
-          onPress={onText}
-          style={ui.text}
-        />
-      ) : null}
+      <Words {...props} />
     </Bubble>
+  );
+}
+
+/** A talk is heard while one looks at those who talk, so its keys lie under the stage. */
+export function OnAir(props: Props) {
+  const { lang, voice } = props;
+  const wide = useWide();
+  const now = voice.activeActor;
+  return (
+    <View style={[ui.air, wide && ui.wideAir, motion.appear]}>
+      <Play {...props} low />
+      <View style={ui.who}>
+        <Text numberOfLines={1} style={s.tag}>
+          {now ? nameOf(now) : lang === 'ru' ? 'В эфире' : 'On air'}
+        </Text>
+        <Wave on={voice.speaking} times={wide ? 4 : 3} low />
+      </View>
+      <Words {...props} middle short={!wide} />
+      <Slow {...props} />
+    </View>
   );
 }
 
 const ui = StyleSheet.create({
   keys: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   play: { width: 74, height: 68, alignItems: 'center', justifyContent: 'center' },
+  lowPlay: { width: 62, height: 52, alignItems: 'center', justifyContent: 'center' },
   slow: { width: 48, height: 46, alignItems: 'center', justifyContent: 'center' },
   half: { fontSize: 23, lineHeight: 28, fontWeight: '800', color: c.soundInk },
   // On a small phone the keys need the room.
@@ -113,7 +155,18 @@ const ui = StyleSheet.create({
     flexShrink: 1,
     overflow: 'hidden',
   },
+  lowVoice: { height: 24 },
   bar: { width: 5, borderRadius: 3, backgroundColor: c.sound },
   quiet: { opacity: 0.35, transform: [{ scaleY: 0.4 }] },
   text: { alignSelf: 'flex-start', paddingHorizontal: 0, minHeight: 36 },
+  middle: { alignSelf: 'center' },
+  air: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 14,
+    marginHorizontal: 16,
+    marginBottom: 14,
+  },
+  wideAir: { marginHorizontal: 0, marginBottom: 18 },
+  who: { flex: 1, gap: 1 },
 });

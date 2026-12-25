@@ -36,8 +36,8 @@ import { localServer, log as note } from './log';
 import { marks } from './marks';
 import { hasClips, isHeard, needs, type Skill } from './pause';
 import { pictures } from './pictures';
-import { Recording } from './Recording';
-import { Alone, Between, Frame, Scene, Sheet, useBody } from './Scene';
+import { OnAir, Recording } from './Recording';
+import { Alone, Frame, Scene, Sheet, Talkers, useBody } from './Scene';
 import { Scroller } from './Scroller';
 import { actors, local, type Lang, type Line } from './schema';
 import { Letter, Sentence, SpokenLine } from './Speech';
@@ -383,21 +383,18 @@ export function Player({
   const title = typeof t.prompt === 'string' ? gloss(t.prompt) : quoted(local(t.prompt, lang));
   const again = log.some((a) => a.id === t.id);
 
+  const heardIn = (sound: Line[]) => ({
+    ...{ lang, sound, voice, speak },
+    // On a phone it is one of the tools under the answers, until the verdict takes their place.
+    onText: unread && (wide || check || timed || result) ? reveal : undefined,
+    note: check ? tr('без балла', 'no point') : undefined,
+  });
   /** What the character says. */
   function speech() {
     const shared = { lang, voice, speak, gloss, soon };
     if (sound && t.listen && withText)
       return <SpokenLine {...shared} line={sound[0]} onSlow={() => speak(sound, true)} />;
-    if (sound)
-      return (
-        <Recording
-          {...{ lang, sound, voice, speak }}
-          left={pair?.on[0]}
-          // On a phone it is one of the tools under the answers, until the verdict takes their place.
-          onText={unread && (wide || check || timed || result) ? reveal : undefined}
-          note={check ? tr('без балла', 'no point') : undefined}
-        />
-      );
+    if (sound) return <Recording {...heardIn(sound)} />;
     if (spoken) return <SpokenLine {...shared} line={spoken} />;
     return (
       <Sentence
@@ -592,24 +589,21 @@ export function Player({
         ) : paired ? (
           <Alone>{figure}</Alone>
         ) : pair ? (
-          <Between
-            sides={
-              <Troupe
-                stage={pair}
-                speaker={voice.activeActor ?? 'narrator'}
-                talking={voice.speaking}
-                {...{ reduced, cue }}
-                busy={feels || undefined}
-              />
-            }
-          >
-            {speech()}
-          </Between>
+          <Talkers>
+            <Troupe
+              stage={pair}
+              speaker={voice.activeActor ?? 'narrator'}
+              talking={voice.speaking}
+              {...{ reduced, cue }}
+              busy={feels || undefined}
+            />
+          </Talkers>
         ) : (
           speech()
         )}
       </Scene>
       <Sheet content={transcript} dense={bank?.small || room === 'tight' || snug}>
+        {sound && pair ? <OnAir {...heardIn(sound)} /> : null}
         <Scroller
           testID="answers"
           style={wide && ui.wideScroll}
