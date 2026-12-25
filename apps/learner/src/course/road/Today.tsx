@@ -1,5 +1,6 @@
 import React, { type ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { Meter, s } from '../../concert/design';
 import type { Lang } from '../../concert/schema';
 import { Key } from '../../ui/Key';
@@ -21,6 +22,7 @@ export function Today({
   small,
   figure,
   onRoad,
+  onAtlas,
   onWords,
   onMistakes,
 }: {
@@ -34,6 +36,8 @@ export function Today({
   small: boolean;
   figure?: ReactNode;
   onRoad: () => void;
+  /** The whole course on one sheet. */
+  onAtlas: () => void;
   onWords: () => void;
   onMistakes: () => void;
 }) {
@@ -84,6 +88,12 @@ export function Today({
             <Meter value={done} total={total} label={way} />
           </View>
         </Pressable>
+        <Pressable accessibilityRole="button" onPress={onAtlas} style={ui.atlas}>
+          <Ionicons accessible={false} name="map-outline" size={19} color={c.main} />
+          <Text style={s.link}>
+            {small ? tr('Весь курс', 'Whole course') : tr('Весь курс: 80 тем', 'All 80 topics')}
+          </Text>
+        </Pressable>
         {due
           ? link(
               'words',
@@ -131,6 +141,7 @@ const ui = StyleSheet.create({
   smallCard: { gap: 10, padding: 12, borderRadius: 22 },
   lessons: { gap: 6 },
   line: { flexDirection: 'row', alignItems: 'center' },
+  atlas: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 26 },
   count: { fontSize: 15, lineHeight: 20, fontWeight: '800' },
   link: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 10 },
   smallLink: { gap: 9, padding: 6 },

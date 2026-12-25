@@ -1,5 +1,5 @@
 import React, { useCallback, useMemo, type ReactNode } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { cap, post, town } from '../../../../../assets/scenery/town.mjs';
 import { Meter, s } from '../../concert/design';
 import type { Lang } from '../../concert/schema';
@@ -10,6 +10,7 @@ import { Verge } from './Beside';
 import { Drawn } from './Drawn';
 import { gapUnder } from './Home';
 import { flat, Land, type Reach } from './Land';
+import { Tape } from './Paper';
 import { margins } from './road.ts';
 import { Lane, LANE } from './RoadLine';
 
@@ -21,29 +22,35 @@ const HORIZON = 138;
 export function Gate({
   number,
   title,
-  done,
-  total,
+  done = 0,
+  total = 0,
+  planned = false,
   lang,
-  walked,
-  first,
+  walked = false,
+  first = false,
   under,
   reach,
   width,
   winter,
+  onPress,
 }: {
   number: number;
   title: string;
-  done: number;
-  total: number;
+  done?: number;
+  total?: number;
+  /** It is still being built. */
+  planned?: boolean;
   lang: Lang;
-  walked: boolean;
+  walked?: boolean;
   /** The street begins here. One sees the town and the sky. */
-  first: boolean;
+  first?: boolean;
   /** How far its ground goes on under the next house. */
   under: number;
   reach: Reach;
   width: number;
   winter: boolean;
+  /** Shows the whole course. */
+  onPress: () => void;
 }) {
   const tr = (ru: string, en: string) => (lang === 'ru' ? ru : en);
   const sky = useCallback(
@@ -74,10 +81,24 @@ export function Gate({
       <View style={ui.beyond}>
         <Verge far={beyond} {...{ width, winter }} height={1} />
       </View>
-      <View style={[ui.road, { bottom: gapUnder(winter) }, first ? ui.begins : ui.goesOn]}>
+      <View
+        style={[
+          ui.road,
+          { bottom: planned ? -1 : gapUnder(winter) },
+          first ? ui.begins : ui.goesOn,
+        ]}
+      >
         <Lane walked={walked} />
       </View>
-      <View style={{ maxWidth: '100%' }}>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityHint={tr('Показать весь курс', 'Show the whole course')}
+        onPress={onPress}
+        style={({ pressed }) => [
+          { maxWidth: '100%' },
+          pressed && { transform: [{ translateY: 2 }] },
+        ]}
+      >
         {[ui.left, ui.right].map((side, i) => (
           <View key={i} pointerEvents="none" style={[ui.post, side]}>
             <Drawn art={pole} box="0 0 28 100" width={34} height={122} />
@@ -96,11 +117,18 @@ export function Gate({
           <View style={ui.hook} />
           <View style={ui.hook} />
         </View>
-        <View style={ui.count}>
-          <Meter value={done} total={total} label={tr('Пройдено уроков', 'Lessons done')} />
-          <Text style={ui.lessons}>{tr(`${done} из ${total}`, `${done} of ${total}`)}</Text>
-        </View>
-      </View>
+        {planned ? (
+          <View style={ui.built}>
+            <Tape />
+            <Text style={ui.lessons}>{tr('Строится', 'Being built')}</Text>
+          </View>
+        ) : (
+          <View style={ui.count}>
+            <Meter value={done} total={total} label={tr('Пройдено уроков', 'Lessons done')} />
+            <Text style={ui.lessons}>{tr(`${done} из ${total}`, `${done} of ${total}`)}</Text>
+          </View>
+        )}
+      </Pressable>
     </View>
   );
 }
@@ -129,7 +157,7 @@ export function Plate({
 const snow = () => cap;
 
 const ui = StyleSheet.create({
-  gate: { alignItems: 'center', paddingBottom: 128 },
+  gate: { alignItems: 'center', paddingBottom: 116 },
   sky: { position: 'absolute', top: -12, height: 170, overflow: 'hidden', zIndex: -1 },
   beyond: { position: 'absolute', left: 0, top: 0 },
   road: { position: 'absolute', left: '50%', marginLeft: -LANE / 2 },
@@ -181,5 +209,15 @@ const ui = StyleSheet.create({
     backgroundColor: c.card,
     ...web({ boxShadow: '0 6px 12px -4px rgba(16,32,48,0.3)' }),
   },
-  lessons: { fontSize: 15, lineHeight: 20, fontWeight: '800' },
+  built: {
+    alignSelf: 'center',
+    width: 150,
+    gap: 4,
+    paddingBottom: 6,
+    borderRadius: 12,
+    overflow: 'hidden',
+    backgroundColor: c.card,
+    ...web({ boxShadow: '0 6px 12px -4px rgba(16,32,48,0.3)' }),
+  },
+  lessons: { fontSize: 15, lineHeight: 20, fontWeight: '800', textAlign: 'center' },
 });

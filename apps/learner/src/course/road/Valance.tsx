@@ -1,5 +1,6 @@
 import React, { useCallback, type RefObject } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { valance } from '../../../../../assets/scenery/roofs.mjs';
 import { s } from '../../concert/design';
 import type { MascotId } from '../../mascots/assignment';
@@ -35,6 +36,8 @@ export function Valance({
   reach,
   width,
   wide,
+  onGuide,
+  onAtlas,
 }: {
   house: RefObject<View | null>;
   /** The page that it is on. */
@@ -48,6 +51,9 @@ export function Valance({
   /** Of the column. */
   width: number;
   wide: boolean;
+  /** What the unit is about, and the whole course. */
+  onGuide: () => void;
+  onAtlas: () => void;
 }) {
   const down = useGone(house, scroller, valanceOf(wide) - FOOT + 2);
   const art = useCallback(() => valance(host, reach.width), [host, reach.width]);
@@ -61,13 +67,20 @@ export function Valance({
       <View pointerEvents={down ? 'auto' : 'none'} style={[ui.valance, down ? ui.down : ui.up]}>
         <View style={[ui.board, { paddingLeft: reach.left, height: highOf(wide) + SPARE }]}>
           <View style={{ width, gap: 6 }}>
+            {/* The keyboard finds both at the house and at the sign of the topic. */}
             <View style={ui.words}>
-              <View style={ui.number}>
-                <Text style={ui.digit}>{number}</Text>
-              </View>
-              <Text numberOfLines={1} style={[s.name, ui.title]}>
-                {title}
-              </Text>
+              <Pressable tabIndex={-1} onPress={onGuide} style={ui.unit}>
+                <View style={ui.number}>
+                  <Text style={ui.digit}>{number}</Text>
+                </View>
+                <Text numberOfLines={1} style={[s.name, ui.title]}>
+                  {title}
+                </Text>
+                <Ionicons name="information-circle-outline" size={21} color={c.muted} />
+              </Pressable>
+              <Pressable tabIndex={-1} onPress={onAtlas} style={ui.map}>
+                <Ionicons name="map-outline" size={22} color={c.muted} />
+              </Pressable>
             </View>
             <View style={ui.steps}>
               {steps.map((state, i) => (
@@ -111,7 +124,9 @@ const ui = StyleSheet.create({
   down: { opacity: 1 },
   up: { opacity: 0, transform: [{ translateY: -90 }] },
   board: { justifyContent: 'flex-end', paddingBottom: 6, backgroundColor: c.page },
-  words: { flexDirection: 'row', alignItems: 'center', gap: 10, height: 30 },
+  words: { flexDirection: 'row', alignItems: 'center', gap: 6, height: 30 },
+  unit: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 9, height: 40 },
+  map: { width: 34, height: 40, alignItems: 'flex-end', justifyContent: 'center' },
   number: {
     minWidth: 26,
     height: 26,
@@ -122,7 +137,7 @@ const ui = StyleSheet.create({
     backgroundColor: c.soft,
   },
   digit: { fontSize: 15, lineHeight: 20, fontWeight: '800', color: c.muted },
-  title: { flex: 1, ...displaySmall },
+  title: { flexShrink: 1, ...displaySmall },
   steps: { flexDirection: 'row', gap: 5 },
   step: { flex: 1, height: 6, borderRadius: 3, backgroundColor: c.outline },
   frill: { height: FRILL },

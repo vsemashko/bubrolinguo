@@ -13,6 +13,7 @@ import { gapUnder, Home, homeHeight } from './Home';
 import { flat, Land, type Reach } from './Land';
 import {
   actionOf,
+  bendOf,
   grass,
   hostOf,
   isWinter,
@@ -64,6 +65,8 @@ export function Stretch({
   now,
   reduced,
   onOpen,
+  onGuide,
+  onAtlas,
   onLayout,
 }: {
   unit: Unit;
@@ -91,6 +94,9 @@ export function Stretch({
   now: Date;
   reduced?: boolean;
   onOpen: (l: Lesson) => void;
+  /** What the unit is about, and the whole course. */
+  onGuide: () => void;
+  onAtlas: () => void;
   onLayout?: (e: LayoutChangeEvent) => void;
 }) {
   const { lang, completed, sessions, stats } = profile;
@@ -155,15 +161,17 @@ export function Stretch({
 
   /** A character waits in the bend of the current stone, and in the others stands something. */
   function bend(at: Stand, i: number) {
-    if (current < 0 || i !== current >> 1)
+    if (current < 0 || i !== bendOf(current))
       return <Thing key={i} name={things[i % things.length]} at={at} now={now} />;
     const id = actors[waitingFor(next!, host)];
     const { doing } = look(next!.kind);
     return <Waiting key={i} {...{ id, doing, at, reduced }} glad={!!fresh} />;
   }
 
+  const about = callState(unit, profile);
+  /** A call that was not answered goes on waiting, but it does not ring for ever. */
+  const calls = !!call && !far && (ringing || about === 'begun');
   function calling(l: Lesson) {
-    const about = callState(unit, profile);
     const [tag, action] = {
       rings: [tr('Видеозвонок', 'Video call'), tr('Ответить', 'Answer')],
       begun: [tr('На линии', 'On hold'), tr('Вернуться', 'Go back')],
@@ -171,8 +179,7 @@ export function Stretch({
       later: [tr('После раздела', 'After the unit'), tr('Ответить', 'Answer')],
     }[about];
     const open = () => onOpen(l);
-    // A call that was not answered goes on waiting, but it does not ring for ever.
-    if ((ringing || about === 'begun') && !far)
+    if (calls)
       return (
         <View ref={places.call}>
           <Calling
@@ -206,7 +213,7 @@ export function Stretch({
         />
       )}
       <Valance
-        {...{ house, scroller, title, reach, width, wide }}
+        {...{ house, scroller, title, reach, width, wide, onGuide, onAtlas }}
         host={actors[host]}
         number={n + 1}
         steps={states}
@@ -220,6 +227,8 @@ export function Stretch({
             title={title}
             goal={local(unit.goal, lang)}
             {...{ state, width, wide, winter, reduced }}
+            about={tr('О разделе', 'About it')}
+            onPress={onGuide}
           />
         )}
       </View>
@@ -255,6 +264,8 @@ export function Stretch({
             style={[
               ui.beside,
               side > 0 ? { paddingRight: width - lane + BESIDE } : { paddingLeft: lane + BESIDE },
+              // Two small cards stand side by side where there is room for it.
+              wide && !calls && ui.pair,
             ]}
           >
             <View style={[ui.lane, { left: lane - LANE / 2 }]}>
@@ -270,7 +281,7 @@ export function Stretch({
                   lang
                 )}
                 done={!!stats?.[extra.id]}
-                short={ringing}
+                short
                 {...{ lang, far }}
                 onOpen={() => onOpen(extra)}
               />
@@ -309,6 +320,7 @@ const ui = StyleSheet.create({
   way: web({ contentVisibility: 'auto' }),
   pool: { position: 'absolute', left: 0, top: 0 },
   // The road has already moved aside when it comes to the lane.
-  beside: { gap: 14, marginTop: -36 },
-  lane: { position: 'absolute', top: 35, bottom: -1 },
+  beside: { gap: 10, marginTop: -28 },
+  pair: { flexDirection: 'row' },
+  lane: { position: 'absolute', top: 27, bottom: -1 },
 });

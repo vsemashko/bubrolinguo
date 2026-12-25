@@ -118,6 +118,7 @@ export function CourseScreen({
         recall={recall}
         sets={sets}
         counts={counts}
+        clips={clips ?? {}}
         onOpen={open}
         onConcert={onConcert}
         reduced={reduced}

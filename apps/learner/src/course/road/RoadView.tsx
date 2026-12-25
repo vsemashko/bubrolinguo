@@ -12,19 +12,26 @@ import { s } from '../../concert/design';
 import type { Profile } from '../../concert/engine';
 import { focus, useKeys } from '../../concert/keys';
 import { actors, bi, local, type Label, type Lang, type Lesson } from '../../concert/schema';
-import { Key, Pill } from '../../ui/Key';
+import { Key, MainKey, Pill } from '../../ui/Key';
 import { motion, web } from '../../ui/motion';
 import { c } from '../../ui/paint';
+import { Text } from '../../ui/Text';
 import { useWide } from '../../ui/Theme';
 import { Alive } from './Alive';
 import { Aside } from './Aside';
+import { atlas } from '../atlas.ts';
 import { opensAt, path, unitOf, type Topic } from '../course';
+import { Atlas } from './Atlas';
 import { End, groundOf, Woods } from './End';
 import { Gate } from './Gate';
 import { advice } from '../hub/hub';
+import { Guide } from './Guide';
 import { flat, Land, type Reach } from './Land';
+import { Tape } from './Paper';
+import { Planned } from './Planned';
 import type { Practice } from '../practice';
 import {
+  bendOf,
   closing,
   hostOf,
   isWinter,
@@ -59,6 +66,7 @@ export function RoadView({
   recall,
   sets,
   counts,
+  clips,
   onOpen,
   onConcert,
   reduced,
@@ -72,6 +80,8 @@ export function RoadView({
   /** What can be practised beside the road. */
   sets: Practice[];
   counts: { fresh: number; due: number };
+  /** Recordings for the phrases of a unit. */
+  clips: Record<string, string>;
   onOpen: (l: Lesson) => void;
   onConcert: () => void;
   reduced?: boolean;
@@ -145,7 +155,7 @@ export function RoadView({
       const door = house.y + house.height;
       const { stones, stands } = wayOf(here, reached, width, next.id);
       const now = here.lessons.findIndex((l) => l.id === next.id);
-      const waiting = stands[now >> 1];
+      const waiting = stands[bendOf(now)];
       const stone = goal.y + goal.height / 2;
       return opening(
         stone,
@@ -186,6 +196,22 @@ export function RoadView({
     onOpen(l);
   }
 
+  /** What lies over the road: the whole course, and on top of it what one unit is about. */
+  const [map, setMap] = useState(false);
+  const [guide, setGuide] = useState<string>();
+  const parts = useMemo(
+    () => atlas(topics, { completed, next: next?.id }, canOpen),
+    // `canOpen` is a new one every time, but says the same until something is done.
+    [topics, completed, next?.id]
+  );
+  const showMap = () => setMap(true);
+  const [building] = parts;
+  const planned = building.topics.filter((t) => !t.ready);
+  const shown = parts
+    .flatMap((part) => part.topics)
+    .flatMap((topic) => topic.units.map((unit) => ({ topic, unit })))
+    .find(({ unit }) => unit.id === guide);
+
   /** What is around the learner is drawn first, and the rest of the street when the page is open. */
   const [street, setStreet] = useState(again);
   useEffect(() => {
@@ -218,6 +244,7 @@ export function RoadView({
     ],
     [width, page]
   );
+  const rest = useMemo(() => [{ x: width / 2, y: 20, fall: 16 }], [width]);
   let place = -1;
   function stretches(topic: Topic, first: number) {
     return (
@@ -231,6 +258,7 @@ export function RoadView({
           walked={!first || place < reached}
           first={!first}
           under={UNDER}
+          onPress={showMap}
         />
         {topic.units.map((unit, n) => {
           place += 1;
@@ -258,6 +286,8 @@ export function RoadView({
               behind={place < reached}
               ringing={!!begin?.call && begin.unit === unit}
               onOpen={open}
+              onGuide={() => setGuide(unit.id)}
+              onAtlas={showMap}
               // A phone finds the unit while it lays out the page.
               onLayout={
                 Platform.OS !== 'web' && unit === here && place
@@ -293,9 +323,8 @@ export function RoadView({
               />
             ) : null}
             {topics.map(stretches)}
-            <View style={[ui.flat, ui.last, { paddingBottom: wide ? 110 : 64 }]}>
-              <Land {...{ reach, winter }} column={width} top={90} bottom={0} hills={last} />
-              <Woods {...{ reach, winter, wide }} />
+            <View style={[ui.flat, ui.last]}>
+              <Land {...{ reach, winter }} column={width} top={90} bottom={-UNDER} hills={last} />
               <View ref={end}>
                 <End
                   {...{ reach, width, lang, winter, reduced }}
@@ -312,6 +341,40 @@ export function RoadView({
                 onPress={onConcert}
                 style={ui.concert}
               />
+            </View>
+            {/* The rest of this part of the course, as far as it is planned. */}
+            {(street ? planned : []).map((topic) => (
+              <Planned
+                key={topic.id}
+                {...{ topic, lang, width, reach, winter }}
+                number={topic.n}
+                place={(topic.n - 1) * topic.units.length}
+                under={UNDER}
+                scroller={scroller}
+                onGuide={(unit) => setGuide(unit.id)}
+                onAtlas={showMap}
+              />
+            ))}
+            <View style={[ui.flat, { paddingBottom: wide ? 150 : 100 }]}>
+              <Land {...{ reach, winter }} column={width} top={0} bottom={0} hills={rest} />
+              <Woods {...{ reach, winter, wide }} />
+              <View style={ui.rest}>
+                <View style={ui.barrier}>
+                  <Tape />
+                </View>
+                <Text accessibilityRole="header" style={[s.title, ui.middle]}>
+                  {tr('Дальше – ещё три части', 'Three more parts after this')}
+                </Text>
+                <Text style={[s.text, ui.middle]}>
+                  {parts
+                    .slice(1)
+                    .map((part) => local(part.title, lang))
+                    .join(' · ')}
+                </Text>
+                <MainKey onPress={showMap} style={ui.key}>
+                  {tr('Весь курс на одном листе', 'The whole course on one sheet')}
+                </MainKey>
+              </View>
             </View>
           </View>
         </ScrollView>
@@ -340,6 +403,7 @@ export function RoadView({
               mistakes={mistakes.count}
               small={!roomy}
               onRoad={back}
+              onAtlas={showMap}
               onWords={() => open(words.lesson)}
               onMistakes={() => open(mistakes.lesson)}
               figure={
@@ -355,6 +419,27 @@ export function RoadView({
               }
             />
           </View>
+        ) : null}
+        {map ? (
+          <Atlas
+            {...{ parts, lang }}
+            onGuide={(unit) => setGuide(unit.id)}
+            onClose={() => setMap(false)}
+          />
+        ) : null}
+        {shown ? (
+          <Guide
+            key={shown.unit.id}
+            it={shown.unit}
+            topic={shown.topic.n}
+            {...{ profile, clips }}
+            onOpen={(l) => {
+              setGuide(undefined);
+              setMap(false);
+              open(l);
+            }}
+            onClose={() => setGuide(undefined)}
+          />
         ) : null}
       </View>
     </View>
@@ -380,6 +465,18 @@ const ui = StyleSheet.create({
   // With the last bend of the road it fills the screen, so nothing above it is cut.
   last: web({ minHeight: 'calc(100cqh - 72px)' }),
   concert: { alignSelf: 'center', marginTop: 14 },
+  rest: { gap: 8, alignItems: 'center', paddingBottom: 70 },
+  // Across the end of the road.
+  barrier: {
+    width: 112,
+    marginTop: -5,
+    marginBottom: 44,
+    borderRadius: 5,
+    overflow: 'hidden',
+    boxShadow: '0 6px 8px -3px rgba(16,32,48,0.35)',
+  },
+  middle: { textAlign: 'center', ...web({ textWrap: 'balance' }) },
+  key: { marginTop: 8, width: '100%', maxWidth: 360 },
   back: {
     position: 'absolute',
     right: 16,

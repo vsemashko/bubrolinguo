@@ -87,6 +87,11 @@ explains the levels and lesson types.
 - Characters, their homes, the road and the word pictures are SVG drawn by code:
   `assets/mascots/`, `assets/scenery/`, `assets/words/`. The native app has fewer of
   them, because it has no SVG.
+- The road shows the whole first part of the course. What is not ready comes from
+  [plan.ts](src/course/plan.ts), the course plan as data in both languages, and is marked
+  as a building site. A topic that is ready takes the place of the planned one with the same
+  number by itself, see [atlas.ts](src/course/atlas.ts). A press on a house opens the guide
+  of its unit, and a press on the sign of a topic shows all four parts on one sheet.
 - During an exercise a character does something that fits it: reads, builds, listens,
   writes. After an answer it stays glad or sorry until the learner goes on. Which
   scene comes next is decided in [show.ts](src/mascots/show.ts).
@@ -136,6 +141,12 @@ explains the levels and lesson types.
 - That environment is Python 3.11 with `mlx-audio==0.6.13` and `mlx-whisper==0.4.3`, and
   the model is `VoxCPM2-8bit` of the MLX community on Hugging Face, 3 GB.
 - The local server gives away new recordings at once, without an export: reload the page.
+- A line whose pitch is more than 1.5 times off the sample is spoken again, so
+  nobody slips into another voice.
+- Before a sample is taken for a character, measure it. The first Bociana had a
+  pitch of 150 Hz, which is a man's: "a low dark mezzo-soprano" in the
+  description was enough for that. Women of the cast lie at 210 to 310 Hz, men
+  at 85 to 140 Hz.
 - What has no recording is read by the browser in its own Polish voice.
 - A talk whose lines are all recorded begins by itself and stops at the answer. After a
   right answer the character says the line that has been chosen for him.

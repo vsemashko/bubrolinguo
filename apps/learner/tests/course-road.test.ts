@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   actionOf,
+  bendOf,
   closing,
   gapAt,
   grass,
@@ -116,11 +117,28 @@ test('the road never bends so sharply that its inner edge gets a corner', () => 
   }
 });
 
+test('the next lesson is close: a unit takes no more than a screen of a phone', () => {
+  for (const { way, width, now, where } of all) {
+    const { stones, height } = way;
+    const large = width >= 480 ? 1.08 : 1;
+    stones.slice(1).forEach(({ y }, i) => {
+      const far = y - stones[i].y;
+      const over = bendOf(i + 1) !== bendOf(i);
+      // The current stone has a label above it and a goal beside it.
+      const more = i + 1 === now ? 72 : i === now ? 30 : 0;
+      const waits = over && now >= 0 && bendOf(now) === bendOf(i + 1) ? 26 : 0;
+      const most = (over ? 164 : 84) * large + more + waits + 1;
+      assert(far <= most, `${where}: ${Math.round(far)} px to stone ${i + 1}`);
+    });
+    if (stones.length === 6 && now < 0) assert(height <= 760 * large, where + ': ' + height);
+  }
+});
+
 test('every title has room beside its stone and stays in the column', () => {
   for (const { way, width, now, where } of all) {
     way.stones.forEach(({ room }, i) => {
-      const least = width < 340 ? 130 : 180;
-      assert(room >= (i === now ? least : least + 10), where + ': room ' + room);
+      const least = width < 340 ? 118 : 158;
+      assert(room >= (i === now ? least - 20 : least), where + ': room ' + room);
     });
     for (const { left, right } of words(way, now)) assert(left >= 0 && right <= width, where);
   }
@@ -135,17 +153,28 @@ test('titles are short enough for two lines beside a stone', () => {
 test('what stands beside the road is neither on it nor behind a title or a stone', () => {
   for (const { way, now, where } of all) {
     const { line, stones, stands } = way;
-    assert.equal(stands.length, Math.ceil(stones.length / 2), 'one for every bend');
+    assert.equal(stands.length, bendOf(stones.length - 1) + 1, 'one for every bend');
     const texts = words(way, now);
     stands.forEach((stand, n) => {
       const { x, y, wide, high } = stand;
       const at = where + ' stand ' + n;
-      assert(high >= 112, at + ': only ' + high + ' px high');
+      // At the door there is room for somebody only when somebody waits there.
+      const waits = now >= 0 && bendOf(now) === n;
+      const least = waits ? 108 : n ? 88 : 48;
+      assert(high >= least, at + ': only ' + high + ' px high');
       const box: Box = { left: x - wide / 2, right: x + wide / 2, top: y - high, bottom: y };
       texts.forEach((text) => assert(!touch(box, text), at + ': on a title'));
+      // It is narrower at its top, and a stone is round.
       stones.forEach((s, i) => {
-        const size = (i === now ? NOW + 24 : STONE) + 6;
-        assert(!touch(box, around(s.x, s.y + 3, size)), at + ': on stone ' + i);
+        const near = (i === now ? NOW + 24 : STONE) / 2 + 3;
+        for (let up = 0; up <= high; up += 4) {
+          const aside = Math.max(
+            0,
+            Math.abs(s.x - x) - (wide / 2) * (up > high * 0.6 ? 0.7 : 0.94)
+          );
+          const gap = Math.hypot(aside, s.y + 3 - y + up);
+          assert(gap >= near, `${at}: ${Math.round(near - gap)} px on stone ${i}, ${up} px up`);
+        }
       });
       // Nothing is as wide at its top as on the ground.
       for (let up = 0; up <= high; up += 4) {
@@ -161,7 +190,7 @@ test('grass grows at the edge of the road, and never where something else is', (
   for (const { way, width, now, where } of all) {
     const { line, stones, stands } = way;
     const spots = grass(way, width, now);
-    assert(spots.length >= stones.length / 2, where + ': only ' + spots.length);
+    assert(spots.length >= Math.min(2, stones.length / 2), where + ': only ' + spots.length);
     const texts = words(way, now);
     spots.forEach(({ x, y }, n) => {
       const at = `${where} spot ${n}`;

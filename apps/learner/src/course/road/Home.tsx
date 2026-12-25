@@ -1,5 +1,6 @@
 import React, { useCallback, useRef } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { foot, roof } from '../../../../../assets/scenery/roofs.mjs';
 import { s } from '../../concert/design';
 import type { MascotId } from '../../mascots/assignment';
@@ -17,7 +18,7 @@ import { Sign } from '../Signs';
 const ROOF = 40;
 /** So much room is over it for a mast with its light, or for smoke. */
 const SKY = 84;
-export const homeHeight = (wide: boolean) => ROOF + (wide ? 200 : 168);
+export const homeHeight = (wide: boolean) => ROOF + (wide ? 188 : 162);
 /** The road ends just under the snow of the roof, because one can look through a roof far ahead. */
 export const gapUnder = (winter: boolean) => (winter ? 4 : 0);
 
@@ -36,6 +37,8 @@ export function Home({
   wide,
   winter,
   reduced,
+  about,
+  onPress,
 }: {
   host: MascotId;
   tag: string;
@@ -49,6 +52,9 @@ export function Home({
   wide: boolean;
   winter: boolean;
   reduced?: boolean;
+  /** What a press shows, in words. */
+  about: string;
+  onPress: () => void;
 }) {
   const top = useCallback(
     (scope: string) => roof(host, width, scope, { winter }),
@@ -61,9 +67,17 @@ export function Home({
   const here = state === 'now';
   const presenter = { id: host, reduced: here ? reduced : true };
   const size = high * 1.02;
+  const info = (
+    <Ionicons accessible={false} name="information-circle-outline" size={20} color={c.muted} />
+  );
   return (
     <View style={s.body}>
-      <View style={[ui.window, { height: high }]}>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={[tag, title, about].join(' · ')}
+        onPress={onPress}
+        style={[ui.window, { height: high }]}
+      >
         <View ref={room} style={[ui.room, wide && ui.wideRoom]}>
           <Place id={host} moving={here && !away && reduced === false} />
         </View>
@@ -92,14 +106,26 @@ export function Home({
               </Text>
             </View>
           ) : (
-            <Text style={s.tag}>{tag}</Text>
+            <View style={ui.about}>
+              <Text style={s.tag}>{tag}</Text>
+              {wide ? null : info}
+            </View>
           )}
           <Text accessibilityRole="header" style={[s.title, wide && ui.wideTitle]}>
             {title}
           </Text>
           <Text style={[s.small, wide && s.text]}>{goal}</Text>
+          {/* On a phone there is only room for a sign. */}
+          {wide ? (
+            <View style={ui.about}>
+              <Text style={s.link}>{about}</Text>
+              <Ionicons accessible={false} name="chevron-forward" size={15} color={c.main} />
+            </View>
+          ) : state === 'done' ? (
+            <View style={ui.corner}>{info}</View>
+          ) : null}
         </View>
-      </View>
+      </Pressable>
       <View style={ui.foot}>
         <Drawn art={base} width={width} height={1} />
       </View>
@@ -153,6 +179,9 @@ const ui = StyleSheet.create({
     ...web({ textWrap: 'balance' }),
   },
   wideWords: { width: '58%', paddingLeft: 28, gap: 8 },
+  about: { flexDirection: 'row', alignItems: 'center', gap: 5 },
+  // Beside the ribbon.
+  corner: { position: 'absolute', right: 6, top: 12 },
   wideTitle: { fontSize: 32, lineHeight: 39 },
   ribbon: {
     flexDirection: 'row',

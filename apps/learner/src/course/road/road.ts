@@ -33,13 +33,21 @@ export const STONE = 68;
 export const NOW = 88;
 /** How wide the road is. */
 export const ROAD = 46;
+/** So many stones lie in a bend, and in the middle of it the road goes out furthest. */
+const BEND = 3;
+const BOW = 0.52;
+export const bendOf = (i: number) => Math.floor(i / BEND);
 /** From one stone to the next in the same bend, and over to the next bend. */
-const NEAR = 112;
-const FAR = 215;
-const FIRST = 176;
-const LAST = 122;
+const NEAR = 84;
+const FAR = 160;
+const FIRST = 124;
+const LAST = 98;
 /** The current stone has a label over it, a ring around it and more text beside it. */
-const MORE = 48;
+const MORE = 72;
+const BELOW = 30;
+/** Somebody waits in the bend of the current stone. At the door there is hardly any room for them. */
+const WAITS = 26;
+const AT_DOOR = 50;
 /** From a stone to its title. The current one has a ring in between. */
 export const gapAt = (current: boolean) => (current ? 26 : 12);
 /** Half of a title of two lines, and half of a title with a goal. */
@@ -49,8 +57,8 @@ const GOAL = 70;
 const between = (min: number, v: number, max: number) => Math.max(min, Math.min(max, v));
 
 /**
- * The road of a unit, from the door of its host down to the next house. The stones lie in pairs, a
- * pair in every bend, so each title has the whole inside of the bend.
+ * The road of a unit, from the door of its host down to the next house. Three stones lie in a bend,
+ * and each title has the inside of the bend beside its stone.
  */
 export function roadWay(
   width: number,
@@ -59,49 +67,64 @@ export function roadWay(
 ): Way {
   const middle = width / 2;
   const large = width >= 480;
-  const swing = between(58, width * 0.21, 118);
+  const swing = between(58, width * 0.23, 118);
   const line: Spot[] = [{ x: middle, y: 0 }];
   const stones: Stone[] = [];
   const stands: Stand[] = [];
   let y = 0;
   for (let i = 0; i < count; i++) {
-    const side = (Math.floor(i / 2) % 2 ? -start : start) as Side;
-    // Somebody waits in the bend of the current stone.
-    const met = i % 2 === 0 && now >= i && now <= i + 1;
-    y += Math.round((i ? (i % 2 ? NEAR : FAR) : FIRST) * (large ? 1.08 : 1));
-    y += (i === now ? MORE : 0) + (met ? 14 : 0);
-    const x = middle + side * swing;
-    const free = middle + swing - (i === now ? NOW : STONE) / 2 - gapAt(i === now);
+    const bend = bendOf(i);
+    const begins = i % BEND === 0;
+    const side = (bend % 2 ? -start : start) as Side;
+    y += Math.round((i ? (begins ? FAR : NEAR) : FIRST) * (large ? 1.08 : 1));
+    if (i === now) y += MORE;
+    if (i && i === now + 1) y += BELOW;
+    if (begins && now >= 0 && bend === bendOf(now)) y += i || i === now ? WAITS : AT_DOOR;
+    // To the lessons beside it the road goes on outwards, without a turn at the last stone.
+    const outside = i % BEND === 1 || (lane && i === count - 1);
+    const out = swing * (outside ? 1 : BOW);
+    const x = middle + side * out;
+    const free = middle + out - (i === now ? NOW : STONE) / 2 - gapAt(i === now);
     stones.push({ x, y, side, room: Math.min(free, large ? 250 : 200) });
     line.push({ x, y });
   }
-  y += LAST;
+  // Back to the middle it needs more room than out to the edge.
+  y += Math.round((lane ? LAST : LAST + 26) * (large ? 1.2 : 1));
   const last = stones.at(-1)?.side ?? 1;
   // Beside the last stretch stand the lessons that are not on the road.
   line.push({ x: lane ? laneAt(width, last) : middle, y });
 
-  for (let i = 0; i < count; i += 2) {
+  const roadAt = tracer(line);
+  for (let i = 0; i < count; i += BEND) {
     const { side, y: next } = stones[i];
     const wide = Math.min(large ? 150 : 128, width * 0.36);
     const x = middle - side * Math.min(middle - wide / 2 - 2, swing + 72);
     const ground = next - (i === now ? GOAL : TITLE) - 12;
-    const above = stones[i - 1];
     // Snow lies at the foot of the house, and the name of the unit hangs down that far.
-    const top = above ? above.y + (i - 1 === now ? NOW / 2 + 22 : STONE / 2 + 12) : 24;
-    // Things are narrower at the top, and the road may come as close as that.
+    const top = i ? 0 : 24;
+    const stand = { x, y: ground, side: -side as Side, wide };
+    // The road and the stones above may come as close as what stands there leaves them room.
     let high = 0;
-    const clear = (up: number) =>
-      Math.abs(xAt(line, ground - up) - x) >= ROAD / 2 + (wide / 2) * (up > 70 ? 0.7 : 0.94) - 2;
-    while (ground - high > top && clear(high + 2)) high += 2;
-    stands.push({
-      x,
-      y: ground,
-      side: -side as Side,
-      wide,
-      high: Math.min(high, large ? 160 : 140),
-    });
+    const most = large ? 160 : 140;
+    while (high < most && ground - high - 2 >= top && isClear(stand, high + 2)) high += 2;
+    stands.push({ ...stand, high });
   }
   return { height: y, line, stones, stands };
+
+  /** Things are narrower at the top. */
+  function isClear(stand: Omit<Stand, 'high'>, high: number) {
+    for (let up = 0; up <= high; up += 2) {
+      const half = (stand.wide / 2) * (up > high * 0.6 ? 0.7 : 0.94);
+      const at = stand.y - up;
+      if (Math.abs(roadAt(at) - stand.x) < ROAD / 2 + half - 2) return false;
+      const near = stones.some((s, i) => {
+        const aside = Math.max(0, Math.abs(s.x - stand.x) - half);
+        return Math.hypot(aside, s.y + 3 - at) < (i === now ? NOW + 24 : STONE) / 2 + 4;
+      });
+      if (near) return false;
+    }
+    return true;
+  }
 }
 
 /** The road of a unit, by its place on the whole street. Every unit begins on the other side. */
@@ -117,7 +140,7 @@ export const wayOf = ({ lessons, call, extra }: Unit, place: number, width: numb
  * below them, which can be read at night too.
  */
 export function lightAt({ stones, stands }: Way, now: number, width: number) {
-  const [stone, stand] = [stones[now], stands[now >> 1]];
+  const [stone, stand] = [stones[now], stands[bendOf(now)]];
   return {
     x: (stone.x + stand.x) / 2,
     y: (stone.y + stand.y - stand.high / 2) / 2 - 12,
@@ -126,13 +149,36 @@ export function lightAt({ stones, stands }: Way, now: number, width: number) {
   };
 }
 
+/** From one place to the next where the road is still being built, and to its ends. */
+const PACE = 45;
+const RUN = 66;
+/** How far to the side each of them lies. */
+const CHALK = [0.8, 0.98, 1, 1, 0.98, 0.8];
+/**
+ * The road of a unit that is planned. It runs along one side, with the places of its lessons drawn on
+ * it, and in the `room` on the other side stands a sign.
+ */
+export function sketch(width: number, side: Side) {
+  const middle = width / 2;
+  const swing = Math.min(170, middle - ROAD / 2 - 14);
+  const stones = CHALK.map(
+    (out, i): Spot => ({
+      x: middle + side * swing * out,
+      y: RUN + i * PACE,
+    })
+  );
+  const height = 2 * RUN + (CHALK.length - 1) * PACE;
+  const line = [{ x: middle, y: 0 }, ...stones, { x: middle, y: height }];
+  return { height, line, stones, room: middle + swing * CHALK[0] - ROAD / 2 - 14 };
+}
+
 /** Where the road runs straight down past the lessons beside it. */
 export const laneAt = (width: number, side: Side) =>
   width / 2 + side * (width / 2 - Math.max(27, width * 0.06));
 /** From there back to the middle. The last part of it is behind what stands on the next roof. */
 export const tailWay = (width: number, side: Side): Spot[] => [
   { x: laneAt(width, side), y: 0 },
-  { x: width / 2, y: 118 },
+  { x: width / 2, y: 104 },
 ];
 
 /** How far the road moves sideways on one pixel down. It starts and ends upright. */
@@ -181,27 +227,77 @@ export function xAt(line: Spot[], y: number) {
   return along(points, to, 'x');
 }
 
+/** The same for many heights, each of which is asked for more than once. */
+function tracer(line: Spot[]) {
+  const known = new Map<number, number>();
+  return (y: number) => {
+    const x = known.get(y) ?? xAt(line, y);
+    known.set(y, x);
+    return x;
+  };
+}
+
 /** How big it is: on a laptop there is more room. */
 export const grown = (width: number) => (width >= 480 ? 1.35 : 1);
+type Box = { left: number; right: number; top: number; bottom: number };
+const touch = (a: Box, b: Box) =>
+  a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+/** What has to be seen: the titles, the label over the current stone, and what stands in the bends. */
+const seen = ({ stones, stands }: Way, now: number): Box[] => [
+  ...stones.map(({ x, y, side, room }, i) => {
+    const edge = x - side * ((i === now ? NOW : STONE) / 2 + gapAt(i === now));
+    const high = i === now ? GOAL : TITLE;
+    const [left, right] = side > 0 ? [edge - room, edge] : [edge, edge + room];
+    return { left, right, top: y - high, bottom: y + high };
+  }),
+  ...stones
+    .slice(now, now < 0 ? 0 : now + 1)
+    .map(({ x, y }) => ({ left: x - 75, right: x + 75, top: y - 113, bottom: y - 60 })),
+  ...stands.map(({ x, y, wide, high }) => ({
+    left: x - wide / 2,
+    right: x + wide / 2,
+    top: y - high,
+    bottom: y,
+  })),
+];
+
 /**
- * Where something small grows: at the door, outside every bend, and under the last title of a bend.
- * It stands in the middle of what is free between the road and the edge of the column.
+ * Where something small grows: in the middle of what is free between the road and the edge of the
+ * column, and only where it hides nothing. It is 48 wide and 36 high.
  */
-export function grass({ line, stones }: Way, width: number, now = -1): Spot[] {
-  const free = (y: number, side: Side) => {
-    const edge = xAt(line, y) + (side * ROAD) / 2;
-    return { x: Math.round((edge + (side > 0 ? width : 0)) / 2), y };
-  };
-  // After the last stone the road goes to the edge.
-  const spots = stones
-    .slice(0, -1)
-    .map(({ y, side }, i) =>
-      i % 2
-        ? free(y + (i === now ? GOAL : TITLE) + 72, -side as Side)
-        : free(y + (i === now ? 84 : 40), side)
-    );
-  return [free(66, stones[0].side), ...spots];
+export function grass(way: Way, width: number, now = -1): Spot[] {
+  const { line, stones, height } = way;
+  const size = grown(width);
+  const taken = seen(way, now);
+  const roadAt = tracer(line);
+  const found: (Spot & { side: Side })[] = [];
+  for (let y = 58; y < height - 60; y += 6)
+    for (const side of [1, -1] as const) {
+      const edge = roadAt(y) + (side * ROAD) / 2;
+      const spot = { x: Math.round((edge + (side > 0 ? width : 0)) / 2), y, side };
+      if (found.every((f) => f.side !== side || y - f.y >= APART) && isFree(spot)) found.push(spot);
+    }
+  return found.map(({ x, y }) => ({ x, y }));
+
+  function isFree({ x, y }: Spot) {
+    const box = { left: x - 24 * size, right: x + 24 * size, top: y - 36 * size, bottom: y + 4 };
+    if (box.left < 0 || box.right > width || taken.some((b) => touch(b, box))) return false;
+    for (let up = 0; up <= 36 * size; up += 4) {
+      if (Math.abs(roadAt(y - up) - x) < ROAD / 2 + 14 * size) return false;
+      // It is narrower at the top, and a stone is round.
+      const half = (up > 10 ? 15 : 24) * size;
+      const near = stones.some(
+        (s, i) =>
+          Math.hypot(Math.max(0, Math.abs(s.x - x) - half), s.y + 3 - y + up) <
+          (i === now ? NOW + 24 : STONE) / 2 + 8
+      );
+      if (near) return false;
+    }
+    return true;
+  }
 }
+/** From one of them down to the next on the same side. */
+const APART = 190;
 
 /**
  * What stands further away, up to 94 wide. The same thing comes back after four others, and the tower
@@ -370,7 +466,7 @@ export function opening(
   }: { call?: number; before?: { seen: number; gone: number }[] } = {}
 ) {
   const fits = (top?: number): top is number =>
-    top !== undefined && stone - top <= Math.min(height * 0.84, height - NOW / 2 - 28);
+    top !== undefined && stone - top <= Math.min(height * 0.77, height - NOW / 2 - 28);
   const lowest = Math.min(call, ...above.filter(fits));
   const best = Math.min(stone - height * 0.45, lowest);
   const cut = before.find(({ seen, gone }) => best > seen && best < gone);
