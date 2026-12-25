@@ -10,9 +10,9 @@ import { cast } from '../../mascots/cast';
 import { Mascot } from '../../mascots/Mascot';
 import { Key, Pill, type Glyph } from '../../ui/Key';
 import { motion, web } from '../../ui/motion';
-import { c, display } from '../../ui/paint';
+import { c, displaySmall } from '../../ui/paint';
 import { Span, Text } from '../../ui/Text';
-import { origin, prose, tellers, type AlbumWord } from './collection';
+import { origin, tellers, type AlbumWord } from './collection';
 import { marked, type Entry, type Forms, type Phrase } from '../dictionary';
 import { FormsTable } from './FormsTable';
 import { Marked, READER, type Say } from './WordParts';
@@ -64,7 +64,7 @@ export function WordTexts({
         </Spoken>
         {translated && meaning ? (
           <Text selectable style={[s.small, ui.prose, ui.subtitle, motion.appear]}>
-            {prose(meaning)}
+            {meaning}
           </Text>
         ) : null}
       </View>
@@ -269,7 +269,7 @@ function Meaning({ plain, lang, gloss }: { plain: Entry['plain']; lang: Lang; gl
       }
     >
       <Text key={String(polish)} selectable style={[s.text, ui.prose, motion.appear]}>
-        {polish ? gloss(plain.pl) : prose(plain[lang])}
+        {polish ? gloss(plain.pl) : plain[lang]}
       </Text>
     </Section>
   );
@@ -354,7 +354,7 @@ function Careful({ text, lang }: { text: string; lang: Lang }) {
           {lang === 'ru' ? 'Осторожно' : 'Watch out'}
         </Text>
         <Text selectable style={[s.text, ui.prose]}>
-          {prose(text)}
+          {text}
         </Text>
       </View>
     </View>
@@ -364,7 +364,7 @@ function Careful({ text, lang }: { text: string; lang: Lang }) {
 const ui = StyleSheet.create({
   section: { gap: 12 },
   heading: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 32 },
-  title: { flexGrow: 1, flexShrink: 1, fontSize: 18, lineHeight: 24, ...display },
+  title: { flexGrow: 1, flexShrink: 1, fontSize: 18, lineHeight: 24, ...displaySmall },
   // Its words end where the cards below end.
   side: { marginRight: -12 },
   toggle: {

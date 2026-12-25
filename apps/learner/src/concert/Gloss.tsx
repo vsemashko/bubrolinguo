@@ -11,6 +11,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { motion } from '../ui/motion';
 import { c } from '../ui/paint';
 import { Span, Text } from '../ui/Text';
+import { tied } from '../ui/type';
 import { glossParts, joined, translation, type Words } from './words';
 import { pressedAt, release } from './keys';
 import type { Lang, Lesson, Task } from './schema';
@@ -66,7 +67,7 @@ export function useGloss(lesson: Lesson, task: Task, lang: Lang, say: (word: str
   /** `upTo`: how many letters the voice has read. The rest of the text waits for it. */
   function gloss(text: string, upTo = Infinity) {
     let end = 0;
-    const parts = joined(glossParts(text, lesson, task, words));
+    const parts = joined(glossParts(tied(text), lesson, task, words));
     return parts.map(({ before = '', text: part, key, after = '', asked }, i) => {
       const waits = end >= upTo && ui.waits;
       end += before.length + part.length + after.length;

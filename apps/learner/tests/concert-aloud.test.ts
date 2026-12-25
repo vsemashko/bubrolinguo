@@ -1,6 +1,14 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { arriving, beside, echoOf, isLetter, laidOut, solved } from '../src/concert/aloud.ts';
+import {
+  acted,
+  arriving,
+  beside,
+  echoOf,
+  isLetter,
+  laidOut,
+  solved,
+} from '../src/concert/aloud.ts';
 import type { Line, Task } from '../src/concert/schema.ts';
 import { framed } from '../src/concert/tale.ts';
 
@@ -154,4 +162,23 @@ test('a letter is read by the learner, and laid out like a letter', () => {
   assert.match(page, /^Szanowni Państwo!\nProszę/);
   assert.match(page, /oddał\.\nZ poważaniem, Rudek$/);
   assert.equal(isLetter({ ...gap, context: 'Pasuje mi czwartek.' }), false);
+});
+
+test('a talk is acted by itself when everybody in it has a voice of his own', () => {
+  const lines: Line[] = [
+    ['narrator', 'Piątek.'],
+    ['dzejson', 'Boli mnie ząb.'],
+    ['karolina', 'Znowu?'],
+  ];
+  const talk: Task = { ...gap, context: undefined, prompt: 'Co boli Dzejsona?', lines };
+  const all = () => true;
+  assert.equal(acted(talk, all), lines);
+  assert.equal(
+    acted(talk, (who) => who !== 'karolina'),
+    undefined,
+    'the voice of the browser would break the scene'
+  );
+  assert.equal(acted({ ...talk, lines: lines.slice(1, 2) }, all), undefined, 'see arriving');
+  assert.equal(acted({ ...talk, listen: 'Halo?' }, all), undefined, 'a recording starts anyway');
+  assert.equal(acted(gap, all), undefined);
 });

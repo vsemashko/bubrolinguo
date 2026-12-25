@@ -10,7 +10,7 @@ import { Art } from './Art';
 import { onClick, polish } from '../call/call-parts';
 import { s } from '../design';
 import { currentTask, said, type Answer, type Profile, type Session } from '../engine';
-import { chosen, comesBack, many, slipsOf, tied, type Learned, type Slip } from './finish-facts';
+import { chosen, comesBack, many, slipsOf, type Learned, type Slip } from './finish-facts';
 import { local, type Lang } from '../schema';
 import { Spoken } from '../Spoken';
 import { back } from './stage-art';
@@ -285,7 +285,7 @@ export function NewWords({
           ) : null}
           <View style={[ui.texts, motion.appear, after(1, wait + 120 + i * 160)]}>
             <Text style={[ui.pl, /\S{14}/.test(pl) && ui.long, !drawn && ui.bare]}>{pl}</Text>
-            {!low || !drawn ? <Text style={ui.note}>{tied(note)}</Text> : null}
+            {!low || !drawn ? <Text style={ui.note}>{note}</Text> : null}
           </View>
         </Pressable>
       ))}

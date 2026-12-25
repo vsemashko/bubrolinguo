@@ -80,7 +80,9 @@ explains the levels and lesson types.
   checks their contrast. The browser gets them as CSS variables, and phones stay light.
   The switch is in the settings; without a choice the device decides.
 - Sentences are set in Nunito, titles, verdicts and the main keys in Geologica (`display`
-  in [paint.web.ts](src/ui/paint.web.ts)). Both are under the Open Font License, in
+  in [paint.web.ts](src/ui/paint.web.ts)). Below 20 px Geologica takes a
+  lighter cut (`displaySmall`). `Text` keeps short words with the next one by itself, see
+  [type.ts](src/ui/type.ts). Both are under the Open Font License, in
   `public/fonts`, and have Polish and Russian letters. No label is smaller than 14 px.
 - Characters, their homes, the road and the word pictures are SVG drawn by code:
   `assets/mascots/`, `assets/scenery/`, `assets/words/`. The native app has fewer of
@@ -127,6 +129,8 @@ explains the levels and lesson types.
   second and a half. The local server gives away new recordings at once, without an
   export: reload the page.
 - What has no recording is read by the browser in its own Polish voice.
+- A talk whose lines are all recorded begins by itself and stops at the answer. After a
+  right answer the character says the line that has been chosen for him.
 
 ## Cichy koncert
 

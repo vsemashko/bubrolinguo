@@ -8,12 +8,19 @@ document.head.append(style);
 export const c = Object.fromEntries(
   Object.keys(palette).map((name) => [name, `var(--${name})`])
 ) as Record<Paint, string>;
-export const face = { fontFamily: 'Nunito, ui-rounded, system-ui, sans-serif' };
+export const face = {
+  fontFamily: 'Nunito, ui-rounded, system-ui, sans-serif',
+  // No word stands alone in the last line.
+  textWrap: 'pretty',
+};
 /** Titles, verdicts and the main keys. Sentences are read in the other face. */
 export const display = {
   fontFamily: 'Geologica, Nunito, ui-rounded, system-ui, sans-serif',
   fontWeight: '800',
+  textWrap: 'balance',
 } as const;
+/** The same below 20 px, where the heavy cut closes the letters. */
+export const displaySmall = { ...display, fontWeight: '700' } as const;
 export const hasThemes = true;
 
 const dark = matchMedia('(prefers-color-scheme: dark)');

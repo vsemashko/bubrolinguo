@@ -6,15 +6,34 @@ import {
   type TextProps,
 } from 'react-native';
 import { c, face } from './paint';
+import { polishIn, tied } from './type';
 
 const base = { ...face, color: c.ink };
 
-/** Text in the typeface and the ink of the app. */
-export const Text = ({ style, ...props }: TextProps) => (
-  <NativeText {...props} style={[base, style]} />
+/**
+ * Text in the typeface and the ink of the app. Its lines end where a reader would take a
+ * breath. `loose`: anywhere between two words, for there is hardly any room.
+ */
+export const Text = ({ style, children, loose, ...props }: TextProps & { loose?: boolean }) => (
+  <NativeText {...props} style={[base, style]}>
+    {typeof children === 'string' && !loose ? tied(children) : children}
+  </NativeText>
 );
 /** Words inside a text keep the look of the text around them. */
 export { NativeText as Span };
+/** An explanation in Russian, in which the Polish words stand out. */
+export const Mixed = ({
+  children,
+  ...props
+}: Omit<TextProps, 'children'> & { children: string }) => (
+  <Text {...props}>
+    {polishIn(tied(children)).map(([text, polish], i) => (
+      <NativeText key={i} style={polish && { fontWeight: '800' }}>
+        {text}
+      </NativeText>
+    ))}
+  </Text>
+);
 export const TextInput = ({ style, ...props }: TextInputProps) => (
   <NativeInput placeholderTextColor={c.muted} {...props} style={[base, style]} />
 );

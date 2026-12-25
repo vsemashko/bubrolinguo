@@ -2,7 +2,6 @@ import React, { useCallback, useRef } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { foot, roof } from '../../../../../assets/scenery/roofs.mjs';
 import { s } from '../../concert/design';
-import { tied } from '../../concert/finish/finish-facts';
 import type { MascotId } from '../../mascots/assignment';
 import { Mascot } from '../../mascots/Mascot';
 import { Place } from '../../mascots/Place';
@@ -96,9 +95,9 @@ export function Home({
             <Text style={s.tag}>{tag}</Text>
           )}
           <Text accessibilityRole="header" style={[s.title, wide && ui.wideTitle]}>
-            {tied(title)}
+            {title}
           </Text>
-          <Text style={[s.small, wide && s.text]}>{tied(goal)}</Text>
+          <Text style={[s.small, wide && s.text]}>{goal}</Text>
         </View>
       </View>
       <View style={ui.foot}>

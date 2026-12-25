@@ -7,9 +7,9 @@ import type { Cue } from '../mascots/show';
 import { MainKey, Pill } from '../ui/Key';
 import { motion } from '../ui/motion';
 import { c, face } from '../ui/paint';
-import { Span, Text } from '../ui/Text';
+import { Mixed, Span, Text } from '../ui/Text';
 import { useRoom, useWide } from '../ui/Theme';
-import { arriving, echoOf, isLetter } from './aloud';
+import { acted, arriving, echoOf, isLetter } from './aloud';
 import { keyText } from './answer-text';
 import { Choices } from './Choices';
 import { LessonHead, s } from './design';
@@ -204,6 +204,11 @@ export function Player({
   const [soon, setSoon] = useState(
     !!first && !result && !quiet && !check && !timed && sounds.enabled && voice.canSpeak
   );
+  /** A talk is acted by those who have a voice of their own. */
+  const talking =
+    check || timed || !voice.canSpeak || !sounds.enabled
+      ? undefined
+      : acted(t, (...line) => !!clips[clipKey(...line)]);
   const opening = useRef(() => {
     if (soon) {
       echo.current = setTimeout(() => {
@@ -211,6 +216,7 @@ export function Player({
         speak([[actor, first!]]);
       }, ARRIVAL);
     } else if (sound && !result && !quiet) speak(sound);
+    else if (talking && !result && !quiet) echo.current = setTimeout(() => speak(talking), ARRIVAL);
   });
   // A recording starts by itself, and so does a sentence. The player is mounted anew for every
   // exercise.
@@ -237,8 +243,10 @@ export function Player({
   }
   function answer(r: Result, next: Input = input) {
     Keyboard.dismiss();
-    if (voice.listening) voice.stop();
     clearTimeout(echo.current);
+    // The verdict does not wait for the end of a talk.
+    if (voice.listening || (voice.speaking && !sound)) voice.stop();
+    if (!sound) sounds.setBusy(false);
     setSoon(false);
     hide();
     if (deadline && Date.now() >= deadline) return expire();
@@ -250,9 +258,11 @@ export function Player({
     update({ ...session, input: next, result: r });
     // The whole sentence is worth hearing, with the right word in it.
     const recorded = (text: string) => !!clips[clipKey(actor, text)];
-    const whole = r.verdict === 'correct' && echoOf(t, r.answer ?? said(t, next), recorded);
-    if (whole && sounds.enabled && !quiet)
-      echo.current = setTimeout(() => speak([[actor, whole]]), ECHO);
+    const whole = echoOf(t, r.answer ?? said(t, next), recorded);
+    // The character says the line that the learner has chosen for him.
+    const line: Line | undefined = completed(t) ?? (whole ? [actor, whole] : undefined);
+    if (line && r.verdict === 'correct' && sounds.enabled && !quiet)
+      echo.current = setTimeout(() => speak([line]), ECHO);
     // Otherwise the chosen word is heard, after the verdict.
     else if (instant(t) && 'options' in t) {
       const word = tileWord(t.options[next.picks[0]]);
@@ -419,7 +429,7 @@ export function Player({
   const hint = (
     <View style={[ui.hint, motion.appear]}>
       <Ionicons accessible={false} name="bulb" size={20} color={c.goldText} />
-      <Text style={[s.text, { flexShrink: 1 }]}>{local(t.hint, lang)}</Text>
+      <Mixed style={[s.text, { flexShrink: 1 }]}>{local(t.hint, lang)}</Mixed>
     </View>
   );
   /** What helps in this exercise. `spare`: only a few need it. */
@@ -752,7 +762,7 @@ const ui = StyleSheet.create({
   // Air between the last answer and the verdict.
   done: { paddingBottom: 16 },
   wideTitle: { fontSize: 32, lineHeight: 39 },
-  lowTitle: { fontSize: 22, lineHeight: 28 },
+  lowTitle: { fontSize: 22, lineHeight: 29 },
   // A whole instruction, and not a headline: it is read like a sentence.
   longTitle: { ...face, fontSize: 20, lineHeight: 27, fontWeight: '700' },
   talk: { flex: 1, gap: 10, paddingHorizontal: 16, paddingTop: 8 },

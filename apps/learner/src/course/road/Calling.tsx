@@ -1,11 +1,10 @@
 import React, { useRef } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { s } from '../../concert/design';
-import { tied } from '../../concert/finish/finish-facts';
 import { actors, local, type Lang, type Lesson } from '../../concert/schema';
 import { Key, toneInk } from '../../ui/Key';
 import { motion } from '../../ui/motion';
-import { c, display } from '../../ui/paint';
+import { c, displaySmall } from '../../ui/paint';
 import { Text } from '../../ui/Text';
 import { Alive } from './Alive';
 import { even } from './Aside';
@@ -65,7 +64,7 @@ export function Calling({
         <Text accessibilityRole="header" style={s.name}>
           {title}
         </Text>
-        <Text style={[s.small, even]}>{tied(local(lesson.goal, lang))}</Text>
+        <Text style={[s.small, even]}>{local(lesson.goal, lang)}</Text>
         <Key
           tone="main"
           accessibilityLabel={[action, title, tag].join(' · ')}
@@ -128,5 +127,5 @@ const ui = StyleSheet.create({
     marginTop: 8,
     paddingHorizontal: 18,
   },
-  label: { fontSize: 18, lineHeight: 24, ...display, color: c.mainInk },
+  label: { fontSize: 18, lineHeight: 24, ...displaySmall, color: c.mainInk },
 });

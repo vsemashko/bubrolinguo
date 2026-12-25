@@ -1,7 +1,6 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import { s } from '../../concert/design';
-import { tied } from '../../concert/finish/finish-facts';
 import { actors, local, type Lang, type Lesson } from '../../concert/schema';
 import { cast } from '../../mascots/cast';
 import { Mascot } from '../../mascots/Mascot';
@@ -63,8 +62,8 @@ export function Aside({
       </View>
       <View style={ui.text}>
         <Text style={s.tag}>{tag}</Text>
-        <Text style={s.name}>{tied(title)}</Text>
-        {short ? null : <Text style={[s.small, even]}>{tied(local(lesson.goal, lang))}</Text>}
+        <Text style={s.name}>{title}</Text>
+        {short ? null : <Text style={[s.small, even]}>{local(lesson.goal, lang)}</Text>}
       </View>
     </>
   );

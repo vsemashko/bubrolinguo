@@ -202,7 +202,7 @@ export const s = StyleSheet.create({
     borderColor: c.outline,
     backgroundColor: c.page,
   },
-  title: { fontSize: 27, lineHeight: 33, ...display, color: c.ink },
+  title: { fontSize: 24, lineHeight: 32, ...display, color: c.ink },
   name: { ...face, fontSize: 18, lineHeight: 24, fontWeight: '700', color: c.ink },
   text: { ...face, fontSize: 17, lineHeight: 24, fontWeight: '500', color: c.ink },
   small: { ...face, fontSize: 15, lineHeight: 21, fontWeight: '600', color: c.muted },

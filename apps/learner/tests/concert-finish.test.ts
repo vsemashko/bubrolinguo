@@ -13,7 +13,6 @@ import {
   many,
   moodOf,
   slipsOf,
-  tied,
   type Fact,
 } from '../src/concert/finish/finish-facts.ts';
 import { headline, headlines, moods } from '../src/concert/finish/finish-lines.ts';
@@ -286,12 +285,6 @@ test('Russian counts with three forms', () => {
   assert.deepEqual([1, 21, 101].map(minutes), ['минута', 'минута', 'минута']);
   assert.deepEqual([2, 4, 33].map(minutes), ['минуты', 'минуты', 'минуты']);
   assert.deepEqual([0, 5, 11, 12, 14, 111].map(minutes), Array(6).fill('минут'));
-});
-
-test('a short word does not stay behind at the end of a line', () => {
-  assert.equal(tied('Каролина ждёт гостей к семи.'), 'Каролина ждёт гостей к\u00a0семи.');
-  assert.equal(tied('И в пять утра'), 'И\u00a0в\u00a0пять утра');
-  assert.equal(tied('Three posters'), 'Three posters');
 });
 
 test('everybody ends a lesson in their own words, in two languages, for a he and for a she', () => {

@@ -9,7 +9,6 @@ import {
   neighbours,
   nextUp,
   origin,
-  prose,
   search,
   shelves,
   tellers,
@@ -277,9 +276,4 @@ test('before the first lesson one sees the words that wake up first', () => {
   const first = batchOf(wordLesson(topics, p, now), list);
   assert.equal(first.length, 5);
   assert(first.every((w, i) => w === list[0].words[i] && w.stage === 'asleep'));
-});
-
-test('a dash never begins a line, and a short word never ends one', () => {
-  assert.equal(prose('А честная причина – powód.'), 'А\u00a0честная причина\u00a0– powód.');
-  assert.equal(prose('Widać różnicę! – это упрёк'), 'Widać różnicę!\u00a0– это упрёк');
 });

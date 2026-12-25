@@ -18,7 +18,6 @@ import { c } from '../../ui/paint';
 import { Text } from '../../ui/Text';
 import { useWide } from '../../ui/Theme';
 import { useWayBack } from '../../ui/useWayBack';
-import { prose } from './collection';
 import type { Topic } from '../course';
 import { isIdle } from '../onstage';
 import { noRing, READER, WordHead } from './WordParts';
@@ -90,7 +89,7 @@ export function WordCard({
                 speaking={voice.speaking ? voice.activeLine?.[1] : undefined}
                 say={(text, slow) => voice.speak([[READER, text]], slow)}
               />
-              {plain ? <Text style={s.text}>{prose(plain[lang])}</Text> : null}
+              {plain ? <Text style={s.text}>{plain[lang]}</Text> : null}
             </View>
           </ScrollView>
           <View style={ui.close}>

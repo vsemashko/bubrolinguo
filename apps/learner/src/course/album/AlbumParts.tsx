@@ -10,7 +10,7 @@ import { Mascot, Performer } from '../../mascots/Mascot';
 import type { Doing } from '../../mascots/show';
 import { Bubble, Said } from '../../ui/Bubble';
 import { motion, web } from '../../ui/motion';
-import { c, display } from '../../ui/paint';
+import { c, display, displaySmall } from '../../ui/paint';
 import { Span, Text, TextInput } from '../../ui/Text';
 import { useWide } from '../../ui/Theme';
 import { filters, shelves, type AlbumUnit, type Filter } from './collection';
@@ -131,7 +131,7 @@ export function UnitHead({ unit: { unit, n, words }, lang }: { unit: AlbumUnit; 
         <Text
           accessibilityRole="header"
           numberOfLines={1}
-          style={[s.name, asleep && { color: c.muted }]}
+          style={[s.name, displaySmall, asleep && { color: c.muted }]}
         >
           {local(unit.title, lang)}
         </Text>

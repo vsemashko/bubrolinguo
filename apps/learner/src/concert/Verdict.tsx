@@ -3,7 +3,7 @@ import { Platform, Pressable, StyleSheet } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Pill } from '../ui/Key';
 import { c } from '../ui/paint';
-import { Span, Text } from '../ui/Text';
+import { Mixed, Span, Text } from '../ui/Text';
 import { solved } from './aloud';
 import { keyText } from './answer-text';
 import { s } from './design';
@@ -121,14 +121,14 @@ export function Verdict({
         </Pressable>
       ) : null}
       {r.feedback ? (
-        <Text selectable style={s.text}>
+        <Mixed selectable style={s.text}>
           {r.feedback}
-        </Text>
+        </Mixed>
       ) : null}
       {explained ? (
-        <Text selectable style={s.text}>
+        <Mixed selectable style={s.text}>
           {local(t.why, lang)}
-        </Text>
+        </Mixed>
       ) : null}
       {onProtest ? (
         <Pill
@@ -144,7 +144,7 @@ export function Verdict({
 }
 
 const ui = StyleSheet.create({
-  key: { fontSize: 19, lineHeight: 26, fontWeight: '700' },
+  key: { fontSize: 19, lineHeight: 26, fontWeight: '800', marginBottom: 2 },
   missed: {
     color: c.wrongInk,
     fontWeight: '800',

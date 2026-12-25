@@ -189,7 +189,7 @@ const ui = StyleSheet.create({
   lowScroll: { maxHeight: 208 },
   // The main key has to stay on the screen.
   tightScroll: { maxHeight: 148 },
-  outcome: { flexDirection: 'row', gap: 12 },
+  outcome: { flexDirection: 'row', gap: 12, paddingBottom: 6 },
   mark: {
     width: 42,
     height: 42,

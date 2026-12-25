@@ -4,13 +4,13 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { Performer } from '../../mascots/Mascot';
 import { Key } from '../../ui/Key';
 import { after, motion, theatre, web } from '../../ui/motion';
-import { c, display } from '../../ui/paint';
+import { c, display, displaySmall } from '../../ui/paint';
 import { Text } from '../../ui/Text';
 import { useWide } from '../../ui/Theme';
 import { Art } from './Art';
 import { night, polish, Round } from '../call/call-parts';
 import { icons, s } from '../design';
-import { many, tied } from './finish-facts';
+import { many } from './finish-facts';
 import { focus, useKeys } from '../keys';
 import { audience, castOf, hostOf, minutesOf } from './opening-facts';
 import { actors, local, type Label, type Lang, type Lesson } from '../schema';
@@ -89,7 +89,7 @@ export function Opening({
   onExit: () => void;
 }) {
   const tr = (ru: string, en: string) => (lang === 'ru' ? ru : en);
-  const line = (label: Label) => (lang === 'ru' ? tied(local(label, lang)) : local(label, lang));
+  const line = (label: Label) => local(label, lang);
   const wide = useWide();
   const box = useWindowDimensions();
   const flat = isLow(box);
@@ -263,6 +263,6 @@ const ui = StyleSheet.create({
     borderColor: c.live,
   },
   wideKey: { maxWidth: 300 },
-  start: { fontSize: 18, lineHeight: 24, ...display, color: c.liveInk },
+  start: { fontSize: 18, lineHeight: 24, ...displaySmall, color: c.liveInk },
   close: { position: 'absolute', top: 10, left: 10 },
 });

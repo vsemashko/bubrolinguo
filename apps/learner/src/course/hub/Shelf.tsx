@@ -9,7 +9,6 @@ import {
 } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { s } from '../../concert/design';
-import { tied } from '../../concert/finish/finish-facts';
 import { hasKeys } from '../../concert/keys';
 import { castOf } from '../../concert/finish/opening-facts';
 import { actors, local, type Lang, type Lesson } from '../../concert/schema';
@@ -147,7 +146,7 @@ function LessonCover({
       }
       style={ui.cover}
     >
-      <Name>{tied(title)}</Name>
+      <Name>{title}</Name>
       <View style={ui.about}>
         {picture ? <Faces of={cast} /> : null}
         <Note>{note}</Note>
@@ -169,7 +168,7 @@ const Faces = ({ of }: { of: MascotId[] }) => (
 
 const ui = StyleSheet.create({
   head: { flexDirection: 'row', alignItems: 'center', minHeight: 32 },
-  title: { flex: 1, ...display },
+  title: { flex: 1, fontSize: 22, lineHeight: 29, ...display },
   arrow: {
     width: 44,
     height: 44,

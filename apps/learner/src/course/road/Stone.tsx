@@ -1,12 +1,11 @@
 import React, { useEffect, useRef, type RefObject } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
-import { tied } from '../../concert/finish/finish-facts';
 import { hasKeys } from '../../concert/keys';
 import { local, type Lang, type Lesson } from '../../concert/schema';
 import { s } from '../../concert/design';
 import { burst } from '../../ui/burst';
 import { motion, steps, theatre, web } from '../../ui/motion';
-import { c, display } from '../../ui/paint';
+import { c, displaySmall } from '../../ui/paint';
 import { Text } from '../../ui/Text';
 import { gapAt, look, NOW, STONE, type Stone as Place, type StoneState } from './road.ts';
 import { Sign } from '../Signs';
@@ -55,7 +54,7 @@ export function Stone({
   const title = local(lesson.title, lang);
   const goal = local(lesson.goal, lang);
   /** On a very small phone a long word needs the whole line. */
-  const lines = (text: string) => (at.room < 140 ? text : tied(text));
+  const loose = at.room < 140;
   const seat = useRef<View>(null);
   // Paper flies when the green has come off and the gold is out.
   useEffect(() => {
@@ -91,6 +90,7 @@ export function Stone({
           <>
             <View style={[ui.words, right && ui.toRight]}>
               <Text
+                loose={loose}
                 style={[
                   s.name,
                   right && ui.right,
@@ -98,10 +98,12 @@ export function Stone({
                   hovered && { color: c.ink },
                 ]}
               >
-                {lines(title)}
+                {title}
               </Text>
               {current ? (
-                <Text style={[s.small, ui.quiet, right && ui.right]}>{lines(goal)}</Text>
+                <Text loose={loose} style={[s.small, ui.quiet, right && ui.right]}>
+                  {goal}
+                </Text>
               ) : null}
             </View>
             <View
@@ -278,7 +280,7 @@ const ui = StyleSheet.create({
     backgroundColor: c.card,
     transform: [{ rotate: '45deg' }],
   },
-  start: { fontSize: 17, lineHeight: 22, ...display, color: c.main },
+  start: { fontSize: 17, lineHeight: 22, ...displaySmall, color: c.main },
   cap: {
     paddingHorizontal: 6,
     paddingVertical: 1,

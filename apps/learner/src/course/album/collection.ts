@@ -1,5 +1,4 @@
 import type { Profile } from '../../concert/engine.ts';
-import { tied } from '../../concert/finish/finish-facts.ts';
 import { dayOf, dueDay, STEPS } from '../../concert/memory.ts';
 import { blocked } from '../../concert/pause.ts';
 import { actors, bi, type Actor, type Label, type Lesson } from '../../concert/schema.ts';
@@ -273,6 +272,3 @@ export function wordFinder(topics: Topic[]) {
     return name && withPage.has(name) ? name : undefined;
   };
 }
-
-/** Whole sentences: a short word stays with the next one, and a dash with the one before it. */
-export const prose = (text: string) => tied(text).replaceAll(' –', '\u00a0–');

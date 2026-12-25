@@ -1,5 +1,5 @@
 import { sameWords } from './grade.ts';
-import type { Task } from './schema.ts';
+import type { Speaker, Task } from './schema.ts';
 
 /** The place of a word that is missing in a sentence. */
 export const gap = /_{2,}/;
@@ -32,6 +32,15 @@ export function arriving(t: Task) {
   if (t.kind !== 'choice' && t.kind !== 'action') return undefined;
   if (isLetter(t)) return undefined;
   return t.lines?.length === 1 && !t.listen ? t.lines[0][1] : beside(t);
+}
+
+/**
+ * A talk that begins by itself, because everybody in it has been recorded. Whoever has to answer in
+ * his own words hears even a single line: it is said to him.
+ */
+export function acted(t: Task, recorded: (who: Speaker, text: string) => boolean) {
+  if (!t.lines || t.listen || (t.kind === 'choice' && t.lines.length < 2)) return undefined;
+  return t.lines.every(([who, text]) => recorded(who, text)) ? t.lines : undefined;
 }
 
 /**

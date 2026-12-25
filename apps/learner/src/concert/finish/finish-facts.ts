@@ -244,9 +244,3 @@ export function many(n: number, one: string, few: string, lots: string) {
   if (last === 1 && teens !== 11) return one;
   return last > 1 && last < 5 && (teens < 12 || teens > 14) ? few : lots;
 }
-
-/** A short word stays with the next one: „к семи“ and „в расписании“ are not torn apart. */
-export const tied = (text: string) =>
-  text
-    .split(' ')
-    .reduce((line, word) => line + (/(^|\s)\p{L}{1,2}$/u.test(line) ? '\u00a0' : ' ') + word);

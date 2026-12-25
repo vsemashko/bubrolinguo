@@ -1,7 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { s } from '../../concert/design';
-import { tied } from '../../concert/finish/finish-facts';
 import { actors, local, type Actor, type Lang } from '../../concert/schema';
 import type { Doing } from '../../mascots/show';
 import { MainKey } from '../../ui/Key';
@@ -75,8 +74,8 @@ export function NextWords({
   );
   const heading = (
     <>
-      <Text style={[s.title, ui.title, !wide && ui.above]}>{tied(local(title, lang))}</Text>
-      {note ? <Text style={[s.text, !wide && ui.centered]}>{tied(local(note, lang))}</Text> : null}
+      <Text style={[s.title, ui.title, !wide && ui.above]}>{local(title, lang)}</Text>
+      {note ? <Text style={[s.text, !wide && ui.centered]}>{local(note, lang)}</Text> : null}
     </>
   );
   const hand = (

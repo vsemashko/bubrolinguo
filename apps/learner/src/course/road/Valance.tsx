@@ -4,7 +4,7 @@ import { valance } from '../../../../../assets/scenery/roofs.mjs';
 import { s } from '../../concert/design';
 import type { MascotId } from '../../mascots/assignment';
 import { spring, web } from '../../ui/motion';
-import { c } from '../../ui/paint';
+import { c, displaySmall } from '../../ui/paint';
 import { Text } from '../../ui/Text';
 import { Drawn } from './Drawn';
 import type { Reach } from './Land';
@@ -122,7 +122,7 @@ const ui = StyleSheet.create({
     backgroundColor: c.soft,
   },
   digit: { fontSize: 15, lineHeight: 20, fontWeight: '800', color: c.muted },
-  title: { flex: 1 },
+  title: { flex: 1, ...displaySmall },
   steps: { flexDirection: 'row', gap: 5 },
   step: { flex: 1, height: 6, borderRadius: 3, backgroundColor: c.outline },
   frill: { height: FRILL },
