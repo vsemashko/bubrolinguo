@@ -373,13 +373,25 @@ export function stillPhase(actor, event) {
 }
 
 /** Return the contents of a 500 × 540 stage, with unique paint IDs per instance. */
-export function pose(actor, event, t, { scope = '', shadow = true, take = 1, gaze } = {}) {
+export function pose(
+  actor,
+  event,
+  t,
+  {
+    scope = '',
+    shadow = true,
+    take = 1,
+    gaze,
+    /** How deep the character is in what it is doing. Only the acts from presence.mjs use it. */
+    on = 1,
+  } = {}
+) {
   const phase = Math.max(0, Math.min(1, t));
-  const art = actor.draw(event, phase, take, gaze);
+  const art = actor.draw(event, phase, take, gaze, on);
   const height = actor.lift?.(event, phase, take) ?? 0;
   const [x, width] = actor.floor;
   const floor = shadow
-    ? `<ellipse cx="${x}" cy="505" rx="${width - height * 0.65}" ry="${17 - height * 0.09}" fill="#daa872" opacity="${0.34 - height * 0.003}"/>`
+    ? `<ellipse cx="${x}" cy="505" rx="${width - height * 0.65}" ry="${17 - height * 0.09}" fill="#1f130a" opacity="${0.2 - height * 0.002}"/>`
     : '';
   return floor + (scope ? art.replaceAll(actor.prefix, scope + '-' + actor.prefix) : art);
 }

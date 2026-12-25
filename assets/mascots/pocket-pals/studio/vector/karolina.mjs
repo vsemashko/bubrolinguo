@@ -1,6 +1,7 @@
 // Karolina. The drawing is modeled in artwork coordinates, with x=105 at the
 // left edge of the 500 × 540 stage. All anchors below use those same units.
-import { isPresence, presence } from './presence.mjs';
+import { beat, doings, isDoing, isMood, isPresence, moods, presence, swing } from './presence.mjs';
+import { kit } from './props.mjs';
 
 const origin = 105;
 const rad = Math.PI / 180;
@@ -110,9 +111,33 @@ const defs =
   '</defs>';
 const cream = '#ffe5bc';
 const ink = '#461d0e';
+const props = kit('ka-', '#3b86c8');
+/** What goes round for as long as it is needed: an act beside an exercise, a mood after an answer. */
+const rounds = { ...doings, ...moods };
+const lasts = (event) => isDoing(event) || isMood(event);
+
+/** A path on its way to another one with the same commands. */
+function morph(from, to, t) {
+  if (!t) return from;
+  const goals = to.match(/[\d.]+/g).map(Number);
+  let i = 0;
+  return from.replace(/[\d.]+/g, (v) => n(lerp(Number(v), goals[i++], t)));
+}
 
 function bow(s) {
   const spot = (x, y, r = 6.9) => disk(x, y, r, cream);
+  // The loops stand up like ears. When she is sorry they hang down on both sides of her head.
+  const limp = s.droop || 0;
+  const cut = (up, down) => morph(up, down, limp);
+  const dot = (x, y, u, v) => spot(lerp(x, u, limp), lerp(y, v, limp));
+  const leftLoop = cut(
+    'M337 120 Q300 84 242 119 Q239 121 244 123 C275 139 296 161 338 130Z',
+    'M337 119 Q278 78 222 192 Q221 199 229 197 C256 174 296 168 338 131Z'
+  );
+  const rightLoop = cut(
+    'M334 119 C329 85 364 57 403 61 Q394 118 344 126Z',
+    'M334 119 C360 73 446 84 475 160 Q416 133 344 128Z'
+  );
   const strip =
     'M287 292 C246 284 238 249 250 204 C263 151 324 111 389 112 Q423 112 435 140 C389 112 320 137 299 190 C290 213 275 234 260 245 Q267 251 280 250 Q259 276 287 292Z';
   const band =
@@ -126,39 +151,60 @@ function bow(s) {
         spot(293, 161) +
         spot(325, 142) +
         spot(365, 126) +
-        spot(404, 128)
+        spot(404, 128) +
+        // Red on red: only their shade keeps the hanging loops apart from the band.
+        fade(0.42 * limp, offset(3, 7, path(leftLoop + rightLoop, '#7d1a10')))
     );
   const left = rotate(
     s.bowLeft,
     333,
     130,
-    path('M337 120 Q300 84 242 119 Q239 121 244 123 C275 139 296 161 338 130Z', swatch('scarf')) +
+    path(leftLoop, swatch('scarf')) +
       path(
-        'M242 120 C284 141 300 102 334 130 C307 131 299 152 249 126Z',
+        cut(
+          'M242 120 C284 141 300 102 334 130 C307 131 299 152 249 126Z',
+          'M225 192 C255 137 292 116 334 130 C312 146 272 158 232 192Z'
+        ),
         swatch('fold'),
         'opacity=".59"'
       ) +
-      path('M298 120 Q316 115 331 131 Q318 123 298 120', '#aa261a') +
-      spot(272, 117) +
-      spot(300, 127)
+      path(
+        cut(
+          'M298 120 Q316 115 331 131 Q318 123 298 120',
+          'M294 124 Q314 116 331 131 Q314 124 294 124'
+        ),
+        '#aa261a'
+      ) +
+      dot(272, 117, 250, 160) +
+      dot(300, 127, 286, 123)
   );
   const right = rotate(
     s.bowRight,
     341,
     122,
-    path('M334 119 C329 85 364 57 403 61 Q394 118 344 126Z', swatch('scarf')) +
-      path('M340 119 Q350 106 372 89 Q364 105 341 125Z', '#b72f20') +
-      path('M350 119 Q389 109 401 70 Q389 118 350 119', '#b82e1c', 'opacity=".46"') +
-      spot(352, 94) +
-      spot(380, 81)
+    path(rightLoop, swatch('scarf')) +
+      path(
+        cut(
+          'M340 119 Q350 106 372 89 Q364 105 341 125Z',
+          'M340 119 Q354 103 384 100 Q362 110 341 125Z'
+        ),
+        '#b72f20'
+      ) +
+      path(
+        cut(
+          'M350 119 Q389 109 401 70 Q389 118 350 119',
+          'M350 122 Q424 110 464 146 Q412 130 350 122'
+        ),
+        '#b82e1c',
+        'opacity=".46"'
+      ) +
+      dot(352, 94, 376, 102) +
+      dot(380, 81, 431, 116)
   );
-  return (
-    band +
-    right +
-    left +
+  const knot =
     path('M322 123 Q338 103 350 122 Q348 127 343 132 L333 137Z', swatch('scarf')) +
-    path('M327 119 A7 7 0 0 1 338 128L333 129Z', cream)
-  );
+    path('M327 119 A7 7 0 0 1 338 128L333 129Z', cream);
+  return { band, loops: right + left + knot };
 }
 
 // Sweep the inner brow tips up and together, leaving the outer ends low.
@@ -196,10 +242,17 @@ function worriedBrow(far, w) {
   return group('scale(' + n(far ? -1 + 0.16 * w : 1) + ' 1)', path(line, '#391507'));
 }
 
+/** Two teeth on a lower lip that bulges under them. */
+const bitten =
+  path('M-13 14 C-12 25 12 25 13 13 Q0 9 -13 14Z', '#f0a06e') +
+  stroke('M-12 19 C-8 25 8 25 12 18', '#b8622f', 2.4) +
+  path('M-9.5 3V12.5Q-9 16 -5 16Q-.6 16 -.6 12.5V2Z', '#fffaf0') +
+  path('M.6 2V12.5Q.6 16 5 16Q9 16 9.5 12.5V3Z', '#fffaf0');
+
 // Close the smile, catch a small breath, and pull the same mouth corners
 // down. The open oval narrows to a high arch over a trembling lower lip.
 function uncertainMouth(s) {
-  const { frown: f, gasp: g } = s;
+  const { frown: f, gasp: g, bite = 0 } = s;
   const intensity = f + g;
   const half = 25 * f + 9.5 * g;
   const left = -23 * (1 - intensity) - half,
@@ -220,15 +273,22 @@ function uncertainMouth(s) {
     -12 - 10 * f,
     fade(intensity, path(opening, '#401608')) +
       stroke(lip, ink, 2.65 + 4.4 * f) +
-      fade(f, stroke('M-7 18 Q0 14 7 18', '#c5733d', 2.4))
+      fade(f * (1 - bite), stroke('M-7 18 Q0 14 7 18', '#c5733d', 2.4)) +
+      // The teeth slip out from under the lip and back.
+      fade(5 * bite, group('scale(1 ' + n(bite) + ')', bitten))
   );
 }
 
 // Each eyelid closes along a curved lash. Gaze travels under the lid.
 function eye(p, far, s) {
-  const closed = far ? s.blink : Math.max(s.blink, s.wink);
+  // The near eye can peek while the other one stays shut.
+  const closed = far ? s.blink : Math.max(s.blink * (1 - (s.peek || 0)), s.wink);
   const gap = 1 - closed;
   const concern = s.worry || 0;
+  // A laughing eye closes upwards, a sleeping one lets its lid hang.
+  const asleep = s.asleep || 0;
+  // Close to the glass the iris narrows, so there is white around it.
+  const narrow = far ? 1 : 1 - 0.3 * (s.peer || 0);
   const w = (far ? 16 : 21) + 2.4 * concern;
   const top = 5 - 22 * gap - s.wide * 4 * gap;
   const bottom = top + gap * (32 + 5 * s.wide);
@@ -241,11 +301,11 @@ function eye(p, far, s) {
     ' C-' +
     n(w * 0.65) +
     ' ' +
-    n(top - 7 * gap - 11 * closed + (far ? -3 : 6) * gap * concern) +
+    n(top - 7 * gap - 11 * closed + (far ? -3 : 6) * gap * concern + 21 * closed * asleep) +
     ' ' +
     n(w * 0.5) +
     ' ' +
-    n(top - 7 * gap - 10 * closed + (far ? 6 : -3) * gap * concern) +
+    n(top - 7 * gap - 10 * closed + (far ? 6 : -3) * gap * concern + 21 * closed * asleep) +
     ' ' +
     w +
     ' ' +
@@ -280,8 +340,8 @@ function eye(p, far, s) {
       ellipse(
         irisX,
         irisY,
-        (far ? 11.8 : 15) + 2 * concern,
-        (far ? 16.5 : 18) + 3 * concern,
+        ((far ? 11.8 : 15) + 2 * concern) * narrow,
+        ((far ? 16.5 : 18) + 3 * concern) * narrow,
         '#37170b'
       ) +
       disk(irisX + 5, irisY - 6 - 3 * concern, (far ? 3.5 : 4.7) + 1.4 * concern, '#fffae5') +
@@ -291,14 +351,20 @@ function eye(p, far, s) {
     ? path('M-13 0 Q-5 -19 11 -1 Q-1 -8 -13 0Z', ink)
     : path('M-18 4 C-11 -10 12 -16 18 -5 Q-1 -5 -18 4Z', ink);
   const sign = far ? 1 : -1;
-  const baseY = -39 - 5 * s.wide + 5 * closed + sign * s.brow;
-  const browPosition = P(lerp(far ? 4 : -6, far ? 3 : -5, concern), lerp(baseY, -32, concern));
-  const browAngle = lerp(sign * s.brow * 1.45, far ? 1 : -2, concern);
+  // A big voice pulls the brows down and together, a small one lifts them apart.
+  const stern = s.stern || 0;
+  const baseY = -39 - 5 * s.wide + 5 * closed + sign * s.brow + 9 * stern;
+  const wry = far ? 0 : 8 * (s.wry || 0);
+  const browPosition = P(
+    lerp(far ? 4 : -6, far ? 3 : -5, concern),
+    lerp(baseY, -32, concern) - wry
+  );
+  const browAngle = lerp(sign * (s.brow * 1.45 - 20 * stern), far ? 1 : -2, concern);
   return at(
     p,
     far ? -31 : -16,
     fade(ramp(gap, 0.14, 0.56), paint) +
-      stroke(line, ink, 2.1 + 2.6 * closed) +
+      stroke(line, ink, 2.1 + (2.6 + 1.5 * (s.beam || 0)) * closed) +
       offset(0, closed * 1.6, lash) +
       at(browPosition, browAngle, concern ? worriedBrow(far, concern) : brow)
   );
@@ -307,7 +373,8 @@ function eye(p, far, s) {
 function mouth(s) {
   if (s.frown || s.gasp) return uncertainMouth(s);
   const open = s.open;
-  const span = 1 - 0.49 * s.o;
+  const big = 1 + 0.2 * (s.beam || 0);
+  const span = big * (1 - 0.49 * s.o);
   const x = 410 + s.turn * 11;
   const lip = 'M-24 0 Q-4 ' + n(6 - 7 * s.o) + ' 17 0';
   const low = 1 + open * 29;
@@ -328,7 +395,7 @@ function mouth(s) {
     P(x, 231 + s.lookY * 2),
     -12,
     group(
-      'scale(' + n(span) + ' 1)',
+      'scale(' + n(span) + ' ' + n(big) + ')',
       fade(
         ramp(open, 0.025, 0.18),
         path(silhouette, '#411709') +
@@ -351,9 +418,29 @@ function mouth(s) {
             )
           ) +
           stroke(silhouette, '#50200c', 2.2)
-      ) + stroke('M-27 1 Q-25 -3 -23 -1 Q-3 ' + n(10 - 8 * s.o) + ' 15 -2 Q24 4 29 -3', ink, 2.65)
+      ) +
+        // The tip of her tongue shows while she takes pains.
+        (s.tongue
+          ? group(
+              'scale(1 ' + n(s.tongue) + ')',
+              path('M-1 3 Q-2 17 8 17 Q18 16 15 -2Z', swatch('tongue'))
+            )
+          : '') +
+        stroke('M-27 1 Q-25 -3 -23 -1 Q-3 ' + n(10 - 8 * s.o) + ' 15 -2 Q24 4 29 -3', ink, 2.65)
     )
   );
+}
+
+/** The headphones come out from behind the bow, and their cups slide down to her ears. */
+function headphones(on) {
+  if (!on) return { behind: '', over: '' };
+  const crown = P(325, 108);
+  const slide = (x, y, u, v) => P(lerp(u, x, on), lerp(v, y, on));
+  const [near, far] = [slide(240, 230, 275, 124), slide(446, 146, 385, 86)];
+  const { behind, over } = props.headphones(near, far, crown, 37);
+  const grown = (art) =>
+    offset(crown.x, crown.y, scaled(ramp(on, 0, 0.45), offset(-crown.x, -crown.y, art)));
+  return { behind: grown(behind), over: grown(over) };
 }
 
 function head(s) {
@@ -419,15 +506,18 @@ function head(s) {
   );
   // The headband and forehead overlap under the brow even at thumbnail resolution.
   const hairline = path('M351 135 Q392 102 434 142 L422 147 Q387 124 355 137Z', '#7e3b1a');
+  const { band, loops } = bow(s);
+  const { behind, over } = headphones(s.phones);
   return (
     ears +
+    behind +
     hairline +
     main +
-    bow(s) +
-    fringe +
+    // The headphones lie on the band, and the scarf ears stand up in front of them.
+    (over ? band + fringe + over + loops : band + loops + fringe) +
     cheeks +
     fade(
-      (s.worry || 0) * 0.43,
+      Math.max((s.worry || 0) * 0.43, s.blush || 0),
       ellipse(345, 243, 15, 7, '#e78152', 'transform="rotate(-20 345 243)"') +
         ellipse(455, 205, 13, 6, '#ed8758', 'transform="rotate(-22 455 205)"')
     ) +
@@ -524,7 +614,12 @@ function legs(s) {
   const sweep = s.trail || 0;
   const raised = bound((s.lfoot || 0) / 27);
   const turned = Math.max(raised, s.kick || 0);
-  const hip = upper(312 + 9 * sweep, 388 - 9 * raised - 6 * sweep - 8 * (s.tailDrop || 0));
+  // In an act the thigh follows the hem, which rises when she leans over.
+  const { waist = 0, tailDrop = 0 } = s;
+  const hip = upper(
+    312 + 9 * sweep + 0.5 * waist,
+    388 - 9 * raised - 6 * sweep - 8 * tailDrop - 1.15 * waist
+  );
   const ankle = (x, y) => turn(add(r, x, y), s.rfoot, r.x, r.y);
   const far =
     path(
@@ -632,11 +727,9 @@ function shirt(s) {
 
 // A rounded tapered segment spans two joint centres. The sleeve, elbow and
 // wrist are separate sections so a bend never pivots around an exposed seam.
-function arm(s, near) {
-  const a = near ? s.front : s.back;
-  const { shoulder, elbow, hand } = a;
-  const upperAngle = direction(shoulder, elbow),
-    foreAngle = direction(elbow, hand);
+function links({ shoulder, elbow, hand, turns, lit }, near) {
+  // An act brings its own directions. They run on past 180°, so no frame turns the other way.
+  const [upperAngle, foreAngle] = turns ?? [direction(shoulder, elbow), direction(elbow, hand)];
   const upperLength = length(shoulder, elbow),
     fore = length(elbow, hand);
   const material = near ? swatch('paw') : swatch('hind');
@@ -670,7 +763,8 @@ function arm(s, near) {
       path(
         'M-16 11 Q-7 21 ' + n(fore) + ' 13 L' + n(fore) + ' 16 Q-6 28 -16 11Z',
         '#582311',
-        'opacity=".16"'
+        // On a raised arm this side is up, in the light.
+        lit ? 'opacity="' + n(0.16 * (1 - lit)) + '"' : 'opacity=".16"'
       )
   );
   const cuff = Math.min(24, upperLength * 0.54);
@@ -713,7 +807,12 @@ function arm(s, near) {
         swatch('pine')
       )
   );
-  return upper + sleeve + reach;
+  return { upper: upper + sleeve, lower: reach };
+}
+
+function arm(limb, near) {
+  const { upper, lower } = links(limb, near);
+  return upper + lower;
 }
 
 function paw(a, near) {
@@ -731,6 +830,14 @@ function paw(a, near) {
         fade((a.cup || 0) * 0.46, path('M-6 -1 Q-5 -9 1 -8 Q-4 -5 -6 -1', '#d78849'))
     );
   }
+  // The finger beside the thumb stretches to point.
+  if (a.point)
+    fingers += rotate(
+      -7,
+      -9,
+      0,
+      path('M-17 2V' + n(-8 - 24 * a.point) + 'a7.7 7.7 0 0 1 15.4 0V2Z', swatch('mitten'))
+    );
   return at(
     a.hand,
     a.angle,
@@ -985,7 +1092,7 @@ export function karolinaLift(event, t) {
   return event === 'lesson_complete' ? 32 * bounce(t) : 0;
 }
 
-function poseAt(event, t, gaze) {
+function poseAt(event, t, gaze, on = 1) {
   const u = bound(t),
     early = hold(u, 0, 0.13, 0.86, 1);
   const H = (a, b, c, d) => hold(u, a, b, c, d);
@@ -1016,6 +1123,8 @@ function poseAt(event, t, gaze) {
     ry: 0,
     lfoot: 0,
     rfoot: 0,
+    flutter: 0,
+    flap: 0,
   };
   // Rotating the two links on independent arcs preserves volume as a paw
   // swings past the elbow. Lengths are foreshortened as the arm turns in.
@@ -1232,7 +1341,7 @@ function poseAt(event, t, gaze) {
     farAngle += 39 * reach + 55 * glide;
     farUpperLength += 8 * reach - 4 * glide;
     farLowerLength += 17 * reach + 8 * glide;
-  } else if (isPresence(event)) {
+  } else if (isPresence(event) || lasts(event)) {
     const { mouth, stress, sway, hand, blink, glance, rise } = presence(event, u, gaze);
     s.open = mouth(0.88, 0.1, 0.95);
     s.o = 0.3 * hand * (1 - s.open);
@@ -1268,16 +1377,18 @@ function poseAt(event, t, gaze) {
     follow = sway - 0.55 * side;
   }
 
+  const act = on > 0 && lasts(event) ? perform(event, u % 1, gaze) : undefined;
+  if (act) blend(s, act, on);
   s.hy -= 2.2 * s.breath;
-  s.bowLeft = follow * 7 + 1.8 * Math.sin(tau * 2.5 * u) * early;
-  s.bowRight = -follow * 8 + 1.7 * Math.sin(tau * 2.5 * u + 0.65) * early;
-  const body = (q) => turn(add(q, s.hip.x, s.hip.y), s.roll, 380 + s.hip.x, 413 + s.hip.y);
+  s.bowLeft = follow * 7 + 1.8 * Math.sin(tau * 2.5 * u) * early + s.flutter + s.flap;
+  s.bowRight = -follow * 8 + 1.7 * Math.sin(tau * 2.5 * u + 0.65) * early + s.flutter - s.flap;
+  const body = (q) => onBody(s, q.x, q.y);
   const pivot = body(P(371 + s.hx, 253 + s.hy));
   s.head = { pivot, angle: s.nod + s.roll };
   const extend = (p, angle, dist) =>
     add(p, dist * Math.cos(angle * rad), dist * Math.sin(angle * rad));
   function limb(x, y, a, b, r1, r2, open, pose) {
-    const shoulder = body(P(x, y));
+    const shoulder = body(P(x, y - (s.shoulders || 0)));
     const elbow = extend(shoulder, a + s.roll, r1);
     const hand = extend(elbow, b + s.roll, r2);
     return { shoulder, elbow, hand, angle: pose + s.roll, open };
@@ -1286,7 +1397,893 @@ function poseAt(event, t, gaze) {
   else s.front = limb(347, 333, upper, lower, upperLength, lowerLength, open, angle);
   s.back = limb(428, 328, farUpper, farLower, farUpperLength, farLowerLength, farOpen, farAngle);
   if (s.cup) cupCheeks(s);
+  if (act?.near) s.front = reach(s.front, act.near(s), on);
+  if (act?.far) s.back = reach(s.back, act.far(s), on);
   return s;
+}
+
+// ---- Beside an exercise ------------------------------------------------------------------------
+
+const onBody = (s, x, y) => turn(add(s.hip, x, y), s.roll, 380 + s.hip.x, 413 + s.hip.y);
+const onHead = (s, x, y) =>
+  turn(add(s.head.pivot, x - 371, y - 253), s.head.angle, s.head.pivot.x, s.head.pivot.y);
+const between = (a, b, t) => P(lerp(a.x, b.x, t), lerp(a.y, b.y, t));
+/** Opens and closes n times between a and b, like a mouth or a tapping foot. */
+const flaps = (t, a, b, n) => Math.abs(Math.sin(n * Math.PI * bound((t - a) / (b - a))));
+/** One throw between a and b: 0 in the paw, 1 at the top. */
+const thrown = (t, a, b) => 1 - (2 * bound((t - a) / (b - a)) - 1) ** 2;
+const scaled = (size, art) => group('scale(' + n(size) + ')', art);
+const pieceSize = 1.02;
+/** The notebook and the point on its edge where she holds it. */
+const pad = { size: 0.86, x: 58, y: -52 };
+/** A block turns over the corner it tips to. */
+const onBlock = ({ x, y, turned }, dx, dy) =>
+  turn(P(x + dx, y + dy), turned, x + Math.sign(turned) * 37, y);
+
+// The ways of an arm. The far paw rests behind her, so it swings out into the open before it comes
+// in across the front of her body. If the forearm is to lie there too, the elbow swings out as well.
+const across = { side: -1, out: [-10, -90], front: true };
+const folded = { ...across, out: [-34, -90], over: true };
+const aside = { way: [0, -100], front: true };
+const toEar = { side: -1, way: [30, 170] };
+
+// An act gets the phase of its round and returns what is different from rest: the channels of
+// poseAt, where the head leans, where she looks and how much she heeds the learner instead, a foot
+// that taps, and what the prop needs. Her paws are asked for once the body and the head have their
+// places. A paw that holds something has the angle of that thing.
+const acts = {
+  /** A radio play: the voice of a bear, the voice of a mouse, and a page turned with a flourish. */
+  read(t) {
+    const bear = hold(t, 0.03, 0.07, 0.19, 0.23);
+    const mouse = hold(t, 0.23, 0.27, 0.41, 0.45);
+    const laugh = hold(t, 0.44, 0.48, 0.55, 0.6);
+    const giggle = laugh * flaps(t, 0.45, 0.59, 5);
+    const share = hold(t, 0.58, 0.63, 0.7, 0.75);
+    const swept = hold(t, 0.74, 0.85, 0.88, 0.99);
+    // The eyes run along a line for each voice, then they go with the page.
+    const line = (from) => bound((t - from) / 0.18) - ramp(t, from + 0.18, from + 0.21);
+    const along = (1 - 2 * (line(0.04) + line(0.25))) * (1 - Math.max(laugh, share, swept));
+    const down = 1 - Math.max(laugh, share);
+    return {
+      hip: P(-6 + 3 * swing(t) - 3 * bear, 3 + 11 * bear - 11 * mouse - 5 * giggle),
+      roll: -2 - 2 * bear + 4 * mouse + share,
+      lean: P(3 * bear, 6 + 7 * bear - 6 * mouse - 5 * laugh + 3 * giggle),
+      nod: 8 + 7 * bear - (12 - swing(t, 14)) * mouse - 8 * laugh - 5 * share + 4 * giggle,
+      turn: 0.1 + 0.2 * along,
+      look: P(0.6 * along + 0.2 * swept, 1.4 * down),
+      heed: 0.12 + 0.88 * share,
+      wide: 0.8 * mouse + 0.3 * share,
+      brow: 4 * laugh + 6 * share,
+      stern: bear - 0.8 * mouse,
+      blink: Math.max(0.34 * bear, hold(t, 0.45, 0.48, 0.54, 0.58), beat(t, 0.73, 0.78)),
+      wink: hold(t, 0.63, 0.655, 0.69, 0.715),
+      open:
+        bear * (0.25 + 0.75 * flaps(t, 0.05, 0.21, 3)) +
+        mouse * (0.1 + 0.35 * flaps(t, 0.25, 0.43, 7)) +
+        laugh * (0.45 + 0.5 * giggle),
+      o: 0.2 * bear + 0.95 * mouse,
+      prop: { page: ramp(t, 0.86, 0.96) },
+      near: (s) => ({
+        hand: onBody(s, 338, 392),
+        angle: s.roll,
+        grip: 55,
+        // Round the outside to the top of the page, a flick, and back the same way.
+        then: {
+          hand: onBody(s, 300 + 46 * ramp(t, 0.84, 0.89), 294 - 12 * beat(t, 0.84, 0.93)),
+          angle: s.roll + 30 * ramp(t, 0.84, 0.89),
+          open: 0.7,
+          side: -1,
+          way: [0, 250],
+          by: swept,
+          behind: t > 0.79 && t < 0.94,
+        },
+      }),
+      far: (s) => ({ ...across, hand: onBody(s, 458, 392), angle: s.roll + 3 * swept, grip: -55 }),
+    };
+  },
+
+  /** On air: the beat is in her foot and her head, and a favourite bit closes her eyes. */
+  listen(t) {
+    const tap = 0.5 - 0.5 * Math.cos(6 * tau * t);
+    // On the beat the foot comes down, and her head and hips with it.
+    const beatDown = (1 - tap) ** 2;
+    const side = swing(t, 3);
+    const bit = hold(t, 0.22, 0.34, 0.68, 0.79);
+    return {
+      hip: P((5 + 5 * bit) * side, 5 * beatDown),
+      roll: (1.6 + 2 * bit) * side,
+      lean: P(-3 * bit, 3 * beatDown - 3 * bit),
+      nod: 6 * beatDown - 6 * bit - 2 * bit * side,
+      turn: 0.25 * side,
+      look: P(0.5, -0.3),
+      heed: 0.6,
+      brow: 6 * bit,
+      blink: Math.max(hold(t, 0.24, 0.29, 0.7, 0.75), beat(t, 0.08, 0.14)),
+      wink: hold(t, 0.82, 0.85, 0.9, 0.94),
+      open: 0.35 + bit * (0.1 + 0.6 * flaps(t, 0.3, 0.7, 5)),
+      o: 0.35 * bit,
+      tail: 0.55 * swing(t, 3, -0.12),
+      tap,
+      phones: 1,
+      near: (s) => ({ ...toEar, hand: onHead(s, 236, 262), angle: s.head.angle - 4, cup: 0.6 }),
+      // The other paw leaves her hip only for that bit.
+      far: (s) => ({
+        hand: onBody(s, 508, 294 - 9 * tap),
+        angle: s.roll + 26 + 10 * side,
+        open: 0.9,
+        way: [0, -180],
+        by: bit,
+      }),
+    };
+  },
+
+  /** The last block goes in its place, tips over and is saved. Then the word gets three beats. */
+  build(t) {
+    const carried = 1 - hold(t, 0.09, 0.22, 0.85, 0.97);
+    const proud = hold(t, 0.72, 0.77, 0.83, 0.9);
+    const gasp = hold(t, 0.26, 0.3, 0.37, 0.42);
+    // The paw lets go, the block tips over its corner, and the paw pushes it back.
+    const away = hold(t, 0.23, 0.29, 0.31, 0.37);
+    const tip = 15 * hold(t, 0.25, 0.35, 0.36, 0.42) - 5 * beat(t, 0.4, 0.46);
+    const hits = [0.53, 0.61, 0.69].map((at) => beat(t, at - 0.02, at + 0.06));
+    const drum = hits[0] + hits[1] + hits[2];
+    const over = (a, b) => 26 * beat(t, a, b);
+    const block = {
+      x: lerp(438, 498, carried),
+      y: lerp(512, 444, carried) - 12 * beat(t, 0.03, 0.15),
+      turned: 10 * carried + tip,
+    };
+    return {
+      hip: P(
+        2 - 6 * carried - 5 * gasp - 4 * proud,
+        15 - 5 * carried - 6 * gasp + 5 * drum - 6 * proud
+      ),
+      roll: 5 - 4 * carried - 3 * gasp - 4 * proud,
+      lean: P(6 - 8 * gasp, 6 - 6 * gasp + 4 * drum - 5 * proud),
+      nod: 6 - 9 * gasp + 7 * drum - 7 * proud,
+      turn: 0.3 - 0.3 * hold(t, 0.48, 0.52, 0.62, 0.68),
+      look: P(0.7 - 1.3 * hold(t, 0.46, 0.5, 0.58, 0.68), 1.2 - proud),
+      heed: 0.1 + 0.8 * proud,
+      wide: 0.9 * gasp,
+      brow: 4 * proud,
+      stern: -0.9 * gasp,
+      blink: Math.max(beat(t, 0.41, 0.47), beat(t, 0.9, 0.96)),
+      wink: hold(t, 0.77, 0.79, 0.83, 0.86),
+      open: 0.85 * hold(t, 0.47, 0.53, 0.82, 0.88),
+      gasp,
+      prop: { block, hits, carried },
+      near: () => ({
+        hand: P(
+          266 + 88 * hold(t, 0.54, 0.6, 0.63, 0.75),
+          416 - over(0.45, 0.53) - over(0.54, 0.62) - over(0.64, 0.75)
+        ),
+        angle: 14,
+      }),
+      far: () => ({
+        ...aside,
+        // From the floor the paw goes round her hip.
+        out: [-30 * (1 - carried), -60 * (1 - carried)],
+        hand: add(onBlock(block, 8, -96), 14 * away, -40 * away - over(0.6, 0.7)),
+        angle: -10,
+        open: 0.8 * away,
+      }),
+    };
+  },
+
+  /** Cymbals. The wrong way round the pieces only knock. One gets a turn, and now they ring. */
+  match(t) {
+    const turned = 1 - hold(t, 0.18, 0.27, 0.88, 0.98);
+    const knock = hold(t, 0.05, 0.08, 0.085, 0.11) + hold(t, 0.115, 0.14, 0.145, 0.18);
+    const wide = hold(t, 0.25, 0.33, 0.345, 0.375);
+    const joined = hold(t, 0.345, 0.375, 0.83, 0.88);
+    const ring = hold(t, 0.36, 0.375, 0.39, 0.52);
+    const show = hold(t, 0.44, 0.52, 0.74, 0.82);
+    const tug = hold(t, 0.76, 0.8, 0.83, 0.86);
+    const [land, hop, pop] = [beat(t, 0.355, 0.44), beat(t, 0.41, 0.5), beat(t, 0.84, 0.95)];
+    const shiver = 4 * ring * swing(t, 24) + 2 * tug * swing(t, 20);
+    // The paws hold the lower corners of the pair, and `apart` is how far each piece is from it.
+    const open = (1 - joined) * (1 - knock);
+    const apart = 16.6 * (1 - joined) + 24 * open + 14 * wide + 10 * pop;
+    const height = 416 - 8 * (1 - joined) - 20 * wide - 16 * show;
+    const piece = (s, side) => ({
+      hand: onBody(s, 398 + side * (84 * pieceSize + apart) + shiver, height),
+      angle: s.roll + side * (6 * open + 14 * wide),
+      grip: -50 * side,
+    });
+    return {
+      hip: P(3 * swing(t) - 6 * pop + 4 * show * swing(t, 5), 4 - 10 * wide + 9 * land - 6 * hop),
+      roll: 2 * swing(t, 2) * (1 - joined) - 3 * wide - 3 * pop + 2 * show * swing(t, 5),
+      lean: P(2 * wide, 4 * knock - 8 * wide + 5 * land - 3 * show),
+      nod: 6 + 5 * knock - 10 * wide + 6 * land - 9 * show - 5 * pop,
+      turn: 0.1,
+      look: P(lerp(0.6, 0.1, joined), 1.2 - 0.4 * wide),
+      heed: 0.12 + 0.7 * wide + 0.75 * show,
+      wide: 0.5 * wide + 0.6 * pop,
+      brow: 7 * hold(t, 0.13, 0.17, 0.24, 0.3) + 6 * wide + 4 * show,
+      // She squeezes her eyes shut before it rings, and then one of them has a look.
+      blink: Math.max(
+        beat(t, 0.15, 0.21),
+        hold(t, 0.335, 0.355, 0.375, 0.395),
+        beat(t, 0.75, 0.81)
+      ),
+      wink: Math.max(hold(t, 0.335, 0.355, 0.42, 0.45), hold(t, 0.58, 0.61, 0.65, 0.68)),
+      open: 0.25 * wide + 0.95 * hold(t, 0.38, 0.4, 0.72, 0.78) + 0.35 * pop,
+      tap: flaps(t, 0.25, 0.37, 2),
+      prop: { ring, burst: ramp(t, 0.36, 0.52), turned },
+      near: (s) => piece(s, -1),
+      far: (s) => ({ ...across, ...piece(s, 1) }),
+    };
+  },
+
+  /** Two lines in one go. The rubber drums on her chin until the last words come. Next sheet! */
+  write(t) {
+    const written = Math.min(1, 0.68 * bound((t - 0.03) / 0.28) + 0.32 * bound((t - 0.48) / 0.12));
+    const flip = eased((t - 0.77) / 0.15);
+    const busy = hold(t, 0.03, 0.06, 0.3, 0.33) + hold(t, 0.47, 0.5, 0.58, 0.61);
+    const idea = hold(t, 0.31, 0.355, 0.44, 0.485);
+    const drum = idea * flaps(t, 0.335, 0.455, 4);
+    const proud = hold(t, 0.59, 0.63, 0.7, 0.76);
+    // To turn the sheet the tip goes under its lower edge and flicks it over the rings.
+    const [text, start] = [props.nib(written), props.nib(0)];
+    const edge = P(-20, -6 - 136 * ramp(t, 0.78, 0.885));
+    const tip = between(between(text, edge, ramp(t, 0.7, 0.77)), start, ramp(t, 0.86, 0.98));
+    const up = 14 * text.lift + 12 * proud + 8 * beat(t, 0.83, 1);
+    return {
+      hip: P(-10 + 3 * busy * swing(t, 8), 3 - 3 * proud),
+      roll: -3 + 1.5 * busy * swing(t, 8) + 2 * proud,
+      lean: P(2, 6 - 5 * idea - 5 * proud),
+      nod: 9 + 2 * busy * swing(t, 16) - 14 * idea + 3 * drum - 8 * proud,
+      turn: 0.35,
+      look: P(lerp(0.4 + tip.x / 110, 0.6, idea), lerp(1.4, -1.1, idea)),
+      heed: 0.1 + 0.8 * proud,
+      brow: 6 * idea + 3 * proud,
+      blink: Math.max(0.32 * (1 - idea) * (1 - proud), beat(t, 0.45, 0.51), beat(t, 0.8, 0.86)),
+      open: 0.75 * proud,
+      tongue: 1 - Math.max(idea, hold(t, 0.56, 0.6, 0.94, 1)),
+      tap: drum,
+      prop: { written, flip },
+      near: (s) => {
+        // From the paw that holds the pad to the tip, and up the pencil to the fingers.
+        const { x, y } = onBody(s, 503, 418);
+        const spot = P(x + pad.size * (tip.x - pad.x), y + pad.size * (tip.y - pad.y) - up);
+        const angle = s.roll - 42;
+        const chin = onHead(s, 392, 266);
+        const point = between(
+          turn(spot, s.roll + 7, x, y),
+          turn(add(chin, 0, 118 + 10 * drum), angle, chin.x, chin.y),
+          idea
+        );
+        return { hand: turn(add(point, 0, -45), angle, point.x, point.y), angle, grip: 80 };
+      },
+      far: (s) => ({ ...across, hand: onBody(s, 503, 418), angle: s.roll + 7, grip: -60 }),
+    };
+  },
+
+  /** She says the word herself, throws the microphone in the air and holds it out: your turn. */
+  mic(t) {
+    const out = hold(t, 0.155, 0.24, 0.84, 0.97);
+    const fly = thrown(t, 0.23, 0.4);
+    const speak = hold(t, 0, 0.02, 0.13, 0.16);
+    const urge = beat(t, 0.48, 0.6) + beat(t, 0.64, 0.76);
+    const dip = beat(t, 0.18, 0.26) + beat(t, 0.375, 0.46);
+    return {
+      hip: P(-18 + 16 * out + 5 * urge, 7 * dip - 5 * fly),
+      roll: -4 + 8 * out + 2 * urge - 3 * fly,
+      lean: P(8 * out + 4 * urge - 8 * fly, 3 * urge),
+      nod: 5 - 9 * out - 8 * fly + 6 * urge,
+      turn: 0.2 + 0.3 * out,
+      look: P(lerp(0.5, 0.8, out), 0.5 - 0.4 * out - 1.5 * fly),
+      heed: 0.15 + 0.65 * out * (1 - fly),
+      wide: 0.45 * out,
+      brow: 5 * out,
+      blink: Math.max(beat(t, 0.14, 0.2), beat(t, 0.44, 0.5), beat(t, 0.86, 0.92)),
+      wink: hold(t, 0.62, 0.65, 0.71, 0.75),
+      open: 0.5 * out + speak * (0.15 + 0.75 * flaps(t, 0.01, 0.15, 4)),
+      o: 0.25 * speak,
+      tap: flaps(t, 0.52, 0.82, 3),
+      prop: { fly, spin: 360 * bound((t - 0.23) / 0.17) },
+      far: (s) => {
+        const hand = between(onHead(s, 494, 330), onBody(s, 514 + 6 * urge, 338), out);
+        const angle = lerp(-28 + s.head.angle, 34, out);
+        return { ...aside, hand: add(hand, 0, 9 * dip), angle, open: 0.8 * fly };
+      },
+    };
+  },
+
+  /** On air with a guest: a paw on the headphones, the microphone where the learner is, and nods. */
+  hear(t) {
+    const nods = beat(t, 0.06, 0.2) + 0.7 * beat(t, 0.18, 0.31) + 0.8 * beat(t, 0.8, 0.95);
+    const wow = hold(t, 0.38, 0.47, 0.68, 0.82);
+    return {
+      hip: P(2 + 6 * wow, 5 * nods + 2 * wow),
+      roll: 5 + 3 * wow + 0.8 * swing(t, 2),
+      lean: P(8 + 8 * wow, 4 + 5 * nods + 2 * wow),
+      nod: -9 + 14 * nods - 3 * wow,
+      turn: 0.15,
+      look: P(0.6, 0.05),
+      heed: 0.85,
+      wide: 0.2 + 0.7 * wow,
+      brow: 3 + 4 * wow,
+      blink: Math.max(beat(t, 0.12, 0.19), beat(t, 0.33, 0.39), beat(t, 0.84, 0.9)),
+      open: 0.2 * nods + 0.45 * wow,
+      o: 0.7 * wow,
+      tap: flaps(t, 0.02, 0.34, 2),
+      phones: 1,
+      near: (s) => ({ ...toEar, hand: onHead(s, 236, 262), angle: s.head.angle - 4, cup: 0.6 }),
+      far: (s) => ({ ...aside, hand: onBody(s, 486 - 8 * wow, 358 - 6 * nods), angle: 24 }),
+    };
+  },
+
+  /** Silence on the radio? Never. She whistles and taps along. She knows, but she does not tell. */
+  think(t) {
+    const whistle = hold(t, 0, 0.04, 0.5, 0.56);
+    const tap = whistle * flaps(t, 0.02, 0.5, 4);
+    const dream = hold(t, 0.24, 0.33, 0.5, 0.58);
+    const sly = hold(t, 0.56, 0.64, 0.84, 0.94);
+    return {
+      hip: P(-4 + 8 * sly - 4 * dream + 2 * swing(t, 2), 2),
+      roll: -2 + 4 * sly - 2 * dream + swing(t, 2),
+      lean: P(0, 3 - 4 * dream),
+      nod: 3 + 3 * tap - 9 * dream + 5 * sly,
+      turn: 0.2 + 0.3 * dream - 0.3 * sly,
+      look: P(lerp(0.2, 0.9, dream), lerp(-0.4, -1.1, dream)),
+      heed: 0.12 + 0.88 * sly,
+      wide: 0.3 * dream,
+      brow: -2 + 7 * dream + 6 * sly,
+      blink: Math.max(beat(t, 0.2, 0.26), beat(t, 0.53, 0.6), 0.18 * sly),
+      wink: hold(t, 0.7, 0.725, 0.78, 0.81),
+      open: 0,
+      gasp: 0.8 * whistle,
+      tap,
+      near: (s) => ({
+        hand: onHead(s, 379, 304 + 5 * tap),
+        angle: s.head.angle - 4 - 12 * tap,
+        point: 1,
+      }),
+      far: (s) => ({ ...folded, hand: onBody(s, 402, 396), angle: s.roll - 80 }),
+    };
+  },
+
+  /** She peeks at the back of the card, asks with her eyebrows and spins it to the answer. */
+  card(t) {
+    const peek = hold(t, 0.05, 0.11, 0.19, 0.25);
+    const ask = hold(t, 0.24, 0.31, 0.4, 0.45);
+    const fly = thrown(t, 0.43, 0.64);
+    const tada = hold(t, 0.62, 0.68, 0.85, 0.92);
+    const dip = beat(t, 0.38, 0.46) + beat(t, 0.62, 0.7);
+    return {
+      hip: P(-14 + 6 * ask + 5 * tada - 5 * peek, 11 * dip - 7 * fly),
+      roll: -3 + 3 * ask + 4 * tada - 3 * peek + swing(t, 3) * tada,
+      lean: P(8 * peek + 4 * ask, 3 * peek + 4 * dip),
+      nod: 5 * peek - 5 * ask + 4 * dip - 11 * fly - 7 * tada,
+      turn: 0.3 + 0.2 * peek,
+      look: P(0.95, 0.6 - 1.7 * fly),
+      heed: 0.12 + 0.8 * ask + 0.7 * hold(t, 0.7, 0.75, 0.85, 0.9),
+      wide: 0.5 * ask + 0.4 * fly,
+      brow: 7 * ask + 4 * tada,
+      blink: Math.max(beat(t, 0.24, 0.3), beat(t, 0.9, 0.96), 0.25 * peek),
+      wink: hold(t, 0.72, 0.75, 0.81, 0.85),
+      open: 0.3 * peek + 0.2 * ask + 0.4 * fly + 0.85 * tada,
+      o: 0.5 * ask + 0.5 * fly,
+      // Three half turns in the air and one in the paw bring the picture back.
+      prop: { fly, turned: -0.3 * peek + 3 * bound((t - 0.43) / 0.21) + ramp(t, 0.87, 0.98) },
+      far: (s) => ({
+        ...aside,
+        hand: onBody(s, 532 - 8 * peek, 342 + 10 * dip - 16 * fly - 10 * tada),
+        angle: 6 + s.roll - 10 * peek,
+        open: 0.8 * fly,
+      }),
+    };
+  },
+
+  /** Why type? She records her message like a radio host, and the answer makes her giggle. */
+  chat(t) {
+    const speak = hold(t, 0.12, 0.2, 0.41, 0.48);
+    const syllable = speak * flaps(t, 0.17, 0.45, 8);
+    const point = speak * flaps(t, 0.17, 0.45, 3) ** 2;
+    const send = beat(t, 0.46, 0.53);
+    const pling = hold(t, 0.62, 0.64, 0.67, 0.7);
+    const laugh = hold(t, 0.67, 0.71, 0.81, 0.86);
+    const giggle = laugh * flaps(t, 0.68, 0.85, 5);
+    const share = hold(t, 0.84, 0.88, 0.94, 0.99);
+    return {
+      hip: P(-5 + 3 * swing(t) - 5 * speak, 2 - 5 * giggle - 3 * speak),
+      roll: -2 + 2 * swing(t) - 2 * speak,
+      lean: P(0, 7 - 7 * speak - 5 * laugh - 4 * share + 3 * giggle),
+      nod: 10 - 12 * speak + 5 * point - 9 * laugh - 7 * share - 4 * pling + 4 * giggle + 4 * send,
+      turn: 0.1 + 0.2 * speak - 0.2 * share,
+      look: P(lerp(0.2, 0.8, speak), lerp(1.5, 0.3, speak)),
+      heed: 0.1 + 0.9 * share + 0.4 * speak,
+      wide: 0.7 * pling,
+      brow: 5 * speak + 6 * pling + 4 * laugh + 6 * share,
+      blink: Math.max(
+        0.3 * (1 - share) * (1 - speak),
+        beat(t, 0.27, 0.33),
+        beat(t, 0.54, 0.6),
+        hold(t, 0.69, 0.72, 0.8, 0.83)
+      ),
+      open: 0.25 * speak + 0.6 * syllable + laugh * (0.45 + 0.5 * giggle) + 0.12 * pling,
+      tap: flaps(t, 0.5, 0.62, 2),
+      prop: { pling, syllable },
+      // One paw takes the phone to her mouth, and the other one talks along.
+      near: (s) => ({
+        hand: onBody(s, 384, 398),
+        angle: s.roll,
+        grip: 40,
+        then: {
+          hand: onBody(s, 288 - 12 * point, 344 - 18 * point),
+          angle: s.roll - 14 - 24 * point,
+          open: 0.8,
+          side: -1,
+          way: [0, -140],
+          by: speak,
+        },
+      }),
+      far: (s) => ({
+        ...folded,
+        // The way to her mouth is longer, so the paw needs a wider swing to clear her body.
+        out: [-34, -90 - 50 * speak],
+        hand: onBody(s, 440, 398 + 9 * send),
+        angle: s.roll,
+        grip: -40,
+        then: {
+          front: true,
+          over: true,
+          way: [0, 140],
+          hand: onHead(s, 486, 292),
+          angle: s.head.angle + 58,
+          grip: -58,
+          by: speak,
+        },
+      }),
+    };
+  },
+
+  /** The glass wanders along a line. Then it finds one enormous eye, and one enormous grin. */
+  search(t) {
+    const close = hold(t, 0.16, 0.26, 0.8, 0.9);
+    const grin = hold(t, 0.5, 0.6, 0.8, 0.9);
+    const eye = close - grin;
+    const joke = hold(t, 0.55, 0.61, 0.79, 0.85);
+    const scan = Math.cos(tau * bound(((t + 0.1) % 1) / 0.28));
+    // Where the paw is when the middle of the glass is at a point.
+    const glass = (p, angle) => ({ hand: turn(add(p, 0, 85), angle, p.x, p.y), angle });
+    return {
+      hip: P(6 - 4 * close, 6 - 5 * close - 4 * joke),
+      roll: 6 - 4 * close - 2 * joke,
+      lean: P(9 - 7 * close, 6 - 6 * close),
+      nod: 7 - 9 * close + 3 * beat(t, 0.6, 0.7) + 3 * beat(t, 0.68, 0.78),
+      turn: 0.2 - 0.2 * joke,
+      look: P(lerp(0.6 - 0.4 * scan, 0.5 * swing(t, 4), close), lerp(1.1, 0.1, close)),
+      heed: 0.12 + 0.5 * close + 0.3 * joke,
+      wide: 0.7 * eye,
+      brow: 3 * close + 4 * joke,
+      blink: Math.max(
+        beat(t, 0.13, 0.19),
+        beat(t, 0.31, 0.37),
+        beat(t, 0.5, 0.56),
+        beat(t, 0.86, 0.92)
+      ),
+      wink: hold(t, 0.66, 0.68, 0.73, 0.75),
+      open: 0.25 * eye + joke,
+      o: 0.8 * eye,
+      peer: eye,
+      near: (s) => ({
+        ...glass(onBody(s, 486 - 26 * scan, 322), s.roll + 50),
+        then: {
+          ...glass(onHead(s, 352, 217), s.head.angle + 34),
+          side: -1,
+          by: close,
+          then: { ...glass(onHead(s, 410, 251), s.head.angle - 8), by: grin },
+        },
+      }),
+    };
+  },
+
+  /** Asleep on her feet with the music on. She sinks, catches herself, and her foot never stops. */
+  doze(t) {
+    const breath = 0.5 - 0.5 * Math.cos(2 * tau * t);
+    const sink = hold(t, 0, 0.62, 0.66, 0.71);
+    const start = hold(t, 0.66, 0.7, 0.76, 0.94);
+    const belly = (s, x) => onBody(s, x, 398 - 4 * breath);
+    return {
+      hip: P(-6 - 11 * sink, 24 + 5 * sink - 4 * breath - 7 * start),
+      roll: -3 - 6 * sink + 2 * start,
+      lean: P(-7 - 8 * sink, 14 + 11 * sink - 4 * breath - 9 * start),
+      nod: 10 + 12 * sink - 7 * start,
+      turn: -0.3,
+      look: P(-0.2, 0.7),
+      heed: 0,
+      blink: 1 - 0.5 * hold(t, 0.68, 0.71, 0.76, 0.86),
+      asleep: 1,
+      open: 0.12 + 0.24 * breath,
+      o: 1,
+      tap: 0.6 * Math.sin(8 * Math.PI * t) ** 2 * (1 - start),
+      tail: 0.4 * flaps(t, 0.26, 0.46, 2),
+      tailDrop: 0.85,
+      phones: 1,
+      near: (s) => ({ hand: belly(s, 384), angle: s.roll + 62, under: true }),
+      far: (s) => ({ ...folded, hand: belly(s, 410), angle: s.roll - 62 }),
+    };
+  },
+
+  // The last two are moods: how she feels after an answer. They need no prop.
+
+  /** That was her song! She dances on the spot, both paws up, and one eye looks who dances along. */
+  glad(t) {
+    const side = swing(t, 3);
+    const dip = 1 - side * side;
+    const peek = hold(t, 0.55, 0.59, 0.71, 0.76);
+    return {
+      hip: P(10 * side, -8 + 10 * dip),
+      roll: -4.5 * side,
+      lean: P(4, -8 + 4 * dip),
+      nod: 1 - 3 * side + 4 * dip,
+      look: P(0, 0),
+      heed: 0.7,
+      brow: 6 + 3 * peek,
+      blink: 1,
+      peek,
+      // Her lids arch higher than in a blink.
+      asleep: -0.35,
+      open: 1 - 0.1 * dip,
+      o: -0.12,
+      beam: 1,
+      blush: 0.5,
+      shoulders: 8,
+      tail: -0.4 - 0.7 * swing(t, 3, -0.08),
+      // The foot without her weight taps.
+      tap: Math.max(0, -side) ** 2,
+      lfoot: 16 * Math.max(0, side) ** 2,
+      ly: -6 * Math.max(0, side) ** 2,
+      near: (s) => ({
+        ...toEar,
+        hand: onBody(s, 223, 270 + 18 * side),
+        angle: s.roll - 30,
+        open: 1,
+        lit: 1,
+      }),
+      far: (s) => ({
+        way: [-60, -180],
+        hand: onBody(s, 526, 244 - 18 * side),
+        angle: s.roll + 28,
+        open: 1,
+        lit: 1,
+      }),
+    };
+  },
+
+  /** Oops. She bites her lip, then one paw opens towards the answers and drops: well, it happens. */
+  sorry(t) {
+    const shrug = hold(t, 0.3, 0.385, 0.6, 0.69);
+    const answers = hold(t, 0.33, 0.37, 0.46, 0.5);
+    const wry = hold(t, 0.48, 0.53, 0.6, 0.67);
+    const breath = 0.5 - 0.5 * Math.cos(2 * tau * t);
+    // The app cuts to the first frame from the blink of "try_again", where her scarf is still up. So
+    // a round begins with shut eyes, and the ears of the scarf rise with a sigh and flop down again.
+    const sigh = 1 - hold(t, 0.015, 0.13, 0.88, 0.985);
+    const shut = 1 - hold(t, 0.025, 0.075, 0.95, 0.985);
+    // The paw falls back to her side and swings there.
+    const flop = beat(t, 0.66, 0.74) - 0.5 * beat(t, 0.73, 0.81);
+    return {
+      hip: P(-12 + 2 * swing(t), 24 - 3 * breath - 3 * shrug),
+      roll: 5 + swing(t),
+      lean: P(-6, 17 - 2 * breath + 2 * shrug),
+      nod: 15 + 2 * answers - 5 * wry,
+      turn: -0.7 + 0.3 * answers,
+      look: P(answers, lerp(-0.4, 1.1, answers)),
+      heed: lerp(0.8, 0.1, answers),
+      wide: 0.4,
+      blink: Math.max(shut, beat(t, 0.22, 0.28), beat(t, 0.47, 0.53), beat(t, 0.77, 0.83)),
+      // Her lids sink. Arched like in a laugh they would smile.
+      asleep: 1,
+      worry: 1,
+      wry,
+      open: 0,
+      frown: 0.75,
+      bite: 1 - shrug,
+      shoulders: 9 * shrug,
+      // The ears of her scarf and the tail rise a little with the paw and flop down after it.
+      droop: 1 - 0.2 * hold(t, 0.34, 0.42, 0.6, 0.71) + 0.08 * beat(t, 0.7, 0.79) - 0.45 * sigh,
+      tail: -0.5 * hold(t, 0.35, 0.44, 0.62, 0.7) + 0.2 * beat(t, 0.68, 0.78),
+      tailDrop: 1,
+      lx: 14,
+      rx: -8,
+      near: (s) => ({
+        side: -1,
+        hand: onHead(s, 350, 299),
+        angle: s.head.angle + 18,
+        cup: 1,
+        under: true,
+      }),
+      far: (s) => ({
+        side: -1,
+        hand: onBody(s, 464 - 10 * flop, 422),
+        angle: s.roll + 178 + 8 * flop,
+        then: {
+          way: [0, -115],
+          hand: onBody(s, 512, 350),
+          angle: s.roll + 63,
+          open: ramp(shrug, 0.4, 1),
+          lit: 1,
+          by: shrug,
+        },
+      }),
+    };
+  },
+};
+
+/** What an act may leave out. */
+const calm = { turn: 0, wide: 0, brow: 0, blink: 0, wink: 0, o: 0, gasp: 0, frown: 0, tap: 0 };
+
+/** The act at a phase as channels of poseAt. The scarf ears and the tail follow a moment later. */
+function perform(event, t, gaze = P(0, 0)) {
+  const { look, heed, lean, tap, ...act } = { ...calm, ...acts[event](t) };
+  const late = acts[event]((t + 1 - 190 / rounds[event]) % 1);
+  const spin = act.nod + act.roll - late.nod - late.roll;
+  const drop = act.hip.y + lean.y - late.hip.y - late.lean.y;
+  return {
+    tailRoot: 0.25 * swing(t, 2),
+    ...act,
+    hx: lean.x,
+    hy: lean.y,
+    lookX: lerp(look.x, gaze.x, heed),
+    lookY: lerp(look.y, gaze.y, heed),
+    turn: act.turn + 0.5 * gaze.x * heed,
+    nod: act.nod + 5 * gaze.y * heed,
+    waist: Math.max(0, act.roll),
+    rfoot: -16 * tap,
+    ry: -6 * tap,
+    // The ears turn back when the head turns, and fly up when it drops.
+    flutter: -0.8 * spin,
+    flap: 0.7 * drop,
+    tail: (act.tail ?? 0.4 * swing(t, 2, -0.1)) + 0.04 * (act.hip.x - late.hip.x),
+  };
+}
+
+/** Moves the resting pose towards the act. */
+function blend(s, act, on) {
+  const { open, blink } = s;
+  for (const [key, goal] of Object.entries(act))
+    if (typeof goal === 'number') s[key] = lerp(s[key] ?? 0, goal, on);
+  s.hip = between(s.hip, act.hip, on);
+  s.prop = act.prop;
+  // Her smile closes before her lips go round.
+  if (s.gasp) [s.open, s.gasp] = [Math.max(0, s.open - s.gasp), Math.max(0, s.gasp - s.open)];
+  // A mood is in her face first: half shut her eyes would look sleepy, and no smile may linger.
+  if (act.beam) s.blink = lerp(blink, act.blink, ramp(on, 0.3, 0.62));
+  if (act.frown) {
+    s.open = lerp(open, 0, ramp(on, 0, 0.2));
+    s.frown = act.frown * ramp(on, 0.14, 0.5);
+    s.bite = act.bite * ramp(on, 0.5, 0.85);
+  }
+}
+
+/** Where the elbow is when the paw is at a point. The links stretch only if that is too far. */
+function bend(shoulder, hand, side) {
+  const [upper, lower] = [58, 61];
+  const far = length(shoulder, hand);
+  const stretch = Math.max(1, far / (upper + lower - 0.1));
+  const [a, b] = [upper * stretch, lower * stretch];
+  const along = (a * a - b * b + far * far) / (2 * far);
+  const out = side * Math.sqrt(Math.max(0, a * a - along * along));
+  const [x, y] = [(hand.x - shoulder.x) / far, (hand.y - shoulder.y) / far];
+  return add(shoulder, x * along - y * out, y * along + x * out);
+}
+
+/** An arm as the directions of its two links, their lengths, and what the paw does. */
+function armTo(shoulder, { hand, side = 1, elbow = bend(shoulder, hand, side), ...rest }) {
+  const turns = [direction(shoulder, elbow), direction(elbow, hand)];
+  return { ...rest, turns, links: [length(shoulder, elbow), length(elbow, hand)] };
+}
+
+/**
+ * From one arm to another the links turn, so they keep their length. `way` tells roughly how far
+ * round they go, and `out` how far they swing out in the middle.
+ */
+function swingArm(a, b, t) {
+  const { way = [0, 0], out = [0, 0] } = b;
+  const middle = 4 * t * (1 - t);
+  const arm = {
+    ...b,
+    turns: a.turns.map((start, i) => {
+      const turned = b.turns[i] - start;
+      const whole = turned - 360 * Math.round((turned - way[i]) / 360);
+      return start + whole * t + middle * out[i];
+    }),
+    links: a.links.map((long, i) => lerp(long, b.links[i], t) + 3 * middle),
+  };
+  for (const key of ['angle', 'grip', 'open', 'cup', 'point', 'lit'])
+    arm[key] = lerp(a[key] ?? 0, b[key] ?? 0, t);
+  return arm;
+}
+
+/** Takes a paw from its resting place to its goal, and `then` to the next. `by` is how far. */
+function reach({ shoulder, elbow, hand, angle, open }, goal, on) {
+  const rest = armTo(shoulder, { hand, elbow, angle, open });
+  // First where the arm is at this moment of the act, then how much of the way there it has gone.
+  let arm = rest;
+  for (let step = goal; step; step = step.then)
+    arm = swingArm(arm, armTo(shoulder, step), step.by ?? 1);
+  const way = arm.turns.map((turned, i) => turned - rest.turns[i]);
+  arm = swingArm(rest, { ...arm, way, out: goal.out }, on);
+  const [a, b] = arm.turns.map((turned) => turned * rad);
+  const [upper, lower] = arm.links;
+  const joint = add(shoulder, upper * Math.cos(a), upper * Math.sin(a));
+  const end = add(joint, lower * Math.cos(b), lower * Math.sin(b));
+  // The far paw comes to the front while it is out in the open, clear of her body.
+  return { ...arm, shoulder, elbow: joint, hand: end, front: goal.front && on > 0.34 };
+}
+
+/** A prop grows while the paw takes it out from behind her. */
+const taken = (on) => ramp(on, 0.18, 0.76);
+/** Art in a paw: x y is the point of it that she holds. */
+function inPaw(limb, on, art, size, x = 0, y = 0) {
+  const grown = size * taken(on);
+  return grown ? at(limb.hand, limb.angle, scaled(grown, offset(-x, -y, art))) : '';
+}
+/** Something for two paws. Until the far one is in the open it stays behind her, and so does this. */
+const withPaw = ({ front }, art) => (front ? { both: art } : { far: art });
+/** A place over the paw, for what she has thrown. */
+const above = (limb, x, y) => ({ ...limb, hand: add(limb.hand, x, y) });
+/** What is in the air comes last and leaves first: no note before the headphones are on. */
+const airy = (on) => ramp(on, 0.55, 1);
+const inAir = (p, v, art) => fade(v, offset(p.x, p.y, art));
+
+/** A message on its way. */
+function bubble(x, y, size, fill, art) {
+  const shape =
+    'M-22 -28H22A15 15 0 0 1 37 -13V9A15 15 0 0 1 22 24H-12L-34 38L-28 23A15 15 0 0 1 -37 9V-13A15 15 0 0 1 -22 -28Z';
+  return size < 0.01 ? '' : offset(x, y, scaled(size, path(shape, fill) + art));
+}
+/** A note that she whistles. */
+const note = (i) =>
+  path(
+    'M4 16V-20Q4 -25 9 -22C13 -13 27 -13 20 6Q18 9 17 5Q16 -4 9 -6V16A13 9 0 1 1 4 9Z',
+    ['#e7553e', '#2f5a46', '#3b86c8'][i]
+  );
+const pale = '#fff1d2';
+const heart = path('M0 15C-24 -3 -15 -19 -7 -17Q-2 -16 0 -10Q2 -16 7 -17C15 -19 24 -3 0 15Z', pale);
+
+// What she holds, by depth: `far` and `near` lie in their paws, `both` between her arms and her
+// paws, and `air` in front of everything.
+const holds = {
+  read: (s, on) => withPaw(s.back, inPaw(s.back, on, props.book(s.prop.page), 0.94, 64, 0)),
+  listen: (s, on, t) => ({
+    air: inAir(onHead(s, 232, 210), airy(on), scaled(0.92, props.sound(t, -1))),
+  }),
+  build(s, on) {
+    const { block, hits, carried } = s.prop;
+    // Each block pops up a little later than the one before, and gives way under a beat.
+    const size = (i) => ramp(on, 0.17 * i, 0.66 + 0.15 * i);
+    const put = (letter, i, place, turned = 0) => {
+      const grown = 0.92 * size(i);
+      const [wide, high] = [grown * (1 + 0.05 * hits[i]), grown * (1 - 0.09 * hits[i])];
+      const art = group('scale(' + n(wide) + ' ' + n(high) + ')', props.block(letter, i));
+      return grown ? at(place, turned, art) : '';
+    };
+    // While she takes out the last one it hangs from her paw.
+    const { hand } = s.back;
+    const held = turn(add(hand, -8 * size(2), 96 * size(2)), block.turned, hand.x, hand.y);
+    const last = between(onBlock(block, 0, 0), held, carried);
+    return {
+      both: put('H', 0, P(262, 512)) + put('E', 1, P(350, 512)) + put('J', 2, last, block.turned),
+    };
+  },
+  match(s, on) {
+    const { ring, burst, turned } = s.prop;
+    const right = rotate(90 * turned, 0, -46, props.puzzle('right'));
+    const rays =
+      'M-104 -52L-126 -69M104 -52L126 -69M-114 4H-142M140 4H168M-98 60L-118 80M98 60L118 80';
+    return {
+      both: inPaw(s.front, on, props.puzzle('left'), pieceSize, -38, -16),
+      far: inPaw(s.back, on, right, pieceSize, 38, -16),
+      air: inAir(
+        onBody(s, 398, 372),
+        airy(on) * ring,
+        scaled(0.94 + 0.16 * burst, stroke(rays, '#efb33d', 10))
+      ),
+    };
+  },
+  write(s, on) {
+    const { written, flip } = s.prop;
+    return {
+      far: inPaw(s.back, on, props.notebook(written, flip), pad.size, pad.x, pad.y),
+      near: inPaw(s.front, on, props.pencil(), 0.9, 0, -50),
+    };
+  },
+  mic(s, on) {
+    const { fly, spin } = s.prop;
+    const mic = fly ? rotate(spin, 0, -32, props.microphone()) : props.microphone();
+    // Farther up it is farther away, and it keeps clear of her face.
+    return { far: inPaw(above(s.back, 14 * fly, -165 * fly), on, mic, 0.95 - 0.15 * fly) };
+  },
+  hear(s, on, t) {
+    // The voice comes from the learner's side and disappears in the microphone.
+    const { hand, angle } = s.back;
+    const voice = rotate(-26, 0, 0, scaled(1.1, props.waves(2 - 2 * t)));
+    return {
+      far:
+        inAir(turn(add(hand, 0, -72), angle, hand.x, hand.y), airy(on), voice) +
+        inPaw(s.back, on, props.microphone(), 0.95),
+    };
+  },
+  think(s, on, t) {
+    // The notes leave her lips and pass below the thought.
+    const tune = [0.03, 0.17, 0.31].map((start, i) => {
+      const u = bound((t - start) / 0.25);
+      const way = onHead(s, 462 + 112 * u ** 0.7, 244 - 26 * u - 9 * Math.sin(tau * u));
+      return inAir(way, airy(on) * hold(u, 0, 0.2, 0.7, 1), scaled(0.3 + 0.7 * u ** 0.7, note(i)));
+    });
+    const cloud = scaled(ramp(on, 0.2, 1), props.thought(t));
+    return { air: offset(484, 150 + 3 * swing(t), cloud) + tune.join('') };
+  },
+  card(s, on) {
+    const { fly, turned } = s.prop;
+    return { far: inPaw(above(s.back, 0, -120 * fly), on, props.card(turned), 0.9) };
+  },
+  chat(s, on, t) {
+    const { pling, syllable } = s.prop;
+    const phone = rotate(3 * pling * swing(t, 40), 0, -30, props.phone(0.5 * pling));
+    // Her voice is in the bubble from the first word on. It leaves when she sends it.
+    const sent = ramp(t, 0.48, 0.58);
+    const bars = stroke('M-22 -4V4M-11 -11V11M0 -5V5M11 -13V13M22 -4V4', pale, 6);
+    const said = offset(0, -2, group('scale(1 ' + n(0.6 + 0.5 * syllable) + ')', bars));
+    const [mine, answer] = [ramp(t, 0.19, 0.25) * (1 - sent), hold(t, 0.61, 0.66, 0.84, 0.92)];
+    const messages =
+      bubble(544 + 20 * sent, 140 - 60 * sent, mine, '#3b86c8', said) +
+      bubble(548, 236 - 6 * answer, answer, '#e7553e', heart);
+    return {
+      ...withPaw(s.back, inPaw(s.back, on, phone, 0.95, 29.5, 10)),
+      air: fade(airy(on), messages),
+    };
+  },
+  search(s, on) {
+    const { hand, angle } = s.front;
+    const size = 0.9 * taken(on);
+    if (!size) return {};
+    // The glass shows what is behind it, larger and upright.
+    const { x, y } = turn(add(hand, 0, size * props.lens.y), angle, hand.x, hand.y);
+    const larger = `rotate(${n(-angle)}) scale(${n(1.7 / size)}) translate(${n(-x)} ${n(-y)})`;
+    const view = disk(0, 0, 46, '#e9f5fb') + `<use href="#ka-self" transform="${larger}"/>`;
+    return { near: inPaw(s.front, on, props.magnifier(view), 0.9) };
+  },
+  doze: (s, on, t) => ({ air: inAir(P(478, 200), airy(on), props.sleep(t)) }),
+};
+
+/** Puts a part in the first of two layers, or else in the second. */
+const layer = (first, art) => (first ? [art, ''] : ['', art]);
+
+/** The drawing during an act. */
+function busy(event, t, gaze, on) {
+  const s = poseAt(event, t, gaze, on);
+  const { far = '', near = '', both, air = '' } = holds[event]?.(s, on, t % 1) ?? {};
+  // `grip` turns a paw around what it holds.
+  const holding = (limb, side) => paw({ ...limb, angle: limb.angle + (limb.grip ?? 0) }, side);
+  const { front, over } = s.back;
+  const [farArm, nearArm] = [links(s.back, false), links(s.front, true)];
+  const [backForearm, forearm] = layer(!front || !over, farArm.lower);
+  const [backPaw, farPaw] = layer(!front, far + holding(s.back, false));
+  const [sleeveUnderChin, sleeve] = layer(s.front.under, nearArm.upper);
+  const [pawBehind, nearPaw] = layer(s.front.behind, holding(s.front, true));
+  const self =
+    tail(s) +
+    legs(s) +
+    farArm.upper +
+    backForearm +
+    backPaw +
+    offset(s.hip.x, s.hip.y, rotate(s.roll, 380, 413, shirt(s))) +
+    sleeveUnderChin +
+    at(s.head.pivot, s.head.angle, offset(-371, -253, head(s)));
+  const arm = sleeve + nearArm.lower;
+  const art =
+    // The glass repeats this part.
+    (event === 'search' ? '<g id="ka-self">' + self + '</g>' : self) +
+    forearm +
+    (both ? arm + pawBehind + both + farPaw : farPaw + arm + near) +
+    nearPaw +
+    air;
+  return defs + (holds[event] ? props.defs : '') + offset(-origin, 0, art);
 }
 
 /**
@@ -1309,13 +2306,17 @@ export function karolinaContact(t) {
   };
 }
 
-/** One continuous drawing of Karolina, with normalized scene time in [0,1]. */
-export function karolina(event, t, take, gaze) {
-  const s = poseAt(event, t, gaze);
-  const behind = arm(s, false) + (s.farPawVisible ? '' : paw(s.back, false));
+/**
+ * One continuous drawing of Karolina, with normalized scene time in [0,1]. `gaze` is where the
+ * learner points, and `on` from 0 to 1 how deep she is in an act beside an exercise or in a mood.
+ */
+export function karolina(event, t, take, gaze, on = 1) {
+  if (on > 0 && lasts(event)) return busy(event, t, gaze, on);
+  const s = poseAt(event, t, gaze, on);
+  const behind = arm(s.back, false) + (s.farPawVisible ? '' : paw(s.back, false));
   const body = offset(s.hip.x, s.hip.y, rotate(s.roll, 380, 413, shirt(s)));
   const face = at(s.head.pivot, s.head.angle, offset(-371, -253, head(s)));
-  let front = arm(s, true);
+  let front = arm(s.front, true);
   if (s.plane) {
     const { palm, thumb } = throwingPaw(s);
     front += palm + airplane(s.plane) + thumb;

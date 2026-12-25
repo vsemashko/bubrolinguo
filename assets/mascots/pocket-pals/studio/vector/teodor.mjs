@@ -1,7 +1,10 @@
 // Teodor Mostowski. All distances use the same 500 x 540 stage, feet at y=506.
 // The head is drawn level, then turns about its own pivot. The sheet, the pencil
 // and each grip have independent local coordinate systems.
-import { isPresence, presence } from './presence.mjs';
+import { isDoing, isMood, isPresence, presence } from './presence.mjs';
+import { kit } from './props.mjs';
+
+const props = kit('te-', '#3b86c8');
 
 const rad = Math.PI / 180;
 const tau = Math.PI * 2;
@@ -79,22 +82,26 @@ const defs =
 function eye(x, y, side, s) {
   const closed = Math.max(s.blink, side < 0 ? s.leftWink : s.rightWink);
   const worry = s.worry;
-  const w = (side < 0 ? 16.5 : 15) + 1.9 * closed + 4 * worry;
-  const h = mix(20.7 + 2.6 * worry, 2.55, closed);
+  const w = (side < 0 ? 16.5 : 15) + (1.9 + 6 * s.joy) * closed + 4 * worry;
+  const h = mix(20.7 + 2.6 * worry, 2.55 + 0.9 * s.sleepy + 2.9 * s.joy, closed);
   const brow = side * (s.thought * 6 - s.surprise * 3);
   const lid = y + 1 + s.lookY * 1.6;
   const cx = x + (s.lookX * (side < 0 ? 9 : 7) - 2 * side * worry) * (1 - closed);
-  const cy = lid + s.lookY * 7.9 * (1 - closed);
+  const cy = lid + (s.lookY * 7.9 + 2 * s.joy) * (1 - closed);
   const gleam = side < 0 ? 4 : 3;
   // The eye closes to a single curved lash. The glint stays behind the
   // upper lid and disappears when it passes over the light.
-  const arc = closed * (-6.3 + 3.5 * s.thought + 14 * worry);
+  const arc = closed * (-6.3 + 3.5 * s.thought + 14 * worry + 13 * s.sleepy - 11.5 * s.joy);
   const a = 0.5523 * w,
     b = 0.5523 * h;
   const outer = arc * 0.48 + closed;
-  const contour = `M${-w} ${closed}
-    C${-w} ${outer - b} ${-a} ${arc - h} 0 ${arc - h}
-    S${w} ${outer - b} ${w} ${closed}
+  // A lowered lid flattens the upper half. Its lashes keep the eye wide.
+  const lowered = s.lid * (1 - closed);
+  const top = 1 - 1.6 * lowered;
+  const upper = `M${-w} ${closed}
+    C${-w} ${outer - b * top} ${-a} ${arc - h * top} 0 ${arc - h * top}
+    S${w} ${outer - b * top} ${w} ${closed}`;
+  const contour = `${upper}
     C${w} ${outer + b} ${a} ${arc + h} 0 ${arc + h}
     S${-w} ${outer + b} ${-w} ${closed}Z`;
   const mask = side < 0 ? 'te-lid-l' : 'te-lid-r';
@@ -103,25 +110,37 @@ function eye(x, y, side, s) {
       ? `<clipPath id="${mask}">${path(contour, '#000')}</clipPath><g clip-path="url(#${mask})">` +
         oval(
           gleam,
-          -7 + closed * 4,
+          -7 + closed * 4 + 19 * lowered,
           5.65 + worry,
           (5.65 + worry) * (1 - ramp(closed, 0.22, 0.76)),
           '#fff9df'
         ) +
         fade(worry, circle(-6, 4, 3.55, '#fff6dd') + ink('M-10 15 Q-2 21 9 15', '#c07338', 3.3)) +
+        // The cheek of a laughing face rises in front of the eye.
+        fade(s.joy, oval(0, 27, 25, 14, '#d9691f') + ink('M-19 19Q0 7 19 19', '#a34a12', 3)) +
         '</g>'
       : '';
-  const eyebrow =
+  const hairs =
     side < 0
-      ? path('M-16 5 Q-11 -7 2 -8 Q11 -8 16 -1 C7 -3 -5 0 -16 5', '#78300b')
-      : path('M-14 -1 Q-7 -10 4 -7 Q14 -4 16 6 Q4 -2 -14 -1', '#78300b');
+      ? 'M-16 5 Q-11 -7 2 -8 Q11 -8 16 -1 C7 -3 -5 0 -16 5'
+      : 'M-14 -1 Q-7 -10 4 -7 Q14 -4 16 6 Q4 -2 -14 -1';
+  const eyebrow = path(hairs, '#78300b') + fade(s.grief, path(hairs, '#4a1b0c'));
+  // That hurts: once the near eye is shut, it folds into a sharp bend.
+  const wince = side < 0 ? s.wince * ramp(s.leftWink, 0.85, 1) : 0;
+  const ball = wince
+    ? ink(`M-15 ${3 - 13 * wince}L${17 - 6 * wince} 3L-15 ${3 + 9 * wince}`, '#4a1b0c', 7.4)
+    : path(contour, paint('eye')) +
+      shine +
+      (lowered > 0.02 ? ink(upper, '#3a170d', 5 * Math.min(1, 6 * lowered)) : '');
   return (
-    at(cx, cy, 0, path(contour, paint('eye')) + shine) +
+    at(cx, cy, 0, ball) +
     at(
       x - 4 * side * worry,
       y - 48 + s.brow + brow,
       side * (3 + s.thought * 13 + 24 * worry),
-      worry === 0 ? eyebrow : group(`scale(${1 + 0.47 * worry} ${1 + 0.38 * worry})`, eyebrow)
+      worry === 0
+        ? eyebrow
+        : group(`scale(${1 + 0.47 * worry} ${1 + 0.38 * worry + 0.3 * s.grief})`, eyebrow)
     )
   );
 }
@@ -132,9 +151,20 @@ function glasses(s) {
   const rim = (q, r) =>
     oval(q.x, q.y, r, r, 'none', `stroke="${wire}" stroke-width="5.8"`) +
     ink(`M${q.x - r + 7} ${q.y - 14} q 6 -14 22 -20`, '#ffecb3', 2, 'opacity=".24"');
+  // Light that runs over the lenses: two bars, cut off at the rims.
+  const shine = (id, q, r) =>
+    `<clipPath id="te-lens-${id}">${circle(q.x, q.y, r, '#000')}</clipPath><g clip-path="${paint('lens-' + id)}">` +
+    at(
+      q.x + mix(-80, 80, s.sweep),
+      q.y,
+      28,
+      path('M-14 -60H6V60H-14Z M13 -60H20V60H13Z', '#fffbe8')
+    ) +
+    '</g>';
   return group(
     `translate(0 ${n(s.frames)})`,
-    path('M177 175 Q144 183 130 193 L134 193 L179 183Z', wire) +
+    (s.glint > 0.01 ? fade(0.75 * s.glint, shine('l', L, 40) + shine('r', R, 37)) : '') +
+      path('M177 175 Q144 183 130 193 L134 193 L179 183Z', wire) +
       ink('M378 174 L389 178', wire, 6) +
       rim(L, 42.4) +
       rim(R, 39.6) +
@@ -147,10 +177,12 @@ function mouth(s) {
   const puff = s.startle * (1 - f);
   const relax = Math.max(f, puff);
   const tuck = ramp(relax, 0, 0.32);
-  const teeth = mix(mix(241 + open * 22, 231, s.gasp), 228, tuck);
-  const low = mix(mix(242 + open * 26, 271, s.gasp), 218, tuck);
-  const lip = 15 * s.gasp;
-  const contour = `M244 228 C${251 - lip} ${low} ${294 + lip * 2} ${low + 10 * (1 - s.gasp)} 313 226 L302 205 L267 206 Z`;
+  // A laugh is wider and deeper than a smile, and the tongue shows.
+  const teeth = mix(mix(241 + open * 22 - 7 * s.joy, 231, s.gasp), 228, tuck);
+  const low = mix(mix(242 + open * 26 + 12 * s.joy, 271, s.gasp), 218, tuck);
+  const lip = 15 * s.gasp,
+    wide = 13 * s.joy;
+  const contour = `M${244 - wide} 228 C${251 - lip - wide} ${low} ${294 + lip * 2 + wide} ${low + 10 * (1 - s.gasp)} ${313 + wide} 226 L302 205 L267 206 Z`;
   const smile =
     path(contour, '#511b0b') +
     path(`M264 229 L269 ${teeth - 2} Q280 ${teeth + 2} 296 ${teeth - 1} L304 226Z`, '#fffefa') +
@@ -159,6 +191,12 @@ function mouth(s) {
       s.gasp * (1 - tuck),
       `<clipPath id="te-mouth">${path(contour, '#000')}</clipPath><g clip-path="url(#te-mouth)">` +
         oval(281, 254, 17, 4.1, '#e58a66') +
+        '</g>'
+    ) +
+    fade(
+      s.joy,
+      `<clipPath id="te-laugh">${path(contour, '#000')}</clipPath><g clip-path="${paint('laugh')}">` +
+        oval(283, 277, 25, 14, '#e8775f') +
         '</g>'
     );
   const m = 1 - s.purse * 0.35 - s.gasp * 0.58;
@@ -180,7 +218,7 @@ function mouth(s) {
           227,
           0,
           group(
-            `scale(${f + 0.42 * puff} ${relax})`,
+            `scale(${(f + 0.42 * puff) * (1 - 0.36 * s.small)} ${relax * (1 - 0.24 * s.small)})`,
             path(
               `M-39 ${17 - 6 * puff} C${-24 - 15 * puff} -11 ${22 + 14 * puff} -13 36 ${16 - 5 * puff}
         Q${41 - 5 * puff} ${26 - 8 * puff} 31 24 C12 ${5 + 29 * puff} -11 ${4 + 30 * puff} -33 24
@@ -209,18 +247,35 @@ function mouth(s) {
     circle(326, 215, 2.4, '#a04a1a')
   );
 }
+/** The muzzle while two paws push the cheeks together. */
+const squeezed = (k, art) =>
+  at(286, 222, 0, group(`scale(${n(1 - 0.17 * k)} ${n(1 + 0.08 * k)}) translate(-286 -222)`, art));
+const skin =
+  'M155 118 C202 83 293 71 341 103 C373 123 375 161 385 188 C409 238 377 281 314 291 C269 299 179 291 144 264 C103 245 110 194 136 166 C147 151 151 142 155 118Z';
+/** What the beret has to hide: hair that no comb has ever got straight. */
+const hair =
+  path(
+    'M150 140 C132 138 126 118 143 108 C134 101 138 87 150 81 C150 88 154 94 161 95 C160 84 171 74 184 74 C180 80 181 85 186 88 C196 81 214 77 236 79 L284 84 L286 126 Q197 73 150 140Z',
+    '#a54410'
+  ) + ink('M148 126 Q149 109 161 95 M171 108 Q174 96 186 88', '#8a360f', 3.4);
+/** A point of the beret on the head. It is tipped at its near end and stays put at the far one. */
+const onBeret = (s, x, y) => {
+  const p = space(259, 99, s.cap, 259, 99).map(x, y);
+  return space(368, 100, s.tip, 368, 100).map(p.x, p.y);
+};
 function head(s) {
   const droop = s.slump;
+  const up = 6 * s.joy + 5 * s.squeeze;
   const face = at(
     s.yaw,
     s.pitch,
     0,
-    oval(184, 216, 18, 16, '#fc8c53') +
-      oval(362, 214, 14, 15, '#fc8c53') +
+    oval(184 + 9 * s.squeeze, 216 - up, 18 + 4 * s.blush, 16 + 3 * s.blush, '#fc8c53') +
+      oval(362 - 7 * s.squeeze, 214 - up, 14 + 3 * s.blush, 15 + 3 * s.blush, '#fc8c53') +
       eye(220, 172, -1, s) +
       eye(328, 170, 1, s) +
       glasses(s) +
-      mouth(s)
+      (s.squeeze ? squeezed(s.squeeze, mouth(s)) : mouth(s))
   );
   const whisker = path(
     'M145 201Q113 194 94 212Q116 203 145 201 M150 210Q108 219 103 240Q123 219 150 210 M375 201 Q397 189 416 200Q394 197 375 201 M377 208 Q401 208 411 224 Q393 214 377 208',
@@ -239,16 +294,16 @@ function head(s) {
       'M108 101 C157 111 345 59 374 85 Q352 80 325 84 C225 90 163 131 137 131 Q111 130 108 101',
       paint('hatEdge')
     );
-  const hat = group(pivot(s.cap, 259, 99), wool);
-  return (
+  const worn = group(pivot(s.cap, 259, 99), wool);
+  const hat = s.tip ? hair + group(pivot(s.tip, 368, 100), worn) : worn;
+  const ear =
     oval(137, 163 + droop * 16, 32, 31, paint('ear')) +
-    oval(134, 165 + droop * 16, 21, 19, '#9b3c10') +
+    oval(134, 165 + droop * 16, 21, 19, '#9b3c10');
+  return (
+    (s.perk ? at(-9 * s.perk, -6 * s.perk, 0, ear) : ear) +
     oval(366, 139 + droop * 15, 29, 30, paint('ear')) +
     oval(366, 143 + droop * 15, 18, 20, '#993e11') +
-    path(
-      'M155 118 C202 83 293 71 341 103 C373 123 375 161 385 188 C409 238 377 281 314 291 C269 299 179 291 144 264 C103 245 110 194 136 166 C147 151 151 142 155 118Z',
-      paint('fur')
-    ) +
+    path(skin, paint('fur')) +
     path('M150 140 Q197 73 286 126Q325 92 353 117Q336 88 281 81 L170 91 L133 133Z', '#a54410') +
     path(
       'M145 264 Q122 242 140 222 Q130 247 156 272 M375 258 Q391 233 377 220 Q397 239 375 258',
@@ -298,7 +353,9 @@ function foot(x, y, side, hip, s) {
           `M${x - 11} ${y - 1} Q${x - 16} ${y - 13} ${x - 3} ${y - 23} Q${x - 12} ${y - 10} ${x - 9} ${y - 1}`,
           '#55220a'
         )
-    )
+    ) +
+    // Still flat, the sole hides at the edge of the toes.
+    fade(5 * s.toes, sole(x + 3, y + 3 - 8 * (1 - s.toes), side, 0.56 * s.toes))
   );
 }
 
@@ -348,14 +405,18 @@ function elbow(a, b, side) {
   const mid = between(a, b, 0.5);
   return move(mid, (px - x * towards) * span * 0.86, (py - y * towards) * span * 0.86);
 }
-function segment(a, b, r, s, color) {
+const heading = (a, b, cut = -180) => {
+  const angle = Math.atan2(b.y - a.y, b.x - a.x) / rad;
+  return angle < cut ? angle + 360 : angle;
+};
+function segment(a, b, r, s, color, cut) {
   const x = b.x - a.x,
     y = b.y - a.y,
     d = Math.hypot(x, y);
   return at(
     a.x,
     a.y,
-    Math.atan2(y, x) / rad,
+    heading(a, b, cut),
     path(
       `M0 ${-r} C${0.4 * d} ${-r - 1} ${0.85 * d} ${-s} ${d} ${-s} A${s} ${s} 0 0 1 ${d} ${s} Q${d * 0.6} ${r + 1} 0 ${r} A${r} ${r} 0 0 1 0 ${-r}`,
       color
@@ -410,9 +471,13 @@ function arm(a, w, side, s, event, writing = false) {
     e.x = (a.x + w.x) * 0.5 + 12 + 33 * ease((w.x - a.x + 115) / 140);
     e.y = a.y + Math.sqrt(76 ** 2 - (e.x - a.x) ** 2);
   }
+  return sleeved(a, e, w, side);
+}
+// The cuts say where the angles of the two links start again from below.
+function sleeved(a, e, w, side, cuts = []) {
   const sleeve = between(a, e, 0.54);
   const d = Math.hypot(sleeve.x - a.x, sleeve.y - a.y);
-  const angle = Math.atan2(e.y - a.y, e.x - a.x) / rad;
+  const angle = heading(a, e, cuts[0]);
   const far = side > 0;
   const color = far ? '#9e4411' : '#c35c18';
   const cuff = at(
@@ -430,8 +495,8 @@ function arm(a, w, side, s, event, writing = false) {
       )
   );
   return {
-    upper: segment(a, e, 29, 25, color) + cuff,
-    lower: segment(e, w, 24.8, 20.5, far ? paint('backPaw') : paint('paw')),
+    upper: segment(a, e, 29, 25, color, cuts[0]) + cuff,
+    lower: segment(e, w, 24.8, 20.5, far ? paint('backPaw') : paint('paw'), cuts[1]),
     e,
     w,
   };
@@ -871,6 +936,20 @@ function acting(event, t, take, gaze) {
     wave: 0,
     contact: 0,
     highFive: 0,
+    lid: 0,
+    sleepy: 0,
+    blush: 0,
+    perk: 0,
+    glint: 0,
+    sweep: 0,
+    joy: 0,
+    grief: 0,
+    wince: 0,
+    small: 0,
+    squeeze: 0,
+    tip: 0,
+    shrug: 0,
+    toes: 0,
   };
   if (event === 'signature') {
     const study = stay(0.064, 0.196, 0.521, 0.69),
@@ -1078,10 +1157,15 @@ function acting(event, t, take, gaze) {
   return s;
 }
 
+/** The frames of the body and the head. */
+const stand = (s) => ({
+  suit: space(276 + s.x, 429 + s.dip - s.lift, s.turn, 276, 429),
+  skull: space(253 + s.x + s.turn * 1.65, 180 + s.dip + s.nod - s.lift, s.tilt, 255, 180),
+});
+
 function layout(event, t, take, gaze) {
   const s = acting(event, t, take, gaze);
-  const suit = space(276 + s.x, 429 + s.dip - s.lift, s.turn, 276, 429);
-  const skull = space(253 + s.x + s.turn * 1.65, 180 + s.dip + s.nod - s.lift, s.tilt, 255, 180);
+  const { suit, skull } = stand(s);
   const draftingPose = event === 'signature' ? drafting(t, s) : null;
   const leftShoulder = suit.map(182, 322);
   const rightShoulder = draftingPose ? suit.map(352, 306) : suit.map(358, 309);
@@ -1177,7 +1261,1025 @@ export function teodorContact(t) {
   };
 }
 
-export function teodor(event, t, take = 1, gaze = undefined) {
+const legs = (s, suit) =>
+  foot(351 + s.x * 0.11 - 11 * s.tuck, 503 - s.lift - 14 * s.tuck, 1, suit.map(334, 448), s) +
+  foot(210 + s.x * 0.11 + 18 * s.tuck, 506 - s.lift - 9 * s.tuck, -1, suit.map(242, 448), s);
+const onStage = (art) => group(`translate(250 506) scale(${scale}) translate(-250 -506)`, art);
+
+// What he does while the learner works on an exercise, and how he feels after the answer. An act
+// starts from the resting pose of the same phase, and `on` brings in what it adds. He takes his props
+// from behind his back. They are placed in the frames of the body and the head, so nothing loses
+// touch while he sways.
+
+/**
+ * The pose of each act. The groups (body, lean, face, lids, glasses, mouth and loose) are added to
+ * the resting pose. `look` is where the prop is, and `glance` turns the eyes from there to the
+ * learner. All other numbers move the props.
+ */
+function doing(act, t) {
+  const pulse = (a, b, c) => arch(t, a, b, c);
+  const stay = (a, b, c, d) => hold(t, a, b, c, d);
+  const sin = (freq = 1, phase = 0) => Math.sin((t * freq + phase) * tau);
+  const blinks = (...at) => Math.max(...at.map((b) => pulse(b - 0.028, b, b + 0.03)));
+  if (act === 'read') {
+    // Three lines and a page. He reads from his left to his right, for us the other way round.
+    // The new page has a surprise, and he has to tell somebody.
+    const line = (a) => ramp(t, a + 0.11, a + 0.14) - ramp(t, a, a + 0.11);
+    const along = line(0) + line(0.14) + line(0.28) + ramp(t, 0.6, 0.66) - ramp(t, 0.42, 0.46);
+    const news = pulse(0.55, 0.63, 0.74);
+    const tell = stay(0.68, 0.76, 0.87, 0.97);
+    return {
+      leaf: ramp(t, 0.45, 0.6),
+      pinch: stay(0.4, 0.45, 0.52, 0.62),
+      push: stay(0.7, 0.79, 0.87, 0.95),
+      look: point(0.6 + 1.2 * along, 1.3 - 0.5 * news),
+      glance: tell,
+      blink: blinks(0.435, 0.68),
+      body: { dip: 3 - 3 * tell, nod: 8 - 5 * news - 8 * tell, tilt: 6 - 3 * tell + 1.2 * along },
+      lean: { x: 3 * along },
+      face: { brow: -5 * news - 3 * tell, lid: 0.38 * (1 - tell) * (1 - 0.8 * news) },
+      glasses: { frames: 10 * ramp(t, 0.04, 0.42) * (1 - ramp(t, 0.8, 0.85)) },
+      mouth: { open: 0.75 * tell - 0.18, gasp: 0.7 * news, purse: 0.4 * (1 - tell) },
+      loose: { cap: 2 * news - 2 * tell, tail: 6 * news + 4 * sin(2) * tell, tie: 3 * sin() },
+    };
+  }
+  if (act === 'listen') {
+    // Music can be measured too: his ruler is the metronome, and the tail slaps every beat. Then the
+    // best bit makes him dance, and he hopes that nobody saw it.
+    const tick = sin(2);
+    const beat = (0.5 + 0.5 * sin(4)) ** 2;
+    const love = stay(0.3, 0.39, 0.7, 0.79);
+    const dance = love * sin(4, 0.1);
+    const shy = stay(0.74, 0.82, 0.93, 1);
+    return {
+      love,
+      ruler: tick + 0.5 * dance,
+      look: point(0.75 + 0.15 * tick, -0.1),
+      glance: Math.max(0.15, shy),
+      blink: Math.max(love, blinks(0.16, 0.89)),
+      body: { dip: (3 + 5 * love) * beat, nod: (2 + 5 * love) * beat - 5 * love - 3 * shy },
+      lean: { x: 2 * tick + 9 * dance, tilt: 6 * dance + 3 * love, turn: 2.5 * dance },
+      face: { brow: -4 * love - 3 * shy, thought: 0.5 - 0.5 * love, blush: 0.6 * love + 1.2 * shy },
+      mouth: { open: 0.7 * love + 0.2 * shy - 0.16, purse: 0.6 - 0.6 * love },
+      loose: { stem: 9 * dance, tail: 1 - 6 * sin(4, 0.12), tie: 2 * tick + 6 * dance },
+    };
+  }
+  if (act === 'build') {
+    // DOM, a house. He sets the missing block straight by eye, lowers it into the gap and presses
+    // it home. The others jump, and he moves one of them that has never stood crooked.
+    const check = stay(0.06, 0.13, 0.26, 0.33);
+    const press = pulse(0.44, 0.52, 0.6);
+    const oops = pulse(0.51, 0.56, 0.66);
+    const fuss = stay(0.6, 0.67, 0.75, 0.82);
+    const proud = stay(0.7, 0.78, 0.88, 0.96);
+    return {
+      down: ramp(t, 0.3, 0.5) * (1 - ramp(t, 0.9, 1)),
+      askew: 6 * pulse(0.15, 0.21, 0.28) - 9 * pulse(0, 0.1, 0.19),
+      rock: stay(0.505, 0.52, 0.53, 0.66) * sin(12),
+      nudge: fuss * sin(10, 0.2),
+      press,
+      fuss,
+      look: point(-0.1 - 0.75 * fuss, 1.2),
+      glance: Math.max(0.1, proud),
+      blink: blinks(0.65, 0.9),
+      body: { dip: 4 + 8 * press - 4 * proud + 5 * fuss, nod: 6 + 5 * press - 8 * proud },
+      lean: { tilt: 5 - 9 * check + 3 * press - 4 * fuss, turn: -1.5 * fuss },
+      face: { brow: -3 * proud - 2 * check - 6 * oops, thought: 0.8 * check, blush: proud },
+      lids: { leftWink: check, lid: 0.2 * (1 - proud) * (1 - check) * (1 - oops) },
+      mouth: { open: 0.7 * proud - 0.18, gasp: 0.8 * oops, purse: 0.8 * check + 0.5 * fuss },
+      loose: { cap: 3 * press - 2 * proud, tail: 7 * press - 6 * proud, tie: 6 * press },
+    };
+  }
+  if (act === 'match') {
+    // It does not fit at first. He shuts one eye, turns the piece straight, and then it clicks. That
+    // he has to show to somebody.
+    const near = ramp(t, 0.12, 0.27) - 0.5 * pulse(0.27, 0.31, 0.38);
+    const bump = pulse(0.25, 0.28, 0.35);
+    const aim = stay(0.33, 0.39, 0.46, 0.51);
+    const joy = stay(0.55, 0.63, 0.82, 0.9);
+    const apart = ramp(t, 0.86, 0.99);
+    const click = pulse(0.525, 0.555, 0.67);
+    return {
+      gap: mix(74 - 57 * near - 17 * ramp(t, 0.46, 0.54), 74, apart),
+      skew: mix(17 - 17 * ramp(t, 0.35, 0.47), 17, apart) - 5 * bump,
+      spark: ramp(t, 0.525, 0.67),
+      click,
+      joy,
+      // From one piece to the other and back.
+      look: point(0.8 * stay(0.02, 0.05, 0.08, 0.11) - 0.8 * pulse(0.08, 0.12, 0.17), 1.05),
+      glance: Math.max(0.1, stay(0.58, 0.66, 0.8, 0.88)),
+      blink: Math.max(blinks(0.29, 0.92), stay(0.66, 0.69, 0.74, 0.77)),
+      body: { dip: 3 + 5 * pulse(0.42, 0.5, 0.56) - 9 * pulse(0.52, 0.58, 0.68), nod: 6 - 9 * joy },
+      lean: { tilt: 5 - 11 * aim - 2 * joy + 3 * bump, x: -3 * bump },
+      face: { brow: -5 * bump - 3 * joy - 2 * aim, thought: 0.9 * aim, blush: 1.3 * joy },
+      lids: { leftWink: aim, lid: 0.25 * (1 - joy) * (1 - aim) * (1 - bump) },
+      mouth: { open: 0.85 * joy - 0.18, gasp: 0.6 * bump, purse: 0.7 * aim + 0.3 * bump },
+      loose: { stem: 14 * click, tail: 5 * joy * sin(3) - 6 * click, tie: 8 * click },
+    };
+  }
+  if (act === 'write') {
+    // A thought, three rows and a firm full stop. Then he measures the learner over his pencil, as
+    // architects do, and turns the sheet while the hand is away.
+    const written = 0.35 * ramp(t, 0.09, 0.54) + 0.65 * clamp((t - 0.09) / 0.45);
+    const nib = props.nib(written);
+    const muse = 1 - ramp(t, 0.05, 0.1) + ramp(t, 0.94, 1);
+    const hop = pulse(0.54, 0.56, 0.585);
+    const stop = pulse(0.575, 0.595, 0.65);
+    const end = between(nib, point(26, -36), ramp(t, 0.54, 0.58));
+    // Afterwards the pencil, the eyes and the head go back to where the first row begins.
+    const next = between(end, props.nib(0), ramp(t, 0.7, 0.86));
+    const measure = stay(0.625, 0.715, 0.85, 0.95);
+    return {
+      written,
+      flip: ramp(t, 0.77, 0.88),
+      stop: ramp(t, 0.58, 0.596),
+      tip: move(next, 0, 3 * stop - 15 * hop - 16 * nib.lift - 12 * muse),
+      measure,
+      slide: measure * sin(4, 0.1),
+      look: point(next.x / 60 - 0.25 + 0.5 * muse, 1.25 - 1.5 * muse),
+      glance: Math.max(0.1, measure),
+      blink: blinks(0.28, 0.64, 0.95),
+      body: { dip: 4 + 5 * stop - 5 * measure, nod: 7 + 6 * stop - 9 * measure - 3 * muse },
+      lean: { tilt: 6 + 0.04 * next.x - 7 * measure, x: -3 * measure, turn: -2 * measure },
+      face: { brow: 2 * stop - 3 * measure - 2 * muse, thought: 0.5 + 0.4 * measure },
+      lids: { leftWink: measure, lid: 0.36 * (1 - measure) * (1 - muse) },
+      glasses: { frames: 4 * (1 - measure) },
+      mouth: { open: 0.5 * measure - 0.16, purse: 0.7 - 0.7 * measure },
+      loose: { stem: 6 * stop - 4 * measure, tail: 4 * sin() + 5 * measure, tie: 3 * sin(2) },
+    };
+  }
+  if (act === 'mic') {
+    // Raz, dwa: he knocks at the microphone to hear that it works. Then it is the learner's turn.
+    const offer = stay(0.27, 0.39, 0.84, 0.96);
+    const nods = pulse(0.48, 0.54, 0.61) + 0.8 * pulse(0.63, 0.69, 0.76);
+    const knock = pulse(0.13, 0.15, 0.19) + pulse(0.215, 0.235, 0.275);
+    return {
+      offer,
+      nods,
+      knock,
+      tap: pulse(0.09, 0.14, 0.18) + pulse(0.18, 0.225, 0.265),
+      invite: ramp(t, 0.26, 0.41) * (1 - ramp(t, 0.82, 0.97)),
+      look: point(mix(0.35, 0.5, offer), mix(1.1, 0.2, offer)),
+      glance: 0.85 * offer,
+      blink: blinks(0.15, 0.32, 0.79),
+      body: { dip: 3 + 5 * nods, nod: 5 - 5 * offer + 11 * nods + 2 * knock, tilt: 5 + 3 * offer },
+      lean: { x: 5 * offer, turn: 2 * offer },
+      face: { brow: 3 * nods - 5 * offer - 2 * knock, lid: 0.25 * (1 - offer) },
+      mouth: { open: 0.6 * offer + 0.25 * nods - 0.2, purse: 0.5 * (1 - offer) },
+      loose: { cap: -3 * offer - 2 * nods, tail: 6 * offer * sin(2), tie: 5 * nods - 3 * offer },
+    };
+  }
+  if (act === 'hear') {
+    // He has built a telephone from two tins and a string. A word runs along the string into his
+    // ear, and he nods. One is hard: he presses the tin closer. Then he has it, and is glad.
+    const word = (from) => clamp((t - from) / 0.17);
+    const nods =
+      pulse(0.21, 0.27, 0.36) + 0.8 * pulse(0.36, 0.42, 0.5) + 1.3 * pulse(0.77, 0.83, 0.94);
+    const hard = stay(0.5, 0.57, 0.66, 0.73);
+    const glad = stay(0.76, 0.83, 0.92, 1);
+    return {
+      words: [word(0.08), word(0.23), word(0.4), word(0.63)],
+      nods,
+      hard,
+      look: point(-0.35, 0.05),
+      glance: 0.9 - 0.5 * hard,
+      blink: Math.max(blinks(0.1, 0.45), stay(0.8, 0.83, 0.9, 0.93)),
+      body: { dip: 4 + 5 * nods, nod: 2 + 10 * nods + 3 * hard, tilt: 2 * nods - 4 - 5 * hard },
+      lean: { x: 2 - 5 * hard, turn: -3 - 1.5 * hard },
+      face: { brow: 3 * nods - 2 + 2 * hard, thought: 0.9 * hard, blush: glad, perk: 1 },
+      lids: { leftWink: hard, lid: 0.25 * hard },
+      mouth: { open: 0.1 + 0.35 * nods + 0.3 * glad - 0.25 * hard, purse: 0.8 * hard },
+      loose: { cap: 1.5 * nods - 2, tail: 9 + 6 * nods, tie: 3 + 5 * nods },
+    };
+  }
+  if (act === 'think') {
+    // A finger taps at the chin. Something looks odd, so he pushes his glasses up and looks again.
+    const tap = pulse(0.05, 0.09, 0.13) + pulse(0.14, 0.18, 0.22) + pulse(0.3, 0.34, 0.38);
+    const sharp = stay(0.52, 0.6, 0.8, 0.92);
+    const slip = ramp(t, 0.05, 0.4) * (1 - ramp(t, 0.53, 0.59));
+    return {
+      tap,
+      push: stay(0.4, 0.51, 0.62, 0.74),
+      look: point(0.85, -0.85),
+      glance: Math.max(0.12, stay(0.52, 0.6, 0.76, 0.86)),
+      blink: blinks(0.27, 0.52, 0.91),
+      body: { dip: 3 + 2 * sharp, nod: 1 + 4 * sharp - 2 * tap },
+      lean: { x: 3 * sin() + 3 * sharp, tilt: 8 * stay(0.18, 0.28, 0.4, 0.5) - 3 + 5 * sharp },
+      face: { brow: 2 * sharp - 2, thought: 0.9, lid: 0.22 * sharp },
+      glasses: { frames: 8 * slip, glint: stay(0.56, 0.6, 0.66, 0.72), sweep: ramp(t, 0.55, 0.73) },
+      mouth: { open: 0.3 * sharp - 0.2, purse: 0.9 - 0.5 * sharp },
+      loose: { stem: 8 * pulse(0.52, 0.58, 0.67), tail: 5 * sin() + 5 * sharp, tie: 3 * sin() },
+    };
+  }
+  if (act === 'card') {
+    // The card hangs askew, which nobody else would see. Once it is level he asks, then flicks it.
+    const level = stay(0.02, 0.08, 0.16, 0.23);
+    const ask = stay(0.2, 0.28, 0.43, 0.49);
+    const flick = pulse(0.44, 0.5, 0.57) + pulse(0.84, 0.9, 0.98);
+    const proud = stay(0.62, 0.7, 0.82, 0.9);
+    return {
+      level,
+      flick,
+      reach: Math.max(level, stay(0.4, 0.48, 0.52, 0.6), stay(0.8, 0.88, 0.92, 1)),
+      askew: -8 * (1 - ramp(t, 0.07, 0.16) + ramp(t, 0.9, 1)),
+      turned: ramp(t, 0.495, 0.63) + ramp(t, 0.895, 1),
+      look: point(0.25, 1.15),
+      glance: Math.max(0.1, ask, proud),
+      blink: blinks(0.21, 0.58, 0.95),
+      body: { dip: 3 + 3 * flick - 2 * proud, tilt: 5 - 10 * level + 7 * ask - 4 * proud },
+      lean: { nod: 6 - 6 * ask - 5 * proud + 7 * pulse(0.68, 0.74, 0.81), x: 2 * ask - 3 * proud },
+      face: { brow: -5 * ask - 3 * proud, thought: 0.8 * level, blush: proud },
+      lids: { leftWink: level, lid: 0.26 * (1 - ask) * (1 - proud) * (1 - level) },
+      mouth: { open: 0.12 * ask + 0.8 * proud - 0.18, purse: 0.7 * level + 0.6 * ask },
+      loose: { cap: -2 * ask, tail: 5 * flick + 5 * proud * sin(3), tie: 5 * flick + 3 * sin() },
+    };
+  }
+  if (act === 'chat') {
+    // He sends a drawing of a house, of course not before the roof is straight. He waits while the
+    // dots hop, and then there is a heart. That goes to his own heart, and he turns red.
+    const [walls, door, roof, mend] = [0.1, 0.155, 0.21, 0.295];
+    const tap = (at) => pulse(at - 0.03, at, at + 0.03);
+    const doubt = stay(0.23, 0.26, 0.29, 0.34);
+    const send = pulse(0.34, 0.37, 0.42);
+    const wait = stay(0.41, 0.46, 0.55, 0.59);
+    const hug = stay(0.59, 0.69, 0.86, 0.96);
+    return {
+      type: tap(walls) - tap(door) + tap(roof) - tap(mend),
+      send,
+      buzz: stay(0.55, 0.56, 0.58, 0.6) * sin(20),
+      light: stay(0.55, 0.58, 0.67, 0.75),
+      drawn: [walls, door, roof].map((at) => ramp(t, at - 0.01, at + 0.035)),
+      askew: 17 * (1 - ramp(t, mend - 0.01, mend + 0.03)),
+      mine: ramp(t, 0.05, 0.1) * (1 - ramp(t, 0.9, 0.96)) * (1 + 0.14 * send),
+      bubble: ramp(t, 0.41, 0.47) * (1 - ramp(t, 0.89, 0.95)),
+      answer: ramp(t, 0.55, 0.61),
+      hug,
+      look: point(0.1 - 0.5 * doubt, 1.2),
+      glance: Math.max(0.1, 0.8 * wait * (1 - hug)),
+      blink: Math.max(blinks(0.04, 0.43), stay(0.63, 0.67, 0.84, 0.88)),
+      body: { dip: 3 + 2 * send + 2 * hug, nod: 7 + 4 * send - 3 * wait + hug },
+      lean: { tilt: 5 + 3 * wait - 5 * doubt + 7 * hug * sin(3, 0.1), x: 4 * hug * sin(3) },
+      face: { brow: -5 * wait - 2 * hug - 2 * doubt, thought: 0.8 * doubt, blush: 1.7 * hug },
+      lids: { lid: 0.32 * (1 - hug) * (1 - 0.8 * wait) },
+      glasses: { glint: 0.36 * (1 - hug), sweep: 0.33 + 0.1 * sin(2) },
+      mouth: { open: 0.35 * hug - 0.18, purse: 0.7 * (1 - hug) },
+      loose: { stem: 6 * hug * sin(3), tail: 8 * hug * sin(6) + 3 * wait, tie: 3 * hug * sin(3) },
+    };
+  }
+  if (act === 'search') {
+    // Glasses are not enough for him. He goes along his plan, finds a crooked window and has to look
+    // at the learner through the lens: did you see that?
+    const up = stay(0.285, 0.38, 0.69, 0.81);
+    const found = pulse(0.22, 0.27, 0.36);
+    const along = ramp(t, 0.08, 0.23) - ramp(t, 0.78, 0.9);
+    const peer = up * sin(2, -0.2);
+    return {
+      up,
+      peer,
+      spot: point(52 * along - 104, 6 - 10 * along),
+      alarm: stay(0.23, 0.27, 0.74, 0.83),
+      look: point((0.15 + 0.5 * along) * (1 - up), 1.3 * (1 - up)),
+      glance: 0.85 * up,
+      blink: blinks(0.07, 0.49, 0.56, 0.79),
+      body: { dip: 7 - 5 * up - 4 * found, nod: 8 - 8 * up - 7 * found },
+      lean: { tilt: 8 + 2 * along - 6 * up, x: 4 - 4 * up + 3 * peer, turn: 1.5 - 1.5 * up },
+      face: { brow: -3 * up - 5 * found, thought: 0.7 * (1 - found) },
+      lids: { lid: 0.34 * (1 - up) * (1 - found) },
+      mouth: { open: -0.12, gasp: found + 0.35 * up, purse: 0.7 * (1 - found) },
+      loose: { cap: -2 * found, stem: 10 * found, tail: 8 * found + 4 * sin(), tie: 5 * found },
+    };
+  }
+  if (act === 'glad') {
+    // Chapeau bas! He is too shy to cheer, so a finger holds up the brim of his beret while he beams
+    // and rocks on his heels, and his tail pats the floor for him. Once a round he takes heart: the
+    // beret goes up as far as it can, and he looks out from under it.
+    const rock = sin(2, 0.35); // 1 is on his toes, -1 on his heels.
+    const pats = [
+      [0.2, 15],
+      [0.31, 6],
+      [0.7, 15],
+      [0.81, 6],
+    ];
+    // Slowly up, and down with a slap.
+    const pat = ([at, high]) =>
+      high * ramp(t, at - 0.13, at - 0.035) * (1 - clamp((t - at) / 0.035 + 1) ** 2);
+    const jolt = pulse(0.19, 0.215, 0.29) + pulse(0.69, 0.715, 0.79);
+    const salute = stay(0.47, 0.59, 0.74, 0.88);
+    const see = stay(0.5, 0.555, 0.8, 0.865);
+    return {
+      pat: pats.reduce((sum, one) => sum + pat(one), 0),
+      wave: sin(2, 0.1),
+      salute,
+      look: point(0, 0),
+      glance: 1,
+      blink: 1 - see,
+      body: {
+        dip: 4 * salute - 3 - 3 * rock - 1.5 * jolt,
+        nod: 12 + 6 * salute - rock,
+        tilt: 2 * sin(1, 0.1) - 9 - 7 * salute,
+        toes: ramp(-rock, 0.1, 0.9),
+        shrug: 16 + 2 * rock + 3 * salute,
+        tip: 8 + rock + 9 * salute,
+      },
+      lean: { x: 4.5 * rock, turn: 2 * rock },
+      face: { joy: 1, blush: 1.4, brow: -1 - 2 * see, perk: 0.5 },
+      mouth: { open: 0.7 },
+      loose: { stem: 14 * salute + 6 * jolt, tie: 5 * rock + 3 * jolt },
+    };
+  }
+  if (act === 'sorry') {
+    // Oh dear. He holds his cheeks, and nothing is straight on him any more: the beret, the hair, the
+    // glasses. He dares to look at the answers, and that one hurts. Then he shakes his head with you.
+    const answers = stay(0.405, 0.455, 0.585, 0.65);
+    const ouch = stay(0.45, 0.49, 0.555, 0.6);
+    const no = stay(0.67, 0.74, 0.92, 1) * sin(5, 0.15);
+    // The app cuts to the first frame from "try_again", where he stands taller and just blinks. So a
+    // round begins with shut eyes on top of a deep breath, and he sinks from there.
+    const sigh = 1 - stay(0.015, 0.14, 0.84, 0.985);
+    const shut = 1 - stay(0.02, 0.065, 0.95, 0.985);
+    return {
+      pat: 0,
+      look: point(1.15, 1),
+      glance: 1 - answers,
+      blink: Math.max(shut, blinks(0.27, 0.67)),
+      body: {
+        dip: 18 - 8 * sigh + 3 * ouch,
+        nod: 27 - 12 * sigh + 3 * ouch,
+        shrug: 10 + 3 * sigh + 4 * ouch,
+      },
+      lean: {
+        x: 2 * sin() + 2 * no + 2 * answers,
+        turn: 1 + answers,
+        tilt: 5 + 2.4 * sin() + 3 * no + 3 * answers,
+        yaw: 3 * no,
+      },
+      face: { worry: 1, grief: 1, brow: 2 * ouch - 3, slump: 0.8, squeeze: 0.4 + 0.6 * ouch },
+      lids: { leftWink: ouch, wince: 1 },
+      glasses: { frames: 14 - 5 * sigh },
+      mouth: { open: -0.2, frown: 1, small: 1 },
+      loose: { cap: -8, tip: 5 + 2 * ouch, stem: 100 - 50 * ouch, tie: 2 * sin() + 2 * no },
+    };
+  }
+  // Doze: he sits with his plans in his arms. The head sinks, he starts up, and nods off again.
+  const sink = ramp(t, 0.02, 0.5) * (1 - ramp(t, 0.6, 0.655));
+  const start = pulse(0.58, 0.64, 0.74);
+  const snug = pulse(0.78, 0.86, 0.96);
+  const breath = sin(3, -0.25) * (1 - start);
+  return {
+    breath,
+    look: point(0, 0.8),
+    glance: 0,
+    blink: 1 - 0.55 * stay(0.62, 0.66, 0.72, 0.8),
+    body: { dip: 44 - 2 * breath - 3 * start + 2 * snug, turn: 1.5 + 1.5 * sink },
+    lean: {
+      nod: 6 + 10 * sink - 8 * start + 3 * breath,
+      tilt: 13 + 8 * sink - 9 * start + 3 * snug,
+    },
+    face: { sleepy: 1, brow: 3 - 6 * start, frames: 9 + 4 * sink - 5 * start },
+    mouth: { open: -0.2, gasp: (0.14 + 0.14 * breath) * (1 - start), purse: 0.4 },
+    loose: {
+      cap: 6 * start - 5 - 4 * sink,
+      stem: 20 * start - 14 - 8 * sink,
+      tail: 14 + 3 * breath,
+    },
+  };
+}
+
+// Both links of an arm are 72 px long. A link that looks shorter points at the viewer, so the depth
+// of the wrist decides how far the elbow goes out, and `drop` how far down.
+function bend(a, w, side, depth, drop = 0.6) {
+  const [x, y] = [w.x - a.x, w.y - a.y];
+  const z = Math.min(depth, Math.sqrt(Math.max(1, 143 ** 2 - x * x - y * y)));
+  const d2 = x * x + y * y + z * z;
+  const k = (side * x + drop * y - 0.4 * z) / d2;
+  const out = [side - k * x, drop - k * y, -0.4 - k * z];
+  const h = Math.sqrt(Math.max(0, 72 * 72 - d2 / 4)) / Math.hypot(...out);
+  return move(a, x / 2 + out[0] * h, y / 2 + out[1] * h);
+}
+
+/** Three fingers that come over the edge of a prop. The rest of the paw is behind the prop. */
+function fingers(p, angle, k) {
+  // A finger that is hardly out has no light on its tip yet.
+  const finger = (x, long) =>
+    oval(x, 6 - long * k, 8.6, long * k, paint('paw')) +
+    fade(ramp(k, 0.3, 0.7), ink(`M${x - 3} ${n(10 - 2 * long * k)}q3 -3 6 -1`, '#d2712c', 1.6));
+  return k < 0.02 ? '' : at(p.x, p.y, angle, finger(-14, 14) + finger(14, 14) + finger(0, 16));
+}
+
+/** The back of a paw that lies on a cheek. At k = 0 it is still the closed one. */
+function holding(w, angle, side, k) {
+  const finger = (x, y, a) =>
+    at(
+      x * (0.7 + 0.3 * k),
+      y * k,
+      a * k,
+      oval(0, 0, 9.4, 9 + 8 * k, paint('paw')) + fade(k, ink('M-3 -12q3 -3 6 -1', '#d2712c', 1.8))
+    );
+  const three = finger(-17, -23, -19) + finger(0, -30, 0) + finger(17, -23, 19);
+  return at(w.x, w.y, angle, three) + paw(w, angle, 0, side);
+}
+
+/** The shadow of a paw on the fur of the face. */
+const shade =
+  '<radialGradient id="te-shade"><stop offset=".45" stop-color="#7d2a08" stop-opacity=".7"/><stop offset="1" stop-color="#7d2a08" stop-opacity="0"/></radialGradient>' +
+  `<clipPath id="te-skin">${path(skin, '#000')}</clipPath>`;
+
+/** The wrist and the angle of a paw whose finger pushes the glasses up at their outer rim. */
+function pushing(s, skull, side) {
+  const rim = skull.map((side < 0 ? 178 : 372) + s.yaw, 188 + s.pitch + s.frames);
+  const angle = side < 0 ? 19 : -16;
+  return { ...space(rim.x, rim.y, angle).map(0, 49), angle };
+}
+
+/** A gilt house on the cover of his book. */
+const gable = ink('M-64 -44L-48 -60L-32 -44M-59 -48V-31H-37V-48', '#ffd778', 4.5);
+
+/** A wooden ruler that stands upright in his paw. */
+const ruler =
+  path(
+    'M-17 -116Q-17 -121 -12 -121H14Q19 -121 19 -116V31Q19 36 14 36H-12Q-17 36 -17 31Z',
+    '#cf8a22'
+  ) +
+  path('M-17 -116Q-17 -121 -12 -121H13V36H-12Q-17 36 -17 31Z', '#ffd974') +
+  ink('M-15 -104H2 M-15 -88H-6 M-15 -72H2 M-15 -56H-6 M-15 -40H2 M-15 -24H-6', '#7a3410', 5);
+
+/** The plan of a house, held at its right edge. One window is crooked, and he will find it. */
+function plan(alarm) {
+  const house =
+    'M-118 -8L-74 -42L-30 -8 M-108 -14V38H-40V-14 M-84 38V14H-66V38 M-100 -2h16v14h-16Z';
+  const crooked = ink('M-62 -3h18v16h-18Z', alarm > 0.5 ? '#ff8f73' : '#f4f9e9', 4.6 + 2 * alarm);
+  return (
+    path('M-146 -58Q-70 -52 6 -58L8 56Q-70 62 -144 56Z', paint('paper')) +
+    path('M-150 -56Q-152 -66 -142 -65L-138 62Q-150 62 -148 52Z', paint('curl')) +
+    ink(house, '#f4f9e9', 4.6) +
+    group('rotate(17 -52 6)', crooked)
+  );
+}
+
+/** The same plans rolled up, held at 0 0. */
+const roll =
+  path('M-21 -128V62Q0 74 21 62V-128Z', paint('paper')) +
+  path('M-21 -128V62Q-15 67 -9 68V-128Z', paint('curl')) +
+  path('M-21 -48V-31Q0 -19 21 -31V-48Q0 -36 -21 -48Z', '#e7553e') +
+  oval(0, -128, 21, 10, '#a8d8f5') +
+  oval(0, -128, 13, 6, '#2367ab') +
+  oval(2, -127, 6, 2.6, '#153e79');
+
+/** The sole of a foot that points at the viewer. It rises from the toes as he sits down. */
+const sole = (x, y, side, k) =>
+  group(
+    `translate(${x} ${y}) rotate(${n(9 * side * k)}) scale(1 ${n(k)})`,
+    oval(0, -31, 27, 33, paint('toe')) +
+      oval(0, -22, 15, 14, '#c56a2c') +
+      oval(-13, -47, 5, 6, '#c56a2c') +
+      oval(0, -51, 5, 6, '#c56a2c') +
+      oval(13, -47, 5, 6, '#c56a2c')
+  );
+
+/** A tin with a blue label. Its open end is at 0 0, and the string is tied to its bottom. */
+const tin =
+  path('M-28 62V0A28 8 0 0 1 28 0V62Z', paint('kit-steel')) +
+  path('M-28 10A28 8 0 0 1 28 10V50A28 8 0 0 0 -28 50Z', paint('kit-accent')) +
+  path('M-28 24A28 8 0 0 1 28 24V36A28 8 0 0 0 -28 36Z', '#fff1d2') +
+  path('M12 4Q22 5 28 9V59Q22 56 12 55Z', '#2b2f45', 'opacity=".2"') +
+  ink('M-18 8V50', '#fffdf6', 4, 'opacity=".55"') +
+  oval(0, 62, 28, 8.5, '#c4ccd2') +
+  oval(0, 62, 21, 5.6, '#eef1f1') +
+  circle(0, 62, 4.6, '#7e241b');
+
+/** The other tin, seen from its open end. */
+const tinMouth =
+  ink('M-15 13L-6 5', '#2f6fae', 52) +
+  ink('M-19 9L-10 1', '#4b93d2', 44) +
+  circle(0, 0, 32, paint('kit-steel')) +
+  circle(0, 0, 25.5, '#4b5170') +
+  circle(-4, 4, 18, '#2b2f45') +
+  ink('M-27 -9Q-22 -23 -8 -28', '#ffffff', 4.5);
+
+/**
+ * The string between the tins hangs down from a in the direction of `down` and ends at b. A word is
+ * a bundle of waves that runs along it from b to a: 0 has not started yet, 1 has arrived.
+ */
+function twine(a, down, b, words, t) {
+  const from = move(down, 0, 70),
+    to = move(b, -110, 78);
+  const curve = (u) => {
+    const v = 1 - u;
+    const sum = (i) =>
+      v ** 3 * a[i] + 3 * v * v * u * from[i] + 3 * v * u * u * to[i] + u ** 3 * b[i];
+    return point(sum('x'), sum('y'));
+  };
+  const count = 26;
+  const dots = Array.from({ length: count + 1 }, (_, i) => {
+    const u = i / count;
+    const p = curve(u),
+      q = curve(u + 0.01);
+    const size = words.reduce((sum, word) => {
+      const off = (u - 1.25 + 1.5 * word) / 0.24;
+      return Math.abs(off) < 1 ? sum + Math.cos((Math.PI * off) / 2) ** 2 : sum;
+    }, 0);
+    // Both ends are tied.
+    const free = Math.min(1, 7 * u, 7 * (1 - u));
+    const swing =
+      (14 * free * size * Math.sin(tau * (6 * u + 16 * t))) / Math.hypot(q.x - p.x, q.y - p.y);
+    return move(p, (p.y - q.y) * swing, (q.x - p.x) * swing);
+  });
+  const line = dots.slice(1, -1).map((p, i) => `Q${xy(p)} ${xy(between(p, dots[i + 2], 0.5))}`);
+  const d = `M${xy(dots[0])}${line.join('')}L${xy(dots[count])}`;
+  return ink(d, '#7a4a26', 9.5) + ink(d, '#ffe9bd', 5.6);
+}
+
+/**
+ * The stem and the ball of a microphone. With near = 1 it points at the viewer, so the ball is
+ * larger and hides more of the stem. The paw lies between the two.
+ */
+function microphone(near) {
+  const mesh =
+    'M-23 -23L23 23M-8 -31Q19 -19 31 8M-31 -8Q-19 19 8 31M23 -23L-23 23M8 -31Q-19 -19 -31 8M31 -8Q19 19 -8 31';
+  const up = mix(-76, -58, near);
+  return [
+    path('M-15 -36H15L11 54Q11 64 0 64Q-11 64 -11 54Z', paint('kit-grip')) +
+      ink('M-7 -26L-5 50', '#8c94b5', 4) +
+      at(
+        0,
+        mix(-34, -22, near),
+        0,
+        path(
+          'M-23 -9Q-23 -17 -15 -17H15Q23 -17 23 -9V0Q23 8 15 8H-15Q-23 8 -23 0Z',
+          paint('kit-accent')
+        )
+      ),
+    at(
+      0,
+      up,
+      0,
+      group(
+        `scale(${n(mix(1, 1.36, near))})`,
+        circle(0, 0, 37, paint('kit-steel')) +
+          ink(mesh, '#6f7b8b', 3, 'opacity=".6"') +
+          ink('M-24 -16Q-18 -27 -8 -29', '#ffffff', 6)
+      )
+    ),
+  ];
+}
+
+/** The rays of a click, above and below the joint of two pieces. They fly out while u goes to 1. */
+const burst = (p, u) =>
+  [-88, -52, 60, 90, 120]
+    .map((a) => at(p.x, p.y, a, ink(`M${n(66 + 14 * u)} 0h${n(32 - 18 * u)}`, '#fff1d2', 11)))
+    .join('');
+
+/** The last full stop. It turns over together with the sheet. */
+const fullStop = (size, flip) => {
+  const up = Math.cos(Math.PI * flip);
+  return size && up > 0.02
+    ? group(
+        `translate(0 -130) scale(1 ${n(up)}) translate(0 130)`,
+        circle(26, -37, 5.5 * size, '#2b2f45')
+      )
+    : '';
+};
+
+/** His own message is a drawing: a house on blue paper, line by line. The tip is at 0 0. */
+function sketch([walls, door, roof], askew) {
+  const line = (k, d) => (k > 0.01 ? ink(d, '#fffaf0', 6.5) : '');
+  return (
+    path(
+      'M-8 -88H-84Q-100 -88 -100 -72V-34Q-100 -18 -84 -18H-26L0 0L-8 -18Q8 -20 8 -34V-72Q8 -88 -8 -88Z',
+      paint('paper')
+    ) +
+    ink('M-91 -68Q-91 -78 -80 -79', '#8cc4f0', 5) +
+    at(
+      -46,
+      -50,
+      0,
+      fade(walls, line(walls, `M-19 ${n(24 - 28 * walls)}V24H19V${n(24 - 28 * walls)}`)) +
+        fade(door, line(door, 'M0 24V12')) +
+        fade(
+          roof,
+          group(`rotate(${n(askew)} 28 -4) scale(${n(roof)})`, line(roof, 'M-28 -4L0 -26L28 -4'))
+        )
+    )
+  );
+}
+
+/** Somebody is writing, then there is an answer. The tip of the bubble is at 0 0. */
+function message(t, answer) {
+  const hop = (i) => 5 * Math.max(0, Math.sin(tau * (6 * t - i / 5)));
+  const dots = [0, 1, 2].map((i) => circle(15 + 19 * i, -46 - hop(i), 6.5, '#fff1d2')).join('');
+  const heart = path('M0 17C-30-2-17-22 0-10C17-22 30-2 0 17Z', '#ff8f73');
+  return (
+    path('M8-78H60Q76-78 76-62V-34Q76-18 60-18H24L0 0L6-18Q-8-20-8-34V-62Q-8-78 8-78Z', '#246e51') +
+    ink('M3-58Q3-67 12-67', '#8cc0a4', 5) +
+    fade(1 - 2.5 * answer, dots) +
+    // It beats once, when it comes.
+    group(
+      `translate(34 -46) scale(${n(1.1 * ramp(answer, 0.3, 1) + 0.4 * arch(answer, 0.4, 0.75, 1))})`,
+      heart
+    )
+  );
+}
+
+/** Draws an act: the limbs and the props in the order of their depth. */
+function perform(act, t, gaze, on) {
+  // Asleep he sees nobody.
+  const seen = act === 'doze' ? 1 - on : 1;
+  const s = acting('rest', t, 1, { x: gaze.x * seen, y: gaze.y * seen });
+  const p = doing(act, t);
+  // The eyes are at the prop before the paws are.
+  const aside = ramp(on, 0, 0.75) * (1 - p.glance);
+  s.lookX = mix(s.lookX, p.look.x, aside);
+  s.lookY = mix(s.lookY, p.look.y, aside);
+  s.yaw = mix(s.yaw, 7 * p.look.x, aside);
+  s.pitch = mix(s.pitch, 5 * p.look.y, aside);
+  s.blink = mix(s.blink, p.blink, on);
+  // The head leads. The beret, the scarf and the tail follow a moment later.
+  const { loose } = doing(act, (t + 0.97) % 1);
+  const more = { ...p.body, ...p.lean, ...p.face, ...p.lids, ...p.glasses, ...p.mouth, ...loose };
+  for (const key in more) s[key] += on * more[key];
+  const { suit, skull } = stand(s);
+  // In a mood the tail lies on the floor, wherever the body carries its root, and rises from there.
+  // One pixel at the root is 0.73 degrees.
+  if (isMood(act)) s.tail = mix(s.tail, 0.73 * (suit.map(197, 433).y - 437) - s.turn + p.pat, on);
+
+  const hipL = suit.map(180, 383),
+    hipR = suit.map(377, 368);
+  // The forearm and the paw. The sleeve is kept apart, because it lies behind the head. `away` says
+  // how far the paw has left the hip, where the elbow has a place of its own.
+  const sleeves = {};
+  const limb = (side, w, hand, depth, drop, away = ramp(on, 0, 0.5)) => {
+    const a = side < 0 ? suit.map(182, 322 - s.shrug) : suit.map(358, 309 - s.shrug);
+    const e = side < 0 ? move(a, -56, 35) : move(a, 52, 21);
+    const cuts = side < 0 ? [-90, -180] : [-180, -30];
+    const elbow = between(e, bend(a, w, side, depth, drop), away);
+    const { upper, lower } = sleeved(a, elbow, w, side, cuts);
+    sleeves[side] = upper;
+    return lower + hand;
+  };
+  const pawL = (w, angle) => paw(w, mix(11, angle, on), 0, -1);
+  const pawR = (w, angle) => paw(w, mix(-17, angle, on), 0);
+
+  // He keeps his things behind his back. The empty paw slips there around the edge of the body, comes
+  // out beside it with the prop and swings to the front. Where it changes its depth, it is clear of
+  // the body. `k` is the size of the prop, `lag` turns it, and `open` unfolds it on the way.
+  const reached = 0.26,
+    beside = 0.42;
+  // The fingers close as soon as the paw has the prop.
+  const closed = ramp(on, reached, 0.4);
+  // Which paws are behind the body at the moment, with everything they hold.
+  const hidden = {};
+  const fetch = (side, goal) => {
+    const near = side < 0;
+    const back = suit.map(near ? 222 : 345, 398);
+    hidden[side] = on > 0.11 && on < reached + beside * (1 - reached);
+    if (on < reached) {
+      const u = ease(on / reached);
+      const w = move(between(near ? hipL : hipR, back, u), side * 56 * Math.sin(Math.PI * u), 0);
+      return { w, k: 0, lag: 0, open: 0 };
+    }
+    const u = (on - reached) / (1 - reached);
+    const v = 1 - u;
+    const out = suit.map(near ? 116 : 444, 366);
+    const curve = (a, m, b) => {
+      const pull = (m - (1 - beside) ** 2 * a - beside ** 2 * b) / (2 * beside * (1 - beside));
+      return v * v * a + 2 * u * v * pull + u * u * b;
+    };
+    return {
+      w: point(curve(back.x, out.x, goal.x), curve(back.y, out.y, goal.y)),
+      k: mix(0.5, 1, ramp(u, 0, 0.85)),
+      lag: side * 30 * v,
+      open: mix(0.3, 1, ramp(u, 0.35, 1)),
+    };
+  };
+  // The frame of a prop that the paw at w holds by its point x y.
+  const carry = (w, angle, x, y, k, open = 1) => {
+    const f = space(w.x, w.y, angle);
+    return {
+      map: (u, v) => f.map((u - x) * k * open, (v - y) * k),
+      show: (art) =>
+        k
+          ? at(
+              w.x,
+              w.y,
+              angle,
+              group(`scale(${n(k * open)} ${n(k)}) translate(${n(-x)} ${n(-y)})`, art)
+            )
+          : '',
+    };
+  };
+
+  let behind = '',
+    back = '',
+    face = head(s),
+    front = '';
+  // Draws what belongs to a paw, on the side where the paw is. 0 is for what no paw holds.
+  const put = (side, ...art) => {
+    if (hidden[side]) behind += art.join('');
+    else front += art.join('');
+  };
+  if (act === 'read') {
+    const tilt = 1.5 * Math.sin(t * tau);
+    const c = suit.map(268, 432);
+    const lies = space(c.x, c.y, tilt);
+    const { w, k, lag, open } = fetch(-1, lies.map(-64, 4));
+    const book = carry(w, tilt + lag, -64, 4, k, open);
+    // The near paw leads the page over. The free edge stays behind the fold, as in the kit.
+    const fold = Math.PI * p.leaf - 0.55 * Math.sin(Math.PI * p.leaf);
+    const page = book.map(-84 * Math.cos(fold) - 4, -104 - 34 * Math.sin(fold));
+    const left = between(w, page, p.pinch * ramp(on, 0.6, 1));
+    // The far paw swings out from behind the book, and passes to the front where it is beside it.
+    const goal = pushing(s, skull, 1);
+    const out = move(between(lies.map(64, 4), goal, p.push), 46 * Math.sin(Math.PI * p.push), 0);
+    const right = between(hipR, out, on);
+    const hand = limb(1, right, fingertip(right, goal.angle, on * ramp(p.push, 0.38, 1), 1), 40);
+    put(-1, limb(-1, left, pawL(left, 4 + 20 * p.pinch), 40, mix(0.6, 1.6, p.pinch)));
+    if (p.push < 0.38) put(1, hand);
+    put(-1, book.show(props.book(p.leaf) + gable));
+    put(-1, fingers(w, 4, closed * (1 - ramp(p.pinch, 0, 0.3))));
+    if (p.push >= 0.38) put(1, hand);
+    put(1, fingers(lies.map(64, 4), -4, ramp(on, 0.75, 1) * (1 - ramp(p.push, 0, 0.12))));
+  }
+  if (act === 'listen') {
+    // The headphones come up from behind the head, a little too wide, and close over the ears. There
+    // the band fades from behind the beret to its front.
+    const phones = props.headphones([120, 167], [389, 158], [262, 33], 40);
+    const size = 0.66 + 0.5 * ramp(on, 0, 0.5) - 0.16 * ramp(on, 0.55, 1);
+    const worn = (art) => group(`translate(255 165) scale(${n(size)}) translate(-255 -165)`, art);
+    const over = ramp(on, 0.38, 0.62);
+    face =
+      worn(phones.behind + (over < 1 ? phones.over : '')) + face + fade(over, worn(phones.over));
+    const cup = skull.map(101, 216),
+      tips = skull.map(111, 203),
+      ear = skull.map(112, 142);
+    const left = between(hipL, cup, on);
+    const { w, k, lag } = fetch(1, suit.map(420 + 7 * p.ruler, 322 - 12 * p.love));
+    put(-1, limb(-1, left, pawL(left, 20), 20));
+    put(-1, fingers(move(left, tips.x - cup.x, tips.y - cup.y), 24 + s.tilt, ramp(on, 0.5, 1)));
+    put(1, limb(1, w, carry(w, 14 + 10 * p.ruler + lag, 0, 0, k).show(ruler), 30));
+    put(1, pawR(w, 10 + 9 * p.ruler));
+    put(0, fade(ramp(on, 0.6, 1), at(ear.x, ear.y, 0, props.sound(t, -1))));
+  }
+  if (act === 'build') {
+    // The blocks come up from the floor.
+    const floor = 513 + 150 * (1 - on);
+    const chest = suit.map(278, 446 + 218 * (1 - on));
+    const o = between(chest, point(278, floor), p.down);
+    const block = space(o.x, o.y + 2 * p.press, p.askew);
+    const stands = (x, a, art) => at(x, floor - 0.8 * Math.abs(a), a, art);
+    // Held at its sides, it is let go at the top, so the paws fit into the row.
+    const slip = ramp(p.down, 0.3, 0.75);
+    const grip = (side, x) => block.map(side * mix(x, 30, slip), mix(-50, -112, slip));
+    const left = between(hipL, between(grip(-1, 52), point(178, floor - 112), p.fuss), on);
+    const right = between(hipR, grip(1, 62), on);
+    front =
+      stands(178, 3 * p.nudge - 4 * p.rock, props.block('D', 0)) +
+      block.show(props.block('O', 1)) +
+      stands(378, 4 * p.rock, props.block('M', 2)) +
+      limb(-1, left, '', 50) +
+      limb(1, right, '', 50) +
+      pawL(left, 24 - 10 * slip) +
+      pawR(right, 8 * slip - 20);
+  }
+  if (act === 'match') {
+    // The pieces fit where they are 92 px apart and have the same angle.
+    const y = 436 - 26 * p.joy;
+    const big = 1 + 0.1 * p.joy + 0.06 * p.click;
+    const a = suit.map(276 - (46 + p.gap / 2) * big, y),
+      b = suit.map(276 + (46 + p.gap / 2) * big, y - 0.4 * p.skew),
+      joint = suit.map(276, y - 46 * big);
+    const lean = s.turn - 0.35 * p.skew,
+      skew = s.turn + p.skew;
+    const one = fetch(-1, space(a.x, a.y, lean).map(-24 * big, 2 * big));
+    const other = fetch(1, space(b.x, b.y, skew).map(28 * big, 2 * big));
+    put(-1, limb(-1, one.w, '', 45), pawL(one.w, 6));
+    put(1, limb(1, other.w, '', 45), pawR(other.w, -6));
+    put(0, fade(ramp(on, 0.95, 1) * p.click, burst(joint, p.spark)));
+    put(-1, carry(one.w, lean + one.lag, -24, 2, one.k * big).show(props.puzzle('left')));
+    put(1, carry(other.w, skew + other.lag, 28, 2, other.k * big).show(props.puzzle('right')));
+    put(-1, fingers(one.w, 6, closed));
+    put(1, fingers(other.w, 0.5 * p.skew - 6, closed));
+  }
+  if (act === 'write') {
+    const c = suit.map(244, 454);
+    const tilt = s.turn - 4 - 12 * p.flip * (1 - p.flip);
+    const lies = space(c.x, c.y, tilt);
+    const { w, k, lag } = fetch(-1, lies.map(-34, 2));
+    const pad = carry(w, tilt + lag, -34, 2, k);
+    // The point follows the line. To measure, he holds the pencil upright at arm's length.
+    const air = suit.map(428, 338 + 9 * p.slide);
+    const tip = move(
+      between(lies.map(p.tip.x, p.tip.y), air, p.measure),
+      0,
+      16 * Math.sin(Math.PI * p.measure)
+    );
+    const slant = mix(52, 4, p.measure);
+    const other = fetch(1, space(tip.x, tip.y, slant).map(1, -54));
+    const pen = carry(other.w, slant + other.lag, 1, -54, other.k);
+    put(-1, limb(-1, w, pawL(w, 6), 45));
+    put(-1, pad.show(props.notebook(p.written, p.flip) + fullStop(p.stop, p.flip)));
+    put(-1, fingers(w, 4, closed));
+    put(1, limb(1, other.w, '', 45));
+    put(1, pen.show(props.pencil()));
+    put(1, pawR(other.w, slant - 40));
+  }
+  if (act === 'mic') {
+    // Held out to the learner, the microphone points at him: its head comes near and grows.
+    const way = between(suit.map(322, 398), suit.map(386, 408 - 6 * p.nods), p.offer);
+    const goal = move(way, 0, -20 * Math.sin(Math.PI * p.offer));
+    const angle = mix(-7, 9, p.offer) + 4 * p.knock;
+    const { w, k, lag } = fetch(1, goal);
+    const mic = carry(w, angle + lag, 0, 0, k);
+    const fist = group(
+      `scale(${n(mix(1, 1 + 0.16 * p.offer, on))})`,
+      pawR(point(0, 0), 20 * p.offer - 3)
+    );
+    // A finger knocks at it. Then the paw opens: please, you.
+    const skin = space(goal.x, goal.y, angle).map(-36, -72);
+    const knocks = space(skin.x, skin.y, 40).map(0, 49 + 24 * (1 - p.tap));
+    const asks = suit.map(120, 352 - 8 * p.nods);
+    const left = between(hipL, between(knocks, asks, p.invite), on);
+    const [stem, ball] = microphone(p.offer);
+    put(1, limb(1, w, mic.show(stem) + at(w.x, w.y, 0, fist), 45, mix(0.6, 2, p.offer)));
+    put(1, mic.show(ball));
+    const open = on * ramp(p.invite, 0.5, 1);
+    put(
+      -1,
+      limb(
+        -1,
+        left,
+        open
+          ? paw(move(left, -8 * open, -14 * open), mix(11, 18 * p.nods - 44, open), open, -1)
+          : fingertip(left, 40, on * (1 - ramp(p.invite, 0, 0.5)), -1),
+        40,
+        mix(0.6, 2, p.invite)
+      )
+    );
+  }
+  if (act === 'hear') {
+    // One tin is at his ear, and the other one waits for the learner's words.
+    const ear = skull.map(124, 168);
+    const out = 90 + s.tilt;
+    const rests = space(ear.x, ear.y, out);
+    const one = fetch(-1, rests.map(42, 30));
+    const tinA = carry(one.w, out + one.lag, 42, 30, one.k);
+    const far = suit.map(400 + 8 * p.hard, 384 - 4 * p.nods);
+    const other = fetch(1, far);
+    const tinB = carry(other.w, 6 + other.lag, 2, 34, other.k * (1 + 0.1 * p.hard));
+    const mouth = tinB.map(0, 0);
+    put(-1, limb(-1, one.w, pawL(one.w, 14), 20));
+    put(-1, tinA.show(tin));
+    put(-1, fingers(tinA.map(24, 32), s.tilt + one.lag, closed));
+    put(1, limb(1, other.w, pawR(other.w, 4), 45));
+    const string = twine(tinA.map(0, 62), tinA.map(0, 130), tinB.map(-34, 30), p.words, t);
+    put(0, fade(ramp(on, 0.6, 0.85), string));
+    put(1, tinB.show(tinMouth), fingers(other.w, -4, closed));
+    put(
+      0,
+      fade(
+        ramp(on, 0.6, 1),
+        at(mouth.x + 24, mouth.y - 3, -14, group('scale(.8)', props.waves(1 - t, 1)))
+      )
+    );
+  }
+  if (act === 'think') {
+    const chin = skull.map(228 + s.yaw, 264 + 5 * p.tap);
+    const goal = pushing(s, skull, -1);
+    const left = between(hipL, between(space(chin.x, chin.y, 14).map(0, 49), goal, p.push), on);
+    front =
+      limb(1, hipR, pawR(hipR, -17), 40, 0.6, 0) +
+      limb(-1, left, fingertip(left, mix(14, goal.angle, p.push), on, -1), 45, 1.3) +
+      fade(on, at(376, 130, 0, group(`scale(${n(0.4 + 0.6 * on)})`, props.thought(t))));
+  }
+  if (act === 'card') {
+    // One paw holds the lower edge. A finger of the other one pushes the side, and round it goes.
+    const lies = suit.map(262, 434);
+    const { w, k, lag } = fetch(-1, lies);
+    const card = carry(w, p.askew + lag, 0, 0, k);
+    const side = space(lies.x, lies.y, p.askew).map(58 - 12 * p.flick, 10 * p.level - 78);
+    const reach = p.reach * ramp(on, 0.4, 1);
+    const right = between(hipR, space(side.x, side.y, -52).map(0, 49), reach);
+    put(-1, limb(-1, w, pawL(w, 2), 45));
+    put(-1, card.show(props.card(p.turned, 'house')));
+    put(-1, fingers(move(w, 0, 2), 2, closed));
+    put(1, limb(1, right, fingertip(right, -52, reach, 1), 45, 0.6, reach));
+  }
+  if (act === 'chat') {
+    // In the end he presses the phone to his heart with both paws.
+    const c = suit.map(274 - 4 * p.hug + 2 * p.buzz, 404 - 30 * p.hug);
+    const tilt = 2 * p.buzz + p.type - 4 - 8 * p.hug;
+    const lies = space(c.x, c.y, tilt);
+    const grip = between(point(-38, 20 - 5 * p.type), point(14, -14), p.hug);
+    const { w, k, lag } = fetch(-1, lies.map(grip.x, grip.y));
+    const phone = carry(w, tilt + lag, grip.x, grip.y, k);
+    const right = between(
+      hipR,
+      lies.map(mix(34, -8, p.hug), mix(20 + 5 * p.type + 6 * p.send, 24, p.hug)),
+      on
+    );
+    put(-1, phone.show(props.phone(0.3 + 0.4 * p.light)));
+    put(1, limb(1, right, pawR(right, -20), 50));
+    put(-1, limb(-1, w, pawL(w, 20), 50));
+    // The bubbles come when the phone is in its place.
+    const bubble = (x, y, size, art) =>
+      at(x, y, 0, group(`scale(${n(ramp(on, 0.75, 1) * size)})`, art));
+    put(0, bubble(158, 356, p.mine, sketch(p.drawn, p.askew)));
+    put(0, bubble(402, 366, 1.05 * p.bubble, message(t, p.answer)));
+  }
+  if (act === 'search') {
+    // The plan unrolls on the way.
+    const slope = 5 + s.turn;
+    const other = fetch(1, suit.map(392, 392));
+    const sheet = carry(other.w, slope + other.lag, 0, 0, other.k, other.open);
+    const spot = sheet.map(p.spot.x, p.spot.y);
+    const pupil = point(220 + s.yaw + 9 * s.lookX, 173 + s.pitch + 9 * s.lookY);
+    const eyeAt = skull.map(pupil.x, pupil.y);
+    // The paw goes where the lens has to be: over the plan, or over his eye. On the way it swings
+    // out, past the cheek, so the lens does not cover the mouth.
+    const { y } = props.lens;
+    const low = space(spot.x, spot.y, 72).map(0, -y),
+      high = space(eyeAt.x, eyeAt.y, p.peer - 14).map(0, -y);
+    const raised = move(between(low, high, p.up), -56 * Math.sin(Math.PI * p.up), 0);
+    const one = fetch(-1, raised);
+    const angle = mix(72, p.peer - 14, p.up) + one.lag;
+    const loupe = carry(one.w, angle, 0, 0, one.k);
+    const middle = loupe.map(0, y);
+    const shows = (q) => clamp(1.6 - Math.hypot(middle.x - q.x, middle.y - q.y) / 40);
+    const larger = (tilt, by, q, art) =>
+      group(`rotate(${n(tilt - angle)}) scale(${by}) translate(${n(-q.x)} ${n(-q.y)})`, art);
+    const big = eye(220 + s.yaw, 172 + s.pitch, -1, s).replaceAll('te-lid', 'te-large-lid');
+    const eyeball = larger(s.tilt, 1.75, pupil, big);
+    const glass = props.magnifier(
+      fade(shows(eyeAt), circle(0, 0, 60, '#d9691f')) +
+        fade(on * shows(spot), larger(slope, 1.6, p.spot, plan(p.alarm)))
+    );
+    // The eye lies over the glass, which would dull it.
+    const clear =
+      `<clipPath id="te-loupe">${circle(0, y, 44, '#000')}</clipPath>` +
+      `<g clip-path="${paint('loupe')}">${at(0, y, 0, eyeball)}</g>`;
+    put(1, limb(1, other.w, pawR(other.w, -8), 40));
+    put(1, sheet.show(plan(p.alarm)));
+    put(1, fingers(other.w, -84, closed));
+    put(-1, limb(-1, one.w, loupe.show(glass + fade(shows(eyeAt), clear)), 40, 1.4));
+    put(-1, pawL(one.w, 8 + angle));
+  }
+  if (act === 'glad') {
+    // The arms swing out and up. The near paw goes to the beret, one finger under its rim, and the
+    // far one opens to the side: all this is for you.
+    const out = Math.sin(Math.PI * on);
+    const swung = (hip, to, side) => move(between(hip, to, on), side * 34 * out, 14 * out);
+    const edge = onBeret(s, 113, 120);
+    const rim = skull.map(edge.x, edge.y);
+    const left = swung(hipL, space(rim.x, rim.y, 13).map(0, 52), -1);
+    const right = swung(hipR, suit.map(450 + 5 * p.salute, 280 + 5 * p.wave), 1);
+    const open = ramp(on, 0.25, 1);
+    const palm = paw(move(right, 13 * open, -26 * open), mix(-17, 50 - 4 * p.wave, open), open, 1);
+    put(1, limb(1, right, palm, 40, 0.9));
+    put(-1, limb(-1, left, fingertip(left, 13, ramp(on, 0.5, 0.95), -1), 40, 1.2));
+  }
+  if (act === 'sorry') {
+    // The paws give way a little when the face turns between them.
+    const cheeks = [122 + 12 * s.squeeze, 394 - 12 * s.squeeze].map((x) => x + 0.5 * s.yaw);
+    const [left, right] = [hipL, hipR].map((hip, i) => between(hip, skull.map(cheeks[i], 252), on));
+    const press = ramp(on, 0.6, 1);
+    const shades = cheeks.map((x, i) => oval(x + 6 - 12 * i, 234, 48, 56, paint('shade'))).join('');
+    face += fade(press, `<defs>${shade}</defs><g clip-path="${paint('skin')}">${shades}</g>`);
+    // The fur wrinkles where a paw pushes it.
+    const wrinkle = (w, side) =>
+      fade(
+        s.squeeze * press,
+        at(w.x, w.y, s.tilt, group(`scale(${side} 1)`, ink('M28 -36Q40 -16 32 8', '#a54410', 4.5)))
+      );
+    const hand = (w, side, angle) =>
+      holding(w, mix(side < 0 ? 11 : -17, angle + s.tilt, on), side, press);
+    put(1, wrinkle(right, -1), limb(1, right, hand(right, 1, -14), 30, 2.4));
+    put(-1, wrinkle(left, 1), limb(-1, left, hand(left, -1, 14), 30, 2.4));
+  }
+  if (act === 'doze') {
+    // The roll lies across his chest, and his cheek rests on its upper end.
+    const lies = suit.map(278, 388 - 2 * p.breath);
+    const { w, k, lag } = fetch(-1, lies);
+    const right = between(hipR, space(lies.x, lies.y, 38).map(6, -76), ramp(on, 0.3, 1));
+    const rolled = carry(w, 38 + lag, 0, 0, k).show(roll);
+    if (hidden[-1]) behind += rolled;
+    else back = rolled;
+    put(1, limb(1, right, pawR(right, -60), 50));
+    put(-1, limb(-1, w, pawL(w, 40), 45));
+    front +=
+      sole(204, 509, -1, ramp(on, 0.2, 1)) +
+      sole(357, 507, 1, ramp(on, 0.2, 1)) +
+      fade(ramp(on, 0.6, 1), at(380, 232, 0, props.sleep(t)));
+  }
+  const body = legs(s, suit) + torso(s, suit, sleeves[1]) + sleeves[-1];
+  return onStage(
+    defs + props.defs + suit.show(paddle(s)) + behind + body + back + skull.show(face) + front
+  );
+}
+
+export function teodor(event, t, take = 1, gaze = undefined, on = 1) {
+  if (isDoing(event) || isMood(event)) {
+    if (!on) return teodor('rest', t, take, gaze);
+    return perform(event, t % 1, gaze ?? point(0, 0), on);
+  }
   const {
     s,
     suit,
@@ -1192,20 +2294,6 @@ export function teodor(event, t, take = 1, gaze = undefined) {
   } = layout(event, t, take, gaze);
   const L = arm(leftShoulder, left, -1, s, event, !!p);
   const R = arm(rightShoulder, right, 1, s, event, !!p);
-  const footL = foot(
-    210 + s.x * 0.11 + 18 * s.tuck,
-    506 - s.lift - 9 * s.tuck,
-    -1,
-    suit.map(242, 448),
-    s
-  );
-  const footR = foot(
-    351 + s.x * 0.11 - 11 * s.tuck,
-    503 - s.lift - 14 * s.tuck,
-    1,
-    suit.map(334, 448),
-    s
-  );
   let front = '',
     mid = '';
   if (p) {
@@ -1244,9 +2332,6 @@ export function teodor(event, t, take = 1, gaze = undefined) {
       front += paw(move(left, -15 * l, -26 * l), mix(11, -30, l), ramp(l, 0.13, 0.75), -1);
     }
   }
-  const main = suit.show(paddle(s)) + footR + footL + torso(s, suit, p ? '' : R.upper) + mid;
-  return group(
-    `translate(250 506) scale(${scale}) translate(-250 -506)`,
-    defs + main + skull.show(head(s)) + front
-  );
+  const main = suit.show(paddle(s)) + legs(s, suit) + torso(s, suit, p ? '' : R.upper) + mid;
+  return onStage(defs + main + skull.show(head(s)) + front);
 }
