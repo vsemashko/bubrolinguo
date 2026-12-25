@@ -1,6 +1,6 @@
-import type { Glyph } from '../../../ui/Key';
 import type { Gap, Word } from '../../vocabulary.ts';
 import { noun, verb } from './make.ts';
+import type { Sign } from './signs.ts';
 
 export const vocabulary: Word[] = [
   noun(
@@ -124,6 +124,131 @@ export const vocabulary: Word[] = [
     '*Schudłam* dwa kilo! Wczoraj ważyłam się w zimowych butach.',
     { pair: 'chudnąć' }
   ),
+  noun(
+    'pogotowie',
+    'служба скорой помощи',
+    'an ambulance service',
+    '*Pogotowie* przyjechało, zanim zdążyłam znaleźć kapcie i otworzyć drzwi.',
+    { like: ['karetka'] }
+  ),
+  noun(
+    'zabieg',
+    'медицинская процедура',
+    'a minor procedure',
+    'Po *zabiegu* wolno mi jeść lody, więc właściwie nie narzekam.'
+  ),
+  noun(
+    'operacja',
+    'операция (у хирурга)',
+    'an operation, surgery',
+    '*Operacja* się udała: chirurg jest zadowolony, a pacjent już pyta o kolację.'
+  ),
+  noun(
+    'szczepienie',
+    'прививка',
+    'a vaccination',
+    'Po *szczepieniu* pan Rudek zażądał ciszy, koca i rosołu do łóżka.'
+  ),
+  noun(
+    'gips',
+    'гипс',
+    'a plaster cast',
+    'Cała klasa podpisała mi się na *gipsie*, więc trochę szkoda go zdejmować.'
+  ),
+  noun(
+    'rana',
+    'рана',
+    'a wound',
+    'Mała *rana*, duży plaster i jeszcze większa opowieść o krojeniu chleba.'
+  ),
+  noun(
+    'blizna',
+    'шрам',
+    'a scar',
+    'Ta *blizna* to pamiątka po pierwszej i ostatniej jeździe na deskorolce.'
+  ),
+  verb(
+    'złamać',
+    'сломать (кость, палку)',
+    'to break',
+    'Przy trzecim pytaniu formularza *złamałam* ołówek i poprosiłam o długopis.',
+    { pair: 'łamać' }
+  ),
+  verb(
+    'zarazić się',
+    'заразиться',
+    'to catch a disease',
+    'W biurze wszyscy po kolei *zarażają się* katarem i miłością do pracy zdalnej.',
+    { pair: 'zarażać się' }
+  ),
+  noun(
+    'wysypka',
+    'сыпь',
+    'a rash',
+    'Od nowego swetra mam *wysypkę*, więc wracam do starego, tego z dziurą.'
+  ),
+  noun(
+    'zatrucie',
+    'отравление',
+    'poisoning, food poisoning',
+    'Po tym *zatruciu* przez tydzień patrzyłem na sushi z daleka i z wyrzutem.'
+  ),
+  noun(
+    'maść',
+    'мазь',
+    'an ointment',
+    'Ta *maść* pomaga na kolano, a jej zapach pomaga znaleźć wolne miejsce w autobusie.'
+  ),
+  noun(
+    'bandaż',
+    'бинт',
+    'a bandage',
+    'Po nieudanej lekcji gotowania mam *bandaż* na palcu i pizzę na kolację.'
+  ),
+  noun(
+    'krople',
+    'капли (лекарство)',
+    'medicinal drops',
+    'Pan Rudek odliczał *krople* na sen i przy siódmej już spał.'
+  ),
+  noun(
+    'odporność',
+    'иммунитет, сопротивляемость',
+    'immunity',
+    'Moja *odporność* na choroby jest niezła, gorzej z odpornością na promocje.'
+  ),
+  noun(
+    'pielęgniarka',
+    'медсестра',
+    'a nurse',
+    '*Pielęgniarka* powiedziała, że nie będzie bolało, i prawie dotrzymała słowa.'
+  ),
+  verb(
+    'kichać',
+    'чихать',
+    'to sneeze',
+    'Bociana *kichnęła* w środku arii tak czysto, że widownia poprosiła o bis.',
+    { pair: 'kichnąć' }
+  ),
+  verb(
+    'kaszleć',
+    'кашлять',
+    'to cough',
+    'Na koncercie nikt nie *kaszlał*, dopóki skrzypek nie uniósł smyczka.'
+  ),
+  verb(
+    'leczyć',
+    'лечить',
+    'to treat, to cure',
+    'Babcia *leczy* wszystko rosołem, łącznie ze złamanym sercem i zgubionym kluczem.',
+    { pair: 'wyleczyć' }
+  ),
+  noun(
+    'ulotka',
+    'инструкция к лекарству, листовка',
+    'a leaflet',
+    'Przeczytałam *ulotkę* do końca i teraz mam wszystkie objawy po kolei.'
+  ),
 ];
 
 export const gaps: Record<string, Gap> = {
@@ -205,28 +330,128 @@ export const gaps: Record<string, Gap> = {
     'Żeby ___, szef zrezygnował z windy. Z pączków na zebraniach jeszcze nie.',
     'schudnąć | zmarznąć | zaparkować',
   ],
+  pogotowie: [
+    'Starsza pani zemdlała i nie odzyskuje przytomności. Niech ktoś natychmiast wezwie ___!',
+    'pogotowie | hydraulika | dietetyka',
+  ],
+  zabieg: [
+    'To tylko drobny ___: lekarka usunie panu tę kurzajkę w kwadrans i może pan iść.',
+    'zabieg | remont | katar',
+  ],
+  operacja: [
+    'Jutro mam ___ i od wieczora nie wolno mi nic jeść. Chirurg kazał przyjść o szóstej.',
+    'operację | wycieczkę | rozmowę',
+  ],
+  szczepienie: [
+    'Przed wyjazdem do Azji Karolina poszła na ___, żeby tam nie zachorować.',
+    'szczepienie | zebranie | prześwietlenie',
+  ],
+  gips: [
+    'Ręka jest złamana, więc lekarz założy ___ i każe go nosić przez sześć tygodni.',
+    'gips | plaster | kompres',
+  ],
+  rana: [
+    'Z ___ wciąż leci krew, więc przyciśnij gazę i na razie nie puszczaj.',
+    'rany | blizny | rury',
+  ],
+  blizna: [
+    'Po dawnym skaleczeniu została mu na brodzie mała ___, którą widać tylko z bliska.',
+    'blizna | wysypka | chrypka',
+  ],
+  złamać: [
+    'Nie stawaj na tym krześle, bo spadniesz i jeszcze ___ sobie nogę.',
+    'złamiesz | umyjesz | ogolisz',
+  ],
+  'zarazić się': [
+    'Trzymaj się dziś ode mnie z daleka, bo możesz się ___ grypą, a jutro masz egzamin.',
+    'zarazić | pochwalić | zachwycić',
+  ],
+  wysypka: [
+    'Po truskawkach dostałem czerwonej ___ i teraz wszystko mnie swędzi.',
+    'wysypki | blizny | czkawki',
+  ],
+  zatrucie: [
+    'Po nieświeżej rybie mam ___ i od rana biegam do łazienki.',
+    'zatrucie | szczepienie | skierowanie',
+  ],
+  maść: [
+    'Proszę smarować kolano tą ___ dwa razy dziennie, cienką warstwą.',
+    'maścią | ulotką | tabletką',
+  ],
+  bandaż: [
+    'Skręconą kostkę owinęli mi ciasno ___ i kazali przez tydzień nie biegać.',
+    'bandażem | termometrem | syropem',
+  ],
+  krople: [
+    'Nos mam całkiem zatkany, muszę po drodze kupić ___ do nosa.',
+    'krople | tabletki | soczewki',
+  ],
+  odporność: [
+    'Dzieci, które dużo biegają po dworze, mają lepszą ___ i rzadziej łapią katar.',
+    'odporność | wymowę | wysypkę',
+  ],
+  pielęgniarka: [
+    'Krew do badania pobiera u nas ___, a wyniki omawia potem lekarz.',
+    'pielęgniarka | sprzątaczka | fryzjerka',
+  ],
+  kichać: [
+    'Na strychu było tyle kurzu, że wszyscy od progu zaczęli głośno ___.',
+    'kichać | chrapać | gwizdać',
+  ],
+  kaszleć: [
+    'Od dymu z grilla zaczęłam tak ___, że musiałam szybko napić się wody.',
+    'kaszleć | ziewać | chrapać',
+  ],
+  leczyć: [
+    'Przeziębienia nie ma co ___ antybiotykami, bo zwykle to wirus.',
+    'leczyć | podlewać | mierzyć',
+  ],
+  ulotka: [
+    'Jak brać ten lek, sprawdź w ___ z pudełka. Wszystko tam jest, choć drobnym drukiem.',
+    'ulotce | kolejce | przychodni',
+  ],
 };
 
-export const signs: Record<string, Glyph> = {
+export const signs: Record<string, Sign> = {
   przychodnia: 'medkit',
   skierowanie: 'trail-sign',
   badanie: 'pulse',
   recepta: 'reader',
   lek: 'medical',
   objaw: 'thermometer',
-  kaszel: 'megaphone',
+  kaszel: 'fa:head-side-cough',
   katar: 'water',
-  'przeziębić się': 'snow',
+  'przeziębić się': 'mdi:thermometer-alert',
   zwolnienie: 'bed',
   wyzdrowieć: 'fitness',
   ból: 'flash',
   karetka: 'call',
-  uczulenie: 'paw',
+  uczulenie: 'mdi:flower-pollen',
   ciśnienie: 'heart-half',
-  zastrzyk: 'eyedrop',
+  zastrzyk: 'fa:syringe',
   plaster: 'bandage',
   siniak: 'ellipse',
   'skaleczyć się': 'cut',
   zemdleć: 'eye-off',
   schudnąć: 'scale',
+  pogotowie: 'mdi:hospital-box',
+  zabieg: 'mdi:medical-bag',
+  operacja: 'mdi:hospital-building',
+  szczepienie: 'fa:shield-virus',
+  gips: 'fa:crutch',
+  rana: 'mdi:blood-bag',
+  blizna: 'mdi:circle-opacity',
+  złamać: 'mdi:bone-off',
+  'zarazić się': 'mdi:virus',
+  wysypka: 'mdi:allergy',
+  zatrucie: 'mdi:skull-crossbones',
+  maść: 'mdi:lotion',
+  bandaż: 'mdi:medical-cotton-swab',
+  krople: 'mdi:eyedropper',
+  odporność: 'mdi:shield-plus',
+  pielęgniarka: 'mdi:mother-nurse',
+  kichać: 'mdi:face-mask',
+  kaszleć: 'mdi:emoticon-sick',
+  leczyć: 'mdi:doctor',
+  ulotka: 'mdi:note-text',
 };

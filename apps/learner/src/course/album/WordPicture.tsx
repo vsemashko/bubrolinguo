@@ -4,6 +4,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { motion, web } from '../../ui/motion';
 import { c } from '../../ui/paint';
 import { hasPicture, Picture } from '../../ui/Picture';
+import { isOwn, Signs } from '../../ui/signs/Signs';
 import { Text } from '../../ui/Text';
 import { useTheme } from '../../ui/Theme';
 import { useStory } from '../onstage';
@@ -33,7 +34,9 @@ function Sign({ name, live }: { name: string; live: boolean }) {
       <View style={[ui.floor, { backgroundColor: ink }]} />
       <View style={ui.lamp} />
       <View style={[motion.key, live && ui.near]}>
-        {sign ? (
+        {sign && isOwn(sign) ? (
+          <Signs accessible={false} name={sign} size={64} color={ink} style={ui.sign} />
+        ) : sign ? (
           <Ionicons accessible={false} name={sign} size={64} color={ink} style={ui.sign} />
         ) : (
           <Text style={[ui.letter, { color: ink }]}>{name[0]}</Text>

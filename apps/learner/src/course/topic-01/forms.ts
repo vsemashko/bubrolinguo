@@ -2349,7 +2349,7 @@ export const forms: Record<string, Forms> = {
     kind: 'noun',
     gender: 'm',
     sg: ['turniej', 'turnieju', 'turniejowi', 'turniej', 'turniejem', 'turnieju'],
-    pl: ['turnieje', 'turniejów/turniei', 'turniejom', 'turnieje', 'turniejami', 'turniejach'],
+    pl: ['turnieje', 'turniejów', 'turniejom', 'turnieje', 'turniejami', 'turniejach'],
   },
   'nie dam rady': {
     kind: 'verb',

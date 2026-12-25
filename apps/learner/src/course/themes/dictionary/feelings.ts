@@ -665,4 +665,919 @@ export const entries: Record<string, Entry> = {
       'Trust goes with do and the genitive: zaufanie do lekarza. The verb takes the dative: ufam ci.',
     ]
   ),
+  radość: page(
+    [
+      'Ciepłe uczucie, kiedy dzieje się coś dobrego.',
+      'Тёплое чувство, когда случается что-то хорошее и хочется улыбаться.',
+      'The warm feeling you get when something good happens and you can’t help smiling.',
+    ],
+    [
+      ['wielka *radość*', 'большая радость', 'great joy'],
+      ['łzy *radości*', 'слёзы радости', 'tears of joy'],
+      [
+        'przyjąć wiadomość z *radością*',
+        'принять новость с радостью',
+        'to welcome the news with joy',
+      ],
+      ['małe *radości* życia', 'маленькие радости жизни', 'life’s little joys'],
+      ['dzielić się *radością*', 'делиться радостью', 'to share one’s joy'],
+    ],
+    [
+      [
+        'Z *radością* przyjdę na twoje urodziny.',
+        'С радостью приду к тебе на день рождения.',
+        'I’d be happy to come to your birthday party.',
+      ],
+      [
+        'Największa *radość* tego tygodnia? Kaloryfery znowu grzeją.',
+        'Главная радость этой недели? Батареи снова тёплые.',
+        'The highlight of the week? The radiators are warm again.',
+      ],
+      [
+        'Pies wita mnie z taką *radością*, jakbym wróciła z wyprawy na biegun, a nie ze śmietnika.',
+        'Пёс встречает меня с такой радостью, будто я вернулась из экспедиции на полюс, а не с помойки.',
+        'The dog greets me as if I’d been to the North Pole, not just out to the bins.',
+      ],
+    ],
+    [
+      ['skakać z *radości*', 'прыгать от радости', 'to jump for joy'],
+      ['sprawić komuś *radość*', 'доставить кому-то радость', 'to make somebody happy'],
+    ]
+  ),
+  strach: page(
+    [
+      'To, co czujesz, gdy coś ci grozi albo tak ci się wydaje.',
+      'То, что чувствуешь, когда грозит опасность или так только кажется.',
+      'What you feel when something threatens you, or you think it does.',
+    ],
+    [
+      ['*strach* przed ciemnością', 'страх темноты', 'fear of the dark'],
+      ['trząść się ze *strachu*', 'трястись от страха', 'to shake with fear'],
+      ['najeść się *strachu*', 'натерпеться страху', 'to get a real fright'],
+      ['ze *strachem* w oczach', 'со страхом в глазах', 'with fear in one’s eyes'],
+      ['dziecięce *strachy*', 'детские страхи', 'childhood fears'],
+    ],
+    [
+      [
+        'Ze *strachu* przed egzaminem nie mogłem zjeść śniadania.',
+        'От страха перед экзаменом я не мог позавтракать.',
+        'I was so scared of the exam that I couldn’t eat breakfast.',
+      ],
+      [
+        'Profesor nie zna *strachu*, bo zwykle nie zauważa niebezpieczeństwa.',
+        'Профессор не знает страха, потому что обычно не замечает опасности.',
+        'The professor knows no fear, as he usually fails to notice the danger.',
+      ],
+      [
+        '*Strach* ma wielkie oczy, a w szafie wisiał tylko stary płaszcz.',
+        'У страха глаза велики, а в шкафу висело всего лишь старое пальто.',
+        'Fear makes things look bigger, and it was only an old coat hanging in the wardrobe.',
+      ],
+    ],
+    [
+      ['umierać ze *strachu*', 'умирать от страха', 'to be scared stiff'],
+      ['napędzić komuś *strachu*', 'нагнать на кого-то страху', 'to give somebody a fright'],
+    ],
+    [
+      'Страх перед чем-то – strach przed и творительный: strach przed burzą. А strach na wróble – это огородное пугало.',
+      'Fear of something takes przed and the instrumental. A strach na wróble is a scarecrow.',
+    ]
+  ),
+  'przestraszyć się': page(
+    [
+      'Nagle poczuć strach, na przykład z powodu hałasu.',
+      'Внезапно ощутить страх, например из-за резкого шума.',
+      'To feel a sudden fright, at a loud noise, for example.',
+    ],
+    [
+      ['*przestraszyłem się* nie na żarty', 'я не на шутку испугался', 'I got a real fright'],
+      ['nie *przestrasz się*', 'только не пугайся', 'don’t be scared'],
+      ['ciszej, bo *się przestraszy*', 'тише, а то испугается', 'quiet, or you’ll scare it'],
+      [
+        'dzieci *przestraszyły się* grzmotu',
+        'дети испугались грома',
+        'the children were frightened by the thunder',
+      ],
+    ],
+    [
+      [
+        'Nie *przestrasz się*, jak wejdziesz, bo w przedpokoju stoi manekin.',
+        'Не пугайся, когда войдёшь: в прихожей стоит манекен.',
+        'Don’t be startled when you come in, there’s a dummy in the hall.',
+      ],
+      [
+        'Pan Rudek *przestraszył się* własnego budzika i nie mógł już zasnąć.',
+        'Рудек испугался собственного будильника и больше не смог уснуть.',
+        'Rudek was startled by his own alarm clock and couldn’t get back to sleep.',
+      ],
+      [
+        '*Przestraszyłam się*, że zostawiłam włączone żelazko, i wróciłam z połowy drogi.',
+        'Я испугалась, что не выключила утюг, и вернулась с полдороги.',
+        'I was afraid I’d left the iron on and turned back halfway.',
+      ],
+    ],
+    [
+      ['*przestraszyć się* na śmierć', 'перепугаться до смерти', 'to be scared to death'],
+      ['*przestraszyć się* hałasu', 'испугаться шума', 'to be startled by a noise'],
+    ],
+    [
+      'Испугаться кого-то или чего-то – przestraszyć się и родительный без предлога: przestraszyłem się psa.',
+      'No preposition here: przestraszyć się takes the genitive, przestraszyłem się psa.',
+    ]
+  ),
+  złość: page(
+    [
+      'Gorące uczucie, gdy coś idzie nie tak i chce się krzyczeć.',
+      'Горячее чувство, когда всё идёт не так и хочется кричать.',
+      'The hot feeling when things go wrong and you want to shout.',
+    ],
+    [
+      ['dać upust *złości*', 'дать выход злости', 'to let one’s anger out'],
+      ['wpaść w *złość*', 'разозлиться', 'to fly into a temper'],
+      ['czerwony ze *złości*', 'красный от злости', 'red with anger'],
+      ['powiedzieć coś w *złości*', 'сказать что-то со зла', 'to say something in anger'],
+      ['trzasnąć drzwiami ze *złością*', 'со злостью хлопнуть дверью', 'to slam the door angrily'],
+    ],
+    [
+      [
+        'W *złości* mówi się rzeczy, których potem się żałuje.',
+        'Со злости говорят вещи, о которых потом жалеют.',
+        'People say things in anger that they regret later.',
+      ],
+      [
+        'Cała *złość* mi przeszła, kiedy przyniósł gorącą herbatę.',
+        'Вся злость у меня прошла, когда он принёс горячий чай.',
+        'All my anger melted when he brought me a cup of hot tea.',
+      ],
+      [
+        'Teodor liczy do dziesięciu, żeby *złość* minęła, a przy instrukcjach do mebli – do stu.',
+        'Теодор считает до десяти, чтобы злость прошла, а с инструкциями от мебели – до ста.',
+        'Teodor counts to ten to let the anger pass, or to a hundred with furniture instructions.',
+      ],
+    ],
+    [
+      ['*złość* na kogoś', 'злость на кого-то', 'anger at somebody'],
+      ['zrobić coś na *złość*', 'сделать что-то назло', 'to do something out of spite'],
+    ]
+  ),
+  wściekły: page(
+    [
+      'Bardzo, bardzo zły.',
+      'Очень сильно злой, прямо кипит. Заметно сильнее, чем просто zły.',
+      'Very, very angry, close to boiling over. Much stronger than plain zły.',
+    ],
+    [
+      ['*wściekły* na siebie', 'злой как чёрт на себя самого', 'furious with oneself'],
+      ['*wściekła* mina', 'разъярённое лицо', 'a furious face'],
+      ['*wściekli* pasażerowie', 'взбешённые пассажиры', 'furious passengers'],
+      ['mówić *wściekłym* głosem', 'говорить яростным голосом', 'to speak in a furious voice'],
+    ],
+    [
+      [
+        'Pasażerowie byli *wściekli*, bo pociąg stał w polu dwie godziny.',
+        'Пассажиры были в бешенстве, потому что поезд два часа стоял в поле.',
+        'The passengers were furious, as the train sat in a field for two hours.',
+      ],
+      [
+        'Karolina jest *wściekła*, bo mikrofon wysiadł akurat przy jej najlepszym żarcie.',
+        'Каролина в ярости: микрофон отказал как раз на её лучшей шутке.',
+        'Karolina is furious: the microphone died right on her best joke.',
+      ],
+      [
+        'Nie pisz tego maila, póki jesteś *wściekły*.',
+        'Не пиши это письмо, пока кипишь от злости.',
+        'Don’t write that email while you’re still furious.',
+      ],
+    ],
+    [
+      ['*wściekły* na kogoś', 'в ярости на кого-то', 'furious with somebody'],
+      ['*wściekły* tłum', 'разъярённая толпа', 'an angry crowd'],
+    ],
+    [
+      'Злиться на кого-то – wściekły na и винительный: wściekły na szefa.',
+      'Furious with somebody is wściekły na plus the accusative: wściekły na szefa.',
+    ]
+  ),
+  ulga: page(
+    [
+      'Dobre uczucie, gdy kłopot znika. Także zniżka.',
+      'Приятное чувство, когда забота свалилась с плеч. А ещё скидка или льгота.',
+      'The nice feeling when a worry goes away. It also means a discount or a tax break.',
+    ],
+    [
+      ['co za *ulga*', 'какое облегчение', 'what a relief'],
+      ['poczuć *ulgę*', 'почувствовать облегчение', 'to feel relieved'],
+      ['przyjąć coś z *ulgą*', 'воспринять что-то с облегчением', 'to greet something with relief'],
+      ['nie mam żadnych *ulg*', 'у меня нет никаких льгот', 'I don’t get any discounts'],
+    ],
+    [
+      [
+        'Studentom przysługuje *ulga* na przejazdy pociągiem.',
+        'Студентам положена скидка на проезд в поезде.',
+        'Students are entitled to a discount on train travel.',
+      ],
+      [
+        'Ku mojej *uldze* zebranie odwołano pięć minut przed początkiem.',
+        'К моему облегчению, собрание отменили за пять минут до начала.',
+        'To my relief, the meeting was called off five minutes before it started.',
+      ],
+      [
+        'Dzejson zdjął nowe buty z taką *ulgą*, że aż zaśpiewał.',
+        'Джейсон снял новые туфли с таким облегчением, что даже запел.',
+        'Dzejson took off his new shoes with such relief that he burst into song.',
+      ],
+    ],
+    [
+      ['odetchnąć z *ulgą*', 'вздохнуть с облегчением', 'to breathe a sigh of relief'],
+      ['*ulga* podatkowa', 'налоговая льгота', 'tax relief'],
+    ],
+    [
+      'Ulga – это ещё и льгота: bilet ulgowy – льготный билет, bilet normalny – полный.',
+      'Ulga is also a discount: bilet ulgowy is a reduced fare, bilet normalny a full one.',
+    ]
+  ),
+  nadzieja: page(
+    [
+      'Czekasz na coś dobrego i wierzysz, że się uda.',
+      'Когда ждёшь чего-то хорошего и веришь, что получится.',
+      'Waiting for something good and believing it will work out.',
+    ],
+    [
+      ['cień *nadziei*', 'проблеск надежды', 'a glimmer of hope'],
+      ['mam *nadzieję*', 'надеюсь', 'I hope so'],
+      ['robić komuś *nadzieje*', 'обнадёживать кого-то', 'to raise somebody’s hopes'],
+      ['żyć *nadzieją*', 'жить надеждой', 'to live in hope'],
+    ],
+    [
+      [
+        'Mam *nadzieję*, że dobrze się czujesz w nowym mieszkaniu.',
+        'Надеюсь, тебе хорошо в новой квартире.',
+        'I hope you’re feeling at home in your new flat.',
+      ],
+      [
+        'Cała *nadzieja* w tobie, bo tylko ty umiesz naprawić ten router.',
+        'Вся надежда на тебя: только ты умеешь чинить этот роутер.',
+        'You’re our only hope, since nobody else can fix this router.',
+      ],
+      [
+        'Nie tracę *nadziei*, że kiedyś wszystkie moje skarpetki znajdą parę.',
+        'Не теряю надежды, что когда-нибудь у всех моих носков найдётся пара.',
+        'I haven’t given up hope that one day all my socks will find a partner.',
+      ],
+    ],
+    [
+      ['stracić *nadzieję*', 'потерять надежду', 'to lose hope'],
+      ['*nadzieja* na poprawę', 'надежда на улучшение', 'hope of improvement'],
+    ],
+    [
+      '«Я надеюсь» по-польски обычно mam nadzieję, дословно «имею надежду»: mam nadzieję, że zdążymy.',
+      'For “I hope” Poles usually say mam nadzieję, literally “I have hope”.',
+    ]
+  ),
+  rozczarowanie: page(
+    [
+      'Smutek, kiedy coś okazuje się gorsze, niż miało być.',
+      'Грустно, что всё вышло хуже, чем ожидалось.',
+      'The let-down when something is worse than you expected.',
+    ],
+    [
+      ['wielkie *rozczarowanie*', 'большое разочарование', 'a big disappointment'],
+      [
+        'nie ukrywać *rozczarowania*',
+        'не скрывать разочарования',
+        'to make no secret of one’s disappointment',
+      ],
+      ['ku *rozczarowaniu* dzieci', 'к разочарованию детей', 'to the children’s disappointment'],
+      [
+        'przyjąć coś z *rozczarowaniem*',
+        'воспринять что-то с разочарованием',
+        'to be disappointed by something',
+      ],
+      ['seria *rozczarowań*', 'череда разочарований', 'a string of disappointments'],
+    ],
+    [
+      [
+        'Ku *rozczarowaniu* gości tort był z kartonu i służył tylko do zdjęć.',
+        'К разочарованию гостей, торт был из картона, только для фотографий.',
+        'To the guests’ disappointment, the cake was cardboard and just for photos.',
+      ],
+      [
+        'Po tylu reklamach ten film to spore *rozczarowanie*.',
+        'После такой рекламы этот фильм сильно разочаровывает.',
+        'After all that advertising the film is quite a let-down.',
+      ],
+      [
+        'Teodor przyjął *rozczarowanie* spokojnie i wpisał je do tabelki.',
+        'Теодор спокойно принял разочарование и занёс его в таблицу.',
+        'Teodor took the disappointment calmly and entered it in his spreadsheet.',
+      ],
+    ],
+    [
+      ['przeżyć *rozczarowanie*', 'пережить разочарование', 'to suffer a disappointment'],
+      ['gorzkie *rozczarowanie*', 'горькое разочарование', 'a bitter disappointment'],
+    ]
+  ),
+  zachwyt: page(
+    [
+      'Bardzo duża radość z czegoś pięknego albo świetnego.',
+      'Сильнейшее удовольствие от чего-то красивого или замечательного.',
+      'Great pleasure and admiration at something beautiful or brilliant.',
+    ],
+    [
+      ['nie kryć *zachwytu*', 'не скрывать восторга', 'to make no secret of one’s delight'],
+      ['ku *zachwytowi* widzów', 'к восторгу зрителей', 'to the audience’s delight'],
+      ['wpaść w *zachwyt*', 'прийти в восторг', 'to go into raptures'],
+      ['mówić o czymś z *zachwytem*', 'говорить о чём-то с восторгом', 'to rave about something'],
+      ['list pełen *zachwytów*', 'письмо, полное восторгов', 'a letter full of praise'],
+    ],
+    [
+      [
+        'Widok z wieży wywołał *zachwyt* nawet u tych, którzy narzekali na schody.',
+        'Вид с башни привёл в восторг даже тех, кто ворчал из-за лестницы.',
+        'The view from the tower delighted even those who had grumbled about the stairs.',
+      ],
+      [
+        'Bociana mówi o nowej sukni z takim *zachwytem*, jakby suknia umiała śpiewać.',
+        'Бочана говорит о новом платье с таким восторгом, будто платье умеет петь.',
+        'Bociana raves about her new dress as though the dress could sing.',
+      ],
+      [
+        'Szczerze mówiąc, ten film nie budzi we mnie *zachwytu*.',
+        'Честно говоря, этот фильм меня не восхищает.',
+        'To be honest, I’m not wild about this film.',
+      ],
+    ],
+    [
+      ['budzić *zachwyt*', 'вызывать восторг', 'to arouse admiration'],
+      ['*zachwyt* nad czymś', 'восхищение чем-то', 'delight in something'],
+    ],
+    [
+      'Восхищение чем-то – zachwyt nad и творительный: zachwyt nad widokiem. Глагол без предлога: zachwycać się widokiem.',
+      'The noun takes nad: zachwyt nad widokiem. The verb has no preposition: zachwycać się widokiem.',
+    ]
+  ),
+  'wzruszyć się': page(
+    [
+      'Poczuć coś tak miłego i silnego, że chce się płakać.',
+      'Когда что-то так трогает, что на глаза наворачиваются слёзы.',
+      'To feel something so warm and strong that your eyes fill up.',
+    ],
+    [
+      ['*wzruszyłam się* do łez', 'я растрогалась до слёз', 'I was moved to tears'],
+      ['nie *wzruszaj się* tak', 'не надо так умиляться', 'don’t get so emotional'],
+      ['łatwo *się wzrusza*', 'легко умиляется', 'is easily moved'],
+      ['zaraz *się wzruszę*', 'я сейчас расчувствуюсь', 'I’m going to get all emotional'],
+    ],
+    [
+      [
+        'Zawsze *się wzruszam*, kiedy na weselu tata tańczy z panną młodą.',
+        'Я каждый раз умиляюсь, когда на свадьбе отец танцует с невестой.',
+        'I always get teary when the father dances with the bride at a wedding.',
+      ],
+      [
+        'Pan Rudek nigdy *się nie wzrusza*, tylko czasem długo wyciera okulary.',
+        'Рудек никогда не умиляется, только иногда подолгу протирает очки.',
+        'Rudek is never moved, he just spends a long time wiping his glasses now and then.',
+      ],
+      [
+        'Wszyscy *się wzruszyli*, gdy dzieci zaśpiewały dla babci.',
+        'Все растрогались, когда дети спели для бабушки.',
+        'Everyone was moved when the children sang for their grandma.',
+      ],
+    ],
+    [
+      [
+        '*wzruszyć się* czyimś losem',
+        'проникнуться чьей-то судьбой',
+        'to be touched by somebody’s fate',
+      ],
+      ['*wzruszać się* na filmach', 'умиляться над фильмами', 'to get emotional at films'],
+    ],
+    [
+      'Wzruszyć ramionami – это не про умиление, а «пожать плечами».',
+      'Wzruszyć ramionami has nothing to do with being moved: it means to shrug.',
+    ]
+  ),
+  wdzięczny: page(
+    [
+      'Pamiętasz, że ktoś ci pomógł, i chcesz mu za to dziękować.',
+      'Когда помнишь, что тебе помогли, и хочется сказать спасибо.',
+      'Remembering that somebody helped you and wanting to thank them.',
+    ],
+    [
+      ['jestem ci *wdzięczny*', 'я тебе благодарен', 'I’m grateful to you'],
+      ['*wdzięczna* pacjentka', 'благодарная пациентка', 'a grateful patient'],
+      ['*wdzięczni* mieszkańcy', 'благодарные жители', 'the grateful residents'],
+      ['z *wdzięcznym* uśmiechem', 'с благодарной улыбкой', 'with a grateful smile'],
+    ],
+    [
+      [
+        'Jestem pani bardzo *wdzięczna* za pomoc przy wniosku.',
+        'Я вам очень благодарна за помощь с заявлением.',
+        'I’m very grateful for your help with the application.',
+      ],
+      [
+        'Będę *wdzięczny* za szybką odpowiedź.',
+        'Буду благодарен за быстрый ответ.',
+        'I would be grateful for a prompt reply.',
+      ],
+      [
+        'Publiczność była *wdzięczna*: klaskała nawet wtedy, gdy Bociana dopiero się rozśpiewywała.',
+        'Публика попалась благодарная: хлопала даже тогда, когда Бочана ещё только распевалась.',
+        'The audience was appreciative: they clapped even while Bociana was still warming up.',
+      ],
+    ],
+    [
+      ['*wdzięczny* za pomoc', 'благодарный за помощь', 'grateful for the help'],
+      ['*wdzięczny* temat', 'благодарная тема', 'a rewarding subject'],
+    ],
+    [
+      'Wdzięczny бывает и «грациозный, милый»: wdzięczny ruch. Это от слова wdzięk – «обаяние».',
+      'Wdzięczny can also mean graceful or charming, as in wdzięczny ruch, from wdzięk, charm.',
+    ]
+  ),
+  niepokój: page(
+    [
+      'Czujesz, że może dziać się coś złego, i nie możesz usiedzieć.',
+      'Когда кажется, что может случиться что-то плохое, и не сидится на месте.',
+      'The restless feeling that something may be wrong.',
+    ],
+    [
+      ['czuć *niepokój*', 'чувствовать тревогу', 'to feel uneasy'],
+      ['spojrzenie pełne *niepokoju*', 'взгляд, полный тревоги', 'a look full of worry'],
+      ['czekać z *niepokojem*', 'ждать с тревогой', 'to wait anxiously'],
+      ['czas *niepokojów*', 'время волнений', 'a time of unrest'],
+    ],
+    [
+      [
+        'Nie ma powodu do *niepokoju*, to tylko próbny alarm.',
+        'Беспокоиться не о чем, это всего лишь учебная тревога.',
+        'There’s no need to worry, it’s only a fire drill.',
+      ],
+      [
+        'Sąsiedzi z *niepokojem* słuchali, jak Dzejson sam wierci w ścianie.',
+        'Соседи с тревогой слушали, как Джейсон сам сверлит стену.',
+        'The neighbours listened anxiously as Dzejson drilled into the wall by himself.',
+      ],
+      [
+        'Mój *niepokój* rósł z każdą minutą, bo autobus na lotnisko nie przyjeżdżał.',
+        'Моя тревога росла с каждой минутой: автобуса в аэропорт всё не было.',
+        'I grew more anxious by the minute as the airport bus failed to turn up.',
+      ],
+    ],
+    [
+      ['budzić *niepokój*', 'вызывать тревогу', 'to cause concern'],
+      ['*niepokój* o dzieci', 'тревога за детей', 'worry about the children'],
+    ],
+    [
+      'Тревога как сигнал – это alarm: alarm przeciwpożarowy. Niepokój – только чувство.',
+      'Niepokój is only the feeling. A warning signal is alarm: alarm przeciwpożarowy.',
+    ]
+  ),
+  nastrój: page(
+    [
+      'To, jak się czujesz w danej chwili: wesoło, smutno, spokojnie.',
+      'Как ты себя чувствуешь прямо сейчас: весело, грустно, спокойно. Ещё и атмосфера вечера.',
+      'How you feel at the moment. It can also be the atmosphere of a place or an evening.',
+    ],
+    [
+      ['dobry *nastrój*', 'хорошее настроение', 'a good mood'],
+      ['nie mam *nastroju*', 'я не в настроении', 'I’m not in the mood'],
+      ['poprawić sobie *nastrój*', 'поднять себе настроение', 'to cheer oneself up'],
+      ['zarażać dobrym *nastrojem*', 'заражать хорошим настроением', 'to spread good cheer'],
+      ['zmienne *nastroje*', 'перемены настроения', 'changing moods'],
+      ['być w złym *nastroju*', 'быть в плохом настроении', 'to be in a bad mood'],
+    ],
+    [
+      [
+        'Nie mam *nastroju* na gości, chcę tylko herbaty i ciszy.',
+        'У меня нет настроения принимать гостей, хочу только чаю и тишины.',
+        'I’m in no mood for guests, all I want is tea and quiet.',
+      ],
+      [
+        'Świece zrobiły piękny *nastrój*, a potem włączył się czujnik dymu.',
+        'Свечи создали чудесную атмосферу, а потом сработал датчик дыма.',
+        'The candles set a lovely mood, and then the smoke alarm went off.',
+      ],
+      [
+        '*Nastrój* w biurze poprawił się, gdy naprawiono ekspres.',
+        'Настроение в офисе улучшилось, когда починили кофемашину.',
+        'The mood in the office improved once the coffee machine was fixed.',
+      ],
+    ],
+    [
+      [
+        'wprawić kogoś w dobry *nastrój*',
+        'поднять кому-то настроение',
+        'to put somebody in a good mood',
+      ],
+      ['świąteczny *nastrój*', 'праздничное настроение', 'a festive mood'],
+    ]
+  ),
+  'cieszyć się': page(
+    [
+      'Czuć radość z czegoś.',
+      'Чувствовать радость из-за чего-то, что случилось или вот-вот случится.',
+      'To feel happy about something that has happened or is about to.',
+    ],
+    [
+      ['*cieszę się*, że jesteś', 'я рад, что ты здесь', 'I’m glad you’re here'],
+      ['*ciesz się* chwilą', 'наслаждайся моментом', 'enjoy the moment'],
+      [
+        '*ucieszyli się* z prezentu',
+        'они обрадовались подарку',
+        'they were pleased with the present',
+      ],
+      ['*cieszył się* jak dziecko', 'радовался как ребёнок', 'he was as happy as a child'],
+      ['na pewno *się ucieszy*', 'наверняка обрадуется', 'is sure to be pleased'],
+    ],
+    [
+      [
+        'Bardzo *się cieszę* na urlop, mam już nawet spakowany kapelusz.',
+        'Жду не дождусь отпуска, даже шляпу уже уложила.',
+        'I’m really looking forward to my holiday, I’ve even packed my hat already.',
+      ],
+      [
+        'Mama *ucieszy się*, jeśli zadzwonisz bez okazji.',
+        'Мама обрадуется, если позвонишь просто так.',
+        'Your mum will be pleased if you ring for no particular reason.',
+      ],
+      [
+        'Ten lekarz *cieszy się* bardzo dobrą opinią.',
+        'У этого врача очень хорошая репутация.',
+        'This doctor has a very good reputation.',
+      ],
+    ],
+    [
+      ['*cieszyć się* z prezentu', 'радоваться подарку', 'to be pleased with a present'],
+      [
+        '*cieszyć się* na wakacje',
+        'с нетерпением ждать каникул',
+        'to look forward to the holidays',
+      ],
+    ],
+    [
+      'Радоваться чему-то – cieszyć się z и родительный. Ждать с радостью того, что впереди, – cieszyć się na и винительный.',
+      'Cieszyć się z is being glad of something, cieszyć się na is looking forward to it.',
+    ]
+  ),
+  'śmiać się': page(
+    [
+      'Robić „ha, ha, ha”, kiedy coś jest zabawne.',
+      'Издавать «ха-ха», когда что-то смешно.',
+      'To make a ha-ha noise because something is funny.',
+    ],
+    [
+      ['*śmiać się* w głos', 'смеяться в голос', 'to laugh out loud'],
+      ['z czego *się śmiejesz*?', 'над чем ты смеёшься?', 'what are you laughing at?'],
+      ['nie *śmiej się* ze mnie', 'не смейся надо мной', 'don’t laugh at me'],
+      ['*śmiali się* do rana', 'они смеялись до утра', 'they laughed till morning'],
+      ['*śmieję się* sama z siebie', 'я смеюсь сама над собой', 'I laugh at myself'],
+    ],
+    [
+      [
+        '*Śmiejemy się* z tego do dziś, choć wtedy nie było nam wesoło.',
+        'Мы до сих пор над этим смеёмся, хотя тогда нам было не до смеха.',
+        'We still laugh about it, though it didn’t seem funny at the time.',
+      ],
+      [
+        'Pan Rudek *śmieje się* tak rzadko, że warto to nagrać.',
+        'Рудек смеётся так редко, что это стоит записать на видео.',
+        'Rudek laughs so seldom that it’s worth filming.',
+      ],
+      [
+        'Nikt nie będzie *się śmiał*, jeśli pomylisz końcówkę.',
+        'Никто не будет смеяться, если ты перепутаешь окончание.',
+        'Nobody is going to laugh if you get an ending wrong.',
+      ],
+    ],
+    [
+      ['*śmiać się* do łez', 'смеяться до слёз', 'to laugh till you cry'],
+      ['*śmiać się* z żartu', 'смеяться над шуткой', 'to laugh at a joke'],
+    ],
+    [
+      'Смеяться над кем-то – śmiać się z и родительный: śmieję się z ciebie, не nad.',
+      'Laughing at somebody is śmiać się z plus the genitive, never with nad.',
+    ]
+  ),
+  uwielbiać: page(
+    [
+      'Bardzo, bardzo lubić.',
+      'Очень-очень любить что-то или кого-то.',
+      'To like something or somebody very, very much.',
+    ],
+    [
+      ['*uwielbiam* czekoladę', 'обожаю шоколад', 'I love chocolate'],
+      ['dzieci ją *uwielbiają*', 'дети её обожают', 'the children adore her'],
+      ['*uwielbiał* długie spacery', 'он обожал долгие прогулки', 'he used to love long walks'],
+      [
+        'czy ty też *uwielbiasz* soboty?',
+        'ты тоже обожаешь субботы?',
+        'do you love Saturdays too?',
+      ],
+    ],
+    [
+      [
+        '*Uwielbiam* czytać w pociągu, kiedy nikt nic ode mnie nie chce.',
+        'Обожаю читать в поезде, когда никому от меня ничего не надо.',
+        'I love reading on the train, when nobody wants anything from me.',
+      ],
+      [
+        'Profesor *uwielbia* swoje stare krzesło i nie pozwala go naprawić.',
+        'Профессор обожает свой старый стул и не даёт его чинить.',
+        'The professor adores his old chair and won’t let anyone mend it.',
+      ],
+      [
+        'Moja teściowa *uwielbia* gotować, więc w niedzielę nie jem śniadania.',
+        'Моя свекровь обожает готовить, поэтому в воскресенье я не завтракаю.',
+        'My mother-in-law loves cooking, so I skip breakfast on Sundays.',
+      ],
+    ],
+    [
+      ['*uwielbiać* kogoś za coś', 'обожать кого-то за что-то', 'to adore somebody for something'],
+      ['po prostu *uwielbiać*', 'просто обожать', 'to simply love'],
+    ]
+  ),
+  nienawidzić: page(
+    [
+      'Bardzo mocno nie lubić, przeciwieństwo „uwielbiać”.',
+      'Очень сильно не любить, противоположность слову uwielbiać.',
+      'To dislike very strongly, the opposite of uwielbiać.',
+    ],
+    [
+      ['*nienawidzę* kłamstwa', 'ненавижу враньё', 'I hate lying'],
+      ['on *nienawidzi* się spóźniać', 'он терпеть не может опаздывать', 'he hates being late'],
+      ['nigdy go nie *nienawidziła*', 'она никогда его не ненавидела', 'she never hated him'],
+      ['oboje *nienawidzimy* sprzątania', 'мы оба ненавидим уборку', 'we both hate cleaning'],
+    ],
+    [
+      [
+        '*Nienawidzę* prasować, dlatego kupuję rzeczy, które mogą być pogniecione.',
+        'Ненавижу гладить, поэтому покупаю вещи, которым можно быть мятыми.',
+        'I hate ironing, so I buy clothes that are allowed to be creased.',
+      ],
+      [
+        'Teodor *nienawidzi* bałaganu i nawet kable ma podpisane.',
+        'Теодор ненавидит беспорядок, у него даже провода подписаны.',
+        'Teodor hates mess, and even his cables are labelled.',
+      ],
+      [
+        'Nie mów, że *nienawidzisz* tej pracy, może po prostu potrzebujesz urlopu.',
+        'Не говори, что ненавидишь эту работу, может, тебе просто нужен отпуск.',
+        'Don’t say you hate this job, maybe you just need a holiday.',
+      ],
+    ],
+    [
+      ['szczerze *nienawidzić*', 'ненавидеть всей душой', 'to hate with all one’s heart'],
+      ['*nienawidzić* czekania', 'ненавидеть ожидание', 'to hate waiting'],
+    ],
+    [
+      'В польском после nienawidzić нужен родительный: nienawidzę tej piosenki, а не «tę piosenkę».',
+      'Nienawidzić takes the genitive: nienawidzę tej piosenki, not tę piosenkę.',
+    ]
+  ),
+  ciekawość: page(
+    [
+      'Chęć, żeby wiedzieć, co jest w środku i co będzie dalej.',
+      'Желание узнать, что там внутри и что будет дальше.',
+      'Wanting to know what’s inside and what happens next.',
+    ],
+    [
+      ['zwykła *ciekawość*', 'простое любопытство', 'plain curiosity'],
+      ['pytam z *ciekawości*', 'спрашиваю из любопытства', 'I’m just asking out of curiosity'],
+      ['umierać z *ciekawości*', 'умирать от любопытства', 'to be dying to know'],
+      ['słuchać z *ciekawością*', 'слушать с интересом', 'to listen with interest'],
+      ['wzbudzić *ciekawość*', 'вызвать любопытство', 'to arouse curiosity'],
+    ],
+    [
+      [
+        'Tak tylko pytam, z *ciekawości*: ile płacisz za mieszkanie?',
+        'Просто из любопытства: сколько ты платишь за квартиру?',
+        'Just out of curiosity, how much is your rent?',
+      ],
+      [
+        'Karolina ma w sobie tyle *ciekawości*, że mogłaby przeprowadzić wywiad ze znakiem drogowym.',
+        'В Каролине столько любопытства, что она могла бы взять интервью у дорожного знака.',
+        'Karolina is so curious that she could interview a road sign.',
+      ],
+      [
+        '*Ciekawość* to dobra cecha, kiedy uczysz się języka.',
+        'Любознательность – хорошее качество, когда учишь язык.',
+        'Curiosity is a good thing when you’re learning a language.',
+      ],
+    ],
+    [
+      ['zaspokoić *ciekawość*', 'удовлетворить любопытство', 'to satisfy one’s curiosity'],
+      ['z czystej *ciekawości*', 'из чистого любопытства', 'out of sheer curiosity'],
+    ]
+  ),
+  wrażliwy: page(
+    [
+      'Taki, który mocno czuje każdy drobiazg.',
+      'Тот, кто остро реагирует на любую мелочь, будь то кожа или человек.',
+      'Reacting strongly to small things, whether it’s skin or a person.',
+    ],
+    [
+      ['mam *wrażliwe* oczy', 'у меня чувствительные глаза', 'I have sensitive eyes'],
+      ['*wrażliwy* chłopiec', 'впечатлительный мальчик', 'a sensitive boy'],
+      ['krem do *wrażliwej* skóry', 'крем для чувствительной кожи', 'a cream for sensitive skin'],
+      [
+        'ochrona *wrażliwych* danych',
+        'защита конфиденциальных данных',
+        'protection of sensitive data',
+      ],
+    ],
+    [
+      [
+        'Jestem *wrażliwy* na hałas i śpię w zatyczkach.',
+        'Я чувствителен к шуму и сплю с берушами.',
+        'I’m sensitive to noise and sleep with earplugs.',
+      ],
+      [
+        'Dzejson wygląda groźnie, ale jest tak *wrażliwy*, że przeprasza muchę, zanim wypuści ją przez okno.',
+        'Джейсон выглядит грозно, но он такой чувствительный, что извиняется перед мухой, прежде чем выпустить её в окно.',
+        'Dzejson looks fierce, but he’s so sensitive that he apologises to a fly before letting it out of the window.',
+      ],
+      [
+        'To *wrażliwy* temat, lepiej nie zaczynać go przy obiedzie.',
+        'Это щекотливая тема, за обедом лучше её не поднимать.',
+        'It’s a touchy subject, better not to raise it over dinner.',
+      ],
+    ],
+    [
+      ['*wrażliwy* na zimno', 'чувствительный к холоду', 'sensitive to cold'],
+      ['*wrażliwy* na krytykę', 'чувствительный к критике', 'sensitive to criticism'],
+    ],
+    [
+      'Чувствительный к чему-то – wrażliwy na и винительный: wrażliwy na światło.',
+      'Sensitive to something is wrażliwy na plus the accusative: wrażliwy na światło.',
+    ]
+  ),
+  odwaga: page(
+    [
+      'Robisz coś, chociaż się trochę boisz.',
+      'Когда делаешь, хотя и страшновато.',
+      'Doing something even though you’re a bit scared.',
+    ],
+    [
+      ['wielka *odwaga*', 'большая смелость', 'great courage'],
+      ['brak mi *odwagi*', 'мне не хватает смелости', 'I haven’t got the courage'],
+      ['dodać komuś *odwagi*', 'придать кому-то смелости', 'to give somebody courage'],
+      ['medal za *odwagę*', 'медаль за отвагу', 'a medal for bravery'],
+      ['wykazać się *odwagą*', 'проявить смелость', 'to show courage'],
+    ],
+    [
+      [
+        'Nie miałem *odwagi* powiedzieć, że zupa jest za słona.',
+        'Мне не хватило духу сказать, что суп пересолен.',
+        'I didn’t have the nerve to say the soup was too salty.',
+      ],
+      [
+        'Zbierałam się na *odwagę* cały tydzień, a rozmowa o podwyżce trwała trzy minuty.',
+        'Я целую неделю набиралась смелости, а разговор о прибавке занял три минуты.',
+        'It took me a week to pluck up courage and three minutes to ask for a rise.',
+      ],
+      [
+        'Do śpiewania przy obcych potrzeba *odwagi*, a przy rodzinie jeszcze większej.',
+        'Чтобы петь при чужих, нужна смелость, а при родных – ещё большая.',
+        'It takes courage to sing in front of strangers, and even more in front of family.',
+      ],
+    ],
+    [
+      ['zebrać się na *odwagę*', 'набраться смелости', 'to pluck up courage'],
+      ['*odwaga* cywilna', 'гражданское мужество', 'the courage of one’s convictions'],
+    ],
+    [
+      'Глагол – odważyć się: odważyłam się zapytać. А odważyć без się – отвесить: odważyć kilo mąki.',
+      'The verb is odważyć się, to dare. Without się, odważyć means to weigh out: odważyć kilo mąki.',
+    ]
+  ),
+  'pewność siebie': page(
+    [
+      'Wierzysz, że dasz radę, i widać to po tobie.',
+      'Когда веришь, что справишься, и это заметно со стороны.',
+      'Believing you can manage, and letting it show.',
+    ],
+    [
+      [
+        'brakuje mu *pewności siebie*',
+        'ему не хватает уверенности в себе',
+        'he lacks self-confidence',
+      ],
+      [
+        'dodać komuś *pewności siebie*',
+        'придать кому-то уверенности',
+        'to boost somebody’s confidence',
+      ],
+      ['nadmierna *pewność siebie*', 'излишняя самоуверенность', 'overconfidence'],
+      ['mówić z *pewnością siebie*', 'говорить уверенно', 'to speak with confidence'],
+    ],
+    [
+      [
+        'Nowa fryzura dodała mi *pewności siebie* na rozmowie o pracę.',
+        'Новая причёска придала мне уверенности на собеседовании.',
+        'My new haircut gave me confidence at the job interview.',
+      ],
+      [
+        '*Pewność siebie* przychodzi z czasem, gdy coraz częściej mówisz po polsku.',
+        'Уверенность приходит со временем, когда всё чаще говоришь по-польски.',
+        'Confidence comes with time, as you speak Polish more and more.',
+      ],
+      [
+        'Profesor wszedł z wielką *pewnością siebie* do cudzej sali i zaczął wykład.',
+        'Профессор с большой уверенностью вошёл в чужую аудиторию и начал лекцию.',
+        'The professor strode confidently into the wrong room and started his lecture.',
+      ],
+    ],
+    [
+      ['stracić *pewność siebie*', 'потерять уверенность в себе', 'to lose one’s confidence'],
+      ['budować *pewność siebie*', 'развивать уверенность в себе', 'to build confidence'],
+    ],
+    [
+      'Меняется только первое слово, siebie всегда остаётся: pewność siebie, pewności siebie, pewnością siebie.',
+      'Only the first word changes, siebie stays as it is: pewności siebie, pewnością siebie.',
+    ]
+  ),
+  szczęście: page(
+    [
+      'Wielka radość z życia, a także to, że coś się komuś po prostu udało.',
+      'И большое счастье, и простое везение.',
+      'Both great happiness and simple good luck.',
+    ],
+    [
+      ['dzięki *szczęściu*', 'благодаря везению', 'thanks to luck'],
+      ['łut *szczęścia*', 'капелька везения', 'a stroke of luck'],
+      ['płakać ze *szczęścia*', 'плакать от счастья', 'to cry with happiness'],
+      [
+        'nie posiadać się ze *szczęścia*',
+        'быть вне себя от счастья',
+        'to be beside oneself with joy',
+      ],
+      ['a to ci *szczęście*', 'вот это повезло', 'what a piece of luck'],
+      ['promieniować *szczęściem*', 'светиться от счастья', 'to glow with happiness'],
+    ],
+    [
+      [
+        'Masz *szczęście*, ostatni bochenek jeszcze leży na półce.',
+        'Тебе везёт, последняя буханка ещё на полке.',
+        'You’re in luck, the last loaf is still on the shelf.',
+      ],
+      [
+        'Na *szczęście* zapasowe klucze były u sąsiadki.',
+        'К счастью, запасные ключи были у соседки.',
+        'Luckily, the neighbour had the spare keys.',
+      ],
+      [
+        'Teodor mówi, że *szczęściu* trzeba pomagać, i zawsze nosi dwa parasole.',
+        'Теодор говорит, что удаче надо помогать, и всегда носит с собой два зонта.',
+        'Teodor says luck needs a helping hand, so he always carries two umbrellas.',
+      ],
+    ],
+    [
+      ['mam *szczęście*', 'мне везёт', 'I’m lucky'],
+      ['na *szczęście*', 'к счастью', 'luckily'],
+    ],
+    [
+      '«Мне повезло» – miałem szczęście. А на открытке желают wszystkiego najlepszego или dużo szczęścia.',
+      '“I was lucky” is miałem szczęście. The same word also means happiness.',
+    ]
+  ),
+  zadowolony: page(
+    [
+      'Taki, któremu podoba się, jak jest, i który nie narzeka.',
+      'Тот, кого всё устраивает и кто не жалуется.',
+      'Happy with how things are, with nothing to complain about.',
+    ],
+    [
+      ['*zadowolony* z siebie', 'довольный собой', 'pleased with oneself'],
+      ['*zadowolona* mina', 'довольное лицо', 'a satisfied look'],
+      ['*zadowoleni* klienci', 'довольные клиенты', 'satisfied customers'],
+      ['z *zadowolonym* uśmiechem', 'с довольной улыбкой', 'with a contented smile'],
+    ],
+    [
+      [
+        'Jesteś *zadowolony* z nowego telefonu?',
+        'Как тебе новый телефон, нравится?',
+        'Are you happy with your new phone?',
+      ],
+      [
+        'Pan Rudek obudził się po trzech godzinach drzemki i nawet wyglądał na *zadowolonego*.',
+        'Рудек проснулся после трёхчасового сна и даже выглядел довольным.',
+        'Rudek woke from a three-hour nap and even looked pleased.',
+      ],
+      [
+        'Nie byłam *zadowolona* z naprawy, więc złożyłam reklamację.',
+        'Я осталась недовольна ремонтом и подала претензию.',
+        'I wasn’t satisfied with the repair, so I made a complaint.',
+      ],
+    ],
+    [
+      ['*zadowolony* z pracy', 'довольный работой', 'happy with one’s job'],
+      ['wyglądać na *zadowolonego*', 'выглядеть довольным', 'to look pleased'],
+    ],
+    [
+      'Доволен чем-то – zadowolony z и родительный: zadowolony z wyniku, без творительного.',
+      'Pleased with something is zadowolony z plus the genitive: zadowolony z wyniku.',
+    ]
+  ),
 };

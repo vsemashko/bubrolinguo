@@ -26,9 +26,10 @@ import {
 } from './collection';
 import type { Topic } from '../course';
 import { NextWords } from './NextWords';
+import { bringPages } from './pages';
 import { returnTo, usePlaying } from '../onstage';
 import { added } from '../study';
-import { themes } from '../themes/index';
+import { themes, type Section } from '../themes/index';
 import { ThemePage, ThemeRow } from './Themes';
 import { lessonOf, lessonWith } from '../word-lesson';
 import { WordPage } from './WordPage';
@@ -40,6 +41,7 @@ const place = {
   text: '',
   word: undefined as string | undefined,
   y: 0,
+  section: undefined as Section | undefined,
   /** The page of a theme lies over the album, and the learner is somewhere on it. */
   theme: undefined as string | undefined,
   themeY: 0,
@@ -81,12 +83,13 @@ export function Album({
   const [text, setText] = useState(place.text);
   const [word, setWord] = useState(place.word);
   const [themeId, setTheme] = useState(place.theme);
+  const [section, setSection] = useState(place.section);
   const theme = themes.find((t) => t.id === themeId);
   /** The picture that has grown into a page. On the way back it finds its place again. */
   const [grown, setGrown] = useState({ name: place.word, dealt: false });
   useEffect(() => {
-    Object.assign(place, { filter, text, word, theme: themeId });
-  }, [filter, text, word, themeId]);
+    Object.assign(place, { filter, text, word, section, theme: themeId });
+  }, [filter, text, word, section, themeId]);
   useEffect(() => {
     if (place.y) scroller.current?.scrollTo({ y: place.y, animated: false });
   }, []);
@@ -95,6 +98,9 @@ export function Album({
     if (last.current && !word && !grown.dealt) returnTo(last.current);
     last.current = word;
   }, [word, grown]);
+
+  // The pages of the themes are on their way before anybody opens one. A page asks once more itself.
+  useEffect(() => void bringPages(topics).catch(() => undefined), [topics]);
 
   const units = useMemo(() => album(topics, profile, now, lookalikes), [topics, profile, now]);
   const forms = useMemo(() => Object.assign({}, ...topics.map((t) => t.forms)), [topics]);
@@ -210,7 +216,13 @@ export function Album({
               onStart={awake ? () => onOpen(lesson) : onPath}
             />
           )}
-          {searching ? null : <ThemeRow units={units} lang={lang} onOpen={(t) => setTheme(t.id)} />}
+          {searching ? null : (
+            <ThemeRow
+              {...{ units, lang, section }}
+              onSection={setSection}
+              onOpen={(t) => setTheme(t.id)}
+            />
+          )}
           {searching || !awake ? null : (
             <Filters value={filter} onValue={setFilter} {...{ units, lang }} />
           )}

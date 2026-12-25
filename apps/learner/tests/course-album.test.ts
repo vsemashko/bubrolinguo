@@ -16,6 +16,7 @@ import {
   wordFinder,
   type Stage,
 } from '../src/course/album/collection.ts';
+import { bringPages, pageOf } from '../src/course/album/pages.ts';
 import { path } from '../src/course/course.ts';
 import { topic01 } from '../src/course/topic-01/index.ts';
 import { topic02 } from '../src/course/topic-02/index.ts';
@@ -201,6 +202,33 @@ test('any form in a lesson leads to its page', () => {
   assert.equal(find('okienkiem'), 'okienko');
   assert.equal(find('Zaczniesz'), 'zaczynać');
   assert.equal(find('kot'), undefined);
+});
+
+test('the pages of the themes come later, and until then a tap knows already that they exist', async () => {
+  const all = books(topics);
+  assert.equal(more.pages, undefined);
+  assert.equal(wordFinder(all)('gipsem'), 'gips');
+  assert(pageOf(all, 'okienko'));
+  assert.equal(pageOf(all, 'gips'), undefined);
+  await bringPages(all);
+  assert.match(pageOf(all, 'gips')!.plain.pl, /\p{L}/u);
+  assert.equal(pageOf(all, 'toString'), undefined);
+});
+
+test('pages that did not come are asked for again', async () => {
+  let times = 0;
+  const topic = {
+    ...more,
+    later: async () => {
+      if (!times++) throw Error('offline');
+      return { gips: more.units[0] } as never;
+    },
+  };
+  await assert.rejects(bringPages([topic]));
+  await bringPages([topic]);
+  await bringPages([topic]);
+  assert.equal(times, 2);
+  assert(pageOf([topic], 'gips'));
 });
 
 test('a grid has no holes, because some words take two places', () => {

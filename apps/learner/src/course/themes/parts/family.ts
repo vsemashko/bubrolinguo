@@ -1,6 +1,6 @@
-import type { Glyph } from '../../../ui/Key';
 import type { Gap, Word } from '../../vocabulary.ts';
-import { noun, other, verb } from './make.ts';
+import { noun, verb, other } from './make.ts';
+import type { Sign } from './signs.ts';
 
 export const vocabulary: Word[] = [
   noun(
@@ -62,7 +62,7 @@ export const vocabulary: Word[] = [
     'помириться',
     'to make up after a quarrel',
     'Rano była wielka kłótnia, ale przed obiadem się *pogodzili*, bo ktoś musiał obrać ziemniaki.',
-    { pair: 'godzić się', like: ['dogadać się'] }
+    { like: ['dogadać się'], pair: 'godzić się' }
   ),
   verb(
     'zakochać się',
@@ -106,6 +106,145 @@ export const vocabulary: Word[] = [
     'дружба',
     'a friendship',
     'Ich *przyjaźń* zaczęła się w windzie, która stanęła między piętrami na dwie godziny.'
+  ),
+  noun(
+    'małżeństwo',
+    'брак (супружество)',
+    'a marriage',
+    'Ich *małżeństwo* trwa, bo każde ma własnego pilota do telewizora.'
+  ),
+  noun(
+    'wesele',
+    'свадьба (праздник)',
+    'a wedding reception',
+    'Na *weselu* wujek tańczył tak długo, że wrócił do domu w jednym bucie.'
+  ),
+  noun(
+    'synowa',
+    'невестка (жена сына)',
+    'a daughter-in-law',
+    'Moja *synowa* gotuje świetnie, ale jej przepisy są chronione hasłem.'
+  ),
+  noun(
+    'zięć',
+    'зять (муж дочери)',
+    'a son-in-law',
+    'Mój *zięć* naprawił kran i od tej pory jest ulubieńcem całej rodziny.'
+  ),
+  noun(
+    'przodek',
+    'предок',
+    'an ancestor',
+    'Profesor twierdzi, że jego *przodek* też szukał okularów, które miał na nosie.'
+  ),
+  noun(
+    'pokolenie',
+    'поколение',
+    'a generation',
+    'Młodsze *pokolenie* już czwarty raz tłumaczy starszemu, jak wysłać zdjęcie.'
+  ),
+  noun(
+    'niemowlę',
+    'младенец',
+    'a baby',
+    '*Niemowlę* spało spokojnie, dopóki wszyscy nie zaczęli szeptać.'
+  ),
+  noun(
+    'nastolatek',
+    'подросток',
+    'a teenager',
+    'Nasz *nastolatek* odpowiada na pytania jednym słowem, i to nie zawsze.'
+  ),
+  verb(
+    'dorastać',
+    'взрослеть',
+    'to grow up',
+    'Dzieci *dorastają*, a rodzice dalej pytają, czy zjadły obiad.',
+    { pair: 'dorosnąć' }
+  ),
+  noun(
+    'ciąża',
+    'беременность',
+    'a pregnancy',
+    'W *ciąży* siostra jadła ogórki z miodem i nikomu nie pozwalała tego komentować.'
+  ),
+  noun(
+    'przedszkole',
+    'детский сад',
+    'a nursery school',
+    'W *przedszkolu* córka nauczyła się piosenki i śpiewa ją od szóstej rano.'
+  ),
+  noun(
+    'bajka',
+    'сказка',
+    'a fairy tale',
+    'W tej *bajce* smok nikogo nie zjada, bo przeszedł na dietę z kapusty.'
+  ),
+  verb(
+    'rozpieszczać',
+    'баловать',
+    'to spoil (a child)',
+    'Szarlotka tak *rozpieszcza* gości, że nikt nie chce wracać do domu.',
+    { pair: 'rozpieścić' }
+  ),
+  verb(
+    'przytulić',
+    'обнять и прижать к себе',
+    'to cuddle, to hug',
+    '*Przytuliłam* brata, a on zapytał, czego tym razem potrzebuję.',
+    { pair: 'przytulać' }
+  ),
+  verb(
+    'pocałować',
+    'поцеловать',
+    'to kiss',
+    'Dzejson *pocałował* swoje nowe nożyczki i od razu się tego wyparł.',
+    { pair: 'całować' }
+  ),
+  verb(
+    'ożenić się',
+    'жениться',
+    'to get married (of a man)',
+    'Mój wujek *ożenił się* z dentystką i od tamtej pory myje zęby trzy razy dziennie.',
+    { pair: 'żenić się' }
+  ),
+  verb(
+    'rozstać się',
+    'расстаться',
+    'to split up',
+    '*Rozstali się* spokojnie i tylko o ekspres do kawy walczyli miesiąc.',
+    { pair: 'rozstawać się' }
+  ),
+  noun(
+    'związek',
+    'отношения пары, союз',
+    'a relationship, a link',
+    'Ich *związek* przetrwał nawet wspólne malowanie kuchni.'
+  ),
+  noun(
+    'randka',
+    'свидание (романтическое)',
+    'a date',
+    'Na pierwszą *randkę* Teodor przyszedł z planem awaryjnym na wypadek deszczu.'
+  ),
+  other(
+    'wierny',
+    'верный, преданный',
+    'faithful, loyal',
+    'Nasz *wierny* budzik dzwoni o szóstej, także w niedzielę.'
+  ),
+  verb(
+    'przyjaźnić się',
+    'дружить',
+    'to be friends',
+    '*Przyjaźnię się* z piekarzem i nie jest to zupełnie bezinteresowne.',
+    { pair: 'zaprzyjaźnić się' }
+  ),
+  noun(
+    'młodość',
+    'молодость',
+    'youth',
+    'W *młodości* pan Rudek podobno tańczył i nawet się przy tym uśmiechał.'
   ),
 ];
 
@@ -174,23 +313,133 @@ export const gaps: Record<string, Gap> = {
     'Od przedszkola mówią sobie wszystko i nigdy się nie obrażają. Prawdziwa ___ zdarza się rzadko.',
     'przyjaźń | przesiadka | żarówka',
   ],
+  małżeństwo: [
+    'Ślub wzięli wiosną, a już jesienią ich ___ przeszło ciężką próbę: razem składali szafę.',
+    'małżeństwo | wesele | dzieciństwo',
+  ],
+  wesele: [
+    'Po ślubie w urzędzie było ___ na sto osób: obiad, orkiestra i tańce do rana.',
+    'wesele | zebranie | śniadanie',
+  ],
+  synowa: [
+    'Nasz syn się ożenił i teraz mamy ___, która naprawdę lubi nasze rodzinne obiady.',
+    'synową | teściową | bratową',
+  ],
+  zięć: [
+    'Córka wyszła za stolarza i teraz mój ___ robi mi półki za darmo.',
+    'zięć | teść | dziadek',
+  ],
+  przodek: [
+    'Babcia mówi, że nasz ___ sprzed trzystu lat był rycerzem. Dokumenty twierdzą, że pasł gęsi.',
+    'przodek | wnuk | zięć',
+  ],
+  pokolenie: [
+    'Pod jednym dachem mieszkają tu trzy ___: babcia, jej córka i mały wnuczek.',
+    'pokolenia | małżeństwa | niemowlęta',
+  ],
+  niemowlę: [
+    'Szukam prezentu dla trzymiesięcznego ___. Książka kucharska odpada, może więc grzechotka?',
+    'niemowlęcia | nastolatka | studenta',
+  ],
+  nastolatek: [
+    'Nasz syn ma już piętnaście lat. Jak każdy ___ śpi do południa i wie wszystko lepiej.',
+    'nastolatek | przedszkolak | emeryt',
+  ],
+  dorastać: [
+    'Córka wyraźnie ___: sama gotuje, płaci rachunki i pyta mnie, czy wzięłam szalik.',
+    'dorasta | marudzi | zasypia',
+  ],
+  ciąża: [
+    'Lekarz potwierdził, że to ___, więc za osiem miesięcy zostaniemy rodzicami.',
+    'ciąża | grypa | alergia',
+  ],
+  przedszkole: [
+    'Nasz czteroletni syn chodzi już do ___ i codziennie przynosi nam nową piosenkę.',
+    'przedszkola | liceum | urzędu',
+  ],
+  bajka: [
+    'Tata czytał córce ___ o smoku tak długo, że sam zasnął, a ona czekała na zakończenie.',
+    'bajkę | instrukcję | umowę',
+  ],
+  rozpieszczać: [
+    'Dziadkowie strasznie ___ wnuczkę: wolno jej wszystko, a na śniadanie dostaje lody.',
+    'rozpieszczają | krytykują | męczą',
+  ],
+  przytulić: [
+    'Córka płakała po złym śnie, więc mama mocno ją ___ i siedziała przy niej, aż zasnęła.',
+    'przytuliła | obudziła | ukarała',
+  ],
+  pocałować: [
+    'Żaba czekała, aż ktoś ją ___, bo liczyła, że wtedy zamieni się w księcia.',
+    'pocałuje | nakarmi | narysuje',
+  ],
+  'ożenić się': [
+    'Mój brat ___ z koleżanką z pracy i od soboty ma żonę, a ja wreszcie bratową.',
+    'ożenił się | rozwiódł się | pokłócił się',
+  ],
+  'rozstać się': [
+    'Byli razem pięć lat, ale w maju ___ i każde poszło w swoją stronę.',
+    'rozstali się | pobrali się | poznali się',
+  ],
+  związek: [
+    'Nie są małżeństwem, ale od trzech lat są razem i dobrze im ze sobą. To bardzo udany ___.',
+    'związek | ślub | rozwód',
+  ],
+  randka: [
+    'Umył włosy, włożył nową koszulę i kupił różę, bo wieczorem ma z koleżanką z biura pierwszą ___.',
+    'randkę | kłótnię | rozprawę',
+  ],
+  wierny: [
+    'Pies czekał na panią pod sklepem dwie godziny w deszczu. Trudno o bardziej ___ przyjaciela.',
+    'wiernego | niecierpliwego | nieśmiałego',
+  ],
+  'przyjaźnić się': [
+    'Z Karoliną ___ od przedszkola: znamy swoje sekrety i pożyczamy sobie sukienki.',
+    'przyjaźnimy się | mijamy się | sądzimy się',
+  ],
+  młodość: [
+    'W ___ dziadek tańczył do rana, a teraz zasypia w fotelu przed wiadomościami.',
+    'młodości | starości | przyszłości',
+  ],
 };
 
-export const signs: Record<string, Glyph> = {
+export const signs: Record<string, Sign> = {
   rodzeństwo: 'people-circle',
   teściowa: 'woman',
-  wnuk: 'football',
+  wnuk: 'mdi:human-male-child',
   rozwód: 'heart-dislike',
-  'urodzić się': 'happy',
+  'urodzić się': 'mdi:baby-bottle',
   wychować: 'arrow-up-circle',
   'opiekować się': 'shield',
-  'kłócić się': 'volume-high',
-  'pogodzić się': 'git-merge',
+  'kłócić się': 'mdi:message-flash',
+  'pogodzić się': 'mdi:heart-plus',
   'zakochać się': 'heart',
   dorosły: 'man',
   podobny: 'duplicate',
   dzieciństwo: 'paper-plane',
   rocznica: 'calendar-number',
   wspomnienie: 'images',
-  przyjaźń: 'infinite',
+  przyjaźń: 'mdi:account-heart',
+  małżeństwo: 'mdi:ring',
+  wesele: 'mdi:cake-layered',
+  synowa: 'mdi:human-female',
+  zięć: 'mdi:face-man',
+  przodek: 'mdi:family-tree',
+  pokolenie: 'mdi:timeline',
+  niemowlę: 'mdi:baby',
+  nastolatek: 'mdi:human-child',
+  dorastać: 'mdi:elevation-rise',
+  ciąża: 'mdi:human-pregnant',
+  przedszkole: 'mdi:chair-school',
+  bajka: 'mdi:castle',
+  rozpieszczać: 'mdi:candy',
+  przytulić: 'mdi:human-male-female',
+  pocałować: 'mdi:lipstick',
+  'ożenić się': 'mdi:gender-male',
+  'rozstać się': 'mdi:scissors-cutting',
+  związek: 'mdi:link-box',
+  randka: 'mdi:glass-wine',
+  wierny: 'mdi:dog',
+  'przyjaźnić się': 'mdi:human-greeting-proximity',
+  młodość: 'mdi:skateboard',
 };

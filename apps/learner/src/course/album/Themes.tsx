@@ -1,9 +1,9 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ScrollView, StyleSheet, View, type ScrollView as Scroller } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View, type ScrollView as Scroller } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Close, s } from '../../concert/design';
 import { useKeys } from '../../concert/keys';
-import { local, type Lang, type Lesson } from '../../concert/schema';
+import { bi, local, type Lang, type Lesson } from '../../concert/schema';
 import { Key } from '../../ui/Key';
 import { motion } from '../../ui/motion';
 import { c } from '../../ui/paint';
@@ -13,7 +13,7 @@ import { useWayBack } from '../../ui/useWayBack';
 import { Badge, Name, Note, PhotoKey } from '../hub/PhotoKey';
 import { Row } from '../hub/Row';
 import { useNear, usePlaying } from '../onstage';
-import { themes, type Theme } from '../themes/index';
+import { sections, themesIn, type Section, type Theme } from '../themes/index';
 import { batchOf, counted, doubles, themeOf, type AlbumUnit, type AlbumWord } from './collection';
 import { NextWords } from './NextWords';
 import { StudyMark } from './Study';
@@ -34,29 +34,84 @@ function progressOf({ words, studied, known }: ReturnType<typeof themeOf>, lang:
   return all + (studied ? ', учишь\u00a0' + (whole ? 'все' : studied) : '');
 }
 
-/** All themes in a row. */
+/** Themes in a row, all of them or those of one section. */
 export function ThemeRow({
   units,
   lang,
+  section,
+  onSection,
   onOpen,
 }: {
   units: AlbumUnit[];
   lang: Lang;
+  section?: Section;
+  onSection: (section?: Section) => void;
   onOpen: (theme: Theme) => void;
 }) {
   const row = useRef<Scroller>(null);
+  const shown = themesIn(section);
+  /** Another section begins with its first theme. */
+  function choose(next?: Section) {
+    row.current?.scrollTo({ x: 0, animated: false });
+    onSection(next);
+  }
   return (
     <Row
       title={lang === 'ru' ? 'Темы' : 'Themes'}
-      count={themes.length}
+      count={shown.length}
       width={WIDTH}
       lang={lang}
       row={row}
+      above={<Sections value={section} lang={lang} onValue={choose} />}
     >
-      {themes.map((theme) => (
+      {shown.map((theme) => (
         <ThemeCover key={theme.id} {...{ theme, units, lang, row }} onOpen={() => onOpen(theme)} />
       ))}
     </Row>
+  );
+}
+
+/** What part of life the themes are about. There are too many of them to look through in one row. */
+function Sections({
+  value,
+  lang,
+  onValue,
+}: {
+  value?: Section;
+  lang: Lang;
+  onValue: (section?: Section) => void;
+}) {
+  const all = { id: undefined, title: bi('Все', 'All') };
+  return (
+    <ScrollView
+      horizontal
+      showsHorizontalScrollIndicator={false}
+      accessibilityRole="radiogroup"
+      accessibilityLabel={lang === 'ru' ? 'Раздел' : 'Section'}
+      style={ui.sections}
+      contentContainerStyle={ui.chips}
+    >
+      {[all, ...sections].map(({ id, title }) => {
+        const checked = id === value;
+        return (
+          <Pressable
+            key={id ?? 'all'}
+            testID={'section-' + (id ?? 'all')}
+            accessibilityRole="radio"
+            aria-checked={checked}
+            onPress={() => onValue(id)}
+            style={({ pressed }) => [
+              ui.chip,
+              motion.key,
+              checked && ui.checked,
+              pressed && { transform: [{ scale: 0.95 }] },
+            ]}
+          >
+            <Text style={[ui.chipLabel, checked && ui.checkedLabel]}>{local(title, lang)}</Text>
+          </Pressable>
+        );
+      })}
+    </ScrollView>
   );
 }
 
@@ -260,6 +315,21 @@ export function ThemePage({
 }
 
 const ui = StyleSheet.create({
+  // Like the covers, the chips leave the screen at its edge.
+  sections: { marginHorizontal: -16, flexGrow: 0 },
+  chips: { gap: 8, paddingHorizontal: 16 },
+  chip: {
+    minHeight: 44,
+    justifyContent: 'center',
+    paddingHorizontal: 15,
+    borderRadius: 22,
+    borderWidth: 2,
+    borderColor: c.outline,
+    backgroundColor: c.card,
+  },
+  checked: { borderColor: c.sound, backgroundColor: c.soundSoft },
+  chipLabel: { fontSize: 16, lineHeight: 21, fontWeight: '700', color: c.muted },
+  checkedLabel: { color: c.soundText },
   picture: { borderRadius: 0 },
   cover: { width: WIDTH },
   page: { zIndex: 3, backgroundColor: c.page },

@@ -52,7 +52,7 @@ export function formsIn(f: Forms): string[] {
       : f.kind === 'verb'
         ? [...f.now, ...f.past, ...f.order]
         : [...f.forms, ...(f.more ? [f.more] : [])];
-  return [...all, ...(f.also ?? [])].flatMap((form) => form.split('/'));
+  return [...all, ...(f.also ?? [])].filter(Boolean).flatMap((form) => form.split('/'));
 }
 
 /** The text before the marked form, the form, and the text after it. */
@@ -64,7 +64,7 @@ export function lookup(words: Word[], forms: Record<string, Forms>) {
   const every = (name?: string) =>
     name ? [name, ...(forms[name] ? formsIn(forms[name]) : [])] : [];
   const add = (all: string[], page: string) => {
-    for (const form of all) if (form && !pages.has(form)) pages.set(form, page);
+    for (const form of all) if (!pages.has(form)) pages.set(form, page);
   };
   for (const { pl } of words) add(every(pl), pl);
   for (const { pl, pair } of words) add(every(pair), pl);
@@ -92,6 +92,10 @@ export function problemsOf(
   ];
 }
 
+/** How many forms a page shows. The plural of patience would be there for the number only. */
+const enough = (f: Forms) =>
+  f.kind === 'adjective' ? 3 : Math.min(4, f.kind === 'noun' && f.sg ? new Set(f.sg).size : 4);
+
 function pageProblems(w: Word, e: Entry, forms: Record<string, Forms>): string[] {
   const found: string[] = [];
   const phrases = [...e.uses, ...e.examples, ...(e.together ?? [])];
@@ -117,7 +121,7 @@ function pageProblems(w: Word, e: Entry, forms: Record<string, Forms>): string[]
   }
   if (e.uses.length < 4 || e.uses.length > 6) found.push('needs four to six short phrases');
   const shown = new Set(e.uses.map((p) => marked(p.pl)[1].toLocaleLowerCase('pl')));
-  const wanted = !single ? 1 : forms[w.pl].kind === 'adjective' ? 3 : 4;
+  const wanted = single ? enough(forms[w.pl]) : 1;
   if (e.uses.length >= 4 && shown.size < wanted)
     found.push('show at least ' + wanted + ' different forms');
   if (e.examples.length !== 3) found.push('needs three examples');

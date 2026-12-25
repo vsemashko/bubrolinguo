@@ -665,4 +665,807 @@ export const entries: Record<string, Entry> = {
       'It’s only a pot for cooking. A plant pot is a doniczka, and a teapot is a czajniczek.',
     ]
   ),
+  mąka: page(
+    [
+      'Biały proszek ze zboża, z którego robi się chleb i pierogi.',
+      'Белый порошок из зерна, из него пекут хлеб и лепят вареники.',
+      'A white powder made from grain, the start of bread and dumplings.',
+    ],
+    [
+      ['*mąka* pszenna', 'пшеничная мука', 'wheat flour'],
+      ['kilo *mąki*', 'килограмм муки', 'a kilo of flour'],
+      ['posyp stolnicę *mąką*', 'посыпь доску мукой', 'dust the board with flour'],
+      ['cały w *mące*', 'весь в муке', 'covered in flour'],
+      ['trzy rodzaje *mąki*', 'три вида муки', 'three kinds of flour'],
+    ],
+    [
+      [
+        'Do naleśników wystarczy *mąka*, mleko, jajka i szczypta soli.',
+        'Для блинчиков нужны только мука, молоко, яйца и щепотка соли.',
+        'For pancakes all you need is flour, milk, eggs and a pinch of salt.',
+      ],
+      [
+        'Profesor wrócił z kuchni cały w *mące*, chociaż miał tylko zaparzyć herbatę.',
+        'Профессор вернулся из кухни весь в муке, хотя должен был только заварить чай.',
+        'The professor came back from the kitchen covered in flour, though he had only gone to make tea.',
+      ],
+      [
+        'W sklepie zabrakło *mąki*, więc pieczenie przełożyliśmy na jutro.',
+        'В магазине кончилась мука, и выпечку мы отложили до завтра.',
+        'The shop had run out of flour, so we put the baking off until tomorrow.',
+      ],
+    ],
+    [
+      ['*mąka* ziemniaczana', 'картофельный крахмал', 'potato starch'],
+      ['przesiać *mąkę*', 'просеять муку', 'to sift flour'],
+    ],
+    [
+      'Мука – mąka, а мучение – męka. Различается одна гласная, а настроение совсем разное.',
+      'Mąka is flour, męka is torment. One vowel apart, a whole mood apart.',
+    ]
+  ),
+  ciasto: page(
+    [
+      'Mąka z wodą lub jajkiem przed pieczeniem, a po upieczeniu słodki wypiek.',
+      'И сырое тесто, и готовый сладкий пирог.',
+      'Both the raw dough and the sweet cake that comes out of the oven.',
+    ],
+    [
+      ['*ciasto* drożdżowe', 'дрожжевое тесто; дрожжевой пирог', 'yeast dough, a yeast cake'],
+      ['kawałek *ciasta*', 'кусок пирога', 'a piece of cake'],
+      ['pachnie *ciastem*', 'пахнет пирогом', 'it smells of cake'],
+      ['ryba w *cieście*', 'рыба в кляре', 'fish in batter'],
+      ['stół pełen *ciast*', 'стол, заставленный пирогами', 'a table full of cakes'],
+    ],
+    [
+      [
+        'Upiekłam *ciasto* ze śliwkami, wpadnij na kawę po pracy.',
+        'Я испекла пирог со сливами, заходи на кофе после работы.',
+        'I’ve baked a plum cake, drop in for a coffee after work.',
+      ],
+      [
+        'Po takim kawałku *ciasta* pan Rudek musi się położyć, a po dwóch nawet nie protestuje przeciwko hałasowi.',
+        'После такого куска пирога Рудеку надо прилечь, а после двух он даже не возмущается из-за шума.',
+        'After a slice of cake like that Rudek has to lie down, and after two he doesn’t even complain about the noise.',
+      ],
+      [
+        'Zostaw *ciasto* pod ściereczką, aż wyraźnie urośnie.',
+        'Оставь тесто под полотенцем, пока оно заметно не поднимется.',
+        'Leave the dough under a cloth until it has visibly risen.',
+      ],
+    ],
+    [
+      ['zagnieść *ciasto*', 'замесить тесто', 'to knead dough'],
+      ['upiec *ciasto*', 'испечь пирог', 'to bake a cake'],
+    ],
+    [
+      'Польское ciasto – и тесто, и пирог. Пирожное или печенье – ciastko, это уже другое слово.',
+      'Ciasto is dough or a whole cake. A small pastry or a biscuit is ciastko.',
+    ]
+  ),
+  śmietana: page(
+    [
+      'Gęsty, biały i lekko kwaśny produkt z mleka, dobry do zup i sosów.',
+      'Густая, белая, чуть кислая заправка из молока для супов и соусов.',
+      'A thick, white, slightly sour thing made from milk, for soups and sauces.',
+    ],
+    [
+      ['gęsta *śmietana*', 'густая сметана', 'thick sour cream'],
+      ['kubek *śmietany*', 'стаканчик сметаны', 'a pot of sour cream'],
+      ['ogórki ze *śmietaną*', 'огурцы со сметаной', 'cucumbers in sour cream'],
+      ['dodaj *śmietanę* na końcu', 'добавь сметану в конце', 'add the cream at the end'],
+    ],
+    [
+      [
+        'Kup po drodze *śmietanę*, najlepiej osiemnastkę.',
+        'Купи по дороге сметану, лучше восемнадцатипроцентную.',
+        'Pick up some sour cream on the way, ideally the eighteen per cent one.',
+      ],
+      [
+        'Bez *śmietany* ten sos smakuje jak przeprosiny bez kwiatów.',
+        'Без сметаны этот соус – как извинения без цветов.',
+        'Without the cream this sauce is like an apology without flowers.',
+      ],
+      [
+        'Wlewaj *śmietanę* powoli, bo inaczej zrobią się grudki.',
+        'Вливай сметану медленно, иначе появятся комочки.',
+        'Pour the cream in slowly, or it will go lumpy.',
+      ],
+    ],
+    [
+      ['bita *śmietana*', 'взбитые сливки', 'whipped cream'],
+      ['zupa zabielana *śmietaną*', 'суп, забеленный сметаной', 'soup finished with sour cream'],
+    ],
+    [
+      'Сливки – это śmietanka, а взбитые сливки по-польски – bita śmietana, без уменьшительного.',
+      'Cream for coffee is śmietanka, but whipped cream is bita śmietana.',
+    ]
+  ),
+  twaróg: page(
+    [
+      'Biały, kruchy ser ze zsiadłego mleka. Można go jeść na słono i na słodko.',
+      'Белый рассыпчатый сыр из кислого молока, его едят и с солью, и с сахаром.',
+      'A white crumbly cheese from soured milk, good with salt or with sugar.',
+    ],
+    [
+      ['świeży *twaróg*', 'свежий творог', 'fresh curd cheese'],
+      ['kostka *twarogu*', 'брусок творога', 'a block of curd cheese'],
+      ['kanapka z *twarogiem*', 'бутерброд с творогом', 'a curd cheese sandwich'],
+      ['stoisko z *twarogami*', 'прилавок с разными видами творога', 'a stall of curd cheeses'],
+    ],
+    [
+      [
+        'Na śniadanie jem *twaróg* z rzodkiewką i szczypiorkiem.',
+        'На завтрак я ем творог с редиской и зелёным луком.',
+        'For breakfast I have curd cheese with radishes and chives.',
+      ],
+      [
+        'Dzejson dodaje *twarogu* do wszystkiego i nazywa to kuchnią sportowca.',
+        'Джейсон добавляет творог во всё подряд и называет это спортивной кухней.',
+        'Dzejson puts curd cheese into everything and calls it an athlete’s cuisine.',
+      ],
+      [
+        'Pani na targu pozwala spróbować *twarogu*, zanim go zapakuje.',
+        'Продавщица на рынке даёт попробовать творог, прежде чем его завернуть.',
+        'The woman at the market lets you taste the curd cheese before she wraps it.',
+      ],
+    ],
+    [
+      ['*twaróg* półtłusty', 'полужирный творог', 'medium-fat curd cheese'],
+      ['sernik z *twarogu*', 'чизкейк из творога', 'a cheesecake made with curd cheese'],
+    ],
+    [
+      'Ó остаётся только в начальной форме: twaróg, но twarogu, z twarogiem.',
+      'The ó lives only in the basic form: twaróg, but twarogu, z twarogiem.',
+    ]
+  ),
+  czosnek: page(
+    [
+      'Małe białe ząbki o bardzo mocnym zapachu, dobre do sosów i mięsa.',
+      'Маленькие белые зубчики с сильным запахом, хороши для соусов и мяса.',
+      'Small white cloves with a strong smell, good in sauces and with meat.',
+    ],
+    [
+      ['ząbek *czosnku*', 'зубчик чеснока', 'a clove of garlic'],
+      ['chleb z *czosnkiem*', 'хлеб с чесноком', 'garlic bread'],
+      ['dodaj *czosnek*', 'добавь чеснок', 'add the garlic'],
+      [
+        'dzięki *czosnkowi* sos ma smak',
+        'благодаря чесноку у соуса есть вкус',
+        'the garlic gives the sauce its flavour',
+      ],
+    ],
+    [
+      [
+        'Obierz dwa ząbki *czosnku* i drobno je posiekaj.',
+        'Почисти два зубчика чеснока и мелко их поруби.',
+        'Peel two cloves of garlic and chop them finely.',
+      ],
+      [
+        'Bociana przed koncertem nie je *czosnku*, z szacunku dla tenora.',
+        'Перед концертом Бочана не ест чеснок – из уважения к тенору.',
+        'Bociana eats no garlic before a concert, out of respect for the tenor.',
+      ],
+      [
+        'Smaż *czosnek* krótko, bo przypalony robi się gorzki.',
+        'Обжаривай чеснок недолго: подгоревший становится горьким.',
+        'Fry the garlic only briefly, because burnt garlic turns bitter.',
+      ],
+    ],
+    [
+      ['główka *czosnku*', 'головка чеснока', 'a head of garlic'],
+      ['sos z *czosnkiem*', 'соус с чесноком', 'a sauce with garlic'],
+    ]
+  ),
+  kapusta: page(
+    [
+      'Duża okrągła głowa z liści. Można ją gotować, dusić albo kisić.',
+      'Большой круглый кочан из листьев: его варят, тушат или квасят.',
+      'A big round head of leaves that you can boil, stew or pickle.',
+    ],
+    [
+      ['*kapusta* kiszona', 'квашеная капуста', 'sauerkraut'],
+      ['surówka z *kapusty*', 'салат из свежей капусты', 'coleslaw'],
+      ['pierogi z *kapustą*', 'вареники с капустой', 'cabbage dumplings'],
+      ['poszatkuj *kapustę*', 'нашинкуй капусту', 'shred the cabbage'],
+    ],
+    [
+      [
+        'Po zimie znów mam ochotę na młodą *kapustę* z koperkiem.',
+        'После зимы снова хочется молодой капусты с укропом.',
+        'After the winter I’m longing for young cabbage with dill again.',
+      ],
+      [
+        'Teodor policzył, że z jednej główki *kapusty* wychodzi surówka na cały tydzień, i tego się trzyma.',
+        'Теодор подсчитал, что из одного кочана капусты выходит салат на всю неделю, и строго этого держится.',
+        'Teodor worked out that one head of cabbage makes a week of coleslaw, and he is sticking to it.',
+      ],
+      [
+        'Gołąbki to mięso z ryżem zawinięte w liście *kapusty*.',
+        'Голубцы – это мясо с рисом, завёрнутое в капустные листья.',
+        'Gołąbki are meat and rice wrapped in cabbage leaves.',
+      ],
+    ],
+    [
+      ['*kapusta* pekińska', 'пекинская капуста', 'Chinese cabbage'],
+      ['*kapusta* z grochem', 'капуста с горохом', 'cabbage with split peas'],
+    ]
+  ),
+  wędlina: page(
+    [
+      'Szynka, kiełbasa i inne gotowe wyroby z mięsa, zwykle na kanapki.',
+      'Ветчина, колбаса и прочее готовое мясное, обычно на бутерброды.',
+      'Ham, sausage and other ready meat products, usually for sandwiches.',
+    ],
+    [
+      ['świeża *wędlina*', 'свежая колбаса или ветчина', 'fresh cold meats'],
+      ['stoisko z *wędlinami*', 'колбасный отдел', 'the cold meat counter'],
+      ['dwadzieścia deka *wędliny*', 'двести граммов нарезки', 'two hundred grams of cold meat'],
+      ['nie jem *wędlin*', 'я не ем колбасных изделий', 'I don’t eat cold meats'],
+    ],
+    [
+      [
+        'Przy stoisku z *wędliną* stała kolejka aż do nabiału.',
+        'Очередь в колбасный отдел тянулась до самых молочных продуктов.',
+        'The queue at the cold meat counter stretched all the way to the dairy section.',
+      ],
+      [
+        'Poproszę tę *wędlinę* w cienkich plasterkach, piętnaście deka.',
+        'Мне вот эту ветчину тонкими ломтиками, сто пятьдесят граммов.',
+        'A hundred and fifty grams of that one, thinly sliced, please.',
+      ],
+      [
+        'Karolina przestała jeść *wędliny* i teraz opowiada o hummusie na antenie.',
+        'Каролина перестала есть колбасу и теперь рассказывает в эфире про хумус.',
+        'Karolina has given up cold meats and now talks about hummus on air.',
+      ],
+    ],
+    [
+      ['plasterek *wędliny*', 'ломтик колбасы или ветчины', 'a slice of cold meat'],
+      ['domowe *wędliny*', 'домашние колбасы и копчёности', 'home-made cured meats'],
+    ]
+  ),
+  wołowina: page(
+    [
+      'Mięso z krowy lub byka, dobre na rosół, gulasz i tatara.',
+      'Мясо коровы или быка: для бульона, гуляша и тартара.',
+      'Meat from a cow or a bull, good for broth, stew and tartare.',
+    ],
+    [
+      ['chuda *wołowina*', 'постная говядина', 'lean beef'],
+      ['kilo *wołowiny*', 'килограмм говядины', 'a kilo of beef'],
+      ['gulasz z *wołowiną*', 'гуляш с говядиной', 'a beef goulash'],
+      ['podsmaż *wołowinę*', 'обжарь говядину', 'brown the beef'],
+    ],
+    [
+      [
+        'Do rosołu wkładam kurczaka i kawałek *wołowiny*.',
+        'В бульон я кладу курицу и кусок говядины.',
+        'I put a chicken and a piece of beef into the broth.',
+      ],
+      [
+        '*Wołowina* znów podrożała, więc w tym tygodniu gulasz udają pieczarki.',
+        'Говядина опять подорожала, так что на этой неделе гуляш изображают шампиньоны.',
+        'Beef has gone up again, so this week mushrooms are playing the part of goulash.',
+      ],
+      [
+        'Teodor gotuje *wołowinę* z termometrem i arkuszem kalkulacyjnym.',
+        'Теодор готовит говядину с термометром и таблицей в компьютере.',
+        'Teodor cooks beef with a thermometer and a spreadsheet.',
+      ],
+    ],
+    [
+      ['*wołowina* na gulasz', 'говядина для гуляша', 'stewing beef'],
+      ['mielona *wołowina*', 'говяжий фарш', 'minced beef'],
+    ]
+  ),
+  miód: page(
+    [
+      'Słodki, gęsty i złoty, robią go pszczoły. Dobry do herbaty i na kanapkę.',
+      'Сладкий, густой, золотистый, его делают пчёлы. Хорош и в чай, и на бутерброд.',
+      'The sweet, thick, golden stuff that bees make, good in tea and on bread.',
+    ],
+    [
+      ['słoik *miodu*', 'банка мёда', 'a jar of honey'],
+      ['herbata z *miodem*', 'чай с мёдом', 'tea with honey'],
+      ['ciasteczka na *miodzie*', 'печенье на меду', 'honey biscuits'],
+      ['*miód* lipowy', 'липовый мёд', 'lime blossom honey'],
+      ['stoisko z *miodami*', 'прилавок с разными сортами мёда', 'a stall selling honeys'],
+    ],
+    [
+      [
+        'Szarlotka robi piernik na prawdziwym *miodzie* i zaczyna już w listopadzie.',
+        'Шарлотка печёт пряник на настоящем меду и начинает уже в ноябре.',
+        'Szarlotka makes her gingerbread with real honey and starts as early as November.',
+      ],
+      [
+        'Kiedy boli mnie gardło, piję ciepłe mleko z *miodem*.',
+        'Когда у меня болит горло, я пью тёплое молоко с мёдом.',
+        'When my throat hurts, I drink warm milk with honey.',
+      ],
+      [
+        'Ten *miód* stwardniał tak, że zgięła się na nim łyżeczka.',
+        'Этот мёд так засахарился, что об него погнулась ложечка.',
+        'This honey has set so hard that it bent the teaspoon.',
+      ],
+    ],
+    [
+      ['*miód* wielokwiatowy', 'цветочный мёд', 'wildflower honey'],
+      ['*miód* pitny', 'медовуха', 'mead'],
+    ],
+    [
+      'Ó есть только в начальной форме: miód, но miodu, z miodem, w miodzie.',
+      'The ó is only in the basic form: miód, but miodu, z miodem, w miodzie.',
+    ]
+  ),
+  śliwka: page(
+    [
+      'Fioletowy lub żółty owoc z pestką. Robi się z niego powidła.',
+      'Фиолетовый или жёлтый плод с косточкой, из него варят повидло.',
+      'A purple or yellow fruit with a stone, used for making plum butter.',
+    ],
+    [
+      ['dojrzała *śliwka*', 'спелая слива', 'a ripe plum'],
+      ['kompot ze *śliwek*', 'компот из слив', 'stewed plum drink'],
+      ['ciasto ze *śliwkami*', 'пирог со сливами', 'a plum cake'],
+      ['pestka w *śliwce*', 'косточка в сливе', 'the stone in a plum'],
+      ['umyj *śliwki*', 'помой сливы', 'wash the plums'],
+    ],
+    [
+      [
+        'Przekrój *śliwki* na pół i wyjmij pestki.',
+        'Разрежь сливы пополам и вынь косточки.',
+        'Cut the plums in half and take out the stones.',
+      ],
+      [
+        'Dzejson zjadł pół kilo *śliwek* i nazwał to lekką przekąską.',
+        'Джейсон съел полкило слив и назвал это лёгким перекусом.',
+        'Dzejson ate half a kilo of plums and called it a light snack.',
+      ],
+      [
+        'Na targu pani dorzuciła mi jeszcze jedną *śliwkę* do równej wagi.',
+        'На рынке продавщица добавила мне ещё одну сливу, чтобы вышло ровно.',
+        'At the market the seller threw in one more plum to round up the weight.',
+      ],
+    ],
+    [
+      ['suszone *śliwki*', 'чернослив', 'prunes'],
+      ['*śliwka* w czekoladzie', 'чернослив в шоколаде', 'a chocolate-covered prune'],
+    ],
+    [
+      'Слива-плод – śliwka, а śliwa – это дерево. На рынке просят śliwki.',
+      'The fruit is śliwka; śliwa is the tree. At the market you ask for śliwki.',
+    ]
+  ),
+  obrać: page(
+    [
+      'Zdjąć nożem skórkę z owocu lub warzywa.',
+      'Снять ножом кожуру с фрукта или овоща.',
+      'To take the skin off a fruit or vegetable with a knife.',
+    ],
+    [
+      ['*obierz* marchewkę', 'почисти морковку', 'peel the carrot'],
+      [
+        '*obieram* jabłka na szarlotkę',
+        'я чищу яблоки для шарлотки',
+        'I’m peeling apples for an apple pie',
+      ],
+      ['*obrała* wszystkie ziemniaki', 'она почистила всю картошку', 'she peeled all the potatoes'],
+      ['łatwo się *obiera*', 'легко чистится', 'it peels easily'],
+    ],
+    [
+      [
+        'Ja *obiorę* cebulę, a ty nakryj do stołu i nie patrz, jak płaczę.',
+        'Я почищу лук, а ты накрой на стол и не смотри, как я плачу.',
+        'I’ll peel the onion, you lay the table and don’t watch me cry.',
+      ],
+      [
+        'Pan Rudek *obiera* jabłko tak, żeby skórka się nie urwała, i nie wolno wtedy mówić.',
+        'Рудек чистит яблоко так, чтобы кожура не порвалась, и в это время разговаривать нельзя.',
+        'Rudek peels an apple so that the skin never breaks, and no talking is allowed meanwhile.',
+      ],
+      [
+        'Młodych ziemniaków nie trzeba *obierać*, wystarczy je dobrze wyszorować.',
+        'Молодую картошку чистить не нужно, достаточно хорошо отмыть.',
+        'New potatoes needn’t be peeled, a good scrub is enough.',
+      ],
+    ],
+    [
+      ['*obrać* ze skórki', 'снять кожуру', 'to remove the skin'],
+      ['*obierać* warzywa', 'чистить овощи', 'to peel vegetables'],
+    ],
+    [
+      'Картошку и фрукты в польском не «чистят», а obierają: obierać ziemniaki. Czyścić – это про обувь или ковёр.',
+      'Peeling is obierać. Czyścić is for cleaning things like shoes or a carpet.',
+    ]
+  ),
+  mieszać: page(
+    [
+      'Ruszać łyżką, żeby wszystko się połączyło i nie przywarło.',
+      'Водить ложкой, чтобы всё соединилось и не пристало ко дну.',
+      'To move a spoon around so that things combine and don’t stick.',
+    ],
+    [
+      ['*wymieszaj* mąkę z cukrem', 'смешай муку с сахаром', 'mix the flour with the sugar'],
+      ['*mieszam* herbatę', 'я размешиваю чай', 'I’m stirring my tea'],
+      ['dobrze *wymieszała* sos', 'она хорошо перемешала соус', 'she mixed the sauce well'],
+      ['co chwilę *mieszaj*', 'то и дело помешивай', 'give it a stir every now and then'],
+    ],
+    [
+      [
+        'Wsyp kaszę do wrzątku i od razu *wymieszaj*.',
+        'Всыпь крупу в кипяток и сразу перемешай.',
+        'Tip the groats into boiling water and stir straight away.',
+      ],
+      [
+        'Profesor *miesza* herbatę od dziesięciu minut, a cukier wciąż leży obok.',
+        'Профессор уже десять минут размешивает чай, а сахар так и лежит рядом.',
+        'The professor has been stirring his tea for ten minutes, and the sugar is still lying beside it.',
+      ],
+      [
+        'Sałatkę *wymieszamy* tuż przed podaniem, żeby nie puściła soku.',
+        'Салат перемешаем перед самой подачей, чтобы он не пустил сок.',
+        'We’ll toss the salad just before serving, so it doesn’t go watery.',
+      ],
+    ],
+    [
+      ['*mieszać* łyżką', 'мешать ложкой', 'to stir with a spoon'],
+      ['*wymieszać* składniki', 'смешать ингредиенты', 'to mix the ingredients'],
+    ],
+    [
+      'Mieszać – это «мешать» ложкой. «Мешать кому-то» – przeszkadzać: nie przeszkadzaj mi.',
+      'Mieszać is to stir. To disturb somebody is przeszkadzać.',
+    ]
+  ),
+  podgrzać: page(
+    [
+      'Sprawić, żeby coś zimnego znowu było ciepłe, na przykład wczorajsza zupa.',
+      'Сделать холодное тёплым, например вчерашний суп.',
+      'To make something cold warm again, such as yesterday’s soup.',
+    ],
+    [
+      ['*podgrzej* zupę', 'разогрей суп', 'heat the soup up'],
+      ['*podgrzewam* mleko', 'я подогреваю молоко', 'I’m warming the milk'],
+      [
+        '*podgrzała* pierogi na patelni',
+        'она разогрела вареники на сковороде',
+        'she warmed up the dumplings in a pan',
+      ],
+      ['nie trzeba *podgrzewać*', 'разогревать не нужно', 'no need to heat it'],
+    ],
+    [
+      [
+        'Czy mogę gdzieś *podgrzać* jedzenie dla dziecka?',
+        'Где здесь можно разогреть еду для ребёнка?',
+        'Is there somewhere I can warm up food for my child?',
+      ],
+      [
+        'Teodor *podgrzewa* obiad dokładnie dwie minuty i dziesięć sekund.',
+        'Теодор разогревает обед ровно две минуты десять секунд.',
+        'Teodor heats his dinner for exactly two minutes and ten seconds.',
+      ],
+      [
+        '*Podgrzejemy* gołąbki, kiedy wszyscy wreszcie usiądą.',
+        'Голубцы разогреем, когда все наконец сядут.',
+        'We’ll heat up the cabbage rolls once everyone has finally sat down.',
+      ],
+    ],
+    [
+      ['*podgrzać* w mikrofalówce', 'разогреть в микроволновке', 'to heat in the microwave'],
+      ['*podgrzewać* na małym ogniu', 'подогревать на слабом огне', 'to warm over a low heat'],
+    ],
+    [
+      'Разогреть еду – podgrzać. А rozgrzać говорят про сковороду, духовку или замёрзшие руки.',
+      'To heat up food is podgrzać. Rozgrzać is for a pan, an oven or frozen hands.',
+    ]
+  ),
+  zamrozić: page(
+    [
+      'Włożyć jedzenie do zamrażarki, żeby długo się nie zepsuło.',
+      'Убрать еду в морозилку, чтобы долго не портилась.',
+      'To put food in the freezer so that it keeps for a long time.',
+    ],
+    [
+      ['*zamroź* resztę', 'заморозь остатки', 'freeze the rest'],
+      ['*zamrażam* truskawki', 'я замораживаю клубнику', 'I freeze strawberries'],
+      ['*zamroziła* pierogi', 'она заморозила вареники', 'she froze the dumplings'],
+      [
+        'nie wolno *zamrażać* drugi raz',
+        'замораживать повторно нельзя',
+        'you mustn’t freeze it twice',
+      ],
+    ],
+    [
+      [
+        'Chleb można *zamrozić* w kromkach i wyjmować po jednej.',
+        'Хлеб можно заморозить ломтиками и доставать по одному.',
+        'You can freeze bread in slices and take them out one at a time.',
+      ],
+      [
+        'Szarlotka *zamraża* maliny latem, żeby w styczniu udawać lipiec.',
+        'Летом Шарлотка замораживает малину, чтобы в январе изображать июль.',
+        'Szarlotka freezes raspberries in summer so that she can pretend it’s July in January.',
+      ],
+      [
+        'Pierogi *zamrozimy* na tacy, wtedy się nie skleją.',
+        'Вареники заморозим на подносе, тогда они не слипнутся.',
+        'We’ll freeze the dumplings on a tray, so they don’t stick together.',
+      ],
+    ],
+    [
+      ['*zamrozić* mięso', 'заморозить мясо', 'to freeze meat'],
+      ['*zamrażać* na zimę', 'замораживать на зиму', 'to freeze for the winter'],
+    ],
+    [
+      'Гласная меняется: zamrozić, zamrożę, но zamrażać, zamrażam. А морозилка – zamrażarka.',
+      'The vowel changes: zamrozić, but zamrażać, and the freezer is zamrażarka.',
+    ]
+  ),
+  posolić: page(
+    ['Dodać sól do jedzenia.', 'Добавить в еду соль.', 'To add salt to food.'],
+    [
+      ['*posól* do smaku', 'посоли по вкусу', 'add salt to taste'],
+      [
+        'czy ktoś już *solił* ziemniaki?',
+        'картошку уже кто-нибудь солил?',
+        'has anyone salted the potatoes yet?',
+      ],
+      ['*posoliła* dwa razy', 'она посолила дважды', 'she salted it twice'],
+      ['nie *solę* sałatki', 'салат я не солю', 'I don’t salt the salad'],
+    ],
+    [
+      [
+        '*Posól* wodę dopiero wtedy, kiedy zacznie się gotować.',
+        'Посоли воду только тогда, когда она закипит.',
+        'Don’t salt the water until it starts to boil.',
+      ],
+      [
+        'Pan Rudek *soli* rosół, zanim go spróbuje, a potem jest oburzony.',
+        'Рудек солит бульон, ещё не попробовав, а потом возмущается.',
+        'Rudek salts his broth before tasting it and is then outraged.',
+      ],
+      [
+        'Sos już *posoliłam*, więc drugi raz nie trzeba.',
+        'Соус я уже посолила, так что второй раз не надо.',
+        'I’ve already salted the sauce, so there’s no need to do it again.',
+      ],
+    ],
+    [
+      ['lekko *posolić*', 'слегка посолить', 'to salt lightly'],
+      ['*solić* do smaku', 'солить по вкусу', 'to salt to taste'],
+    ],
+    [
+      'Солёный на вкус – słony: słona zupa. В повелительном появляется ó: sól, posól.',
+      'Salty is słony. The order has an ó: posól.',
+    ]
+  ),
+  przypalić: page(
+    [
+      'Trzymać jedzenie za długo na ogniu, aż zrobi się czarne od spodu.',
+      'Передержать еду на огне, так что снизу она почернеет.',
+      'To leave food on the heat until it goes black underneath.',
+    ],
+    [
+      ['nie *przypal* cebuli', 'смотри, чтобы лук не сгорел', 'don’t burn the onion'],
+      ['*przypaliłam* ryż', 'у меня пригорел рис', 'I’ve burnt the rice'],
+      [
+        'zawsze *przypalam* naleśniki',
+        'у меня вечно подгорают блины',
+        'I always burn the pancakes',
+      ],
+      [
+        'znowu *przypalała* kotlety',
+        'у неё опять подгорали котлеты',
+        'she was burning the cutlets again',
+      ],
+    ],
+    [
+      [
+        'Mieszaj powidła, bo je *przypalisz* i garnek będzie do wyrzucenia.',
+        'Помешивай повидло, а то пригорит, и кастрюлю придётся выбросить.',
+        'Stir the plum butter, or you’ll burn it and the pot will be fit only for the bin.',
+      ],
+      [
+        'Dzejson *przypalił* jajecznicę, bo ćwiczył przysiady przy kuchence.',
+        'У Джейсона подгорела яичница, потому что он приседал у плиты.',
+        'Dzejson burnt the scrambled eggs because he was doing squats by the cooker.',
+      ],
+      [
+        'Ten garnek ma grube dno i nic w nim nie *przypalisz*.',
+        'У этой кастрюли толстое дно, в ней ничего не пригорит.',
+        'This pot has a thick bottom, so you won’t burn anything in it.',
+      ],
+    ],
+    [
+      ['*przypalić* garnek', 'сжечь кастрюлю', 'to scorch a pot'],
+      ['*przypalić* obiad', 'спалить обед', 'to burn the dinner'],
+    ],
+    [
+      '«Молоко пригорело» – mleko się przypaliło, а «молоко убежало» – mleko wykipiało.',
+      'If milk has caught on the bottom, mleko się przypaliło. If it has boiled over, mleko wykipiało.',
+    ]
+  ),
+  miska: page(
+    [
+      'Okrągłe naczynie, dużo głębsze niż talerz: na sałatkę, zupę albo ciasto.',
+      'Круглая посуда, намного глубже тарелки: для салата, супа или теста.',
+      'A round dish, much deeper than a plate, for salad, soup or dough.',
+    ],
+    [
+      ['szklana *miska*', 'стеклянная миска', 'a glass bowl'],
+      ['*miska* zupy', 'миска супа', 'a bowl of soup'],
+      ['wymieszaj w *misce*', 'смешай в миске', 'mix it in a bowl'],
+      ['przykryj *miskę*', 'накрой миску', 'cover the bowl'],
+      ['komplet *misek*', 'набор мисок', 'a set of bowls'],
+    ],
+    [
+      [
+        'Wsyp mąkę do *miski* i zrób w środku dołek.',
+        'Всыпь муку в миску и сделай в середине углубление.',
+        'Put the flour in a bowl and make a well in the middle.',
+      ],
+      [
+        'Karolina postawiła na biurku *miskę* orzechów i koledzy od razu polubili jej audycję.',
+        'Каролина поставила на стол миску орехов, и коллегам сразу понравилась её передача.',
+        'Karolina put a bowl of nuts on her desk, and her colleagues instantly took to her show.',
+      ],
+      [
+        'Umyj tę *miskę*, zaraz będzie mi potrzebna.',
+        'Помой эту миску, она мне сейчас понадобится.',
+        'Wash that bowl, I’m about to need it.',
+      ],
+    ],
+    [
+      ['*miska* na sałatkę', 'салатница', 'a salad bowl'],
+      ['głęboka *miska*', 'глубокая миска', 'a deep bowl'],
+    ]
+  ),
+  czajnik: page(
+    [
+      'Gotuje wodę na herbatę i kawę, na prąd albo na gazie.',
+      'В нём кипятят воду для чая и кофе, на электричестве или на газу.',
+      'It boils water for tea and coffee, electric or on the gas.',
+    ],
+    [
+      ['elektryczny *czajnik*', 'электрический чайник', 'an electric kettle'],
+      ['woda z *czajnika*', 'вода из чайника', 'water from the kettle'],
+      ['kamień w *czajniku*', 'накипь в чайнике', 'limescale in the kettle'],
+      ['półka z *czajnikami*', 'полка с чайниками', 'a shelf of kettles'],
+    ],
+    [
+      [
+        'Wstaw *czajnik*, goście będą za pięć minut.',
+        'Поставь чайник, гости придут через пять минут.',
+        'Put the kettle on, the guests will be here in five minutes.',
+      ],
+      [
+        'Nasz *czajnik* szumi tak, że nie słychać wiadomości.',
+        'Наш чайник так шумит, что не слышно новостей.',
+        'Our kettle is so loud that you can’t hear the news.',
+      ],
+      [
+        'Teodor co miesiąc czyści *czajnik* z kamienia i zapisuje to w kalendarzu.',
+        'Теодор каждый месяц чистит чайник от накипи и отмечает это в календаре.',
+        'Teodor descales the kettle every month and puts it in his calendar.',
+      ],
+    ],
+    [
+      ['wstawić *czajnik*', 'поставить чайник', 'to put the kettle on'],
+      ['*czajnik* z gwizdkiem', 'чайник со свистком', 'a whistling kettle'],
+    ],
+    [
+      'Чайник для заварки – dzbanek или imbryk. Czajnik нужен, чтобы вскипятить воду.',
+      'A teapot for brewing is dzbanek or imbryk; czajnik is what boils the water.',
+    ]
+  ),
+  sztućce: page(
+    [
+      'Łyżki, widelce i noże do jedzenia, wszystkie razem.',
+      'Ложки, вилки и ножи для еды, всё вместе.',
+      'Spoons, forks and table knives, all together.',
+    ],
+    [
+      ['czyste *sztućce*', 'чистые приборы', 'clean cutlery'],
+      ['komplet *sztućców*', 'набор столовых приборов', 'a cutlery set'],
+      ['brzęczeć *sztućcami*', 'звенеть вилками и ложками', 'to clatter the cutlery'],
+      ['plamy na *sztućcach*', 'пятна на приборах', 'spots on the cutlery'],
+    ],
+    [
+      [
+        'Rozłóż *sztućce*: widelec po lewej, nóż po prawej.',
+        'Разложи приборы: вилку слева, нож справа.',
+        'Lay the cutlery: fork on the left, knife on the right.',
+      ],
+      [
+        'Pan Rudek prosi, żeby nie brzęczeć *sztućcami*, bo właśnie drzemie po obiedzie.',
+        'Рудек просит не звенеть приборами: он как раз дремлет после обеда.',
+        'Rudek asks us not to clatter the cutlery, as he is having his after-dinner nap.',
+      ],
+      [
+        'Zamówiłam jedzenie na wynos i zapomniałam poprosić o *sztućce*.',
+        'Я заказала еду навынос и забыла попросить приборы.',
+        'I ordered a takeaway and forgot to ask for cutlery.',
+      ],
+    ],
+    [
+      ['rozłożyć *sztućce*', 'разложить приборы', 'to lay the cutlery'],
+      ['jednorazowe *sztućce*', 'одноразовые приборы', 'disposable cutlery'],
+    ]
+  ),
+  surowy: page(
+    [
+      'Taki, którego jeszcze nie ugotowano ani nie upieczono. O człowieku: bardzo wymagający.',
+      'Ещё не варёный и не печёный. А о человеке – строгий.',
+      'Not yet cooked. Said of a person, it means strict.',
+    ],
+    [
+      ['*surowy* ziemniak', 'сырая картофелина', 'a raw potato'],
+      ['*surowe* mięso', 'сырое мясо', 'raw meat'],
+      ['sałatka z *surowych* warzyw', 'салат из сырых овощей', 'a salad of raw vegetables'],
+      ['*surowa* nauczycielka', 'строгая учительница', 'a strict teacher'],
+    ],
+    [
+      [
+        'Wolę *surową* marchewkę od gotowanej.',
+        'Сырую морковку я люблю больше, чем варёную.',
+        'I like carrots raw better than boiled.',
+      ],
+      [
+        'Deskę po *surowym* mięsie umyj od razu gorącą wodą.',
+        'Доску после сырого мяса сразу вымой горячей водой.',
+        'Wash the board with hot water straight after raw meat.',
+      ],
+      [
+        'Jury było tak *surowe*, że sernik Szarlotki dostał tylko dziewięć i pół.',
+        'Жюри было таким строгим, что чизкейк Шарлотки получил всего девять с половиной.',
+        'The judges were so strict that Szarlotka’s cheesecake got a mere nine and a half.',
+      ],
+    ],
+    [
+      ['*surowe* jajko', 'сырое яйцо', 'a raw egg'],
+      ['*surowa* zima', 'суровая зима', 'a harsh winter'],
+    ],
+    [
+      'Сырой про еду – surowy, а сырой про бельё или подвал – mokry, wilgotny.',
+      'Surowy is uncooked; damp washing or a damp cellar is mokry or wilgotny.',
+    ]
+  ),
+  gorzki: page(
+    [
+      'Taki smak ma mocna kawa bez cukru albo skórka grejpfruta.',
+      'Такой вкус у крепкого кофе без сахара и у кожуры грейпфрута.',
+      'The taste of strong coffee without sugar, or of grapefruit peel.',
+    ],
+    [
+      ['*gorzka* czekolada', 'горький шоколад', 'dark chocolate'],
+      ['*gorzki* smak', 'горький вкус', 'a bitter taste'],
+      ['lekarstwo o *gorzkim* smaku', 'горькое на вкус лекарство', 'a bitter-tasting medicine'],
+      ['*gorzkie* ogórki', 'горькие огурцы', 'bitter cucumbers'],
+    ],
+    [
+      [
+        'Wolę *gorzką* czekoladę, bo wtedy nikt mi jej nie podjada.',
+        'Мне больше по душе горький шоколад: тогда его никто у меня не таскает.',
+        'I prefer dark chocolate, because then nobody pinches it.',
+      ],
+      [
+        'Ten ogórek jest *gorzki*, nie dawaj go do sałatki.',
+        'Этот огурец горький, не клади его в салат.',
+        'This cucumber is bitter, don’t put it in the salad.',
+      ],
+      [
+        'Karolina ogłosiła *gorzką* prawdę: automat z kawą w radiu znów nie działa.',
+        'Каролина объявила горькую правду: кофейный автомат на радио опять не работает.',
+        'Karolina announced the bitter truth: the coffee machine at the radio station is out of order again.',
+      ],
+    ],
+    [
+      ['*gorzka* prawda', 'горькая правда', 'the bitter truth'],
+      ['*gorzka* herbata', 'чай без сахара', 'tea without sugar'],
+    ],
+    [
+      'Горький – gorzki, горячий – gorący. А «горькая» про чай по-польски значит просто без сахара.',
+      'Gorzki is bitter, gorący is hot. Gorzka herbata simply means tea without sugar.',
+    ]
+  ),
 };

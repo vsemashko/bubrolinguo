@@ -1,6 +1,6 @@
-import type { Glyph } from '../../../ui/Key';
 import type { Gap, Word } from '../../vocabulary.ts';
-import { noun, other, verb } from './make.ts';
+import { noun, verb, other } from './make.ts';
+import type { Sign } from './signs.ts';
 
 export const vocabulary: Word[] = [
   verb(
@@ -15,7 +15,7 @@ export const vocabulary: Word[] = [
     'дать или взять в долг',
     'to lend, to borrow',
     '*Pożyczyłem* Dzejsonowi sto złotych i nożyczki. Nożyczki już oddał.',
-    { pair: 'pożyczać', like: ['wypożyczyć'] }
+    { like: ['wypożyczyć'], pair: 'pożyczać' }
   ),
   noun(
     'dług',
@@ -42,7 +42,7 @@ export const vocabulary: Word[] = [
     'снять деньги со счёта',
     'to withdraw money',
     '*Wypłaciłam* sto złotych na wszelki wypadek. Wypadek zdarzył się w cukierni.',
-    { pair: 'wypłacać', also: ['podjąć', 'wybrać'] }
+    { also: ['podjąć', 'wybrać'], pair: 'wypłacać' }
   ),
   noun(
     'gotówka',
@@ -108,6 +108,132 @@ export const vocabulary: Word[] = [
     'I can afford',
     '*Stać mnie na* mieszkanie w centrum. Na jakieś dwa metry.',
     { also: ['mogę sobie pozwolić na'] }
+  ),
+  noun(
+    'koszt',
+    'затрата, стоимость',
+    'a cost',
+    '*Koszt* wesela rósł tak szybko, że pan młody zaproponował ślub tylko we dwoje, z kanapkami.'
+  ),
+  noun(
+    'wydatek',
+    'расход, трата',
+    'an expense',
+    'Zapisuję każdy *wydatek*, a pierwszy na liście jest zeszyt do zapisywania.'
+  ),
+  noun('dochód', 'доход', 'income', 'Moje *dochody* rosną powoli, a ceny nie chcą na nie czekać.'),
+  noun(
+    'oszczędności',
+    'сбережения',
+    'savings',
+    'Całe moje *oszczędności* leżą na koncie i w kieszeni zimowego płaszcza.'
+  ),
+  noun(
+    'rata',
+    'взнос по рассрочке',
+    'an instalment',
+    'Ostatnią *ratę* za kanapę zapłaciliśmy w dniu, w którym pękła sprężyna.'
+  ),
+  noun(
+    'odsetki',
+    'проценты по кредиту или вкладу',
+    'interest',
+    'Bank dał mi za cały rok takie *odsetki*, że starczyło na jedną bułkę, bez sera.'
+  ),
+  noun(
+    'procent',
+    'процент, сотая доля',
+    'per cent',
+    'Profesor twierdzi, że jest pewny na sto *procent*, po czym sprawdza, jaki mamy rok.'
+  ),
+  noun(
+    'waluta',
+    'валюта, денежная единица',
+    'a currency',
+    'Po urlopie została mi obca *waluta*: siedem monet, których nikt nie chce wymienić.'
+  ),
+  noun(
+    'kurs',
+    'курс: обменный или учебный',
+    'an exchange rate; a course',
+    'Zapisałem się na *kurs* gotowania i na pierwszych zajęciach przypaliłem wodę.'
+  ),
+  noun(
+    'kantor',
+    'обменный пункт',
+    'a currency exchange',
+    '*Kantor* na dworcu miał taki kurs, że wolałam płacić uśmiechem.'
+  ),
+  verb(
+    'wpłacić',
+    'внести деньги на счёт',
+    'to pay in',
+    'Obiecałem *wpłacić* swoją część na wspólne konto przed weekendem, tylko nie powiedziałem którym.',
+    { pair: 'wpłacać' }
+  ),
+  verb(
+    'spłacić',
+    'выплатить долг',
+    'to pay off',
+    'Kiedy w końcu *spłacimy* mieszkanie, będziemy już za starzy na czwarte piętro.',
+    { pair: 'spłacać' }
+  ),
+  verb(
+    'zarobić',
+    'заработать',
+    'to earn',
+    'Chciałam *zarobić* na korepetycjach, ale uczeń płaci naklejkami.',
+    { pair: 'zarabiać' }
+  ),
+  noun(
+    'emerytura',
+    'пенсия по возрасту',
+    'a retirement pension',
+    'Na *emeryturze* dziadek ma tyle zajęć, że musieliśmy się zapisać na niedzielny obiad.'
+  ),
+  noun(
+    'zasiłek',
+    'пособие',
+    'a benefit, an allowance',
+    'Karolina zrobiła audycję o *zasiłkach* i dopiero wtedy sama zrozumiała, jak wypełnić wniosek.'
+  ),
+  noun(
+    'spadek',
+    'наследство; спад',
+    'an inheritance; a drop',
+    'Po cioci dostałem w *spadku* dwanaście wazonów, ale żadnej półki, na której by się zmieściły.'
+  ),
+  other(
+    'skąpy',
+    'скупой, жадный на деньги',
+    'stingy',
+    'Jest tak *skąpy*, że na urodziny dał mi kartkę, którą sam dostał rok temu.'
+  ),
+  other(
+    'rozrzutny',
+    'расточительный',
+    'wasteful with money',
+    'Byłam *rozrzutna* tylko raz, ale ten fortepian zajmuje pół kuchni.'
+  ),
+  noun(
+    'kwota',
+    'сумма денег',
+    'an amount of money',
+    '*Kwota* na rachunku była tak wysoka, że przeczytaliśmy ją od końca, dla pewności.',
+    { also: ['suma'] }
+  ),
+  noun(
+    'skarbonka',
+    'копилка',
+    'a money box',
+    'W mojej *skarbonce* brzęczy bardzo bogato, ale to głównie guziki.'
+  ),
+  noun(
+    'zrzutka',
+    'складчина, сбор денег',
+    'a whip-round',
+    'Zrobiliśmy *zrzutkę* na ekspres do kawy i od tej pory każdy jest ekspertem od kawy.',
+    { also: ['składka'] }
   ),
 ];
 
@@ -176,9 +302,93 @@ export const gaps: Record<string, Gap> = {
     'Zarabiam niewiele, ale raz w miesiącu ___ na obiad w restauracji. Deser jem już w domu.',
     'stać mnie | boli mnie | dziwi mnie',
   ],
+  koszt: [
+    'Przeprowadzimy się sami, bo ___ wynajęcia firmy jest dla nas za wysoki.',
+    'koszt | termin | zapach',
+  ],
+  wydatek: [
+    'Nowy dach to ogromny ___, dlatego w tym roku nie jedziemy nigdzie na urlop.',
+    'wydatek | dochód | zasięg',
+  ],
+  dochód: [
+    'Wynajmujemy garaż, dzięki czemu co miesiąc wpada nam na konto dodatkowy ___.',
+    'dochód | kurs | podpis',
+  ],
+  oszczędności: [
+    'Przez trzy lata odkładałam po trochu, a teraz wszystkie ___ wydam na podróż marzeń.',
+    'oszczędności | rachunki | długi',
+  ],
+  rata: [
+    'Telewizor kupiliśmy na kredyt i pierwszą ___ płacimy dopiero w marcu.',
+    'ratę | nagrodę | przerwę',
+  ],
+  odsetki: [
+    'Pożyczyliśmy z banku dziesięć tysięcy, ale oddamy jedenaście, bo bank dolicza ___.',
+    'odsetki | zniżki | oszczędności',
+  ],
+  procent: [
+    'Na tym koncie bank daje pięć ___ rocznie, więc od tysiąca to pięćdziesiąt złotych.',
+    'procent | tysięcy | minut',
+  ],
+  waluta: [
+    'W Czechach nie płaci się na co dzień złotówkami, bo mają tam inną ___.',
+    'walutę | wymowę | pogodę',
+  ],
+  kurs: [
+    'Przed wymianą pieniędzy sprawdź ___ euro, bo w każdym miejscu bywa trochę inny.',
+    'kurs | kolor | ciężar',
+  ],
+  kantor: [
+    'Mam w portfelu same euro, więc idę do ___ wymienić je na złotówki.',
+    'kantoru | urzędu | fryzjera',
+  ],
+  wpłacić: [
+    'Trzymam w domu tysiąc złotych w gotówce i chcę je wreszcie ___ na konto.',
+    'wpłacić | zarobić | powiesić',
+  ],
+  spłacić: [
+    'Chcemy jak najszybciej ___ kredyt, żeby wreszcie nie mieć żadnych długów.',
+    'spłacić | zaciągnąć | zwiększyć',
+  ],
+  zarobić: [
+    'W wakacje chcę ___ na nowy namiot, dlatego szukam pracy na dwa miesiące.',
+    'zarobić | popatrzeć | zaspać',
+  ],
+  emerytura: [
+    'Ma sześćdziesiąt siedem lat, nie chodzi już do biura i dostaje co miesiąc pieniądze z ZUS-u, bo jest na ___.',
+    'emeryturze | praktyce | wycieczce',
+  ],
+  zasiłek: [
+    'Straciłem pracę, więc zarejestrowałem się w urzędzie pracy i teraz co miesiąc dostaję ___.',
+    'zasiłek | mandat | napiwek',
+  ],
+  spadek: [
+    'Ten stary dom z ogrodem dostaliśmy po dziadku w ___ – tak zapisał w testamencie.',
+    'spadku | napiwku | rachunku',
+  ],
+  skąpy: [
+    'Pieniędzy mu nie brakuje, a jedną torebkę herbaty parzy trzy razy. Taki jest ___!',
+    'skąpy | gościnny | rozrzutny',
+  ],
+  rozrzutny: [
+    'Nie bądź taki ___: czwarte okulary przeciwsłoneczne w jednym miesiącu to przesada.',
+    'rozrzutny | skąpy | oszczędny',
+  ],
+  kwota: [
+    'Wpisz w przelewie dokładną ___: dwieście trzydzieści siedem złotych i pięć groszy.',
+    'kwotę | datę | nazwę',
+  ],
+  skarbonka: [
+    'Córka nie wydaje kieszonkowego, tylko wrzuca każdą monetę do ___ i liczy, ile już uzbierała.',
+    'skarbonki | fontanny | pralki',
+  ],
+  zrzutka: [
+    'Kupujemy koleżance prezent od całego zespołu, więc robimy ___ po dwadzieścia złotych.',
+    'zrzutkę | zniżkę | kłótnię',
+  ],
 };
 
-export const signs: Record<string, Glyph> = {
+export const signs: Record<string, Sign> = {
   oszczędzać: 'server',
   pożyczyć: 'hand-right',
   dług: 'trending-down',
@@ -195,4 +405,25 @@ export const signs: Record<string, Glyph> = {
   bankomat: 'card',
   ubezpieczenie: 'help-buoy',
   'stać mnie na': 'diamond',
+  koszt: 'mdi:tag',
+  wydatek: 'mdi:cash-minus',
+  dochód: 'mdi:trending-up',
+  oszczędności: 'mdi:safe',
+  rata: 'mdi:cash-clock',
+  odsetki: 'mdi:percent-circle',
+  procent: 'mdi:percent-box',
+  waluta: 'mdi:currency-sign',
+  kurs: 'mdi:currency-usd',
+  kantor: 'mdi:bank-transfer',
+  wpłacić: 'mdi:import',
+  spłacić: 'mdi:bank-transfer-out',
+  zarobić: 'mdi:cash-100',
+  emerytura: 'mdi:bench',
+  zasiłek: 'mdi:hand-extended',
+  spadek: 'mdi:key-variant',
+  skąpy: 'mdi:cash-lock-open',
+  rozrzutny: 'mdi:cash-fast',
+  kwota: 'mdi:cash-multiple',
+  skarbonka: 'mdi:piggy-bank',
+  zrzutka: 'mdi:charity',
 };

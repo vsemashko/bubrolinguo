@@ -29,6 +29,7 @@ import type { Forms } from '../dictionary';
 import { isIdle, useCover } from '../onstage';
 import { noRing, READER, Strength, WordHead, type Say } from './WordParts';
 import { StudyKey } from './Study';
+import { usePage } from './usePage';
 import { WordPicture } from './WordPicture';
 import { WordTexts } from './WordTexts';
 
@@ -86,7 +87,7 @@ export function WordPage({
   useCover();
   useWayBack(onClose);
   const word = units.flatMap((u) => u.words).find((w) => w.pl === name)!;
-  const page = topics.map((t) => t.pages?.[name]).find(Boolean);
+  const { page, lost } = usePage(topics, name);
   const { n, of, before, next } = neighbours(units, name, theme);
   /** The word whose picture and name are out of sight, because the learner reads further down. */
   const [passed, setPassed] = useState<string>();
@@ -187,6 +188,13 @@ export function WordPage({
     <Later>
       <WordTexts {...{ word, page, forms: forms[name], lang, reduced, voice, say, gloss }} />
     </Later>
+  ) : lost ? (
+    <Text style={s.text}>
+      {tr(
+        'Примеры не загрузились. Проверь интернет и открой слово ещё раз.',
+        'The examples didn’t load. Check your connection and open the word again.'
+      )}
+    </Text>
   ) : null;
 
   const head = (

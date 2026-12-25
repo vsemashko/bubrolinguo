@@ -677,4 +677,895 @@ export const entries: Record<string, Entry> = {
       'The person takes the dative: udostępnić koledze plik. A cake is shared another way: podzielić się ciastem.',
     ]
   ),
+  strona: page(
+    [
+      'Jeden bok kartki w książce albo miejsce w internecie pod własnym adresem.',
+      'Одна сторона листа или целый сайт со своим адресом.',
+      'One side of a sheet of paper, or a whole website with its own address.',
+    ],
+    [
+      ['*strona* internetowa', 'сайт', 'a website'],
+      ['na pierwszej *stronie*', 'на первой странице', 'on the first page'],
+      [
+        'ta książka ma trzysta *stron*',
+        'в этой книге триста страниц',
+        'this book has three hundred pages',
+      ],
+      ['otworzyć *stronę* banku', 'открыть сайт банка', 'to open the bank’s website'],
+      [
+        'między *stronami* leży zakładka',
+        'между страницами лежит закладка',
+        'there’s a bookmark between the pages',
+      ],
+    ],
+    [
+      [
+        'Sprawdź godziny otwarcia na *stronie* biblioteki, zanim wyjdziesz.',
+        'Перед выходом проверь часы работы на сайте библиотеки.',
+        'Check the opening hours on the library’s website before you set off.',
+      ],
+      [
+        'Profesor od tygodnia czyta tę samą *stronę*, bo zakładka wciąż mu wypada.',
+        'Профессор уже неделю читает одну и ту же страницу, потому что закладка всё время выпадает.',
+        'The professor has been reading the same page for a week because the bookmark keeps falling out.',
+      ],
+      [
+        'Ta *strona* ładuje się tak długo, że już nie pamiętam, czego na niej szukałam.',
+        'Этот сайт грузится так долго, что я уже не помню, что там искала.',
+        'This site takes so long to load that I’ve forgotten what I was looking for.',
+      ],
+    ],
+    [
+      ['odwiedzić *stronę*', 'зайти на сайт', 'to visit a website'],
+      ['przewrócić *stronę*', 'перевернуть страницу', 'to turn the page'],
+    ],
+    [
+      'Strona – это и страница, и сайт, и сторона. «На сайте» – na stronie, а «с одной стороны» – z jednej strony.',
+      'Strona means a page, a website and also a side: z jednej strony means “on the one hand”.',
+    ]
+  ),
+  wyszukiwarka: page(
+    [
+      'Strona, która znajduje w internecie to, co wpiszesz.',
+      'Сайт, который находит в интернете всё, что ни напишешь, и ещё немного лишнего.',
+      'A site that finds whatever you type, plus a lot you didn’t ask for.',
+    ],
+    [
+      ['popularna *wyszukiwarka*', 'популярный поисковик', 'a popular search engine'],
+      ['wpisz to w *wyszukiwarce*', 'введи это в поисковике', 'type it into the search engine'],
+      ['wyniki z *wyszukiwarki*', 'результаты из поисковика', 'results from a search engine'],
+      ['zmienić *wyszukiwarkę*', 'сменить поисковик', 'to change your search engine'],
+      [
+        'nie korzystam z tej *wyszukiwarki*',
+        'я не пользуюсь этим поисковиком',
+        'I don’t use that search engine',
+      ],
+    ],
+    [
+      [
+        'Na hasło „buty zimowe” *wyszukiwarka* sklepu pokazuje mi sandały.',
+        'На запрос «зимние ботинки» поиск в интернет-магазине показывает мне сандалии.',
+        'I type in “winter boots” and the shop’s search engine shows me sandals.',
+      ],
+      [
+        'Ustaw w telefonie *wyszukiwarkę*, którą najbardziej lubisz.',
+        'Выбери в телефоне тот поисковик, который тебе больше нравится.',
+        'Set your phone to use the search engine you like best.',
+      ],
+      [
+        'Teodor pyta *wyszukiwarkę* nawet o to, jak się gotuje wodę, żeby mieć źródło.',
+        'Теодор спрашивает поисковик даже о том, как вскипятить воду, чтобы иметь источник.',
+        'Teodor asks the search engine even how to boil water, so as to have a source.',
+      ],
+    ],
+    [
+      ['*wyszukiwarka* połączeń', 'поиск рейсов и маршрутов', 'a journey planner'],
+      ['wpisać w *wyszukiwarkę*', 'вбить в поисковик', 'to type into a search engine'],
+    ]
+  ),
+  przeglądarka: page(
+    [
+      'Program, w którym oglądasz strony internetowe.',
+      'Программа, в которой открывают сайты. Без неё интернет есть, а посмотреть не на что.',
+      'The program you open websites in. Without it the internet is there, but you can’t see it.',
+    ],
+    [
+      ['nowa *przeglądarka*', 'новый браузер', 'a new browser'],
+      [
+        'otwórz to w innej *przeglądarce*',
+        'открой это в другом браузере',
+        'open it in another browser',
+      ],
+      ['zainstalować *przeglądarkę*', 'установить браузер', 'to install a browser'],
+      ['historia *przeglądarki*', 'история браузера', 'the browser history'],
+      [
+        'zakładki w obu *przeglądarkach*',
+        'закладки в обоих браузерах',
+        'bookmarks in both browsers',
+      ],
+    ],
+    [
+      [
+        'Jeśli przelew nie przechodzi, spróbuj w innej *przeglądarce*.',
+        'Если перевод не проходит, попробуй в другом браузере.',
+        'If the transfer won’t go through, try another browser.',
+      ],
+      [
+        'Dzejson zamknął *przeglądarkę* i razem z nią trzydzieści otwartych fryzur.',
+        'Джейсон закрыл браузер, а вместе с ним тридцать открытых причёсок.',
+        'Dzejson closed the browser and thirty open hairstyles went with it.',
+      ],
+      [
+        'Moja *przeglądarka* pamięta wszystkie hasła, a ja żadnego.',
+        'Мой браузер помнит все пароли, а я ни одного.',
+        'My browser remembers all my passwords, and I remember none.',
+      ],
+    ],
+    [
+      ['karta w *przeglądarce*', 'вкладка в браузере', 'a browser tab'],
+      [
+        'wyczyścić historię *przeglądarki*',
+        'очистить историю браузера',
+        'to clear the browser history',
+      ],
+    ]
+  ),
+  wyszukać: page(
+    [
+      'Znaleźć coś wśród wielu rzeczy, najczęściej w internecie.',
+      'Отыскать нужное среди множества всего, чаще всего в интернете.',
+      'To dig out the thing you need from a lot of others, usually online.',
+    ],
+    [
+      ['*wyszukaj* to w internecie', 'найди это в интернете', 'look it up online'],
+      ['*wyszukałem* tani lot', 'я нашёл дешёвый рейс', 'I’ve found a cheap flight'],
+      [
+        '*wyszukuję* przepisy po składnikach',
+        'ищу рецепты по продуктам',
+        'I search for recipes by ingredient',
+      ],
+      ['zaraz ci to *wyszukam*', 'сейчас я тебе это найду', 'I’ll look it up for you in a second'],
+      ['łatwo to *wyszukać*', 'это легко найти', 'it’s easy to look up'],
+    ],
+    [
+      [
+        '*Wyszukaj* najbliższą aptekę, a ja poszukam portfela.',
+        'Найди ближайшую аптеку, а я пока поищу кошелёк.',
+        'Look up the nearest chemist while I look for my wallet.',
+      ],
+      [
+        'Bociana *wyszukuje* w internecie recenzje swoich koncertów, ale czyta tylko te dobre.',
+        'Бочана отыскивает в интернете рецензии на свои концерты, но читает только хорошие.',
+        'Bociana looks up reviews of her concerts online, but only reads the good ones.',
+      ],
+      [
+        'W archiwum można *wyszukać* stare numery gazety po dacie.',
+        'В архиве можно найти старые номера газеты по дате.',
+        'In the archive you can search old issues of the paper by date.',
+      ],
+    ],
+    [
+      ['*wyszukać* w internecie', 'найти в интернете', 'to look up online'],
+      ['*wyszukać* połączenie', 'найти подходящий рейс', 'to find a connection'],
+    ],
+    [
+      'Szukać берёт родительный (szukam numeru), а wyszukać – винительный (wyszukam numer).',
+      'Szukać takes the genitive (szukam numeru), wyszukać takes the accusative (wyszukam numer).',
+    ]
+  ),
+  skopiować: page(
+    [
+      'Zrobić drugi taki sam tekst, plik albo dokument.',
+      'Сделать ещё один точно такой же текст, файл или документ.',
+      'To make a second, identical text, file or document.',
+    ],
+    [
+      ['*skopiuj* ten link', 'скопируй эту ссылку', 'copy this link'],
+      [
+        '*skopiowałam* zdjęcia na dysk',
+        'я скопировала фотографии на диск',
+        'I’ve copied the photos to a drive',
+      ],
+      ['*kopiuję* plik za plikiem', 'копирую файл за файлом', 'I’m copying file after file'],
+      ['zaraz ci to *skopiuję*', 'сейчас я тебе это скопирую', 'I’ll copy it for you in a second'],
+      ['nie da się tego *skopiować*', 'это не копируется', 'you can’t copy this'],
+    ],
+    [
+      [
+        '*Skopiuj* numer zamówienia, zanim zamkniesz stronę.',
+        'Скопируй номер заказа, прежде чем закрыть страницу.',
+        'Copy the order number before you close the page.',
+      ],
+      [
+        'Komputer *kopiował* zdjęcia z wakacji całą noc, a rano wyłączyli prąd.',
+        'Компьютер всю ночь копировал фотографии из отпуска, а утром отключили свет.',
+        'The computer spent all night copying the holiday photos, and in the morning the power was cut.',
+      ],
+      [
+        'Profesor *skopiował* cały plik pięć razy i teraz nie wie, który jest prawdziwy.',
+        'Профессор пять раз скопировал весь файл и теперь не знает, какой из них настоящий.',
+        'The professor copied the whole file five times and now can’t tell which one is real.',
+      ],
+    ],
+    [
+      ['*skopiować* na dysk', 'скопировать на диск', 'to copy to a drive'],
+      ['*kopiować* i wklejać', 'копировать и вставлять', 'to copy and paste'],
+    ]
+  ),
+  wkleić: page(
+    [
+      'Umieścić w tekście to, co przed chwilą skopiowano. Można też dosłownie: klejem do zeszytu.',
+      'Вставить то, что скопировано. А можно и буквально: вклеить в тетрадь.',
+      'To put in what you’ve just copied. Also literally: to glue into a notebook.',
+    ],
+    [
+      ['*wklej* link tutaj', 'вставь ссылку сюда', 'paste the link here'],
+      ['*wkleiłem* nie to, co trzeba', 'я вставил не то', 'I pasted the wrong thing'],
+      [
+        '*wklejam* adres w wiadomości',
+        'вставляю адрес в сообщение',
+        'I’m pasting the address into the message',
+      ],
+      ['jak to *wkleić*', 'как это вставить', 'how to paste this'],
+      ['potem *wkleisz* zdjęcie', 'потом вставишь фотографию', 'then you’ll paste the photo in'],
+    ],
+    [
+      [
+        '*Wklej* tutaj kod z wiadomości i kliknij „dalej”.',
+        'Вставь сюда код из сообщения и нажми «дальше».',
+        'Paste the code from the message here and click “next”.',
+      ],
+      [
+        'Babcia *wkleja* do albumu bilety z każdej wycieczki.',
+        'Бабушка вклеивает в альбом билеты из каждой поездки.',
+        'Granny sticks the tickets from every trip into an album.',
+      ],
+      [
+        'Karolina *wkleiła* do grupy całego mejla, razem z tym, co myśli o szefie.',
+        'Каролина вставила в группу всё письмо, вместе с тем, что она думает о начальнике.',
+        'Karolina pasted the whole email into the group, including what she thinks of her boss.',
+      ],
+    ],
+    [
+      ['*wkleić* link', 'вставить ссылку', 'to paste a link'],
+      [
+        '*wkleić* zdjęcie do dokumentu',
+        'вставить фото в документ',
+        'to paste a picture into a document',
+      ],
+    ]
+  ),
+  wydrukować: page(
+    [
+      'Przenieść tekst albo zdjęcie z komputera na papier.',
+      'Перенести текст или картинку из компьютера на бумагу.',
+      'To get a text or a picture out of the computer and onto paper.',
+    ],
+    [
+      ['*wydrukuj* to, proszę', 'распечатай это, пожалуйста', 'print this, please'],
+      ['*wydrukowałam* dwie kopie', 'я распечатала два экземпляра', 'I’ve printed two copies'],
+      ['*drukuję* od rana', 'я печатаю с самого утра', 'I’ve been printing since morning'],
+      [
+        'czy mogę tu coś *wydrukować*?',
+        'можно здесь кое-что распечатать?',
+        'can I print something here?',
+      ],
+      [
+        'ile stron *wydrukujemy*?',
+        'сколько страниц распечатаем?',
+        'how many pages shall we print?',
+      ],
+    ],
+    [
+      [
+        'Czy może mi pani *wydrukować* to potwierdzenie przelewu?',
+        'Вы не могли бы распечатать мне это подтверждение перевода?',
+        'Could you print this transfer confirmation for me, please?',
+      ],
+      [
+        'Drukarka *drukuje* tylko wtedy, kiedy nikt się nie spieszy.',
+        'Принтер печатает только тогда, когда никто не торопится.',
+        'The printer only prints when nobody is in a hurry.',
+      ],
+      [
+        'Bociana *wydrukowała* nuty tak drobno, że śpiewa teraz z lupą.',
+        'Бочана распечатала ноты так мелко, что теперь поёт с лупой.',
+        'Bociana printed the music so small that she now sings with a magnifying glass.',
+      ],
+    ],
+    [
+      ['*wydrukować* w kolorze', 'распечатать в цвете', 'to print in colour'],
+      ['*drukować* po obu stronach', 'печатать с двух сторон', 'to print double-sided'],
+    ]
+  ),
+  wysłać: page(
+    [
+      'Sprawić, żeby list, paczka albo wiadomość dotarły do kogoś.',
+      'Сделать так, чтобы письмо, посылка или сообщение добрались до адресата.',
+      'To get a letter, a parcel or a message on its way to somebody.',
+    ],
+    [
+      ['*wyślij* mi zdjęcie', 'пришли мне фото', 'send me the photo'],
+      [
+        '*wysłałem* paczkę w poniedziałek',
+        'я отправил посылку в понедельник',
+        'I sent the parcel on Monday',
+      ],
+      ['jutro ci to *wyślę*', 'завтра я тебе это пришлю', 'I’ll send it to you tomorrow'],
+      [
+        '*wysyłam* wniosek przez internet',
+        'отправляю заявление через интернет',
+        'I’m sending the application online',
+      ],
+      ['można to *wysłać* pocztą', 'это можно отправить почтой', 'you can send it by post'],
+    ],
+    [
+      [
+        '*Wyślę* ci lokalizację, jak tylko znajdę miejsce do zaparkowania.',
+        'Пришлю тебе геолокацию, как только найду, где припарковаться.',
+        'I’ll send you my location as soon as I’ve found somewhere to park.',
+      ],
+      [
+        'Teodor *wysyła* kartki z urlopu jeszcze przed wyjazdem, żeby zdążyły dojść.',
+        'Теодор отправляет открытки из отпуска ещё до отъезда, чтобы они успели дойти.',
+        'Teodor sends his holiday postcards before he leaves, so that they arrive in time.',
+      ],
+      [
+        'Proszę *wysłać* skan dowodu i zaświadczenie z pracy.',
+        'Пришлите, пожалуйста, скан удостоверения и справку с работы.',
+        'Please send a scan of your ID and a certificate from your employer.',
+      ],
+    ],
+    [
+      ['*wysłać* przelew', 'отправить перевод', 'to send a transfer'],
+      ['*wysłać* SMS-a', 'отправить эсэмэску', 'to send a text'],
+    ],
+    [
+      'Человеку – дательный: wyślę ci, wyślę mamie. В учреждение – do и родительный: wyślę do urzędu.',
+      'A person takes the dative: wyślę ci. An office takes do and the genitive: wyślę do urzędu.',
+    ]
+  ),
+  odpisać: page(
+    [
+      'Odpowiedzieć na list albo wiadomość, pisząc.',
+      'Ответить на письмо или сообщение, тоже письменно.',
+      'To answer a letter or a message in writing.',
+    ],
+    [
+      [
+        '*odpisz* mi w wolnej chwili',
+        'ответь мне, когда будет минутка',
+        'write back when you have a moment',
+      ],
+      ['nikt mi nie *odpisał*', 'мне никто не ответил', 'nobody wrote back to me'],
+      ['*odpiszę* po pracy', 'отвечу после работы', 'I’ll reply after work'],
+      ['zawsze *odpisuję* od razu', 'я всегда отвечаю сразу', 'I always reply straight away'],
+      [
+        'nie wiem, co jej *odpisać*',
+        'не знаю, что ей ответить',
+        'I don’t know what to write back to her',
+      ],
+    ],
+    [
+      [
+        'Przepraszam, że nie *odpisałam*, telefon leżał w drugim pokoju.',
+        'Извини, что не ответила: телефон лежал в другой комнате.',
+        'Sorry I didn’t reply, my phone was in the other room.',
+      ],
+      [
+        'Urząd *odpisał* po dwóch miesiącach, że potrzebuje dwóch tygodni.',
+        'Учреждение ответило через два месяца, что ему нужно две недели.',
+        'The office wrote back after two months to say it needed two weeks.',
+      ],
+      [
+        'Jeśli profesor *odpisze* tego samego dnia, to znaczy, że pomylił adresata.',
+        'Если профессор ответит в тот же день, значит, он перепутал адресата.',
+        'If the professor replies the same day, it means he’s got the wrong person.',
+      ],
+    ],
+    [
+      ['*odpisać* na wiadomość', 'ответить на сообщение', 'to reply to a message'],
+      ['*odpisać* od razu', 'ответить сразу', 'to reply right away'],
+    ],
+    [
+      'Odpisać komuś – ответить письменно, а odpisać od kogoś – списать у соседа по парте.',
+      'Odpisać komuś is to write back; odpisać od kogoś is to copy somebody’s work.',
+    ]
+  ),
+  oddzwonić: page(
+    [
+      'Zadzwonić do kogoś, kto wcześniej dzwonił do ciebie.',
+      'Позвонить тому, кто до этого звонил тебе.',
+      'To phone somebody who phoned you first.',
+    ],
+    [
+      ['*oddzwonię* za chwilę', 'я скоро перезвоню', 'I’ll call you back shortly'],
+      ['*oddzwoń*, jak będziesz mógł', 'перезвони, когда сможешь', 'call back when you can'],
+      ['nikt nie *oddzwonił*', 'никто не перезвонил', 'nobody called back'],
+      ['czy mogę do pani *oddzwonić*?', 'можно я вам перезвоню?', 'may I call you back?'],
+      ['rzadko *oddzwaniam*', 'я редко перезваниваю', 'I seldom return calls'],
+    ],
+    [
+      [
+        'Widziałam nieodebrane połączenie, więc *oddzwaniam*.',
+        'Я увидела пропущенный звонок, вот и перезваниваю.',
+        'I saw a missed call, so I’m ringing back.',
+      ],
+      [
+        'Recepcja obiecała, że *oddzwoni*, kiedy zwolni się termin.',
+        'В регистратуре пообещали перезвонить, когда освободится время.',
+        'The front desk promised to call back when a slot comes free.',
+      ],
+      [
+        'Dzejson nie *oddzwonił*, bo obie ręce miał w farbie do włosów.',
+        'Джейсон не перезвонил, потому что обе руки у него были в краске для волос.',
+        'Dzejson didn’t call back because both his hands were covered in hair dye.',
+      ],
+    ],
+    [
+      ['*oddzwonić* do klienta', 'перезвонить клиенту', 'to call a customer back'],
+      ['proszę *oddzwonić*', 'перезвоните, пожалуйста', 'please call back'],
+    ],
+    [
+      'Перезвонить кому – oddzwonić do и родительный: oddzwonię do pani. А przedzwonić – это просто «позвонить, звякнуть».',
+      'To call somebody back is oddzwonić do with the genitive: oddzwonię do pani.',
+    ]
+  ),
+  aktualizacja: page(
+    [
+      'Nowsza wersja programu, która coś poprawia, a coś przy okazji przestawia.',
+      'Новая версия программы: что-то чинит, а что-то заодно переставляет.',
+      'A newer version of a program: it fixes some things and moves others around.',
+    ],
+    [
+      ['jest nowa *aktualizacja*', 'вышло новое обновление', 'there’s a new update'],
+      ['zainstalować *aktualizację*', 'установить обновление', 'to install an update'],
+      ['po *aktualizacji*', 'после обновления', 'after the update'],
+      ['częste *aktualizacje*', 'частые обновления', 'frequent updates'],
+      ['telefon bez *aktualizacji*', 'телефон без обновлений', 'a phone without updates'],
+    ],
+    [
+      [
+        'Zrób *aktualizację* wieczorem, kiedy nie potrzebujesz komputera.',
+        'Запусти обновление вечером, когда компьютер не нужен.',
+        'Run the update in the evening, when you don’t need the computer.',
+      ],
+      [
+        '*Aktualizacja* miała trwać pięć minut, więc zdążyłam ugotować zupę.',
+        'Обновление должно было занять пять минут, так что я успела сварить суп.',
+        'The update was supposed to take five minutes, so I had time to make soup.',
+      ],
+      [
+        'Bez *aktualizacji* ta aplikacja już się nie uruchomi.',
+        'Без обновления это приложение больше не запустится.',
+        'Without the update this app won’t start any more.',
+      ],
+    ],
+    [
+      ['*aktualizacja* systemu', 'обновление системы', 'a system update'],
+      ['pobrać *aktualizację*', 'скачать обновление', 'to download an update'],
+    ]
+  ),
+  'zawiesić się': page(
+    [
+      'Przestać reagować: program stoi i nic nie robi, choć klikasz.',
+      'Перестать отзываться: жмёшь, а программе всё равно.',
+      'To stop responding: you click, and the program just sits there.',
+    ],
+    [
+      ['telefon *się zawiesił*', 'телефон завис', 'the phone has frozen'],
+      [
+        'aplikacja ciągle *się zawiesza*',
+        'приложение всё время зависает',
+        'the app keeps freezing',
+      ],
+      [
+        'jeśli *się zawiesi*, uruchom go ponownie',
+        'если зависнет, перезагрузи',
+        'if it freezes, restart it',
+      ],
+      ['komputery *się zawieszają*', 'компьютеры зависают', 'computers freeze'],
+      [
+        'nie chcę, żeby znów *się zawiesił*',
+        'не хочу, чтобы он опять завис',
+        'I don’t want it freezing again',
+      ],
+    ],
+    [
+      [
+        'Jeśli program *się zawiesił*, wyłącz go i włącz jeszcze raz.',
+        'Если программа зависла, выключи её и включи снова.',
+        'If the program has frozen, close it and open it again.',
+      ],
+      [
+        'Terminal w sklepie *zawiesza się* zawsze przy mojej karcie.',
+        'Терминал в магазине всегда зависает именно на моей карте.',
+        'The card reader in the shop always freezes on my card.',
+      ],
+      [
+        'Profesor zapytany o godzinę *zawiesza się* na chwilę, a potem mówi o średniowieczu.',
+        'Если спросить у профессора, который час, он на миг зависает, а потом говорит о Средневековье.',
+        'Ask the professor the time and he freezes for a moment, then talks about the Middle Ages.',
+      ],
+    ],
+    [
+      ['program *się zawiesza*', 'программа зависает', 'the program keeps freezing'],
+      ['*zawiesić się* na amen', 'зависнуть намертво', 'to freeze for good'],
+    ],
+    [
+      'Зависнуть – только с się. Без się zawiesić – это повесить или приостановить.',
+      'With się it means to freeze; without się, zawiesić means to hang something up or to suspend it.',
+    ]
+  ),
+  połączenie: page(
+    [
+      'Rozmowa przez telefon, kontakt z internetem albo pociąg z miasta do miasta.',
+      'Телефонный звонок, связь с интернетом или рейс из города в город.',
+      'A phone call, a link to the internet, or a train or bus route between two towns.',
+    ],
+    [
+      ['nieodebrane *połączenie*', 'пропущенный звонок', 'a missed call'],
+      ['brak *połączenia* z internetem', 'нет соединения с интернетом', 'no internet connection'],
+      ['trzy *połączenia* dziennie', 'три рейса в день', 'three services a day'],
+      [
+        'coś jest nie tak z *połączeniem*',
+        'что-то не так со связью',
+        'something’s wrong with the connection',
+      ],
+      ['nie ma bezpośrednich *połączeń*', 'прямых рейсов нет', 'there are no direct services'],
+    ],
+    [
+      [
+        'Nasza wieś ma tylko jedno *połączenie* z miastem, i to o świcie.',
+        'Из нашей деревни в город всего один рейс, и тот на рассвете.',
+        'Our village has just one service into town, and that’s at dawn.',
+      ],
+      [
+        '*Połączenie* zerwało się akurat w połowie plotki.',
+        'Связь оборвалась как раз на середине сплетни.',
+        'The call cut out right in the middle of the gossip.',
+      ],
+      [
+        'Sprawdź *połączenie* z internetem i spróbuj jeszcze raz.',
+        'Проверь подключение к интернету и попробуй ещё раз.',
+        'Check your internet connection and try again.',
+      ],
+    ],
+    [
+      ['odrzucić *połączenie*', 'отклонить вызов', 'to decline a call'],
+      ['*połączenie* kolejowe', 'железнодорожное сообщение', 'a rail connection'],
+    ]
+  ),
+  urządzenie: page(
+    [
+      'Rzecz z przyciskami albo silnikiem, która coś za ciebie robi.',
+      'Вещь с кнопками или моторчиком, которая что-то делает за тебя.',
+      'A thing with buttons or a motor that does a job for you.',
+    ],
+    [
+      ['nowe *urządzenie*', 'новое устройство', 'a new device'],
+      [
+        'instrukcja obsługi *urządzenia*',
+        'инструкция к прибору',
+        'the instructions for the device',
+      ],
+      ['połączyć się z *urządzeniem*', 'подключиться к устройству', 'to connect to a device'],
+      ['wyłącz wszystkie *urządzenia*', 'выключи все приборы', 'switch off all the devices'],
+      [
+        'za dużo *urządzeń* w sieci',
+        'слишком много устройств в сети',
+        'too many devices on the network',
+      ],
+    ],
+    [
+      [
+        'Na to konto można zalogować się tylko na dwóch *urządzeniach*.',
+        'В этот аккаунт можно войти только с двух устройств.',
+        'You can only be logged in to this account on two devices.',
+      ],
+      [
+        'Po burzy żadne *urządzenie* w kuchni nie chciało się włączyć.',
+        'После грозы ни один прибор на кухне не хотел включаться.',
+        'After the storm not one appliance in the kitchen would switch on.',
+      ],
+      [
+        'Teodor ma w szufladzie *urządzenie*, które przypomina mu, gdzie ma inne urządzenia.',
+        'У Теодора в ящике лежит прибор, который напоминает ему, где другие приборы.',
+        'Teodor has a device in a drawer that reminds him where his other devices are.',
+      ],
+    ],
+    [
+      ['włączyć *urządzenie*', 'включить устройство', 'to switch a device on'],
+      ['*urządzenie* mobilne', 'мобильное устройство', 'a mobile device'],
+    ]
+  ),
+  sprzęt: page(
+    [
+      'Wszystkie urządzenia i narzędzia potrzebne do jakiejś pracy, razem.',
+      'Всё, чем пользуются для какого-то дела, одним словом.',
+      'All the machines and tools a job needs, in one word.',
+    ],
+    [
+      ['drogi *sprzęt*', 'дорогая техника', 'expensive equipment'],
+      ['wypożyczalnia *sprzętu*', 'прокат оборудования', 'equipment hire'],
+      [
+        'ze *sprzętem* wartym fortunę',
+        'с техникой, которая стоит целое состояние',
+        'with kit worth a fortune',
+      ],
+      ['znać się na *sprzęcie*', 'разбираться в технике', 'to know your way around the kit'],
+      ['cały *sprzęt* jest w bagażniku', 'вся техника в багажнике', 'all the kit is in the boot'],
+    ],
+    [
+      [
+        'Na basenie możesz wypożyczyć cały *sprzęt* za kaucją.',
+        'В бассейне можно взять всё снаряжение напрокат под залог.',
+        'At the pool you can hire all the gear for a deposit.',
+      ],
+      [
+        'W sklepie ze *sprzętem* AGD pytali mnie o wymiary, a ja znam tylko kolor lodówki.',
+        'В магазине бытовой техники меня спросили про размеры, а я знаю только цвет холодильника.',
+        'At the appliance shop they asked for measurements, and all I know is the colour of the fridge.',
+      ],
+      [
+        '*Sprzęt* jest, prąd jest, brakuje tylko kogoś, kto umie to włączyć.',
+        'Техника есть, свет есть, не хватает только человека, который умеет это включить.',
+        'We’ve got the kit and the power; all we need is somebody who can switch it on.',
+      ],
+    ],
+    [
+      ['*sprzęt* AGD', 'бытовая техника', 'household appliances'],
+      ['*sprzęt* sportowy', 'спортивный инвентарь', 'sports equipment'],
+    ],
+    [
+      '«Бытовая техника» – sprzęt AGD, а не technika: technika – это метод, приём или техника как наука.',
+      'Sprzęt is usually singular and uncountable: dobry sprzęt, not one item of it.',
+    ]
+  ),
+  sieć: page(
+    [
+      'Połączone komputery i telefony, a potocznie internet. Albo sklepy jednej firmy.',
+      'Связанные друг с другом компьютеры и телефоны, в разговоре и сам интернет. Или магазины одной фирмы.',
+      'Connected computers and phones, often the internet itself. Or a chain of shops.',
+    ],
+    [
+      ['domowa *sieć*', 'домашняя сеть', 'a home network'],
+      ['znalazłam to w *sieci*', 'я нашла это в интернете', 'I found it online'],
+      ['hasło do *sieci*', 'пароль от сети', 'the network password'],
+      ['połącz się z *siecią*', 'подключись к сети', 'connect to the network'],
+      ['w wielu *sieciach* sklepów', 'во многих сетях магазинов', 'in many chains of shops'],
+    ],
+    [
+      [
+        'Jakie jest hasło do waszej *sieci*?',
+        'Какой у вас пароль от вайфая?',
+        'What’s your Wi-Fi password?',
+      ],
+      [
+        'W górach nie było *sieci*, więc po raz pierwszy od roku porozmawialiśmy.',
+        'В горах не было связи, и мы впервые за год поговорили.',
+        'There was no signal in the mountains, so for the first time in a year we talked.',
+      ],
+      [
+        'Pan Rudek szukał w *sieci* ciszy i spokoju, a dostał reklamę wiertarki.',
+        'Рудек искал в сети тишину и покой, а получил рекламу дрели.',
+        'Rudek searched the web for peace and quiet and got an advert for a drill.',
+      ],
+    ],
+    [
+      ['*sieć* Wi-Fi', 'сеть вайфай', 'a Wi-Fi network'],
+      ['*sieć* sklepów', 'сеть магазинов', 'a chain of shops'],
+    ]
+  ),
+  wtyczka: page(
+    [
+      'Końcówka kabla, którą wkłada się do gniazdka.',
+      'То, чем заканчивается провод и что вставляют в розетку.',
+      'The end of a cable that goes into the socket.',
+    ],
+    [
+      ['płaska *wtyczka*', 'плоская вилка', 'a flat plug'],
+      ['wyjmij *wtyczkę* z gniazdka', 'вынь вилку из розетки', 'pull the plug out'],
+      ['kabel bez *wtyczki*', 'провод без вилки', 'a cable without a plug'],
+      ['dwie *wtyczki*, jedno gniazdko', 'две вилки, одна розетка', 'two plugs, one socket'],
+      ['kabel z brytyjską *wtyczką*', 'провод с британской вилкой', 'a cable with a British plug'],
+    ],
+    [
+      [
+        'Zanim zaczniesz czyścić toster, wyjmij *wtyczkę* z gniazdka.',
+        'Прежде чем чистить тостер, вынь вилку из розетки.',
+        'Pull the plug out before you start cleaning the toaster.',
+      ],
+      [
+        'Za szafą żyje pięć *wtyczek* i nikt nie wie, od czego są.',
+        'За шкафом живут пять вилок, и никто не знает, от чего они.',
+        'Five plugs live behind the wardrobe, and nobody knows what they belong to.',
+      ],
+      [
+        'Ta ładowarka ma inną *wtyczkę* i nie pasuje do mojego telefonu.',
+        'У этой зарядки другой штекер, и к моему телефону она не подходит.',
+        'This charger has a different plug and doesn’t fit my phone.',
+      ],
+    ],
+    [
+      ['włożyć *wtyczkę* do gniazdka', 'вставить вилку в розетку', 'to plug something in'],
+      ['*wtyczka* do przeglądarki', 'плагин для браузера', 'a browser plug-in'],
+    ],
+    [
+      'Вилка на проводе – wtyczka, а widelec – та, которой едят. Розетка в стене – gniazdko, не rozetka.',
+      'The plug on a cable is wtyczka, the socket in the wall is gniazdko.',
+    ]
+  ),
+  'rozładować się': page(
+    [
+      'Stracić cały prąd z baterii i zgasnąć.',
+      'Израсходовать весь заряд и погаснуть.',
+      'To use up all the power in the battery and go dark.',
+    ],
+    [
+      ['laptop *się rozładował*', 'ноутбук разрядился', 'the laptop has run out of battery'],
+      [
+        'zaraz mi *się rozładuje* telefon',
+        'у меня сейчас сядет телефон',
+        'my phone’s about to die',
+      ],
+      [
+        'słuchawki szybko *się rozładowują*',
+        'наушники быстро садятся',
+        'the headphones run down quickly',
+      ],
+      ['naładuj go, zanim *się rozładuje*', 'заряди его, пока не сел', 'charge it before it dies'],
+      ['bateria *się rozładowała*', 'батарейка села', 'the battery’s flat'],
+    ],
+    [
+      [
+        'Jeśli nagle zniknę, to znaczy, że *rozładował mi się* telefon.',
+        'Если я вдруг пропаду, значит, у меня сел телефон.',
+        'If I suddenly vanish, it means my phone has died.',
+      ],
+      [
+        'Hulajnoga *rozładowała się* przed samą górką i to Dzejson niósł ją, a nie ona jego.',
+        'Самокат разрядился у самого подъёма, и дальше уже Джейсон нёс его, а не он вёз Джейсона.',
+        'The scooter died at the foot of the hill, and Dzejson ended up giving it a ride.',
+      ],
+      [
+        'Mój zegarek *rozładowuje się* co dwa dni.',
+        'Мои часы садятся каждые два дня.',
+        'My watch runs out every two days.',
+      ],
+    ],
+    [
+      ['bateria *się rozładowuje*', 'батарея разряжается', 'the battery is running down'],
+      ['*rozładować się* do zera', 'разрядиться в ноль', 'to go completely flat'],
+    ],
+    [
+      'Телефон «сел» – rozładował się или padł. Глагол usiadł тут не годится: сесть он не может.',
+      'In speech a dead phone is often: padł mi telefon.',
+    ]
+  ),
+  zablokować: page(
+    [
+      'Sprawić, że z czegoś nie można korzystać albo że nie da się przejść.',
+      'Сделать так, чтобы чем-то было не воспользоваться или нигде не пройти.',
+      'To make sure something can’t be used, or that nobody can get through.',
+    ],
+    [
+      ['*zablokuj* ten numer', 'заблокируй этот номер', 'block this number'],
+      ['*zablokowałam* kartę', 'я заблокировала карту', 'I’ve blocked my card'],
+      ['ciężarówka *blokuje* wjazd', 'грузовик перекрывает въезд', 'a lorry is blocking the drive'],
+      ['nie *blokuj* wyjazdu', 'не загораживай выезд', 'don’t block the way out'],
+      ['jeśli mnie *zablokujesz*', 'если ты меня заблокируешь', 'if you block me'],
+    ],
+    [
+      [
+        'Jeśli ktoś obcy dzwoni pięć razy dziennie, *zablokuj* ten numer.',
+        'Если незнакомец звонит пять раз в день, заблокируй этот номер.',
+        'If a stranger rings you five times a day, block the number.',
+      ],
+      [
+        'Czyjś rower *blokuje* drzwi do piwnicy.',
+        'Чей-то велосипед загораживает дверь в подвал.',
+        'Somebody’s bike is blocking the cellar door.',
+      ],
+      [
+        'Pan Rudek *zablokował* wszystkie numery z reklamami, a przez pomyłkę także własną siostrę.',
+        'Рудек заблокировал все рекламные номера, а по ошибке и собственную сестру.',
+        'Rudek blocked all the cold callers and, by mistake, his own sister too.',
+      ],
+    ],
+    [
+      ['*zablokować* kartę', 'заблокировать карту', 'to block a card'],
+      ['*blokować* przejście', 'загораживать проход', 'to block the way'],
+    ]
+  ),
+  nadawca: page(
+    [
+      'Ten, kto wysłał list, paczkę albo mejla.',
+      'Тот, кто отправил письмо, посылку или имейл.',
+      'Whoever sent the letter, the parcel or the email.',
+    ],
+    [
+      ['*nadawca* listu', 'отправитель письма', 'the sender of the letter'],
+      ['adres *nadawcy*', 'адрес отправителя', 'the sender’s address'],
+      ['porozmawiać z *nadawcą*', 'поговорить с отправителем', 'to talk to the sender'],
+      ['znasz tego *nadawcę*?', 'ты знаешь этого отправителя?', 'do you know this sender?'],
+      ['podejrzani *nadawcy*', 'подозрительные отправители', 'suspicious senders'],
+    ],
+    [
+      [
+        'Nie klikaj w linki, jeśli nie znasz *nadawcy*.',
+        'Не переходи по ссылкам, если не знаешь отправителя.',
+        'Don’t click on links if you don’t know the sender.',
+      ],
+      [
+        '*Nadawcą* listu był urząd skarbowy, więc najpierw zrobiłam sobie kawę.',
+        'Отправителем письма была налоговая, поэтому сначала я сделала себе кофе.',
+        'The letter was from the tax office, so I made myself a coffee first.',
+      ],
+      [
+        'Proszę wpisać imię, nazwisko i adres *nadawcy* w lewym górnym rogu.',
+        'Напишите, пожалуйста, имя, фамилию и адрес отправителя в левом верхнем углу.',
+        'Please write the sender’s full name and address in the top left corner.',
+      ],
+    ],
+    [
+      ['nieznany *nadawca*', 'неизвестный отправитель', 'an unknown sender'],
+      ['zwrot do *nadawcy*', 'возврат отправителю', 'return to sender'],
+    ],
+    [
+      'Слово мужского рода, хотя кончается на -a: ten nadawca, а склоняется в единственном числе как женское: znam nadawcę.',
+      'It’s masculine despite the -a: ten nadawca, but znam nadawcę.',
+    ]
+  ),
+  odbiorca: page(
+    [
+      'Ten, do kogo coś wysłano i kto ma to dostać.',
+      'Тот, кому что-то отправили и кто должен это получить.',
+      'The person something was sent to and who is meant to get it.',
+    ],
+    [
+      ['*odbiorca* przelewu', 'получатель перевода', 'the payee'],
+      ['wpisz *odbiorcę*', 'укажи получателя', 'enter the recipient'],
+      [
+        'skontaktować się z *odbiorcą*',
+        'связаться с получателем',
+        'to get in touch with the recipient',
+      ],
+      ['ukryci *odbiorcy*', 'скрытые получатели', 'hidden recipients'],
+      [
+        'list do wszystkich *odbiorców*',
+        'письмо всем получателям',
+        'a letter to all the recipients',
+      ],
+    ],
+    [
+      [
+        'Przed przelewem sprawdź, czy nazwa *odbiorcy* się zgadza.',
+        'Перед переводом проверь, правильно ли указан получатель.',
+        'Before you send the money, check that the payee’s name is right.',
+      ],
+      [
+        'Karolina dodała do mejla pięćdziesięciu *odbiorców*, a chciała jednego.',
+        'Каролина добавила в письмо пятьдесят получателей, а хотела одного.',
+        'Karolina added fifty recipients to the email when she meant to add one.',
+      ],
+      [
+        'Kurier czekał, aż *odbiorca* zejdzie z czwartego piętra w szlafroku.',
+        'Курьер ждал, пока получатель спустится с пятого этажа в халате.',
+        'The courier waited for the recipient to come down from the fourth floor in a dressing gown.',
+      ],
+    ],
+    [
+      ['dane *odbiorcy*', 'данные получателя', 'the recipient’s details'],
+      [
+        'program ma wielu *odbiorców*',
+        'у передачи много зрителей',
+        'the programme has a big audience',
+      ],
+    ],
+    [
+      'Получатель – odbiorca, а радиоприёмник – odbiornik.',
+      'Odbiorca is a person who receives; odbiornik is a receiver such as a radio set.',
+    ]
+  ),
 };

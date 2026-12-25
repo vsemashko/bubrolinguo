@@ -104,7 +104,9 @@ export function tables(f: Forms, name = ''): Table[] {
   const [ja, ty, on, my, wy, oni] = f.now;
   const [he, she, it, they, women] = f.past;
   const once = f.aspect === 'perf';
-  return [
+  // „Zabraknie” is said of things only: nobody can say it about himself.
+  const some = (who: string, form: string) => (form ? cell(who, form) : undefined);
+  const all: Table[] = [
     {
       title: once ? bi('В будущем', 'In the future') : bi('Сейчас или обычно', 'Now or usually'),
       ...(once && {
@@ -114,28 +116,31 @@ export function tables(f: Forms, name = ''): Table[] {
         ),
       }),
       rows: [
-        { cells: [cell('ja', ja), cell('my', my)] },
-        { cells: [cell('ty', ty), cell('wy', wy)] },
-        { cells: [cell('on, ona', on), cell('oni, one', oni)] },
+        { cells: [some('ja', ja), some('my', my)] },
+        { cells: [some('ty', ty), some('wy', wy)] },
+        { cells: [some(ja ? 'on, ona' : 'ono', on), some('oni, one', oni)] },
       ],
     },
     {
       title: bi('Уже было', 'In the past'),
       note: aboutMe(f, (form) => [not, form, tail].filter(Boolean).join(' ')),
       rows: [
-        { cells: [cell('on', he), cell('oni', they)] },
-        { cells: [cell('ona', she), cell('one', women)] },
-        { cells: [cell('ono', it), undefined] },
+        { cells: [some('on', he), some('oni', they)] },
+        { cells: [some('ona', she), some('one', women)] },
+        { cells: [some('ono', it), undefined] },
       ],
     },
     {
       title: bi('Попросить или предложить', 'To ask or suggest'),
       rows: [
-        { cells: [cell('ty', f.order[0]), cell('wy', f.order[2])] },
-        { cells: [undefined, cell('my', f.order[1])] },
+        { cells: [some('ty', f.order[0]), some('wy', f.order[2])] },
+        { cells: [undefined, some('my', f.order[1])] },
       ],
     },
   ];
+  return all
+    .map((table) => ({ ...table, rows: table.rows.filter(({ cells }) => cells.some(Boolean)) }))
+    .filter(({ rows }) => rows.length);
 }
 
 /** Half a phone has room for about nineteen letters. */

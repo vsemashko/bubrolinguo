@@ -648,4 +648,824 @@ export const entries: Record<string, Entry> = {
       'You cross it with przez: przejść przez most. And mind the change in na moście, on the bridge.',
     ]
   ),
+  dzielnica: page(
+    [
+      'Część miasta z własną nazwą, sklepami, szkołami i charakterem.',
+      'Часть города со своим названием, магазинами, школами и характером.',
+      'A part of a town with its own name, shops, schools and character.',
+    ],
+    [
+      ['stara *dzielnica*', 'старый район', 'an old district'],
+      [
+        'mieszkać w tej samej *dzielnicy*',
+        'жить в одном районе',
+        'to live in the same neighbourhood',
+      ],
+      ['park w naszej *dzielnicy*', 'парк в нашем районе', 'the park in our district'],
+      ['poznać nową *dzielnicę*', 'освоиться в новом районе', 'to get to know a new neighbourhood'],
+      [
+        'nowe *dzielnice* na obrzeżach',
+        'новые районы на окраине',
+        'new districts on the outskirts',
+      ],
+    ],
+    [
+      [
+        'W której *dzielnicy* najlepiej szukać mieszkania?',
+        'В каком районе лучше искать квартиру?',
+        'Which district is best for flat hunting?',
+      ],
+      [
+        'Dzejson zna w *dzielnicy* wszystkich, bo prędzej czy później każdy musi się ostrzyc.',
+        'Джейсон знает в районе всех: рано или поздно каждому нужно подстричься.',
+        'Dzejson knows everyone in the neighbourhood, because sooner or later everybody needs a haircut.',
+      ],
+      [
+        'To spokojna *dzielnica*: ostatnią sensacją była nowa ławka przed pocztą.',
+        'Это спокойный район: последней сенсацией стала новая скамейка у почты.',
+        'It’s a quiet district: the last big event was a new bench outside the post office.',
+      ],
+    ],
+    [
+      ['*dzielnica* willowa', 'район особняков', 'a smart residential area'],
+      ['centralna *dzielnica*', 'центральный район', 'a central district'],
+    ],
+    [
+      'Район города – dzielnica. Польское rejon – это скорее участок или зона обслуживания.',
+      'A city district is dzielnica. Rejon is more of a service area or zone.',
+    ]
+  ),
+  światła: page(
+    [
+      'Czerwone, żółte i zielone lampy, które mówią, kto ma stać, a kto iść.',
+      'Красный, жёлтый и зелёный: кому стоять, а кому идти.',
+      'Red, amber and green lamps that tell you who waits and who goes.',
+    ],
+    [
+      [
+        'nowe *światła* na skrzyżowaniu',
+        'новый светофор на перекрёстке',
+        'new traffic lights at the junction',
+      ],
+      ['stać na *światłach*', 'стоять на светофоре', 'to wait at the lights'],
+      ['skręcić za *światłami*', 'повернуть за светофором', 'to turn after the lights'],
+      [
+        'w tym mieście nie ma *świateł*',
+        'в этом городе нет светофоров',
+        'there are no traffic lights in this town',
+      ],
+    ],
+    [
+      [
+        'Na *światłach* skręć w prawo i jedź prosto do końca.',
+        'На светофоре поверни направо и езжай прямо до конца.',
+        'Turn right at the lights and go straight to the end.',
+      ],
+      [
+        'Pan Rudek nawet w nocy czeka na *światłach* przed pustą ulicą i jeszcze się rozgląda.',
+        'Рудек даже ночью ждёт на светофоре перед пустой улицей, да ещё и смотрит по сторонам.',
+        'Even at night Rudek waits at the lights by an empty street, and still looks both ways.',
+      ],
+      [
+        'Te *światła* zmieniają się tak szybko, że przez jezdnię trzeba biec.',
+        'Этот светофор переключается так быстро, что дорогу приходится перебегать.',
+        'These lights change so fast that you have to run across.',
+      ],
+    ],
+    [
+      ['*światła* dla pieszych', 'светофор для пешеходов', 'pedestrian lights'],
+      ['zmiana *świateł*', 'переключение светофора', 'the change of the lights'],
+    ],
+    [
+      'Светофор – światła, всегда во множественном числе: na światłach. Один сигнал – это światło: na czerwonym świetle.',
+      'Traffic lights are światła, plural. A single signal is światło: na czerwonym świetle.',
+    ]
+  ),
+  pas: page(
+    [
+      'Długi, wąski kawałek jezdni dla jednego rzędu aut. Także to, czym się zapinasz.',
+      'Узкая часть дороги для одного ряда машин. А ещё то, чем пристёгиваются.',
+      'A narrow strip of road for one line of cars. Also the thing you buckle up with.',
+    ],
+    [
+      ['lewy *pas*', 'левая полоса', 'the left lane'],
+      ['zmiana *pasa*', 'перестроение', 'changing lanes'],
+      ['jechać prawym *pasem*', 'ехать по правой полосе', 'to drive in the right lane'],
+      ['zapnij *pasy*', 'пристегнись', 'fasten your seat belt'],
+      ['przejść po *pasach*', 'перейти по «зебре»', 'to cross at the zebra crossing'],
+    ],
+    [
+      [
+        'Ten *pas* jest tylko dla autobusów i rowerów.',
+        'Эта полоса только для автобусов и велосипедов.',
+        'This lane is for buses and bikes only.',
+      ],
+      [
+        'Teodor włącza kierunkowskaz tak wcześnie, że inni kierowcy zapominają, który *pas* chciał zająć.',
+        'Теодор включает поворотник так рано, что другие водители забывают, куда он собрался.',
+        'Teodor signals so early that other drivers forget which lane he wanted.',
+      ],
+      [
+        'Bez zapiętych *pasów* nie ruszam, nawet do sklepu za rogiem.',
+        'Без пристёгнутых ремней я не тронусь, даже если ехать в магазин за углом.',
+        'I don’t set off without seat belts, not even to the shop round the corner.',
+      ],
+    ],
+    [
+      ['*pas* bezpieczeństwa', 'ремень безопасности', 'a seat belt'],
+      ['*pas* ruchu', 'полоса движения', 'a traffic lane'],
+    ],
+    [
+      'Na pasach – это обычно не «на ремнях», а «на пешеходном переходе».',
+      'Na pasach usually means “on the zebra crossing”.',
+    ]
+  ),
+  zakręt: page(
+    [
+      'Miejsce, w którym droga mocno skręca w bok.',
+      'Место, где дорога резко уходит в сторону.',
+      'A place where the road turns sharply.',
+    ],
+    [
+      ['niebezpieczny *zakręt*', 'опасный поворот', 'a dangerous bend'],
+      ['tuż za *zakrętem*', 'сразу за поворотом', 'just round the bend'],
+      ['wyjechać zza *zakrętu*', 'выехать из-за поворота', 'to come round a bend'],
+      ['hamować na *zakręcie*', 'тормозить на повороте', 'to brake on a bend'],
+      ['droga pełna *zakrętów*', 'извилистая дорога', 'a winding road'],
+    ],
+    [
+      [
+        'Sklep jest zaraz za *zakrętem*, po lewej stronie.',
+        'Магазин сразу за поворотом, по левой стороне.',
+        'The shop is just round the bend, on the left.',
+      ],
+      [
+        'Na *zakrętach* zupa w garnku na kolanach Szarlotki falowała jak Bałtyk.',
+        'На поворотах суп в кастрюле на коленях у Шарлотки волновался, как Балтика.',
+        'On the bends the soup in the pot on Szarlotka’s lap rolled like the Baltic.',
+      ],
+      [
+        'Nie wyprzedzaj przed *zakrętem*, bo nic tam nie widać.',
+        'Не обгоняй перед поворотом: там ничего не видно.',
+        'Don’t overtake before a bend, you can’t see a thing.',
+      ],
+    ],
+    [
+      ['wziąć *zakręt*', 'пройти поворот', 'to take a bend'],
+      ['ostry *zakręt*', 'крутой поворот', 'a sharp bend'],
+    ],
+    [
+      'Zakręt – изгиб самой дороги. «Поверни» – skręć, а сам манёвр – skręt: skręt w lewo.',
+      'Zakręt is a bend in the road. The act of turning is skręt.',
+    ]
+  ),
+  tłok: page(
+    [
+      'Tak dużo ludzi w jednym miejscu, że trudno się ruszyć.',
+      'Столько людей в одном месте, что трудно пошевелиться.',
+      'So many people in one place that it’s hard to move.',
+    ],
+    [
+      ['straszny *tłok*', 'страшная давка', 'a terrible crush'],
+      [
+        'wymienić *tłoki* w silniku',
+        'заменить поршни в двигателе',
+        'to replace the engine pistons',
+      ],
+      [
+        'w *tłoku* łatwo coś zgubić',
+        'в толчее легко что-нибудь потерять',
+        'it’s easy to lose things in a crush',
+      ],
+      [
+        'przed *tłokiem* uciekamy na wieś',
+        'от толпы мы сбегаем в деревню',
+        'we escape the crowds by going to the country',
+      ],
+    ],
+    [
+      [
+        'W soboty jest tu *tłok*, lepiej przyjdź w tygodniu.',
+        'По субботам здесь не протолкнуться, лучше приходи в будни.',
+        'It’s packed on Saturdays, better come during the week.',
+      ],
+      [
+        'W *tłoku* profesor przez trzy przystanki trzymał się cudzego parasola.',
+        'В давке профессор три остановки держался за чужой зонт.',
+        'In the crush the professor held on to someone else’s umbrella for three stops.',
+      ],
+      [
+        'Jedźmy wcześniej, zanim zrobi się *tłok*.',
+        'Поехали пораньше, пока не стало тесно.',
+        'Let’s go earlier, before it gets crowded.',
+      ],
+    ],
+    [
+      ['*tłok* w sklepie', 'толчея в магазине', 'a crowded shop'],
+      ['nie ma *tłoku*', 'свободно, народу мало', 'it isn’t crowded'],
+    ],
+    [
+      'Толпа как группа людей – tłum. Tłok – это давка и теснота, а ещё поршень в двигателе.',
+      'A crowd of people is tłum. Tłok is the crush itself, and also an engine piston.',
+    ]
+  ),
+  skasować: page(
+    [
+      'Włożyć bilet do kasownika, który wybije na nim godzinę.',
+      'Вставить билет в компостер, чтобы на нём отпечаталось время.',
+      'To put your ticket in the machine that stamps the time on it.',
+    ],
+    [
+      ['*skasuj* bilet', 'пробей билет', 'validate your ticket'],
+      ['zapomniałem *skasować*', 'я забыл прокомпостировать', 'I forgot to validate it'],
+      [
+        '*kasuję* zawsze przy drzwiach',
+        'я всегда компостирую у дверей',
+        'I always validate by the door',
+      ],
+      ['czy już *skasowałaś*?', 'билет уже пробит?', 'have you validated it yet?'],
+      ['*skasowałem* wszystkie zdjęcia', 'я удалил все фотографии', 'I deleted all the photos'],
+    ],
+    [
+      [
+        'Bilet kupiony w telefonie też czasem trzeba *skasować*, skanując kod w pojeździe.',
+        'Билет в телефоне тоже иногда нужно активировать, отсканировав код в салоне.',
+        'A ticket on your phone sometimes has to be validated too, by scanning a code on board.',
+      ],
+      [
+        'Pan Rudek *kasuje* bilet, sprawdza godzinę i poprawia zegarek według kasownika.',
+        'Рудек компостирует билет, смотрит на время и подводит часы по компостеру.',
+        'Rudek validates his ticket, checks the time and sets his watch by the machine.',
+      ],
+      [
+        'Kontroler wsiadł akurat wtedy, kiedy szukałam biletu, żeby go *skasować*.',
+        'Контролёр вошёл как раз тогда, когда я искала билет, чтобы его прокомпостировать.',
+        'The inspector got on just as I was looking for my ticket to validate it.',
+      ],
+    ],
+    [
+      ['*skasować* bilet', 'прокомпостировать билет', 'to validate a ticket'],
+      ['*skasować* plik', 'удалить файл', 'to delete a file'],
+    ],
+    [
+      'В разговоре skasować значит ещё «удалить» и даже «разбить всмятку»: skasował auto.',
+      'In speech skasować also means to delete, and even to write off a car.',
+    ]
+  ),
+  wsiąść: page(
+    [
+      'Wejść do autobusu, pociągu czy auta albo usiąść na rowerze, żeby jechać.',
+      'Зайти в автобус, поезд или машину либо сесть на велосипед, чтобы ехать.',
+      'To get into a bus, train or car, or onto a bike, in order to travel.',
+    ],
+    [
+      ['*wsiądź* do tramwaju', 'садись в трамвай', 'get on the tram'],
+      ['*wsiadam* na tym przystanku', 'я сажусь на этой остановке', 'I get on at this stop'],
+      ['*wsiedli* do taksówki', 'они сели в такси', 'they got into a taxi'],
+      ['nie mogłam *wsiąść*', 'я не смогла зайти в салон', 'I couldn’t get on'],
+      [
+        'kto nie *wsiadł*, ten idzie pieszo',
+        'кто не сел, идёт пешком',
+        'whoever didn’t get on is walking',
+      ],
+    ],
+    [
+      [
+        'Najpierw przepuść wysiadających, a potem *wsiadaj*.',
+        'Сначала пропусти выходящих, а потом заходи.',
+        'Let people off first, then get on.',
+      ],
+      [
+        'Dzejson *wsiadł* na rower pierwszy raz od lat i od razu pojechał, tylko nie tam, gdzie chciał.',
+        'Джейсон впервые за много лет сел на велосипед и сразу поехал, только не туда, куда хотел.',
+        'Dzejson got on a bike for the first time in years and rode off straight away, just not where he wanted to.',
+      ],
+      [
+        '*Wsiądziemy* z tyłu, tam zwykle jest luźniej.',
+        'Сядем с задней площадки, там обычно посвободнее.',
+        'We’ll get on at the back, it’s usually less crowded there.',
+      ],
+    ],
+    [
+      ['*wsiąść* do autobusu', 'сесть в автобус', 'to get on a bus'],
+      ['*wsiąść* na rower', 'сесть на велосипед', 'to get on a bike'],
+    ],
+    [
+      'Сесть в транспорт – wsiąść do, на велосипед или корабль – na. А usiąść – это просто присесть.',
+      'You get into a bus or car with do, and onto a bike or ship with na. Usiąść is just to sit down.',
+    ]
+  ),
+  dojechać: page(
+    [
+      'Dotrzeć gdzieś pojazdem. Dojeżdżać to też jeździć codziennie z daleka do pracy lub szkoły.',
+      'Добраться на транспорте. Dojeżdżać – ещё и ездить каждый день издалека на работу или учёбу.',
+      'To reach a place by vehicle. Dojeżdżać also means to commute.',
+    ],
+    [
+      ['jak tam *dojechać*?', 'как туда доехать?', 'how do I get there?'],
+      ['*dojedziemy* przed ósmą', 'доедем до восьми', 'we’ll get there before eight'],
+      ['*dojechałam* bez przesiadek', 'я добралась без пересадок', 'I got there without changing'],
+      [
+        '*dojeżdża* do szkoły z innego miasta',
+        'ездит в школу из другого города',
+        'travels to school from another town',
+      ],
+      [
+        'ten autobus nie *dojeżdża* do centrum',
+        'этот автобус не доходит до центра',
+        'this bus doesn’t go as far as the centre',
+      ],
+    ],
+    [
+      [
+        'Daj znać, jak *dojedziesz* do domu.',
+        'Дай знать, когда доберёшься домой.',
+        'Let me know when you get home.',
+      ],
+      [
+        'Teodor *dojechał* przed czasem i pół godziny krążył wokół bloku, żeby zadzwonić punktualnie.',
+        'Теодор приехал раньше и полчаса кружил вокруг дома, чтобы позвонить в дверь минута в минуту.',
+        'Teodor arrived early and circled the block for half an hour so as to ring on the dot.',
+      ],
+      [
+        'Ze wsi *dojeżdżam* pociągiem, bo to szybciej niż autem.',
+        'Из деревни я езжу на поезде: так быстрее, чем на машине.',
+        'I commute from my village by train, because it’s quicker than driving.',
+      ],
+    ],
+    [
+      ['*dojechać* na miejsce', 'доехать до места', 'to get to the destination'],
+      ['*dojeżdżać* do pracy', 'ездить на работу', 'to commute to work'],
+    ],
+    [
+      'Доехать – dojechać do: do Krakowa, do centrum. Но на вокзал и в аэропорт – na dworzec, na lotnisko.',
+      'Dojechać do Krakowa, but dojechać na dworzec and na lotnisko.',
+    ]
+  ),
+  wyprzedzić: page(
+    [
+      'Przejechać obok kogoś, kto jedzie w tę samą stronę, i znaleźć się przed nim.',
+      'Объехать того, кто движется туда же, и оказаться впереди.',
+      'To pass someone going the same way and end up in front of them.',
+    ],
+    [
+      ['tu nie wolno *wyprzedzać*', 'здесь обгон запрещён', 'no overtaking here'],
+      ['*wyprzedził* nas autobus', 'нас обогнал автобус', 'a bus overtook us'],
+      ['nie *wyprzedzaj* na pasach', 'не обгоняй на переходе', 'don’t overtake at a crossing'],
+      [
+        '*wyprzedzimy* tę ciężarówkę później',
+        'обгоним этот грузовик потом',
+        'we’ll overtake that lorry later',
+      ],
+      ['ona *wyprzedza* swoją epokę', 'она опережает своё время', 'she’s always ahead of her time'],
+    ],
+    [
+      [
+        'Poczekaj na prostą drogę i dopiero wtedy *wyprzedzaj*.',
+        'Дождись прямого участка и только тогда обгоняй.',
+        'Wait for a straight stretch and only then overtake.',
+      ],
+      [
+        'Karolina *wyprzedziła* kolegów o minutę i pierwsza podała wiadomość na antenie.',
+        'Каролина опередила коллег на минуту и первой сообщила новость в эфире.',
+        'Karolina beat her colleagues by a minute and was first with the news on air.',
+      ],
+      [
+        'Trzy razy *wyprzedził* nas ten sam kierowca, bo ciągle stawał po kawę.',
+        'Нас трижды обогнал один и тот же водитель: он всё время останавливался за кофе.',
+        'The same driver overtook us three times, because he kept stopping for coffee.',
+      ],
+    ],
+    [
+      ['*wyprzedzić* konkurencję', 'обойти конкурентов', 'to get ahead of the competition'],
+      [
+        '*wyprzedzać* na trzeciego',
+        'идти на обгон при встречной машине',
+        'to overtake into oncoming traffic',
+      ],
+    ],
+    [
+      'Обогнать – wyprzedzić. Разъехаться со встречной – wyminąć, объехать стоящую машину – ominąć.',
+      'Wyprzedzić is to overtake, wyminąć to pass oncoming traffic, ominąć to go round something still.',
+    ]
+  ),
+  'zatrzymać się': page(
+    [
+      'Przestać jechać albo iść. Można się też zatrzymać u kogoś na parę dni.',
+      'Перестать ехать или идти. Ещё так говорят, когда на несколько дней останавливаются у кого-то.',
+      'To stop moving. You can also stay at someone’s place for a few days.',
+    ],
+    [
+      ['*zatrzymaj się* tutaj', 'остановись здесь', 'stop here'],
+      [
+        'pociąg *zatrzymał się* w polu',
+        'поезд встал в поле',
+        'the train stopped in the middle of nowhere',
+      ],
+      ['gdzie *się zatrzymacie*?', 'где вы остановитесь?', 'where will you be staying?'],
+      [
+        'nie *zatrzymujmy się*, szkoda czasu',
+        'не будем останавливаться, жалко времени',
+        'let’s not stop, there’s no time to waste',
+      ],
+      [
+        'nie wolno *się zatrzymywać* na moście',
+        'на мосту останавливаться нельзя',
+        'you mustn’t stop on the bridge',
+      ],
+    ],
+    [
+      [
+        'Czy ten pociąg *zatrzymuje się* w Toruniu?',
+        'Этот поезд останавливается в Торуни?',
+        'Does this train stop in Toruń?',
+      ],
+      [
+        'Pan Rudek *zatrzymał się* na środku chodnika, żeby ponarzekać, że ludzie stają na środku.',
+        'Рудек встал посреди тротуара, чтобы поворчать, что люди встают посреди тротуара.',
+        'Rudek stopped in the middle of the pavement to complain that people stop in the middle of it.',
+      ],
+      [
+        'W Warszawie *zatrzymam się* u siostry, hotel jest mi niepotrzebny.',
+        'В Варшаве я остановлюсь у сестры, гостиница мне не нужна.',
+        'In Warsaw I’ll stay with my sister, I don’t need a hotel.',
+      ],
+    ],
+    [
+      ['*zatrzymać się* na światłach', 'остановиться на светофоре', 'to stop at the lights'],
+      ['*zatrzymać się* u znajomych', 'остановиться у друзей', 'to stay with friends'],
+    ],
+    [
+      '«Задержаться» где-то подольше – zostać dłużej, а zatrzymać się – именно остановиться.',
+      'To stay longer is zostać dłużej. Zatrzymać się is to stop, or to put up somewhere.',
+    ]
+  ),
+  hamować: page(
+    [
+      'Naciskać hamulec, żeby jechać wolniej albo stanąć. Można też hamować śmiech.',
+      'Жать на тормоз, чтобы сбавить ход или встать. А ещё можно сдерживать смех.',
+      'To use the brake to slow down or stop. You can also hold back laughter.',
+    ],
+    [
+      ['rower słabo *hamuje*', 'велосипед плохо тормозит', 'the bike doesn’t brake well'],
+      ['nie *hamuj* tak gwałtownie', 'не тормози так резко', 'don’t brake so sharply'],
+      [
+        '*zahamowałem* w ostatniej chwili',
+        'я затормозил в последний момент',
+        'I braked at the last moment',
+      ],
+      ['tramwaje *hamują* z piskiem', 'трамваи тормозят с визгом', 'trams brake with a squeal'],
+      ['ledwo *hamowałam* śmiech', 'я едва сдерживала смех', 'I could hardly stop myself laughing'],
+    ],
+    [
+      [
+        'Nie zdążyłem *zahamować* i wózek z zakupami wjechał w regał z makaronem.',
+        'Я не успел затормозить, и тележка с покупками въехала в стеллаж с макаронами.',
+        'I couldn’t brake in time, and my trolley drove into the pasta shelf.',
+      ],
+      [
+        'Jeśli samochód przed tobą *hamuje*, zwolnij od razu.',
+        'Если машина впереди тормозит, сразу сбавляй скорость.',
+        'If the car in front brakes, slow down at once.',
+      ],
+      [
+        'Bociana tak gwałtownie *zahamowała* na hulajnodze, że kapelusz pojechał dalej sam.',
+        'Бочана так резко затормозила на самокате, что шляпа поехала дальше одна.',
+        'Bociana braked so hard on her scooter that her hat carried on without her.',
+      ],
+    ],
+    [
+      ['*zahamować* z piskiem opon', 'затормозить с визгом шин', 'to screech to a halt'],
+      ['*hamować* rozwój', 'тормозить развитие', 'to hold back development'],
+    ]
+  ),
+  zatankować: page(
+    [
+      'Nalać paliwa do samochodu, motocykla albo samolotu.',
+      'Залить топливо в машину, мотоцикл или самолёт.',
+      'To put fuel into a car, a motorbike or a plane.',
+    ],
+    [
+      ['*zatankuj* przed wyjazdem', 'заправься перед выездом', 'fill up before you leave'],
+      ['*tankuję* zawsze w piątek', 'я всегда заправляюсь в пятницу', 'I always fill up on Friday'],
+      [
+        '*zatankowałam* za sto złotych',
+        'я заправилась на сто злотых',
+        'I put in a hundred złoty’s worth',
+      ],
+      [
+        '*tankuje* za każdym razem tyle samo',
+        'каждый раз заливает одно и то же количество',
+        'always puts in the same amount',
+      ],
+    ],
+    [
+      [
+        'Gdzie tu można *zatankować*?',
+        'Где здесь можно заправиться?',
+        'Where can I fill up round here?',
+      ],
+      [
+        'Teodor *tankuje*, kiedy wskazówka jest na połowie, i nazywa to sytuacją awaryjną.',
+        'Теодор заправляется, когда стрелка на середине, и называет это чрезвычайной ситуацией.',
+        'Teodor fills up when the needle is at half and calls it an emergency.',
+      ],
+      [
+        'Profesor *zatankował*, zapłacił i odszedł pieszo, zamyślony. Auto czekało.',
+        'Профессор заправился, расплатился и в задумчивости ушёл пешком. Машина ждала.',
+        'The professor filled up, paid and wandered off on foot, deep in thought. The car waited.',
+      ],
+    ],
+    [
+      ['*zatankować* do pełna', 'залить полный бак', 'to fill up the tank'],
+      ['*tankować* benzynę', 'заправляться бензином', 'to fill up with petrol'],
+    ],
+    [
+      'Заправить машину – zatankować. А zaprawić по-польски – например, заправить суп сметаной.',
+      'Fuel is zatankować. Zaprawić is what you do to soup with cream.',
+    ]
+  ),
+  opona: page(
+    [
+      'Gumowa obręcz na kole, napełniona powietrzem.',
+      'Резиновое кольцо на колесе, наполненное воздухом.',
+      'The rubber ring round a wheel, filled with air.',
+    ],
+    [
+      ['zimowa *opona*', 'зимняя шина', 'a winter tyre'],
+      ['złapać gumę, czyli przebić *oponę*', 'проколоть колесо', 'to get a flat tyre'],
+      ['komplet *opon*', 'комплект шин', 'a set of tyres'],
+      ['kłopot z *oponą*', 'проблема с колесом', 'a problem with a tyre'],
+      ['gwóźdź w *oponie*', 'гвоздь в шине', 'a nail in the tyre'],
+    ],
+    [
+      [
+        'Kiedy wymieniasz *opony* na zimowe?',
+        'Когда ты переходишь на зимнюю резину?',
+        'When do you switch to winter tyres?',
+      ],
+      [
+        'Dzejson zmienił *oponę* bez podnośnika i teraz czeka, aż ktoś o to zapyta.',
+        'Джейсон поменял колесо без домкрата и теперь ждёт, когда кто-нибудь об этом спросит.',
+        'Dzejson changed a tyre without a jack and is now waiting for somebody to ask about it.',
+      ],
+      [
+        'Sprawdź ciśnienie w *oponach* przed długą drogą.',
+        'Проверь давление в шинах перед дальней дорогой.',
+        'Check your tyre pressure before a long drive.',
+      ],
+    ],
+    [
+      ['wymiana *opon*', 'замена шин', 'changing tyres'],
+      ['pęknięta *opona*', 'лопнувшая шина', 'a burst tyre'],
+    ],
+    [
+      'Шина – opona. Польская szyna – это рельс или медицинская шина на руку.',
+      'A tyre is opona. Szyna is a rail or a splint.',
+    ]
+  ),
+  hulajnoga: page(
+    [
+      'Deska na dwóch kółkach z kierownicą. Jedzie się na stojąco, a elektryczna jedzie sama.',
+      'Доска на двух колёсиках с рулём. Едут стоя, а электрический везёт сам.',
+      'A board on two small wheels with handlebars. You ride standing, and an electric one does the work.',
+    ],
+    [
+      ['elektryczna *hulajnoga*', 'электросамокат', 'an electric scooter'],
+      ['jeździć na *hulajnodze*', 'кататься на самокате', 'to ride a scooter'],
+      ['wypożyczyć *hulajnogę*', 'взять самокат напрокат', 'to hire a scooter'],
+      [
+        'porzucone *hulajnogi* na chodniku',
+        'брошенные самокаты на тротуаре',
+        'scooters dumped on the pavement',
+      ],
+      ['parking dla *hulajnóg*', 'парковка для самокатов', 'a scooter parking spot'],
+    ],
+    [
+      [
+        'Na *hulajnodze* trzeba jechać po drodze dla rowerów, jeśli taka jest.',
+        'На самокате нужно ехать по велодорожке, если она есть.',
+        'On a scooter you have to use the cycle path if there is one.',
+      ],
+      [
+        'Profesor na *hulajnodze* kłania się wszystkim po drodze, więc jedzie zygzakiem.',
+        'Профессор на самокате раскланивается со всеми по пути, поэтому едет зигзагом.',
+        'On his scooter the professor bows to everyone he passes, so he rides in zigzags.',
+      ],
+      [
+        'Kto zostawił *hulajnogę* w poprzek wejścia?',
+        'Кто оставил самокат поперёк входа?',
+        'Who left a scooter across the doorway?',
+      ],
+    ],
+    [
+      ['*hulajnoga* na minuty', 'самокат с поминутной оплатой', 'a pay-by-the-minute scooter'],
+      ['jazda na *hulajnodze*', 'езда на самокате', 'riding a scooter'],
+    ]
+  ),
+  stłuczka: page(
+    [
+      'Lekkie zderzenie aut: blacha porysowana albo wgnieciona, ludzie cali.',
+      'Лёгкое столкновение машин: помято или поцарапано, а люди целы.',
+      'A light collision: scratched or dented metal, and nobody hurt.',
+    ],
+    [
+      ['drobna *stłuczka*', 'мелкое столкновение', 'a minor bump'],
+      ['sprawca *stłuczki*', 'виновник аварии', 'the driver at fault'],
+      ['mieć *stłuczkę*', 'попасть в мелкую аварию', 'to have a bump'],
+      [
+        'korek przez dwie *stłuczki*',
+        'пробка из-за двух столкновений',
+        'a jam caused by two bumps',
+      ],
+      ['po tej *stłuczce*', 'после этой аварии', 'after that bump'],
+    ],
+    [
+      [
+        'Po *stłuczce* zróbcie zdjęcia i spiszcie oświadczenie.',
+        'После мелкой аварии сделайте фотографии и оформите всё письменно.',
+        'After a bump, take photos and write down a statement for the insurer.',
+      ],
+      [
+        'Karolina miała *stłuczkę* z bramą własnego garażu i brama nie przyznaje się do winy.',
+        'У Каролины мелкая авария с воротами собственного гаража, и ворота вину не признают.',
+        'Karolina had a bump with her own garage gate, and the gate won’t admit fault.',
+      ],
+      [
+        'Spóźnię się, bo przede mną jest *stłuczka* i wszystko stoi.',
+        'Я опоздаю: впереди авария, и всё стоит.',
+        'I’ll be late, there’s been a bump ahead and nothing is moving.',
+      ],
+    ],
+    [
+      ['spowodować *stłuczkę*', 'стать виновником аварии', 'to cause a bump'],
+      [
+        'zgłosić *stłuczkę* ubezpieczycielowi',
+        'сообщить об аварии страховой',
+        'to report a bump to your insurer',
+      ],
+    ],
+    [
+      'Stłuczka – только помятые машины. Если есть пострадавшие, это wypadek.',
+      'Stłuczka is damage to cars only. If someone is hurt, it’s wypadek.',
+    ]
+  ),
+  prędkość: page(
+    [
+      'To, jak szybko coś się porusza, na przykład w kilometrach na godzinę.',
+      'То, как быстро что-то движется, например в километрах в час.',
+      'How fast something moves, for example in kilometres an hour.',
+    ],
+    [
+      ['duża *prędkość*', 'высокая скорость', 'high speed'],
+      ['ograniczenie *prędkości*', 'ограничение скорости', 'a speed limit'],
+      [
+        'jechać z *prędkością* stu kilometrów',
+        'ехать со скоростью сто километров',
+        'to travel at a hundred kilometres an hour',
+      ],
+      ['przy różnych *prędkościach*', 'на разных скоростях', 'at various speeds'],
+    ],
+    [
+      [
+        'W mieście dozwolona *prędkość* to zwykle pięćdziesiąt na godzinę.',
+        'В городе разрешённая скорость обычно пятьдесят в час.',
+        'In town the speed limit is usually fifty.',
+      ],
+      [
+        'Przed szkołą zmniejsz *prędkość*, choćby się paliło.',
+        'Перед школой сбавь скорость, как бы ни было некогда.',
+        'Slow down outside a school, however much of a hurry you’re in.',
+      ],
+      [
+        'Szarlotka z tortem w bagażniku jedzie z *prędkością* żółwia, który ma czas.',
+        'С тортом в багажнике Шарлотка едет со скоростью черепахи, которой некуда спешить.',
+        'With a cake in the boot Szarlotka drives at the speed of a tortoise with time to spare.',
+      ],
+    ],
+    [
+      ['ograniczyć *prędkość*', 'снизить скорость', 'to reduce speed'],
+      ['nadmierna *prędkość*', 'превышение скорости', 'excessive speed'],
+    ],
+    [
+      'Скорость в коробке передач – bieg, а не prędkość: trzeci bieg.',
+      'A gear in a car is bieg, not prędkość: trzeci bieg is third gear.',
+    ]
+  ),
+  ratusz: page(
+    [
+      'Siedziba władz miasta, często ładny stary budynek z wieżą i zegarem.',
+      'Здание городских властей, часто красивое старое, с башней и часами.',
+      'The building where the town is run from, often a fine old one with a clock tower.',
+    ],
+    [
+      ['stary *ratusz*', 'старая ратуша', 'the old town hall'],
+      ['wieża *ratusza*', 'башня ратуши', 'the town hall tower'],
+      ['ślub w *ratuszu*', 'регистрация брака в ратуше', 'a wedding at the town hall'],
+      ['kwiaciarnia za *ratuszem*', 'цветочный за ратушей', 'a florist’s behind the town hall'],
+    ],
+    [
+      [
+        'Zegar na *ratuszu* spieszy się o pięć minut i całe miasto o tym wie.',
+        'Часы на ратуше спешат на пять минут, и весь город это знает.',
+        'The town hall clock is five minutes fast, and the whole town knows it.',
+      ],
+      [
+        'Informacja turystyczna jest w *ratuszu*, na parterze.',
+        'Туристический центр в ратуше, на первом этаже.',
+        'The tourist information office is in the town hall, on the ground floor.',
+      ],
+      [
+        'Bociana śpiewała na schodach *ratusza*, aż urzędnicy otworzyli okna, a potem je zamknęli.',
+        'Бочана пела на ступенях ратуши, так что чиновники открыли окна, а потом закрыли.',
+        'Bociana sang on the town hall steps until the clerks opened their windows, and then shut them.',
+      ],
+    ],
+    [
+      [
+        'spotkać się przed *ratuszem*',
+        'встретиться перед ратушей',
+        'to meet in front of the town hall',
+      ],
+      ['zwiedzić *ratusz*', 'осмотреть ратушу', 'to look round the town hall'],
+    ],
+    [
+      'По-русски ратуша женского рода, а ratusz – мужского: stary ratusz.',
+      'Ratusz is masculine: stary ratusz.',
+    ]
+  ),
+  ławka: page(
+    [
+      'Długie siedzenie dla kilku osób, w parku, na przystanku albo w szkole.',
+      'Длинное сиденье на несколько человек: в парке, на остановке или парта в школе.',
+      'A long seat for several people, in a park, at a stop or a desk at school.',
+    ],
+    [
+      ['drewniana *ławka*', 'деревянная скамейка', 'a wooden bench'],
+      ['siedzieć na *ławce*', 'сидеть на лавочке', 'to sit on a bench'],
+      ['wszystkie *ławki* są zajęte', 'все скамейки заняты', 'all the benches are taken'],
+      ['nie ma wolnych *ławek*', 'свободных скамеек нет', 'there are no free benches'],
+      ['chłopak z pierwszej *ławki*', 'мальчик с первой парты', 'the boy in the front row'],
+    ],
+    [
+      [
+        'Usiądźmy na chwilę na *ławce*, muszę poprawić but.',
+        'Присядем на скамейку на минутку, мне надо поправить ботинок.',
+        'Let’s sit on a bench for a moment, I need to fix my shoe.',
+      ],
+      [
+        'Na *ławce* przed blokiem zapadają wszystkie ważne decyzje o życiu mieszkańców.',
+        'На лавочке у подъезда принимаются все важные решения о жизни жильцов.',
+        'All the big decisions about the residents’ lives are taken on the bench outside.',
+      ],
+      [
+        'Pan Rudek zdrzemnął się na *ławce*, a obudził się w środku festynu.',
+        'Рудек задремал на скамейке, а проснулся посреди народного гулянья.',
+        'Rudek dozed off on a bench and woke up in the middle of a street fair.',
+      ],
+    ],
+    [
+      ['*ławka* w parku', 'скамейка в парке', 'a park bench'],
+      ['*ławka* rezerwowych', 'скамейка запасных', 'the substitutes’ bench'],
+    ],
+    [
+      'Ławka – это скамейка или школьная парта. Лавка-магазинчик – sklepik.',
+      'Ławka is a bench or a school desk. A little shop is sklepik.',
+    ]
+  ),
+  bagażnik: page(
+    [
+      'Miejsce z tyłu auta na rzeczy. Jest też bagażnik na rowerze i na dachu.',
+      'Место сзади в машине для вещей. Бывает ещё багажник у велосипеда и на крыше.',
+      'The space at the back of a car for your things. Bikes and roofs have racks too.',
+    ],
+    [
+      ['pojemny *bagażnik*', 'вместительный багажник', 'a roomy boot'],
+      ['klapa *bagażnika*', 'крышка багажника', 'the boot lid'],
+      ['schować w *bagażniku*', 'убрать в багажник', 'to put away in the boot'],
+      ['rower na *bagażniku*', 'велосипед на багажнике', 'a bike on the rack'],
+      ['auta z dużymi *bagażnikami*', 'машины с большими багажниками', 'cars with big boots'],
+    ],
+    [
+      [
+        'Otwórz *bagażnik*, to włożę zakupy.',
+        'Открой багажник, я положу покупки.',
+        'Open the boot and I’ll put the shopping in.',
+      ],
+      [
+        'Dzejson zapakował do *bagażnika* kanapę i zapytał, czy zostało coś większego.',
+        'Джейсон засунул в багажник диван и спросил, не осталось ли чего покрупнее.',
+        'Dzejson got a sofa into the boot and asked if there was anything bigger left.',
+      ],
+      [
+        'Teodor ma w *bagażniku* skrzynkę na wszystko, a w skrzynce spis tego wszystkiego.',
+        'У Теодора в багажнике есть ящик на все случаи, а в ящике – опись содержимого.',
+        'Teodor keeps a box for every occasion in his boot, and in the box a list of what’s in it.',
+      ],
+    ],
+    [
+      ['*bagażnik* dachowy', 'багажник на крышу', 'a roof rack'],
+      ['zapakować *bagażnik*', 'загрузить багажник', 'to pack the boot'],
+    ]
+  ),
 };

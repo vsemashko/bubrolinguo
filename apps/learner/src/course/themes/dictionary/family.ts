@@ -706,4 +706,933 @@ export const entries: Record<string, Entry> = {
       'To be friends with somebody is przyjaźnić się z kimś. The word drużba looks close, but it means a best man.',
     ]
   ),
+  małżeństwo: page(
+    [
+      'Dwoje ludzi po ślubie i ich wspólne życie.',
+      'Супруги и их совместная жизнь. Словом называют и саму пару: młode małżeństwo.',
+      'Two married people and their life together. It can also mean the couple itself.',
+    ],
+    [
+      ['udane *małżeństwo*', 'счастливый брак', 'a happy marriage'],
+      ['po roku *małżeństwa*', 'после года брака', 'after a year of marriage'],
+      ['pomyśleć o *małżeństwie*', 'задуматься о браке', 'to think about marriage'],
+      [
+        'przed *małżeństwem* mieszkali osobno',
+        'до брака они жили отдельно',
+        'they lived apart before they married',
+      ],
+      [
+        'dwa *małżeństwa* z naszego bloku',
+        'две супружеские пары из нашего дома',
+        'two married couples from our block',
+      ],
+    ],
+    [
+      [
+        'Obok nas wprowadziło się młode *małżeństwo* z psem.',
+        'Рядом с нами поселилась молодая пара с собакой.',
+        'A young married couple with a dog has moved in next door.',
+      ],
+      [
+        'Teodor uważa, że w *małżeństwie* najważniejszy jest wspólny kalendarz.',
+        'Теодор считает, что в браке главное – общий календарь.',
+        'Teodor believes that the key to a marriage is a shared calendar.',
+      ],
+      [
+        'Dla *małżeństw* z długim stażem urząd organizuje uroczystość z medalami.',
+        'Для супругов, много лет проживших вместе, власти устраивают торжество с медалями.',
+        'The town hall holds a medal ceremony for long-married couples.',
+      ],
+    ],
+    [
+      ['zawrzeć *małżeństwo*', 'вступить в брак', 'to get married, formally'],
+      ['*małżeństwo* z rozsądku', 'брак по расчёту', 'a marriage of convenience'],
+    ],
+    [
+      'Брак в смысле супружества – małżeństwo. Польское brak – это «нехватка», «отсутствие»: brak czasu.',
+      'The Polish word brak has nothing to do with weddings: it means a lack, as in brak czasu.',
+    ]
+  ),
+  wesele: page(
+    [
+      'Przyjęcie po ślubie: jedzenie, muzyka i tańce, często do świtu.',
+      'Праздник после регистрации или венчания: еда, музыка и танцы, часто до рассвета.',
+      'The party after the wedding ceremony: food, music and dancing, often till dawn.',
+    ],
+    [
+      ['huczne *wesele*', 'шумная свадьба', 'a big, lively reception'],
+      ['zaproszenie na *wesele*', 'приглашение на свадьбу', 'an invitation to the reception'],
+      [
+        'poznali się na *weselu*',
+        'они познакомились на свадьбе',
+        'they met at a wedding reception',
+      ],
+      ['przed *weselem*', 'перед свадьбой', 'before the reception'],
+      [
+        'trzy *wesela* w jedno lato',
+        'три свадьбы за одно лето',
+        'three wedding parties in one summer',
+      ],
+    ],
+    [
+      [
+        'Szarlotka piecze na to *wesele* pięciopiętrowy tort.',
+        'Шарлотка печёт на эту свадьбу торт в пять ярусов.',
+        'Szarlotka is baking a five-tier cake for this wedding.',
+      ],
+      [
+        'Idziemy w sobotę na *wesele*, więc nie czekajcie z kolacją.',
+        'В субботу мы идём на свадьбу, так что не ждите нас к ужину.',
+        'We’re going to a wedding on Saturday, so don’t wait for us with supper.',
+      ],
+      [
+        'Po trzech *weselach* z rzędu mój portfel prosi o przerwę.',
+        'После трёх свадеб подряд мой кошелёк просит передышки.',
+        'After three weddings in a row my wallet is asking for a break.',
+      ],
+    ],
+    [
+      ['wyprawić *wesele*', 'сыграть свадьбу', 'to throw a wedding reception'],
+      ['*wesele* na sto osób', 'свадьба на сто человек', 'a reception for a hundred'],
+    ],
+    [
+      'Ślub – это сама регистрация или венчание, а wesele – застолье и танцы после.',
+      'Ślub is the ceremony, wesele is the party that follows.',
+    ]
+  ),
+  synowa: page(
+    [
+      'Żona twojego syna.',
+      'Жена сына. А жену брата, тоже невестку, поляки называют иначе – bratowa.',
+      'Your son’s wife. A brother’s wife is a different word, bratowa.',
+    ],
+    [
+      ['nasza przyszła *synowa*', 'наша будущая невестка', 'our future daughter-in-law'],
+      ['prezent dla *synowej*', 'подарок невестке', 'a present for our daughter-in-law'],
+      ['lubię swoją *synową*', 'я люблю свою невестку', 'I like my daughter-in-law'],
+      ['rozmawiać z *synową*', 'разговаривать с невесткой', 'to talk to your daughter-in-law'],
+      ['obie *synowe* są lekarkami', 'обе невестки – врачи', 'both daughters-in-law are doctors'],
+    ],
+    [
+      [
+        '*Synowa* zadzwoniła, że spóźnią się na obiad pół godziny.',
+        'Невестка позвонила, что они опоздают на обед на полчаса.',
+        'Our daughter-in-law rang to say they’d be half an hour late for lunch.',
+      ],
+      [
+        'Pan Rudek udaje, że śpi, żeby nie pomagać *synowej* przy zakupach.',
+        'Рудек притворяется спящим, чтобы не помогать невестке с покупками.',
+        'Rudek pretends to be asleep so as not to help his daughter-in-law with the shopping.',
+      ],
+      [
+        'Od *synowej* dostałam szalik tak długi, że starczy dla dwóch osób.',
+        'Невестка подарила мне такой длинный шарф, что хватит на двоих.',
+        'My daughter-in-law gave me a scarf long enough for two.',
+      ],
+    ],
+    [
+      ['przyszła *synowa*', 'будущая невестка', 'a future daughter-in-law'],
+      [
+        'traktować *synową* jak córkę',
+        'относиться к невестке как к дочери',
+        'to treat your daughter-in-law like a daughter',
+      ],
+    ],
+    [
+      'Synowa – существительное, но склоняется как прилагательное: synowej, synową, synowe.',
+      'Synowa is a noun that takes adjective endings: synowej, synową, synowe.',
+    ]
+  ),
+  zięć: page(
+    [
+      'Mąż twojej córki. Ty jesteś dla niego teściem albo teściową.',
+      'Муж дочери. Ему вы приходитесь тестем или тёщей.',
+      'Your daughter’s husband. To him you’re the father-in-law or mother-in-law.',
+    ],
+    [
+      ['nasz nowy *zięć*', 'наш новый зять', 'our new son-in-law'],
+      ['samochód *zięcia*', 'машина зятя', 'the son-in-law’s car'],
+      ['dać *zięciowi* klucze', 'дать зятю ключи', 'to give your son-in-law the keys'],
+      [
+        'jechać z *zięciem* na ryby',
+        'ехать с зятем на рыбалку',
+        'to go fishing with your son-in-law',
+      ],
+      ['obaj *zięciowie*', 'оба зятя', 'both sons-in-law'],
+    ],
+    [
+      [
+        '*Zięć* obiecał, że w sobotę pomoże nam przy przeprowadzce.',
+        'Зять обещал, что в субботу поможет нам с переездом.',
+        'Our son-in-law has promised to help us move on Saturday.',
+      ],
+      [
+        'Teściowa nałożyła *zięciowi* trzecią dokładkę, zanim zdążył odmówić.',
+        'Тёща положила зятю третью добавку, прежде чем он успел отказаться.',
+        'His mother-in-law gave him a third helping before he could say no.',
+      ],
+      [
+        'Z moim *zięciem* można rozmawiać o wszystkim, byle nie o piłce.',
+        'С моим зятем можно говорить о чём угодно, только не о футболе.',
+        'You can talk to my son-in-law about anything except football.',
+      ],
+    ],
+    [
+      ['przyszły *zięć*', 'будущий зять', 'a future son-in-law'],
+      ['ulubiony *zięć*', 'любимый зять', 'a favourite son-in-law'],
+    ],
+    [
+      'Польское zięć – только муж дочери. Муж сестры – szwagier, а не zięć.',
+      'Zięć is only a daughter’s husband. A sister’s husband is szwagier.',
+    ]
+  ),
+  przodek: page(
+    [
+      'Ktoś z twojej rodziny, kto żył dawno przed tobą.',
+      'Родственник, живший задолго до тебя: прадед, его отец и так далее в глубь веков.',
+      'A member of your family who lived long before you did.',
+    ],
+    [
+      ['mój daleki *przodek*', 'мой дальний предок', 'a distant ancestor of mine'],
+      ['dom naszych *przodków*', 'дом наших предков', 'our ancestors’ house'],
+      [
+        'szukać informacji o *przodku*',
+        'искать сведения о предке',
+        'to look for information about an ancestor',
+      ],
+      ['być dumnym z *przodka*', 'гордиться предком', 'to be proud of an ancestor'],
+      ['nasi *przodkowie*', 'наши предки', 'our ancestors'],
+    ],
+    [
+      [
+        'Nasi *przodkowie* nie mieli lodówek, a jakoś przechowywali jedzenie.',
+        'У наших предков не было холодильников, а еду они как-то хранили.',
+        'Our ancestors had no fridges and still managed to keep their food.',
+      ],
+      [
+        'Teodor zrobił w arkuszu drzewo genealogiczne z setką *przodków*.',
+        'Теодор составил в таблице родословное древо с сотней предков.',
+        'Teodor has made a spreadsheet family tree with a hundred ancestors.',
+      ],
+      [
+        'W archiwum można znaleźć akt urodzenia *przodka* sprzed stu lat.',
+        'В архиве можно найти запись о рождении предка столетней давности.',
+        'In the archive you can find an ancestor’s birth record from a century ago.',
+      ],
+    ],
+    [
+      ['daleki *przodek*', 'дальний предок', 'a distant ancestor'],
+      ['odziedziczyć po *przodkach*', 'унаследовать от предков', 'to inherit from your ancestors'],
+    ]
+  ),
+  pokolenie: page(
+    [
+      'Ludzie w podobnym wieku: dziadkowie to jedno, rodzice drugie, dzieci trzecie.',
+      'Люди примерно одного возраста: бабушки и дедушки – одно, родители – другое, дети – третье.',
+      'People of about the same age: grandparents are one, parents another, children a third.',
+    ],
+    [
+      ['młode *pokolenie*', 'молодое поколение', 'the younger generation'],
+      [
+        'przepis z *pokolenia* na pokolenie',
+        'рецепт из поколения в поколение',
+        'a recipe passed down the generations',
+      ],
+      ['ludzie mojego *pokolenia*', 'люди моего поколения', 'people of my generation'],
+      ['kilka *pokoleń* lekarzy', 'несколько поколений врачей', 'several generations of doctors'],
+      ['różnica między *pokoleniami*', 'разница между поколениями', 'a gap between generations'],
+    ],
+    [
+      [
+        'Moje *pokolenie* pamięta jeszcze telefony z kablem.',
+        'Моё поколение ещё помнит телефоны с проводом.',
+        'My generation still remembers phones with a cord.',
+      ],
+      [
+        'Ten zegar chodzi w naszej rodzinie od czterech *pokoleń* i zawsze się spóźnia.',
+        'Эти часы ходят в нашей семье уже четыре поколения и вечно отстают.',
+        'This clock has been in the family for four generations and has always run slow.',
+      ],
+      [
+        'O tym, co jest modne, każde *pokolenie* ma własne zdanie.',
+        'О том, что модно, у каждого поколения своё мнение.',
+        'Every generation has its own idea of what’s fashionable.',
+      ],
+    ],
+    [
+      ['konflikt *pokoleń*', 'конфликт поколений', 'a generation gap'],
+      ['następne *pokolenia*', 'будущие поколения', 'generations to come'],
+    ]
+  ),
+  niemowlę: page(
+    [
+      'Bardzo małe dziecko, mniej więcej do pierwszych urodzin.',
+      'Совсем маленький ребёнок, примерно до года.',
+      'A very small child, up to about the first birthday.',
+    ],
+    [
+      ['śpiące *niemowlę*', 'спящий младенец', 'a sleeping baby'],
+      ['ubranka dla *niemowląt*', 'одежда для младенцев', 'baby clothes'],
+      ['czytać coś *niemowlęciu*', 'читать что-нибудь младенцу', 'to read something to a baby'],
+      ['mama z *niemowlęciem*', 'мама с младенцем', 'a mother with a baby'],
+      [
+        'trzy *niemowlęta* w przychodni',
+        'три младенца в поликлинике',
+        'three babies at the clinic',
+      ],
+    ],
+    [
+      [
+        'W tramwaju ustąpiłem miejsca pani z *niemowlęciem*.',
+        'В трамвае я уступил место женщине с младенцем.',
+        'On the tram I gave up my seat to a woman with a baby.',
+      ],
+      [
+        'Bociana zaśpiewała kołysankę i *niemowlę* obudziło się z zachwytu.',
+        'Бочана спела колыбельную, и младенец проснулся от восторга.',
+        'Bociana sang a lullaby, and the baby woke up in sheer delight.',
+      ],
+      [
+        'W sklepie jest osobny dział z jedzeniem dla *niemowląt*.',
+        'В магазине есть отдельный отдел детского питания для самых маленьких.',
+        'The shop has a separate section for baby food.',
+      ],
+    ],
+    [
+      ['karmić *niemowlę*', 'кормить младенца', 'to feed a baby'],
+      ['spać jak *niemowlę*', 'спать как младенец', 'to sleep like a baby'],
+    ],
+    [
+      'Niemowlę – среднего рода, и при склонении основа длиннее: niemowlęcia, niemowlęciu, а во множественном – niemowlęta, niemowląt.',
+      'Niemowlę is neuter and grows a longer stem: niemowlęcia, niemowlęta.',
+    ]
+  ),
+  nastolatek: page(
+    [
+      'Ktoś, kto ma kilkanaście lat: już nie dziecko, jeszcze nie dorosły.',
+      'Уже не ребёнок, ещё не взрослый: тот, кому «-надцать» лет.',
+      'Somebody in their teens: no longer a child, not yet an adult.',
+    ],
+    [
+      ['typowy *nastolatek*', 'типичный подросток', 'a typical teenager'],
+      ['pokój *nastolatka*', 'комната подростка', 'a teenager’s room'],
+      [
+        'tłumaczyć coś *nastolatkowi*',
+        'объяснять что-то подростку',
+        'to explain something to a teenager',
+      ],
+      ['rozmawiać z *nastolatkiem*', 'разговаривать с подростком', 'to talk to a teenager'],
+      ['film dla *nastolatków*', 'фильм для подростков', 'a film for teenagers'],
+    ],
+    [
+      [
+        'Karolina robi w radiu audycję, którą prowadzą sami *nastolatkowie*.',
+        'Каролина делает на радио передачу, которую ведут сами подростки.',
+        'Karolina produces a radio show presented entirely by teenagers.',
+      ],
+      [
+        'Jako *nastolatek* chciałem mieć zespół, a skończyło się na flecie.',
+        'Подростком я хотел собрать группу, а всё кончилось флейтой.',
+        'As a teenager I wanted a band, and I ended up with a recorder.',
+      ],
+      [
+        'Ten *nastolatek* w windzie pierwszy powiedział „dzień dobry”.',
+        'Этот подросток в лифте первым поздоровался.',
+        'The teenager in the lift was the first to say hello.',
+      ],
+    ],
+    [
+      ['zbuntowany *nastolatek*', 'бунтующий подросток', 'a rebellious teenager'],
+      ['zachowywać się jak *nastolatek*', 'вести себя как подросток', 'to behave like a teenager'],
+    ]
+  ),
+  dorastać: page(
+    [
+      'Z dziecka powoli stawać się dorosłym.',
+      'Постепенно превращаться из ребёнка во взрослого.',
+      'To turn, little by little, from a child into an adult.',
+    ],
+    [
+      ['*dorastałem* na wsi', 'я вырос в деревне', 'I grew up in the country'],
+      ['kiedy *dorośniesz*', 'когда вырастешь', 'when you grow up'],
+      ['dzieci szybko *dorastają*', 'дети быстро взрослеют', 'children grow up fast'],
+      ['ona już *dorosła*', 'она уже повзрослела', 'she has grown up now'],
+      ['czas *dorosnąć*', 'пора повзрослеть', 'time to grow up'],
+    ],
+    [
+      [
+        '*Dorastałam* w małym mieście, gdzie wszyscy znali mojego psa.',
+        'Я выросла в маленьком городе, где все знали мою собаку.',
+        'I grew up in a small town where everybody knew my dog.',
+      ],
+      [
+        'Kiedy *dorosnę*, kupię sobie tyle lodów, ile zechcę – powiedział czterdziestolatek.',
+        'Когда вырасту, куплю себе столько мороженого, сколько захочу, – сказал сорокалетний мужчина.',
+        'When I grow up I’ll buy as much ice cream as I like, said the man of forty.',
+      ],
+      [
+        'Rozmowy o pieniądzach pomagają nastolatkom *dorosnąć*.',
+        'Разговоры о деньгах помогают подросткам повзрослеть.',
+        'Talking about money helps teenagers grow up.',
+      ],
+    ],
+    [
+      ['*dorastać* w dużej rodzinie', 'расти в большой семье', 'to grow up in a big family'],
+      ['*dorosnąć* do decyzji', 'созреть для решения', 'to be ready for a decision'],
+    ],
+    [
+      'Dorosnąć в прошедшем теряет ną: dorósł, dorosła, dorośli.',
+      'The past of dorosnąć drops the ną: dorósł, dorosła, dorośli.',
+    ]
+  ),
+  ciąża: page(
+    [
+      'Czas, kiedy kobieta czeka na urodzenie dziecka, około dziewięciu miesięcy.',
+      'Время, когда женщина ждёт ребёнка, около девяти месяцев.',
+      'The time when a woman is expecting a baby, about nine months.',
+    ],
+    [
+      ['być w *ciąży*', 'быть беременной', 'to be pregnant'],
+      ['zajść w *ciążę*', 'забеременеть', 'to get pregnant'],
+      ['początek *ciąży*', 'начало беременности', 'early pregnancy'],
+      [
+        'przed *ciążą* biegała',
+        'до беременности она бегала',
+        'she used to run before her pregnancy',
+      ],
+      ['*ciąża* przebiega dobrze', 'беременность протекает хорошо', 'the pregnancy is going well'],
+    ],
+    [
+      [
+        'Moja siostra jest w piątym miesiącu *ciąży*.',
+        'Моя сестра на пятом месяце беременности.',
+        'My sister is five months pregnant.',
+      ],
+      [
+        'W aptece i w przychodni kobiety w *ciąży* są obsługiwane poza kolejnością.',
+        'Беременных в аптеке и поликлинике обслуживают без очереди.',
+        'Pregnant women can skip the queue at the chemist’s and the clinic.',
+      ],
+      [
+        'Prezenterka ogłosiła swoją *ciążę* na antenie, zanim powiedziała szefowi.',
+        'Ведущая объявила о своей беременности в эфире раньше, чем сказала начальнику.',
+        'The presenter announced her pregnancy on air before telling her boss.',
+      ],
+    ],
+    [
+      ['test na *ciążę*', 'тест на беременность', 'a pregnancy test'],
+      ['zwolnienie w *ciąży*', 'больничный по беременности', 'sick leave during pregnancy'],
+    ],
+    [
+      '«Беременна» обычно говорят оборотом jest w ciąży. «На пятом месяце» – w piątym miesiącu ciąży.',
+      'Pregnant is usually jest w ciąży, literally is in pregnancy.',
+    ]
+  ),
+  przedszkole: page(
+    [
+      'Miejsce, gdzie małe dzieci bawią się i uczą, zanim pójdą do szkoły.',
+      'Сюда ходят малыши до школы, пока родители на работе.',
+      'Where small children go before school age while their parents are at work.',
+    ],
+    [
+      ['publiczne *przedszkole*', 'государственный детский сад', 'a public nursery school'],
+      [
+        'zapisać dziecko do *przedszkola*',
+        'записать ребёнка в сад',
+        'to enrol a child at nursery school',
+      ],
+      ['bawić się w *przedszkolu*', 'играть в садике', 'to play at nursery school'],
+      ['plac przed *przedszkolem*', 'площадка перед садом', 'the yard in front of the nursery'],
+      ['brakuje *przedszkoli*', 'не хватает детских садов', 'there aren’t enough nursery schools'],
+    ],
+    [
+      [
+        'Odbiorę małego z *przedszkola* przed czwartą.',
+        'Я заберу малыша из садика до четырёх.',
+        'I’ll pick the little one up from nursery before four.',
+      ],
+      [
+        'Rekrutacja do *przedszkoli* rusza zwykle wiosną, przez internet.',
+        'Приём в детские сады обычно открывается весной, через интернет.',
+        'Nursery school applications usually open in spring, online.',
+      ],
+      [
+        'Dzejson czytał w *przedszkolu* bajki i wyszedł z kokardą we włosach.',
+        'Джейсон читал в садике сказки и вышел с бантом в волосах.',
+        'Dzejson read stories at the nursery and came out with a bow in his hair.',
+      ],
+    ],
+    [
+      ['chodzić do *przedszkola*', 'ходить в детский сад', 'to attend nursery school'],
+      [
+        'odebrać dziecko z *przedszkola*',
+        'забрать ребёнка из сада',
+        'to pick a child up from nursery',
+      ],
+    ]
+  ),
+  bajka: page(
+    [
+      'Opowieść dla dzieci, często ze smokiem albo z mówiącym zwierzęciem. Tak mówi się też o kreskówce.',
+      'Детская история с чудесами. Так же называют и мультик.',
+      'A children’s story full of wonders. The word is also used for a cartoon.',
+    ],
+    [
+      ['*bajka* na dobranoc', 'сказка на ночь', 'a bedtime story'],
+      ['książka z *bajkami*', 'книга сказок', 'a book of fairy tales'],
+      ['opowiedz mi *bajkę*', 'расскажи мне сказку', 'tell me a story'],
+      ['jak w *bajce*', 'как в сказке', 'like in a fairy tale'],
+      ['nie opowiadaj *bajek*', 'не рассказывай сказки', 'don’t tell me fairy stories'],
+    ],
+    [
+      [
+        'Dzieci oglądają *bajki* tylko pół godziny dziennie.',
+        'Дети смотрят мультики всего полчаса в день.',
+        'The children watch cartoons for only half an hour a day.',
+      ],
+      [
+        'Pan Rudek zna tylko jedną *bajkę*: o misiu, który zasnął na zimę i nikt go nie budził.',
+        'Рудек знает только одну сказку: про мишку, который уснул на зиму, и никто его не будил.',
+        'Rudek knows only one story: about a bear who went to sleep for the winter and nobody woke him.',
+      ],
+      [
+        'Ten hotel nad jeziorem wygląda jak z *bajki*.',
+        'Эта гостиница у озера выглядит как из сказки.',
+        'That hotel by the lake looks like something out of a fairy tale.',
+      ],
+    ],
+    [
+      ['morał *bajki*', 'мораль сказки', 'the moral of the story'],
+      [
+        'opowiadać *bajki*',
+        'рассказывать сказки, выдумывать',
+        'to tell stories, to make things up',
+      ],
+    ],
+    [
+      'Это не «байка», а сказка. И мультики дети тоже называют bajki: oglądać bajki – смотреть мультики.',
+      'To a child bajki are often cartoons: oglądać bajki means to watch cartoons.',
+    ]
+  ),
+  rozpieszczać: page(
+    [
+      'Pozwalać komuś na wszystko i dawać mu za dużo przyjemności.',
+      'Позволять всё и задаривать так, что человек привыкает к этому.',
+      'To let somebody have their way and give them too many treats.',
+    ],
+    [
+      ['*rozpieszczać* dzieci', 'баловать детей', 'to spoil children'],
+      ['nie *rozpieszczaj* go', 'не балуй его', 'don’t spoil him'],
+      ['babcia mnie *rozpieściła*', 'бабушка меня избаловала', 'granny spoilt me'],
+      ['pogoda nas nie *rozpieszcza*', 'погода нас не балует', 'the weather isn’t kind to us'],
+      [
+        '*rozpieszczę* cię śniadaniem do łóżka',
+        'побалую тебя завтраком в постель',
+        'I’ll spoil you with breakfast in bed',
+      ],
+    ],
+    [
+      [
+        'W tym tygodniu pogoda nas nie *rozpieszcza*, więc weź kurtkę.',
+        'На этой неделе погода нас не балует, так что возьми куртку.',
+        'The weather’s not being kind this week, so take a jacket.',
+      ],
+      [
+        'Ciocia tak *rozpieściła* psa, że je tylko z talerzyka.',
+        'Тётя так избаловала собаку, что та ест только с блюдечка.',
+        'My aunt has spoilt the dog so much that it will only eat off a saucer.',
+      ],
+      [
+        'Rodzice boją się, że *rozpieszczą* syna prezentami.',
+        'Родители боятся, что избалуют сына подарками.',
+        'The parents are afraid that presents will spoil their son.',
+      ],
+    ],
+    [
+      [
+        '*rozpieszczać* kogoś prezentami',
+        'баловать кого-то подарками',
+        'to spoil somebody with presents',
+      ],
+      ['*rozpieszczać* wnuki', 'баловать внуков', 'to spoil your grandchildren'],
+    ],
+    [
+      'Польское balować – это «гулять на вечеринке», а не «баловать». Баловать – rozpieszczać.',
+      'Balować means to party. To spoil a child is rozpieszczać.',
+    ]
+  ),
+  przytulić: page(
+    [
+      'Objąć kogoś czule, żeby poczuł się bezpiecznie.',
+      'Нежно обнять, чтобы человеку стало спокойно и тепло.',
+      'To put your arms round somebody tenderly so that they feel safe.',
+    ],
+    [
+      ['*przytul* mnie', 'обними меня', 'give me a hug'],
+      ['*przytulić* psa', 'прижать к себе собаку', 'to cuddle a dog'],
+      ['*przytuliła* się do mamy', 'она прижалась к маме', 'she snuggled up to her mum'],
+      ['*przytulają* się na powitanie', 'они обнимаются при встрече', 'they hug when they meet'],
+    ],
+    [
+      [
+        'Kiedy wnuczek się przewróci, babcia najpierw go *przytula*.',
+        'Когда внук падает, бабушка первым делом прижимает его к себе.',
+        'When her grandson falls over, granny gives him a cuddle first.',
+      ],
+      [
+        'Czasem człowiek chce tylko, żeby ktoś go *przytulił* i nic nie radził.',
+        'Иногда хочется только, чтобы тебя обняли и ничего не советовали.',
+        'Sometimes all you want is a hug and no advice.',
+      ],
+      [
+        'Kot pozwala się *przytulać* dokładnie przez trzy sekundy.',
+        'Кошка позволяет себя обнимать ровно три секунды.',
+        'The cat allows itself to be cuddled for exactly three seconds.',
+      ],
+    ],
+    [
+      ['mocno *przytulić*', 'крепко обнять', 'to hug tight'],
+      ['*przytulić* się do kogoś', 'прижаться к кому-то', 'to snuggle up to somebody'],
+    ],
+    [
+      'Без się – винительный: przytulić dziecko. С się – do и родительный: przytulić się do mamy.',
+      'Without się take the accusative; with się use do and the genitive.',
+    ]
+  ),
+  pocałować: page(
+    [
+      'Dotknąć ustami kogoś albo czegoś, z miłością lub na powitanie.',
+      'Коснуться губами – из нежности или здороваясь.',
+      'To touch somebody or something with your lips, out of love or in greeting.',
+    ],
+    [
+      ['*pocałował* ją w policzek', 'он поцеловал её в щёку', 'he kissed her on the cheek'],
+      ['*pocałuj* babcię', 'поцелуй бабушку', 'give granny a kiss'],
+      [
+        '*całują* się na przystanku',
+        'они целуются на остановке',
+        'they’re kissing at the bus stop',
+      ],
+      ['chciałam go *pocałować*', 'я хотела его поцеловать', 'I wanted to kiss him'],
+      ['*całuję* mocno', 'крепко целую', 'lots of love'],
+    ],
+    [
+      [
+        'Przed wyjściem do pracy zawsze *całuję* żonę w czoło.',
+        'Перед уходом на работу я всегда целую жену в лоб.',
+        'Before leaving for work I always kiss my wife on the forehead.',
+      ],
+      [
+        'Na końcu kartki babcia napisała „*całuję*” i narysowała serce.',
+        'В конце открытки бабушка написала «целую» и нарисовала сердечко.',
+        'At the end of the card granny wrote “love and kisses” and drew a heart.',
+      ],
+      [
+        'Pod jemiołą Teodor *pocałował* Karolinę i sprawdził, czy to się liczy.',
+        'Под омелой Теодор поцеловал Каролину и проверил, считается ли это.',
+        'Teodor kissed Karolina under the mistletoe and then checked whether it counted.',
+      ],
+    ],
+    [
+      ['*pocałować* w rękę', 'поцеловать руку', 'to kiss somebody’s hand'],
+      ['*całować* na pożegnanie', 'целовать на прощание', 'to kiss goodbye'],
+    ]
+  ),
+  'ożenić się': page(
+    [
+      'Wziąć ślub i mieć żonę. Tak mówi się tylko o mężczyźnie.',
+      'Вступить в брак – говорят только о мужчине.',
+      'To take a wife. It is said only of a man.',
+    ],
+    [
+      ['*ożenił się* z Włoszką', 'он женился на итальянке', 'he married an Italian woman'],
+      ['chcę *się ożenić*', 'я хочу жениться', 'I want to get married'],
+      ['kiedy *się ożenisz*?', 'когда ты женишься?', 'when will you get married?'],
+      ['*żeni się* w czerwcu', 'он женится в июне', 'he’s getting married in June'],
+      ['*ożeń się* wreszcie', 'женись уже наконец', 'it’s time you got married'],
+    ],
+    [
+      [
+        'Kuzyn *żeni się* w sierpniu i szuka tańszej orkiestry.',
+        'Двоюродный брат женится в августе и ищет оркестр подешевле.',
+        'My cousin is getting married in August and is looking for a cheaper band.',
+      ],
+      [
+        'Profesor tak długo czytał, że prawie zapomniał *się ożenić*.',
+        'Профессор так долго читал, что чуть не забыл жениться.',
+        'The professor spent so long reading that he nearly forgot to get married.',
+      ],
+      [
+        'Dziadek *ożenił się* z babcią, kiedy oboje mieli po dwadzieścia lat.',
+        'Дедушка женился на бабушке, когда им обоим было по двадцать лет.',
+        'Grandad married grandma when they were both twenty.',
+      ],
+    ],
+    [
+      ['*ożenić się* z miłości', 'жениться по любви', 'to marry for love'],
+      ['*ożenić się* drugi raz', 'жениться во второй раз', 'to marry again'],
+    ],
+    [
+      'Только о мужчине, и предлог z: ożenić się z Anią, не «на». О женщине – wyjść za mąż za kogoś.',
+      'Only for a man, and with z: ożenić się z Anią. For a woman it’s wyjść za mąż, with za: za Adama.',
+    ]
+  ),
+  'rozstać się': page(
+    [
+      'Przestać być razem albo pożegnać się na dłużej.',
+      'Перестать быть парой или надолго разлучиться.',
+      'To stop being a couple, or to part for a long time.',
+    ],
+    [
+      ['*rozstał się* z dziewczyną', 'он расстался с девушкой', 'he split up with his girlfriend'],
+      [
+        'nie mogę *się rozstać* z tym swetrem',
+        'не могу расстаться с этим свитером',
+        'I can’t part with this jumper',
+      ],
+      ['*rozstaliśmy się* w zgodzie', 'мы расстались по-хорошему', 'we parted on good terms'],
+      [
+        '*rozstają się* na dworcu',
+        'они расстаются на вокзале',
+        'they’re saying goodbye at the station',
+      ],
+    ],
+    [
+      [
+        'Koleżanka *rozstała się* z chłopakiem i przyszła do mnie z lodami.',
+        'Подруга рассталась с парнем и пришла ко мне с мороженым.',
+        'My friend split up with her boyfriend and turned up at my place with ice cream.',
+      ],
+      [
+        'Pan Rudek nie umie *się rozstać* z fotelem, który ma trzy nogi.',
+        'Рудек никак не может расстаться с креслом, у которого три ножки.',
+        'Rudek can’t bring himself to part with an armchair that has three legs.',
+      ],
+      [
+        '*Rozstaniemy się* na lotnisku i zobaczymy się dopiero w lipcu.',
+        'Мы простимся в аэропорту и увидимся только в июле.',
+        'We’ll say goodbye at the airport and won’t meet again until July.',
+      ],
+    ],
+    [
+      ['*rozstać się* po latach', 'расстаться спустя годы', 'to split up after many years'],
+      ['*rozstać się* z pracą', 'распрощаться с работой', 'to leave a job'],
+    ],
+    [
+      'Расстаться с кем-то – rozstać się z kimś. Официальный развод – это уже rozwód и rozwieść się.',
+      'Rozstać się is to split up; a legal divorce is rozwieść się.',
+    ]
+  ),
+  związek: page(
+    [
+      'To, że dwoje ludzi jest razem, albo to, co łączy dwie sprawy.',
+      'Когда двое вместе, а ещё то, что связывает два явления.',
+      'Two people being together, or whatever connects two things.',
+    ],
+    [
+      ['szczęśliwy *związek*', 'счастливые отношения', 'a happy relationship'],
+      ['być w *związku*', 'состоять в отношениях', 'to be in a relationship'],
+      ['nie widzę *związku*', 'не вижу связи', 'I see no connection'],
+      ['w *związku* z urlopem', 'в связи с отпуском', 'because of the holidays'],
+      ['*związki* na odległość', 'отношения на расстоянии', 'long-distance relationships'],
+      ['przed tym *związkiem*', 'до этих отношений', 'before this relationship'],
+    ],
+    [
+      [
+        'Karolina pyta słuchaczy, czy *związek* na odległość ma sens.',
+        'Каролина спрашивает слушателей, есть ли смысл в отношениях на расстоянии.',
+        'Karolina asks listeners whether a long-distance relationship makes sense.',
+      ],
+      [
+        'W *związku* z remontem przychodnia jest dziś nieczynna.',
+        'В связи с ремонтом поликлиника сегодня не работает.',
+        'The clinic is closed today because of building work.',
+      ],
+      [
+        'Profesor bada *związek* między kawą a gubieniem parasoli.',
+        'Профессор изучает связь между кофе и потерянными зонтами.',
+        'The professor is studying the link between coffee and lost umbrellas.',
+      ],
+    ],
+    [
+      ['poważny *związek*', 'серьёзные отношения', 'a serious relationship'],
+      [
+        'mieć *związek* z czymś',
+        'иметь отношение к чему-то',
+        'to have something to do with something',
+      ],
+    ],
+    [
+      'Русским «отношениям» пары соответствует единственное число: związek, w związku. А w związku z – это «в связи с».',
+      'A couple’s relationship is singular: związek. W związku z means because of.',
+    ]
+  ),
+  randka: page(
+    [
+      'Umówione spotkanie dwóch osób, które się sobie podobają.',
+      'Встреча двоих, которые друг другу нравятся.',
+      'An arranged meeting between two people who like each other.',
+    ],
+    [
+      ['udana *randka*', 'удачное свидание', 'a successful date'],
+      ['umówić się na *randkę*', 'назначить свидание', 'to arrange a date'],
+      ['spóźnić się na *randkę*', 'опоздать на свидание', 'to be late for a date'],
+      ['opowiadać o *randce*', 'рассказывать о свидании', 'to talk about a date'],
+      ['po trzech *randkach*', 'после трёх свиданий', 'after three dates'],
+    ],
+    [
+      [
+        'W piątek nie mogę, bo mam *randkę*.',
+        'В пятницу не могу: у меня свидание.',
+        'I can’t make Friday, I’ve got a date.',
+      ],
+      [
+        'Na *randce* rozmawiali trzy godziny, głównie o tym, jak parkować.',
+        'На свидании они проговорили три часа, в основном о том, как парковаться.',
+        'On their date they talked for three hours, mostly about parking.',
+      ],
+      [
+        'Rodzice raz w miesiącu chodzą na *randkę*, a nas zostawiają z babcią.',
+        'Родители раз в месяц ходят на свидание, а нас оставляют с бабушкой.',
+        'Once a month our parents go on a date and leave us with granny.',
+      ],
+    ],
+    [
+      ['iść na *randkę*', 'идти на свидание', 'to go on a date'],
+      ['*randka* w ciemno', 'свидание вслепую', 'a blind date'],
+    ],
+    [
+      'Randka – только романтическое свидание. Деловая встреча – spotkanie, а «до свидания» – do widzenia.',
+      'Randka is only romantic. A business meeting is spotkanie.',
+    ]
+  ),
+  wierny: page(
+    [
+      'Ktoś, kto zostaje przy tobie i nie zdradza.',
+      'Тот, кто остаётся рядом и не предаёт.',
+      'Somebody who stays by you and never betrays you.',
+    ],
+    [
+      ['*wierny* przyjaciel', 'верный друг', 'a loyal friend'],
+      ['*wierna* żona', 'верная жена', 'a faithful wife'],
+      [
+        'nagroda dla *wiernych* klientów',
+        'награда постоянным клиентам',
+        'a reward for loyal customers',
+      ],
+      ['*wierniejszy* niż pies', 'преданнее собаки', 'more loyal than a dog'],
+      [
+        'być *wiernym* swoim zasadom',
+        'оставаться верным своим принципам',
+        'to stick to your principles',
+      ],
+    ],
+    [
+      [
+        'Bociana ma *wiernych* słuchaczy, którzy przychodzą na każdy koncert.',
+        'У Бочаны есть преданные слушатели, которые ходят на каждый концерт.',
+        'Bociana has loyal fans who come to every concert.',
+      ],
+      [
+        'Od lat jestem *wierna* piekarni za rogiem.',
+        'Я уже много лет верна булочной за углом.',
+        'I’ve been faithful to the bakery round the corner for years.',
+      ],
+      [
+        'Film jest dość *wierny* książce, tylko kot dostał większą rolę.',
+        'Фильм довольно точно следует книге, только коту дали роль побольше.',
+        'The film is fairly true to the book, only the cat got a bigger part.',
+      ],
+    ],
+    [
+      ['*wierny* kibic', 'преданный болельщик', 'a loyal fan'],
+      ['*wierna* kopia', 'точная копия', 'an exact copy'],
+    ],
+    [
+      '«Верный ответ» – это dobra или poprawna odpowiedź, а не wierna. Wierny – о преданности и точности копии.',
+      'A correct answer is poprawna, not wierna. Wierny is about loyalty or a faithful copy.',
+    ]
+  ),
+  'przyjaźnić się': page(
+    [
+      'Być czyimś przyjacielem. Zaprzyjaźnić się to dopiero nim zostać.',
+      'Быть друзьями. А zaprzyjaźnić się – только подружиться.',
+      'To be somebody’s friend. Zaprzyjaźnić się is to become one.',
+    ],
+    [
+      ['*przyjaźnimy się* od lat', 'мы дружим много лет', 'we’ve been friends for years'],
+      ['*przyjaźni się* z Teodorem', 'дружит с Теодором', 'is friends with Teodor'],
+      ['*zaprzyjaźniłam się* z nimi', 'я с ними подружилась', 'I made friends with them'],
+      ['łatwo *się zaprzyjaźnić*', 'легко подружиться', 'it’s easy to make friends'],
+      ['nasze dzieci *się przyjaźnią*', 'наши дети дружат', 'our children are friends'],
+    ],
+    [
+      [
+        'Na kursie *zaprzyjaźniłem się* z dwiema osobami z Gruzji.',
+        'На курсах я подружился с двумя людьми из Грузии.',
+        'On the course I made friends with two people from Georgia.',
+      ],
+      [
+        'Szarlotka i Bociana *przyjaźnią się*, choć jedna wstaje o piątej, a druga o dwunastej.',
+        'Шарлотка и Бочана дружат, хотя одна встаёт в пять, а другая в двенадцать.',
+        'Szarlotka and Bociana are friends, though one gets up at five and the other at noon.',
+      ],
+      [
+        'Pies i listonosz chyba nigdy *się nie zaprzyjaźnią*.',
+        'Пёс и почтальон, похоже, никогда не подружатся.',
+        'The dog and the postman will probably never be friends.',
+      ],
+    ],
+    [
+      ['*przyjaźnić się* od dzieciństwa', 'дружить с детства', 'to be friends from childhood'],
+      ['szybko *się zaprzyjaźnić*', 'быстро подружиться', 'to make friends quickly'],
+    ],
+    [
+      'В польском глагол всегда с się и с предлогом z: przyjaźnię się z nią.',
+      'The verb always takes się, and z for the other person.',
+    ]
+  ),
+  młodość: page(
+    [
+      'Czas, kiedy jest się młodym: po dzieciństwie, przed wiekiem średnim.',
+      'Пора между детством и зрелыми годами.',
+      'The time of life between childhood and middle age.',
+    ],
+    [
+      ['moja *młodość*', 'моя молодость', 'my youth'],
+      ['wspomnienia z *młodości*', 'воспоминания молодости', 'memories of one’s youth'],
+      [
+        'w *młodości* grał w zespole',
+        'в молодости он играл в группе',
+        'he played in a band when he was young',
+      ],
+      ['tęsknić za *młodością*', 'скучать по молодости', 'to miss one’s youth'],
+      ['muzyka mojej *młodości*', 'музыка моей молодости', 'the music of my youth'],
+    ],
+    [
+      [
+        'Mama pokazała zdjęcia z *młodości*, a tam fryzura jak chmura.',
+        'Мама показала фотографии своей молодости, а там причёска как облако.',
+        'Mum showed us photos from her youth, featuring hair like a cloud.',
+      ],
+      [
+        'W *młodości* mieszkałam w akademiku i umiałam gotować na jednym palniku.',
+        'В молодости я жила в общежитии и умела готовить на одной конфорке.',
+        'When I was young I lived in a hall of residence and could cook on a single ring.',
+      ],
+      [
+        'Ta piosenka przypomina rodzicom *młodość*.',
+        'Эта песня напоминает родителям о молодости.',
+        'That song reminds my parents of their youth.',
+      ],
+    ],
+    [
+      ['wieczna *młodość*', 'вечная молодость', 'eternal youth'],
+      ['druga *młodość*', 'вторая молодость', 'a second youth'],
+    ],
+    [
+      'Młodość – это пора жизни. Молодые люди как группа, «молодёжь», – młodzież.',
+      'Młodość is a time of life; young people as a group are młodzież.',
+    ]
+  ),
 };

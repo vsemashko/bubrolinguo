@@ -1515,7 +1515,7 @@ export const words: Words = {
   'w najpiękniejszym miejscu': ['на самом прекрасном месте', 'at the loveliest moment'],
   'w niebezpieczeństwie': ['в опасности', 'in danger'],
   'w ostatnim rzędzie': ['в последнем ряду', 'in the back row'],
-  'w salonie': ['в салоне', 'in the salon'],
+  'w salonie': ['в салоне, в гостиной', 'in the salon, in the living room'],
   'w trzech częściach': ['в трёх частях', 'in three parts'],
   'w tym domu': ['в этом доме', 'in this house'],
   'w wiedniu': ['в Вене', 'in Vienna'],

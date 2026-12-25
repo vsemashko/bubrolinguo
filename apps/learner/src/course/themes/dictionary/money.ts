@@ -675,4 +675,870 @@ export const entries: Record<string, Entry> = {
       'Stać never changes here, and the person is in the accusative: stać mnie, stać ją, stać Karolinę. In the past: było mnie stać.',
     ]
   ),
+  koszt: page(
+    [
+      'Pieniądze, które trzeba wydać, żeby coś mieć albo zrobić.',
+      'Во что обходится вещь или дело: деньги, которые придётся на это выложить.',
+      'The money you have to spend to get or do something.',
+    ],
+    [
+      ['*koszt* naprawy', 'стоимость ремонта', 'the cost of the repair'],
+      ['*koszty* życia', 'расходы на жизнь', 'the cost of living'],
+      ['zwrot *kosztów* dojazdu', 'возмещение расходов на дорогу', 'a refund of travel expenses'],
+      ['obiad na *koszt* firmy', 'обед за счёт фирмы', 'lunch on the company'],
+      [
+        'tanio, ale *kosztem* jakości',
+        'дёшево, но в ущерб качеству',
+        'cheap, but at the expense of quality',
+      ],
+    ],
+    [
+      [
+        'Ile wynosi *koszt* dostawy za granicę?',
+        'Сколько стоит доставка за границу?',
+        'How much does delivery abroad cost?',
+      ],
+      [
+        'Teodor wpisał do tabeli wszystkie *koszty* urlopu, nawet lody, których jeszcze nie zjadł.',
+        'Теодор внёс в таблицу все расходы на отпуск, даже ещё не съеденное мороженое.',
+        'Teodor put every holiday cost into a spreadsheet, even ice creams he hadn’t eaten yet.',
+      ],
+      [
+        'Przy trójce dzieci *koszty* wyjazdu szybko rosną.',
+        'С тремя детьми расходы на поездку растут быстро.',
+        'With three children the cost of a trip soon adds up.',
+      ],
+    ],
+    [
+      ['ponosić *koszty*', 'нести расходы', 'to bear the costs'],
+      [
+        '*koszty* utrzymania mieszkania',
+        'расходы на содержание квартиры',
+        'the running costs of a flat',
+      ],
+      ['obniżyć *koszty*', 'сократить расходы', 'to cut costs'],
+    ]
+  ),
+  wydatek: page(
+    [
+      'To, na co idą twoje pieniądze: rachunek, zakup, bilet.',
+      'То, на что уходят деньги: счёт, покупка, билет.',
+      'Something your money goes on: a bill, a purchase, a ticket.',
+    ],
+    [
+      ['duży *wydatek*', 'крупная трата', 'a big expense'],
+      [
+        'nie stać mnie na taki *wydatek*',
+        'такая трата мне не по карману',
+        'I can’t afford an expense like that',
+      ],
+      ['ograniczyć *wydatki*', 'урезать расходы', 'to cut back on spending'],
+      ['lista *wydatków*', 'список расходов', 'a list of expenses'],
+      ['liczyć się z *wydatkiem*', 'быть готовым к трате', 'to expect to have to pay'],
+    ],
+    [
+      [
+        'W grudniu zawsze mamy więcej *wydatków* niż pomysłów na prezenty.',
+        'В декабре расходов у нас всегда больше, чем идей для подарков.',
+        'In December we always have more expenses than ideas for presents.',
+      ],
+      [
+        'Bociana uważa nowy kapelusz za *wydatek* służbowy, bo śpiewa w nim przed lustrem.',
+        'Бочана считает новую шляпу рабочими расходами: она поёт в ней перед зеркалом.',
+        'Bociana counts a new hat as a work expense, because she sings in it in front of the mirror.',
+      ],
+      [
+        'Naprawa hamulców to *wydatek* rzędu kilkuset złotych.',
+        'Ремонт тормозов обойдётся в несколько сотен злотых.',
+        'Fixing the brakes will cost a few hundred zlotys.',
+      ],
+    ],
+    [
+      ['nieprzewidziany *wydatek*', 'непредвиденный расход', 'an unexpected expense'],
+      ['domowe *wydatki*', 'расходы на хозяйство', 'household expenses'],
+      ['pokryć *wydatki*', 'покрыть расходы', 'to cover expenses'],
+    ]
+  ),
+  dochód: page(
+    [
+      'Pieniądze, które dostajesz z pracy, z wynajmu albo z innego źródła.',
+      'Деньги, которые к тебе приходят: с работы, от сдачи жилья и так далее.',
+      'Money that comes in to you from work, rent or somewhere else.',
+    ],
+    [
+      ['miesięczny *dochód*', 'ежемесячный доход', 'monthly income'],
+      ['zaświadczenie o *dochodach*', 'справка о доходах', 'proof of income'],
+      ['podatek od *dochodu*', 'налог с дохода', 'tax on income'],
+      ['rodzina z jednym *dochodem*', 'семья с одним доходом', 'a family with one income'],
+      ['*dochody* rodziny', 'доходы семьи', 'the family’s income'],
+    ],
+    [
+      [
+        'Bank chce zobaczyć twoje *dochody* z ostatnich trzech miesięcy.',
+        'Банк хочет увидеть твои доходы за последние три месяца.',
+        'The bank wants to see your income for the last three months.',
+      ],
+      [
+        '*Dochód* z kiermaszu pójdzie na nowe ławki przed szkołą.',
+        'Выручка с ярмарки пойдёт на новые скамейки перед школой.',
+        'The money raised at the fair will go on new benches outside the school.',
+      ],
+      [
+        'Dzejson policzył *dochody* z napiwków i wyszło mu, że połowę dała jedna zadowolona pani.',
+        'Джейсон посчитал доход от чаевых: половину дала одна довольная клиентка.',
+        'Dzejson added up his income from tips and found that half came from one happy lady.',
+      ],
+    ],
+    [
+      ['*dochód* na osobę', 'доход на человека', 'income per person'],
+      ['dodatkowe źródło *dochodu*', 'дополнительный источник дохода', 'an extra source of income'],
+    ],
+    [
+      'Ó есть только в словарной форме: dochód, но dochodu, dochody. А przychód – это всё поступившее, ещё до вычета расходов.',
+      'Only the basic form has ó: dochód, but dochodu. Przychód is what comes in before costs are taken off.',
+    ]
+  ),
+  oszczędności: page(
+    [
+      'Pieniądze, których nie wydajesz, tylko odkładasz na później.',
+      'Деньги, которые не тратят, а откладывают на потом.',
+      'Money you don’t spend but put aside for later.',
+    ],
+    [
+      ['moje *oszczędności*', 'мои сбережения', 'my savings'],
+      ['nie mam *oszczędności*', 'у меня нет сбережений', 'I have no savings'],
+      ['dzięki *oszczędnościom*', 'благодаря сбережениям', 'thanks to savings'],
+      ['rozmawiać o *oszczędnościach*', 'говорить о сбережениях', 'to talk about savings'],
+      ['co zrobić z *oszczędnościami*', 'что делать со сбережениями', 'what to do with savings'],
+    ],
+    [
+      [
+        'Po remoncie z naszych *oszczędności* zostały wspomnienia i pół worka kleju.',
+        'После ремонта от наших сбережений остались воспоминания и полмешка клея.',
+        'After the renovation, all that was left of our savings was memories and half a bag of glue.',
+      ],
+      [
+        'Karolina trzyma *oszczędności* na osobnym koncie, żeby ich nie widzieć.',
+        'Каролина держит сбережения на отдельном счёте, чтобы они не попадались на глаза.',
+        'Karolina keeps her savings in a separate account so that she doesn’t see them.',
+      ],
+      [
+        'Warto mieć *oszczędności* na czarną godzinę.',
+        'Хорошо иметь сбережения на чёрный день.',
+        'It’s worth having savings for a rainy day.',
+      ],
+    ],
+    [
+      ['*oszczędności* życia', 'сбережения всей жизни', 'life savings'],
+      ['sięgnąć do *oszczędności*', 'залезть в сбережения', 'to dip into your savings'],
+    ],
+    [
+      'В этом значении только множественное число. Oszczędność в единственном – это бережливость или экономия.',
+      'In this sense it is always plural. The singular oszczędność means thrift or a saving.',
+    ]
+  ),
+  rata: page(
+    [
+      'Jedna z części, na które dzieli się dużą płatność, płacona na przykład co miesiąc.',
+      'Одна из частей большой суммы, которую платят, скажем, раз в месяц.',
+      'One of the parts a big payment is split into, paid every month, say.',
+    ],
+    [
+      ['miesięczna *rata*', 'ежемесячный платёж', 'a monthly instalment'],
+      ['kupić coś na *raty*', 'купить в рассрочку', 'to buy on instalments'],
+      ['spóźnić się z *ratą*', 'просрочить платёж', 'to be late with a payment'],
+      ['płacić w *ratach*', 'платить частями', 'to pay in instalments'],
+      ['zostało dziesięć *rat*', 'осталось десять платежей', 'ten instalments to go'],
+    ],
+    [
+      [
+        'Czy można tę opłatę rozłożyć na *raty*?',
+        'Можно ли разбить этот платёж на части?',
+        'Can this fee be paid in instalments?',
+      ],
+      [
+        'Pan Rudek dostał przypomnienie o *racie* i przez godzinę tłumaczył mu, że nie ma czasu.',
+        'Рудек получил напоминание о платеже и час объяснял напоминанию, что ему некогда.',
+        'Rudek got a reminder about an instalment and spent an hour telling the reminder that he was busy.',
+      ],
+      [
+        '*Rata* kredytu schodzi z konta piątego każdego miesiąca.',
+        'Платёж по кредиту списывается пятого числа каждого месяца.',
+        'The loan payment leaves the account on the fifth of every month.',
+      ],
+    ],
+    [
+      ['*rata* kredytu', 'платёж по кредиту', 'a loan instalment'],
+      ['*raty* zero procent', 'рассрочка без процентов', 'interest-free credit'],
+    ]
+  ),
+  odsetki: page(
+    [
+      'Pieniądze, które płacisz za pożyczkę albo dostajesz za trzymanie pieniędzy w banku.',
+      'Плата за то, что деньгами пользуются: ты платишь банку за кредит, а банк тебе за вклад.',
+      'What you pay for borrowing money, or what the bank pays you for keeping it there.',
+    ],
+    [
+      ['wysokie *odsetki*', 'высокие проценты', 'high interest'],
+      ['pożyczka bez *odsetek*', 'беспроцентный заём', 'an interest-free loan'],
+      ['zarabiać na *odsetkach*', 'зарабатывать на процентах', 'to make money from interest'],
+      ['razem z *odsetkami*', 'вместе с процентами', 'with interest'],
+      [
+        'dzięki *odsetkom* suma rośnie',
+        'благодаря процентам сумма растёт',
+        'the sum grows with interest',
+      ],
+    ],
+    [
+      [
+        'Jeśli spóźnisz się z opłatą, naliczą ci *odsetki*.',
+        'Если опоздаешь с оплатой, начислят проценты.',
+        'If you pay late, they’ll charge you interest.',
+      ],
+      [
+        'Teodor oddał dług koledze razem z *odsetkami*, czyli z dwoma pierogami.',
+        'Теодор вернул другу долг с процентами, то есть с двумя варениками.',
+        'Teodor paid his friend back with interest, namely two pierogi.',
+      ],
+      [
+        '*Odsetki* od lokaty bank dopisuje po trzech miesiącach.',
+        'Проценты по вкладу банк начисляет через три месяца.',
+        'The bank adds the interest on a deposit after three months.',
+      ],
+    ],
+    [
+      ['*odsetki* od kredytu', 'проценты по кредиту', 'interest on a loan'],
+      ['naliczać *odsetki*', 'начислять проценты', 'to charge interest'],
+    ],
+    [
+      'Проценты банка – это odsetki, всегда во множественном. Procent – это доля: pięć procent.',
+      'Money interest is odsetki, always plural. Procent is a share: pięć procent.',
+    ]
+  ),
+  procent: page(
+    [
+      'Jedna setna część. Zapisuje się go znakiem %.',
+      'Одна сотая часть чего-нибудь, на письме значок %.',
+      'One hundredth part of something, written %.',
+    ],
+    [
+      ['dziesięć *procent* taniej', 'на десять процентов дешевле', 'ten per cent cheaper'],
+      [
+        'spadek o ułamek *procentu*',
+        'снижение на долю процента',
+        'a fall of a fraction of a per cent',
+      ],
+      ['wysoki *procent* mieszkańców', 'высокий процент жителей', 'a high percentage of residents'],
+      ['liczyć w *procentach*', 'считать в процентах', 'to count in percentages'],
+      [
+        'te *procenty* nie sumują się do stu',
+        'эти проценты в сумме не дают ста',
+        'these percentages don’t add up to a hundred',
+      ],
+    ],
+    [
+      [
+        'Telefon pokazuje trzy *procent* baterii i jeszcze robi aktualizację.',
+        'Телефон показывает три процента заряда и ещё затеял обновление.',
+        'The phone shows three per cent battery and has still started an update.',
+      ],
+      [
+        'Sernik Szarlotki to ser, cukier i dziesięć *procent* tajemnicy.',
+        'Чизкейк Шарлотки – это творог, сахар и десять процентов тайны.',
+        'Szarlotka’s cheesecake is curd cheese, sugar and ten per cent mystery.',
+      ],
+      [
+        'Ceny wzrosły w tym roku o kilka *procent*.',
+        'Цены в этом году выросли на несколько процентов.',
+        'Prices have gone up a few per cent this year.',
+      ],
+    ],
+    [
+      ['na sto *procent*', 'на все сто', 'a hundred per cent'],
+      ['o dwadzieścia *procent* więcej', 'на двадцать процентов больше', 'twenty per cent more'],
+    ],
+    [
+      'После числа – procent, без окончания: pięć procent, а не «procentów».',
+      'After a number the word has no ending: pięć procent, not “procentów”.',
+    ]
+  ),
+  waluta: page(
+    [
+      'Pieniądze danego kraju, na przykład złoty, euro albo korona.',
+      'Деньги той или иной страны: злотый, евро, крона.',
+      'The money a country uses, such as the zloty, the euro or the crown.',
+    ],
+    [
+      ['obca *waluta*', 'иностранная валюта', 'a foreign currency'],
+      ['płacić w obcej *walucie*', 'платить в иностранной валюте', 'to pay in a foreign currency'],
+      ['wymienić *walutę*', 'поменять валюту', 'to change money'],
+      ['kursy *walut*', 'курсы валют', 'exchange rates'],
+      ['handel *walutą*', 'торговля валютой', 'currency trading'],
+    ],
+    [
+      [
+        'W jakiej *walucie* jest ta cena?',
+        'В какой валюте эта цена?',
+        'What currency is this price in?',
+      ],
+      [
+        'Złoty to polska *waluta*, a jeden złoty ma sto groszy.',
+        'Злотый – польская валюта, в одном злотом сто грошей.',
+        'The zloty is the Polish currency, and one zloty is a hundred groszy.',
+      ],
+      [
+        'Na szkolnym jarmarku jedyną *walutą* były żetony z tektury.',
+        'На школьной ярмарке единственной валютой были картонные жетоны.',
+        'At the school fair the only currency was cardboard tokens.',
+      ],
+    ],
+    [
+      ['stabilna *waluta*', 'устойчивая валюта', 'a stable currency'],
+      [
+        'przeliczyć na inną *walutę*',
+        'пересчитать в другую валюту',
+        'to convert into another currency',
+      ],
+    ],
+    [
+      'Waluta – любая денежная единица, и злотый тоже. Иностранную уточняют: obca waluta.',
+      'Waluta is any currency, the zloty included. For a foreign one, say obca waluta.',
+    ]
+  ),
+  kurs: page(
+    [
+      'Cena jednej waluty w drugiej, a także seria lekcji na jeden temat.',
+      'Сколько одна валюта стоит в другой, а ещё цикл занятий по какому-то предмету.',
+      'The price of one currency in another, or a series of lessons on one subject.',
+    ],
+    [
+      ['*kurs* euro', 'курс евро', 'the euro rate'],
+      ['po korzystnym *kursie*', 'по выгодному курсу', 'at a good rate'],
+      ['zapisać się na *kurs*', 'записаться на курсы', 'to sign up for a course'],
+      ['koniec *kursu*', 'конец курса', 'the end of the course'],
+      ['wahania *kursów*', 'колебания курсов', 'swings in exchange rates'],
+    ],
+    [
+      [
+        'Po jakim *kursie* przeliczył pan te pieniądze?',
+        'По какому курсу вы пересчитали эти деньги?',
+        'What rate did you use to convert that money?',
+      ],
+      [
+        'Na *kursie* tańca Dzejson podniósł partnerkę, choć to był walc.',
+        'На курсах танцев Джейсон поднял партнёршу, хотя это был вальс.',
+        'At dance classes Dzejson lifted his partner into the air, although it was a waltz.',
+      ],
+      [
+        '*Kurs* polskiego zaczyna się w październiku i trwa do czerwca.',
+        'Курсы польского начинаются в октябре и идут до июня.',
+        'The Polish course starts in October and runs until June.',
+      ],
+    ],
+    [
+      ['*kurs* na prawo jazdy', 'курсы вождения', 'driving lessons'],
+      ['*kurs* wymiany', 'обменный курс', 'the exchange rate'],
+    ],
+    [
+      'Курсы – в единственном числе: zapisać się na kurs, na kursie. Kursy во множественном – это несколько разных.',
+      'One set of classes is singular: kurs, na kursie. Kursy means several different ones.',
+    ]
+  ),
+  kantor: page(
+    [
+      'Małe okienko albo sklepik, gdzie wymienia się jedne pieniądze na drugie.',
+      'Окошко или маленькая контора, где одни деньги меняют на другие.',
+      'A small office or window where you change one currency for another.',
+    ],
+    [
+      ['*kantor* czynny całą dobę', 'круглосуточный обменник', 'a round-the-clock exchange office'],
+      ['nie ma tu *kantoru*', 'здесь нет обменника', 'there’s no exchange office here'],
+      [
+        'wymienić pieniądze w *kantorze*',
+        'поменять деньги в обменнике',
+        'to change money at an exchange office',
+      ],
+      [
+        'apteka obok *kantoru*',
+        'аптека рядом с обменником',
+        'the chemist’s next to the exchange office',
+      ],
+      ['*kantory* na granicy', 'обменники на границе', 'exchange offices at the border'],
+    ],
+    [
+      [
+        'W *kantorze* obok rynku kurs jest lepszy niż na lotnisku.',
+        'В обменнике у рыночной площади курс лучше, чем в аэропорту.',
+        'The rate at the exchange office by the square is better than at the airport.',
+      ],
+      [
+        'Pan Rudek porównał kursy w trzech *kantorach* i zarobił czterdzieści groszy.',
+        'Рудек сравнил курсы в трёх обменниках и выиграл сорок грошей.',
+        'Rudek compared the rates at three exchange offices and came out forty groszy ahead.',
+      ],
+      [
+        'Czy ten *kantor* przyjmuje karty?',
+        'В этом обменнике можно платить картой?',
+        'Does this exchange office take cards?',
+      ],
+    ],
+    [
+      ['*kantor* wymiany walut', 'пункт обмена валют', 'a currency exchange office'],
+      ['*kantor* internetowy', 'онлайн-обменник', 'an online currency exchange'],
+    ],
+    [
+      'Это не «контора». Контора или офис – biuro, а в kantor идут только менять деньги.',
+      'A kantor is only for changing money. An ordinary office is a biuro.',
+    ]
+  ),
+  wpłacić: page(
+    [
+      'Oddać pieniądze do banku albo przesłać je komuś na rachunek.',
+      'Положить деньги на счёт, свой или чужой, наличными или переводом.',
+      'To put money into an account, your own or somebody else’s.',
+    ],
+    [
+      ['*wpłacę* jutro', 'внесу завтра', 'I’ll pay it in tomorrow'],
+      ['*wpłaciła* zaliczkę', 'она внесла аванс', 'she paid a deposit'],
+      ['*wpłać* na to konto', 'переведи на этот счёт', 'pay it into this account'],
+      [
+        '*wpłacam* co miesiąc sto złotych',
+        'я вношу по сто злотых в месяц',
+        'I pay in a hundred zlotys a month',
+      ],
+      [
+        '*wpłacać* gotówkę we wpłatomacie',
+        'вносить наличные через банкомат',
+        'to pay in cash at a deposit machine',
+      ],
+    ],
+    [
+      [
+        'Żeby zarezerwować pokój, trzeba *wpłacić* dwieście złotych zaliczki.',
+        'Чтобы забронировать номер, нужно внести предоплату в двести злотых.',
+        'To book the room you have to pay a two hundred zloty deposit.',
+      ],
+      [
+        'Teodor od stycznia *wpłaca* pieniądze na wakacyjne konto, więc w lipcu będzie nieznośnie zadowolony.',
+        'Теодор с января пополняет отпускной счёт, так что в июле будет невыносимо доволен.',
+        'Teodor has been paying into the holiday fund since January, so in July he’ll be unbearably pleased.',
+      ],
+      [
+        'Całą kwotę za wycieczkę *wpłaciliśmy* już w maju.',
+        'Мы внесли всю сумму за поездку ещё в мае.',
+        'We paid for the trip in full back in May.',
+      ],
+    ],
+    [
+      ['*wpłacić* zaliczkę', 'внести аванс', 'to pay a deposit'],
+      ['*wpłacić* na konto', 'положить на счёт', 'to pay into an account'],
+    ],
+    [
+      'Всего одна буква: wpłacić – внести на счёт, wypłacić – снять или выдать деньги.',
+      'Only one letter apart: wpłacić is to pay in, wypłacić is to take out or pay out.',
+    ]
+  ),
+  spłacić: page(
+    [
+      'Oddać do końca pożyczone pieniądze, często po kawałku.',
+      'Вернуть всё, что взято в долг, нередко по частям.',
+      'To give back all the money you borrowed, often bit by bit.',
+    ],
+    [
+      ['*spłacić* dług', 'погасить долг', 'to pay off a debt'],
+      ['*spłacę* cię w piątek', 'в пятницу верну тебе долг', 'I’ll pay you back on Friday'],
+      ['*spłaciła* całą pożyczkę', 'она выплатила весь заём', 'she paid off the whole loan'],
+      [
+        '*spłacamy* kredyt od roku',
+        'мы уже год выплачиваем кредит',
+        'we’ve been repaying the loan for a year',
+      ],
+      [
+        'trudno *spłacać* dwa kredyty naraz',
+        'трудно платить два кредита сразу',
+        'it’s hard to repay two loans at once',
+      ],
+    ],
+    [
+      [
+        'Samochód *spłaciliśmy* rok przed terminem.',
+        'Кредит за машину мы выплатили на год раньше срока.',
+        'We paid off the car a year early.',
+      ],
+      [
+        'Bociana *spłaca* bratu dług koncertami, po jednej arii za każde pięćdziesiąt złotych.',
+        'Бочана отдаёт брату долг концертами: по арии за каждые пятьдесят злотых.',
+        'Bociana is paying her brother back in recitals, one aria for every fifty zlotys.',
+      ],
+      [
+        'Ile lat będziesz *spłacać* ten kredyt?',
+        'Сколько лет ты будешь выплачивать этот кредит?',
+        'How many years will you be paying off this loan?',
+      ],
+    ],
+    [
+      ['*spłacić* kredyt przed czasem', 'погасить кредит досрочно', 'to repay a loan early'],
+      ['*spłacać* w ratach', 'выплачивать частями', 'to repay in instalments'],
+    ]
+  ),
+  zarobić: page(
+    [
+      'Dostać pieniądze za pracę albo za coś, co się sprzedaje.',
+      'Получить деньги за работу или за то, что продаёшь.',
+      'To get money for your work or for something you sell.',
+    ],
+    [
+      ['*zarobić* na wakacje', 'заработать на отпуск', 'to earn money for a holiday'],
+      ['ile pan *zarabia*?', 'сколько вы зарабатываете?', 'how much do you earn?'],
+      [
+        '*zarobiłam* trzysta złotych',
+        'я заработала триста злотых',
+        'I earned three hundred zlotys',
+      ],
+      ['nieźle na tym *zarobili*', 'они неплохо на этом заработали', 'they made good money on it'],
+      [
+        '*zarobisz* więcej po szkoleniu',
+        'после обучения будешь зарабатывать больше',
+        'you’ll earn more after the training',
+      ],
+    ],
+    [
+      [
+        'Dzejson *zarabia* lepiej w grudniu, bo wszyscy chcą dobrze wyglądać przy świątecznym stole.',
+        'В декабре Джейсон зарабатывает больше: всем хочется хорошо выглядеть за праздничным столом.',
+        'Dzejson earns more in December, because everyone wants to look good at Christmas dinner.',
+      ],
+      [
+        'Na nadgodzinach można sporo *zarobić*, tylko nie ma kiedy tego wydać.',
+        'На сверхурочных можно прилично заработать, вот только тратить некогда.',
+        'You can earn a lot from overtime, but there’s no time to spend it.',
+      ],
+      [
+        'Studentka *zarabia* na życie, opiekując się dziećmi.',
+        'Студентка зарабатывает на жизнь, сидя с детьми.',
+        'The student earns her living by looking after children.',
+      ],
+    ],
+    [
+      ['*zarabiać* na życie', 'зарабатывать на жизнь', 'to earn a living'],
+      ['dobrze *zarabiać*', 'хорошо зарабатывать', 'to be well paid'],
+    ]
+  ),
+  emerytura: page(
+    [
+      'Czas, kiedy ze względu na wiek można już nie pracować, i pieniądze wypłacane wtedy co miesiąc.',
+      'Время, когда по возрасту уже можно не работать, и деньги, которые тогда платят каждый месяц.',
+      'The time when you’re old enough to stop working, and the money you’re paid every month then.',
+    ],
+    [
+      ['niska *emerytura*', 'маленькая пенсия', 'a small pension'],
+      ['przejść na *emeryturę*', 'выйти на пенсию', 'to retire'],
+      ['być na *emeryturze*', 'быть на пенсии', 'to be retired'],
+      ['dorabiać do *emerytury*', 'подрабатывать к пенсии', 'to top up your pension with a job'],
+      ['żyć z dwóch *emerytur*', 'жить на две пенсии', 'to live on two pensions'],
+    ],
+    [
+      [
+        'Po przejściu na *emeryturę* mama zapisała się na kurs pływania.',
+        'Выйдя на пенсию, мама записалась на плавание.',
+        'After retiring, Mum signed up for swimming lessons.',
+      ],
+      [
+        'Pan Rudek czeka na *emeryturę*, żeby spokojnie drzemać w godzinach pracy.',
+        'Рудек ждёт пенсии, чтобы спокойно дремать в рабочее время.',
+        'Rudek is looking forward to retiring so that he can nap in peace during working hours.',
+      ],
+      [
+        '*Emerytura* przychodzi na konto dziesiątego.',
+        'Пенсия приходит на счёт десятого числа.',
+        'The pension arrives in the account on the tenth.',
+      ],
+    ],
+    [
+      ['wcześniejsza *emerytura*', 'досрочная пенсия', 'early retirement'],
+      ['odkładać na *emeryturę*', 'копить на пенсию', 'to save for retirement'],
+    ],
+    [
+      'Emerytura – пенсия по возрасту. По инвалидности или по потере кормильца платят rentę.',
+      'Emerytura is the old-age pension. A disability or survivor’s pension is a renta.',
+    ]
+  ),
+  zasiłek: page(
+    [
+      'Pieniądze od państwa dla kogoś, kto na przykład nie ma pracy albo choruje.',
+      'Деньги от государства тому, кто, например, остался без работы или сидит на больничном.',
+      'Money the state pays to somebody who is out of work or off sick, for example.',
+    ],
+    [
+      ['*zasiłek* dla bezrobotnych', 'пособие по безработице', 'unemployment benefit'],
+      ['prawo do *zasiłku*', 'право на пособие', 'the right to a benefit'],
+      ['kłopot z *zasiłkiem*', 'проблема с пособием', 'trouble with a benefit'],
+      [
+        'czekać na decyzję w sprawie *zasiłku*',
+        'ждать решения по пособию',
+        'to await a decision on a benefit',
+      ],
+      ['różne rodzaje *zasiłków*', 'разные виды пособий', 'various kinds of benefit'],
+    ],
+    [
+      [
+        'Wniosek o ten *zasiłek* można złożyć przez internet.',
+        'Заявление на это пособие можно подать через интернет.',
+        'You can apply for this benefit online.',
+      ],
+      [
+        'Po operacji kolana tata przez dwa miesiące był na *zasiłku* chorobowym.',
+        'После операции на колене папа два месяца получал больничные.',
+        'After his knee operation Dad was on sickness benefit for two months.',
+      ],
+      [
+        '*Zasiłek* wystarcza na rachunki i na niewiele więcej.',
+        'Пособия хватает на счета и мало на что ещё.',
+        'The benefit covers the bills but not much else.',
+      ],
+    ],
+    [
+      ['*zasiłek* chorobowy', 'больничные', 'sickness benefit'],
+      ['przyznać *zasiłek*', 'назначить пособие', 'to grant a benefit'],
+    ]
+  ),
+  spadek: page(
+    [
+      'To, co dostaje się po kimś z rodziny, a także zmniejszenie się czegoś.',
+      'То, что достаётся от родственника по наследству, а ещё снижение, например цен.',
+      'What a relative leaves you, and also a fall in something such as prices.',
+    ],
+    [
+      ['*spadek* po babci', 'наследство от бабушки', 'an inheritance from grandma'],
+      ['dostać dom w *spadku*', 'получить дом в наследство', 'to inherit a house'],
+      ['podzielić się *spadkiem*', 'поделить наследство', 'to share an inheritance'],
+      ['podatek od *spadku*', 'налог на наследство', 'inheritance tax'],
+      ['nagłe *spadki* temperatury', 'резкие похолодания', 'sudden drops in temperature'],
+    ],
+    [
+      [
+        'Zapowiadają *spadek* temperatury o dziesięć stopni.',
+        'Обещают похолодание на десять градусов.',
+        'They’re forecasting a ten-degree drop in temperature.',
+      ],
+      [
+        'Profesor dostał w *spadku* zegar, który spóźnia się tak samo jak on.',
+        'Профессору достались в наследство часы, которые опаздывают не меньше него.',
+        'The professor inherited a clock that runs as late as he does.',
+      ],
+      [
+        'Rodzeństwo podzieliło *spadek* bez kłótni, co zdziwiło całą rodzinę.',
+        'Брат с сестрой поделили наследство без ссор, чем удивили всю родню.',
+        'The brother and sister split the inheritance without a quarrel, which astonished the family.',
+      ],
+    ],
+    [
+      ['otrzymać *spadek*', 'получить наследство', 'to receive an inheritance'],
+      ['*spadek* cen', 'снижение цен', 'a fall in prices'],
+    ],
+    [
+      'Дом получают w spadku, а от кого – po и предложный падеж: spadek po dziadku.',
+      'You inherit w spadku, and the person takes po: spadek po dziadku.',
+    ]
+  ),
+  skąpy: page(
+    [
+      'Bardzo nie lubi wydawać pieniędzy, nawet gdy je ma.',
+      'Очень не любит тратить деньги, даже когда они есть.',
+      'Hates spending money, even when there’s plenty of it.',
+    ],
+    [
+      ['*skąpy* wujek', 'прижимистый дядя', 'a stingy uncle'],
+      ['nie bądź taka *skąpa*', 'не жадничай', 'don’t be so stingy'],
+      ['*skąpi* ludzie', 'скупые люди', 'stingy people'],
+      [
+        'nie znoszę *skąpych* szefów',
+        'терпеть не могу скупых начальников',
+        'I can’t stand stingy bosses',
+      ],
+      ['*skąpe* informacje', 'скудные сведения', 'scanty information'],
+    ],
+    [
+      [
+        'Pan Rudek nie jest *skąpy*, on tylko żegna się z każdą złotówką osobno.',
+        'Рудек не жадный, просто он прощается с каждым злотым по отдельности.',
+        'Rudek isn’t stingy, he just says goodbye to each zloty individually.',
+      ],
+      [
+        'Nasz sąsiad jest tak *skąpy*, że gości przyjmuje po ciemku, żeby oszczędzać prąd.',
+        'Наш сосед такой скупой, что принимает гостей в темноте, чтобы экономить свет.',
+        'Our neighbour is so stingy that he has guests round in the dark to save electricity.',
+      ],
+      [
+        'Nie chcę wyjść na *skąpego*, więc zostawię napiwek.',
+        'Не хочу показаться жадным, поэтому оставлю чаевые.',
+        'I don’t want to look stingy, so I’ll leave a tip.',
+      ],
+    ],
+    [
+      ['*skąpy* w słowach', 'немногословный', 'sparing with words'],
+      ['*skąpy* napiwek', 'скудные чаевые', 'a mean tip'],
+    ]
+  ),
+  rozrzutny: page(
+    [
+      'Wydaje pieniądze łatwo i często na niepotrzebne rzeczy.',
+      'Легко тратит деньги, нередко на то, без чего можно обойтись.',
+      'Spends money freely, often on things nobody needs.',
+    ],
+    [
+      ['*rozrzutny* mąż', 'муж-транжира', 'a spendthrift husband'],
+      ['jestem trochę *rozrzutna*', 'я немного транжира', 'I’m a bit free with money'],
+      ['*rozrzutne* zakupy', 'расточительные покупки', 'extravagant shopping'],
+      [
+        'trudno żyć z *rozrzutnym* człowiekiem',
+        'трудно жить с транжирой',
+        'it’s hard to live with a big spender',
+      ],
+      ['*rozrzutni* sąsiedzi', 'расточительные соседи', 'extravagant neighbours'],
+    ],
+    [
+      [
+        'Bociana jest *rozrzutna* tylko wtedy, gdy chodzi o szaliki, bo gardło to jej praca.',
+        'Бочана не жалеет денег только на шарфы: горло – это её работа.',
+        'Bociana is only extravagant about scarves, because her throat is her job.',
+      ],
+      [
+        'Im bardziej *rozrzutny* jestem w sobotę, tym skromniej jem w środę.',
+        'Чем щедрее я трачу в субботу, тем скромнее ем в среду.',
+        'The more I splash out on Saturday, the more modestly I eat on Wednesday.',
+      ],
+      [
+        'Nie jestem *rozrzutny*, po prostu lubię dobre buty.',
+        'Я не транжира, просто люблю хорошую обувь.',
+        'I’m not wasteful, I just like good shoes.',
+      ],
+    ],
+    [
+      ['*rozrzutny* tryb życia', 'жизнь на широкую ногу', 'an extravagant lifestyle'],
+      ['zbyt *rozrzutny*', 'слишком расточительный', 'too free with money'],
+    ]
+  ),
+  kwota: page(
+    [
+      'Konkretna suma pieniędzy, na przykład na rachunku albo w przelewie.',
+      'Сколько именно денег: цифра в счёте, в переводе или в договоре.',
+      'A particular sum of money, on a bill or a bank transfer.',
+    ],
+    [
+      ['duża *kwota*', 'крупная сумма', 'a large amount'],
+      ['chodzi o małą *kwotę*', 'речь о небольшой сумме', 'it’s a small sum'],
+      [
+        'faktura na *kwotę* stu złotych',
+        'счёт на сумму сто злотых',
+        'an invoice for a hundred zlotys',
+      ],
+      ['różnica w *kwocie*', 'расхождение в сумме', 'a difference in the amount'],
+      ['suma dwóch *kwot*', 'итог двух сумм', 'the total of two amounts'],
+    ],
+    [
+      ['Jaką *kwotę* mam wypłacić?', 'Какую сумму снять?', 'How much should I take out?'],
+      [
+        'Profesor przelał za prąd *kwotę* z dwoma dodatkowymi zerami i czuł się bardzo sumienny.',
+        'Профессор заплатил за свет сумму с двумя лишними нулями и чувствовал себя очень добросовестным.',
+        'The professor paid an electricity bill with two extra noughts and felt very conscientious.',
+      ],
+      [
+        'Do podanej *kwoty* trzeba doliczyć podatek.',
+        'К указанной сумме нужно прибавить налог.',
+        'Tax has to be added to the amount shown.',
+      ],
+    ],
+    [
+      ['łączna *kwota*', 'общая сумма', 'the total amount'],
+      ['*kwota* do zapłaty', 'сумма к оплате', 'the amount due'],
+    ],
+    [
+      'Не путай с русской «квотой»: kwota – это просто сумма денег. Квота в значении «лимит» – обычно limit.',
+      'It looks like “quota” but means a sum of money. A quota is usually limit.',
+    ]
+  ),
+  skarbonka: page(
+    [
+      'Pudełko albo figurka z otworem na monety, do zbierania pieniędzy.',
+      'Коробочка или фигурка с прорезью, куда бросают монеты, чтобы накопить.',
+      'A box or figure with a slot, where you drop coins to save up.',
+    ],
+    [
+      ['pełna *skarbonka*', 'полная копилка', 'a full money box'],
+      ['rozbić *skarbonkę*', 'разбить копилку', 'to smash a piggy bank'],
+      ['grosze w *skarbonce*', 'мелочь в копилке', 'coppers in the money box'],
+      ['potrząsać *skarbonką*', 'трясти копилку', 'to shake a money box'],
+      [
+        'sklep z zabawnymi *skarbonkami*',
+        'магазин с забавными копилками',
+        'a shop with funny money boxes',
+      ],
+    ],
+    [
+      [
+        'Żeby kupić hulajnogę, syn rozbił *skarbonkę* młotkiem.',
+        'Чтобы купить самокат, сын разбил копилку молотком.',
+        'To buy a scooter, my son smashed his piggy bank with a hammer.',
+      ],
+      [
+        'Teodor ma trzy *skarbonki* z etykietami: wakacje, naprawy i etykiety.',
+        'У Теодора три копилки с этикетками: отпуск, ремонт и этикетки.',
+        'Teodor has three labelled money boxes: holidays, repairs and labels.',
+      ],
+      [
+        'Wrzuć resztę do *skarbonki*.',
+        'Брось сдачу в копилку.',
+        'Put the change in the money box.',
+      ],
+    ],
+    [
+      ['wrzucać do *skarbonki*', 'бросать в копилку', 'to put into a money box'],
+      ['*skarbonka* świnka', 'свинка-копилка', 'a piggy bank'],
+    ]
+  ),
+  zrzutka: page(
+    [
+      'Kiedy kilka osób daje po trochu pieniędzy na coś wspólnego.',
+      'Когда несколько человек скидываются на что-то общее.',
+      'When several people chip in for something they’ll share or give.',
+    ],
+    [
+      ['*zrzutka* na prezent', 'сбор на подарок', 'a collection for a present'],
+      ['dołożyć się do *zrzutki*', 'скинуться со всеми', 'to chip in'],
+      ['prezent ze *zrzutki*', 'подарок вскладчину', 'a present everyone chipped in for'],
+      ['ogłosić *zrzutkę*', 'объявить сбор', 'to announce a collection'],
+      [
+        'trzecia *zrzutka* w tym tygodniu',
+        'третий сбор за неделю',
+        'the third whip-round this week',
+      ],
+      ['zapomnieć o *zrzutce*', 'забыть про сбор денег', 'to forget about the collection'],
+    ],
+    [
+      [
+        'W klasie syna znowu jest *zrzutka*, tym razem na kwiaty.',
+        'В классе сына опять сдают деньги, на этот раз на цветы.',
+        'They’re collecting money in my son’s class again, this time for flowers.',
+      ],
+      [
+        'Szarlotka piecze, a na mąkę i masło robimy *zrzutkę*.',
+        'Шарлотка печёт, а на муку и масло мы скидываемся.',
+        'Szarlotka does the baking and we all chip in for the flour and butter.',
+      ],
+      [
+        'Po *zrzutce* zostało siedem złotych i nikt nie wie, co z nimi zrobić.',
+        'После сбора осталось семь злотых, и никто не знает, что с ними делать.',
+        'Seven zlotys were left over from the whip-round, and nobody knows what to do with them.',
+      ],
+    ],
+    [
+      ['zrobić *zrzutkę*', 'скинуться', 'to have a whip-round'],
+      ['*zrzutka* po dziesięć złotych', 'по десять злотых с человека', 'ten zlotys each'],
+    ],
+    [
+      'Слово разговорное. «Мы скинулись» – zrzuciliśmy się.',
+      'It is a colloquial word. “We all chipped in” is zrzuciliśmy się.',
+    ]
+  ),
 };

@@ -72,6 +72,9 @@ function placesOf(form: string): Set<string> {
   return found;
 }
 
+/** Forms of words from outside the course that look like another form inside it: „soli” of „sól”. */
+const strangers = ['soli', 'ciepła', 'długi'];
+
 test('the ending gives nothing away: all options stand in the same form', () => {
   for (const w of words) {
     const t = gapOf(w.pl);
@@ -80,7 +83,7 @@ test('the ending gives nothing away: all options stand in the same form', () => 
     for (const option of t.options) {
       const places = placesOf(low(option as string));
       // Words from outside the course are not in the tables.
-      if (!places.size) continue;
+      if (!places.size || strangers.includes(option as string)) continue;
       assert(
         [...places].some((p) => right.has(p)),
         t.id + ': ' + String(option)

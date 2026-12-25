@@ -82,6 +82,25 @@ test('phrases show real forms, several of them, one at a time', () => {
   one((e) => e.uses.pop(), /four to six/);
 });
 
+test('nobody needs the plural of a word that hardly has one, such as patience', () => {
+  const pl = 'cierpliwość';
+  const [other, inst] = ['cierpliwości', 'cierpliwością'];
+  const patience: Forms = {
+    kind: 'noun',
+    gender: 'f',
+    sg: [pl, other, other, pl, inst, other],
+    pl: [other, other, 'cierpliwościom', other, 'cierpliwościami', 'cierpliwościach'],
+  };
+  const all = (...marks: string[]) => marks.map((form) => p('to jest *' + form + '* od rana'));
+  const page = (...uses: string[]): Entry => ({
+    ...{ plain: entry().plain, uses: all(...uses), examples: all(pl, other, inst) },
+  });
+  const found = (e: Entry) =>
+    problemsOf([{ ...word, pl, example: 'Mam *cierpliwość*.' }], { [pl]: e }, { [pl]: patience });
+  assert.deepEqual(found(page(pl, other, inst, other)), []);
+  assert.match(found(page(pl, other, pl, other)).join(), /at least 3 different forms/);
+});
+
 test('there are three examples of a readable length', () => {
   one((e) => e.examples.pop(), /three examples/);
   one((e) => (e.examples[0].pl = 'Mam *okienko*.'), /words/);

@@ -1,6 +1,6 @@
-import type { Glyph } from '../../../ui/Key';
 import type { Gap, Word } from '../../vocabulary.ts';
 import { noun, verb } from './make.ts';
+import type { Sign } from './signs.ts';
 
 export const vocabulary: Word[] = [
   noun(
@@ -97,7 +97,7 @@ export const vocabulary: Word[] = [
     'взять напрокат',
     'to rent for a while',
     'Nad morzem *wypożyczyliśmy* rower na cztery osoby. Pedałuje tylko Dzejson.',
-    { pair: 'wypożyczać', like: ['wynajmować', 'pożyczyć'] }
+    { like: ['wynajmować', 'pożyczyć'], pair: 'wypożyczać' }
   ),
   noun(
     'granica',
@@ -116,6 +116,119 @@ export const vocabulary: Word[] = [
     'туристическая тропа, маршрут',
     'a hiking trail',
     '*Szlak* zaczyna się za hotelem, a dla pana Rudka od razu się kończy.'
+  ),
+  noun('wiza', 'виза', 'a visa', 'Na *wizę* czekałam tak długo, że zdążyłam nauczyć się języka.'),
+  noun(
+    'odprawa',
+    'регистрация на рейс',
+    'a check-in (for a flight)',
+    '*Odprawa* trwała pięć minut, a szukanie paszportu w plecaku kwadrans.'
+  ),
+  noun(
+    'pokład',
+    'борт (самолёта, корабля)',
+    'a deck, board (of a plane or ship)',
+    'Stewardesa powitała nas na *pokładzie* i od razu zabrała mi plecak spod nóg.'
+  ),
+  verb(
+    'lądować',
+    'приземляться',
+    'to land',
+    'Zawsze *lądujemy* w Warszawie akurat wtedy, kiedy zaczyna padać.',
+    { pair: 'wylądować' }
+  ),
+  noun(
+    'prom',
+    'паром',
+    'a ferry',
+    '*Prom* się spóźniał, więc zjedliśmy wszystkie kanapki jeszcze na brzegu.'
+  ),
+  noun(
+    'wybrzeże',
+    'побережье',
+    'a coast',
+    'Na *wybrzeżu* wiało tak, że ręcznik opalał się sam, pięćdziesiąt metrów dalej.'
+  ),
+  noun(
+    'schronisko',
+    'турбаза в горах, приют',
+    'a mountain hostel, a shelter',
+    'Do *schroniska* doszliśmy po ciemku, ale naleśniki jeszcze były.'
+  ),
+  noun(
+    'śpiwór',
+    'спальный мешок',
+    'a sleeping bag',
+    'Mój *śpiwór* ma wytrzymać do minus dziesięciu, a ja tylko do plus piętnastu.'
+  ),
+  noun(
+    'zabytek',
+    'памятник старины',
+    'a historic monument, a sight',
+    'Ten dworzec to *zabytek*, a rozkład jazdy w gablocie chyba też.'
+  ),
+  noun(
+    'zamek',
+    'замок (крепость)',
+    'a castle',
+    'Zwiedzaliśmy *zamek* w filcowych kapciach i każdy ślizgał się jak na lodzie.'
+  ),
+  noun(
+    'dolina',
+    'долина',
+    'a valley',
+    'W *dolinie* już pachniało wiosną, a na górze lepiliśmy bałwana.'
+  ),
+  noun(
+    'szczyt',
+    'вершина, пик',
+    'a summit, a peak',
+    'Na *szczycie* była kolejka do zdjęcia, dłuższa niż w urzędzie.'
+  ),
+  noun(
+    'wodospad',
+    'водопад',
+    'a waterfall',
+    'Szliśmy do *wodospadu* trzy godziny, a on akurat prawie wysechł.'
+  ),
+  noun(
+    'atrakcja',
+    'развлечение, изюминка поездки',
+    'an attraction, a highlight',
+    'Główną *atrakcją* wsi jest koza, która umie otwierać furtkę.',
+    { like: ['rozrywka'] }
+  ),
+  verb(
+    'opalać się',
+    'загорать',
+    'to sunbathe, to get a tan',
+    '*Opaliłam się* w okularach i teraz wyglądam jak panda na odwrót.',
+    { pair: 'opalić się' }
+  ),
+  noun(
+    'przygoda',
+    'приключение',
+    'an adventure',
+    'Miał być zwykły spacer po lesie, a wyszła *przygoda* z mapą do góry nogami.'
+  ),
+  noun(
+    'trasa',
+    'маршрут',
+    'a route',
+    'Dzejson wybrał *trasę* „dla początkujących”, która szła pionowo w górę.',
+    { like: ['szlak'] }
+  ),
+  noun(
+    'przedział',
+    'купе',
+    'a train compartment',
+    'W *przedziale* pachniało mandarynkami i cudzymi kanapkami z jajkiem.'
+  ),
+  noun(
+    'autostop',
+    'автостоп',
+    'hitchhiking',
+    '*Autostop* jest tani: płaci się tylko słuchaniem, jak kierowca śpiewa.'
   ),
 ];
 
@@ -186,9 +299,85 @@ export const gaps: Record<string, Gap> = {
     'Żółtym ___ wejdziemy na szczyt w dwie godziny. Z profesorem w pięć, bo zbiera liście.',
     'szlakiem | katarem | paragonem',
   ],
+  wiza: [
+    'Bez ___ nie wpuszczą cię do tego kraju, więc najpierw idź do konsulatu, a dopiero potem kup bilet.',
+    'wizy | walizki | recepty',
+  ],
+  odprawa: [
+    'Na lotnisku ___ bagażowa kończy się czterdzieści minut przed odlotem, więc walizkę oddaj wcześniej.',
+    'odprawa | przesiadka | wycieczka',
+  ],
+  pokład: [
+    'Kiedy wszyscy weszli na ___ samolotu, kapitan przywitał się i poprosił o zapięcie pasów.',
+    'pokład | peron | chodnik',
+  ],
+  lądować: [
+    'Nasz samolot schodzi coraz niżej nad Gdańskiem: za dziesięć minut będziemy ___.',
+    'lądować | nocować | pływać',
+  ],
+  prom: [
+    'Z Gdyni do Szwecji popłyniemy ___: samochód wjedzie na dolny pokład, a my pójdziemy spać do kajuty.',
+    'promem | pociągiem | tramwajem',
+  ],
+  wybrzeże: [
+    'Zwykle chodzimy po górach, ale w tym roku jedziemy na ___, bo dzieci chcą morza i piasku.',
+    'wybrzeże | lotnisko | przedmieście',
+  ],
+  schronisko: [
+    'Po całym dniu w górach zanocowaliśmy w ___, gdzie dali nam gorącą zupę i łóżko piętrowe.',
+    'schronisku | kiosku | ratuszu',
+  ],
+  śpiwór: [
+    'W namiocie było tak zimno, że wlazłam do ___ w kurtce i zasunęłam zamek pod samą brodę.',
+    'śpiwora | plecaka | jeziora',
+  ],
+  zabytek: [
+    'Ten kościół ma siedemset lat i jest ___, więc bez zgody urzędu nie wolno tu wymienić nawet okna.',
+    'zabytkiem | przystankiem | blokiem',
+  ],
+  zamek: [
+    'Na wzgórzu stoi stary ___ z wieżą i fosą. Kiedyś mieszkał w nim książę, dziś mieszkają gołębie.',
+    'zamek | most | namiot',
+  ],
+  dolina: [
+    'Schodziliśmy ze szczytu coraz niżej, aż w ___ między górami zobaczyliśmy wieś i rzekę.',
+    'dolinie | jaskini | piwnicy',
+  ],
+  szczyt: [
+    'Jeszcze sto metrów pod górę i jesteśmy na ___! Wyżej już się nie da, chyba że po drabinie.',
+    'szczycie | parterze | dworcu',
+  ],
+  wodospad: [
+    'Już z daleka słyszeliśmy ___: woda spadała z wysokiej skały prosto do rzeki.',
+    'wodospad | pociąg | dzwon',
+  ],
+  atrakcja: [
+    'Największą ___ wycieczki był nocny rejs po Odrze. Dzieci mówią o nim do dziś.',
+    'atrakcją | przesiadką | reklamacją',
+  ],
+  'opalać się': [
+    'Leżała cały dzień na plaży i ___ się bez kremu, więc teraz jest czerwona jak pomidor.',
+    'opalała | chowała | ubierała',
+  ],
+  przygoda: [
+    'Plan był spokojny, ale uciekł nam ostatni autobus, zapadła noc i zaczęła się prawdziwa ___.',
+    'przygoda | promocja | pamiątka',
+  ],
+  trasa: [
+    'Wybraliśmy dłuższą ___ nad jeziorem, bo krótsza prowadzi przez błoto po kolana.',
+    'trasę | przerwę | drzemkę',
+  ],
+  przedział: [
+    'W naszym ___ było sześć miejsc i siedem osób, więc jedna stała w korytarzu wagonu.',
+    'przedziale | peronie | namiocie',
+  ],
+  autostop: [
+    'Nie mieliśmy pieniędzy na bilet, więc wracaliśmy ___: staliśmy przy drodze z kartką „Kraków”.',
+    'autostopem | promem | samolotem',
+  ],
 };
 
-export const signs: Record<string, Glyph> = {
+export const signs: Record<string, Sign> = {
   nocleg: 'moon',
   zarezerwować: 'calendar',
   bagaż: 'bag-handle',
@@ -202,9 +391,28 @@ export const signs: Record<string, Glyph> = {
   'spakować się': 'file-tray-full',
   'zgubić się': 'compass',
   plecak: 'bag',
-  namiot: 'bonfire',
+  namiot: 'mdi:tent',
   wypożyczyć: 'bicycle',
   granica: 'globe',
-  wyspa: 'boat',
+  wyspa: 'mdi:island',
   szlak: 'location',
+  wiza: 'mdi:passport-biometric',
+  odprawa: 'mdi:airport',
+  pokład: 'mdi:ship-wheel',
+  lądować: 'mdi:airplane-landing',
+  prom: 'mdi:ferry',
+  wybrzeże: 'mdi:beach',
+  schronisko: 'mdi:cabin-a-frame',
+  śpiwór: 'mdi:bed-empty',
+  zabytek: 'mdi:pillar',
+  zamek: 'mdi:chess-rook',
+  dolina: 'mdi:terrain',
+  szczyt: 'mdi:summit',
+  wodospad: 'mdi:waterfall',
+  atrakcja: 'mdi:ferris-wheel',
+  'opalać się': 'mdi:weather-sunny',
+  przygoda: 'mdi:sail-boat',
+  trasa: 'mdi:routes',
+  przedział: 'mdi:train-car-passenger',
+  autostop: 'mdi:car',
 };

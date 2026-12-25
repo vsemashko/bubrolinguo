@@ -659,4 +659,805 @@ export const entries: Record<string, Entry> = {
       'You cool your soup with dmuchać: wiać is for the wind. In slang Wiejemy! means “Let’s get out of here!”',
     ]
   ),
+  chmura: page(
+    [
+      'To biały lub szary kształt na niebie, z którego czasem pada.',
+      'Белое облако или тёмная туча: по-польски это одно слово, и дождь идёт именно оттуда.',
+      'A white or grey shape in the sky that rain sometimes falls from.',
+    ],
+    [
+      ['ciemne *chmury*', 'тёмные тучи', 'dark clouds'],
+      ['niebo bez ani jednej *chmury*', 'небо без единого облачка', 'a sky without a single cloud'],
+      [
+        'słońce schowało się za *chmurą*',
+        'солнце спряталось за тучу',
+        'the sun went behind a cloud',
+      ],
+      ['chodzić z głową w *chmurach*', 'витать в облаках', 'to have one’s head in the clouds'],
+      ['*chmura* dymu', 'облако дыма', 'a cloud of smoke'],
+    ],
+    [
+      [
+        'Te *chmury* wyglądają na deszczowe, weź lepiej parasol.',
+        'Эти тучи похожи на дождевые, возьми-ка зонт.',
+        'Those clouds look like rain, better take an umbrella.',
+      ],
+      [
+        'Profesor zapisał notatki w *chmurze* i teraz szuka ich na niebie.',
+        'Профессор сохранил заметки в облаке и теперь ищет их на небе.',
+        'The professor saved his notes in the cloud and is now looking for them in the sky.',
+      ],
+      [
+        'Na zdjęciu nie widać szczytu, bo cała góra stoi w *chmurach*.',
+        'На фото не видно вершины, потому что вся гора в облаках.',
+        'You can’t see the peak in the photo because the whole mountain is in the clouds.',
+      ],
+    ],
+    [
+      ['*chmury* się zbierają', 'тучи сгущаются', 'the clouds are gathering'],
+      ['*chmura* burzowa', 'грозовая туча', 'a storm cloud'],
+    ],
+    [
+      'И «облако», и «туча» обычно chmura. Слово obłok тоже есть, но звучит поэтично.',
+      'Polish uses chmura for any cloud. Obłok also exists, but it sounds poetic.',
+    ]
+  ),
+  błyskawica: page(
+    [
+      'Bardzo jasne światło na niebie w czasie burzy, a po nim słychać grzmot.',
+      'Яркая вспышка в грозу. Гром догоняет её через несколько секунд.',
+      'The bright flash in a storm, with the thunder following a few seconds later.',
+    ],
+    [
+      ['jasna *błyskawica*', 'яркая молния', 'a bright flash of lightning'],
+      ['boję się *błyskawic*', 'я боюсь молний', 'I’m scared of lightning'],
+      ['zobaczyć *błyskawicę*', 'увидеть молнию', 'to see a flash of lightning'],
+      ['szybko jak *błyskawica*', 'быстро как молния', 'as quick as lightning'],
+      ['zdjęcie z *błyskawicą*', 'фотография с молнией', 'a photo with lightning in it'],
+    ],
+    [
+      [
+        'W nocy *błyskawice* oświetlały pokój tak, że można było czytać.',
+        'Ночью молнии освещали комнату так, что можно было читать.',
+        'At night the lightning lit up the room so well you could have read by it.',
+      ],
+      [
+        'Zobaczyliśmy *błyskawicę* i szybko zeszliśmy ze szlaku.',
+        'Мы увидели молнию и быстро ушли с маршрута.',
+        'We saw lightning and quickly came off the trail.',
+      ],
+      [
+        'Dzejson po siłowni zjada obiad tak szybko, że *błyskawica* mogłaby się od niego uczyć.',
+        'Джейсон после спортзала ест так быстро, что молнии есть чему у него поучиться.',
+        'After the gym Dzejson eats so fast that lightning could learn a thing or two.',
+      ],
+    ],
+    [
+      ['*błyskawica* przecina niebo', 'молния прорезает небо', 'lightning splits the sky'],
+      ['w świetle *błyskawicy*', 'при свете молнии', 'by the light of a flash of lightning'],
+    ],
+    [
+      'Молния на куртке – не błyskawica, а zamek błyskawiczny или suwak.',
+      'The zip on a jacket isn’t błyskawica: it’s zamek błyskawiczny or suwak.',
+    ]
+  ),
+  tęcza: page(
+    [
+      'Kolorowy łuk na niebie, kiedy jednocześnie pada i świeci słońce.',
+      'Разноцветная дуга, когда дождь и солнце бывают одновременно.',
+      'A coloured arch in the sky when it’s raining and sunny at once.',
+    ],
+    [
+      ['*tęcza* nad miastem', 'радуга над городом', 'a rainbow over the city'],
+      ['wszystkie kolory *tęczy*', 'все цвета радуги', 'all the colours of the rainbow'],
+      ['zrobić zdjęcie *tęczy*', 'сфотографировать радугу', 'to take a photo of a rainbow'],
+      ['narysować *tęczę*', 'нарисовать радугу', 'to draw a rainbow'],
+      ['dwie *tęcze* naraz', 'две радуги сразу', 'two rainbows at once'],
+    ],
+    [
+      [
+        'Spójrz w okno, nad blokami widać *tęczę*!',
+        'Посмотри в окно, над домами радуга!',
+        'Look out of the window, there’s a rainbow over the blocks of flats!',
+      ],
+      [
+        'Zanim profesor znalazł okulary, po *tęczy* nie zostało ani śladu.',
+        'Пока профессор искал очки, от радуги не осталось и следа.',
+        'By the time the professor had found his glasses, there was no trace of the rainbow.',
+      ],
+      [
+        'Córka maluje *tęczę* na każdej kartce, a ostatnio też na lodówce.',
+        'Дочка рисует радугу на каждом листе, а недавно и на холодильнике.',
+        'My daughter paints a rainbow on every sheet of paper, and lately on the fridge too.',
+      ],
+    ],
+    [
+      ['*tęcza* na niebie', 'радуга на небе', 'a rainbow in the sky'],
+      ['mienić się jak *tęcza*', 'переливаться всеми цветами радуги', 'to shimmer like a rainbow'],
+    ]
+  ),
+  lód: page(
+    [
+      'Woda, która zamarzła i zrobiła się twarda.',
+      'Замёрзшая вода. На ней катаются, а кто не умеет, тот падает.',
+      'Water that has frozen hard. People skate on it, and the rest fall over.',
+    ],
+    [
+      ['cienki *lód*', 'тонкий лёд', 'thin ice'],
+      ['sok z *lodem*', 'сок со льдом', 'juice with ice'],
+      ['poślizgnąć się na *lodzie*', 'поскользнуться на льду', 'to slip on the ice'],
+      ['przełamać pierwsze *lody*', 'растопить лёд, снять неловкость', 'to break the ice'],
+    ],
+    [
+      [
+        '*Lód* na jeziorze jest jeszcze za cienki, żeby po nim chodzić.',
+        'Лёд на озере ещё слишком тонкий, чтобы по нему ходить.',
+        'The ice on the lake is still too thin to walk on.',
+      ],
+      [
+        'Poproszę wodę z *lodem* i cytryną.',
+        'Воду со льдом и лимоном, пожалуйста.',
+        'Water with ice and lemon, please.',
+      ],
+      [
+        'Teodor stanął na *lodzie*, obliczył, że się nie przewróci, i od razu usiadł.',
+        'Теодор встал на лёд, подсчитал, что не упадёт, и тут же сел.',
+        'Teodor stepped onto the ice, worked out that he wouldn’t fall, and promptly sat down.',
+      ],
+    ],
+    [
+      ['*lód* w kostkach', 'лёд кубиками', 'ice cubes'],
+      ['zostać na *lodzie*', 'остаться ни с чем', 'to be left high and dry'],
+    ],
+    [
+      '«Льда» – lodu: kostka lodu. А lody во множественном числе – это обычно мороженое: idziemy na lody.',
+      'Of ice is lodu. The plural lody usually means ice cream: idziemy na lody.',
+    ]
+  ),
+  odwilż: page(
+    [
+      'Zimą robi się cieplej i śnieg zaczyna znikać.',
+      'Среди зимы теплеет, и снег начинает превращаться в кашу.',
+      'A warm spell in winter when the snow starts turning to slush.',
+    ],
+    [
+      ['nagła *odwilż*', 'внезапная оттепель', 'a sudden thaw'],
+      ['błoto po *odwilży*', 'грязь после оттепели', 'mud after the thaw'],
+      ['czekać na *odwilż*', 'ждать оттепели', 'to wait for a thaw'],
+      ['przed *odwilżą*', 'перед оттепелью', 'before the thaw'],
+      ['zima z częstymi *odwilżami*', 'зима с частыми оттепелями', 'a winter with frequent thaws'],
+    ],
+    [
+      [
+        'Podczas *odwilży* uważaj na sople, mogą spaść z dachu.',
+        'В оттепель берегись сосулек, они могут упасть с крыши.',
+        'During a thaw watch out for icicles, they can fall off the roof.',
+      ],
+      [
+        'Bałwan nie wierzył w *odwilż*, a teraz leży w trzech kawałkach.',
+        'Снеговик не верил в оттепель, а теперь лежит тремя кусками.',
+        'The snowman didn’t believe in the thaw, and now he’s lying in three pieces.',
+      ],
+      [
+        'Zapowiadają *odwilż* od czwartku, więc kulig trzeba przełożyć.',
+        'С четверга обещают оттепель, так что катание на санях придётся перенести.',
+        'A thaw is forecast from Thursday, so the sleigh ride has to be put off.',
+      ],
+    ],
+    [
+      ['przychodzi *odwilż*', 'наступает оттепель', 'a thaw sets in'],
+      ['zimowa *odwilż*', 'зимняя оттепель', 'a winter thaw'],
+    ]
+  ),
+  susza: page(
+    [
+      'Długi czas bez deszczu, kiedy ziemia pęka i rośliny nie mają co pić.',
+      'Долго нет дождя, земля трескается, и растениям нечего пить.',
+      'A long spell without rain, when the ground cracks and plants have nothing to drink.',
+    ],
+    [
+      ['długa *susza*', 'долгая засуха', 'a long drought'],
+      ['skutki *suszy*', 'последствия засухи', 'the effects of a drought'],
+      ['walczyć z *suszą*', 'бороться с засухой', 'to fight the drought'],
+      ['przetrwać *suszę*', 'пережить засуху', 'to get through a drought'],
+      ['*susze* i powodzie', 'засухи и наводнения', 'droughts and floods'],
+    ],
+    [
+      [
+        'Przez *suszę* warzywa na targu są w tym roku droższe.',
+        'Из-за засухи овощи на рынке в этом году дороже.',
+        'Because of the drought, vegetables at the market cost more this year.',
+      ],
+      [
+        'W czasie *suszy* gmina prosi, żeby nie podlewać trawników wodą z kranu.',
+        'Во время засухи местные власти просят не поливать газоны водой из-под крана.',
+        'During a drought the council asks people not to water their lawns with tap water.',
+      ],
+      [
+        'W rzece po *suszy* został piasek, rower i jeden bardzo zdziwiony rak.',
+        'После засухи в реке остались песок, велосипед и один очень удивлённый рак.',
+        'After the drought the river held some sand, a bicycle and one very surprised crayfish.',
+      ],
+    ],
+    [
+      ['groźna *susza*', 'опасная засуха', 'a severe drought'],
+      ['*susza* dotyka rolników', 'засуха бьёт по фермерам', 'the drought hits farmers'],
+    ]
+  ),
+  wichura: page(
+    [
+      'Bardzo silny wiatr, który łamie gałęzie i przewraca kosze.',
+      'Очень сильный ветер, от которого ломаются ветки и летают мусорные баки.',
+      'A very strong wind that snaps branches and sends bins flying.',
+    ],
+    [
+      ['silna *wichura*', 'сильный ураганный ветер', 'a strong gale'],
+      ['szkody po *wichurze*', 'ущерб после урагана', 'gale damage'],
+      [
+        'nie ma prądu przez *wichurę*',
+        'из-за ветра нет света',
+        'the power’s out because of the gale',
+      ],
+      ['przed *wichurą*', 'перед ураганом', 'before the gale'],
+      ['sezon jesiennych *wichur*', 'сезон осенних ураганных ветров', 'the season of autumn gales'],
+    ],
+    [
+      [
+        'Po *wichurze* drogę do wsi zablokowało przewrócone drzewo.',
+        'После урагана дорогу в деревню перегородило поваленное дерево.',
+        'After the gale a fallen tree blocked the road to the village.',
+      ],
+      [
+        'Przed *wichurą* schowaj doniczki z balkonu.',
+        'Перед сильным ветром убери горшки с балкона.',
+        'Bring the flowerpots in off the balcony before the gale.',
+      ],
+      [
+        '*Wichura* wyła tak głośno, że Bociana uznała to za konkurencję.',
+        'Ветер выл так громко, что Бочана сочла его конкурентом.',
+        'The gale howled so loudly that Bociana took it for competition.',
+      ],
+    ],
+    [
+      ['szaleje *wichura*', 'бушует ураганный ветер', 'a gale is raging'],
+      ['zerwany przez *wichurę*', 'сорванный ветром', 'torn off by the gale'],
+    ]
+  ),
+  'ochłodzić się': page(
+    [
+      'Zrobiło się chłodniej. Można też samemu się ochłodzić, na przykład w jeziorze.',
+      'Стало прохладнее. Ещё так говорят о человеке, который хочет освежиться.',
+      'The weather gets cooler. A person can do it too, for instance by jumping into a lake.',
+    ],
+    [
+      ['ma *się ochłodzić*', 'должно похолодать', 'it’s supposed to get cooler'],
+      ['jutro *się ochłodzi*', 'завтра похолодает', 'it’ll be cooler tomorrow'],
+      ['powoli *się ochładza*', 'постепенно холодает', 'it’s slowly getting cooler'],
+      ['wczoraj *się ochłodziło*', 'вчера похолодало', 'it turned cooler yesterday'],
+      ['chodźmy *się ochłodzić*', 'пойдём освежимся', 'let’s go and cool off'],
+    ],
+    [
+      [
+        'Od jutra ma *się ochłodzić* o dziesięć stopni.',
+        'С завтрашнего дня должно похолодать на десять градусов.',
+        'From tomorrow it’s supposed to get ten degrees cooler.',
+      ],
+      [
+        'Żeby *się ochłodzić*, Teodor włożył nogi do miski z wodą i dalej liczył.',
+        'Чтобы освежиться, Теодор опустил ноги в таз с водой и продолжил считать.',
+        'To cool off, Teodor put his feet in a bowl of water and carried on calculating.',
+      ],
+      [
+        'Kiedy *się ochładza*, na targu od razu pojawiają się wełniane skarpety.',
+        'Когда холодает, на рынке тут же появляются шерстяные носки.',
+        'When it gets cooler, woollen socks appear at the market straight away.',
+      ],
+    ],
+    [
+      ['nagle *się ochłodziło*', 'резко похолодало', 'it suddenly turned cold'],
+      ['*ochłodzić się* w cieniu', 'освежиться в тени', 'to cool off in the shade'],
+    ],
+    [
+      '«Холодает» о погоде – ochładza się, без подлежащего. А суп на столе не ochładza się, а stygnie.',
+      'Weather ochładza się, but soup going cold on the table stygnie.',
+    ]
+  ),
+  stopień: page(
+    [
+      'Miara temperatury, a także jeden schodek.',
+      'Так называют и деление на градуснике, и одну ступеньку лестницы.',
+      'It means a mark on the thermometer and also one stair.',
+    ],
+    [
+      ['jeden *stopień* powyżej zera', 'один градус выше нуля', 'one degree above zero'],
+      ['pięć *stopni* mrozu', 'пять градусов мороза', 'five degrees below zero'],
+      ['uwaga na *stopień*', 'осторожно, ступенька', 'mind the step'],
+      ['potknąć się na *stopniu*', 'споткнуться на ступеньке', 'to trip on a step'],
+      ['przy czterdziestu *stopniach*', 'при сорока градусах', 'at forty degrees'],
+    ],
+    [
+      [
+        'Wełnę pierz w trzydziestu *stopniach*, bo inaczej sweter się skurczy.',
+        'Шерсть стирай при тридцати градусах, иначе свитер сядет.',
+        'Wash wool at thirty degrees, or the jumper will shrink.',
+      ],
+      [
+        'Ostatni *stopień* przed drzwiami skrzypi i budzi pana Rudka.',
+        'Последняя ступенька перед дверью скрипит и будит Рудека.',
+        'The last step before the door creaks and wakes Rudek.',
+      ],
+      [
+        'Rano były dwa *stopnie*, a po południu aż piętnaście.',
+        'Утром было два градуса, а после обеда целых пятнадцать.',
+        'It was only two degrees in the morning, but a full fifteen by the afternoon.',
+      ],
+    ],
+    [
+      ['*stopnie* Celsjusza', 'градусы Цельсия', 'degrees Celsius'],
+      ['do pewnego *stopnia*', 'в какой-то степени', 'to some extent'],
+      ['w dużym *stopniu*', 'в большой степени', 'to a large extent'],
+    ],
+    [
+      'Один stopień, два, три, четыре stopnie, а с пяти – stopni: pięć stopni, dwadzieścia dwa stopnie.',
+      'One stopień, two to four stopnie, five and up stopni: pięć stopni, but dwadzieścia dwa stopnie.',
+    ]
+  ),
+  świt: page(
+    [
+      'Pora, kiedy noc się kończy i robi się jasno.',
+      'Самое начало дня, когда темнота только начинает отступать.',
+      'The very start of the day, when the dark is just beginning to lift.',
+    ],
+    [
+      ['wstać o *świcie*', 'встать на рассвете', 'to get up at dawn'],
+      ['przed *świtem*', 'до рассвета', 'before dawn'],
+      ['czekać do *świtu*', 'ждать до рассвета', 'to wait until dawn'],
+      [
+        'piękny *świt* nad jeziorem',
+        'красивый рассвет над озером',
+        'a beautiful dawn over the lake',
+      ],
+      ['od *świtu* do nocy', 'от зари до ночи', 'from dawn till night'],
+    ],
+    [
+      [
+        'Pociąg nad morze mamy przed *świtem*, więc spakuj się dziś.',
+        'Поезд на море у нас ещё до рассвета, так что соберись сегодня.',
+        'Our train to the seaside leaves before dawn, so pack today.',
+      ],
+      [
+        'O *świcie* śmieciarka gra pod oknem swój codzienny koncert.',
+        'На рассвете мусоровоз даёт под окном свой ежедневный концерт.',
+        'At dawn the bin lorry gives its daily concert under the window.',
+      ],
+      [
+        'Profesor czytał do *świtu*, a zasnął dopiero na wykładzie, i to własnym.',
+        'Профессор читал до рассвета, а уснул только на лекции, причём на собственной.',
+        'The professor read till dawn and only fell asleep during a lecture, his own at that.',
+      ],
+    ],
+    [
+      ['blady *świt*', 'раннее утро, самая рань', 'the crack of dawn'],
+      ['nastaje *świt*', 'наступает рассвет', 'day is breaking'],
+    ]
+  ),
+  zmierzch: page(
+    [
+      'Pora, kiedy dzień się kończy, ale nie jest jeszcze całkiem ciemno.',
+      'Время между днём и ночью, когда уже смеркается, но ещё не темно.',
+      'The time when day is ending but it isn’t quite dark yet.',
+    ],
+    [
+      ['zapada *zmierzch*', 'опускаются сумерки', 'dusk is falling'],
+      ['wrócić przed *zmierzchem*', 'вернуться до темноты', 'to get back before dark'],
+      ['spacer o *zmierzchu*', 'прогулка в сумерках', 'a walk at dusk'],
+      ['długie letnie *zmierzchy*', 'долгие летние сумерки', 'long summer twilights'],
+    ],
+    [
+      [
+        'W grudniu *zmierzch* zapada już przed czwartą po południu.',
+        'В декабре темнеет ещё до четырёх часов дня.',
+        'In December dusk falls before four in the afternoon.',
+      ],
+      [
+        'Schodzimy ze szlaku przed *zmierzchem*, bo latarka została w domu.',
+        'Спускаемся с маршрута до темноты: фонарик остался дома.',
+        'We’re coming off the trail before dark, because the torch is at home.',
+      ],
+      [
+        'O *zmierzchu* komary ogłaszają kolację i podają nas na stół.',
+        'В сумерках комары объявляют ужин и подают к столу нас.',
+        'At dusk the mosquitoes announce supper and serve us up.',
+      ],
+    ],
+    [
+      ['o *zmierzchu*', 'в сумерках', 'at dusk'],
+      ['letni *zmierzch*', 'летние сумерки', 'a summer dusk'],
+    ],
+    [
+      'Zmierzch в польском мужского рода и в единственном числе: długi zmierzch.',
+      'Zmierzch is masculine and normally singular, unlike the Russian word for it.',
+    ]
+  ),
+  ślisko: page(
+    [
+      'Tak, że łatwo się poślizgnąć i upaść.',
+      'Так бывает, когда ноги сами разъезжаются: лёд, мокрая плитка, свежевымытый пол.',
+      'When your feet slide from under you: ice, wet tiles, a freshly washed floor.',
+    ],
+    [
+      ['dziś jest *ślisko*', 'сегодня скользко', 'it’s slippery today'],
+      ['uwaga, *ślisko*!', 'осторожно, скользко!', 'careful, it’s slippery!'],
+      ['robi się *ślisko*', 'становится скользко', 'it’s getting slippery'],
+      ['było *ślisko* na drodze', 'на дороге было скользко', 'the road was slippery'],
+    ],
+    [
+      [
+        'Na klatce jest *ślisko*, bo ktoś przed chwilą umył schody.',
+        'В подъезде скользко: кто-то только что вымыл лестницу.',
+        'The stairwell is slippery because somebody has just washed the stairs.',
+      ],
+      [
+        'Jedź wolniej, zimą na moście bywa *ślisko*, nawet kiedy droga jest sucha.',
+        'Езжай медленнее: зимой на мосту бывает скользко, даже когда дорога сухая.',
+        'Slow down: in winter a bridge can be slippery even when the road is dry.',
+      ],
+      [
+        'Kiedy jest *ślisko*, pan Rudek nie wychodzi i wreszcie ma powód.',
+        'Когда скользко, Рудек не выходит из дома, и наконец-то у него есть причина.',
+        'When it’s slippery Rudek stays in, and for once he has a reason.',
+      ],
+    ],
+    [
+      ['*ślisko* jak na lodowisku', 'скользко, как на катке', 'as slippery as an ice rink'],
+      ['strasznie *ślisko*', 'ужасно скользко', 'terribly slippery'],
+    ],
+    [
+      'Ślisko говорят об обстановке, а о самом предмете – śliski: śliska podłoga, но na podłodze jest ślisko.',
+      'Ślisko describes conditions, śliski a thing: śliska podłoga, but na podłodze jest ślisko.',
+    ]
+  ),
+  zmoknąć: page(
+    [
+      'Zrobić się mokrym, najczęściej od deszczu.',
+      'Оказаться мокрым, чаще всего потому, что попал под дождь.',
+      'To end up wet, usually because of the rain.',
+    ],
+    [
+      ['nie chcę *zmoknąć*', 'я не хочу промокнуть', 'I don’t want to get wet'],
+      ['*zmokłem* do suchej nitki', 'я промок до нитки', 'I got soaked to the skin'],
+      ['*mokniemy* na przystanku', 'мы мокнем на остановке', 'we’re getting wet at the bus stop'],
+      [
+        'pranie *moknie* na balkonie',
+        'бельё мокнет на балконе',
+        'the washing is getting wet on the balcony',
+      ],
+      ['bez kaptura *zmokniesz*', 'без капюшона промокнешь', 'you’ll get wet without a hood'],
+    ],
+    [
+      [
+        'Biegnij, zdejmij pranie, zanim do reszty *zmoknie*!',
+        'Беги сними бельё, пока оно совсем не промокло!',
+        'Run and take the washing in before it gets completely soaked!',
+      ],
+      [
+        'Dzejson *zmókł*, ale fryzura ani drgnęła.',
+        'Джейсон промок, но причёска даже не шелохнулась.',
+        'Dzejson got soaked, but his hairstyle didn’t budge.',
+      ],
+      [
+        'Kibice *mokli* dwie godziny, a potem odwołano mecz.',
+        'Болельщики мокли два часа, а потом матч отменили.',
+        'The fans got wet for two hours, and then the match was called off.',
+      ],
+    ],
+    [
+      ['*zmoknąć* na deszczu', 'промокнуть под дождём', 'to get wet in the rain'],
+      ['wyglądać jak *zmokła* kura', 'выглядеть как мокрая курица', 'to look like a drowned rat'],
+    ],
+    [
+      'В прошедшем времени -ną- выпадает: zmókł, zmokła. Буква ó только в мужском роде ед. числа: zmókł, но zmokli.',
+      'The past drops -ną-: zmókł, zmokła. The ó appears only in the masculine singular.',
+    ]
+  ),
+  topnieć: page(
+    [
+      'Lód i śnieg zamieniają się w wodę, kiedy robi się ciepło. Mówi się tak też o pieniądzach.',
+      'Снег и лёд превращаются от тепла в воду. Так говорят и о деньгах, которых всё меньше.',
+      'Snow and ice turn to water in the warmth. Money can do it too.',
+    ],
+    [
+      ['śnieg *topnieje*', 'снег тает', 'the snow is melting'],
+      ['lody *topnieją* na słońcu', 'мороженое тает на солнце', 'ice cream melts in the sun'],
+      ['oszczędności szybko *topnieją*', 'сбережения быстро тают', 'savings are melting away'],
+      ['cały lód *stopniał*', 'весь лёд растаял', 'all the ice has melted'],
+      ['kolejka *stopniała*', 'очередь поредела', 'the queue has dwindled'],
+    ],
+    [
+      [
+        'Zanim profesor skończył myśl, jego lody *stopniały*.',
+        'Пока профессор заканчивал мысль, его мороженое растаяло.',
+        'By the time the professor finished his thought, his ice cream had melted.',
+      ],
+      [
+        'Kiedy w górach *topnieje* śnieg, rzeki robią się groźne.',
+        'Когда в горах тает снег, реки становятся опасными.',
+        'When the snow melts in the mountains, the rivers turn dangerous.',
+      ],
+      [
+        'Przed świętami moje konto *topnieje* szybciej niż śnieg.',
+        'Перед праздниками мой счёт тает быстрее снега.',
+        'Before the holidays my bank account melts faster than snow.',
+      ],
+    ],
+    [
+      ['*topnieć* w oczach', 'таять на глазах', 'to melt away before your eyes'],
+      ['lodowce *topnieją*', 'ледники тают', 'the glaciers are melting'],
+    ]
+  ),
+  zaspa: page(
+    [
+      'Wysoka góra śniegu, którą usypał wiatr albo pług.',
+      'Гора снега, которую намёл ветер или нагрёб плуг.',
+      'A deep heap of snow left by the wind or by a snowplough.',
+    ],
+    [
+      ['głęboka *zaspa*', 'глубокий сугроб', 'a deep snowdrift'],
+      ['utknąć w *zaspie*', 'застрять в сугробе', 'to get stuck in a snowdrift'],
+      ['droga pełna *zasp*', 'дорога в сугробах', 'a road full of drifts'],
+      ['przejść przez *zaspę*', 'пройти через сугроб', 'to get through a snowdrift'],
+      ['brodzić w *zaspach*', 'пробираться по сугробам', 'to wade through drifts'],
+    ],
+    [
+      [
+        'Pod tą *zaspą* stoi gdzieś mój rower.',
+        'Где-то под этим сугробом стоит мой велосипед.',
+        'Somewhere under that drift is my bike.',
+      ],
+      [
+        'Dzieci wskakują w *zaspy* i za nic nie chcą wracać na obiad.',
+        'Дети прыгают в сугробы и ни за что не хотят идти обедать.',
+        'The children keep jumping into the drifts and flatly refuse to come in for lunch.',
+      ],
+      [
+        'Teodor zmierzył *zaspę* linijką i dopiero potem wziął łopatę.',
+        'Теодор измерил сугроб линейкой и только потом взял лопату.',
+        'Teodor measured the drift with a ruler and only then picked up the shovel.',
+      ],
+    ],
+    [
+      ['wpaść w *zaspę*', 'угодить в сугроб', 'to land in a snowdrift'],
+      ['*zaspy* śniegu', 'снежные сугробы', 'drifts of snow'],
+    ]
+  ),
+  bałwan: page(
+    [
+      'Figura z trzech śniegowych kul. Tak też niegrzecznie mówi się o głupku.',
+      'Фигура из трёх снежных комов. А ещё так грубовато называют бестолкового человека.',
+      'A figure made of three balls of snow. It’s also a rude word for a fool.',
+    ],
+    [
+      ['ulepić *bałwana*', 'слепить снеговика', 'to build a snowman'],
+      ['nos dla *bałwana*', 'нос для снеговика', 'a nose for the snowman'],
+      ['założyć czapkę *bałwanowi*', 'надеть снеговику шапку', 'to put a hat on the snowman'],
+      ['stoję tu jak *bałwan*', 'стою тут как истукан', 'I’m standing here like a lemon'],
+      ['konkurs *bałwanów*', 'конкурс снеговиков', 'a snowman competition'],
+    ],
+    [
+      [
+        'Przed przedszkolem stoi *bałwan* w okularach i z teczką.',
+        'Перед детским садом стоит снеговик в очках и с портфелем.',
+        'Outside the nursery there’s a snowman with glasses and a briefcase.',
+      ],
+      [
+        'Jeśli śnieg będzie mokry, ulepimy po południu *bałwana*.',
+        'Если снег будет мокрый, после обеда слепим снеговика.',
+        'If the snow is wet, we’ll build a snowman this afternoon.',
+      ],
+      [
+        'Po odwilży z *bałwana* został garnek, którego szukałam od niedzieli.',
+        'После оттепели от снеговика осталась кастрюля, которую я искала с воскресенья.',
+        'After the thaw all that was left of the snowman was the pot I’d been hunting for since Sunday.',
+      ],
+    ],
+    [
+      ['lepić *bałwana*', 'лепить снеговика', 'to be building a snowman'],
+      ['śniegowy *bałwan*', 'снежная баба', 'a snowman made of snow'],
+    ],
+    [
+      'Снежная баба по-польски мужчина: ulepić bałwana. И это же слово значит «болван», так что с обращением осторожнее.',
+      'Bałwan is a snowman but also an insult, much like blockhead, so mind how you use it.',
+    ]
+  ),
+  'pora roku': page(
+    [
+      'Wiosna, lato, jesień albo zima.',
+      'Весна, лето, осень или зима: каждая из четырёх.',
+      'Spring, summer, autumn or winter: any one of the four.',
+    ],
+    [
+      ['moja ulubiona *pora roku*', 'моё любимое время года', 'my favourite season'],
+      ['o tej *porze roku*', 'в это время года', 'at this time of year'],
+      ['cztery *pory roku*', 'четыре времени года', 'the four seasons'],
+      ['niezależnie od *pory roku*', 'в любое время года', 'whatever the season'],
+      ['ubierać się stosownie do *pory roku*', 'одеваться по сезону', 'to dress for the season'],
+    ],
+    [
+      [
+        'O tej *porze roku* w Tatrach bywa już śnieg.',
+        'В это время года в Татрах уже бывает снег.',
+        'At this time of year there can already be snow in the Tatras.',
+      ],
+      [
+        'Która *pora roku* jest najlepsza na zwiedzanie Krakowa?',
+        'В какое время года лучше всего смотреть Краков?',
+        'Which season is best for seeing Kraków?',
+      ],
+      [
+        'Pan Rudek nie lubi żadnej *pory roku*, ale każdej z innego powodu.',
+        'Рудек не любит ни одно время года, но каждое по своей причине.',
+        'Rudek dislikes every season, but each for a different reason.',
+      ],
+    ],
+    [
+      ['zmiana *pór roku*', 'смена времён года', 'the change of the seasons'],
+      ['zimna *pora roku*', 'холодное время года', 'the cold season'],
+    ],
+    [
+      '«Время года» – pora roku, а не czas roku. Czas – это время вообще: nie mam czasu.',
+      'A season of the year is pora roku, not czas roku. Czas is time in general: nie mam czasu.',
+    ]
+  ),
+  brzeg: page(
+    [
+      'Miejsce, gdzie kończy się woda i zaczyna ląd. Także sam koniec stołu czy łóżka.',
+      'Место, где кончается вода и начинается суша. А ещё краешек стола или кровати.',
+      'Where water ends and land begins. Also the very edge of a table or a bed.',
+    ],
+    [
+      ['na *brzegu* rzeki', 'на берегу реки', 'on the river bank'],
+      ['iść *brzegiem* morza', 'идти по берегу моря', 'to walk along the seashore'],
+      ['wyjść na *brzeg*', 'выйти на берег', 'to come ashore'],
+      ['z dwóch *brzegów*', 'с двух берегов', 'from both banks'],
+      ['usiąść na *brzegu* krzesła', 'сесть на краешек стула', 'to sit on the edge of a chair'],
+    ],
+    [
+      [
+        'Nie stawiaj szklanki na samym *brzegu* stołu.',
+        'Не ставь стакан на самый край стола.',
+        'Don’t put the glass right on the edge of the table.',
+      ],
+      [
+        'Nad *brzegiem* morza znaleźliśmy kilka muszelek i jeden klapek.',
+        'На берегу моря мы нашли несколько ракушек и один шлёпанец.',
+        'On the seashore we found a few shells and one flip-flop.',
+      ],
+      [
+        'Teodor dopłynął do *brzegu*, spojrzał na zegarek i kazał zapisać swój czas.',
+        'Теодор доплыл до берега, посмотрел на часы и велел записать время.',
+        'Teodor swam to the shore, looked at his watch and asked for his time to be noted.',
+      ],
+    ],
+    [
+      ['stromy *brzeg*', 'крутой берег', 'a steep bank'],
+      ['nalać po same *brzegi*', 'налить до краёв', 'to fill to the brim'],
+    ],
+    [
+      '«У моря», «у реки» обычно nad morzem, nad rzeką. Na brzegu – на самом берегу или на краю чего-нибудь.',
+      'By the sea or river is usually nad morzem, nad rzeką. Na brzegu means on the very shore or edge.',
+    ]
+  ),
+  łąka: page(
+    [
+      'Duży teren z trawą i kwiatami, bez drzew.',
+      'Открытое место с травой и цветами, где нет деревьев.',
+      'A wide stretch of grass and flowers without any trees.',
+    ],
+    [
+      ['zielona *łąka*', 'зелёный луг', 'a green meadow'],
+      ['piknik na *łące*', 'пикник на лугу', 'a picnic in a meadow'],
+      ['kwiaty z *łąki*', 'полевые цветы', 'flowers from the meadow'],
+      ['iść przez *łąkę*', 'идти через луг', 'to walk across a meadow'],
+      ['pola i *łąki*', 'поля и луга', 'fields and meadows'],
+    ],
+    [
+      [
+        'Z balkonu widać *łąkę*, a za nią las i przystanek.',
+        'С балкона виден луг, а за ним лес и остановка.',
+        'From the balcony you can see a meadow, and beyond it a wood and a bus stop.',
+      ],
+      [
+        'W mieście coraz częściej sieją *łąki* zamiast trawników.',
+        'В городе всё чаще вместо газонов сеют луговые травы.',
+        'Towns are sowing meadows instead of lawns more and more often.',
+      ],
+      [
+        'Bociana ćwiczyła arię na *łące*, a krowy kulturalnie odeszły dalej.',
+        'Бочана репетировала арию на лугу, а коровы вежливо отошли подальше.',
+        'Bociana practised an aria in the meadow, and the cows politely moved further off.',
+      ],
+    ],
+    [
+      ['kosić *łąkę*', 'косить луг', 'to mow a meadow'],
+      ['*łąka* kwietna', 'цветущий луг', 'a wildflower meadow'],
+    ]
+  ),
+  piasek: page(
+    [
+      'Drobne, sypkie ziarenka, na przykład na plaży.',
+      'Мелкие сыпучие зёрнышки, которых полно на пляже.',
+      'Tiny loose grains, the stuff beaches are made of.',
+    ],
+    [
+      ['gorący *piasek*', 'горячий песок', 'hot sand'],
+      ['zamek z *piasku*', 'замок из песка', 'a sandcastle'],
+      ['chodzić boso po *piasku*', 'ходить босиком по песку', 'to walk barefoot on the sand'],
+      ['posypać chodnik *piaskiem*', 'посыпать тротуар песком', 'to sand the pavement'],
+      ['pustynne *piaski*', 'пески пустыни', 'desert sands'],
+    ],
+    [
+      [
+        'Zimą dozorca sypie *piasek* na schody przed blokiem.',
+        'Зимой дворник посыпает песком ступеньки у дома.',
+        'In winter the caretaker sprinkles sand on the steps of the block.',
+      ],
+      [
+        'Zanim wejdziesz do domu, wytrzep *piasek* z butów.',
+        'Прежде чем войти в дом, вытряхни песок из обуви.',
+        'Shake the sand out of your shoes before you come indoors.',
+      ],
+      [
+        'Profesor zgubił na plaży klucze i teraz przesiewa *piasek* sitkiem do herbaty.',
+        'Профессор потерял на пляже ключи и теперь просеивает песок чайным ситечком.',
+        'The professor lost his keys on the beach and is now sifting the sand with a tea strainer.',
+      ],
+    ],
+    [
+      ['ziarnko *piasku*', 'песчинка', 'a grain of sand'],
+      ['budować na *piasku*', 'строить на песке', 'to build on sand'],
+    ],
+    [
+      'Сахарный песок по-польски просто cukier. Родительный – piasku, не piaska.',
+      'The genitive is piasku, not piaska: zamek z piasku. Granulated sugar isn’t piasek, as it is in Russian, just cukier.',
+    ]
+  ),
+  kamień: page(
+    [
+      'Twardy kawałek skały. Tak nazywa się też biały osad w czajniku.',
+      'Твёрдый кусок породы. Так же называют накипь в чайнике.',
+      'A hard piece of rock. It’s also the word for limescale in a kettle.',
+    ],
+    [
+      ['ciężki *kamień*', 'тяжёлый камень', 'a heavy stone'],
+      ['usiąść na *kamieniu*', 'сесть на камень', 'to sit down on a stone'],
+      ['rzucać *kamieniami* do wody', 'бросать камни в воду', 'to throw stones into the water'],
+      ['dom z *kamienia*', 'каменный дом', 'a stone house'],
+      ['*kamień* w czajniku', 'накипь в чайнике', 'limescale in the kettle'],
+    ],
+    [
+      [
+        'Na szlaku uważaj na mokre *kamienie*.',
+        'На тропе осторожнее с мокрыми камнями.',
+        'Watch out for wet stones on the trail.',
+      ],
+      [
+        'Ocet dobrze usuwa *kamień* z czajnika.',
+        'Уксус хорошо убирает накипь из чайника.',
+        'Vinegar is good at getting limescale out of a kettle.',
+      ],
+      [
+        'Dzejson przyniósł z ogrodu *kamień*, żeby podeprzeć nim drzwi. Teraz nikt inny ich nie zamknie.',
+        'Джейсон принёс из сада камень, чтобы подпирать дверь. Теперь никто другой её не закроет.',
+        'Dzejson carried a stone in from the garden to prop the door. Now nobody else can shut it.',
+      ],
+    ],
+    [
+      ['*kamień* spadł mi z serca', 'у меня камень с души свалился', 'that’s a weight off my mind'],
+      ['*kamień* szlachetny', 'драгоценный камень', 'a precious stone'],
+    ],
+    [
+      'Kamienny – это «каменный», а kamienica – старый многоквартирный дом, хоть он и из кирпича.',
+      'Kamienny means made of stone, while a kamienica is an old block of flats, usually brick.',
+    ]
+  ),
 };

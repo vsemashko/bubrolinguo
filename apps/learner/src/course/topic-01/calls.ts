@@ -756,7 +756,7 @@ export const words: Words = {
   moment: ['минутку', 'one moment'],
   'na granicy': ['на границе', 'at the border'],
   'na kiedy': ['на какой день', 'to what day'],
-  'na razie': ['пока', 'see you'],
+  'na razie': ['пока', 'for now; see you'],
   naciskam: ['давлю', 'I’m pushing'],
   najciekawsza: ['интереснее всего', 'at its most interesting'],
   nas: ['нас', 'us'],

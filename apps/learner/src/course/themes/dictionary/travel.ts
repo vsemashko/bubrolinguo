@@ -776,4 +776,757 @@ export const entries: Record<string, Entry> = {
       'Unlike on ski runs, the colour doesn’t show how hard the trail is: a czarny szlak can be the easiest of all.',
     ]
   ),
+  wiza: page(
+    [
+      'Zgoda obcego państwa na to, żeby do niego przyjechać. Często to naklejka w paszporcie.',
+      'Разрешение другой страны на въезд. Часто это наклейка в паспорте.',
+      'A country’s permission to come in, often a sticker in your passport.',
+    ],
+    [
+      ['złożyć wniosek o *wizę*', 'подать на визу', 'to apply for a visa'],
+      ['*wiza* turystyczna', 'туристическая виза', 'a tourist visa'],
+      ['nie dostać *wizy*', 'не получить визу', 'to be refused a visa'],
+      ['podróżować bez *wiz*', 'путешествовать без виз', 'to travel without visas'],
+      ['kłopoty z *wizą*', 'проблемы с визой', 'trouble with a visa'],
+    ],
+    [
+      [
+        'Sprawdź, do kiedy jest ważna twoja *wiza*.',
+        'Проверь, до какого числа действует твоя виза.',
+        'Check when your visa expires.',
+      ],
+      [
+        'Bociana dostała *wizę* w jeden dzień, bo zaśpiewała konsulowi przez okienko.',
+        'Бочана получила визу за один день, потому что спела консулу в окошко.',
+        'Bociana got her visa in a day, because she sang to the consul through the window.',
+      ],
+      [
+        'Teodor ma arkusz z terminami wszystkich swoich *wiz*, a paszportu szukał godzinę.',
+        'У Теодора есть таблица со сроками всех его виз, а паспорт он искал целый час.',
+        'Teodor has a spreadsheet with the dates of all his visas, and he spent an hour looking for his passport.',
+      ],
+    ],
+    [
+      ['*wiza* do Chin', 'виза в Китай', 'a visa for China'],
+      ['przedłużyć *wizę*', 'продлить визу', 'to extend a visa'],
+    ],
+    [
+      'Виза в страну – wiza do и родительный: wiza do Indii, do Stanów.',
+      'A visa for a country takes do and the genitive: wiza do Indii, do Stanów.',
+    ]
+  ),
+  odprawa: page(
+    [
+      'To, co załatwiasz przed lotem: pokazujesz bilet i dokument, oddajesz bagaż.',
+      'Всё, что оформляют перед вылетом: показывают билет и документ, сдают багаж.',
+      'What you do before a flight: show your ticket and ID and drop off your bags.',
+    ],
+    [
+      ['*odprawa* przez internet', 'онлайн-регистрация', 'online check-in'],
+      ['stanowisko *odprawy*', 'стойка регистрации', 'a check-in desk'],
+      ['zrobić *odprawę* w aplikacji', 'зарегистрироваться в приложении', 'to check in on the app'],
+      ['kłopoty przy *odprawie*', 'проблемы на регистрации', 'trouble at check-in'],
+      ['po *odprawie*', 'после регистрации', 'after check-in'],
+    ],
+    [
+      [
+        'Zrób *odprawę* w domu, to nie będziesz stać w kolejce.',
+        'Зарегистрируйся дома, и не придётся стоять в очереди.',
+        'Check in at home and you won’t have to queue.',
+      ],
+      [
+        'Przy *odprawie* okazało się, że walizka profesora waży więcej niż profesor.',
+        'На регистрации выяснилось, что чемодан профессора весит больше самого профессора.',
+        'At check-in it turned out the professor’s suitcase weighed more than the professor.',
+      ],
+      [
+        'Po *odprawie* paszportowej mieliśmy trzy godziny, więc obejrzeliśmy każdy sklep dwa razy.',
+        'После паспортного контроля у нас было три часа, так что мы обошли все магазины по два раза.',
+        'After passport control we had three hours, so we looked round every shop twice.',
+      ],
+    ],
+    [
+      ['*odprawa* bagażowa', 'регистрация багажа', 'baggage check-in'],
+      ['*odprawa* paszportowa', 'паспортный контроль', 'passport control'],
+      ['przejść *odprawę*', 'пройти регистрацию', 'to get through check-in'],
+    ],
+    [
+      'Odprawa – не отправление: у поезда это odjazd, у самолёта – odlot. А ещё odprawa – выходное пособие.',
+      'Odprawa is not the departure (odjazd, odlot). It can also mean severance pay.',
+    ]
+  ),
+  pokład: page(
+    [
+      'Wnętrze samolotu albo podłoga statku, po której się chodzi.',
+      'Салон самолёта или палуба корабля, по которой ходят.',
+      'The inside of a plane, or the floor of a ship that you walk on.',
+    ],
+    [
+      ['wejść na *pokład*', 'подняться на борт', 'to go on board'],
+      ['na *pokładzie* samolotu', 'на борту самолёта', 'on board the plane'],
+      ['kajuta pod *pokładem*', 'каюта под палубой', 'a cabin below deck'],
+      ['dolny *pokład* promu', 'нижняя палуба парома', 'the lower deck of the ferry'],
+      ['spacer po *pokładzie*', 'прогулка по палубе', 'a walk on deck'],
+      ['zejść z *pokładu*', 'сойти на берег', 'to leave the ship'],
+    ],
+    [
+      [
+        'Na *pokładzie* mocno wiało, więc wróciliśmy na herbatę.',
+        'На палубе сильно дуло, и мы вернулись пить чай.',
+        'It was very windy on deck, so we went back in for tea.',
+      ],
+      [
+        'Dzejson wniósł na *pokład* tyle odżywek do włosów, że zapachniało salonem.',
+        'Джейсон пронёс на борт столько бальзамов для волос, что запахло салоном.',
+        'Dzejson carried so much hair conditioner on board that the cabin smelled like a salon.',
+      ],
+      [
+        'Prosimy pozostać na *pokładzie*, dopóki nie podjadą schody. Kiedy podjadą, nie wiadomo.',
+        'Просим оставаться на борту, пока не подадут трап. Когда его подадут, неизвестно.',
+        'Please stay on board until the steps arrive. When they will arrive, nobody knows.',
+      ],
+    ],
+    [
+      ['wejście na *pokład*', 'посадка на борт', 'boarding'],
+      ['załoga na *pokładzie*', 'экипаж на борту', 'the crew on board'],
+    ],
+    [
+      '«На борту» – na pokładzie. Burta по-польски – это бок корабля или кузова.',
+      '“On board” is na pokładzie. Burta is only the side of a ship or a truck.',
+    ]
+  ),
+  lądować: page(
+    [
+      'Kończyć lot i dotykać ziemi. Potocznie też: trafić gdzieś, gdzie się nie planowało.',
+      'Заканчивать полёт и касаться земли. В разговоре ещё и «оказаться» где-то, куда не собирался.',
+      'To finish a flight and touch the ground. In speech also: to end up somewhere unplanned.',
+    ],
+    [
+      ['samolot właśnie *ląduje*', 'самолёт как раз садится', 'the plane is just landing'],
+      ['o której *wylądujemy*?', 'во сколько мы приземлимся?', 'what time will we land?'],
+      ['*wylądowali* bez opóźnienia', 'приземлились без опоздания', 'they landed on time'],
+      ['nie mogliśmy *wylądować*', 'мы не могли сесть', 'we couldn’t land'],
+      [
+        'wszystko *ląduje* na krześle',
+        'всё оказывается на стуле',
+        'everything ends up on the chair',
+      ],
+    ],
+    [
+      [
+        'Zadzwoń do mnie, kiedy *wylądujesz*.',
+        'Позвони мне, когда приземлишься.',
+        'Call me when you land.',
+      ],
+      [
+        'Z powodu mgły *wylądowaliśmy* w innym mieście i poznaliśmy je nocą z okien autobusu.',
+        'Из-за тумана мы сели в другом городе и осмотрели его ночью из окон автобуса.',
+        'Because of fog we landed in another city and saw it by night from a bus window.',
+      ],
+      [
+        'Karolina chciała tylko zajrzeć na wyprzedaż, a *wylądowała* przy kasie z trzema walizkami.',
+        'Каролина хотела только заглянуть на распродажу, а в итоге оказалась на кассе с тремя чемоданами.',
+        'Karolina only meant to pop into the sale and ended up at the till with three suitcases.',
+      ],
+    ],
+    [
+      ['*lądować* awaryjnie', 'совершать вынужденную посадку', 'to make an emergency landing'],
+      ['*wylądować* na lotnisku', 'приземлиться в аэропорту', 'to land at an airport'],
+      ['*wylądować* w koszu', 'отправиться в мусорку', 'to end up in the bin'],
+    ]
+  ),
+  prom: page(
+    [
+      'Statek, który przewozi ludzi i samochody z brzegu na brzeg.',
+      'Судно, которое перевозит людей и машины с берега на берег.',
+      'A boat that carries people and cars from one shore to the other.',
+    ],
+    [
+      ['*prom* do Szwecji', 'паром в Швецию', 'the ferry to Sweden'],
+      ['płynąć *promem*', 'плыть на пароме', 'to take the ferry'],
+      ['rozkład rejsów *promu*', 'расписание рейсов парома', 'the ferry timetable'],
+      ['spotkajmy się na *promie*', 'встретимся на пароме', 'let’s meet on the ferry'],
+      ['dwa *promy* dziennie', 'два парома в день', 'two ferries a day'],
+    ],
+    [
+      [
+        'O której odpływa ostatni *prom*?',
+        'Во сколько отходит последний паром?',
+        'What time does the last ferry leave?',
+      ],
+      [
+        'Na *promie* pan Rudek znalazł cichy kąt, tuż obok sali zabaw. Otworzyli ją w południe.',
+        'На пароме Рудек нашёл тихий уголок прямо возле игровой комнаты. Её открыли в полдень.',
+        'On the ferry Rudek found a quiet corner right next to the playroom. It opened at noon.',
+      ],
+      [
+        'Przez rzekę nie ma tu mostu, ale *prom* kursuje od świtu do zmroku.',
+        'Моста через реку здесь нет, зато паром ходит с рассвета до темноты.',
+        'There’s no bridge over the river here, but the ferry runs from dawn to dusk.',
+      ],
+    ],
+    [
+      ['przeprawa *promem*', 'переправа на пароме', 'a ferry crossing'],
+      ['*prom* kosmiczny', 'космический шаттл', 'a space shuttle'],
+    ]
+  ),
+  wybrzeże: page(
+    [
+      'Ląd wzdłuż morza: plaże, porty i miasta, z których blisko do wody.',
+      'Суша вдоль моря: пляжи, порты и города, откуда рукой подать до воды.',
+      'The land along the sea: beaches, ports and towns close to the water.',
+    ],
+    [
+      ['polskie *wybrzeże*', 'польское побережье', 'the Polish coast'],
+      ['wakacje na *wybrzeżu*', 'отпуск на побережье', 'a holiday on the coast'],
+      ['pociąg wzdłuż *wybrzeża*', 'поезд вдоль побережья', 'a train along the coast'],
+      ['skaliste *wybrzeża*', 'скалистые берега', 'rocky coasts'],
+      ['chmury nad *wybrzeżem*', 'тучи над побережьем', 'clouds over the coast'],
+    ],
+    [
+      [
+        'Na *wybrzeżu* nawet w lipcu przyda się ciepła bluza.',
+        'На побережье даже в июле пригодится тёплая кофта.',
+        'On the coast a warm top comes in handy even in July.',
+      ],
+      [
+        'Teodor przejechał całe *wybrzeże* rowerem i twierdzi, że wiatr wiał tylko z przodu.',
+        'Теодор проехал всё побережье на велосипеде и уверяет, что ветер дул только в лицо.',
+        'Teodor cycled the whole coast and says the wind only ever blew from the front.',
+      ],
+      [
+        'Mieszkamy na *wybrzeżu*, więc latem przypomina sobie o nas cała rodzina.',
+        'Мы живём на побережье, так что летом о нас вспоминает вся родня.',
+        'We live on the coast, so every summer the whole family remembers we exist.',
+      ],
+    ],
+    [
+      ['*wybrzeże* Bałtyku', 'побережье Балтики', 'the Baltic coast'],
+      ['klifowe *wybrzeże*', 'обрывистый берег', 'a coast with cliffs'],
+    ]
+  ),
+  schronisko: page(
+    [
+      'Prosty dom w górach, w którym turyści jedzą i śpią. Jest też schronisko dla zwierząt.',
+      'Простой дом в горах, где туристы едят и ночуют. А бывает ещё приют для животных.',
+      'A simple house in the mountains where hikers eat and sleep. There are also animal shelters.',
+    ],
+    [
+      ['*schronisko* górskie', 'горная турбаза', 'a mountain hostel'],
+      ['dojść do *schroniska*', 'дойти до турбазы', 'to reach the hostel'],
+      ['spać w *schronisku*', 'ночевать на турбазе', 'to sleep at a hostel'],
+      ['czekać przed *schroniskiem*', 'ждать перед турбазой', 'to wait outside the hostel'],
+      ['pies ze *schroniska*', 'собака из приюта', 'a dog from a shelter'],
+    ],
+    [
+      [
+        'Miejsce w *schronisku* trzeba rezerwować z wyprzedzeniem.',
+        'На турбазе место нужно бронировать заранее.',
+        'You need to book a bed at the hostel in advance.',
+      ],
+      [
+        'Szarlotka zaniosła do *schroniska* ciasto i od tej pory ma tam stały nocleg.',
+        'Шарлотка принесла на турбазу пирог, и с тех пор для неё там всегда есть койка.',
+        'Szarlotka took a cake to the hostel and has had a bed there ever since.',
+      ],
+      [
+        'Wzięliśmy psa ze *schroniska* i teraz to on wybiera trasę spacerów.',
+        'Мы взяли собаку из приюта, и теперь маршрут прогулок выбирает она.',
+        'We got a dog from a shelter, and now it chooses where we walk.',
+      ],
+    ],
+    [
+      ['nocować w *schronisku*', 'ночевать на турбазе', 'to stay overnight at a hostel'],
+      ['*schronisko* dla zwierząt', 'приют для животных', 'an animal shelter'],
+    ],
+    ['Бомбоубежище – это schron, а не schronisko.', 'A bomb shelter is schron, not schronisko.']
+  ),
+  śpiwór: page(
+    [
+      'Ciepły worek na zamek, w którym śpi się pod namiotem albo w schronisku.',
+      'Тёплый мешок на молнии, в котором спят в палатке или на турбазе.',
+      'A warm zipped bag for sleeping in a tent or a hostel.',
+    ],
+    [
+      ['ciepły *śpiwór*', 'тёплый спальник', 'a warm sleeping bag'],
+      ['nie mam *śpiwora*', 'у меня нет спальника', 'I haven’t got a sleeping bag'],
+      ['spać w *śpiworze*', 'спать в спальнике', 'to sleep in a sleeping bag'],
+      ['zwinąć *śpiwór*', 'свернуть спальник', 'to roll up a sleeping bag'],
+      ['dwa *śpiwory* na strychu', 'два спальника на чердаке', 'two sleeping bags in the loft'],
+    ],
+    [
+      [
+        'Weź *śpiwór*, bo w domku nie ma pościeli.',
+        'Возьми спальник: в домике нет постельного белья.',
+        'Take a sleeping bag, there’s no bedding in the cabin.',
+      ],
+      [
+        'Dzejson nie mieści się w *śpiworze*, więc śpi w dwóch: po jednym z każdej strony.',
+        'Джейсон не помещается в спальнике, поэтому спит в двух: по одному с каждой стороны.',
+        'Dzejson doesn’t fit in a sleeping bag, so he uses two, one from each end.',
+      ],
+      [
+        'Ze *śpiworem* pod pachą wyglądasz jak prawdziwa turystka.',
+        'Со спальником под мышкой у тебя вид настоящей туристки.',
+        'With a sleeping bag under your arm you look like a real hiker.',
+      ],
+    ],
+    [
+      ['wskoczyć do *śpiwora*', 'нырнуть в спальник', 'to hop into a sleeping bag'],
+      ['puchowy *śpiwór*', 'пуховый спальник', 'a down sleeping bag'],
+    ]
+  ),
+  zabytek: page(
+    [
+      'Stary budynek albo przedmiot, który trzeba chronić, bo mówi coś o przeszłości.',
+      'Старое здание или вещь, которые берегут, потому что они рассказывают о прошлом.',
+      'An old building or object that is protected because it tells us about the past.',
+    ],
+    [
+      ['cenny *zabytek*', 'ценный памятник', 'a precious monument'],
+      ['ochrona *zabytków*', 'охрана памятников', 'protection of monuments'],
+      ['chodzić po *zabytkach*', 'ходить по достопримечательностям', 'to go round the sights'],
+      ['mieszkać w *zabytku*', 'жить в доме-памятнике', 'to live in a listed building'],
+      ['przed tym *zabytkiem*', 'перед этим памятником', 'in front of this monument'],
+    ],
+    [
+      [
+        'W tym mieście wszystkie *zabytki* są blisko rynku.',
+        'В этом городе все достопримечательности рядом с рыночной площадью.',
+        'All the sights in this town are near the market square.',
+      ],
+      [
+        'Profesor tak długo oglądał *zabytek*, że zamknęli go w środku na noc.',
+        'Профессор так долго осматривал старинное здание, что его заперли там на ночь.',
+        'The professor looked round the old building for so long that they locked him in for the night.',
+      ],
+      [
+        'Mój rower to już prawie *zabytek*, ale hamulce ma nowe.',
+        'Мой велосипед уже почти антиквариат, зато тормоза новые.',
+        'My bike is practically a museum piece, but the brakes are new.',
+      ],
+    ],
+    [
+      ['zwiedzać *zabytki*', 'осматривать достопримечательности', 'to go sightseeing'],
+      ['*zabytek* z XV wieku', 'памятник пятнадцатого века', 'a fifteenth-century monument'],
+    ],
+    [
+      'Zabytek не связан со словом «забыть». А памятник кому-то, статуя или обелиск, – это pomnik.',
+      'Zabytek is a historic building or object. A statue or memorial to someone is pomnik.',
+    ]
+  ),
+  zamek: page(
+    [
+      'Duża, mocna budowla z wieżami, dawniej dom króla albo rycerza.',
+      'Большая крепкая постройка с башнями, когда-то дом короля или рыцаря.',
+      'A big strong building with towers, once the home of a king or a knight.',
+    ],
+    [
+      ['stary *zamek*', 'старый замок', 'an old castle'],
+      ['ruiny *zamku*', 'руины замка', 'castle ruins'],
+      ['noc w *zamku*', 'ночь в замке', 'a night in a castle'],
+      ['stanąć przed *zamkiem*', 'остановиться перед замком', 'to stop in front of the castle'],
+      ['szlak starych *zamków*', 'маршрут по старинным замкам', 'a trail of old castles'],
+    ],
+    [
+      [
+        '*Zamek* otwierają o dziesiątej, a w poniedziałki wcale.',
+        'Замок открывают в десять, а по понедельникам не открывают вовсе.',
+        'The castle opens at ten, and on Mondays not at all.',
+      ],
+      [
+        'W *zamku* podobno straszy, ale tylko w godzinach pracy kasy.',
+        'Говорят, в замке водятся привидения, но только пока работает касса.',
+        'They say the castle is haunted, but only during ticket office hours.',
+      ],
+      [
+        'Dzieci budowały na plaży *zamek* z piasku, aż przyszła fala.',
+        'Дети строили на пляже замок из песка, пока не пришла волна.',
+        'The children were building a sandcastle on the beach until a wave arrived.',
+      ],
+    ],
+    [
+      ['*zamek* królewski', 'королевский замок', 'a royal castle'],
+      ['*zamek* na wzgórzu', 'замок на холме', 'a castle on a hill'],
+    ],
+    [
+      'Zamek – это и замок, и дверной замок, и молния на куртке. В родительном крепость – zamku, а замок и молния – zamka.',
+      'Zamek is a castle, a lock and a zip. The genitive differs: zamku for the castle, zamka for the lock or zip.',
+    ]
+  ),
+  dolina: page(
+    [
+      'Niski, długi teren między górami, często z rzeką na dnie.',
+      'Низкое длинное место между горами, часто с рекой на дне.',
+      'A long low stretch of land between mountains, often with a river in it.',
+    ],
+    [
+      ['wąska *dolina*', 'узкая долина', 'a narrow valley'],
+      ['zejść do *doliny*', 'спуститься в долину', 'to go down into the valley'],
+      ['mgła w *dolinie*', 'туман в долине', 'fog in the valley'],
+      ['widok na *dolinę*', 'вид на долину', 'a view over the valley'],
+      ['spacer po *dolinach*', 'прогулка по долинам', 'a walk through the valleys'],
+    ],
+    [
+      [
+        'Nasza kwatera jest w *dolinie*, więc wszędzie mamy pod górę.',
+        'Мы поселились в долине, так что в любую сторону приходится идти в гору.',
+        'We’re staying in the valley, so it’s uphill in every direction.',
+      ],
+      [
+        'Szlak przez *dolinę* jest łatwy i nadaje się dla dzieci.',
+        'Маршрут по долине лёгкий и подходит для детей.',
+        'The trail through the valley is easy and fine for children.',
+      ],
+      [
+        'Bociana zaśpiewała nad *doliną* jedną nutę i dostała cztery z powrotem.',
+        'Бочана пропела над долиной одну ноту и получила в ответ четыре.',
+        'Bociana sang one note over the valley and got four back.',
+      ],
+    ],
+    [
+      ['*dolina* rzeki', 'долина реки', 'a river valley'],
+      ['iść dnem *doliny*', 'идти по дну долины', 'to walk along the valley floor'],
+    ]
+  ),
+  szczyt: page(
+    [
+      'Najwyższe miejsce góry. Mówi się też o godzinach szczytu i o spotkaniach na szczycie.',
+      'Самая высокая точка горы. Ещё так говорят о часе пик и о саммите.',
+      'The highest point of a mountain. Also used for rush hour and for summit meetings.',
+    ],
+    [
+      ['zdobyć *szczyt*', 'покорить вершину', 'to reach the summit'],
+      ['droga na *szczyt*', 'дорога на вершину', 'the way to the top'],
+      ['chmury nad *szczytem*', 'облака над вершиной', 'clouds above the summit'],
+      ['godziny *szczytu*', 'часы пик', 'rush hour'],
+      ['śnieg na *szczytach*', 'снег на вершинах', 'snow on the peaks'],
+    ],
+    [
+      [
+        'W godzinach *szczytu* lepiej jechać tramwajem niż samochodem.',
+        'В час пик лучше ехать на трамвае, чем на машине.',
+        'In rush hour it’s better to take the tram than the car.',
+      ],
+      [
+        'Pan Rudek wjechał na *szczyt* kolejką i narzekał, że zmęczył go widok.',
+        'Рудек поднялся на вершину на подъёмнике и жаловался, что его утомил вид.',
+        'Rudek rode to the summit on the cable car and complained that the view had worn him out.',
+      ],
+      [
+        'Do *szczytu* zostało pół godziny, mówi każdy, kto schodzi z góry. Od rana.',
+        'До вершины полчаса, говорит каждый, кто спускается с горы. С самого утра.',
+        'Half an hour to the top, says everyone coming down. They’ve been saying it since morning.',
+      ],
+    ],
+    [
+      ['*szczyt* góry', 'вершина горы', 'the top of a mountain'],
+      ['*szczyt* sezonu', 'разгар сезона', 'the height of the season'],
+    ],
+    [
+      'Szczyt похоже на «щит», но это вершина. Щит по-польски tarcza.',
+      'Szczyt is a peak. A shield is tarcza.',
+    ]
+  ),
+  wodospad: page(
+    [
+      'Miejsce, w którym rzeka albo strumień spada z wysoka.',
+      'Место, где река или ручей падает с высоты.',
+      'A place where a river or stream falls from a height.',
+    ],
+    [
+      ['wysoki *wodospad*', 'высокий водопад', 'a high waterfall'],
+      ['huk *wodospadu*', 'грохот водопада', 'the roar of a waterfall'],
+      ['zdjęcie przy *wodospadzie*', 'фото у водопада', 'a photo by the waterfall'],
+      ['stanąć pod *wodospadem*', 'встать под водопад', 'to stand under a waterfall'],
+      ['szlak do trzech *wodospadów*', 'тропа к трём водопадам', 'a trail to three waterfalls'],
+    ],
+    [
+      [
+        'Najpiękniejszy *wodospad* w okolicy jest pięć minut od parkingu.',
+        'Самый красивый водопад в округе – в пяти минутах от парковки.',
+        'The loveliest waterfall around is five minutes from the car park.',
+      ],
+      [
+        'Karolina nagrała dla radia szum *wodospadu*, a słuchacze dzwonili, że coś im szumi.',
+        'Каролина записала для радио шум водопада, а слушатели звонили и жаловались на помехи.',
+        'Karolina recorded a waterfall for the radio, and listeners rang in about the interference.',
+      ],
+      [
+        'Z *wodospadem* w tle każdy wygląda jak człowiek, który lubi wstawać rano.',
+        'На фоне водопада любой выглядит как человек, который любит рано вставать.',
+        'With a waterfall behind you, anyone looks like a person who enjoys getting up early.',
+      ],
+    ],
+    [
+      ['szum *wodospadu*', 'шум водопада', 'the sound of a waterfall'],
+      ['zamarznięty *wodospad*', 'замёрзший водопад', 'a frozen waterfall'],
+    ]
+  ),
+  atrakcja: page(
+    [
+      'Coś ciekawego, co warto zobaczyć albo przeżyć, zwłaszcza w podróży.',
+      'Что-то интересное, что стоит увидеть или попробовать, особенно в поездке.',
+      'Something interesting worth seeing or trying, especially on a trip.',
+    ],
+    [
+      ['*atrakcja* turystyczna', 'туристическая достопримечательность', 'a tourist attraction'],
+      [
+        'nie brakuje tu *atrakcji*',
+        'развлечений здесь хватает',
+        'there’s no shortage of things to do',
+      ],
+      [
+        'szukać *atrakcji* dla dzieci',
+        'искать развлечения для детей',
+        'to look for things for the children to do',
+      ],
+      [
+        'zaplanować jedną *atrakcję* dziennie',
+        'запланировать одно развлечение в день',
+        'to plan one treat a day',
+      ],
+      ['kusić *atrakcjami*', 'заманивать развлечениями', 'to tempt people with attractions'],
+    ],
+    [
+      [
+        'Jakie *atrakcje* warto zobaczyć w okolicy?',
+        'Что интересного стоит посмотреть в округе?',
+        'What’s worth seeing around here?',
+      ],
+      [
+        'Teodor rozpisał *atrakcje* co do minuty, a my utknęliśmy przy lodach.',
+        'Теодор расписал развлечения по минутам, а мы застряли у мороженого.',
+        'Teodor had the sights planned to the minute, and we got stuck at the ice cream.',
+      ],
+      [
+        'Największa *atrakcja* urlopu to drzemka, ale w folderze jej nie ma.',
+        'Главная радость отпуска – дневной сон, но в буклете о нём ни слова.',
+        'The highlight of a holiday is a nap, but the brochure never mentions it.',
+      ],
+    ],
+    [
+      ['lokalna *atrakcja*', 'местная достопримечательность', 'a local attraction'],
+      [
+        'weekend pełen *atrakcji*',
+        'выходные, полные развлечений',
+        'a weekend packed with things to do',
+      ],
+    ],
+    [
+      'Atrakcja шире русского «аттракциона»: это и замок, и водопад, и фестиваль.',
+      'Atrakcja is not just a fairground ride: a castle or a festival is one too.',
+    ]
+  ),
+  'opalać się': page(
+    [
+      'Być na słońcu, żeby skóra zrobiła się ciemniejsza.',
+      'Лежать на солнце, чтобы кожа стала темнее.',
+      'To stay in the sun so that your skin turns darker.',
+    ],
+    [
+      ['lubię *się opalać*', 'я люблю загорать', 'I like sunbathing'],
+      ['*opalam się* na balkonie', 'я загораю на балконе', 'I sunbathe on the balcony'],
+      ['szybko *się opalasz*', 'ты быстро загораешь', 'you tan quickly'],
+      ['nie *opalaj się* w południe', 'не загорай в полдень', 'don’t sunbathe at midday'],
+      ['*opala się* tylko na czerwono', 'загорает только докрасна', 'only ever turns red'],
+    ],
+    [
+      [
+        'Przed wyjściem na słońce posmaruj się kremem, nawet jeśli chcesz *się opalić*.',
+        'Перед выходом на солнце намажься кремом, даже если хочешь загореть.',
+        'Put cream on before going into the sun, even if you want a tan.',
+      ],
+      [
+        'Pan Rudek *opalał się* z gazetą na twarzy i wrócił z prognozą pogody na nosie.',
+        'Рудек загорал с газетой на лице и вернулся с прогнозом погоды на носу.',
+        'Rudek sunbathed with a newspaper over his face and came back with the forecast on his nose.',
+      ],
+      [
+        'Tydzień padało, ale *opaliliśmy się* w ostatnie popołudnie, przez szybę autokaru.',
+        'Неделю лило, зато в последний день мы загорели – через окно автобуса.',
+        'It rained all week, but we got a tan on the last afternoon, through the coach window.',
+      ],
+    ],
+    [
+      ['*opalać się* na plaży', 'загорать на пляже', 'to sunbathe on the beach'],
+      ['*opalić się* na brąz', 'загореть дочерна', 'to get a deep tan'],
+    ],
+    [
+      'Opalić się – это загореть, а не «опалиться». Загорелый – opalony.',
+      'Opalić się is to get a tan. Tanned is opalony.',
+    ]
+  ),
+  przygoda: page(
+    [
+      'Coś niezwykłego i trochę ryzykownego, o czym potem długo się opowiada.',
+      'Что-то необычное и немного рискованное, о чём потом долго рассказывают.',
+      'Something unusual and a bit risky that you talk about for a long time afterwards.',
+    ],
+    [
+      ['wielka *przygoda*', 'большое приключение', 'a great adventure'],
+      ['szukać *przygód*', 'искать приключений', 'to look for adventure'],
+      ['spotkała nas *przygoda*', 'с нами случилась история', 'we had an adventure'],
+      [
+        'opowiedz o swoich *przygodach*',
+        'расскажи о своих приключениях',
+        'tell me about your adventures',
+      ],
+      ['zakończyć *przygodę* ze sportem', 'расстаться со спортом', 'to give up sport'],
+    ],
+    [
+      [
+        'Życzę wam miłej podróży i samych dobrych *przygód*.',
+        'Желаю вам приятной поездки и только хороших приключений.',
+        'Have a nice trip, and may all your adventures be good ones.',
+      ],
+      [
+        'Dla profesora zakupy to *przygoda*: wychodzi po chleb, a wraca z atlasem.',
+        'Для профессора поход в магазин – целое приключение: уходит за хлебом, а возвращается с атласом.',
+        'For the professor shopping is an adventure: he goes out for bread and comes back with an atlas.',
+      ],
+      [
+        'Z *przygodami*, ale dojechaliśmy przed północą.',
+        'С приключениями, но до полуночи мы добрались.',
+        'It was eventful, but we got there before midnight.',
+      ],
+    ],
+    [
+      ['żądny *przygód*', 'жаждущий приключений', 'hungry for adventure'],
+      ['przeżyć *przygodę*', 'пережить приключение', 'to have an adventure'],
+    ],
+    [
+      'Przygoda – приключение, а pogoda – погода.',
+      'Przygoda is an adventure, pogoda is the weather.',
+    ]
+  ),
+  trasa: page(
+    [
+      'Droga, którą się idzie albo jedzie z jednego miejsca do drugiego.',
+      'Путь, по которому идут или едут из одного места в другое.',
+      'The way you walk or drive from one place to another.',
+    ],
+    [
+      ['łatwa *trasa*', 'лёгкий маршрут', 'an easy route'],
+      ['długość *trasy*', 'длина маршрута', 'the length of the route'],
+      ['jesteśmy w *trasie*', 'мы в дороге', 'we’re on the road'],
+      ['zboczyć z *trasy*', 'сбиться с маршрута', 'to stray from the route'],
+      ['nowe *trasy* rowerowe', 'новые веломаршруты', 'new cycle routes'],
+      [
+        'orkiestra jedzie w *trasę*',
+        'оркестр уезжает на гастроли',
+        'the orchestra is going on tour',
+      ],
+    ],
+    [
+      [
+        'Ile czasu zajmuje przejście całej *trasy*?',
+        'Сколько времени занимает весь маршрут?',
+        'How long does the whole route take?',
+      ],
+      [
+        'Bociana rusza w *trasę* koncertową z trzema kuframi i jednym szalikiem na gardło.',
+        'Бочана едет на гастроли с тремя сундуками и одним шарфом для горла.',
+        'Bociana is off on a concert tour with three trunks and one scarf for her throat.',
+      ],
+      [
+        'Nawigacja wyznaczyła nową *trasę*, przez czyjeś podwórko i kurnik.',
+        'Навигатор проложил новый маршрут: через чей-то двор и курятник.',
+        'The satnav worked out a new route, through somebody’s yard and a hen house.',
+      ],
+    ],
+    [
+      ['*trasa* rowerowa', 'веломаршрут', 'a cycle route'],
+      ['zaplanować *trasę*', 'спланировать маршрут', 'to plan a route'],
+    ],
+    [
+      'Trasa – прежде всего маршрут, а ещё гастроли. Шоссе-трасса – обычно droga szybkiego ruchu или autostrada.',
+      'Trasa is a route or a tour. A motorway is autostrada.',
+    ]
+  ),
+  przedział: page(
+    [
+      'Mały pokoik w wagonie z miejscami do siedzenia. Także zakres liczb, na przykład cen.',
+      'Комнатка в вагоне с сиденьями. А ещё диапазон чисел, например цен.',
+      'A small room with seats in a railway carriage. Also a range of numbers, such as prices.',
+    ],
+    [
+      ['pusty *przedział*', 'пустое купе', 'an empty compartment'],
+      ['okno w *przedziale*', 'окно в купе', 'the window in the compartment'],
+      ['wyjść z *przedziału*', 'выйти из купе', 'to step out of the compartment'],
+      ['wagon bez *przedziałów*', 'вагон без купе', 'an open carriage'],
+      [
+        'w *przedziale* od stu do dwustu złotych',
+        'в пределах от ста до двухсот злотых',
+        'between one and two hundred złoty',
+      ],
+    ],
+    [
+      [
+        'Czy w tym *przedziale* jest jeszcze wolne miejsce?',
+        'В этом купе ещё есть свободное место?',
+        'Is there a free seat in this compartment?',
+      ],
+      [
+        'Karolina weszła do *przedziału* na chwilę, a przed Poznaniem znała już życiorysy wszystkich.',
+        'Каролина зашла в купе на минутку, а к Познани знала биографии всех попутчиков.',
+        'Karolina stepped into the compartment for a moment, and by Poznań she knew everyone’s life story.',
+      ],
+      [
+        'Wybrałem pusty *przedział*, a na następnej stacji wsiadł cały chór.',
+        'Я выбрал пустое купе, а на следующей станции вошёл целый хор.',
+        'I picked an empty compartment, and at the next station a whole choir got on.',
+      ],
+    ],
+    [
+      ['*przedział* pierwszej klasy', 'купе первого класса', 'a first-class compartment'],
+      ['*przedział* wiekowy', 'возрастная группа', 'an age bracket'],
+    ],
+    [
+      'Przedział не значит «предел»: это купе или диапазон. Предел – granica или limit.',
+      'Przedział is a compartment or a range, not a limit (granica, limit).',
+    ]
+  ),
+  autostop: page(
+    [
+      'Podróż cudzym autem: stajesz przy drodze i ktoś cię zabiera za darmo.',
+      'Поездка на чужой машине: стоишь у дороги, и кто-то подвозит тебя бесплатно.',
+      'Travelling in a stranger’s car: you stand by the road and someone gives you a free lift.',
+    ],
+    [
+      ['*autostop* po Europie', 'автостоп по Европе', 'hitchhiking round Europe'],
+      ['jechać *autostopem*', 'ехать автостопом', 'to hitchhike'],
+      ['nie boję się *autostopu*', 'я не боюсь ездить автостопом', 'I’m not afraid of hitchhiking'],
+      ['opowieści o *autostopie*', 'рассказы об автостопе', 'hitchhiking stories'],
+    ],
+    [
+      [
+        'Na studiach objechałam *autostopem* pół Europy.',
+        'В студенческие годы я объездила автостопом пол-Европы.',
+        'As a student I hitchhiked round half of Europe.',
+      ],
+      [
+        'Teodor jeździ *autostopem* z drukowanym planem i pyta kierowców o godzinę przyjazdu.',
+        'Теодор ездит автостопом с распечатанным планом и спрашивает у водителей время прибытия.',
+        'Teodor hitchhikes with a printed schedule and asks drivers for their arrival time.',
+      ],
+      [
+        'Po całym dniu *autostopu* zabrał nas traktor. Nie wybrzydzaliśmy.',
+        'После целого дня автостопа нас подобрал трактор. Привередничать мы не стали.',
+        'After a whole day of hitchhiking we were picked up by a tractor. We weren’t fussy.',
+      ],
+    ],
+    [
+      [
+        'ruszyć w świat *autostopem*',
+        'отправиться по свету автостопом',
+        'to set off hitchhiking round the world',
+      ],
+      ['podróżować *autostopem*', 'путешествовать автостопом', 'to travel by hitchhiking'],
+    ],
+    [
+      'В разговоре чаще говорят коротко: jechać stopem, łapać stopa.',
+      'In everyday speech it’s usually shorter: jechać stopem, łapać stopa.',
+    ]
+  ),
 };

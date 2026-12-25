@@ -84,15 +84,22 @@ explains the levels and lesson types.
   two wrong ones in the same form. Exactly one may fit, and a joke counts as fitting.
   So give new sentences to somebody without the key. `npm test` checks that all of
   them are there and that their words have a translation, but not the meaning.
-- The twenty **themes** (health, food, money, family and so on) are lists of words in
-  [themes/index.ts](src/course/themes/index.ts). What a theme brings itself, because no
-  lesson has it, is in `themes/parts/<theme>.ts`: the words, a sentence with a gap for
-  each, and a sign from Ionicons until somebody draws a picture. The pages are in
-  `themes/dictionary/<theme>.ts` and the translations of all sentences in
-  `themes/words.ts`. After new words run `word-forms.py themes` and `word-twins.py`.
-  Once a unit teaches one of these words, take it out of the part and leave its name in
-  the theme. The themes have no place on the path: `books(topics)` adds them for
-  everything about words, and the road gets the plain topics.
+- The 44 **themes** (health, food, money, family and so on) are lists of words in
+  [themes/index.ts](src/course/themes/index.ts), and each stands in one of six sections. What a
+  theme brings itself, because no lesson has it, is in `themes/parts/<theme>.ts`: the words, a
+  sentence with a gap for each, and a sign until somebody draws a picture. The pages are in
+  `themes/dictionary/<theme>.ts` and the translations of all sentences in `themes/words.ts`.
+  After new words run `word-forms.py themes` and `word-twins.py`. Once a unit teaches one of
+  these words, take it out of the part and leave its name in the theme. The themes have no
+  place on the path: `books(topics)` adds them for everything about words, and the road gets the
+  plain topics.
+- The pages of the themes are a file of their own, because they are longer than all lessons
+  together. The dictionary fetches it when it opens ([pages.ts](src/course/album/pages.ts)), and the
+  offline copy of the app has it too.
+- A sign is a name from Ionicons, or one with a colon from our own small font: `mdi:…` from Material
+  Design Icons and `fa:…` from Font Awesome Free. After a change run `sign-font.py`, which takes
+  only the glyphs in use. No two words have the same sign. The licences are in
+  [LICENSE.md](src/ui/signs/LICENSE.md).
 
 ### Look
 

@@ -70,7 +70,8 @@ function others(word: Word, own: Word[], all: Word[], forms: Topic['forms']): Wo
   const fits = (list: Word[]) => list.filter((a) => a.kind === word.kind && !close(a, word));
   const alike = (list: Word[]) => fits(list).filter((a) => shape(a) === shape(word));
   // One topic by itself may have too few adjectives.
-  const pool = [alike(own), alike(all)].find((list) => list.length > 2) ?? fits(all);
+  const enough = (list: Word[]) => (list.length > 2 ? list : undefined);
+  const pool = enough(alike(own)) ?? enough(alike(all)) ?? fits(all);
   const i = own.indexOf(word);
   const first = pool[i % pool.length];
   const rest = pool.filter((a) => a !== first && !first.like?.includes(a.pl));
@@ -210,8 +211,12 @@ function exercises(
 
 function describe(unit: Unit, all: Word[], forms: Topic['forms'], clear: Clear): KnownWord[] {
   const met = metIn(unit, forms);
+  // Few words have a twin, and all the others need not be asked about each word.
+  const twins = all.filter((a) => a.like);
   return (unit.vocabulary ?? []).map((word, i) => {
-    const like = all.filter((a) => a.like?.includes(word.pl) || word.like?.includes(a.pl));
+    const like = (word.like ? all : twins).filter(
+      (a) => a.like?.includes(word.pl) || word.like?.includes(a.pl)
+    );
     return {
       ...word,
       unit,

@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { ending, isLong, kindOf, tables, type Cell } from '../src/course/album/paradigm.ts';
 import { formsIn, type Forms } from '../src/course/dictionary.ts';
+import { more } from '../src/course/themes/index.ts';
 import { topic01 } from '../src/course/topic-01/index.ts';
 import { topic02 } from '../src/course/topic-02/index.ts';
 import { local, type Label } from '../src/concert/schema.ts';
@@ -182,4 +183,30 @@ test('a word tells what it is in a friendly way', () => {
   assert.equal(local(kind('zacząć'.length ? 'odpocząć' : '').label, 'ru'), 'что сделать?');
   assert.equal(kind('dopiero').sample, undefined);
   assert.equal(kind('zajęty').sample, 'zajęty, zajęta, zajęte');
+});
+
+test('a verb that lives in one person only shows nothing but that', () => {
+  const zabraknąć: Forms = {
+    kind: 'verb',
+    aspect: 'perf',
+    now: ['', '', 'zabraknie', '', '', ''],
+    past: ['', '', 'zabrakło', '', ''],
+    order: ['', '', ''],
+    also: ['zabrakłoby'],
+  };
+  assert.deepEqual(cells(zabraknąć), [
+    [['ono zabraknie', undefined]],
+    [['ono zabrakło', undefined]],
+  ]);
+  assert(!formsIn(zabraknąć).includes(''));
+  assert.deepEqual(ending(zabraknąć)('zabrakło'), [['zabrak', 'ło']]);
+});
+
+test('the course has no empty place in any table', () => {
+  for (const [name, f] of Object.entries({ ...topic01.forms, ...topic02.forms, ...more.forms }))
+    for (const table of tables(f, name))
+      for (const { cells } of table.rows) {
+        assert(cells.some(Boolean), name);
+        for (const cell of cells) assert(!cell || cell.forms.every(Boolean), name);
+      }
 });

@@ -675,4 +675,868 @@ export const entries: Record<string, Entry> = {
       'You usually need no się and no preposition: ćwiczę wymowę, ćwiczę jogę. An exercise is ćwiczenie.',
     ]
   ),
+  podręcznik: page(
+    [
+      'Książka, z której uczysz się w szkole albo na kursie.',
+      'Книга, по которой учатся в школе или на курсах: правила, тексты и упражнения.',
+      'The book you study from at school or on a course.',
+    ],
+    [
+      ['*podręcznik* do historii', 'учебник истории', 'a history textbook'],
+      ['otwórzcie *podręczniki*', 'откройте учебники', 'open your textbooks'],
+      ['ćwiczenie z *podręcznika*', 'упражнение из учебника', 'an exercise from the textbook'],
+      ['nie mam *podręczników*', 'у меня нет учебников', 'I haven’t got any textbooks'],
+      ['odpowiedź jest w *podręczniku*', 'ответ есть в учебнике', 'the answer is in the textbook'],
+    ],
+    [
+      [
+        'Otwórzcie *podręcznik* na stronie czterdziestej i przeczytajcie dialog.',
+        'Откройте учебник на сороковой странице и прочитайте диалог.',
+        'Open your textbook at page forty and read the dialogue.',
+      ],
+      [
+        'Używane *podręczniki* można kupić przez internet za połowę ceny.',
+        'Подержанные учебники можно купить в интернете за полцены.',
+        'You can buy second-hand textbooks online at half price.',
+      ],
+      [
+        'Na okładce *podręcznika* wszyscy się uśmiechają. Widać nie dotarli do dopełniacza.',
+        'На обложке учебника все улыбаются. Видно, до родительного падежа они ещё не дошли.',
+        'Everyone on the textbook cover is smiling. Clearly they haven’t got to the genitive yet.',
+      ],
+    ],
+    [
+      ['*podręcznik* do polskiego', 'учебник польского', 'a Polish textbook'],
+      ['przykład jak z *podręcznika*', 'хрестоматийный пример', 'a textbook example'],
+    ],
+    [
+      'Учебник чего – podręcznik do и родительный: do matematyki, do polskiego.',
+      'Polish says a textbook “to” a subject: podręcznik do matematyki, with do and the genitive.',
+    ]
+  ),
+  wypracowanie: page(
+    [
+      'Dłuższy tekst na zadany temat, który uczeń pisze w szkole albo w domu.',
+      'Текст на заданную тему, который ученик пишет в классе или дома и получает за него оценку.',
+      'A longer text on a set topic that a pupil writes and gets marked for.',
+    ],
+    [
+      ['temat *wypracowania*', 'тема сочинения', 'the essay topic'],
+      ['napisać dwa *wypracowania*', 'написать два сочинения', 'to write two essays'],
+      ['błędy w *wypracowaniu*', 'ошибки в сочинении', 'mistakes in the essay'],
+      ['stos *wypracowań*', 'стопка сочинений', 'a pile of essays'],
+      [
+        'mam kłopot z tym *wypracowaniem*',
+        'у меня не получается это сочинение',
+        'I’m having trouble with this essay',
+      ],
+    ],
+    [
+      [
+        'Nauczycielka oddała nam *wypracowania* i poprosiła, żebyśmy je poprawili.',
+        'Учительница раздала нам сочинения и попросила их исправить.',
+        'The teacher handed our essays back and asked us to correct them.',
+      ],
+      [
+        'Karolina pisała w szkole *wypracowania* tak szybko, że długopis ledwo za nią nadążał.',
+        'В школе Каролина писала сочинения так быстро, что ручка едва за ней поспевала.',
+        'At school Karolina wrote essays so fast that her pen could barely keep up.',
+      ],
+      [
+        'W tym *wypracowaniu* najciekawszy jest ślad po kubku na pierwszej stronie.',
+        'Самое интересное в этом сочинении – след от кружки на первой странице.',
+        'The most interesting thing in this essay is the mug ring on page one.',
+      ],
+    ],
+    [
+      ['*wypracowanie* na temat przyjaźni', 'сочинение о дружбе', 'an essay on friendship'],
+      ['oddać *wypracowanie*', 'сдать сочинение', 'to hand in an essay'],
+    ]
+  ),
+  rozdział: page(
+    [
+      'Jedna z większych części książki, zwykle z numerem i tytułem.',
+      'Одна из больших частей книги, обычно с номером и названием.',
+      'One of the large parts of a book, usually with a number and a title.',
+    ],
+    [
+      ['pierwszy *rozdział*', 'первая глава', 'the first chapter'],
+      ['koniec *rozdziału*', 'конец главы', 'the end of the chapter'],
+      ['w trzecim *rozdziale*', 'в третьей главе', 'in the third chapter'],
+      ['przeczytać dwa *rozdziały*', 'прочитать две главы', 'to read two chapters'],
+      [
+        'książka z krótkimi *rozdziałami*',
+        'книга с короткими главами',
+        'a book with short chapters',
+      ],
+    ],
+    [
+      [
+        'Na jutro trzeba przeczytać trzeci *rozdział* i zrobić notatki.',
+        'К завтрашнему дню нужно прочитать третью главу и сделать заметки.',
+        'For tomorrow we have to read chapter three and take notes.',
+      ],
+      [
+        'Autor obiecywał, że w ostatnim *rozdziale* wszystko się wyjaśni. Nie wyjaśniło się.',
+        'Автор обещал, что в последней главе всё прояснится. Не прояснилось.',
+        'The author promised it would all become clear in the last chapter. It didn’t.',
+      ],
+      [
+        'Przeprowadzka to nowy *rozdział* w życiu, na razie pełen kartonów.',
+        'Переезд – это новая глава в жизни, пока что полная коробок.',
+        'Moving house is a new chapter in life, so far full of cardboard boxes.',
+      ],
+    ],
+    [
+      ['zamknąć ten *rozdział*', 'перевернуть эту страницу жизни', 'to close that chapter'],
+      ['tytuł *rozdziału*', 'название главы', 'the chapter title'],
+    ],
+    [
+      'Глава книги – rozdział, а не głowa. Зато глава государства и глава семьи – głowa państwa, głowa rodziny.',
+      'A chapter is a rozdział. Głowa is a head, also in głowa państwa, a head of state.',
+    ]
+  ),
+  zdanie: page(
+    [
+      'Kilka słów, które razem coś mówią. A „moim zdaniem” to „ja tak myślę”.',
+      'Несколько слов, которые вместе что-то сообщают. А moim zdaniem значит «по-моему».',
+      'A group of words that says something. And moim zdaniem means “in my opinion”.',
+    ],
+    [
+      ['krótkie *zdanie*', 'короткое предложение', 'a short sentence'],
+      ['moim *zdaniem*', 'по-моему', 'in my opinion'],
+      ['przetłumaczyć pięć *zdań*', 'перевести пять предложений', 'to translate five sentences'],
+      [
+        'błąd w drugim *zdaniu*',
+        'ошибка во втором предложении',
+        'a mistake in the second sentence',
+      ],
+      ['zmienić *zdanie*', 'передумать', 'to change your mind'],
+    ],
+    [
+      [
+        'Proszę przeczytać to *zdanie* jeszcze raz, tylko wolniej.',
+        'Прочитайте, пожалуйста, это предложение ещё раз, только помедленнее.',
+        'Please read that sentence again, just more slowly.',
+      ],
+      [
+        'Moim *zdaniem* zupie brakuje soli, a kucharzowi komplementu.',
+        'По-моему, супу не хватает соли, а повару – комплимента.',
+        'In my opinion the soup needs salt and the cook needs a compliment.',
+      ],
+      [
+        'Teodor ma własne *zdanie* na każdy temat i osobny segregator na dowody.',
+        'У Теодора есть своё мнение по любому вопросу и отдельная папка с доказательствами.',
+        'Teodor has an opinion on everything and a separate binder for the evidence.',
+      ],
+    ],
+    [
+      ['ułożyć *zdanie*', 'составить предложение', 'to make up a sentence'],
+      ['być innego *zdania*', 'быть другого мнения', 'to think otherwise'],
+      ['zapytać kogoś o *zdanie*', 'спросить чьё-то мнение', 'to ask somebody’s opinion'],
+    ],
+    [
+      'Предложение купить или пойти в кино – не zdanie, а oferta или propozycja. Zdanie – это фраза или мнение.',
+      'A sentence in grammar is zdanie. A court sentence is wyrok, not zdanie.',
+    ]
+  ),
+  znaczenie: page(
+    [
+      'To, co słowo albo znak chce powiedzieć. Także to, czy coś jest ważne.',
+      'То, что означает слово или знак. А ещё – насколько что-то важно.',
+      'What a word or a sign stands for. Also how much something matters.',
+    ],
+    [
+      ['*znaczenie* słowa', 'значение слова', 'the meaning of a word'],
+      ['to nie ma *znaczenia*', 'это не имеет значения', 'it doesn’t matter'],
+      ['słowo o dwóch *znaczeniach*', 'слово с двумя значениями', 'a word with two meanings'],
+      ['to ma duże *znaczenie*', 'это очень важно', 'that matters a lot'],
+      ['w tym *znaczeniu*', 'в этом смысле', 'in this sense'],
+    ],
+    [
+      [
+        'Kolor teczki nie ma *znaczenia*, ważne, żeby były w niej dokumenty.',
+        'Цвет папки не имеет значения, главное – чтобы в ней были документы.',
+        'The colour of the folder doesn’t matter, as long as the documents are in it.',
+      ],
+      [
+        'Znasz *znaczenie* tego skrótu, czy mam sprawdzić w internecie?',
+        'Ты знаешь, что означает это сокращение, или мне посмотреть в интернете?',
+        'Do you know what this abbreviation means, or shall I look it up?',
+      ],
+      [
+        'Dla pana Rudka ogromne *znaczenie* ma to, z której strony łóżka stoi budzik.',
+        'Для Рудека крайне важно, с какой стороны кровати стоит будильник.',
+        'To Rudek it matters enormously which side of the bed the alarm clock is on.',
+      ],
+    ],
+    [
+      ['mieć *znaczenie*', 'иметь значение', 'to matter'],
+      ['*znaczenie* przenośne', 'переносное значение', 'a figurative meaning'],
+    ]
+  ),
+  tłumaczenie: page(
+    [
+      'Ten sam tekst w innym języku. Czasem też wyjaśnianie, dlaczego coś się stało.',
+      'Тот же текст на другом языке. Иногда ещё и объяснение, почему так вышло.',
+      'The same text in another language. Sometimes also an explanation of why something happened.',
+    ],
+    [
+      ['*tłumaczenie* na polski', 'перевод на польский', 'a translation into Polish'],
+      ['biuro *tłumaczeń*', 'бюро переводов', 'a translation agency'],
+      [
+        'czekam na *tłumaczenie* aktu urodzenia',
+        'жду перевода свидетельства о рождении',
+        'I’m waiting for the translation of my birth certificate',
+      ],
+      [
+        'w tym *tłumaczeniu* są błędy',
+        'в этом переводе есть ошибки',
+        'there are mistakes in this translation',
+      ],
+      [
+        'pomóc komuś z *tłumaczeniem*',
+        'помочь кому-то с переводом',
+        'to help somebody with a translation',
+      ],
+    ],
+    [
+      [
+        '*Tłumaczenie* przysięgłe będzie gotowe w czwartek po południu.',
+        'Присяжный перевод будет готов в четверг после обеда.',
+        'The sworn translation will be ready on Thursday afternoon.',
+      ],
+      [
+        'Czytam tę powieść w *tłumaczeniu*, bo oryginał jest po japońsku.',
+        'Я читаю этот роман в переводе, потому что оригинал на японском.',
+        'I’m reading this novel in translation, as the original is in Japanese.',
+      ],
+      [
+        'Pana Rudka nie przekonały żadne *tłumaczenia*: hałas to hałas.',
+        'Никакие объяснения Рудека не убедили: шум есть шум.',
+        'No explanation would convince Rudek: noise is noise.',
+      ],
+    ],
+    [
+      ['*tłumaczenie* przysięgłe', 'присяжный (заверенный) перевод', 'a sworn translation'],
+      ['*tłumaczenie* słowo w słowo', 'дословный перевод', 'a word-for-word translation'],
+    ],
+    [
+      'Tłumaczenie – это ещё и «объяснение, оправдание»: dość tych tłumaczeń – «хватит оправдываться».',
+      'Tłumaczenie can also mean an explanation or an excuse: dość tych tłumaczeń, “enough excuses”.',
+    ]
+  ),
+  błąd: page(
+    [
+      'Coś napisane, policzone albo zrobione nie tak, jak trzeba.',
+      'Что-то написано, посчитано или сделано не так, как надо.',
+      'Something written, counted or done the wrong way.',
+    ],
+    [
+      ['popełnić *błąd*', 'совершить ошибку', 'to make a mistake'],
+      ['tekst bez *błędów*', 'текст без ошибок', 'a text without mistakes'],
+      ['uczyć się na *błędach*', 'учиться на ошибках', 'to learn from your mistakes'],
+      ['jesteś w *błędzie*', 'ты ошибаешься', 'you’re mistaken'],
+      ['z jednym *błędem*', 'с одной ошибкой', 'with one mistake'],
+    ],
+    [
+      [
+        'Przed wysłaniem maila sprawdź, czy nie ma w nim *błędów*.',
+        'Перед отправкой проверь, нет ли в письме ошибок.',
+        'Before you send the email, check it for mistakes.',
+      ],
+      [
+        'Program podkreślił moje nazwisko jako *błąd*. Trochę to zabolało.',
+        'Программа подчеркнула мою фамилию как ошибку. Было немного обидно.',
+        'The program underlined my surname as a mistake. That stung a little.',
+      ],
+      [
+        'Dzejson przyznał się do *błędu*: grzywka miała być krótsza, ale nie aż tak.',
+        'Джейсон признал ошибку: чёлка должна была стать короче, но не настолько.',
+        'Dzejson owned up to his mistake: the fringe was meant to be shorter, but not that short.',
+      ],
+    ],
+    [
+      ['*błąd* ortograficzny', 'орфографическая ошибка', 'a spelling mistake'],
+      ['przez *błąd* w systemie', 'из-за сбоя в системе', 'because of a system error'],
+    ],
+    [
+      'Гласная меняется: błąd, но błędu, błędy, błędów.',
+      'The vowel changes: błąd in the nominative, but błędu, błędy, błędów.',
+    ]
+  ),
+  biegle: page(
+    [
+      'Płynnie i bez trudu, tak że nie trzeba szukać słów.',
+      'Гладко и без труда, не подыскивая слова. Так пишут и в резюме.',
+      'Smoothly and without effort, without hunting for words. You’ll see it on CVs too.',
+    ],
+    [
+      ['mówić *biegle* po polsku', 'свободно говорить по-польски', 'to speak Polish fluently'],
+      ['*biegle* czytać nuty', 'бегло читать ноты', 'to read music fluently'],
+      [
+        '*biegle* władać hiszpańskim',
+        'свободно владеть испанским',
+        'to have a fluent command of Spanish',
+      ],
+      ['pisać *biegle* na klawiaturze', 'быстро печатать на клавиатуре', 'to be a fluent typist'],
+    ],
+    [
+      [
+        'W ogłoszeniu napisali, że trzeba *biegle* znać niemiecki.',
+        'В объявлении написано, что нужно свободно знать немецкий.',
+        'The advert says you need fluent German.',
+      ],
+      [
+        'Chcę za rok mówić *biegle*, żeby kłócić się w urzędzie bez słownika.',
+        'Через год хочу говорить свободно, чтобы спорить в учреждении без словаря.',
+        'In a year I want to be fluent enough to argue at the office without a dictionary.',
+      ],
+      [
+        'Nasza sąsiadka *biegle* tłumaczy, co chce powiedzieć niemowlę.',
+        'Наша соседка свободно переводит с младенческого.',
+        'Our neighbour is a fluent translator of baby talk.',
+      ],
+    ],
+    [
+      ['*biegle* w mowie i piśmie', 'свободно, устно и письменно', 'fluent in speech and writing'],
+      [
+        '*biegle* posługiwać się językiem',
+        'свободно пользоваться языком',
+        'to use a language fluently',
+      ],
+    ],
+    [
+      '«Бегло просмотреть», то есть наскоро, – это przejrzeć pobieżnie. Biegle значит только «умело и свободно».',
+      'Biegle means with skill and ease. To skim something quickly is przejrzeć pobieżnie.',
+    ]
+  ),
+  poziom: page(
+    [
+      'To, jak wysoko coś jest albo jak dobrze ktoś coś umie.',
+      'Насколько высоко что-то находится или насколько хорошо человек что-то умеет.',
+      'How high something is, or how good somebody is at it.',
+    ],
+    [
+      ['*poziom* B2', 'уровень B2', 'level B2'],
+      ['test *poziomu*', 'тест на уровень', 'a placement test'],
+      ['na średnim *poziomie*', 'на среднем уровне', 'at intermediate level'],
+      ['trzy *poziomy* kursu', 'три уровня курса', 'three course levels'],
+      ['grupy o różnych *poziomach*', 'группы разных уровней', 'groups of different levels'],
+    ],
+    [
+      [
+        'Przed zapisami trzeba zrobić test, żeby sprawdzić swój *poziom*.',
+        'Перед записью нужно пройти тест, чтобы узнать свой уровень.',
+        'Before signing up you take a test to find out your level.',
+      ],
+      [
+        'Parking jest na *poziomie* minus dwa, obok windy.',
+        'Парковка на минус втором этаже, рядом с лифтом.',
+        'The car park is on level minus two, next to the lift.',
+      ],
+      [
+        'W tej grze utknęłam na piątym *poziomie* i udaję, że tak miało być.',
+        'В этой игре я застряла на пятом уровне и делаю вид, что так и задумано.',
+        'I’m stuck on level five of this game and pretending that was the plan.',
+      ],
+    ],
+    [
+      ['*poziom* zaawansowany', 'продвинутый уровень', 'advanced level'],
+      ['trzymać *poziom*', 'держать планку', 'to keep up the standard'],
+    ]
+  ),
+  postęp: page(
+    [
+      'To, że coś idzie do przodu i dziś umiesz więcej niż wczoraj.',
+      'Когда дело движется вперёд и сегодня получается лучше, чем вчера.',
+      'Things moving forward: you can do more today than you could yesterday.',
+    ],
+    [
+      ['robić *postępy*', 'делать успехи', 'to make progress'],
+      ['nie ma żadnego *postępu*', 'нет никакого прогресса', 'there’s no progress at all'],
+      ['*postęp* prac', 'ход работ', 'the progress of the work'],
+      ['cieszyć się z *postępów*', 'радоваться успехам', 'to be pleased with the progress'],
+      [
+        'za *postępem* trudno nadążyć',
+        'за прогрессом трудно угнаться',
+        'it’s hard to keep up with progress',
+      ],
+    ],
+    [
+      [
+        'Lektorka mówi, że robisz *postępy*, zwłaszcza w wymowie.',
+        'Преподавательница говорит, что у тебя успехи, особенно в произношении.',
+        'The teacher says you’re making progress, especially with pronunciation.',
+      ],
+      [
+        'W aplikacji widać *postęp*: zielony pasek doszedł już do połowy.',
+        'В приложении виден прогресс: зелёная полоска дошла уже до середины.',
+        'The app shows your progress: the green bar is already halfway.',
+      ],
+      [
+        'Pan Rudek nie wierzy w *postęp*, ale pilota do rolet używa.',
+        'В прогресс Рудек не верит, но пультом от жалюзи пользуется.',
+        'Rudek doesn’t believe in progress, but he does use the remote for his blinds.',
+      ],
+    ],
+    [
+      ['*postęp* techniczny', 'технический прогресс', 'technical progress'],
+      ['robić *postępy* w nauce', 'делать успехи в учёбе', 'to get on well with your studies'],
+    ],
+    [
+      'Postęp – не «поступок». Поступок – это czyn или postępek.',
+      'Postęp is progress. A deed is czyn or postępek.',
+    ]
+  ),
+  uczelnia: page(
+    [
+      'Szkoła po maturze: uniwersytet, politechnika albo akademia.',
+      'Учебное заведение после школы: университет, технический вуз или академия.',
+      'A school you go to after your final exams: a university or a college.',
+    ],
+    [
+      ['państwowa *uczelnia*', 'государственный вуз', 'a state university'],
+      ['studiować na dobrej *uczelni*', 'учиться в хорошем вузе', 'to study at a good university'],
+      ['wybrać *uczelnię*', 'выбрать вуз', 'to choose a university'],
+      ['ranking *uczelni*', 'рейтинг вузов', 'a ranking of universities'],
+      ['list z *uczelni*', 'письмо из университета', 'a letter from the university'],
+      ['umowa między *uczelniami*', 'соглашение между вузами', 'an agreement between universities'],
+    ],
+    [
+      [
+        'Na której *uczelni* studiujesz i na którym roku?',
+        'В каком вузе ты учишься и на каком курсе?',
+        'Which university are you at, and what year are you in?',
+      ],
+      [
+        'Rekrutacja na *uczelnie* rusza zwykle w czerwcu i odbywa się przez internet.',
+        'Приём в вузы обычно начинается в июне и проходит через интернет.',
+        'University admissions usually open in June and are done online.',
+      ],
+      [
+        'Po dwudziestu latach wróciłam na *uczelnię* i szukam tablicy z kredą.',
+        'Через двадцать лет я вернулась в университет и ищу доску с мелом.',
+        'After twenty years I’m back at university, looking for the blackboard and chalk.',
+      ],
+    ],
+    [
+      ['*uczelnia* wyższa', 'высшее учебное заведение', 'a higher education institution'],
+      ['na *uczelni*', 'в университете', 'at university'],
+    ],
+    [
+      'Uczelnia – не «училище», это именно вуз. И предлог здесь na: na uczelni, na uniwersytecie.',
+      'Polish uses na with it: na uczelni means at university.',
+    ]
+  ),
+  stypendium: page(
+    [
+      'Pieniądze, które dostaje student albo naukowiec, żeby mógł się uczyć.',
+      'Деньги, которые платят студенту или учёному, чтобы он мог учиться и работать.',
+      'Money paid to a student or a researcher so that they can study.',
+    ],
+    [
+      ['dostać *stypendium*', 'получить стипендию', 'to get a scholarship'],
+      ['studentka na *stypendium*', 'студентка-стипендиатка', 'a student on a scholarship'],
+      ['wniosek o *stypendium*', 'заявление на стипендию', 'a scholarship application'],
+      ['komisja do spraw *stypendiów*', 'стипендиальная комиссия', 'the scholarship committee'],
+      ['informacje o *stypendiach*', 'информация о стипендиях', 'information about scholarships'],
+      ['dwa różne *stypendia*', 'две разные стипендии', 'two different scholarships'],
+    ],
+    [
+      [
+        'Wnioski o *stypendium* można składać do końca października.',
+        'Заявления на стипендию принимаются до конца октября.',
+        'You can apply for a scholarship until the end of October.',
+      ],
+      [
+        'Syn policzył, że *stypendium* wystarczy mu na bilet miesięczny i dwie zupy.',
+        'Сын подсчитал, что стипендии ему хватит на проездной и две тарелки супа.',
+        'My son worked out that his scholarship covers a monthly pass and two bowls of soup.',
+      ],
+      [
+        'Koleżanka wyjechała na *stypendium* do Lizbony i przysyła same słoneczne zdjęcia.',
+        'Подруга уехала по стипендии в Лиссабон и присылает только солнечные фото.',
+        'A friend went to Lisbon on a scholarship and sends nothing but sunny photos.',
+      ],
+    ],
+    [
+      ['*stypendium* naukowe', 'стипендия за отличную учёбу', 'a merit scholarship'],
+      ['przyznać *stypendium*', 'назначить стипендию', 'to award a scholarship'],
+    ],
+    [
+      'В единственном числе stypendium не склоняется: nie mam stypendium, ze stypendium.',
+      'In the singular stypendium never changes. Only the plural takes endings: stypendia, stypendiów.',
+    ]
+  ),
+  przedmiot: page(
+    [
+      'Matematyka albo historia w szkole. A także po prostu jakaś rzecz.',
+      'Математика или история в школе. А ещё просто любая вещь.',
+      'Maths or history at school. It also means simply a thing.',
+    ],
+    [
+      ['szkolny *przedmiot*', 'школьный предмет', 'a school subject'],
+      ['ocena z tego *przedmiotu*', 'оценка по этому предмету', 'a mark in this subject'],
+      ['osiem *przedmiotów* w semestrze', 'восемь предметов в семестре', 'eight subjects a term'],
+      ['znaleziony *przedmiot*', 'найденная вещь', 'a found object'],
+      [
+        'interesować się tym *przedmiotem*',
+        'интересоваться этим предметом',
+        'to be interested in this subject',
+      ],
+    ],
+    [
+      [
+        'Jaki *przedmiot* sprawiał ci w szkole najwięcej kłopotów?',
+        'Какой предмет в школе давался тебе труднее всего?',
+        'Which subject gave you the most trouble at school?',
+      ],
+      [
+        'Ostre *przedmioty* trzeba wyjąć z bagażu podręcznego.',
+        'Острые предметы нужно убрать из ручной клади.',
+        'Sharp objects have to come out of your hand luggage.',
+      ],
+      [
+        'Profesor wykłada trzy *przedmioty* i czasem zaczyna jeden w sali drugiego.',
+        'Профессор читает три предмета и иногда начинает один в аудитории другого.',
+        'The professor teaches three subjects and sometimes starts one in another’s classroom.',
+      ],
+    ],
+    [
+      ['*przedmiot* obowiązkowy', 'обязательный предмет', 'a compulsory subject'],
+      ['*przedmiot* codziennego użytku', 'предмет обихода', 'an everyday object'],
+    ]
+  ),
+  wiedza: page(
+    [
+      'Wszystko, co ktoś wie, bo się tego nauczył albo to przeżył.',
+      'Всё, что человек знает, потому что выучил это или пережил.',
+      'Everything somebody knows from study or experience.',
+    ],
+    [
+      ['ogólna *wiedza*', 'общие знания', 'general knowledge'],
+      ['brak *wiedzy*', 'нехватка знаний', 'a lack of knowledge'],
+      ['zdobywać *wiedzę*', 'получать знания', 'to gain knowledge'],
+      ['z taką *wiedzą*', 'с такими знаниями', 'with knowledge like that'],
+      ['bez mojej *wiedzy*', 'без моего ведома', 'without my knowledge'],
+    ],
+    [
+      [
+        'Do tej pracy potrzebna jest podstawowa *wiedza* o komputerach.',
+        'Для этой работы нужны базовые знания о компьютерах.',
+        'This job calls for basic computer knowledge.',
+      ],
+      [
+        'Karolina wie wszystko o wszystkich w kamienicy i chętnie dzieli się tą *wiedzą*.',
+        'Каролина всё знает обо всех в доме и охотно делится этими знаниями.',
+        'Karolina knows all about everyone in the building and is happy to share that knowledge.',
+      ],
+      [
+        'Egzamin sprawdza *wiedzę*, a nie to, jak ładnie ktoś trzyma długopis.',
+        'Экзамен проверяет знания, а не то, как красиво человек держит ручку.',
+        'The exam tests knowledge, not how nicely you hold your pen.',
+      ],
+    ],
+    [
+      ['sprawdzian *wiedzy*', 'проверка знаний', 'a test of knowledge'],
+      ['zgodnie z moją *wiedzą*', 'насколько мне известно', 'as far as I know'],
+    ],
+    [
+      'Русские «знания» – по-польски единственное число: duża wiedza, sprawdzić wiedzę.',
+      'Like “knowledge” in English, wiedza is normally singular.',
+    ]
+  ),
+  korepetycje: page(
+    [
+      'Prywatne lekcje po szkole, zwykle tylko dla jednego ucznia.',
+      'Частные уроки после школы, обычно один на один.',
+      'Private lessons outside school, usually one to one.',
+    ],
+    [
+      ['brać *korepetycje*', 'заниматься с репетитором', 'to have private lessons'],
+      ['udzielać *korepetycji*', 'давать частные уроки', 'to give private lessons'],
+      ['dzięki *korepetycjom*', 'благодаря занятиям с репетитором', 'thanks to private lessons'],
+      ['pieniądze z *korepetycji*', 'заработок репетитора', 'money from tutoring'],
+      ['być na *korepetycjach*', 'быть на занятии у репетитора', 'to be at a private lesson'],
+    ],
+    [
+      [
+        'Studentka matematyki dorabia *korepetycjami* w weekendy.',
+        'Студентка-математик подрабатывает по выходным репетиторством.',
+        'A maths student earns extra money by tutoring at weekends.',
+      ],
+      [
+        'Szukam *korepetycji* z polskiego, najlepiej przez internet i wieczorem.',
+        'Ищу репетитора по польскому, лучше всего онлайн и вечером.',
+        'I’m looking for Polish lessons, ideally online and in the evening.',
+      ],
+      [
+        'Dzejson wziął *korepetycje* z angielskiego, żeby rozmawiać z klientami o przedziałku.',
+        'Джейсон стал брать уроки английского, чтобы обсуждать с клиентами пробор.',
+        'Dzejson took English lessons so he could discuss partings with his clients.',
+      ],
+    ],
+    [
+      ['*korepetycje* z matematyki', 'уроки с репетитором по математике', 'maths tuition'],
+      ['dawać *korepetycje*', 'заниматься репетиторством', 'to tutor'],
+    ],
+    [
+      'Korepetycje – не «репетиция». Репетиция в театре или хоре – próba.',
+      'Korepetycje are private lessons. A rehearsal is próba.',
+    ]
+  ),
+  ściąga: page(
+    [
+      'Mała karteczka z podpowiedziami, której na egzaminie mieć nie wolno.',
+      'Маленький листок с подсказками, который на экзамене иметь нельзя.',
+      'A small slip of paper with answers that you’re not allowed to have in an exam.',
+    ],
+    [
+      ['robić *ściągi*', 'писать шпаргалки', 'to make cheat sheets'],
+      ['korzystać ze *ściągi*', 'пользоваться шпаргалкой', 'to use a cheat sheet'],
+      [
+        'złapać kogoś ze *ściągą*',
+        'поймать кого-то со шпаргалкой',
+        'to catch somebody with a cheat sheet',
+      ],
+      ['pełne kieszenie *ściąg*', 'полные карманы шпаргалок', 'pockets full of cheat sheets'],
+      [
+        'schować *ściągę* do buta',
+        'спрятать шпаргалку в ботинок',
+        'to hide a cheat sheet in your shoe',
+      ],
+    ],
+    [
+      [
+        'Za *ściągę* na klasówce można od razu dostać jedynkę.',
+        'За шпаргалку на контрольной можно сразу получить единицу, самую низкую оценку.',
+        'A cheat sheet in a class test can get you a one, the lowest mark, on the spot.',
+      ],
+      [
+        'Przed rozmową o pracę zrobiłam sobie *ściągę* z najważniejszymi pytaniami.',
+        'Перед собеседованием я сделала себе памятку с главными вопросами.',
+        'Before the job interview I made myself a crib with the main questions.',
+      ],
+      [
+        'Jego *ściąga* miała dwanaście stron i spis treści.',
+        'Его шпаргалка занимала двенадцать страниц и имела оглавление.',
+        'His cheat sheet ran to twelve pages and had a table of contents.',
+      ],
+    ],
+    [
+      ['*ściąga* z gramatyki', 'шпаргалка по грамматике', 'a grammar crib'],
+      ['gotowa *ściąga*', 'готовая шпаргалка', 'a ready-made crib'],
+    ],
+    [
+      'Шпаргалка – ściąga. Польское szpargały – это старые бумажки и прочий хлам.',
+      'A crib is ściąga. The similar-looking szpargały means old papers and junk.',
+    ]
+  ),
+  sprawdzian: page(
+    [
+      'Krótszy egzamin w szkole, po którym dostaje się ocenę.',
+      'Письменная проверка в школе на урок или меньше, за неё ставят оценку.',
+      'A short written test at school that you get a mark for.',
+    ],
+    [
+      ['pisać *sprawdzian*', 'писать контрольную', 'to sit a test'],
+      ['przed *sprawdzianem*', 'перед контрольной', 'before the test'],
+      ['wyniki *sprawdzianu*', 'результаты контрольной', 'the test results'],
+      ['dwa *sprawdziany* w tygodniu', 'две контрольные в неделю', 'two tests a week'],
+      ['na *sprawdzianie*', 'на контрольной', 'in the test'],
+    ],
+    [
+      [
+        'Nauczyciel zapowiedział *sprawdzian* z ułamków na piątek.',
+        'Учитель объявил, что в пятницу будет контрольная по дробям.',
+        'The teacher announced a fractions test for Friday.',
+      ],
+      [
+        'Przed *sprawdzianem* córka uczy się do późna, a rano wszystko powtarza przy śniadaniu.',
+        'Перед контрольной дочь занимается допоздна, а утром всё повторяет за завтраком.',
+        'Before a test my daughter studies late and goes over it all again at breakfast.',
+      ],
+      [
+        'Śnieg w kwietniu to dobry *sprawdzian* cierpliwości kierowców.',
+        'Снег в апреле – хорошая проверка терпения водителей.',
+        'Snow in April is a fine test of drivers’ patience.',
+      ],
+    ],
+    [
+      ['*sprawdzian* z chemii', 'контрольная по химии', 'a chemistry test'],
+      ['zapowiedziany *sprawdzian*', 'объявленная заранее контрольная', 'a scheduled test'],
+    ]
+  ),
+  policzyć: page(
+    [
+      'Dodać liczby albo sprawdzić, ile czegoś jest.',
+      'Сложить числа или узнать, сколько чего-то есть.',
+      'To add numbers up or find out how many there are.',
+    ],
+    [
+      ['*policz* do dziesięciu', 'сосчитай до десяти', 'count to ten'],
+      ['*liczę* pieniądze', 'пересчитываю деньги', 'I’m counting the money'],
+      ['*policzyli* nam za dużo', 'с нас взяли лишнее', 'they overcharged us'],
+      ['*liczymy* na ciebie', 'мы на тебя рассчитываем', 'we’re counting on you'],
+      ['czy już *policzyłeś*?', 'уже посчитано?', 'have you counted it yet?'],
+    ],
+    [
+      [
+        'Kelner *policzył* nam dwie kawy, a wypiliśmy jedną.',
+        'Официант посчитал нам два кофе, а выпили мы один.',
+        'The waiter charged us for two coffees, and we’d had one.',
+      ],
+      [
+        'Kiedy *policzę* do trzech, wszystkie klocki mają być w pudełku.',
+        'Когда досчитаю до трёх, все кубики должны быть в коробке.',
+        'By the time I count to three, all the blocks must be in the box.',
+      ],
+      [
+        'Pan Rudek *liczył* barany, ale przy setce zaczął sprawdzać, czy któregoś nie pominął.',
+        'Рудек считал овец, но на сотой начал проверять, не пропустил ли какую-нибудь.',
+        'Rudek was counting sheep, but at a hundred he started checking he hadn’t missed one.',
+      ],
+    ],
+    [
+      ['*liczyć* na pomoc', 'рассчитывать на помощь', 'to count on help'],
+      ['*policzyć* w pamięci', 'посчитать в уме', 'to work out in your head'],
+    ],
+    [
+      '«Я считаю, что…» – не liczę, а uważam albo myślę. Liczyć na значит «рассчитывать на».',
+      'To “reckon that” is uważać, not liczyć. Liczyć na means to count on.',
+    ]
+  ),
+  opanować: page(
+    [
+      'Nauczyć się czegoś dobrze. A „opanuj się” to „uspokój się”.',
+      'Как следует чему-то научиться. А opanuj się – это «возьми себя в руки».',
+      'To learn something properly. And opanuj się means “pull yourself together”.',
+    ],
+    [
+      ['*opanować* język', 'освоить язык', 'to master a language'],
+      ['*opanuj* się', 'возьми себя в руки', 'pull yourself together'],
+      ['*opanowałem* nowy program', 'я освоил новую программу', 'I’ve mastered the new program'],
+      [
+        'powoli *opanowuję* czasy',
+        'понемногу осваиваю времена',
+        'I’m slowly getting the hang of the tenses',
+      ],
+      [
+        'strażacy *opanowali* pożar',
+        'пожарные взяли огонь под контроль',
+        'firefighters got the fire under control',
+      ],
+    ],
+    [
+      [
+        'Po miesiącu nowy pracownik *opanował* kasę i przestał się jej bać.',
+        'Через месяц новый сотрудник освоил кассу и перестал её бояться.',
+        'After a month the new employee had mastered the till and stopped fearing it.',
+      ],
+      [
+        'Bociana z trudem *opanowała* śmiech, kiedy w środku arii zadzwonił czyjś telefon.',
+        'Бочана с трудом сдержала смех, когда посреди арии у кого-то зазвонил телефон.',
+        'Bociana could barely keep from laughing when a phone rang in the middle of her aria.',
+      ],
+      [
+        'Tej gramatyki nie da się *opanować* w jeden wieczór, ale w dziesięć już tak.',
+        'Эту грамматику за один вечер не освоить, а за десять – вполне.',
+        'You can’t master this grammar in one evening, but in ten you can.',
+      ],
+    ],
+    [
+      ['*opanować* materiał', 'усвоить материал', 'to get on top of the material'],
+      ['*opanować* emocje', 'справиться с эмоциями', 'to control your feelings'],
+    ],
+    [
+      '«Овладеть языком» – opanować język, с винительным, а не с творительным.',
+      'Opanować takes a plain object in the accusative: opanować język.',
+    ]
+  ),
+  sprawdzić: page(
+    [
+      'Zobaczyć, czy coś jest dobrze albo czy jest tak, jak myślisz.',
+      'Посмотреть, всё ли в порядке и так ли обстоит дело, как кажется.',
+      'To have a look and make sure something is right, or is as you think.',
+    ],
+    [
+      ['*sprawdź* w internecie', 'посмотри в интернете', 'look it up online'],
+      ['*sprawdzam* pocztę', 'проверяю почту', 'I’m checking my email'],
+      [
+        'nauczycielka *sprawdza* zeszyty',
+        'учительница проверяет тетради',
+        'the teacher is marking the exercise books',
+      ],
+      ['już *sprawdziliśmy*', 'мы уже проверили', 'we’ve already checked'],
+      ['czy ktoś to *sprawdził*?', 'это кто-нибудь проверял?', 'has anyone checked this?'],
+    ],
+    [
+      [
+        '*Sprawdź*, o której odjeżdża ostatni pociąg do Gdyni.',
+        'Посмотри, во сколько уходит последний поезд в Гдыню.',
+        'Check what time the last train to Gdynia leaves.',
+      ],
+      [
+        'Kontroler *sprawdzał* bilety, a pan obok nagle bardzo mocno zasnął.',
+        'Контролёр проверял билеты, а мужчина рядом внезапно очень крепко уснул.',
+        'The inspector was checking tickets, and the man beside me suddenly fell very fast asleep.',
+      ],
+      [
+        'Szarlotka *sprawdza* patyczkiem, czy ciasto jest już upieczone.',
+        'Шарлотка проверяет палочкой, пропёкся ли пирог.',
+        'Szarlotka checks with a skewer whether the cake is done.',
+      ],
+    ],
+    [
+      ['*sprawdzić* bilety', 'проверить билеты', 'to check tickets'],
+      ['*sprawdzić* się w praktyce', 'оправдать себя на практике', 'to work well in practice'],
+    ],
+    [
+      'С się смысл другой: ten sposób się sprawdza значит «этот способ работает».',
+      'With się it changes: ten sposób się sprawdza means “this method works”.',
+    ]
+  ),
+  podkreślić: page(
+    [
+      'Narysować kreskę pod słowem. A w rozmowie: mocno coś zaznaczyć.',
+      'Провести черту под словом. А в разговоре – особо что-то отметить.',
+      'To draw a line under a word. In speech, to stress a point.',
+    ],
+    [
+      ['*podkreśl* nowe słowa', 'подчеркни новые слова', 'underline the new words'],
+      ['*podkreślam*, że to ważne', 'подчёркиваю: это важно', 'I must stress that this matters'],
+      [
+        'dyrektorka *podkreśliła*, że to pilne',
+        'директор подчеркнула, что это срочно',
+        'the head teacher stressed that it was urgent',
+      ],
+      [
+        'zawsze *podkreślają* swoją rolę',
+        'вечно подчёркивают свою роль',
+        'they always play up their part',
+      ],
+    ],
+    [
+      [
+        'Czerwonym długopisem *podkreślam* tylko to, co trzeba jeszcze powtórzyć.',
+        'Красной ручкой я подчёркиваю только то, что нужно ещё повторить.',
+        'I only underline in red what I still need to revise.',
+      ],
+      [
+        'Teodor *podkreślił* datę dwiema równymi kreskami, oczywiście od linijki.',
+        'Теодор подчеркнул дату двумя ровными чертами, разумеется по линейке.',
+        'Teodor underlined the date with two neat lines, with a ruler, naturally.',
+      ],
+      [
+        'Właściciel *podkreślił*, że mieszkanie jest ciche, i wtedy przejechał tramwaj.',
+        'Хозяин подчеркнул, что квартира тихая, и тут мимо проехал трамвай.',
+        'The landlord stressed that the flat was quiet, and just then a tram went by.',
+      ],
+    ],
+    [
+      ['*podkreślić* na czerwono', 'подчеркнуть красным', 'to underline in red'],
+      ['warto *podkreślić*', 'стоит подчеркнуть', 'it’s worth stressing'],
+    ]
+  ),
 };

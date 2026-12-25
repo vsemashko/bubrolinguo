@@ -1,6 +1,6 @@
-import type { Glyph } from '../../../ui/Key';
 import type { Gap, Word } from '../../vocabulary.ts';
-import { noun, other, verb } from './make.ts';
+import { noun, verb, other } from './make.ts';
+import type { Sign } from './signs.ts';
 
 export const vocabulary: Word[] = [
   other(
@@ -51,21 +51,21 @@ export const vocabulary: Word[] = [
     'беспокоиться, переживать',
     'to worry',
     'Nie *martw się*, profesor na pewno wróci. Zostawił tu buty.',
-    { also: ['niepokoić się', 'przejmować się'], pair: 'zmartwić się', like: ['denerwować się'] }
+    { also: ['niepokoić się', 'przejmować się'], like: ['denerwować się'], pair: 'zmartwić się' }
   ),
   verb(
     'denerwować się',
     'нервничать, злиться',
     'to be nervous, to get annoyed',
     'Bociana *denerwuje się* przed koncertem, a sąsiedzi – w trakcie.',
-    { also: ['stresować się', 'złościć się'], pair: 'zdenerwować się', like: ['martwić się'] }
+    { also: ['stresować się', 'złościć się'], like: ['martwić się'], pair: 'zdenerwować się' }
   ),
   verb(
     'nudzić się',
     'скучать от безделья',
     'to be bored',
     'Na zebraniu tak się *nudziłam*, że przeczytałam instrukcję na gaśnicy. Dwa razy.',
-    { pair: 'znudzić się', like: ['tęsknić'] }
+    { like: ['tęsknić'], pair: 'znudzić się' }
   ),
   verb(
     'zaskoczyć',
@@ -79,7 +79,7 @@ export const vocabulary: Word[] = [
     'скучать по кому-то, тосковать',
     'to miss somebody',
     '*Tęsknię* za swoim łóżkiem. Rozstaliśmy się dziś o szóstej rano.',
-    { pair: 'zatęsknić', like: ['nudzić się'] }
+    { like: ['nudzić się'], pair: 'zatęsknić' }
   ),
   verb(
     'żałować',
@@ -103,6 +103,146 @@ export const vocabulary: Word[] = [
     { also: ['plus', 'atut'] }
   ),
   noun('zaufanie', 'доверие', 'trust', 'Mam do was pełne *zaufanie*, ale pączki i tak policzyłam.'),
+  noun(
+    'radość',
+    'радость',
+    'joy',
+    'Bociana śpiewała z *radości* tak głośno, że w całym bloku zadrżały szyby.'
+  ),
+  noun(
+    'strach',
+    'страх',
+    'fear',
+    '*Strach* przed dentystą mija mi zwykle dopiero na schodach, w drodze do domu.'
+  ),
+  verb(
+    'przestraszyć się',
+    'испугаться',
+    'to get scared',
+    'Kot *przestraszył się* odkurzacza i od rana mieszka na szafie.'
+  ),
+  noun(
+    'złość',
+    'злость',
+    'anger',
+    'Ze *złości* kopnęłam walizkę i wtedy okazało się, że w środku są książki.'
+  ),
+  other(
+    'wściekły',
+    'взбешённый',
+    'furious',
+    'Byłam tak *wściekła* na automat z biletami, że kupiłam bilet u człowieka.'
+  ),
+  noun(
+    'ulga',
+    'облегчение',
+    'relief',
+    'Co za *ulga*: to nie moje auto stoi tam z mandatem za wycieraczką.'
+  ),
+  noun(
+    'nadzieja',
+    'надежда',
+    'hope',
+    'Profesor ma *nadzieję*, że okulary same wrócą, i na razie czyta z daleka.'
+  ),
+  noun(
+    'rozczarowanie',
+    'разочарование',
+    'a disappointment',
+    'Nowy serial okazał się *rozczarowaniem*, więc Karolina obejrzała go tylko dwa razy.'
+  ),
+  noun(
+    'zachwyt',
+    'восторг',
+    'delight',
+    'Turyści z *zachwytem* fotografowali zamek, który okazał się hotelem.'
+  ),
+  verb(
+    'wzruszyć się',
+    'растрогаться',
+    'to be moved',
+    'Dzejson *wzruszył się* na reklamie proszku i udawał, że coś mu wpadło do oka.',
+    { pair: 'wzruszać się' }
+  ),
+  other(
+    'wdzięczny',
+    'благодарный',
+    'grateful',
+    'Byłabym *wdzięczna*, gdyby ktoś wreszcie oddał mój parasol.'
+  ),
+  noun(
+    'niepokój',
+    'тревога',
+    'anxiety',
+    'Z *niepokojem* słucham ciszy w pokoju, w którym bawi się troje dzieci.'
+  ),
+  noun(
+    'nastrój',
+    'настроение',
+    'a mood',
+    'Pan Rudek jest dziś w tak dobrym *nastroju*, że aż się o niego martwimy.'
+  ),
+  verb(
+    'cieszyć się',
+    'радоваться',
+    'to be glad',
+    'Babcia *ucieszyła się* z naszej wizyty i od razu uznała, że jesteśmy za chudzi.',
+    { pair: 'ucieszyć się' }
+  ),
+  verb(
+    'śmiać się',
+    'смеяться',
+    'to laugh',
+    'Karolina *śmiała się* na antenie tak długo, że prognozę pogody dokończył za nią kolega.'
+  ),
+  verb(
+    'uwielbiać',
+    'обожать',
+    'to adore',
+    'Szarlotka *uwielbia* gości, zwłaszcza takich, którzy proszą o dokładkę.'
+  ),
+  verb(
+    'nienawidzić',
+    'ненавидеть',
+    'to hate',
+    'Dzejson *nienawidzi* poniedziałków, choć w poniedziałki salon jest zamknięty.'
+  ),
+  noun(
+    'ciekawość',
+    'любопытство',
+    'curiosity',
+    '*Ciekawość* kazała mi otworzyć piekarnik i ciasto natychmiast opadło.'
+  ),
+  other(
+    'wrażliwy',
+    'чувствительный',
+    'sensitive',
+    'Bociana ma tak *wrażliwe* ucho, że słyszy, jak czajnik fałszuje.'
+  ),
+  noun(
+    'odwaga',
+    'смелость',
+    'courage',
+    'Pan Rudek zebrał się na *odwagę* i zapytał sąsiadkę, czy mogłaby śpiewać ciszej.'
+  ),
+  noun(
+    'pewność siebie',
+    'уверенность в себе',
+    'self-confidence',
+    'Dzejson ma tyle *pewności siebie*, że doradza fryzurę nawet pomnikom.'
+  ),
+  noun(
+    'szczęście',
+    'счастье',
+    'happiness, luck',
+    'Do *szczęścia* brakuje mi tylko drugiego koca i żeby nikt nie dzwonił.'
+  ),
+  other(
+    'zadowolony',
+    'довольный',
+    'pleased',
+    'Pan Rudek wyszedł z urzędu *zadowolony*, więc pewnie pomylił budynki.'
+  ),
 ];
 
 export const gaps: Record<string, Gap> = {
@@ -170,17 +310,109 @@ export const gaps: Record<string, Gap> = {
     'Dałam Teodorowi klucze do mieszkania, bo mam do niego pełne ___. I kota, którego trzeba karmić.',
     'zaufanie | skierowanie | doświadczenie',
   ],
+  radość: [
+    'Dzieci aż skakały z ___, bo zamiast sprawdzianu całą klasą poszły na lody.',
+    'radości | rozpaczy | zazdrości',
+  ],
+  strach: [
+    'Ze ___ przed małym pieskiem listonosz wskoczył na płot i nie chciał zejść.',
+    'strachu | śmiechu | wstydu',
+  ],
+  'przestraszyć się': [
+    'Pies tak się ___, gdy w kuchni coś huknęło, że schował się pod łóżkiem.',
+    'przestraszył | ucieszył | wzruszył',
+  ],
+  złość: [
+    'Z trudem opanował ___, kiedy drukarka po raz piąty pożarła mu kartkę.',
+    'złość | radość | wdzięczność',
+  ],
+  wściekły: [
+    'Pan Rudek jest ___, bo ktoś od szóstej rano wierci mu nad głową.',
+    'wściekły | zadowolony | wdzięczny',
+  ],
+  ulga: [
+    'Odetchnęłam z ___, bo klucze, których szukałam od godziny, były w mojej kieszeni.',
+    'ulgą | żalem | niechęcią',
+  ],
+  nadzieja: [
+    'Mam ___, że jutro nie będzie padać, bo inaczej z pikniku zostaną mokre kanapki.',
+    'nadzieję | obawę | pretensję',
+  ],
+  rozczarowanie: [
+    'Nie kryłam ___, bo liczyłam na czekoladki, a w pudełku leżały same guziki.',
+    'rozczarowania | szczęścia | zadowolenia',
+  ],
+  zachwyt: [
+    'Goście patrzyli na tort z takim ___, że nikt nie miał serca go pokroić.',
+    'zachwytem | obrzydzeniem | znudzeniem',
+  ],
+  'wzruszyć się': [
+    'Mama tak się ___, kiedy dostała od nas album ze starymi zdjęciami, że szukała chusteczek.',
+    'wzruszyła | zdenerwowała | przestraszyła',
+  ],
+  wdzięczny: [
+    'Pies ze schroniska patrzył na nią ___ oczami, bo wreszcie dostał miskę i ciepły kąt.',
+    'wdzięcznymi | wściekłymi | znudzonymi',
+  ],
+  niepokój: [
+    'Jest już po północy, a ona nie odbiera telefonu. Rodziców ogarnia coraz większy ___.',
+    'niepokój | spokój | zachwyt',
+  ],
+  nastrój: [
+    'Mam dziś tak świetny ___, że nawet korek na moście nie potrafi mnie zdenerwować.',
+    'nastrój | słuch | refleks',
+  ],
+  'cieszyć się': [
+    'Dzieci ___ się, że w nocy spadł śnieg, i już szukają sanek w piwnicy.',
+    'cieszą | martwią | wstydzą',
+  ],
+  'śmiać się': [
+    'Dowcip był tak śmieszny, że wszyscy ___ się z niego aż do łez.',
+    'śmiali | złościli | nudzili',
+  ],
+  uwielbiać: [
+    'Tak ___ tę piosenkę, że od rana słucham jej w kółko.',
+    'uwielbiam | omijam | wyłączam',
+  ],
+  nienawidzić: [
+    'Tak ___ tego budzika, że najchętniej wyrzuciłabym go przez okno.',
+    'nienawidzę | potrzebuję | pilnuję',
+  ],
+  ciekawość: [
+    'Z ___ zajrzałam do pudełka, chociaż ktoś napisał na nim „nie otwierać”.',
+    'ciekawości | grzeczności | lenistwa',
+  ],
+  wrażliwy: [
+    'Mam ___ skórę, więc po zwykłym proszku do prania od razu robi się czerwona.',
+    'wrażliwą | odporną | grubą',
+  ],
+  odwaga: [
+    'Potrzeba dużo ___, żeby powiedzieć szefowi prosto w oczy, że się myli.',
+    'odwagi | strachu | lenistwa',
+  ],
+  'pewność siebie': [
+    'Po trzech udanych lekcjach jazdy nabrał takiej ___, że zaczął poprawiać instruktora.',
+    'pewności siebie | nieśmiałości | skromności',
+  ],
+  szczęście: [
+    'Co za ___! Spóźniłam się na pociąg, ale on przyjechał jeszcze później i zdążyłam.',
+    'szczęście | rozczarowanie | zmartwienie',
+  ],
+  zadowolony: [
+    'Szefowa przeczytała nasz raport i była tak ___, że od razu dała nam podwyżkę.',
+    'zadowolona | zmartwiona | znudzona',
+  ],
 };
 
-export const signs: Record<string, Glyph> = {
+export const signs: Record<string, Sign> = {
   cierpliwy: 'timer',
   uparty: 'hand-left',
   nieśmiały: 'mic-off',
   leniwy: 'battery-dead',
   szczery: 'chatbox-ellipses',
   zazdrosny: 'eye',
-  dumny: 'medal',
-  'martwić się': 'sad',
+  dumny: 'mdi:account-star',
+  'martwić się': 'mdi:head-alert',
   'denerwować się': 'nuclear',
   'nudzić się': 'ellipsis-horizontal',
   zaskoczyć: 'alert',
@@ -189,4 +421,27 @@ export const signs: Record<string, Glyph> = {
   wada: 'remove-circle',
   zaleta: 'add-circle',
   zaufanie: 'heart-circle',
+  radość: 'mdi:emoticon-excited',
+  strach: 'mdi:spider',
+  'przestraszyć się': 'mdi:ghost',
+  złość: 'mdi:emoticon-devil',
+  wściekły: 'mdi:volcano',
+  ulga: 'mdi:weather-partly-rainy',
+  nadzieja: 'mdi:anchor',
+  rozczarowanie: 'mdi:emoticon-confused',
+  zachwyt: 'mdi:heart-flash',
+  'wzruszyć się': 'mdi:heart-outline',
+  wdzięczny: 'mdi:hands-pray',
+  niepokój: 'mdi:alert-decagram',
+  nastrój: 'mdi:theme-light-dark',
+  'cieszyć się': 'mdi:emoticon-happy',
+  'śmiać się': 'mdi:emoticon-lol',
+  uwielbiać: 'mdi:heart-multiple',
+  nienawidzić: 'mdi:heart-broken',
+  ciekawość: 'mdi:lightbulb-question',
+  wrażliwy: 'mdi:feather',
+  odwaga: 'mdi:shield-crown',
+  'pewność siebie': 'mdi:mirror',
+  szczęście: 'mdi:clover',
+  zadowolony: 'mdi:emoticon-cool',
 };

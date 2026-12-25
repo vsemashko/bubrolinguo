@@ -17,13 +17,27 @@ import morfeusz2
 
 CASES = ['nom', 'gen', 'dat', 'acc', 'inst', 'loc']
 # Marked by SGJP as old, bookish or rare. The usual form wins when there is one.
-MARKED = {'daw.', 'przest.', 'arch.', 'rzad.', 'char.', 'książk.', 'pot.'}
+MARKED = {
+    *('daw.', 'przest.', 'arch.', 'rzad.', 'char.', 'książk.', 'pot.', 'niezal.', 'środ.'),
+    *('monet.', 'po_liczebniku'),
+}
 # The gender people use when the dictionary allows two.
-GENDER = {'pączek': 'm3', 'kwadrans': 'm3', 'kaloryfer': 'm3', 'grafik': 'm3', 'kapeć': 'm3', 'lek': 'm3', 'katar': 'm3', 'plaster': 'm3', 'parasol': 'm3'}
+GENDER = {
+    **{word: 'm3' for word in ('pączek', 'kwadrans', 'kaloryfer', 'grafik', 'kapeć', 'lek', 'katar')},
+    **{word: 'm3' for word in ('plaster', 'parasol', 'kosz', 'młotek', 'gwóźdź', 'kabel', 'paznokieć')},
+    **{word: 'm3' for word in ('powód', 'strach', 'lód')},
+    **{'przodek': 'm1', 'bałwan': 'm2', 'pilot': 'm2'},
+}
 # A person and a thing at once. The table shows the person, and a tap finds the thing too.
 BOTH = {'przewodnik'}
-# Two verbs in one: przestanę, to stop, and not przestoję, to stand through.
-TWINS = {'przestać': '~anę'}
+# Two words in one: przestanę, to stop, and not przestoję, to stand through; rządu, of the
+# government, and not rzędu, of the row.
+TWINS = {
+    **{'przestać': '~anę', 'stać': 'Vp', 'spaść': '~dnę', 'wpaść': '~dnę', 'wysłać': '~ślę'},
+    **{'rząd': '~ądu', 'pas': '~a', 'kantor': 'Sm3', 'sędzia': 'Sm1', 'zamek': '~u'},
+    **{'powód': 'Sm3', 'strach': 'Sm3', 'lód': 'Sm3', 'bałwan': 'Sm2', 'pilot': 'Sm2'},
+    **{'młotek': 'Sm3', 'kabel': 'Sm3'},
+}
 # Correct, but hardly anybody says them.
 RARE = {
     *('piętr', 'lokatorowie', 'zaleli', 'grzeli', 'podleli'),
@@ -31,9 +45,36 @@ RARE = {
     *('przeziąb', 'przeziąbmy', 'przeziąbcie'),
     *('przystanka', 'portfelów', 'cieniów', 'podobien'),
     *('uródź', 'uródźmy', 'uródźcie', 'ródź', 'ródźmy', 'ródźcie', 'pogodź', 'pogodźmy', 'pogodźcie'),
+    *('maście', 'czele', 'proga', 'proszka', 'kurzów', 'koszów', 'gwoźdźmi', 'gałęźmi', 'koszta'),
+    *('współlokatorowie', 'reżyserowie', 'bohaterzy', 'awizów', 'ratuszów', 'tłoka', 'niepokoi'),
+    *('zająców', 'motylów', 'jeżów', 'złodziejów', 'południowi', 'sędzię', 'sędzim'),
+    *('tłumaczów', 'słuchaczów', 'wolontariuszów', 'podgrzeli', 'naleli'),
+    *('zamróź', 'zamróźmy', 'zamróźcie', 'spojrzyj', 'spojrzyjmy', 'spojrzyjcie'),
+    *('zadomowij', 'zadomowijmy', 'zadomowijcie'),
 }
 # The same, by the beginning: zmarźniesz, zmarźliśmy, obleliście.
-RARE_STEMS = ('marźn', 'marźl', 'zmarźn', 'zmarźl', 'obleli', 'wieli', 'zawieli')
+RARE_STEMS = (
+    *('marźn', 'marźl', 'zmarźn', 'zmarźl', 'obleli', 'wieli', 'zawieli', 'odtch'),
+    *('policzeka', 'policzeki', 'policzeko', 'policzeku', 'policzekó'),
+)
+# The same, where the form belongs to another word as well: przyjaźń, friendship.
+RARE_OF = {
+    'przyjaźnić': {'przyjaźń', 'przyjaźńmy', 'przyjaźńcie'},
+    'zaprzyjaźnić': {'zaprzyjaźń', 'zaprzyjaźńmy', 'zaprzyjaźńcie'},
+    'śmiać': {'śmieli'},
+    'akt': {'akta'},
+    'przekonywać': {'przekonyw' + end for end in ('am', 'asz', 'a', 'amy', 'acie', 'ają', 'aj', 'ajmy', 'ajcie')},
+    'pogłaskać': {'pogłask' + end for end in ('am', 'asz', 'a', 'amy', 'acie', 'ają', 'aj', 'ajmy', 'ajcie')},
+    # As if it were an adjective.
+    'odprawa': {'odprawej', 'odprawe', 'odprawych', 'odprawym', 'odprawymi'},
+}
+# The usual one of two forms, when the other one is right in another case.
+USUAL = {
+    **{('krzak', 'sg', 'gen'): 'krzaka', ('bandaż', 'sg', 'gen'): 'bandaża'},
+    **{('odprawa', 'sg', 'acc'): 'odprawę', ('sędzia', 'sg', 'gen'): 'sędziego'},
+    **{('sędzia', 'sg', 'dat'): 'sędziemu', ('sędzia', 'sg', 'acc'): 'sędziego'},
+    **{('śmieć', 'pl', 'nom'): 'śmieci', ('śmieć', 'pl', 'acc'): 'śmieci'},
+}
 # Forms that the dictionary keeps apart, though everybody uses them.
 MORE = {'wnuk': ['wnuki']}
 # Words that are inflected through one of their parts.
@@ -45,8 +86,13 @@ HEADS = {
     'kapcie': 'kapeć',
     'słuchawki': 'słuchawka',
     'nadgodziny': 'nadgodzina',
+    **{'śmieci': 'śmieć', 'narty': 'narta', 'łyżwy': 'łyżwa', 'zakwasy': 'zakwas', 'wąsy': 'wąs'},
+    **{'fajerwerki': 'fajerwerk', 'życzenia': 'życzenie'},
 }
-ONLY_PLURAL = {'plany', 'kapcie', 'słuchawki', 'nadgodziny'}
+ONLY_PLURAL = {
+    *('plany', 'kapcie', 'słuchawki', 'nadgodziny', 'śmieci', 'narty', 'łyżwy', 'zakwasy', 'wąsy'),
+    *('fajerwerki', 'życzenia'),
+}
 # A noun with its adjective: both change. The adjective, the noun, and which of them comes first.
 PAIRS = {
     'złota rączka': ('złoty', 'rączka', True),
@@ -54,15 +100,29 @@ PAIRS = {
     'klatka schodowa': ('schodowy', 'klatka', False),
     'rozmowa kwalifikacyjna': ('kwalifikacyjny', 'rozmowa', False),
     'dowód osobisty': ('osobisty', 'dowód', False),
+    'list polecony': ('polecony', 'list', False),
+    'gra planszowa': ('planszowy', 'gra', False),
+    'sztuczna inteligencja': ('sztuczny', 'inteligencja', True),
+    'wesołe miasteczko': ('wesoły', 'miasteczko', True),
 }
 # Only the first noun changes: karta pobytu, bez karty pobytu.
-TAILS = {'karta pobytu', 'prawo jazdy', 'rozkład jazdy'}
+TAILS = {
+    *('karta pobytu', 'prawo jazdy', 'rozkład jazdy', 'akt urodzenia', 'pora roku'),
+    'pewność siebie',
+}
 # An adjective that the dictionary keeps as a form of its verb.
-MADE_OF = {'umeblowany': 'umeblować', 'zatłoczony': 'zatłoczyć'}
+MADE_OF = {
+    **{'umeblowany': 'umeblować', 'zatłoczony': 'zatłoczyć', 'używany': 'używać'},
+    'polecony': 'polecić',
+}
 # Adjectives the dictionary keeps under their positive degree.
 SUPERLATIVES = {'najbliższy': 'bliski'}
 # The dictionary compares what nobody compares: a shop is not more closed than another.
-NO_MORE = {'nieczynny', 'nieaktualny', 'zamknięty', 'jedyny', 'dorosły'}
+NO_MORE = {
+    *('nieczynny', 'nieaktualny', 'zamknięty', 'jedyny', 'dorosły', 'niezbędny', 'nieważny'),
+    *('doświadczony', 'główny', 'zbędny', 'odpowiedni', 'nagły', 'doskonały', 'niezwykły'),
+    *('zwykły', 'fałszywy', 'głuchy', 'ogromny', 'wściekły', 'przezroczysty', 'sztuczny', 'okropny'),
+}
 
 # Whole past forms, założyłam, and not the stem and the ending apart.
 morf = morfeusz2.Morfeusz(generate=True, praet='composite')
@@ -78,6 +138,7 @@ def tagged(lemma):
         if base.split(':')[0] == lemma
         and TWINS.get(lemma, '') in base
         and form not in RARE
+        and form not in RARE_OF.get(lemma, ())
         and not form.startswith(RARE_STEMS)
     ]
 
@@ -102,10 +163,23 @@ def rest_of(found, shown):
     return {'also': out} if out else {}
 
 
+def participle(word):
+    """ppas:sg:nom:m3:perf:aff has the aspect where an adjective has its degree."""
+    return [
+        (f, tag[:4] + [{'pos'}], labels)
+        for f, tag, labels in tagged(MADE_OF[word])
+        if 'ppas' in tag[0] and 'aff' in tag[5]
+    ]
+
+
 def pair(word):
     adjective_, noun_, first = PAIRS[word]
     own = noun(noun_)
-    all_ = [x for x in tagged(adjective_) if 'adj' in x[1][0] and 'pos' in x[1][4]]
+    all_ = (
+        participle(adjective_)
+        if adjective_ in MADE_OF
+        else [x for x in tagged(adjective_) if 'adj' in x[1][0] and 'pos' in x[1][4]]
+    )
 
     def beside(number, forms):
         # All men among these pairs are things.
@@ -140,7 +214,8 @@ def noun(word):
 
     def row(number):
         return [
-            usual([(f, labels) for f, tag, labels in mine if number in tag[1] and case in tag[2]])
+            USUAL.get((lemma, number, case))
+            or usual([(f, labels) for f, tag, labels in mine if number in tag[1] and case in tag[2]])
             for case in CASES
         ]
 
@@ -211,12 +286,7 @@ def should(word):
 def adjective(word):
     top = SUPERLATIVES.get(word)
     if word in MADE_OF:
-        # ppas:sg:nom:m3:perf:aff has the aspect where an adjective has its degree.
-        all_ = [
-            (f, tag[:4] + [{'pos'}], labels)
-            for f, tag, labels in tagged(MADE_OF[word])
-            if 'ppas' in tag[0] and 'aff' in tag[5]
-        ]
+        all_ = participle(word)
     else:
         all_ = [x for x in tagged(top or word) if 'adj' in x[1][0]]
     if not all_:

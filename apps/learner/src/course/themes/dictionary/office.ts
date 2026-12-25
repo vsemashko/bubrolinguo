@@ -705,4 +705,845 @@ export const entries: Record<string, Entry> = {
       'Narodowość is the nation you feel part of. Obywatelstwo is about the country you are a citizen of.',
     ]
   ),
+  urzędnik: page(
+    [
+      'Człowiek, który pracuje w urzędzie i zajmuje się twoimi dokumentami.',
+      'Тот, кто работает в учреждении и занимается вашими бумагами.',
+      'Somebody who works at a public office and deals with your papers.',
+    ],
+    [
+      ['miły *urzędnik*', 'приветливый сотрудник', 'a friendly official'],
+      ['zapytać *urzędnika*', 'спросить у сотрудника', 'to ask the official'],
+      ['rozmawiać z *urzędnikiem*', 'разговаривать с чиновником', 'to talk to an official'],
+      ['*urzędnicy* mają przerwę', 'у сотрудников перерыв', 'the officials are on a break'],
+      ['praca *urzędników*', 'работа чиновников', 'the work of officials'],
+    ],
+    [
+      [
+        '*Urzędnik* wytłumaczył mi, który formularz mam wypełnić.',
+        'Сотрудник объяснил мне, какой бланк заполнить.',
+        'The official explained which form I had to fill in.',
+      ],
+      [
+        'Pan Rudek tak długo tłumaczył coś *urzędnikowi*, że obaj zgłodnieli.',
+        'Рудек так долго что-то объяснял чиновнику, что оба проголодались.',
+        'Rudek spent so long explaining something to the official that they both got hungry.',
+      ],
+      [
+        '*Urzędnik* w okienku znalazł błąd, zanim zdążyłam usiąść.',
+        'Сотрудник в окошке нашёл ошибку раньше, чем я успела сесть.',
+        'The clerk at the counter spotted a mistake before I had time to sit down.',
+      ],
+    ],
+    [
+      ['*urzędnik* państwowy', 'государственный служащий', 'a civil servant'],
+      ['*urzędnik* w okienku', 'сотрудник в окошке', 'the clerk at the counter'],
+    ],
+    [
+      'Слово нейтральное, без насмешки, которая бывает в русском «чиновник»: так зовут любого сотрудника в окошке. Женщина – urzędniczka.',
+      'Urzędnik is a neutral word, and a woman in the job is an urzędniczka.',
+    ]
+  ),
+  decyzja: page(
+    [
+      'To, co ktoś postanowił. W urzędzie to często pismo z odpowiedzią na wniosek.',
+      'Что-то решённое. В учреждении это часто письменный ответ на заявление.',
+      'Something that has been decided. At an office it is often the written answer to an application.',
+    ],
+    [
+      ['trudna *decyzja*', 'трудное решение', 'a hard decision'],
+      ['podjąć *decyzję*', 'принять решение', 'to make a decision'],
+      ['nie zmienię *decyzji*', 'я не изменю решения', 'I won’t change my decision'],
+      [
+        'zastanowić się przed *decyzją*',
+        'подумать, прежде чем решать',
+        'to think before making a decision',
+      ],
+      ['dwie różne *decyzje*', 'два разных решения', 'two different decisions'],
+    ],
+    [
+      [
+        '*Decyzję* dostaniesz pocztą albo odbierzesz osobiście.',
+        'Решение придёт по почте, или его можно забрать лично.',
+        'The decision will come by post, or you can collect it in person.',
+      ],
+      [
+        'Karolina podejmuje *decyzje* szybko, a potem długo je zmienia.',
+        'Каролина принимает решения быстро, а потом долго их меняет.',
+        'Karolina makes decisions fast and then spends ages changing them.',
+      ],
+      [
+        'Nie jestem zadowolony z tej *decyzji* i chcę się od niej odwołać.',
+        'Я недоволен этим решением и хочу его обжаловать.',
+        'I’m not happy with this decision and I want to appeal against it.',
+      ],
+    ],
+    [
+      ['ostateczna *decyzja*', 'окончательное решение', 'the final decision'],
+      ['*decyzja* odmowna', 'отказ', 'a refusal'],
+      ['wydać *decyzję*', 'вынести решение', 'to issue a decision'],
+    ],
+    [
+      'Принять решение – podjąć decyzję, а не przyjąć. Przyjąć decyzję – это согласиться с чужой.',
+      'You make a decision with podjąć. Przyjąć decyzję means to accept somebody else’s.',
+    ]
+  ),
+  zgoda: page(
+    [
+      '„Tak” na to, o co ktoś pyta. Także spokój między ludźmi, którzy się nie kłócą.',
+      'Это «да» в ответ на просьбу. А ещё мир между людьми, когда никто не ссорится.',
+      'A yes to what somebody asks for. Also peace between people who aren’t quarrelling.',
+    ],
+    [
+      ['pisemna *zgoda*', 'письменное согласие', 'written consent'],
+      ['dać *zgodę*', 'дать согласие', 'to give your consent'],
+      ['bez *zgody* właściciela', 'без согласия хозяина', 'without the owner’s permission'],
+      ['żyć w *zgodzie*', 'жить в ладу', 'to live in harmony'],
+      ['za twoją *zgodą*', 'с твоего согласия', 'with your consent'],
+    ],
+    [
+      [
+        'Potrzebna jest *zgoda* obojga rodziców.',
+        'Нужно согласие обоих родителей.',
+        'Both parents have to agree.',
+      ],
+      [
+        'Teodor żyje w *zgodzie* z całym blokiem, bo ma wiertarkę i ją pożycza.',
+        'Теодор в ладу со всем домом: у него есть дрель, и он её одалживает.',
+        'Teodor gets on with the whole building, because he has a drill and lends it.',
+      ],
+      [
+        'Nie publikuj moich zdjęć bez mojej *zgody*.',
+        'Не выкладывай мои фотографии без моего согласия.',
+        'Don’t post my photos without my permission.',
+      ],
+    ],
+    [
+      ['wyrazić *zgodę*', 'дать согласие', 'to give consent'],
+      ['za *zgodą* rodziców', 'с согласия родителей', 'with the parents’ consent'],
+    ],
+    [
+      'Zgoda! как ответ – это «Идёт!», «Договорились!».',
+      'On its own, Zgoda! means “Agreed!” or “Deal!”.',
+    ]
+  ),
+  zezwolenie: page(
+    [
+      'Oficjalny dokument, który pozwala coś zrobić, na przykład pracować albo budować.',
+      'Официальная бумага, которая позволяет что-то делать, например работать или строить.',
+      'An official paper that allows you to do something, such as work or build.',
+    ],
+    [
+      ['*zezwolenie* na pracę', 'разрешение на работу', 'a work permit'],
+      ['wydać *zezwolenie*', 'выдать разрешение', 'to issue a permit'],
+      ['handel bez *zezwolenia*', 'торговля без разрешения', 'trading without a permit'],
+      [
+        'pracować na podstawie *zezwolenia*',
+        'работать на основании разрешения',
+        'to work under a permit',
+      ],
+      ['data w *zezwoleniu*', 'дата в разрешении', 'the date on the permit'],
+      ['kopie *zezwoleń*', 'копии разрешений', 'copies of the permits'],
+    ],
+    [
+      [
+        'Czy na ten stragan trzeba mieć *zezwolenie*?',
+        'Нужно ли разрешение на такой лоток?',
+        'Do you need a permit for a stall like this?',
+      ],
+      [
+        'Bez *zezwolenia* nie można tu parkować, nawet na chwilkę.',
+        'Без разрешения здесь нельзя парковаться, даже на минуточку.',
+        'You can’t park here without a permit, not even for a tiny moment.',
+      ],
+      [
+        'Bociana dostała *zezwolenie* na koncert w parku, a kaczek nikt nie pytał.',
+        'Бочане выдали разрешение на концерт в парке, а уток никто не спросил.',
+        'Bociana got a permit for a concert in the park; nobody asked the ducks.',
+      ],
+    ],
+    [
+      ['*zezwolenie* na pobyt', 'разрешение на проживание', 'a residence permit'],
+      ['uzyskać *zezwolenie*', 'получить разрешение', 'to obtain a permit'],
+    ],
+    [
+      '«Разрешение» на бумаге – zezwolenie или pozwolenie, а не rozwiązanie: rozwiązanie – это решение задачи.',
+      'A permit is zezwolenie or pozwolenie. Rozwiązanie is the solution to a problem.',
+    ]
+  ),
+  meldunek: page(
+    [
+      'Zgłoszenie w urzędzie, pod jakim adresem mieszkasz.',
+      'Сообщение властям, по какому адресу вы живёте, по-нашему регистрация или прописка.',
+      'Telling the authorities which address you live at.',
+    ],
+    [
+      ['*meldunek* stały', 'постоянная регистрация', 'permanent registration'],
+      ['termin na *meldunek*', 'срок для регистрации', 'the deadline for registering'],
+      ['potwierdzenie *meldunku*', 'подтверждение регистрации', 'proof of registration'],
+      ['mieszkać bez *meldunku*', 'жить без регистрации', 'to live without being registered'],
+      ['kłopoty z *meldunkiem*', 'трудности с регистрацией', 'trouble with registration'],
+      [
+        'dwa *meldunki*, stały i czasowy',
+        'две регистрации, постоянная и временная',
+        'two registrations, a permanent one and a temporary one',
+      ],
+    ],
+    [
+      [
+        'Czy do tej sprawy potrzebny jest *meldunek*?',
+        'Нужна ли для этого дела регистрация?',
+        'Do you need to be registered for this?',
+      ],
+      [
+        '*Meldunek* możesz załatwić w urzędzie, a czasem także przez internet.',
+        'Зарегистрироваться можно в учреждении, а иногда и через интернет.',
+        'You can register at the office, and sometimes online too.',
+      ],
+      [
+        'Karolina załatwiła *meldunek* w przerwie obiadowej i zdążyła jeszcze zjeść zupę.',
+        'Каролина оформила регистрацию в обеденный перерыв и ещё успела съесть суп.',
+        'Karolina got registered in her lunch break and still had time for soup.',
+      ],
+    ],
+    [
+      ['*meldunek* czasowy', 'временная регистрация', 'temporary registration'],
+      ['załatwić *meldunek*', 'оформить регистрацию', 'to get registered'],
+    ],
+    [
+      'Meldunek не даёт права на квартиру: это лишь запись о том, где человек живёт.',
+      'Being registered at an address gives you no right to the flat.',
+    ]
+  ),
+  'akt urodzenia': page(
+    [
+      'Dokument z urzędu o tym, kto, gdzie i kiedy się urodził.',
+      'Документ о том, кто, где и когда родился и кто его родители.',
+      'The document that says who was born, where, when and to whom.',
+    ],
+    [
+      ['mój *akt urodzenia*', 'моё свидетельство о рождении', 'my birth certificate'],
+      ['odpis *aktu urodzenia*', 'копия свидетельства о рождении', 'a copy of a birth certificate'],
+      [
+        'przyjść z *aktem urodzenia*',
+        'прийти со свидетельством о рождении',
+        'to bring a birth certificate',
+      ],
+      [
+        'błąd w *akcie urodzenia*',
+        'ошибка в свидетельстве о рождении',
+        'a mistake on a birth certificate',
+      ],
+      [
+        'tłumaczenia *aktów urodzenia*',
+        'переводы свидетельств о рождении',
+        'translations of birth certificates',
+      ],
+    ],
+    [
+      [
+        'Odpis *aktu urodzenia* wydaje urząd stanu cywilnego.',
+        'Копию свидетельства о рождении выдают в загсе.',
+        'The registry office issues copies of birth certificates.',
+      ],
+      [
+        'Zagraniczny *akt urodzenia* zwykle trzeba przetłumaczyć u tłumacza przysięgłego.',
+        'Иностранное свидетельство о рождении обычно нужно переводить у присяжного переводчика.',
+        'A foreign birth certificate usually needs a sworn translation.',
+      ],
+      [
+        'Profesor szukał *aktu urodzenia* cały dzień, a ten leżał w książce jako zakładka.',
+        'Профессор весь день искал свидетельство о рождении, а оно служило закладкой в книге.',
+        'The professor hunted for his birth certificate all day, and it was marking his place in a book.',
+      ],
+    ],
+    [
+      [
+        'odpis skrócony *aktu urodzenia*',
+        'краткий вариант свидетельства о рождении',
+        'a short-form birth certificate',
+      ],
+      [
+        'odpis zupełny *aktu urodzenia*',
+        'полный вариант свидетельства о рождении',
+        'a full birth certificate',
+      ],
+    ],
+    [
+      'Сама запись хранится в загсе, а на руки выдают odpis: skrócony (краткий) или zupełny (полный).',
+      'The record itself stays at the registry office. What you are given is an odpis: skrócony (short) or zupełny (full).',
+    ]
+  ),
+  tożsamość: page(
+    [
+      'To, kim ktoś jest. W urzędzie sprawdza się ją z dokumentu ze zdjęciem.',
+      'То, кем человек является. В учреждении это проверяют по документу с фотографией.',
+      'Who somebody is. At an office it is checked against a document with a photo.',
+    ],
+    [
+      ['moja *tożsamość*', 'моя личность', 'my identity'],
+      ['sprawdzić *tożsamość*', 'проверить личность', 'to check somebody’s identity'],
+      ['dowód *tożsamości*', 'удостоверение личности', 'proof of identity'],
+      [
+        'posługiwać się cudzą *tożsamością*',
+        'выдавать себя за другого человека',
+        'to use somebody else’s identity',
+      ],
+      [
+        'ustalić *tożsamość* kierowcy',
+        'установить личность водителя',
+        'to establish the driver’s identity',
+      ],
+    ],
+    [
+      [
+        'Proszę przynieść dokument ze zdjęciem, który potwierdza *tożsamość*.',
+        'Принесите документ с фотографией, удостоверяющий личность.',
+        'Please bring a photo document that proves who you are.',
+      ],
+      [
+        'Autor anonimowej kartki nie zdradził swojej *tożsamości*, ale kartka pachniała drożdżami.',
+        'Автор анонимной записки не раскрыл своей личности, но записка пахла дрожжевым тестом.',
+        'The writer of the anonymous note didn’t reveal their identity, but the note smelled of yeast dough.',
+      ],
+      [
+        'Nie wysyłaj nikomu skanu dowodu, bo łatwo o kradzież *tożsamości*.',
+        'Не отправляй никому скан удостоверения: личные данные легко украсть.',
+        'Don’t send anyone a scan of your ID card: identity theft is easy.',
+      ],
+    ],
+    [
+      ['potwierdzić *tożsamość*', 'подтвердить личность', 'to confirm your identity'],
+      ['kradzież *tożsamości*', 'кража личных данных', 'identity theft'],
+    ],
+    [
+      'Это «личность» только по документам. Яркая личность как человек – osobowość или postać.',
+      'Tożsamość is identity. A strong personality is osobowość.',
+    ]
+  ),
+  cudzoziemiec: page(
+    [
+      'Ktoś, kto mieszka w danym kraju albo go odwiedza, a nie ma jego obywatelstwa.',
+      'Тот, кто живёт в стране или приехал в неё, не имея её гражданства.',
+      'Somebody in a country who is not one of its citizens.',
+    ],
+    [
+      ['każdy *cudzoziemiec*', 'каждый иностранец', 'every foreigner'],
+      ['pomóc *cudzoziemcowi*', 'помочь иностранцу', 'to help a foreigner'],
+      ['wniosek *cudzoziemca*', 'заявление иностранца', 'a foreigner’s application'],
+      ['*cudzoziemcy* w Polsce', 'иностранцы в Польше', 'foreigners in Poland'],
+      ['kurs dla *cudzoziemców*', 'курс для иностранцев', 'a course for foreigners'],
+    ],
+    [
+      [
+        'Wydział do spraw *cudzoziemców* jest w urzędzie wojewódzkim.',
+        'Отдел по делам иностранцев находится в воеводском управлении.',
+        'The foreigners’ department is at the voivodeship office.',
+      ],
+      [
+        'Jako *cudzoziemiec* muszę pilnować daty na karcie pobytu.',
+        'Как иностранцу мне нужно следить за датой на карте побыта.',
+        'As a foreigner I have to watch the date on my residence card.',
+      ],
+      [
+        'Dzejson uczy *cudzoziemców* mówić „grzywka”, a potem i tak dogadują się na migi.',
+        'Джейсон учит иностранцев говорить «чёлка», но в итоге всё равно объясняются жестами.',
+        'Dzejson teaches foreigners to say “fringe” in Polish, and then they end up talking with their hands anyway.',
+      ],
+    ],
+    [
+      [
+        'wydział do spraw *cudzoziemców*',
+        'отдел по делам иностранцев',
+        'the foreigners’ department',
+      ],
+      ['obsługa *cudzoziemców*', 'приём иностранцев', 'services for foreigners'],
+    ],
+    [
+      'Cudzy – чужой, но cudzoziemiec – не «чужестранец» из сказки, а обычное слово в документах.',
+      'Cudzoziemiec is the usual word in official papers; obcokrajowiec is its everyday twin.',
+    ]
+  ),
+  pełnomocnictwo: page(
+    [
+      'Pismo, które pozwala innej osobie załatwić coś w twoim imieniu.',
+      'Бумага, по которой другой человек может действовать от вашего имени.',
+      'A paper that lets another person act on your behalf.',
+    ],
+    [
+      ['pisemne *pełnomocnictwo*', 'письменная доверенность', 'a written power of attorney'],
+      ['nie mam *pełnomocnictwa*', 'у меня нет доверенности', 'I have no power of attorney'],
+      ['przyjść z *pełnomocnictwem*', 'прийти с доверенностью', 'to come with a power of attorney'],
+      [
+        'podpis na *pełnomocnictwie*',
+        'подпись на доверенности',
+        'the signature on the power of attorney',
+      ],
+      ['wzory *pełnomocnictw*', 'образцы доверенностей', 'sample powers of attorney'],
+    ],
+    [
+      [
+        'Czy paczkę może odebrać mąż, jeśli ma *pełnomocnictwo*?',
+        'Может ли муж получить посылку, если у него есть доверенность?',
+        'Can my husband collect the parcel if he has a power of attorney?',
+      ],
+      [
+        'Teodor przyniósł *pełnomocnictwo*, kopię, drugą kopię i kopię na wszelki wypadek.',
+        'Теодор принёс доверенность, копию, вторую копию и копию на всякий случай.',
+        'Teodor brought the power of attorney, a copy, a second copy and a copy just in case.',
+      ],
+      [
+        'Za złożenie *pełnomocnictwa* czasem trzeba wnieść opłatę.',
+        'За подачу доверенности иногда нужно платить пошлину.',
+        'Submitting a power of attorney sometimes costs a fee.',
+      ],
+    ],
+    [
+      ['udzielić *pełnomocnictwa*', 'выдать доверенность', 'to grant a power of attorney'],
+      [
+        'działać na podstawie *pełnomocnictwa*',
+        'действовать по доверенности',
+        'to act under a power of attorney',
+      ],
+    ],
+    [
+      'Выдать доверенность – udzielić pełnomocnictwa, в родительном, или просто dać komuś pełnomocnictwo.',
+      'You grant one with udzielić plus the genitive, or simply dać.',
+    ]
+  ),
+  potwierdzić: page(
+    [
+      'Powiedzieć albo pokazać, że coś jest prawdą lub nadal obowiązuje.',
+      'Сказать или показать, что это правда или что всё остаётся в силе.',
+      'To say or show that something is true or still stands.',
+    ],
+    [
+      ['*potwierdzić* termin', 'подтвердить дату', 'to confirm the date'],
+      ['*potwierdzam* odbiór', 'подтверждаю получение', 'I confirm receipt'],
+      ['bank *potwierdził* przelew', 'банк подтвердил перевод', 'the bank confirmed the transfer'],
+      ['*potwierdź* hasło', 'подтверди пароль', 'confirm your password'],
+      ['to *potwierdza* moje słowa', 'это подтверждает мои слова', 'this bears out what I said'],
+    ],
+    [
+      [
+        'Czy może pan *potwierdzić*, że mój wniosek dotarł?',
+        'Вы можете подтвердить, что моё заявление дошло?',
+        'Can you confirm that my application has arrived?',
+      ],
+      [
+        'Świadek *potwierdził*, że pan Rudek śpi, a pan Rudek potwierdził to chrapaniem.',
+        'Свидетель подтвердил, что Рудек спит, а Рудек подтвердил это храпом.',
+        'A witness confirmed that Rudek was asleep, and Rudek confirmed it by snoring.',
+      ],
+      [
+        'Rezerwację trzeba *potwierdzać* dzień wcześniej.',
+        'Бронь нужно подтверждать за день.',
+        'Bookings have to be confirmed a day in advance.',
+      ],
+    ],
+    [
+      ['*potwierdzić* obecność', 'подтвердить участие', 'to confirm you’ll attend'],
+      ['*potwierdzić* tożsamość', 'подтвердить личность', 'to confirm your identity'],
+    ]
+  ),
+  koperta: page(
+    [
+      'Papierowe opakowanie na list, z adresem na wierzchu.',
+      'Бумажная обёртка для письма, с адресом снаружи.',
+      'A paper cover for a letter, with the address on the front.',
+    ],
+    [
+      ['biała *koperta*', 'белый конверт', 'a white envelope'],
+      ['otworzyć *kopertę*', 'вскрыть конверт', 'to open an envelope'],
+      ['adres na *kopercie*', 'адрес на конверте', 'the address on the envelope'],
+      ['paczka *kopert*', 'пачка конвертов', 'a pack of envelopes'],
+      ['szuflada z *kopertami*', 'ящик с конвертами', 'a drawer of envelopes'],
+    ],
+    [
+      [
+        'Napisz adres na *kopercie* dużymi literami.',
+        'Напиши адрес на конверте крупными буквами.',
+        'Write the address on the envelope in big letters.',
+      ],
+      [
+        'Szarlotka schowała przepis do *koperty* i napisała na niej „rachunki”, żeby nikt nie zajrzał.',
+        'Шарлотка спрятала рецепт в конверт и написала «счета», чтобы никто не заглянул.',
+        'Szarlotka put the recipe in an envelope and wrote “bills” on it so that nobody would look.',
+      ],
+      [
+        'Poproszę *kopertę* i znaczek na list do Hiszpanii.',
+        'Дайте, пожалуйста, конверт и марку для письма в Испанию.',
+        'An envelope and a stamp for a letter to Spain, please.',
+      ],
+    ],
+    [
+      ['zakleić *kopertę*', 'заклеить конверт', 'to seal an envelope'],
+      ['*koperta* z okienkiem', 'конверт с окошком', 'a window envelope'],
+    ],
+    [
+      'На парковке koperta – это зарезервированное место, размеченное на асфальте крест-накрест. Просто так там не встанешь.',
+      'In a car park a koperta is a reserved space marked with a cross on the ground. Don’t just park there.',
+    ]
+  ),
+  'list polecony': page(
+    [
+      'List, który dostaje numer, a adresat zwykle musi podpisać, że go odebrał.',
+      'Письмо с номером: его можно отследить, а получатель обычно расписывается.',
+      'A tracked letter that the person receiving it usually has to sign for.',
+    ],
+    [
+      [
+        'awizowany *list polecony*',
+        'заказное письмо с извещением',
+        'a registered letter waiting at the post office',
+      ],
+      ['nadać *list polecony*', 'отправить заказное письмо', 'to send a registered letter'],
+      ['odbiór *listu poleconego*', 'получение заказного письма', 'collecting a registered letter'],
+      [
+        'pójść na pocztę z *listem poleconym*',
+        'пойти на почту с заказным письмом',
+        'to go to the post office with a registered letter',
+      ],
+      ['dwa *listy polecone*', 'два заказных письма', 'two registered letters'],
+    ],
+    [
+      [
+        'Ile kosztuje *list polecony* za granicę?',
+        'Сколько стоит заказное письмо за границу?',
+        'How much is a registered letter abroad?',
+      ],
+      [
+        'Potwierdzenie nadania *listu poleconego* lepiej zachować.',
+        'Квитанцию об отправке заказного письма лучше сохранить.',
+        'Keep the proof of posting for a registered letter.',
+      ],
+      [
+        'Profesor wysłał *list polecony* sam do siebie i bardzo się ucieszył, kiedy doszedł.',
+        'Профессор отправил заказное письмо самому себе и очень обрадовался, когда оно дошло.',
+        'The professor sent himself a registered letter and was delighted when it arrived.',
+      ],
+    ],
+    [
+      ['wysłać *listem poleconym*', 'отправить заказным письмом', 'to send by registered post'],
+      ['odebrać *list polecony*', 'получить заказное письмо', 'to collect a registered letter'],
+    ],
+    [
+      '«Заказное письмо» – list polecony, а не zamówiony. Склоняются оба слова: listu poleconego, listem poleconym.',
+      'Both words change: list polecony, listu poleconego, listem poleconym.',
+    ]
+  ),
+  awizo: page(
+    [
+      'Kartka z informacją, że list albo paczka czeka na poczcie.',
+      'Листок о том, что письмо или посылка ждёт на почте.',
+      'A slip telling you that a letter or parcel is waiting at the post office.',
+    ],
+    [
+      ['*awizo* w skrzynce', 'извещение в ящике', 'a slip in the letterbox'],
+      ['termin z *awiza*', 'срок, указанный в извещении', 'the date on the slip'],
+      [
+        'pójść na pocztę z *awizem*',
+        'пойти на почту с извещением',
+        'to go to the post office with the slip',
+      ],
+      ['kod na *awizie*', 'код на извещении', 'the code on the slip'],
+      ['stos starych *awiz*', 'стопка старых извещений', 'a pile of old slips'],
+    ],
+    [
+      [
+        'Weź *awizo* i dowód, to wydadzą ci przesyłkę.',
+        'Возьми извещение и удостоверение, и тебе выдадут отправление.',
+        'Take the slip and your ID and they’ll hand it over.',
+      ],
+      [
+        'Nie wyrzucaj *awiza*, nawet jeśli nie czekasz na żaden list.',
+        'Не выбрасывай извещение, даже если не ждёшь никаких писем.',
+        'Don’t throw the slip away, even if you aren’t expecting any letters.',
+      ],
+      [
+        'Pies Dzejsona zjadł *awizo*, więc na poczcie trzeba było długo tłumaczyć.',
+        'Пёс Джейсона съел извещение, так что на почте пришлось долго объясняться.',
+        'Dzejson’s dog ate the slip, so there was a lot of explaining to do at the post office.',
+      ],
+    ],
+    [
+      ['zostawić *awizo*', 'оставить извещение', 'to leave a slip'],
+      ['powtórne *awizo*', 'повторное извещение', 'a second notice'],
+    ],
+    [
+      'Если официальное письмо не забрать вовремя, его всё равно могут считать вручённым.',
+      'An official letter you fail to collect in time may still count as delivered.',
+    ]
+  ),
+  numerek: page(
+    [
+      'Mała kartka z numerem, który mówi, kiedy będzie twoja kolej.',
+      'Бумажка с номером, по которой понятно, когда подойдёт твоя очередь.',
+      'A slip with a number that tells you when it is your turn.',
+    ],
+    [
+      ['mój *numerek*', 'мой талончик', 'my ticket'],
+      ['nie mam *numerka*', 'у меня нет талончика', 'I haven’t got a ticket'],
+      ['stać z *numerkiem*', 'стоять с талончиком', 'to stand holding a ticket'],
+      ['godzina na *numerku*', 'время на талончике', 'the time on the ticket'],
+      ['brakuje *numerków*', 'талончиков не хватает', 'the tickets have run out'],
+    ],
+    [
+      [
+        'Który *numerek* jest teraz obsługiwany?',
+        'Какой номер сейчас обслуживают?',
+        'Which number is being served now?',
+      ],
+      [
+        'Karolina wzięła *numerek*, poszła na kawę, wróciła i okazało się, że jej kolej minęła.',
+        'Каролина взяла талончик, сходила за кофе, вернулась, а её очередь уже прошла.',
+        'Karolina took a ticket, went for coffee, came back and found she had missed her turn.',
+      ],
+      [
+        '*Numerki* do tego okienka kończą się już przed południem.',
+        'Талончики в это окно заканчиваются ещё до полудня.',
+        'Tickets for this counter run out before noon.',
+      ],
+    ],
+    [
+      ['wziąć *numerek*', 'взять талончик', 'to take a ticket'],
+      ['*numerek* do lekarza', 'талон к врачу', 'a doctor’s appointment slot'],
+    ],
+    [
+      'Польское talon – это купон на скидку или товар. В очереди берут numerek.',
+      'In a queue you take a numerek. A talon is a voucher.',
+    ]
+  ),
+  odrzucić: page(
+    [
+      'Nie zgodzić się na coś: na prośbę, pomysł albo wniosek.',
+      'Не согласиться на что-то: на просьбу, идею или заявление.',
+      'To say no to something: a request, an idea or an application.',
+    ],
+    [
+      ['*odrzucić* propozycję', 'отклонить предложение', 'to turn down a proposal'],
+      ['*odrzucili* mój wniosek', 'мне отклонили заявление', 'they rejected my application'],
+      ['bank *odrzuca* kartę', 'банк отклоняет карту', 'the bank declines the card'],
+      ['nie *odrzucaj* połączenia', 'не сбрасывай звонок', 'don’t decline the call'],
+      ['*odrzucę* tę ofertę', 'я отвергну это предложение', 'I’ll reject this offer'],
+    ],
+    [
+      [
+        'Urząd może *odrzucić* wniosek i musi wtedy wyjaśnić dlaczego.',
+        'Учреждение может отклонить заявление и тогда должно объяснить почему.',
+        'An office may reject an application, and then it has to explain why.',
+      ],
+      [
+        'Bociana *odrzuciła* rolę żaby, choć kostium był bardzo twarzowy.',
+        'Бочана отказалась от роли лягушки, хотя костюм ей очень шёл.',
+        'Bociana turned down the part of a frog, though the costume really suited her.',
+      ],
+      [
+        'Jeśli system *odrzuca* hasło, sprawdź, czy nie masz włączonych wielkich liter.',
+        'Если система не принимает пароль, проверь, не включены ли заглавные буквы.',
+        'If the system rejects your password, check whether caps lock is on.',
+      ],
+    ],
+    [
+      ['*odrzucić* wniosek', 'отклонить заявление', 'to reject an application'],
+      ['*odrzucić* zaproszenie', 'отклонить приглашение', 'to decline an invitation'],
+    ]
+  ),
+  wymagać: page(
+    [
+      'Coś jest potrzebne, żeby się udało. Albo ktoś chce, żebyś to zrobił.',
+      'Без этого не получится. Или кто-то настаивает, чтобы это было сделано.',
+      'It can’t be done without this, or somebody insists on it.',
+    ],
+    [
+      ['to *wymaga* czasu', 'это требует времени', 'this takes time'],
+      ['przepisy *wymagają* zgody', 'правила требуют согласия', 'the rules require consent'],
+      ['szef dużo *wymaga*', 'начальник многого требует', 'the boss is very demanding'],
+      ['nigdy tego nie *wymagałam*', 'я этого никогда не требовала', 'I never asked for that'],
+      ['*wymagamy* zaliczki', 'мы требуем предоплату', 'we require an advance payment'],
+      ['czego pani ode mnie *wymaga*?', 'чего вы от меня требуете?', 'what do you expect of me?'],
+    ],
+    [
+      [
+        'Ta sprawa *wymaga* osobistej wizyty w urzędzie.',
+        'Это дело требует личного визита в учреждение.',
+        'This matter requires a visit to the office in person.',
+      ],
+      [
+        'Teodor *wymaga* od siebie tak dużo, że nawet listę zakupów poprawia dwa razy.',
+        'Теодор так требователен к себе, что даже список покупок переписывает дважды.',
+        'Teodor is so hard on himself that he revises even his shopping list twice.',
+      ],
+      [
+        'Nauka języka *wymaga* cierpliwości.',
+        'Изучение языка требует терпения.',
+        'Learning a language takes patience.',
+      ],
+    ],
+    [
+      ['*wymagać* cierpliwości', 'требовать терпения', 'to call for patience'],
+      ['*wymagać* naprawy', 'нуждаться в ремонте', 'to need repair'],
+    ],
+    [
+      'После wymagać – родительный: wymaga podpisu. Потребовать деньги назад – это уже żądać zwrotu.',
+      'Wymagać takes the genitive: wymaga podpisu.',
+    ]
+  ),
+  niezbędny: page(
+    [
+      'Taki, bez którego nie da się czegoś zrobić.',
+      'Такой, без которого дело не сделать.',
+      'Something you cannot do without.',
+    ],
+    [
+      ['*niezbędny* dokument', 'необходимый документ', 'an essential document'],
+      ['*niezbędne* załączniki', 'необходимые приложения', 'the required enclosures'],
+      ['brak *niezbędnych* danych', 'нехватка необходимых данных', 'a lack of necessary details'],
+      ['zebrać *niezbędną* kwotę', 'собрать необходимую сумму', 'to raise the amount needed'],
+    ],
+    [
+      [
+        'Do złożenia wniosku *niezbędny* jest podpis.',
+        'Для подачи заявления необходима подпись.',
+        'A signature is essential when you submit the application.',
+      ],
+      [
+        'Profesor spakował tylko *niezbędne* rzeczy: dziewięć książek i jedną skarpetkę.',
+        'Профессор взял только самое необходимое: девять книг и один носок.',
+        'The professor packed only the essentials: nine books and one sock.',
+      ],
+      [
+        'Czy okulary są *niezbędne* do tego badania?',
+        'Очки обязательно нужны для этого обследования?',
+        'Are glasses essential for this examination?',
+      ],
+    ],
+    [
+      ['*niezbędne* minimum', 'необходимый минимум', 'the bare minimum'],
+      ['okazać się *niezbędnym*', 'оказаться необходимым', 'to prove essential'],
+    ],
+    [
+      'Слово состоит из nie и zbędny, «лишний»: то, что niezbędne, лишним не бывает.',
+      'Zbędny means superfluous, so niezbędny is what you can’t do without.',
+    ]
+  ),
+  pobyt: page(
+    [
+      'Czas, który ktoś spędza w jakimś miejscu albo kraju.',
+      'Время, которое человек проводит где-то: в гостинице, городе или стране.',
+      'The time somebody spends in a place or a country.',
+    ],
+    [
+      ['miły *pobyt*', 'приятное пребывание', 'a pleasant stay'],
+      ['cel *pobytu*', 'цель пребывания', 'the purpose of your stay'],
+      ['karta *pobytu*', 'карта побыта, вид на жительство', 'a residence card'],
+      ['rachunek za *pobyt*', 'счёт за проживание', 'the bill for the stay'],
+      ['przed *pobytem* w szpitalu', 'перед тем как лечь в больницу', 'before a stay in hospital'],
+      ['po *pobycie* w górach', 'после отдыха в горах', 'after a stay in the mountains'],
+    ],
+    [
+      [
+        'Życzymy państwu miłego *pobytu*!',
+        'Желаем вам приятного отдыха!',
+        'We wish you a pleasant stay!',
+      ],
+      [
+        'Po tygodniu *pobytu* u babci Dzejson nie dopiął kurtki.',
+        'После недели у бабушки Джейсон не смог застегнуть куртку.',
+        'After a week at his grandmother’s, Dzejson couldn’t zip up his jacket.',
+      ],
+      [
+        'Wniosek o *pobyt* czasowy trzeba złożyć, zanim skończy się obecny.',
+        'Заявление на временное пребывание нужно подать до окончания нынешнего.',
+        'You must apply for temporary residence before your current one runs out.',
+      ],
+    ],
+    [
+      ['przedłużyć *pobyt*', 'продлить пребывание', 'to extend your stay'],
+      ['*pobyt* czasowy', 'временное пребывание', 'temporary residence'],
+    ]
+  ),
+  odwołanie: page(
+    [
+      'Pismo, w którym prosisz wyższy urząd, żeby jeszcze raz sprawdził decyzję. Też: odwołanie lotu.',
+      'Просьба к вышестоящей инстанции пересмотреть решение. А ещё отмена, например рейса.',
+      'A request for a higher body to look at a decision again. Also a cancellation.',
+    ],
+    [
+      ['moje *odwołanie*', 'моя апелляция', 'my appeal'],
+      ['termin na *odwołanie*', 'срок для обжалования', 'the deadline for appealing'],
+      ['wzór *odwołania*', 'образец апелляции', 'a sample appeal'],
+      ['czekać z *odwołaniem*', 'тянуть с апелляцией', 'to put off appealing'],
+      ['informacja o *odwołaniu*', 'сообщение об отмене', 'a notice of cancellation'],
+      ['*odwołanie* lotu', 'отмена рейса', 'the cancellation of a flight'],
+    ],
+    [
+      [
+        '*Odwołanie* od decyzji trzeba złożyć w terminie, który jest w niej podany.',
+        'Обжаловать решение нужно в срок, который в нём указан.',
+        'An appeal has to be lodged within the time stated in the decision.',
+      ],
+      [
+        'Karolina ogłosiła *odwołanie* koncertu i przez godzinę odbierała telefony.',
+        'Каролина объявила об отмене концерта и потом час отвечала на звонки.',
+        'Karolina announced that the concert was off and then answered the phone for an hour.',
+      ],
+      [
+        'Po moim *odwołaniu* urząd zmienił zdanie.',
+        'После моей апелляции учреждение изменило решение.',
+        'After my appeal the office changed its mind.',
+      ],
+    ],
+    [
+      ['złożyć *odwołanie*', 'подать апелляцию', 'to lodge an appeal'],
+      ['*odwołanie* od decyzji', 'обжалование решения', 'an appeal against a decision'],
+    ],
+    [
+      '«Обжалование чего-то» – odwołanie od с родительным: od decyzji, а не na decyzję.',
+      'You appeal with od: odwołanie od decyzji.',
+    ]
+  ),
+  nieważny: page(
+    [
+      'Taki, który już nie działa, bo minął termin. Albo taki, który się nie liczy.',
+      'Тот, что больше не действует, потому что вышел срок. Или тот, что не имеет значения.',
+      'No longer valid because its time is up, or simply not mattering.',
+    ],
+    [
+      ['*nieważny* bilet', 'недействительный билет', 'an invalid ticket'],
+      ['*nieważna* karta', 'недействующая карта', 'an expired card'],
+      ['z *nieważnym* dowodem', 'с просроченным удостоверением', 'with an expired ID card'],
+      [
+        'oddać *nieważne* dokumenty',
+        'сдать недействительные документы',
+        'to hand in invalid documents',
+      ],
+      ['to już *nieważne*', 'это уже неважно', 'it doesn’t matter any more'],
+    ],
+    [
+      [
+        'Podpis pod takim pismem może być *nieważny*.',
+        'Подпись под таким письмом может оказаться недействительной.',
+        'A signature on a paper like that may not be valid.',
+      ],
+      [
+        'Kupon z cukierni jest *nieważny* od wtorku, a Teodor zauważył to w środę.',
+        'Купон из кондитерской недействителен со вторника, а Теодор заметил это в среду.',
+        'The cake shop voucher expired on Tuesday, and Teodor noticed on Wednesday.',
+      ],
+      [
+        '*Nieważne*, kto zaczął, ważne, kto posprząta.',
+        'Неважно, кто начал, важно, кто уберёт.',
+        'Never mind who started it; what matters is who tidies up.',
+      ],
+    ],
+    [
+      ['*nieważny* paszport', 'недействительный паспорт', 'an invalid passport'],
+      ['*nieważne*, co mówią', 'неважно, что говорят', 'never mind what people say'],
+    ],
+    [
+      'Ważny bilet – не «важный», а действительный. Поэтому nieważny – и «недействительный», и «неважный».',
+      'Ważny bilet is a valid ticket, so nieważny can mean both invalid and unimportant.',
+    ]
+  ),
 };

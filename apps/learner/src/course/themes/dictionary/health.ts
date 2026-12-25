@@ -894,4 +894,816 @@ export const entries: Record<string, Entry> = {
       'The kilos need no preposition: schudnąć trzy kilo. The opposite is przytyć.',
     ]
   ),
+  pogotowie: page(
+    [
+      'Lekarze i ratownicy, którzy przyjeżdżają, gdy nie można czekać.',
+      'Врачи и фельдшеры, которые приезжают, когда ждать нельзя.',
+      'Doctors and paramedics who come to you when it can’t wait.',
+    ],
+    [
+      [
+        'strażacy przyjechali przed *pogotowiem*',
+        'пожарные приехали раньше скорой',
+        'the fire brigade got there before the ambulance',
+      ],
+      ['wezwać *pogotowie*', 'вызвать скорую', 'to call an ambulance'],
+      ['lekarz z *pogotowia*', 'врач скорой помощи', 'an ambulance doctor'],
+      ['pracować w *pogotowiu*', 'работать на скорой', 'to work for the ambulance service'],
+      ['zadzwonić na *pogotowie*', 'позвонить в скорую', 'to phone for an ambulance'],
+    ],
+    [
+      [
+        'Jeśli ktoś nie oddycha, dzwoń na *pogotowie* i nie rozłączaj się.',
+        'Если человек не дышит, звони в скорую и не вешай трубку.',
+        'If someone isn’t breathing, call an ambulance and don’t hang up.',
+      ],
+      [
+        'Teodor ma numer *pogotowia* na lodówce, w telefonie i na kartce w portfelu.',
+        'У Теодора номер скорой есть на холодильнике, в телефоне и на бумажке в кошельке.',
+        'Teodor has the ambulance number on the fridge, in his phone and on a slip in his wallet.',
+      ],
+      [
+        'Czekamy na *pogotowie* gazowe, więc herbaty na razie nie będzie.',
+        'Ждём аварийную газовую службу, так что чая пока не будет.',
+        'We’re waiting for the gas emergency team, so there’ll be no tea for now.',
+      ],
+    ],
+    [
+      ['*pogotowie* gazowe', 'аварийная газовая служба', 'the gas emergency service'],
+      ['być w *pogotowiu*', 'быть наготове', 'to be on standby'],
+    ],
+    [
+      'Pogotowie – это служба, а машина с мигалкой – karetka. Номера: 999 или общий 112.',
+      'Pogotowie is the service, karetka is the van with the blue lights. The numbers are 999 or 112.',
+    ]
+  ),
+  zabieg: page(
+    [
+      'Coś, co lekarz robi pacjentowi, zwykle krótkie i mniejsze niż operacja.',
+      'Небольшое лечебное вмешательство или процедура, обычно быстрее и проще операции.',
+      'Something a doctor does to treat you, usually quicker and smaller than an operation.',
+    ],
+    [
+      ['drobny *zabieg*', 'небольшая процедура', 'a minor procedure'],
+      ['umówić się na *zabieg*', 'записаться на процедуру', 'to book a procedure'],
+      ['po *zabiegu*', 'после процедуры', 'after the procedure'],
+      ['seria *zabiegów*', 'курс процедур', 'a course of treatments'],
+      [
+        'przed *zabiegiem* nie wolno jeść',
+        'перед процедурой нельзя есть',
+        'no eating before the procedure',
+      ],
+    ],
+    [
+      [
+        '*Zabieg* trwał dziesięć minut, a na wypis czekałam trzy godziny.',
+        'Процедура длилась десять минут, а выписку я ждала три часа.',
+        'The procedure took ten minutes, and I waited three hours for the discharge papers.',
+      ],
+      [
+        'Lekarz skierował mnie na *zabiegi* rehabilitacyjne.',
+        'Врач направил меня на реабилитационные процедуры.',
+        'The doctor referred me for physiotherapy.',
+      ],
+      [
+        'Dzejson chodzi na *zabiegi* na twarz i nazywa to konserwacją sprzętu.',
+        'Джейсон ходит на процедуры для лица и называет это техобслуживанием.',
+        'Dzejson goes for facial treatments and calls it equipment maintenance.',
+      ],
+    ],
+    [
+      ['*zabieg* w znieczuleniu', 'процедура под анестезией', 'a procedure under anaesthetic'],
+      ['poddać się *zabiegowi*', 'пройти процедуру', 'to undergo a procedure'],
+      ['*zabieg* kosmetyczny', 'косметическая процедура', 'a beauty treatment'],
+    ],
+    [
+      'Zabieg – это не «забег». Забег по-польски bieg, а zabieg делают в клинике или в салоне.',
+      'Bieg, a run, is hidden in zabieg, but the word means a procedure at a clinic or a beauty salon.',
+    ]
+  ),
+  operacja: page(
+    [
+      'Poważniejsze leczenie: chirurg coś nacina albo usuwa, a pacjent zwykle śpi.',
+      'Когда хирург лечит скальпелем, а пациент обычно спит. Слово годится и для банковских операций.',
+      'When a surgeon treats you with a scalpel. The word also covers bank transactions.',
+    ],
+    [
+      ['mieć *operację*', 'перенести операцию', 'to have surgery'],
+      ['po *operacji*', 'после операции', 'after surgery'],
+      ['czekać na *operację* kolana', 'ждать операции на колене', 'to wait for knee surgery'],
+      ['przed *operacją*', 'перед операцией', 'before surgery'],
+      ['trzy *operacje* dziennie', 'три операции в день', 'three operations a day'],
+      [
+        'lista *operacji* na koncie',
+        'список операций по счёту',
+        'the list of account transactions',
+      ],
+    ],
+    [
+      [
+        'Na tę *operację* czeka się prawie rok, więc zapisz się od razu.',
+        'Этой операции ждут почти год, так что записывайся сразу.',
+        'The wait for this operation is almost a year, so put your name down right away.',
+      ],
+      [
+        'Po *operacji* Teodor dostał listę ćwiczeń i od razu zrobił z niej tabelkę.',
+        'После операции Теодор получил список упражнений и тут же сделал из него таблицу.',
+        'After the surgery Teodor was given a list of exercises and promptly made a spreadsheet of it.',
+      ],
+      [
+        'Bank pisze, że ta *operacja* została odrzucona.',
+        'Банк пишет, что операция отклонена.',
+        'The bank says the transaction has been declined.',
+      ],
+    ],
+    [
+      ['*operacja* plastyczna', 'пластическая операция', 'plastic surgery'],
+      ['przejść *operację*', 'перенести операцию', 'to undergo surgery'],
+    ],
+    [
+      '«Мне сделали операцию» – miałem или miałam operację. На чём – родительный: operacja kolana, operacja serca.',
+      'On a body part takes the genitive: operacja kolana. “I had surgery” is miałem or miałam operację.',
+    ]
+  ),
+  szczepienie: page(
+    [
+      'Zastrzyk albo krople, po których organizm uczy się bronić przed chorobą.',
+      'Укол или капли, после которых организм учится защищаться от болезни.',
+      'A jab or drops that teach your body to fight off a disease.',
+    ],
+    [
+      ['*szczepienie* przeciw grypie', 'прививка от гриппа', 'a flu vaccination'],
+      ['po *szczepieniu*', 'после прививки', 'after the vaccination'],
+      ['kalendarz *szczepień*', 'календарь прививок', 'the vaccination schedule'],
+      ['umówić się na *szczepienie*', 'записаться на прививку', 'to book a vaccination'],
+      [
+        'przed *szczepieniem* dziecko bada lekarz',
+        'перед прививкой ребёнка осматривает врач',
+        'a doctor examines the child before the jab',
+      ],
+    ],
+    [
+      [
+        'W aptece obok robią *szczepienia* przeciw grypie bez kolejki.',
+        'В соседней аптеке делают прививки от гриппа без очереди.',
+        'The chemist’s next door does flu jabs with no queue.',
+      ],
+      [
+        'Pielęgniarka zapytała, kiedy miałem ostatnie *szczepienie* przeciw tężcowi.',
+        'Медсестра спросила, когда у меня была последняя прививка от столбняка.',
+        'The nurse asked when I’d had my last tetanus jab.',
+      ],
+      [
+        'Profesor przyszedł na *szczepienie* dwa razy, żeby mieć pewność, że był.',
+        'Профессор пришёл на прививку дважды, чтобы быть уверенным, что он там был.',
+        'The professor turned up for his jab twice, to be sure he had been.',
+      ],
+    ],
+    [
+      ['*szczepienie* ochronne', 'профилактическая прививка', 'a protective vaccination'],
+      ['obowiązkowe *szczepienia*', 'обязательные прививки', 'compulsory vaccinations'],
+    ],
+    [
+      'Прививка «от» – przeciw или przeciwko и дательный: przeciw grypie. Сама вакцина – szczepionka.',
+      'A vaccination against something is przeciw with the dative: przeciw grypie. The vaccine itself is szczepionka.',
+    ]
+  ),
+  gips: page(
+    [
+      'Twarda biała skorupa, która trzyma złamaną kość, aż się zrośnie.',
+      'Твёрдая белая повязка, которая держит сломанную кость, пока та не срастётся. Это и строительный материал.',
+      'A hard white shell that holds a broken bone while it heals. Builders use the material too.',
+    ],
+    [
+      ['mieć rękę w *gipsie*', 'ходить с рукой в гипсе', 'to have your arm in a cast'],
+      ['zdjąć *gips*', 'снять гипс', 'to take the cast off'],
+      ['chodzić bez *gipsu*', 'ходить без гипса', 'to walk without a cast'],
+      ['pod *gipsem* swędzi', 'под гипсом чешется', 'it itches under the cast'],
+      ['worek *gipsu*', 'мешок гипса', 'a bag of plaster'],
+    ],
+    [
+      [
+        'Pod prysznic wchodzę w worku na śmieci, to znaczy w worku jest tylko ręka w *gipsie*.',
+        'В душ я хожу в мусорном пакете, то есть в пакете только рука в гипсе.',
+        'I shower in a bin bag – well, only the arm in the cast is in the bag.',
+      ],
+      [
+        '*Gips* zdejmą ci w przyszły czwartek, jeśli zdjęcie będzie dobre.',
+        'Гипс тебе снимут в следующий четверг, если снимок будет хороший.',
+        'They’ll take your cast off next Thursday if the X-ray looks good.',
+      ],
+      [
+        'Dziurę w ścianie Teodor zalepił *gipsem* i pomalował, zanim ktoś zauważył.',
+        'Дыру в стене Теодор заделал гипсом и закрасил, пока никто не заметил.',
+        'Teodor filled the hole in the wall with plaster and painted it before anyone noticed.',
+      ],
+    ],
+    [
+      ['założyć *gips*', 'наложить гипс', 'to put a cast on'],
+      ['noga w *gipsie*', 'нога в гипсе', 'a leg in a cast'],
+    ]
+  ),
+  rana: page(
+    [
+      'Miejsce, gdzie skóra jest przecięta albo rozerwana i często krwawi.',
+      'Место, где кожа порезана или разорвана и часто идёт кровь.',
+      'A place where the skin is cut or torn and often bleeds.',
+    ],
+    [
+      ['głęboka *rana*', 'глубокая рана', 'a deep wound'],
+      ['przemyć *ranę*', 'промыть рану', 'to clean a wound'],
+      ['opatrunek na *ranie*', 'повязка на ране', 'a dressing on the wound'],
+      ['ślady po *ranach*', 'следы от ран', 'marks left by wounds'],
+      ['z otwartą *raną*', 'с открытой раной', 'with an open wound'],
+    ],
+    [
+      [
+        '*Ranę* najpierw przemyj czystą wodą, a potem zaklej plastrem.',
+        'Рану сначала промой чистой водой, а потом заклей пластырем.',
+        'First rinse the wound with clean water, then put a plaster on it.',
+      ],
+      [
+        'Na szczęście *rana* nie była głęboka i obeszło się bez szycia.',
+        'К счастью, рана оказалась неглубокой и обошлось без швов.',
+        'Luckily the wound wasn’t deep and no stitches were needed.',
+      ],
+      [
+        '*Rany*, już ósma, a ja jeszcze w piżamie!',
+        'Ой, уже восемь, а я ещё в пижаме!',
+        'Gosh, it’s eight already and I’m still in my pyjamas!',
+      ],
+    ],
+    [
+      ['opatrzyć *ranę*', 'обработать рану', 'to dress a wound'],
+      ['*rana* się goi', 'рана заживает', 'the wound is healing'],
+      ['*rana* cięta', 'резаная рана', 'a cut'],
+    ],
+    [
+      'Возглас o rany! – это просто «ой!», о порезах речь не идёт.',
+      'O rany! is only “oh dear!”; nobody is hurt.',
+    ]
+  ),
+  blizna: page(
+    [
+      'Ślad na skórze, który zostaje po zagojonej ranie.',
+      'След на коже, который остаётся после зажившей раны.',
+      'The mark left on your skin after a wound has healed.',
+    ],
+    [
+      ['mała *blizna*', 'маленький шрам', 'a small scar'],
+      ['mam *bliznę* na kolanie', 'у меня шрам на колене', 'I have a scar on my knee'],
+      [
+        'skóra na *bliźnie* jest delikatna',
+        'кожа на шраме тонкая',
+        'the skin on a scar is delicate',
+      ],
+      ['ręce pełne *blizn*', 'руки в шрамах', 'hands covered in scars'],
+      ['pirat z *blizną*', 'пират со шрамом', 'a pirate with a scar'],
+    ],
+    [
+      [
+        'Po tym zabiegu prawie nie będzie *blizny*, obiecała lekarka.',
+        'После этой процедуры шрама почти не останется, пообещала врач.',
+        'There’ll hardly be any scar after this procedure, the doctor promised.',
+      ],
+      [
+        'Dzejson mówi, że *bliznę* na brwi ma po walce. Walczył z drzwiczkami szafki.',
+        'Джейсон говорит, что шрам на брови у него после схватки. Схватка была с дверцей шкафчика.',
+        'Dzejson says the scar on his eyebrow is from a fight. His opponent was a cupboard door.',
+      ],
+      [
+        'Świeżą *bliznę* trzeba chronić przed słońcem.',
+        'Свежий шрам нужно защищать от солнца.',
+        'A fresh scar should be kept out of the sun.',
+      ],
+    ],
+    [
+      ['*blizna* po operacji', 'шрам после операции', 'a surgery scar'],
+      ['zostawić *bliznę*', 'оставить шрам', 'to leave a scar'],
+    ],
+    [
+      'Шрам по-польски женского рода: ta blizna, mała blizna. Слово szrama тоже есть, но это длинный, бросающийся в глаза рубец.',
+      'Blizna is the everyday word; szrama is a long scar that catches the eye.',
+    ]
+  ),
+  złamać: page(
+    [
+      'Zrobić tak, że coś twardego pęka na części: kość, gałąź, a nawet słowo.',
+      'Сделать так, что твёрдое треснет или переломится. А ещё можно нарушить слово или правило.',
+      'To make something hard snap. You can also break a rule or your word this way.',
+    ],
+    [
+      ['*złamałam* rękę', 'я сломала руку', 'I broke my arm'],
+      [
+        'uważaj, bo *złamiesz* nogę',
+        'осторожно, а то сломаешь ногу',
+        'careful or you’ll break your leg',
+      ],
+      ['wiatr *łamie* gałęzie', 'ветер ломает ветки', 'the wind is breaking branches'],
+      ['nie *łam* sobie głowy', 'не ломай голову', 'don’t rack your brains'],
+      ['żeby nie *złamać* przepisów', 'чтобы не нарушить правила', 'so as not to break the rules'],
+    ],
+    [
+      [
+        'Na tym lodzie przed klatką ktoś zaraz *złamie* nogę, trzeba tu posypać piaskiem.',
+        'На этом льду у подъезда кто-нибудь того и гляди сломает ногу, надо посыпать песком.',
+        'Someone’s going to break a leg on this ice by the entrance; it needs sanding.',
+      ],
+      [
+        '*Złamałem* obietnicę i zjadłem kawałek tortu jeszcze przed przyjściem gości.',
+        'Я нарушил обещание и съел кусок торта ещё до прихода гостей.',
+        'I broke my promise and ate a slice of the cake before the guests arrived.',
+      ],
+      [
+        'Zagadka była tak trudna, że Teodor do północy *łamał* sobie nad nią głowę.',
+        'Загадка была такая трудная, что Теодор до полуночи ломал над ней голову.',
+        'The puzzle was so hard that Teodor racked his brains over it till midnight.',
+      ],
+    ],
+    [
+      ['*złamać* rękę', 'сломать руку', 'to break an arm'],
+      ['*złamać* obietnicę', 'нарушить обещание', 'to break a promise'],
+      ['*łamać* sobie głowę', 'ломать голову', 'to rack your brains'],
+    ],
+    [
+      'Сломанный телефон или чайник – zepsuć, а не złamać. Złamać – это переломить: кость, карандаш, ветку.',
+      'A broken phone or kettle takes zepsuć. Złamać is for snapping a bone, a pencil or a branch.',
+    ]
+  ),
+  'zarazić się': page(
+    [
+      'Dostać chorobę od kogoś. Zarazić się można też śmiechem albo pasją.',
+      'Подхватить болезнь от другого человека. Заразиться можно и смехом, и увлечением.',
+      'To catch an illness from somebody. You can also catch laughter or a passion.',
+    ],
+    [
+      ['*zaraziłem się* od kolegi', 'я заразился от коллеги', 'I caught it from a colleague'],
+      ['łatwo *się zarazić*', 'легко заразиться', 'it’s easy to catch'],
+      ['boję się, że *się zarażę*', 'боюсь, что заражусь', 'I’m afraid I’ll catch it'],
+      [
+        'dzieci *zarażają się* od siebie',
+        'дети заражают друг друга',
+        'children catch things off each other',
+      ],
+      [
+        'nie *zarażaj się* jego pesymizmem',
+        'не перенимай его пессимизм',
+        'don’t catch his pessimism',
+      ],
+    ],
+    [
+      [
+        'Zostań w domu, bo inaczej wszyscy w pracy się od ciebie *zarażą*.',
+        'Оставайся дома, а то все на работе от тебя заразятся.',
+        'Stay at home, or everyone at work will catch it from you.',
+      ],
+      [
+        'Nie wiem, gdzie *się zaraziłam*, chyba w zatłoczonym tramwaju.',
+        'Не знаю, где я заразилась, наверное, в переполненном трамвае.',
+        'I don’t know where I caught it, probably on a packed tram.',
+      ],
+      [
+        'Karolina *zaraziła się* od profesora pasją do szachów i teraz oboje spóźniają się na obiad.',
+        'Каролина заразилась от профессора страстью к шахматам, и теперь оба опаздывают на обед.',
+        'Karolina caught the chess bug from the professor, and now they’re both late for lunch.',
+      ],
+    ],
+    [
+      ['*zarazić się* grypą', 'заразиться гриппом', 'to catch the flu'],
+      ['*zarazić się* od kogoś', 'заразиться от кого-то', 'to catch something from someone'],
+    ]
+  ),
+  wysypka: page(
+    [
+      'Czerwone kropki albo plamki na skórze, które często swędzą.',
+      'Красные точки или пятнышки на коже, часто чешутся.',
+      'Red spots or patches on your skin, often itchy.',
+    ],
+    [
+      ['swędząca *wysypka*', 'зудящая сыпь', 'an itchy rash'],
+      ['mam *wysypkę* na rękach', 'у меня сыпь на руках', 'I have a rash on my arms'],
+      ['maść na *wysypkę*', 'мазь от сыпи', 'ointment for a rash'],
+      ['przyjść z *wysypką*', 'прийти с сыпью', 'to come in with a rash'],
+      ['po *wysypce* nie ma śladu', 'от сыпи не осталось и следа', 'there’s no trace of the rash'],
+    ],
+    [
+      [
+        'Jeśli *wysypka* nie zniknie do jutra, idź z dzieckiem do lekarza.',
+        'Если сыпь не пройдёт до завтра, сходи с ребёнком к врачу.',
+        'If the rash hasn’t gone by tomorrow, take the child to the doctor.',
+      ],
+      [
+        'Farmaceutka obejrzała *wysypkę* i poleciła krem bez recepty.',
+        'Фармацевт посмотрела на сыпь и посоветовала крем без рецепта.',
+        'The pharmacist looked at the rash and recommended an over-the-counter cream.',
+      ],
+      [
+        'Pan Rudek twierdzi, że dostaje *wysypki* na słowo „remont”.',
+        'Рудек уверяет, что от слова «ремонт» у него начинается сыпь.',
+        'Rudek claims the word “renovation” brings him out in a rash.',
+      ],
+    ],
+    [
+      ['dostać *wysypki*', 'покрыться сыпью', 'to come out in a rash'],
+      ['*wysypka* alergiczna', 'аллергическая сыпь', 'an allergic rash'],
+    ]
+  ),
+  zatrucie: page(
+    [
+      'Choroba po zjedzeniu albo wdychaniu czegoś szkodliwego.',
+      'Болезнь после того, как съел или вдохнул что-то вредное.',
+      'Being ill because you’ve eaten or breathed something harmful.',
+    ],
+    [
+      ['*zatrucie* pokarmowe', 'пищевое отравление', 'food poisoning'],
+      ['objawy *zatrucia*', 'симптомы отравления', 'signs of poisoning'],
+      [
+        'po *zatruciu* jem sucharki',
+        'после отравления я ем сухарики',
+        'I eat rusks after food poisoning',
+      ],
+      ['walczyć z *zatruciem*', 'бороться с отравлением', 'to fight off food poisoning'],
+      ['częste *zatrucia* latem', 'частые отравления летом', 'frequent poisoning in summer'],
+    ],
+    [
+      [
+        'Przy *zatruciu* trzeba pić dużo wody, małymi łykami.',
+        'При отравлении надо много пить, маленькими глотками.',
+        'With food poisoning you should drink plenty of water in small sips.',
+      ],
+      [
+        'Czujnik w łazience chroni przed *zatruciem* czadem.',
+        'Датчик в ванной защищает от отравления угарным газом.',
+        'The detector in the bathroom protects you from carbon monoxide poisoning.',
+      ],
+      [
+        'Szarlotka wyrzuciła cały krem, bo wolała stracić jajka niż ryzykować *zatrucie*.',
+        'Шарлотка выбросила весь крем: лучше потерять яйца, чем рискнуть отравлением.',
+        'Szarlotka threw out all the cream, preferring to lose the eggs than to risk food poisoning.',
+      ],
+    ],
+    [
+      ['*zatrucie* czadem', 'отравление угарным газом', 'carbon monoxide poisoning'],
+      ['leczyć *zatrucie*', 'лечить отравление', 'to treat poisoning'],
+    ],
+    [
+      'Zatrucie случается само: от еды или газа. Otrucie – это когда кого-то отравили нарочно, как в детективе.',
+      'Zatrucie happens to you. Otrucie is somebody poisoning you on purpose, as in a detective story.',
+    ]
+  ),
+  maść: page(
+    [
+      'Gęsty lek, którym smaruje się skórę.',
+      'Густое лекарство, которое наносят на кожу.',
+      'A thick medicine that you rub into your skin.',
+    ],
+    [
+      ['*maść* na ból pleców', 'мазь от боли в спине', 'ointment for back pain'],
+      ['tubka *maści*', 'тюбик мази', 'a tube of ointment'],
+      ['posmarować *maścią*', 'намазать мазью', 'to put ointment on'],
+      ['recepta na dwie *maści*', 'рецепт на две мази', 'a prescription for two ointments'],
+      ['półka z *maściami*', 'полка с мазями', 'a shelf of ointments'],
+    ],
+    [
+      [
+        'Czy ta *maść* jest na receptę, czy można ją kupić od ręki?',
+        'Эта мазь по рецепту или её можно купить так?',
+        'Is this ointment on prescription, or can I just buy it?',
+      ],
+      [
+        'Nałóż trochę *maści* i nie zaklejaj tego miejsca plastrem.',
+        'Нанеси немного мази и не заклеивай это место пластырем.',
+        'Put a little ointment on and don’t cover the spot with a plaster.',
+      ],
+      [
+        'Profesor umył zęby *maścią* i dopiero wtedy poszukał okularów.',
+        'Профессор почистил зубы мазью и только после этого пошёл искать очки.',
+        'The professor brushed his teeth with ointment and only then went looking for his glasses.',
+      ],
+    ],
+    [
+      ['*maść* na oparzenia', 'мазь от ожогов', 'burn ointment'],
+      ['smarować *maścią*', 'мазать мазью', 'to rub ointment on'],
+    ],
+    [
+      'Лекарство «от» чего-то – на и винительный: maść na ból. Слово maść ещё значит масть лошади.',
+      'A medicine for something takes na: maść na ból. Maść also means the colour of a horse’s coat.',
+    ]
+  ),
+  bandaż: page(
+    [
+      'Długi pas materiału, którym owija się chore albo zranione miejsce.',
+      'Длинная полоса ткани, которой обматывают больное или пораненное место.',
+      'A long strip of cloth that you wrap round a hurt part of the body.',
+    ],
+    [
+      ['elastyczny *bandaż*', 'эластичный бинт', 'an elastic bandage'],
+      ['owinąć *bandażem*', 'обмотать бинтом', 'to wrap in a bandage'],
+      ['chodzić bez *bandaża*', 'ходить без повязки', 'to go without a bandage'],
+      ['ręka w *bandażu*', 'забинтованная рука', 'a bandaged hand'],
+      ['dwa *bandaże* w apteczce', 'два бинта в аптечке', 'two bandages in the first-aid kit'],
+    ],
+    [
+      [
+        'W apteczce samochodowej powinien być *bandaż* i kilka plastrów.',
+        'В автомобильной аптечке должны быть бинт и несколько пластырей.',
+        'A car first-aid kit should have a bandage and a few plasters.',
+      ],
+      [
+        'Bociana owinęła szyję *bandażem*, bo szalik był w praniu, a próba nie mogła czekać.',
+        'Бочана замотала шею бинтом, потому что шарф был в стирке, а репетиция ждать не могла.',
+        'Bociana wrapped her neck in a bandage, since her scarf was in the wash and rehearsal couldn’t wait.',
+      ],
+      [
+        'Zdejmij *bandaż* wieczorem, żeby noga odpoczęła.',
+        'Сними бинт вечером, чтобы нога отдохнула.',
+        'Take the bandage off in the evening so your leg can rest.',
+      ],
+    ],
+    [
+      ['założyć *bandaż*', 'наложить бинт', 'to put a bandage on'],
+      ['zmienić *bandaż*', 'сменить повязку', 'to change a bandage'],
+    ],
+    [
+      'Bandaż – это обычный бинт, он мужского рода. Русский бандаж, поддерживающий пояс, – это pas ortopedyczny.',
+      'Bandaż is the strip you wrap round; a support belt is pas ortopedyczny.',
+    ]
+  ),
+  krople: page(
+    [
+      'Płynny lek, który odmierza się po kropelce: do nosa, do oczu albo na łyżeczkę.',
+      'Жидкое лекарство, которое отмеряют по капле: в нос, в глаза или на ложечку.',
+      'Liquid medicine measured drop by drop, for the nose, the eyes or a spoon.',
+    ],
+    [
+      ['*krople* do nosa', 'капли в нос', 'nose drops'],
+      ['butelka *kropli*', 'пузырёк капель', 'a bottle of drops'],
+      ['recepta na *krople*', 'рецепт на капли', 'a prescription for drops'],
+      ['dzięki tym *kroplom*', 'благодаря этим каплям', 'thanks to these drops'],
+      ['po *kroplach* piecze', 'после капель щиплет', 'it stings after the drops'],
+    ],
+    [
+      [
+        'Te *krople* do oczu trzeba po otwarciu zużyć w ciągu miesiąca.',
+        'Эти глазные капли после вскрытия надо использовать за месяц.',
+        'These eye drops must be used within a month of opening.',
+      ],
+      [
+        'Proszę zakraplać po dwie *krople* do każdego oka, rano i wieczorem.',
+        'Закапывайте по две капли в каждый глаз, утром и вечером.',
+        'Put two drops in each eye, morning and evening.',
+      ],
+      [
+        'Karolina nie rozstaje się dziś z *kroplami* do nosa, a za godzinę ma audycję.',
+        'Каролина сегодня не расстаётся с каплями для носа, а через час у неё эфир.',
+        'Karolina won’t be parted from her nose drops, and she’s on air in an hour.',
+      ],
+    ],
+    [
+      ['*krople* do oczu', 'глазные капли', 'eye drops'],
+      ['*krople* na kaszel', 'капли от кашля', 'drops for a cough'],
+    ],
+    [
+      'В нос и в глаза – do: krople do nosa, do oczu. А «от кашля» – na: krople na kaszel.',
+      'For the nose or eyes use do: krople do nosa. For an ailment use na: krople na kaszel.',
+    ]
+  ),
+  odporność: page(
+    [
+      'Siła, dzięki której organizm nie daje się chorobie. Można ją mieć też na stres.',
+      'Способность организма не поддаваться болезни. Так же говорят о стойкости к стрессу.',
+      'Your body’s power to fight off illness. People use it for coping with stress too.',
+    ],
+    [
+      ['wzmacniać *odporność*', 'укреплять иммунитет', 'to boost your immunity'],
+      ['spadek *odporności* zimą', 'снижение иммунитета зимой', 'a drop in immunity in winter'],
+      ['praca nad *odpornością*', 'работа над стойкостью', 'working on resilience'],
+      ['*odporność* na stres', 'стрессоустойчивость', 'resistance to stress'],
+      ['sen pomaga *odporności*', 'сон помогает иммунитету', 'sleep helps your immunity'],
+    ],
+    [
+      [
+        'Zimą dbam o *odporność*: śpię osiem godzin i jem kiszonki.',
+        'Зимой я забочусь об иммунитете: сплю восемь часов и ем квашеные овощи.',
+        'In winter I look after my immunity: eight hours of sleep and pickled vegetables.',
+      ],
+      [
+        'W ogłoszeniu o pracę wymagają *odporności* na stres i znajomości angielskiego.',
+        'В объявлении о работе требуют стрессоустойчивость и знание английского.',
+        'The job advert asks for resistance to stress and a knowledge of English.',
+      ],
+      [
+        'Szarlotka ma ogromną *odporność* na prośby o przepis.',
+        'У Шарлотки стойкий иммунитет к просьбам поделиться рецептом.',
+        'Szarlotka is completely immune to requests for her recipe.',
+      ],
+    ],
+    [
+      ['nabyć *odporność*', 'приобрести иммунитет', 'to acquire immunity'],
+      ['*odporność* na zimno', 'устойчивость к холоду', 'resistance to cold'],
+    ],
+    [
+      'Здоровье защищает odporność. Польское immunitet – юридическая неприкосновенность депутата или дипломата.',
+      'Your body has odporność. Immunitet is the legal kind that protects an MP or a diplomat.',
+    ]
+  ),
+  pielęgniarka: page(
+    [
+      'Osoba, która opiekuje się chorymi, robi zastrzyki i pobiera krew.',
+      'Та, кто ухаживает за больными, делает уколы и берёт кровь. Мужчина на этой работе – pielęgniarz.',
+      'Someone who looks after patients, gives jabs and takes blood. A male one is a pielęgniarz.',
+    ],
+    [
+      ['dyżurna *pielęgniarka*', 'дежурная медсестра', 'the nurse on duty'],
+      ['zapytać *pielęgniarkę*', 'спросить медсестру', 'to ask the nurse'],
+      ['gabinet *pielęgniarki*', 'кабинет медсестры', 'the nurse’s room'],
+      ['podziękować *pielęgniarce*', 'поблагодарить медсестру', 'to thank the nurse'],
+      ['brakuje *pielęgniarek*', 'не хватает медсестёр', 'there’s a shortage of nurses'],
+    ],
+    [
+      [
+        '*Pielęgniarka* zmierzyła mi ciśnienie i kazała chwilę posiedzieć.',
+        'Медсестра измерила мне давление и велела немного посидеть.',
+        'The nurse took my blood pressure and told me to sit for a moment.',
+      ],
+      [
+        'Moja siostra pracuje jako *pielęgniarka* i śpi wtedy, kiedy ja pracuję.',
+        'Моя сестра работает медсестрой и спит тогда, когда я работаю.',
+        'My sister works as a nurse and sleeps while I work.',
+      ],
+      [
+        'Pan Rudek tłumaczył *pielęgniarce*, jak się robi zastrzyk. Słuchała bardzo cierpliwie.',
+        'Рудек объяснял медсестре, как делают уколы. Она слушала очень терпеливо.',
+        'Rudek explained to the nurse how to give an injection. She listened very patiently.',
+      ],
+    ],
+    [
+      ['*pielęgniarka* szkolna', 'школьная медсестра', 'a school nurse'],
+      ['pracować jako *pielęgniarka*', 'работать медсестрой', 'to work as a nurse'],
+    ],
+    [
+      'Работать кем-то после jako – именительный: pracuje jako pielęgniarka. Без jako – творительный: jest pielęgniarką.',
+      'After jako use the nominative: pracuje jako pielęgniarka. With być use the instrumental: jest pielęgniarką.',
+    ]
+  ),
+  kichać: page(
+    [
+      'Głośno wyrzucać powietrze nosem, kiedy coś w nim łaskocze. A psik!',
+      'Резко и шумно выдыхать носом, когда в нём щекочет. По-польски это звучит «a psik».',
+      'To blast air out of your nose when it tickles. In Polish it goes “a psik”.',
+    ],
+    [
+      ['*kicham* od rana', 'я чихаю с утра', 'I’ve been sneezing since morning'],
+      ['ktoś *kichnął*', 'кто-то чихнул', 'somebody sneezed'],
+      ['*kichnij* w łokieć', 'чихни в локоть', 'sneeze into your elbow'],
+      [
+        'kotka *kichnęła* mi na notatki',
+        'кошка чихнула на мои записи',
+        'the cat sneezed on my notes',
+      ],
+      ['przestać *kichać*', 'перестать чихать', 'to stop sneezing'],
+    ],
+    [
+      [
+        'Kiedy ktoś *kichnie*, mówi się „na zdrowie”, a on dziękuje.',
+        'Когда кто-то чихнёт, ему говорят «будь здоров», а он благодарит.',
+        'When somebody sneezes, you say “na zdrowie”, and they thank you.',
+      ],
+      [
+        'Wiosną, gdy pylą brzozy, *kicham* bez przerwy.',
+        'Весной, когда цветут берёзы, я чихаю без остановки.',
+        'In spring, when the birches shed pollen, I sneeze non-stop.',
+      ],
+      [
+        'Dzejson *kichnął* przy strzyżeniu i klient wyszedł z bardzo nowoczesną grzywką.',
+        'Джейсон чихнул во время стрижки, и клиент ушёл с очень современной чёлкой.',
+        'Dzejson sneezed mid-haircut, and the client left with a very modern fringe.',
+      ],
+    ],
+    [
+      ['*kichać* od kurzu', 'чихать от пыли', 'to sneeze from dust'],
+      ['*kichać* na coś', 'плевать на что-то (разг.)', 'not to give a hoot about something'],
+    ],
+    [
+      'Выражение kicham na to – разговорное «мне плевать». В кабинете начальника лучше его не произносить.',
+      'Kicham na to means “I couldn’t care less”. Better not say it to your boss.',
+    ]
+  ),
+  kaszleć: page(
+    [
+      'Gwałtownie i głośno wyrzucać powietrze z gardła, często kilka razy z rzędu.',
+      'Резко и громко выталкивать воздух из горла, часто несколько раз подряд.',
+      'To force air noisily out of your throat, often several times in a row.',
+    ],
+    [
+      ['*kaszlę* od tygodnia', 'я кашляю уже неделю', 'I’ve been coughing for a week'],
+      ['czy pan *kaszle*?', 'вы кашляете?', 'do you have a cough?'],
+      ['całą noc *kaszlała*', 'она кашляла всю ночь', 'she coughed all night'],
+      [
+        'chłopcy *kaszleli* po kolei',
+        'мальчики кашляли по очереди',
+        'the boys coughed one after another',
+      ],
+      ['nie *kaszl* mi do ucha', 'не кашляй мне в ухо', 'don’t cough in my ear'],
+    ],
+    [
+      [
+        'Od jak dawna pani tak *kaszle* i czy ma pani gorączkę?',
+        'Как давно вы так кашляете и есть ли у вас температура?',
+        'How long have you been coughing like this, and do you have a temperature?',
+      ],
+      [
+        'Jeśli dziecko *kaszle* w nocy, otwórz okno i daj mu pić.',
+        'Если ребёнок кашляет ночью, открой окно и дай ему попить.',
+        'If the child coughs at night, open a window and give them something to drink.',
+      ],
+      [
+        'Profesor znacząco *kaszlał*, a studenci uprzejmie podali mu cukierki na gardło.',
+        'Профессор многозначительно покашливал, а студенты вежливо предложили ему леденцы от горла.',
+        'The professor coughed meaningfully, and the students politely offered him throat sweets.',
+      ],
+    ],
+    [
+      ['*kaszleć* od dymu', 'кашлять от дыма', 'to cough from smoke'],
+      ['głośno *kaszleć*', 'громко кашлять', 'to cough loudly'],
+    ],
+    [
+      'Спрягается kaszlę, kaszlesz, kaszle. Кашель – kaszel, а kaszlnąć – кашлянуть один раз.',
+      'It goes kaszlę, kaszlesz, kaszle. The noun is kaszel, and kaszlnąć is one single cough.',
+    ]
+  ),
+  leczyć: page(
+    [
+      'Pomagać choremu wrócić do zdrowia. Lekarz leczy, a pacjent się leczy.',
+      'Помогать больному выздороветь. Врач leczy, а пациент się leczy, то есть лечится.',
+      'To help a sick person get well. The doctor treats, the patient gets treatment.',
+    ],
+    [
+      ['*leczyć* pacjentów', 'лечить пациентов', 'to treat patients'],
+      ['gdzie pan się *leczy*?', 'где вы лечитесь?', 'where are you being treated?'],
+      ['ten lekarz mnie *wyleczył*', 'этот врач меня вылечил', 'this doctor cured me'],
+      ['czas *leczy* rany', 'время лечит раны', 'time heals all wounds'],
+      ['lekarze *leczą* to maścią', 'врачи лечат это мазью', 'doctors treat this with ointment'],
+    ],
+    [
+      [
+        'Dentystka *leczyła* mi ząb i przez cały czas o coś pytała.',
+        'Стоматолог лечила мне зуб и всё время о чём-то спрашивала.',
+        'The dentist was treating my tooth and kept asking me questions.',
+      ],
+      [
+        'Od roku *leczę* się na nadciśnienie i pilnuję tabletek.',
+        'Уже год я лечусь от повышенного давления и не забываю про таблетки.',
+        'I’ve been treated for high blood pressure for a year and I keep track of my pills.',
+      ],
+      [
+        'Teodor twierdzi, że hałas najlepiej *leczy* dobra uszczelka w oknie.',
+        'Теодор утверждает, что от шума лучше всего лечит хороший уплотнитель на окне.',
+        'Teodor maintains that the best cure for noise is a good window seal.',
+      ],
+    ],
+    [
+      ['*leczyć* się na alergię', 'лечиться от аллергии', 'to be treated for an allergy'],
+      ['*leczyć* zęby prywatnie', 'лечить зубы платно', 'to have your teeth treated privately'],
+    ],
+    [
+      '«Лечиться от чего-то» – leczyć się na и винительный: na anemię, а не от.',
+      'To be treated for something is leczyć się na with the accusative: na anemię.',
+    ]
+  ),
+  ulotka: page(
+    [
+      'Kartka z informacjami: w pudełku z lekiem albo rozdawana na ulicy.',
+      'Листок с информацией: вкладыш в коробке с лекарством или реклама, которую раздают на улице.',
+      'A sheet of information, tucked in a medicine box or handed out in the street.',
+    ],
+    [
+      ['*ulotka* dla pacjenta', 'инструкция для пациента', 'the patient leaflet'],
+      ['przeczytać *ulotkę*', 'прочитать инструкцию', 'to read the leaflet'],
+      ['napisane w *ulotce*', 'написано в инструкции', 'it says in the leaflet'],
+      ['skrzynka pełna *ulotek*', 'ящик, набитый листовками', 'a letterbox full of flyers'],
+      ['stać z *ulotkami*', 'стоять с листовками', 'to hand out flyers'],
+    ],
+    [
+      [
+        'Przed użyciem przeczytaj *ulotkę* albo zapytaj lekarza lub farmaceutę.',
+        'Перед применением прочитайте инструкцию или посоветуйтесь с врачом либо фармацевтом.',
+        'Read the leaflet before use, or ask your doctor or pharmacist.',
+      ],
+      [
+        'Chłopak przed metrem rozdaje *ulotki* szkoły językowej.',
+        'Парень у метро раздаёт листовки языковой школы.',
+        'A boy outside the metro is handing out flyers for a language school.',
+      ],
+      [
+        '*Ulotki* nigdy nie da się złożyć tak, żeby znowu weszła do pudełka.',
+        'Инструкцию никогда не удаётся сложить так, чтобы она снова влезла в коробку.',
+        'You can never fold the leaflet so that it goes back into the box.',
+      ],
+    ],
+    [
+      ['*ulotka* reklamowa', 'рекламная листовка', 'an advertising flyer'],
+      ['rozdawać *ulotki*', 'раздавать листовки', 'to hand out flyers'],
+    ]
+  ),
 };

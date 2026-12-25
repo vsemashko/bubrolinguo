@@ -1,6 +1,6 @@
-import type { Glyph } from '../../../ui/Key';
 import type { Gap, Word } from '../../vocabulary.ts';
 import { noun, verb } from './make.ts';
+import type { Sign } from './signs.ts';
 
 export const vocabulary: Word[] = [
   noun(
@@ -70,14 +70,14 @@ export const vocabulary: Word[] = [
     'скачать',
     'to download',
     'Profesor *pobrał* aplikację do ćwiczenia pamięci i od razu o niej zapomniał.',
-    { pair: 'pobierać', also: ['ściągnąć'] }
+    { also: ['ściągnąć'], pair: 'pobierać' }
   ),
   verb(
     'usunąć',
     'удалить',
     'to delete, to remove',
     'Miałam *usunąć* stare zdjęcia, a oglądałam je do północy.',
-    { pair: 'usuwać', also: ['skasować'] }
+    { also: ['skasować'], pair: 'usuwać' }
   ),
   verb(
     'wyłączyć',
@@ -106,6 +106,145 @@ export const vocabulary: Word[] = [
     'to share (a file, a link)',
     'Szarlotka *udostępniła* przepis na sernik, ale bez najważniejszego składnika.',
     { pair: 'udostępniać' }
+  ),
+  noun(
+    'strona',
+    'страница, сайт',
+    'a page, a website',
+    'Na *stronie* urzędu jest wszystko oprócz godzin, w których urząd pracuje.'
+  ),
+  noun(
+    'wyszukiwarka',
+    'поисковик',
+    'a search engine',
+    'Wpisałam w *wyszukiwarkę* „ciasto bez pieczenia” i dostałam milion przepisów z piekarnikiem.'
+  ),
+  noun(
+    'przeglądarka',
+    'браузер',
+    'a browser',
+    'Mam otwartych w *przeglądarce* sześćdziesiąt kart i każda jest bardzo ważna.'
+  ),
+  verb(
+    'wyszukać',
+    'найти через поиск',
+    'to search out, to look up',
+    '*Wyszukałam* w sieci przepis na bułeczki i od razu poszłam po drożdże.',
+    { pair: 'wyszukiwać' }
+  ),
+  verb(
+    'skopiować',
+    'скопировать',
+    'to copy',
+    '*Skopiowałem* przepis od Szarlotki słowo w słowo, a ciasto i tak wyszło inne.',
+    { pair: 'kopiować' }
+  ),
+  verb(
+    'wkleić',
+    'вставить скопированное',
+    'to paste',
+    'Zamiast linku do przepisu *wkleiłam* cioci listę swoich długów.',
+    { pair: 'wklejać' }
+  ),
+  verb(
+    'wydrukować',
+    'распечатать',
+    'to print',
+    '*Wydrukowałem* bilet na wszelki wypadek, a potem na wszelki wypadek jeszcze dwa.',
+    { pair: 'drukować' }
+  ),
+  verb(
+    'wysłać',
+    'отправить',
+    'to send',
+    '*Wysłałam* życzenia o północy, żeby być pierwsza. Był dopiero listopad.',
+    { pair: 'wysyłać' }
+  ),
+  verb(
+    'odpisać',
+    'ответить на сообщение',
+    'to write back',
+    'Pan Rudek *odpisuje* po tygodniu jednym słowem i uważa to za długi list.',
+    { pair: 'odpisywać' }
+  ),
+  verb(
+    'oddzwonić',
+    'перезвонить',
+    'to call back',
+    'Obiecał *oddzwonić* za pięć minut. Nie powiedział tylko, którego dnia.',
+    { pair: 'oddzwaniać' }
+  ),
+  noun(
+    'aktualizacja',
+    'обновление программы',
+    'an update',
+    'Telefon poprosił o *aktualizację* dokładnie w chwili, gdy dzwonił szef.'
+  ),
+  verb(
+    'zawiesić się',
+    'зависнуть',
+    'to freeze, to crash',
+    'Komputer *zawiesił się* sekundę przed tym, jak kliknęłam „zapisz”.',
+    { also: ['zaciąć się'], pair: 'zawieszać się' }
+  ),
+  noun(
+    'połączenie',
+    'соединение, звонок',
+    'a connection, a call',
+    'Mam trzy nieodebrane *połączenia* od babci, czyli zupa już stygnie.'
+  ),
+  noun(
+    'urządzenie',
+    'устройство, прибор',
+    'a device',
+    'Dzejson kupił *urządzenie* do masażu i już trzeci dzień czyta instrukcję.',
+    { like: ['sprzęt'] }
+  ),
+  noun(
+    'sprzęt',
+    'техника, оборудование',
+    'equipment, kit',
+    'Teodor ma taki *sprzęt* do kawy, że na samą kawę zabrakło mu pieniędzy.',
+    { like: ['urządzenie'] }
+  ),
+  noun(
+    'sieć',
+    'сеть, связь',
+    'a network',
+    'Żeby złapać *sieć*, na działce trzeba stanąć na taborecie i nie oddychać.',
+    { like: ['zasięg'] }
+  ),
+  noun(
+    'wtyczka',
+    'вилка электроприбора',
+    'a plug',
+    'Profesor szukał usterki godzinę, a *wtyczka* leżała sobie spokojnie na podłodze.'
+  ),
+  verb(
+    'rozładować się',
+    'разрядиться',
+    'to run out of battery',
+    'Telefon *rozładował się* w kolejce, więc musiałem patrzeć na ludzi.',
+    { also: ['paść'], pair: 'rozładowywać się' }
+  ),
+  verb(
+    'zablokować',
+    'заблокировать',
+    'to block, to lock',
+    'Trzy razy wpisałem złe hasło i bank *zablokował* mnie na dobę.',
+    { pair: 'blokować' }
+  ),
+  noun(
+    'nadawca',
+    'отправитель',
+    'a sender',
+    '*Nadawca* paczki podpisał się „Twój cichy wielbiciel”. Poznałam po piśmie: to mama.'
+  ),
+  noun(
+    'odbiorca',
+    'получатель, адресат',
+    'a recipient',
+    '*Odbiorca* przelewu to ja, więc proszę się nie krępować przy wpisywaniu kwoty.'
   ),
 ];
 
@@ -174,9 +313,93 @@ export const gaps: Record<string, Gap> = {
     'Teodor ___ nam swój kalendarz i teraz wszyscy wiedzą, kiedy myje okna.',
     'udostępnił | usmażył | ostrzygł',
   ],
+  strona: [
+    'Przeczytałem tylko pierwszą ___ umowy, a było ich jeszcze dwanaście.',
+    'stronę | kopertę | wtyczkę',
+  ],
+  wyszukiwarka: [
+    'Nie znam adresu sklepu, więc wpisuję jego nazwę w ___ i klikam pierwszy wynik.',
+    'wyszukiwarkę | drukarkę | ładowarkę',
+  ],
+  przeglądarka: [
+    'Ta strona nie otwiera się w mojej starej ___. Muszę zainstalować nowszą wersję.',
+    'przeglądarce | ładowarce | klawiaturze',
+  ],
+  wyszukać: [
+    'Chciałem ___ w internecie numer do przychodni, ale telefon właśnie zgasł.',
+    'wyszukać | wypłacić | wypełnić',
+  ],
+  skopiować: [
+    'Po co przepisywać ten długi adres ręcznie? Wystarczy go ___ i wkleić.',
+    'skopiować | wyłączyć | zablokować',
+  ],
+  wkleić: [
+    'Skopiuj numer konta, a potem ___ go w odpowiednim polu, bez przepisywania.',
+    'wklej | wyłącz | zainstaluj',
+  ],
+  wydrukować: [
+    'Urząd chce to mieć na papierze, więc muszę ___ formularz w punkcie ksero.',
+    'wydrukować | zapamiętać | usunąć',
+  ],
+  wysłać: [
+    'Musisz mi jeszcze ___ adres, bo inaczej nie trafię na twoje urodziny.',
+    'wysłać | usunąć | zablokować',
+  ],
+  odpisać: [
+    'Napisałam do niego trzy razy, a on nie raczył nawet ___, choć widzę, że czytał.',
+    'odpisać | odpocząć | odkręcić',
+  ],
+  oddzwonić: [
+    'Dzwonił pan z serwisu i prosił, żeby do niego ___ przed szesnastą.',
+    'oddzwonić | odebrać | odkręcić',
+  ],
+  aktualizacja: [
+    'Po ostatniej ___ telefon ma inne ikonki i nic nie mogę znaleźć.',
+    'aktualizacji | podwyżce | rocznicy',
+  ],
+  'zawiesić się': [
+    'Komputer znowu się ___: kursor stoi i nie reaguje na żaden klawisz.',
+    'zawiesił | zalogował | zapisał',
+  ],
+  połączenie: [
+    'Źle cię słyszę, co drugie słowo znika. Chyba mamy słabe ___.',
+    'połączenie | powiadomienie | zaproszenie',
+  ],
+  urządzenie: [
+    'To małe ___ mierzy ciśnienie i samo wysyła wynik na telefon.',
+    'urządzenie | zaświadczenie | wspomnienie',
+  ],
+  sprzęt: [
+    'Do nagrania koncertu potrzebny jest porządny ___: mikrofony, kable i statywy.',
+    'sprzęt | śpiewak | przepis',
+  ],
+  sieć: [
+    'W tej piwnicy telefon nie łapie ___, więc z rozmową wychodzę na schody.',
+    'sieci | wtyczki | klawiatury',
+  ],
+  wtyczka: [
+    'Ta ___ nie pasuje do zagranicznego gniazdka, więc biorę na wyjazd przejściówkę.',
+    'wtyczka | rura | śrubka',
+  ],
+  'rozładować się': [
+    'Telefon mi się ___ w połowie drogi i dalej szedłem na pamięć, bez mapy.',
+    'rozładował | zalogował | spakował',
+  ],
+  zablokować: [
+    'Zgubiłam kartę, więc od razu dzwonię do banku, żeby ją ___.',
+    'zablokować | przymierzyć | naprawić',
+  ],
+  nadawca: [
+    'Na paczce nie ma ___, więc nie wiem, komu mam za nią podziękować.',
+    'nadawcy | ceny | gwarancji',
+  ],
+  odbiorca: [
+    'W polu „___” wpisz imię i nazwisko osoby, która ma dostać paczkę.',
+    'odbiorca | nadawca | kurier',
+  ],
 };
 
-export const signs: Record<string, Glyph> = {
+export const signs: Record<string, Sign> = {
   hasło: 'key',
   zasięg: 'cellular',
   ekran: 'phone-portrait',
@@ -190,7 +413,28 @@ export const signs: Record<string, Glyph> = {
   pobrać: 'cloud-download',
   usunąć: 'trash',
   wyłączyć: 'power',
-  nagrać: 'mic',
+  nagrać: 'mdi:record-rec',
   kliknąć: 'navigate',
   udostępnić: 'share-social',
+  strona: 'mdi:book-open-page-variant',
+  wyszukiwarka: 'mdi:search-web',
+  przeglądarka: 'mdi:web-box',
+  wyszukać: 'mdi:telescope',
+  skopiować: 'mdi:content-copy',
+  wkleić: 'mdi:content-paste',
+  wydrukować: 'mdi:printer-check',
+  wysłać: 'mdi:send',
+  odpisać: 'mdi:reply',
+  oddzwonić: 'mdi:phone-return',
+  aktualizacja: 'mdi:update',
+  'zawiesić się': 'mdi:robot-dead',
+  połączenie: 'mdi:phone-classic',
+  urządzenie: 'mdi:devices',
+  sprzęt: 'mdi:toolbox',
+  sieć: 'mdi:network',
+  wtyczka: 'mdi:power-plug',
+  'rozładować się': 'mdi:car-battery',
+  zablokować: 'mdi:lock-smart',
+  nadawca: 'mdi:upload',
+  odbiorca: 'mdi:inbox-arrow-down',
 };

@@ -667,4 +667,900 @@ export const entries: Record<string, Entry> = {
       'To quit is zwolnić się or odejść z pracy. And być na zwolnieniu only means being on sick leave.',
     ]
   ),
+  kierownik: page(
+    [
+      'Osoba, która odpowiada za dział, sklep albo budowę i mówi innym, co robić.',
+      'Отвечает за отдел, магазин или стройку и раздаёт задачи остальным.',
+      'Runs a department, a shop or a building site and tells the others what to do.',
+    ],
+    [
+      ['*kierownik* działu', 'начальник отдела', 'the head of a department'],
+      [
+        'chcę rozmawiać z *kierownikiem*',
+        'я хочу поговорить с заведующим',
+        'I’d like to speak to the manager',
+      ],
+      ['gabinet *kierownika*', 'кабинет начальника', 'the manager’s office'],
+      ['zebranie *kierowników*', 'совещание руководителей', 'a managers’ meeting'],
+      ['panie *kierowniku*', 'господин начальник', 'boss (to a man in charge)'],
+    ],
+    [
+      [
+        '*Kierownika* sklepu nie ma, ale w czym mogę pomóc?',
+        'Заведующего магазином нет на месте, но чем я могу помочь?',
+        'The shop manager isn’t here, but how can I help?',
+      ],
+      [
+        'Nasz *kierownik* jest tak miły, że złe wiadomości przynosi razem z ciastem.',
+        'Наш начальник такой милый, что плохие новости приносит вместе с пирогом.',
+        'Our manager is so nice that bad news always arrives with a cake.',
+      ],
+      [
+        'Teodor został *kierownikiem* i od razu zrobił tabelę dyżurów przy ekspresie do kawy.',
+        'Теодор стал начальником и сразу составил график дежурств у кофемашины.',
+        'Teodor became manager and at once drew up a coffee machine rota.',
+      ],
+    ],
+    [
+      ['*kierownik* budowy', 'прораб', 'a site manager'],
+      ['*kierownik* zmiany', 'старший смены', 'a shift supervisor'],
+    ],
+    [
+      'Не путай: kierowca – водитель, kierownik – начальник, а kierownica – руль.',
+      'Don’t mix them up: kierowca is a driver, kierownik a manager, kierownica a steering wheel.',
+    ]
+  ),
+  pracodawca: page(
+    [
+      'Firma albo osoba, która daje komuś pracę i za nią płaci.',
+      'Фирма или человек, который даёт работу и платит за неё.',
+      'A company or a person who gives somebody a job and pays for it.',
+    ],
+    [
+      ['dobry *pracodawca*', 'хороший работодатель', 'a good employer'],
+      ['list od *pracodawcy*', 'письмо от работодателя', 'a letter from an employer'],
+      ['umowa z *pracodawcą*', 'договор с работодателем', 'a contract with an employer'],
+      ['spotkanie z *pracodawcami*', 'встреча с работодателями', 'a meeting with employers'],
+    ],
+    [
+      [
+        'Zaświadczenie o zarobkach dostaniesz od *pracodawcy*.',
+        'Справку о доходах тебе выдаст работодатель.',
+        'Your employer will give you a certificate of earnings.',
+      ],
+      [
+        'Na rozmowie o pracę nie tylko *pracodawca* ocenia ciebie, ale i ty jego.',
+        'На собеседовании не только работодатель оценивает тебя, но и ты его.',
+        'At an interview it isn’t only the employer judging you: you judge them too.',
+      ],
+      [
+        'Mój poprzedni *pracodawca* płacił zawsze na czas, choć czasem trudno było ustalić na jaki.',
+        'Мой прежний работодатель всегда платил вовремя, только не всегда было ясно, в какое именно время.',
+        'My last employer always paid on time, though it was not always clear which time.',
+      ],
+    ],
+    [
+      ['obecny *pracodawca*', 'нынешний работодатель', 'a current employer'],
+      ['zmienić *pracodawcę*', 'сменить работодателя', 'to change employers'],
+    ],
+    [
+      'Слово мужского рода, а в единственном числе склоняется как женское: mój pracodawca, mojego pracodawcy, z moim pracodawcą.',
+      'It’s masculine but declines like a feminine noun in the singular: mojego pracodawcy, z moim pracodawcą.',
+    ]
+  ),
+  stanowisko: page(
+    [
+      'Miejsce w firmie: kim jesteś i co robisz. Także czyjeś zdanie w ważnej sprawie.',
+      'Место в фирме: кем ты работаешь. А ещё позиция по важному вопросу.',
+      'Your place in a company: what you are there. Also an official view on a matter.',
+    ],
+    [
+      ['wysokie *stanowisko*', 'высокая должность', 'a senior position'],
+      ['na *stanowisku* kierownika', 'в должности начальника', 'in the post of manager'],
+      [
+        'ubiegać się o *stanowisko* w urzędzie',
+        'претендовать на должность в администрации',
+        'to apply for a post in a public office',
+      ],
+      ['nie ma wolnych *stanowisk*', 'свободных должностей нет', 'there are no vacancies'],
+      [
+        'kolejka przed *stanowiskiem* numer pięć',
+        'очередь к окну номер пять',
+        'the queue at counter number five',
+      ],
+    ],
+    [
+      [
+        'Na tym *stanowisku* trzeba dobrze znać polski i Excela.',
+        'На этой должности нужно хорошо знать польский и Excel.',
+        'This position calls for good Polish and Excel.',
+      ],
+      [
+        'Karolina ma w radiu poważne *stanowisko*: tylko ona wie, gdzie jest przedłużacz.',
+        'У Каролины на радио ответственная должность: только она знает, где лежит удлинитель.',
+        'Karolina holds a key position at the radio: only she knows where the extension lead is.',
+      ],
+      [
+        'Firma do dziś nie zajęła *stanowiska* w sprawie zimnych kaloryferów.',
+        'Фирма до сих пор не высказала свою позицию насчёт холодных батарей.',
+        'The company has still not taken a position on the cold radiators.',
+      ],
+    ],
+    [
+      ['objąć *stanowisko*', 'вступить в должность', 'to take up a post'],
+      ['zajmować *stanowisko*', 'занимать должность', 'to hold a position'],
+      ['*stanowisko* kierownicze', 'руководящая должность', 'a managerial position'],
+    ]
+  ),
+  zawód: page(
+    [
+      'To, czego się nauczyłeś, żeby z tego żyć. Drugie znaczenie to rozczarowanie.',
+      'То, чему учатся, чтобы этим зарабатывать. Второе значение – разочарование.',
+      'What you have trained to do for a living. It can also mean a letdown.',
+    ],
+    [
+      ['*zawód* lekarza', 'профессия врача', 'the medical profession'],
+      ['z *zawodu* jestem kucharzem', 'по профессии я повар', 'I’m a cook by profession'],
+      ['ciekawe *zawody*', 'интересные профессии', 'interesting professions'],
+      [
+        'nie pracuje w swoim *zawodzie*',
+        'работает не по специальности',
+        'doesn’t work in their own field',
+      ],
+    ],
+    [
+      [
+        'Jaki *zawód* mam wpisać w tym formularzu?',
+        'Какую профессию мне указать в этой анкете?',
+        'What occupation should I put on this form?',
+      ],
+      [
+        'W tym *zawodzie* trzeba uczyć się przez całe życie.',
+        'В этой профессии приходится учиться всю жизнь.',
+        'In this profession you have to keep learning all your life.',
+      ],
+      [
+        'Ciasto nie wyrosło i goście przeżyli wielki *zawód*, więc Szarlotka otworzyła słoik dżemu.',
+        'Пирог не поднялся, гости испытали большое разочарование, и Шарлотка открыла банку варенья.',
+        'The cake failed to rise, the guests were bitterly disappointed, and Szarlotka opened a jar of jam.',
+      ],
+    ],
+    [
+      ['wolny *zawód*', 'свободная профессия', 'a liberal profession'],
+      ['wykonywać *zawód*', 'работать по профессии', 'to practise a profession'],
+      ['sprawić komuś *zawód*', 'разочаровать кого-то', 'to let somebody down'],
+    ],
+    [
+      'Zawód – не «завод». Завод по-польски fabryka или zakład. А zawody во множественном числе – это ещё и соревнования.',
+      'Zawód isn’t a factory, which is fabryka or zakład. In the plural, zawody can also mean a sports competition.',
+    ]
+  ),
+  etat: page(
+    [
+      'Stała praca na umowę o pracę. Cały etat to zwykle czterdzieści godzin w tygodniu.',
+      'Постоянная работа по трудовому договору. Полная ставка – это обычно сорок часов в неделю.',
+      'A regular job on an employment contract. A full one is usually forty hours a week.',
+    ],
+    [
+      ['pracować na pełny *etat*', 'работать на полную ставку', 'to work full-time'],
+      ['pół *etatu*', 'полставки', 'a half-time job'],
+      ['szukam pracy na *etacie*', 'ищу работу в штате', 'I’m looking for a salaried job'],
+      ['w szkole brakuje *etatów*', 'в школе не хватает ставок', 'the school is short of posts'],
+    ],
+    [
+      [
+        'Na *etacie* masz płatny urlop, a na zleceniu zwykle nie.',
+        'В штате у тебя есть оплачиваемый отпуск, а по гражданско-правовому договору обычно нет.',
+        'A regular job gives you paid leave; a freelance contract usually doesn’t.',
+      ],
+      [
+        'Mam jeden *etat* w biurze i drugi, niepłatny, przy praniu.',
+        'У меня одна ставка в офисе и вторая, бесплатная, при стирке.',
+        'I have one job at the office and a second, unpaid one doing the laundry.',
+      ],
+      [
+        'Czy to jest praca na cały *etat*, czy tylko w weekendy?',
+        'Это работа на полную ставку или только по выходным?',
+        'Is this a full-time job or just weekends?',
+      ],
+    ],
+    [
+      ['cały *etat*', 'полная ставка', 'a full-time job'],
+      ['dostać *etat*', 'получить постоянную должность', 'to get a permanent post'],
+    ],
+    [
+      'Etat – не «штат». Сотрудники фирмы – это personel или załoga, а штат США – stan.',
+      'Etat is one post, not the staff, which is personel or załoga.',
+    ]
+  ),
+  życiorys: page(
+    [
+      'Kartka o tobie: gdzie się uczyłeś i gdzie pracowałeś. Dziś częściej mówi się CV.',
+      'Страница о тебе: где учёба и где работа. Сейчас чаще говорят CV.',
+      'A page about you: where you studied and where you worked. People mostly say CV now.',
+    ],
+    [
+      ['napisać *życiorys*', 'написать резюме', 'to write a CV'],
+      ['luka w *życiorysie*', 'пробел в биографии', 'a gap in your CV'],
+      ['wysłać dwadzieścia *życiorysów*', 'разослать двадцать резюме', 'to send out twenty CVs'],
+      [
+        'pochwalić się ciekawym *życiorysem*',
+        'похвастаться интересной биографией',
+        'to boast an interesting life story',
+      ],
+    ],
+    [
+      [
+        'Do *życiorysu* dołącz krótki list o tym, dlaczego chcesz u nas pracować.',
+        'К резюме приложи короткое письмо о том, почему ты хочешь у нас работать.',
+        'Attach to your CV a short letter saying why you want to work for us.',
+      ],
+      [
+        'Dzejson wpisał do *życiorysu* podnoszenie ciężarów, choć stara się o pracę w bibliotece.',
+        'Джейсон вписал в резюме поднятие тяжестей, хотя устраивается в библиотеку.',
+        'Dzejson put weightlifting on his CV, though the job is at a library.',
+      ],
+      [
+        'Rekruter czytał mój *życiorys* całe osiem sekund.',
+        'Рекрутер читал моё резюме целых восемь секунд.',
+        'The recruiter spent a whole eight seconds reading my CV.',
+      ],
+    ],
+    [
+      ['*życiorys* zawodowy', 'трудовая биография', 'a work history'],
+      ['dopisać coś do *życiorysu*', 'дописать что-то в резюме', 'to add something to your CV'],
+    ],
+    [
+      'Работодателю посылают CV или życiorys. А résumé в польском – это краткое изложение текста.',
+      'For a job you send a CV or życiorys. In Polish, résumé means a summary of a text.',
+    ]
+  ),
+  rekrutacja: page(
+    [
+      'Szukanie i wybieranie ludzi do pracy, na studia albo do przedszkola.',
+      'Поиск и отбор людей на работу, в вуз или даже в детский сад.',
+      'Finding and choosing people for a job, a university or even a nursery.',
+    ],
+    [
+      ['trwa *rekrutacja*', 'идёт набор', 'applications are open'],
+      ['wziąć udział w *rekrutacji*', 'участвовать в отборе', 'to take part in recruitment'],
+      ['ogłosić *rekrutację*', 'объявить набор', 'to open recruitment'],
+      [
+        'przed *rekrutacją* na studia',
+        'перед приёмной кампанией в вуз',
+        'before university admissions',
+      ],
+    ],
+    [
+      [
+        '*Rekrutacja* na studia zwykle zaczyna się w czerwcu i odbywa się przez internet.',
+        'Приём документов в вуз обычно начинается в июне и идёт через интернет.',
+        'University admissions usually start in June and are handled online.',
+      ],
+      [
+        'Po dwóch miesiącach *rekrutacji* napisali, że odezwą się wkrótce.',
+        'После двух месяцев отбора они написали, что скоро свяжутся.',
+        'After two months of recruitment they wrote to say they’d be in touch soon.',
+      ],
+      [
+        'W tym roku nie prowadzimy *rekrutacji*, ale proszę zajrzeć na wiosnę.',
+        'В этом году мы не набираем людей, но загляните весной.',
+        'We aren’t recruiting this year, but do check again in spring.',
+      ],
+    ],
+    [
+      ['proces *rekrutacji*', 'процесс отбора', 'the recruitment process'],
+      ['odpaść w *rekrutacji*', 'не пройти отбор', 'to be rejected at the selection stage'],
+    ]
+  ),
+  zastępstwo: page(
+    [
+      'Robisz czyjąś pracę, dopóki ta osoba nie wróci.',
+      'Делаешь чужую работу, пока человек не вернётся.',
+      'You do somebody’s job until they come back.',
+    ],
+    [
+      ['mieć *zastępstwo*', 'подменять кого-то', 'to be covering for somebody'],
+      ['pracować na *zastępstwie*', 'работать на замене', 'to work as temporary cover'],
+      [
+        'umowa na *zastępstwo*',
+        'договор на время замещения',
+        'a contract to cover for an absent employee',
+      ],
+      [
+        'mam dość tych *zastępstw*',
+        'мне надоели эти замены',
+        'I’m fed up with all these cover lessons',
+      ],
+      [
+        'szukam *zastępstwa* na piątek',
+        'ищу, кто подменит меня в пятницу',
+        'I’m looking for someone to cover for me on Friday',
+      ],
+    ],
+    [
+      [
+        'Znajdź sobie *zastępstwo* i wtedy możesz wziąć wolne.',
+        'Найди себе замену, и тогда можешь взять выходной.',
+        'Find somebody to cover for you and then you can take the day off.',
+      ],
+      [
+        'Na *zastępstwie* byłem tak dobry, że nikt nie zauważył powrotu koleżanki.',
+        'На замене я справлялся так хорошо, что возвращения коллеги никто не заметил.',
+        'I did so well as cover that nobody noticed my colleague had come back.',
+      ],
+      [
+        'W środę mam *zastępstwo* w drugiej klasie, nie zdążę na obiad.',
+        'В среду у меня замена во втором классе, на обед не успею.',
+        'On Wednesday I’m covering the second year, so I won’t make it to lunch.',
+      ],
+    ],
+    [
+      ['w *zastępstwie* kierownika', 'замещая начальника', 'standing in for the manager'],
+      ['załatwić *zastępstwo*', 'договориться о замене', 'to arrange cover'],
+    ]
+  ),
+  zastąpić: page(
+    [
+      'Zrobić coś zamiast kogoś albo dać jedną rzecz na miejsce drugiej.',
+      'Сделать что-то вместо другого человека или поставить одну вещь на место другой.',
+      'To do something instead of somebody, or to put one thing in place of another.',
+    ],
+    [
+      ['kto mnie *zastąpi*?', 'кто меня подменит?', 'who will cover for me?'],
+      ['*zastąpiłam* cukier miodem', 'я заменила сахар мёдом', 'I used honey instead of sugar'],
+      ['*zastąp* mnie na chwilę', 'подмени меня на минутку', 'take over from me for a minute'],
+      ['*zastępuję* kolegę', 'я замещаю коллегу', 'I’m standing in for a colleague'],
+      ['tego nie da się *zastąpić*', 'этому нет замены', 'there’s no replacing that'],
+    ],
+    [
+      [
+        'W piątek *zastąpi* mnie Teodor, on wie, gdzie leżą klucze.',
+        'В пятницу меня заменит Теодор, он знает, где лежат ключи.',
+        'Teodor will fill in for me on Friday, he knows where the keys are.',
+      ],
+      [
+        'Śmietanę w tej zupie możesz *zastąpić* jogurtem.',
+        'Сметану в этом супе можно заменить йогуртом.',
+        'You can use yoghurt instead of cream in this soup.',
+      ],
+      [
+        'Profesor *zastępował* kolegę i przez godzinę opowiadał biologom o gwiazdach.',
+        'Профессор замещал коллегу и целый час рассказывал биологам о звёздах.',
+        'The professor was covering for a colleague and spent an hour telling biologists about the stars.',
+      ],
+    ],
+    [
+      ['*zastąpić* kogoś w pracy', 'подменить кого-то на работе', 'to cover for somebody at work'],
+      ['*zastąpić* stare nowym', 'заменить старое новым', 'to replace the old with the new'],
+    ],
+    [
+      'То, что убираем, – в винительном, а замена – в творительном, без «на»: zastąpić masło olejem.',
+      'What goes out is accusative, what comes in is instrumental with no preposition: zastąpić masło olejem.',
+    ]
+  ),
+  delegacja: page(
+    [
+      'Wyjazd służbowy do innego miasta. Tak samo nazywa się grupa przedstawicieli.',
+      'Поездка по работе в другой город. Тем же словом называют и группу представителей.',
+      'A work trip to another town. The same word also means a group of representatives.',
+    ],
+    [
+      ['jestem w *delegacji*', 'я в командировке', 'I’m away on business'],
+      ['*delegacja* do Berlina', 'командировка в Берлин', 'a business trip to Berlin'],
+      ['rozliczyć *delegację*', 'отчитаться за командировку', 'to claim your travel expenses'],
+      [
+        'zmęczony ciągłymi *delegacjami*',
+        'уставший от постоянных командировок',
+        'worn out by constant business trips',
+      ],
+    ],
+    [
+      [
+        'Szefowa jest w *delegacji* do czwartku, odpisze po powrocie.',
+        'Начальница в командировке до четверга, ответит, когда вернётся.',
+        'The boss is away until Thursday and will reply once she’s back.',
+      ],
+      [
+        'Z każdej *delegacji* przywozimy do biura toruńskie pierniki, nawet z Wrocławia.',
+        'Из каждой командировки мы привозим в офис торуньские пряники, даже из Вроцлава.',
+        'From every business trip we bring Toruń gingerbread to the office, even from Wrocław.',
+      ],
+      [
+        'Do urzędu przyszła *delegacja* mieszkańców z listą dziur w chodniku.',
+        'В администрацию пришла делегация жителей со списком дыр в тротуаре.',
+        'A delegation of residents arrived at the town hall with a list of holes in the pavement.',
+      ],
+    ],
+    [
+      ['wyjechać w *delegację*', 'уехать в командировку', 'to go off on business'],
+      ['koszty *delegacji*', 'командировочные расходы', 'travel expenses'],
+    ]
+  ),
+  współpraca: page(
+    [
+      'Robienie czegoś razem, tak żeby obie strony coś z tego miały.',
+      'Общее дело, от которого есть толк обеим сторонам.',
+      'Doing something together so that both sides gain from it.',
+    ],
+    [
+      ['dobra *współpraca*', 'хорошее сотрудничество', 'good cooperation'],
+      [
+        'zapraszamy do *współpracy*',
+        'приглашаем к сотрудничеству',
+        'we invite you to work with us',
+      ],
+      ['rozpocząć *współpracę*', 'начать сотрудничать', 'to start working together'],
+      [
+        'firmy zainteresowane *współpracą*',
+        'компании, заинтересованные в сотрудничестве',
+        'companies interested in working together',
+      ],
+    ],
+    [
+      [
+        'Nasza szkoła nawiązała *współpracę* z biblioteką i domem kultury.',
+        'Наша школа наладила сотрудничество с библиотекой и домом культуры.',
+        'Our school has teamed up with the library and the community centre.',
+      ],
+      [
+        'Bez *współpracy* obu działów ten projekt nie ruszy.',
+        'Без сотрудничества обоих отделов этот проект не сдвинется с места.',
+        'Without cooperation between the two departments this project won’t get off the ground.',
+      ],
+      [
+        'Bociana chwali *współpracę* z pianistą, bo pianista czeka na nią przy każdej wysokiej nucie.',
+        'Бочана нахваливает работу с пианистом: он ждёт её на каждой высокой ноте.',
+        'Bociana praises her work with the pianist, who waits for her on every high note.',
+      ],
+    ],
+    [
+      ['nawiązać *współpracę*', 'наладить сотрудничество', 'to establish cooperation'],
+      ['we *współpracy* z kimś', 'в сотрудничестве с кем-то', 'in cooperation with somebody'],
+    ],
+    [
+      'Перед этим словом «в» получает лишнее e: we współpracy. И нужен предлог z: współpraca z firmą.',
+      'The preposition gets an extra e here: we współpracy.',
+    ]
+  ),
+  zadanie: page(
+    [
+      'Coś konkretnego do zrobienia, w pracy albo w szkole, także na matematyce.',
+      'Что-то конкретное, что надо сделать: на работе, дома или на математике.',
+      'Something specific to be done, at work, at home or in a maths class.',
+    ],
+    [
+      ['łatwe *zadanie*', 'лёгкая задача', 'an easy task'],
+      [
+        'nie mam dziś *zadania* domowego',
+        'у меня сегодня нет домашнего задания',
+        'I’ve got no homework today',
+      ],
+      ['lista *zadań*', 'список дел', 'a task list'],
+      ['poradzić sobie z *zadaniem*', 'справиться с задачей', 'to manage a task'],
+      ['trzy trudne *zadania*', 'три трудные задачи', 'three hard problems'],
+    ],
+    [
+      [
+        'To *zadanie* miało zająć godzinę, a zajęło całą środę.',
+        'Эта задача должна была занять час, а заняла всю среду.',
+        'The task was meant to take an hour and took all of Wednesday.',
+      ],
+      [
+        'Czy mógłby mi pan wytłumaczyć trzecie *zadanie*?',
+        'Не могли бы вы объяснить мне третью задачу?',
+        'Could you explain the third exercise to me?',
+      ],
+      [
+        'Pan Rudek miał jedno *zadanie*: kupić chleb. Wrócił z wędką.',
+        'У Рудека было одно задание: купить хлеб. Вернулся он с удочкой.',
+        'Rudek had one task: to buy bread. He came home with a fishing rod.',
+      ],
+    ],
+    [
+      ['odrobić *zadanie*', 'сделать домашнее задание', 'to do your homework'],
+      ['wykonać *zadanie*', 'выполнить задание', 'to complete a task'],
+    ]
+  ),
+  premia: page(
+    [
+      'Pieniądze ponad zwykłą pensję, na przykład za dobrą pracę albo na święta.',
+      'Деньги сверх обычной зарплаты, например за хорошую работу или к праздникам.',
+      'Money on top of your usual salary, say for good work or for the holidays.',
+    ],
+    [
+      ['wysoka *premia*', 'большая премия', 'a big bonus'],
+      ['nie dostałem *premii*', 'мне не дали премию', 'I didn’t get a bonus'],
+      ['liczyć na *premię*', 'рассчитывать на премию', 'to hope for a bonus'],
+      ['co z *premiami*?', 'что там с премиями?', 'what about the bonuses?'],
+    ],
+    [
+      [
+        '*Premię* wydałam na pralkę i od razu poczułam się dorosła.',
+        'Всю премию я потратила на стиральную машину и сразу почувствовала себя взрослой.',
+        'I spent the bonus on a washing machine and instantly felt grown up.',
+      ],
+      [
+        '*Premia* zależy od tego, ile zamówień zrealizujemy do końca kwartału.',
+        'Премия зависит от того, сколько заказов мы выполним до конца квартала.',
+        'The bonus depends on how many orders we fill by the end of the quarter.',
+      ],
+      [
+        'Kierownik mówi o *premiach* tak cicho, że nikt nie wie, czy w ogóle będą.',
+        'Начальник говорит о премиях так тихо, что никто не знает, будут ли они вообще.',
+        'The manager mentions bonuses so quietly that nobody knows if there will be any.',
+      ],
+    ],
+    [
+      ['*premia* świąteczna', 'премия к праздникам', 'a Christmas bonus'],
+      ['przyznać *premię*', 'назначить премию', 'to award a bonus'],
+    ],
+    [
+      'Premia – это деньги от работодателя или банка. Награда на конкурсе – nagroda, Нобелевская премия – Nagroda Nobla.',
+      'A premia is money from an employer or a bank. A prize, such as the Nobel, is nagroda.',
+    ]
+  ),
+  bezrobocie: page(
+    [
+      'Sytuacja, w której ludzie chcą pracować, ale nie mają gdzie.',
+      'Когда люди хотят работать, а негде.',
+      'When people want to work and there is nowhere for them to do it.',
+    ],
+    [
+      ['*bezrobocie* rośnie', 'безработица растёт', 'unemployment is rising'],
+      ['walka z *bezrobociem*', 'борьба с безработицей', 'the fight against unemployment'],
+      ['wzrost *bezrobocia*', 'рост безработицы', 'a rise in unemployment'],
+      [
+        'dużo się mówi o *bezrobociu*',
+        'много говорят о безработице',
+        'there is a lot of talk about unemployment',
+      ],
+    ],
+    [
+      [
+        'W dużych miastach *bezrobocie* jest zwykle niższe niż na wsi.',
+        'В больших городах безработица обычно ниже, чем в деревне.',
+        'Unemployment is usually lower in big cities than in the countryside.',
+      ],
+      [
+        'Po zamknięciu kopalni miasto przez lata walczyło z *bezrobociem*.',
+        'После закрытия шахты город годами боролся с безработицей.',
+        'After the mine closed, the town fought unemployment for years.',
+      ],
+      [
+        'Rząd ogłosił, że *bezrobocie* spadło, a mój brat ogłosił, że i tak śpi do południa.',
+        'Правительство объявило, что безработица упала, а мой брат объявил, что всё равно будет спать до обеда.',
+        'The government announced that unemployment had fallen, and my brother announced he’d still sleep till noon.',
+      ],
+    ],
+    [
+      ['stopa *bezrobocia*', 'уровень безработицы', 'the unemployment rate'],
+      ['rekordowo niskie *bezrobocie*', 'рекордно низкая безработица', 'record low unemployment'],
+    ]
+  ),
+  doświadczony: page(
+    [
+      'Robi coś od dawna i dużo już widział, więc mało co go zaskoczy.',
+      'Давно этим занимается и многое повидал, так что удивить его трудно.',
+      'Has been doing it for years and has seen a lot, so little takes them by surprise.',
+    ],
+    [
+      ['*doświadczony* kierowca', 'опытный водитель', 'an experienced driver'],
+      ['*doświadczona* nauczycielka', 'опытная учительница', 'an experienced teacher'],
+      [
+        'szukamy *doświadczonych* kucharzy',
+        'ищем опытных поваров',
+        'we’re looking for experienced cooks',
+      ],
+      [
+        'zapytaj kogoś *doświadczonego*',
+        'спроси кого-нибудь бывалого',
+        'ask somebody who knows the ropes',
+      ],
+    ],
+    [
+      [
+        'Nawet *doświadczony* hydraulik długo szukał tego zaworu.',
+        'Даже опытный сантехник долго искал этот вентиль.',
+        'Even an experienced plumber took ages to find that valve.',
+      ],
+      [
+        'Pracujemy w parach: nowa osoba zawsze z kimś *doświadczonym*.',
+        'Мы работаем в парах: новичок всегда с кем-то опытным.',
+        'We work in pairs: a newcomer is always with somebody experienced.',
+      ],
+      [
+        'Szarlotka jest tak *doświadczona*, że po zapachu wie, kiedy wyjąć sernik.',
+        'Шарлотка такая опытная, что по запаху знает, когда доставать чизкейк.',
+        'Szarlotka is so experienced that she can tell by the smell when the cheesecake is done.',
+      ],
+    ],
+    [
+      ['*doświadczony* zespół', 'опытная команда', 'an experienced team'],
+      ['mniej *doświadczony* kolega', 'менее опытный коллега', 'a less experienced colleague'],
+    ]
+  ),
+  pracowity: page(
+    [
+      'Lubi pracować i nie czeka, aż ktoś mu każe. O dniu: pełen roboty.',
+      'Любит работать и не ждёт приказа. А про день – загруженный.',
+      'Likes working and doesn’t wait to be told. Said of a day, it means a busy one.',
+    ],
+    [
+      ['*pracowity* uczeń', 'прилежный ученик', 'a hard-working pupil'],
+      ['*pracowita* jak pszczoła', 'трудолюбивая, как пчёлка', 'as busy as a bee'],
+      ['mieliśmy *pracowity* tydzień', 'у нас выдалась горячая неделя', 'we’ve had a busy week'],
+      ['po *pracowitym* dniu', 'после напряжённого дня', 'after a busy day'],
+      ['*pracowici* ludzie', 'трудолюбивые люди', 'hard-working people'],
+    ],
+    [
+      [
+        'Po tak *pracowitym* poniedziałku należy mi się długa kąpiel.',
+        'После такого загруженного понедельника мне положена долгая ванна.',
+        'After a Monday as busy as that I’ve earned a long bath.',
+      ],
+      [
+        'Nowa stażystka jest *pracowita* i nie boi się pytać.',
+        'Новая стажёрка трудолюбивая и не боится спрашивать.',
+        'The new trainee works hard and isn’t afraid to ask.',
+      ],
+      [
+        'Karolina miała *pracowitą* noc: trzy razy przestawiała budzik.',
+        'У Каролины была напряжённая ночь: она трижды переставляла будильник.',
+        'Karolina had a busy night: she reset her alarm clock three times.',
+      ],
+    ],
+    [
+      ['*pracowity* dzień', 'загруженный день', 'a busy day'],
+      [
+        'wyjątkowo *pracowity* człowiek',
+        'на редкость трудолюбивый человек',
+        'an exceptionally hard worker',
+      ],
+    ]
+  ),
+  zarządzać: page(
+    [
+      'Kierować firmą, budynkiem, pieniędzmi albo czasem i decydować, co dalej.',
+      'Вести дела фирмы, дома, денег или времени и решать, что дальше.',
+      'To be in charge of a company, a building, money or time and decide what happens next.',
+    ],
+    [
+      ['*zarządzać* czasem', 'управлять своим временем', 'to manage your time'],
+      ['kto *zarządza* tym budynkiem?', 'кто управляет этим домом?', 'who manages this building?'],
+      [
+        '*zarządzamy* budżetem razem',
+        'мы распоряжаемся бюджетом вместе',
+        'we manage the budget together',
+      ],
+      ['*zarządzała* hotelem', 'она управляла отелем', 'she ran a hotel'],
+      [
+        'wspólnie *zarządzają* firmą',
+        'они вместе руководят фирмой',
+        'they run the company together',
+      ],
+    ],
+    [
+      [
+        'Teodor *zarządza* lodówką w biurze i podpisuje każdy jogurt.',
+        'Теодор заведует офисным холодильником и подписывает каждый йогурт.',
+        'Teodor is in charge of the office fridge and labels every yoghurt.',
+      ],
+      [
+        'Firma, która *zarządza* naszym blokiem, obiecała nową windę na wiosnę.',
+        'Компания, которая управляет нашим домом, обещала к весне новый лифт.',
+        'The company that manages our block has promised a new lift by spring.',
+      ],
+      [
+        'Na tym kursie nauczysz się *zarządzać* projektami.',
+        'На этом курсе ты научишься вести проекты.',
+        'This course will teach you how to manage projects.',
+      ],
+    ],
+    [
+      ['*zarządzać* zespołem', 'руководить командой', 'to manage a team'],
+      ['dobrze *zarządzać* pieniędzmi', 'грамотно распоряжаться деньгами', 'to handle money well'],
+    ],
+    [
+      'После zarządzać – творительный: zarządzać firmą. А «управлять машиной» – это prowadzić samochód.',
+      'It takes the instrumental: zarządzać firmą. Driving a car is prowadzić samochód.',
+    ]
+  ),
+  zrezygnować: page(
+    [
+      'Powiedzieć sobie, że już czegoś nie chcesz albo nie będziesz robić.',
+      'Решить, что чего-то больше не будет: работы, плана, десерта.',
+      'To decide that you’re giving something up: a job, a plan, a dessert.',
+    ],
+    [
+      ['*zrezygnuję* z deseru', 'я откажусь от десерта', 'I’ll skip dessert'],
+      ['*zrezygnował* ze stanowiska', 'он ушёл с должности', 'he resigned from his post'],
+      ['nie *rezygnuj* tak łatwo', 'не сдавайся так легко', 'don’t give up so easily'],
+      ['*rezygnujemy* z wyjazdu', 'мы отказываемся от поездки', 'we’re calling off the trip'],
+    ],
+    [
+      [
+        'Bociana *zrezygnowała* z windy, bo na schodach jest lepsza akustyka.',
+        'Бочана отказалась от лифта, потому что на лестнице лучше акустика.',
+        'Bociana has given up the lift because the stairs have better acoustics.',
+      ],
+      [
+        'Jeśli chcesz *zrezygnować* z abonamentu, wyślij maila do końca miesiąca.',
+        'Если хочешь отказаться от подписки, отправь письмо до конца месяца.',
+        'If you want to cancel the subscription, send an email by the end of the month.',
+      ],
+      [
+        'Długo się wahałam, ale w końcu *zrezygnowałam* z nadgodzin.',
+        'Я долго колебалась, но в итоге отказалась от сверхурочных.',
+        'I hesitated for a long time, but in the end I gave up overtime.',
+      ],
+    ],
+    [
+      ['*zrezygnować* z pracy', 'уволиться по собственному желанию', 'to quit a job'],
+      [
+        '*zrezygnować* w ostatniej chwili',
+        'передумать в последнюю минуту',
+        'to pull out at the last minute',
+      ],
+    ],
+    [
+      'Всегда z и родительный: zrezygnować z urlopu. «Отказаться что-то делать» – это odmówić.',
+      'It takes z and the genitive: zrezygnować z urlopu. Refusing to do something is odmówić.',
+    ]
+  ),
+  organizować: page(
+    [
+      'Załatwiać wszystko, żeby coś mogło się odbyć: miejsce, ludzi, termin.',
+      'Заниматься всем, чтобы что-то состоялось: местом, людьми, датой.',
+      'To sort out everything so that something can take place: the venue, people, date.',
+    ],
+    [
+      ['*organizuję* urodziny', 'я устраиваю день рождения', 'I’m organising a birthday party'],
+      [
+        'kto *organizuje* transport?',
+        'кто занимается транспортом?',
+        'who’s arranging the transport?',
+      ],
+      ['*organizowali* koncerty', 'они устраивали концерты', 'they used to put on concerts'],
+      ['pomóż mi to *zorganizować*', 'помоги мне это организовать', 'help me set it up'],
+      ['*zorganizujemy* zbiórkę', 'мы устроим сбор средств', 'we’ll set up a collection'],
+    ],
+    [
+      [
+        'Biblioteka *organizuje* bezpłatne kursy komputerowe dla seniorów.',
+        'Библиотека устраивает бесплатные компьютерные курсы для пожилых.',
+        'The library runs free computer courses for older people.',
+      ],
+      [
+        'Teodor tak dobrze *zorganizował* przeprowadzkę, że skończyliśmy przed śniadaniem.',
+        'Теодор так хорошо организовал переезд, что мы закончили ещё до завтрака.',
+        'Teodor organised the move so well that we were done before breakfast.',
+      ],
+      [
+        'Muszę lepiej *organizować* sobie czas, zacznę od jutra albo od przyszłego miesiąca.',
+        'Надо лучше планировать своё время, начну с завтрашнего дня или с будущего месяца.',
+        'I must organise my time better; I’ll start tomorrow, or next month.',
+      ],
+    ],
+    [
+      ['*organizować* wyjazd', 'устраивать поездку', 'to organise a trip'],
+      ['*zorganizować* spotkanie', 'организовать встречу', 'to set up a meeting'],
+    ]
+  ),
+  polecenie: page(
+    [
+      'Gdy szef albo ktoś inny każe coś zrobić. Także rekomendacja: z polecenia.',
+      'Когда начальник велит что-то сделать. А z polecenia значит «по рекомендации».',
+      'When a boss tells you to do something. Z polecenia also means on a recommendation.',
+    ],
+    [
+      ['wydać *polecenie*', 'отдать распоряжение', 'to give an instruction'],
+      ['na *polecenie* dyrektora', 'по распоряжению директора', 'on the director’s orders'],
+      [
+        'przeczytaj *polecenia* w zadaniach',
+        'прочитай формулировки заданий',
+        'read the instructions for the exercises',
+      ],
+      ['kilka *poleceń* naraz', 'несколько распоряжений сразу', 'several instructions at once'],
+      ['działać zgodnie z *poleceniem*', 'действовать по инструкции', 'to do as instructed'],
+    ],
+    [
+      [
+        'Pies Dzejsona wykonuje tylko jedno *polecenie*: „jedz”.',
+        'Собака Джейсона выполняет только одну команду: «ешь».',
+        'Dzejson’s dog obeys just one command: “eat”.',
+      ],
+      [
+        'Na egzaminie najpierw dwa razy przeczytaj *polecenie*, a potem pisz.',
+        'На экзамене сначала дважды прочитай задание, а потом пиши.',
+        'In an exam, read the instructions twice before you start writing.',
+      ],
+      [
+        'Tego dentystę mam z *polecenia* koleżanki i jestem zadowolony.',
+        'К этому стоматологу я хожу по совету коллеги и доволен.',
+        'A colleague recommended this dentist and I’m pleased.',
+      ],
+    ],
+    [
+      ['*polecenie* służbowe', 'служебное распоряжение', 'an order from your employer'],
+      ['*polecenie* zapłaty', 'автосписание со счёта', 'a direct debit'],
+      ['z czyjegoś *polecenia*', 'по чьей-то рекомендации', 'on somebody’s recommendation'],
+    ]
+  ),
+  zdalny: page(
+    [
+      'Taki, który działa albo odbywa się na odległość, na przykład przez internet.',
+      'Делается на расстоянии, через интернет или кнопкой, без присутствия на месте.',
+      'Done from a distance, over the internet or at the press of a button.',
+    ],
+    [
+      ['praca *zdalna*', 'удалёнка', 'remote work'],
+      ['*zdalny* dostęp', 'удалённый доступ', 'remote access'],
+      ['tryb *zdalnej* nauki', 'режим дистанционного обучения', 'remote learning mode'],
+      ['spotkania *zdalne*', 'онлайн-встречи', 'online meetings'],
+    ],
+    [
+      [
+        'Od kiedy mam pracę *zdalną*, noszę elegancką koszulę i spodnie od piżamy.',
+        'С тех пор как я на удалёнке, я ношу нарядную рубашку и пижамные штаны.',
+        'Since I started working remotely I’ve worn a smart shirt and pyjama bottoms.',
+      ],
+      [
+        'Czy w tym ogłoszeniu jest mowa o pracy *zdalnej*?',
+        'В этой вакансии что-нибудь сказано про удалённую работу?',
+        'Does the job advert mention remote work?',
+      ],
+      [
+        'Pan Rudek chwali pracę *zdalną*: można wyłączyć kamerę i spokojnie się zdrzemnąć.',
+        'Рудек хвалит удалёнку: можно выключить камеру и спокойно вздремнуть.',
+        'Rudek is all for remote work: you can switch off the camera and have a quiet nap.',
+      ],
+    ],
+    [
+      ['*zdalne* sterowanie', 'дистанционное управление', 'remote control'],
+      ['lekcje w trybie *zdalnym*', 'уроки в дистанционном режиме', 'online lessons'],
+    ]
+  ),
+  pensja: page(
+    [
+      'Pieniądze, które co miesiąc dostajesz za pracę.',
+      'Деньги, которые каждый месяц приходят за работу.',
+      'The money you get every month for your work.',
+    ],
+    [
+      ['niska *pensja*', 'маленькая зарплата', 'a low salary'],
+      ['połowa *pensji*', 'половина зарплаты', 'half your salary'],
+      ['podnieść *pensję*', 'повысить зарплату', 'to raise a salary'],
+      [
+        'różnica między *pensją* a premią',
+        'разница между зарплатой и премией',
+        'the difference between a salary and a bonus',
+      ],
+    ],
+    [
+      [
+        '*Pensja* w okresie próbnym jest trochę niższa.',
+        'На испытательном сроке зарплата чуть ниже.',
+        'The salary is a bit lower during the probation period.',
+      ],
+      [
+        'W ogłoszeniu nie podali *pensji*, za to trzy razy napisali o miłej atmosferze.',
+        'Зарплату в вакансии не указали, зато трижды упомянули приятную атмосферу.',
+        'The advert gave no salary but mentioned the friendly atmosphere three times.',
+      ],
+      [
+        'Podnieśli mi *pensję*, a przy okazji dorzucili obowiązki jeszcze dwóch osób.',
+        'Мне повысили зарплату, а заодно подкинули обязанности ещё двух человек.',
+        'They raised my salary and threw in two other people’s duties while they were at it.',
+      ],
+    ],
+    [
+      ['minimalna *pensja*', 'минимальная зарплата', 'the minimum wage'],
+      ['*pensja* na rękę', 'зарплата на руки', 'take-home pay'],
+    ],
+    [
+      'Pensja – это зарплата, а не пенсия. Пенсия по возрасту – emerytura.',
+      'Pensja is a salary, not a pension. A retirement pension is emerytura.',
+    ]
+  ),
 };

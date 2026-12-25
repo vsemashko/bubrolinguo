@@ -21,6 +21,7 @@ import { useWayBack } from '../../ui/useWayBack';
 import type { Topic } from '../course';
 import { isIdle } from '../onstage';
 import { noRing, READER, WordHead } from './WordParts';
+import { usePage } from './usePage';
 import { WordPicture } from './WordPicture';
 
 const ignore = () => undefined;
@@ -45,7 +46,7 @@ export function WordCard({
   const voice = useVoice(ignore, clips);
   const words = topics.flatMap((t) => t.units).flatMap((u) => u.vocabulary ?? []);
   const word = words.find((w) => w.pl === name)!;
-  const plain = topics.map((t) => t.pages?.[name]?.plain).find(Boolean);
+  const plain = usePage(topics, name).page?.plain;
   const forms = Object.assign({}, ...topics.map((t) => t.forms));
   const card = useRef<View>(null);
   // A screen reader begins with the card, and Enter does not press the first key on it.

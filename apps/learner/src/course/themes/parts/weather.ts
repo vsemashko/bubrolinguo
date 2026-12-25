@@ -1,6 +1,6 @@
-import type { Glyph } from '../../../ui/Key';
 import type { Gap, Word } from '../../vocabulary.ts';
-import { noun, verb } from './make.ts';
+import { noun, verb, other } from './make.ts';
+import type { Sign } from './signs.ts';
 
 export const vocabulary: Word[] = [
   noun(
@@ -89,7 +89,7 @@ export const vocabulary: Word[] = [
   verb(
     'zmarznąć',
     'замёрзнуть',
-    'to get cold',
+    'to get chilled',
     'Tak *zmarzłam* na przystanku, że przytuliłam się do automatu z kawą.',
     { pair: 'marznąć' }
   ),
@@ -99,6 +99,125 @@ export const vocabulary: Word[] = [
     'to blow (of the wind)',
     'Nad morzem tak *wiało*, że ręcznik pana Rudka wrócił do hotelu przed nim.',
     { pair: 'zawiać' }
+  ),
+  noun(
+    'chmura',
+    'облако, туча',
+    'a cloud',
+    'Jedna *chmura* szła za nami przez całą wycieczkę i czekała, aż zdejmę kurtkę.'
+  ),
+  noun(
+    'błyskawica',
+    'молния (на небе)',
+    'a flash of lightning',
+    'Po *błyskawicy* Karolina liczy sekundy do grzmotu, a mikrofon trzyma pod kocem.'
+  ),
+  noun(
+    'tęcza',
+    'радуга',
+    'a rainbow',
+    'Po deszczu była taka *tęcza*, że nawet pan Rudek podszedł do okna.'
+  ),
+  noun('lód', 'лёд', 'ice', 'Na parkingu był taki *lód*, że do samochodu dojechałam na torebce.'),
+  noun(
+    'odwilż',
+    'оттепель',
+    'a thaw',
+    'Przyszła *odwilż* i na trawniku znalazła się moja rękawiczka z listopada.'
+  ),
+  noun(
+    'susza',
+    'засуха',
+    'a drought',
+    'Taka *susza*, że grzyby w lesie kurzą się jak stare meble.'
+  ),
+  noun(
+    'wichura',
+    'ураганный ветер',
+    'a gale',
+    '*Wichura* zabrała mi parasol i oddała go dwie ulice dalej, ale już same druty.'
+  ),
+  verb(
+    'ochłodzić się',
+    'похолодать; освежиться',
+    'to get cooler',
+    'Po burzy wreszcie się *ochłodziło* i mogłam znowu myśleć o pierogach.',
+    { pair: 'ochładzać się' }
+  ),
+  noun(
+    'stopień',
+    'градус; ступенька',
+    'a degree; a step',
+    'W biurze są dwadzieścia trzy *stopnie* i trzy różne zdania, czy to zimno, czy gorąco.'
+  ),
+  noun(
+    'świt',
+    'рассвет',
+    'dawn',
+    'Wstałam o *świcie*, żeby upiec chleb, i obudziłam tym cały ptasi chór.'
+  ),
+  noun(
+    'zmierzch',
+    'сумерки',
+    'dusk',
+    'O *zmierzchu* Karolina widzi w każdym krzaku dzika, a to zwykle tylko krzak.'
+  ),
+  other(
+    'ślisko',
+    'скользко',
+    'it’s slippery',
+    'Było tak *ślisko*, że do sklepu dotarłam drobnymi kroczkami, jak pingwin.'
+  ),
+  verb(
+    'zmoknąć',
+    'промокнуть (под дождём)',
+    'to get wet',
+    'Tak *zmokłam*, że w autobusie zrobiła się wokół mnie osobna kałuża.',
+    { pair: 'moknąć' }
+  ),
+  verb(
+    'topnieć',
+    'таять',
+    'to melt',
+    'Śnieg *topnieje*, a spod niego wychodzą rzeczy, o których nikt nie chciał pamiętać.',
+    { pair: 'stopnieć' }
+  ),
+  noun(
+    'zaspa',
+    'сугроб',
+    'a snowdrift',
+    'Przez godzinę odkopywałam z *zaspy* samochód, który na końcu okazał się cudzy.'
+  ),
+  noun(
+    'bałwan',
+    'снеговик',
+    'a snowman',
+    'Ulepiliśmy *bałwana* tak dużego, że listonosz powiedział mu dzień dobry.'
+  ),
+  noun(
+    'pora roku',
+    'время года',
+    'a season',
+    'Moja ulubiona *pora roku* to ta, której akurat nie ma: w lutym lato, a w lipcu zima.'
+  ),
+  noun(
+    'brzeg',
+    'берег; край',
+    'a shore; an edge',
+    'Siedzieliśmy na *brzegu* jeziora i udawaliśmy, że łowimy coś poza komarami.'
+  ),
+  noun('łąka', 'луг', 'a meadow', 'Na *łące* za domem rośnie wszystko oprócz tego, co posiałam.'),
+  noun(
+    'piasek',
+    'песок',
+    'sand',
+    'W bagażniku mam jeszcze *piasek* z wakacji, i to sprzed dwóch lat.'
+  ),
+  noun(
+    'kamień',
+    'камень',
+    'a stone',
+    'Z każdej wycieczki Karolina przywozi *kamień*, a półka już się wygina.'
   ),
 ];
 
@@ -161,23 +280,125 @@ export const gaps: Record<string, Gap> = {
     'Trzymaj kapelusz, bo na moście zawsze ___. W marcu straciłam tam dwa szaliki.',
     'wieje | pasuje | smakuje',
   ],
+  chmura: [
+    'Było ciepło i jasno, aż nagle przyszła czarna ___ i zasłoniła słońce.',
+    'chmura | tęcza | błyskawica',
+  ],
+  błyskawica: [
+    'Najpierw ciemne niebo przecięła ___, a po kilku sekundach usłyszeliśmy huk.',
+    'błyskawica | mgła | susza',
+  ],
+  tęcza: [
+    'Po deszczu wyszło słońce i nad polami pojawiła się ___ w siedmiu kolorach.',
+    'tęcza | zaspa | błyskawica',
+  ],
+  lód: [
+    'Uważaj na schodach! W nocy był mróz i wszystko pokrył ___. Można tam jeździć na łyżwach.',
+    'lód | piasek | cień',
+  ],
+  odwilż: [
+    'W nocy przyszła ___: śnieg zamienił się w błoto, a z dachów kapie woda.',
+    'odwilż | susza | wichura',
+  ],
+  susza: [
+    'Od dwóch miesięcy nie spadła ani kropla deszczu. Rolnicy mówią, że ta ___ zniszczy zbiory.',
+    'susza | ulewa | powódź',
+  ],
+  wichura: [
+    'W nocy przeszła taka ___, że powyrywała drzewa i porwała dach z garażu.',
+    'wichura | mgła | odwilż',
+  ],
+  'ochłodzić się': [
+    'Weź sweter na wieczór, bo po zachodzie słońca mocno się ___.',
+    'ochłodzi | ociepli | rozjaśni',
+  ],
+  stopień: [
+    'Na dworze jest dziś minus dziesięć ___, więc nie zapomnij o czapce.',
+    'stopni | metrów | minut',
+  ],
+  świt: [
+    'Rybacy wypływają o ___, kiedy niebo dopiero zaczyna jaśnieć.',
+    'świcie | zmierzchu | północy',
+  ],
+  zmierzch: [
+    'Latarnie się zapalają, świat robi się szary, kury idą spać: zapada ___.',
+    'zmierzch | świt | upał',
+  ],
+  ślisko: [
+    'Idź powoli, bo po nocnym mrozie na chodniku jest bardzo ___.',
+    'ślisko | duszno | sucho',
+  ],
+  zmoknąć: [
+    'Weź parasol, bo ___. Idzie ulewa, a na przystanku nie ma daszku.',
+    'zmokniesz | wyschniesz | zgłodniejesz',
+  ],
+  topnieć: [
+    'Przyszła odwilż i śnieg zaczął ___. Na trawniku widać już pierwszą zieloną plamę.',
+    'topnieć | rosnąć | zamarzać',
+  ],
+  zaspa: [
+    'Samochód wjechał w ___ po same drzwi i bez łopaty się nie obejdzie.',
+    'zaspę | ulewę | bramę',
+  ],
+  bałwan: ['Dzieci ulepiły ze śniegu ___ i dały mu nos z marchewki.', 'bałwana | zamek | tunel'],
+  'pora roku': [
+    'Jesień to moja ulubiona ___: liście są kolorowe, a w lasach pełno grzybów.',
+    'pora roku | pora dnia | godzina',
+  ],
+  brzeg: [
+    'Rozłożyliśmy koc na samym ___ jeziora, tak blisko wody, że fale lizały nam pięty.',
+    'brzegu | dnie | środku',
+  ],
+  łąka: [
+    'Krowy pasą się na ___ za wsią, gdzie trawa jest wysoka i pełno w niej kwiatów.',
+    'łące | plaży | dachu',
+  ],
+  piasek: [
+    'Po całym dniu na plaży mam ___ w butach, we włosach i nawet w kanapce.',
+    'piasek | śnieg | asfalt',
+  ],
+  kamień: [
+    'Do buta wpadł mi mały, twardy ___ i przy każdym kroku uwiera mnie w palec.',
+    'kamień | liść | piasek',
+  ],
 };
 
-export const signs: Record<string, Glyph> = {
+export const signs: Record<string, Sign> = {
   burza: 'thunderstorm',
   ulewa: 'rainy',
   upał: 'sunny',
-  mróz: 'sparkles',
-  mgła: 'cloud',
-  błoto: 'brush',
+  mróz: 'mdi:snowflake',
+  mgła: 'mdi:weather-fog',
+  błoto: 'mdi:liquid-spot',
   cień: 'contrast',
   prognoza: 'partly-sunny',
   parasol: 'umbrella',
-  kałuża: 'radio-button-on',
-  komar: 'bug',
-  grzyb: 'flower',
+  kałuża: 'mdi:waves',
+  komar: 'fa:mosquito',
+  grzyb: 'mdi:mushroom',
   liść: 'leaf',
   jezioro: 'image',
   zmarznąć: 'cloudy-night',
-  wiać: 'balloon',
+  wiać: 'mdi:weather-windy-variant',
+  chmura: 'mdi:clouds',
+  błyskawica: 'mdi:weather-lightning',
+  tęcza: 'mdi:looks',
+  lód: 'mdi:snowflake-thermometer',
+  odwilż: 'mdi:sun-thermometer',
+  susza: 'mdi:cactus',
+  wichura: 'mdi:weather-hurricane',
+  'ochłodzić się': 'mdi:thermometer-chevron-down',
+  stopień: 'mdi:temperature-celsius',
+  świt: 'mdi:sun-angle',
+  zmierzch: 'mdi:weather-sunset-down',
+  ślisko: 'mdi:skate',
+  zmoknąć: 'mdi:weather-rainy',
+  topnieć: 'mdi:snowflake-melt',
+  zaspa: 'mdi:snowflake-variant',
+  bałwan: 'mdi:snowman',
+  'pora roku': 'mdi:sun-snowflake',
+  brzeg: 'mdi:shore',
+  łąka: 'mdi:grass',
+  piasek: 'mdi:shovel',
+  kamień: 'mdi:landslide',
 };

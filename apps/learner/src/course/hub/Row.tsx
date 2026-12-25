@@ -25,6 +25,7 @@ export function Row({
   width,
   lang,
   row,
+  above,
   children,
 }: {
   title: string;
@@ -34,6 +35,8 @@ export function Row({
   width: number;
   lang: Lang;
   row: RefObject<ScrollView | null>;
+  /** What stands between the title and the covers. */
+  above?: ReactNode;
   children: ReactNode;
 }) {
   const wide = useWide();
@@ -77,6 +80,7 @@ export function Row({
           </>
         ) : null}
       </View>
+      {above}
       <ScrollView
         ref={row}
         horizontal

@@ -288,7 +288,13 @@ export function origin({ unit, example }: KnownWord) {
 export function wordFinder(topics: Topic[]) {
   const words = topics.flatMap((t) => t.units).flatMap((u) => u.vocabulary ?? []);
   const find = lookup(words, Object.assign({}, ...topics.map((t) => t.forms)));
-  const withPage = new Set(topics.flatMap((t) => Object.keys(t.pages ?? {})));
+  const withPage = new Set(
+    topics.flatMap((t) =>
+      t.later
+        ? t.units.flatMap((u) => (u.vocabulary ?? []).map((w) => w.pl))
+        : Object.keys(t.pages ?? {})
+    )
+  );
   return (text: string) => {
     const name = find(text);
     return name && withPage.has(name) ? name : undefined;

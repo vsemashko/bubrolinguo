@@ -1,6 +1,6 @@
-import type { Glyph } from '../../../ui/Key';
 import type { Gap, Word } from '../../vocabulary.ts';
-import { noun, other, verb } from './make.ts';
+import { noun, verb, other } from './make.ts';
+import type { Sign } from './signs.ts';
 
 export const vocabulary: Word[] = [
   noun(
@@ -102,6 +102,129 @@ export const vocabulary: Word[] = [
     { also: ['przepełniony'] }
   ),
   noun('most', 'мост', 'a bridge', 'Ten *most* budują tak długo, że rzeka zdążyła zmienić zdanie.'),
+  noun(
+    'dzielnica',
+    'район города',
+    'a district, a neighbourhood',
+    'Nasza *dzielnica* jest tak cicha, że słychać, jak ktoś otwiera chipsy.'
+  ),
+  noun(
+    'światła',
+    'светофор',
+    'traffic lights',
+    'Na *światłach* przy naszym domu stoi się tak długo, że ludzie zdążą się zaprzyjaźnić.'
+  ),
+  noun(
+    'pas',
+    'полоса (дороги), ремень',
+    'a lane, a seat belt',
+    'Zapiąłem *pas*, zanim taksówkarz zaczął opowiadać, jak świetnie jeździ.',
+    { like: ['pasek'] }
+  ),
+  noun(
+    'zakręt',
+    'изгиб дороги, поворот',
+    'a bend',
+    'Za trzecim *zakrętem* skończyła się nam mapa i zaczęła się improwizacja.'
+  ),
+  noun(
+    'tłok',
+    'давка, теснота',
+    'a crush, crowding',
+    'W tramwaju był taki *tłok*, że ktoś skasował mój bilet za mnie, i to dwa razy.',
+    { also: ['ścisk'] }
+  ),
+  verb(
+    'skasować',
+    'прокомпостировать (билет)',
+    'to punch or validate a ticket',
+    '*Skasowałam* bilet tak porządnie, że nie widać ani daty, ani ceny.',
+    { pair: 'kasować' }
+  ),
+  verb(
+    'wsiąść',
+    'сесть (в транспорт)',
+    'to get on (a bus, train)',
+    '*Wsiadłam* do autobusu z drzewkiem w doniczce i zajęliśmy dwa miejsca.',
+    { pair: 'wsiadać' }
+  ),
+  verb(
+    'dojechać',
+    'доехать, добраться на транспорте',
+    'to get to (by vehicle)',
+    'Do pracy *dojeżdżam* godzinę, więc mam już za sobą całą bibliotekę w słuchawkach.',
+    { pair: 'dojeżdżać' }
+  ),
+  verb(
+    'wyprzedzić',
+    'обогнать',
+    'to overtake',
+    '*Wyprzedziła* nas babcia na rowerze z siatką ziemniaków na kierownicy.',
+    { pair: 'wyprzedzać' }
+  ),
+  verb(
+    'zatrzymać się',
+    'остановиться',
+    'to stop',
+    'Taksówka *zatrzymała się* dokładnie w kałuży, po mojej stronie.',
+    { like: ['stanąć'], pair: 'zatrzymywać się' }
+  ),
+  verb(
+    'hamować',
+    'тормозить',
+    'to brake',
+    'Kierowca *zahamował* i wszyscy pasażerowie nagle się poznali.',
+    { pair: 'zahamować' }
+  ),
+  verb(
+    'zatankować',
+    'заправиться (топливом)',
+    'to fill up with fuel',
+    '*Zatankowaliśmy* do pełna i od razu zrobiło nam się żal pieniędzy.',
+    { pair: 'tankować' }
+  ),
+  noun(
+    'opona',
+    'шина, покрышка',
+    'a tyre',
+    'Zimowe *opony* leżą u nas na balkonie i udają stolik.'
+  ),
+  noun(
+    'hulajnoga',
+    'самокат',
+    'a scooter',
+    'Wypożyczyłam *hulajnogę* na minutę, a oddałam po godzinie, bo nie umiałam zakończyć jazdy.'
+  ),
+  noun(
+    'stłuczka',
+    'мелкая авария',
+    'a minor crash, a bump',
+    'Po *stłuczce* obaj kierowcy tak się przepraszali, że spóźnili się jeszcze bardziej.'
+  ),
+  noun(
+    'prędkość',
+    'скорость',
+    'a speed',
+    'Pan Rudek jeździ z taką *prędkością*, że wyprzedzają go biegacze, i to ci zmęczeni.'
+  ),
+  noun(
+    'ratusz',
+    'ратуша',
+    'a town hall',
+    'Umówiliśmy się pod *ratuszem* w samo południe, a punktualnie przyszły tylko gołębie.'
+  ),
+  noun(
+    'ławka',
+    'скамейка, лавочка',
+    'a bench',
+    'Na tej *ławce* miałam czytać tylko kwadrans, a słońce zdążyło zajść.'
+  ),
+  noun(
+    'bagażnik',
+    'багажник',
+    'a car boot (trunk)',
+    'W *bagażniku* wożę koc, łopatę i jeden but, którego pary nikt nie widział.'
+  ),
 ];
 
 export const gaps: Record<string, Gap> = {
@@ -169,16 +292,92 @@ export const gaps: Record<string, Gap> = {
     'Drugi brzeg Wisły widać stąd świetnie, ale najbliższy ___ jest dziesięć kilometrów dalej.',
     'most | czynsz | kaszel',
   ],
+  dzielnica: [
+    'Nasza ___ ma trzy szkoły, dwa parki i tramwaj, którym w pół godziny dojedziesz do centrum.',
+    'dzielnica | kamienica | piwnica',
+  ],
+  światła: [
+    'Na dużym skrzyżowaniu zepsuły się ___ i teraz policjant sam pokazuje, kto ma jechać.',
+    'światła | okna | schody',
+  ],
+  pas: [
+    'Z prawego można jechać tylko prosto, więc przed skrętem w lewo zmień ___.',
+    'pas | olej | ton',
+  ],
+  zakręt: [
+    'Tu jest ostry ___, więc zwolnij, bo nie widać, co jedzie z przeciwka.',
+    'zakręt | parking | kiosk',
+  ],
+  tłok: [
+    'Rano w autobusie jest taki ___, że nie mogę nawet wyjąć telefonu z kieszeni.',
+    'tłok | spokój | porządek',
+  ],
+  skasować: [
+    'Masz papierowy bilet? To ___ go zaraz po wejściu, bo kontroler nie uznaje tłumaczeń.',
+    'skasuj | sprzedaj | wyrzuć',
+  ],
+  wsiąść: [
+    'Profesor ___ do pociągu, który jechał w przeciwną stronę, i zauważył to dopiero nad morzem.',
+    'wsiadł | zajrzał | zadzwonił',
+  ],
+  dojechać: [
+    'Pieszo to prawie godzina, ale tramwajem można ___ na dworzec w dziesięć minut.',
+    'dojechać | dojść | dopłynąć',
+  ],
+  wyprzedzić: [
+    'Traktor przed nami wlecze się dwadzieścia na godzinę, ale droga jest wąska i kręta i nie da się go ___.',
+    'wyprzedzić | zaparkować | zatankować',
+  ],
+  'zatrzymać się': [
+    'Naciśnij guzik, jeśli chcesz wysiąść, bo ten autobus ___ się tu tylko na żądanie.',
+    'zatrzymuje | śpieszy | gubi',
+  ],
+  hamować: [
+    'Na mokrej jezdni auto staje wolniej, więc przed przejściem zacznij ___ wcześniej.',
+    'hamować | przyspieszać | tankować',
+  ],
+  zatankować: [
+    'Bak jest prawie pusty, więc musimy ___ auto na najbliższej stacji.',
+    'zatankować | umyć | sprzedać',
+  ],
+  opona: [
+    'Jadę do wulkanizatora, bo z lewej tylnej ___ ucieka powietrze.',
+    'opony | szyby | lampy',
+  ],
+  hulajnoga: [
+    'Na ___ elektrycznej stoi się na wąskiej desce i trzyma kierownicę, a siodełka nie ma.',
+    'hulajnodze | deskorolce | drabinie',
+  ],
+  stłuczka: [
+    'Na parkingu miałem małą ___: nikomu nic się nie stało, tylko oba auta mają rysy.',
+    'stłuczkę | przerwę | przesiadkę',
+  ],
+  prędkość: [
+    'Za przekroczenie ___ dostał mandat, choć twierdzi, że tylko trochę się spieszył.',
+    'prędkości | cierpliwości | odległości',
+  ],
+  ratusz: [
+    'Burmistrz ma gabinet w ___ na rynku, pod wieżą z wielkim zegarem.',
+    'ratuszu | kinie | garażu',
+  ],
+  ławka: [
+    'Bolały mnie nogi, więc usiadłam w parku na ___, oparłam się wygodnie i patrzyłam na kaczki.',
+    'ławce | ścieżce | latarni',
+  ],
+  bagażnik: [
+    'Walizki nie zmieściły się w ___, więc jedna jedzie z nami na tylnym siedzeniu.',
+    'bagażniku | plecaku | piekarniku',
+  ],
 };
 
-export const signs: Record<string, Glyph> = {
+export const signs: Record<string, Sign> = {
   przystanek: 'bus',
   korek: 'stop-circle',
   skrzyżowanie: 'move',
   chodnik: 'footsteps',
   przejście: 'reorder-four',
   objazd: 'arrow-redo',
-  mandat: 'ban',
+  mandat: 'fa:file-invoice-dollar',
   zaparkować: 'car',
   skręcić: 'return-up-forward',
   wysiąść: 'exit',
@@ -188,4 +387,23 @@ export const signs: Record<string, Glyph> = {
   'prawo jazdy': 'car-sport',
   zatłoczony: 'contract',
   most: 'link',
+  dzielnica: 'mdi:land-plots',
+  światła: 'mdi:traffic-light',
+  pas: 'mdi:highway',
+  zakręt: 'mdi:subdirectory-arrow-right',
+  tłok: 'mdi:human-capacity-increase',
+  skasować: 'mdi:ticket-confirmation',
+  wsiąść: 'mdi:bus-stop',
+  dojechać: 'mdi:map-marker-path',
+  wyprzedzić: 'mdi:car-sports',
+  'zatrzymać się': 'mdi:octagon',
+  hamować: 'mdi:car-brake-abs',
+  zatankować: 'mdi:gas-station',
+  opona: 'mdi:tire',
+  hulajnoga: 'mdi:scooter',
+  stłuczka: 'mdi:car-emergency',
+  prędkość: 'mdi:speedometer',
+  ratusz: 'mdi:town-hall',
+  ławka: 'mdi:bench-back',
+  bagażnik: 'mdi:car-back',
 };
