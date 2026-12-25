@@ -231,7 +231,15 @@ function Tile({
         ) : pair && audio && !showText ? (
           <Ionicons accessible={false} name="volume-high" size={24} color={c.soundText} />
         ) : (
-          <Text style={[s.label, { color }, pair && s.pairLabel, pair && !hasKeys && s.centered]}>
+          <Text
+            style={[
+              s.label,
+              wide && !low && s.wideLabel,
+              { color },
+              pair && s.pairLabel,
+              pair && !hasKeys && s.centered,
+            ]}
+          >
             {label}
           </Text>
         )}
@@ -719,6 +727,7 @@ const s = StyleSheet.create({
   faded: { opacity: 0.6 },
   replay: { width: 48, minHeight: 48, alignItems: 'center', justifyContent: 'center' },
   label: { fontSize: 18, lineHeight: 24, fontWeight: '500', flexShrink: 1 },
+  wideLabel: { fontSize: 19, lineHeight: 26 },
   pairLabel: { fontSize: 16, lineHeight: 21 },
   centered: { textAlign: 'center' },
   heard: { position: 'absolute', opacity: 0 },

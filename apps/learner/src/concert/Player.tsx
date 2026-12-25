@@ -761,7 +761,7 @@ const ui = StyleSheet.create({
   wideAnswers: { gap: 16, paddingHorizontal: 8 },
   // Air between the last answer and the verdict.
   done: { paddingBottom: 16 },
-  wideTitle: { fontSize: 32, lineHeight: 39 },
+  wideTitle: { fontSize: 28, lineHeight: 37 },
   lowTitle: { fontSize: 22, lineHeight: 29 },
   // A whole instruction, and not a headline: it is read like a sentence.
   longTitle: { ...face, fontSize: 20, lineHeight: 27, fontWeight: '700' },

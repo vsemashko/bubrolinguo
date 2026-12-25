@@ -21,6 +21,8 @@ export const withBlanks = (text: string, gloss: (part: string) => ReactNode) =>
 const ui = StyleSheet.create({
   gap: {
     borderWidth: 2,
+    // As high as the letters, so that it keeps clear of the line above.
+    fontSize: 16,
     borderStyle: 'dashed',
     borderColor: c.sound,
     borderRadius: 9,

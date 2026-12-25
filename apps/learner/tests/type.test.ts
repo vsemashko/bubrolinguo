@@ -13,6 +13,11 @@ test('a short word goes over to the next line with the word it belongs to', () =
   assert.equal(shown('Three posters'), 'Three posters');
 });
 
+test('a particle stays with the word before it', () => {
+  assert.equal(shown('Правильно ли это понято?'), 'Правильно~ли это понято?');
+  assert.equal(shown('Что же он сказал бы?'), 'Что~же он~сказал~бы?');
+});
+
 test('a dash never opens a line, and a short quotation stays in one piece', () => {
   assert.equal(shown('Kolej – это очередь.'), 'Kolej~– это очередь.');
   assert.equal(shown('Co znaczy „mam okienko”?'), 'Co~znaczy „mam~okienko”?');

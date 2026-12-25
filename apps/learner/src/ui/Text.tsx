@@ -28,7 +28,7 @@ export const Mixed = ({
 }: Omit<TextProps, 'children'> & { children: string }) => (
   <Text {...props}>
     {polishIn(tied(children)).map(([text, polish], i) => (
-      <NativeText key={i} style={polish && { fontWeight: '800' }}>
+      <NativeText key={i} style={polish && { fontWeight: '700' }}>
         {text}
       </NativeText>
     ))}

@@ -1,17 +1,22 @@
 /** A space where no line may end. */
-const FAST = '\u00a0';
+export const FAST = '\u00a0';
 /** The longest quotation that is kept in one line. */
 const QUOTED = 20;
 
+/** They belong to the word before them. */
+const PARTICLES = new Set(['ли', 'же', 'бы', 'ж', 'б']);
+
 /**
  * Keeps together what must not be torn apart at the end of a line: a word of one or two letters with
- * the next word, a dash with the word before it, and a short quotation. Every letter keeps its place.
+ * the next word, a particle or a dash with the word before it, and a short quotation. Every letter
+ * keeps its place.
  */
 export const tied = (text: string) =>
   text
     .replace(/„[^„”]+”/g, (said) => (said.length > QUOTED ? said : said.replaceAll(' ', FAST)))
+    .replace(/ (ли|же|бы|ж|б)(?![\p{L}\p{N}-])/gu, FAST + '$1')
     .replace(/[\p{L}\p{M}\p{N}’'-]+ /gu, (word) =>
-      word.length > 3 ? word : word.slice(0, -1) + FAST
+      word.length > 3 || PARTICLES.has(word.slice(0, -1)) ? word : word.slice(0, -1) + FAST
     )
     .replace(/ ([–—]) /g, FAST + '$1 ');
 

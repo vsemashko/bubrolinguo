@@ -206,9 +206,12 @@ const ui = StyleSheet.create({
     justifyContent: 'center',
   },
   // Two of them are as wide as a picture, on a laptop each of them.
-  filters: { flexDirection: 'row', gap: 12 },
+  filters: { flexDirection: 'row', gap: 8 },
+  // A longer word gets a wider key.
   filter: {
-    flex: 1,
+    flexGrow: 1,
+    flexBasis: 'auto',
+    paddingHorizontal: 9,
     minHeight: 58,
     alignItems: 'center',
     justifyContent: 'center',

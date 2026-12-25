@@ -1,4 +1,11 @@
-import React, { createContext, Fragment, useContext, useRef, useState } from 'react';
+import React, {
+  createContext,
+  Fragment,
+  useContext,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react';
 import {
   Platform,
   Pressable,
@@ -11,7 +18,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { motion } from '../ui/motion';
 import { c } from '../ui/paint';
 import { Span, Text } from '../ui/Text';
-import { tied } from '../ui/type';
+import { FAST, tied } from '../ui/type';
 import { glossParts, joined, translation, type Words } from './words';
 import { pressedAt, release } from './keys';
 import type { Lang, Lesson, Task } from './schema';
@@ -68,7 +75,7 @@ export function useGloss(lesson: Lesson, task: Task, lang: Lang, say: (word: str
   function gloss(text: string, upTo = Infinity) {
     let end = 0;
     const parts = joined(glossParts(tied(text), lesson, task, words));
-    return parts.map(({ before = '', text: part, key, after = '', asked }, i) => {
+    const set = parts.map(({ before = '', text: part, key, after = '', asked }, i) => {
       const waits = end >= upTo && ui.waits;
       end += before.length + part.length + after.length;
       if (!key)
@@ -102,6 +109,23 @@ export function useGloss(lesson: Lesson, task: Task, lang: Lang, say: (word: str
         </Span>
       );
     });
+    // A line may break beside a box, so what is tied together needs a common one. Every word has the
+    // key of its place in the sentence, and a common box may not take one of these.
+    const runs: { from: number; words: ReactNode[] }[] = [];
+    set.forEach((word, i) => {
+      if (i && (parts[i].text === FAST || parts[i - 1].text === FAST))
+        runs.at(-1)!.words.push(word);
+      else runs.push({ from: i, words: [word] });
+    });
+    return runs.map(({ from, words }) =>
+      words.length > 1 ? (
+        <Span key={'tied ' + from} style={ui.together}>
+          {words}
+        </Span>
+      ) : (
+        words[0]
+      )
+    );
   }
   const page = bubble?.page;
   const tooltip = bubble ? (
@@ -144,7 +168,7 @@ const ui = StyleSheet.create({
     textDecorationColor: c.dots,
     // Under the tails of ą and ę, which are half of the grammar.
     ...Platform.select({
-      web: { textUnderlineOffset: 8, textDecorationThickness: 2 },
+      web: { textUnderlineOffset: '0.42em', textDecorationThickness: 2 },
     }),
   },
   tap: Platform.select({ web: { cursor: 'pointer' }, default: {} }) as TextStyle,

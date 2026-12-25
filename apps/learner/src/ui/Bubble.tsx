@@ -31,7 +31,9 @@ export function Said({ length, children }: { length: number; children: ReactNode
   const low = useRoom() !== 'full' && !wide;
   const [medium, long] = low ? [60, 110] : [95, 170];
   return (
-    <Text style={[ui.text, length > long ? ui.long : length > medium && ui.medium]}>
+    <Text
+      style={[ui.text, wide && ui.large, length > long ? ui.long : length > medium && ui.medium]}
+    >
       {children}
     </Text>
   );
@@ -74,6 +76,8 @@ const ui = StyleSheet.create({
   overMiddle: { top: 'auto', bottom: -7, left: '50%', marginLeft: -9 },
   overRight: { top: 'auto', bottom: -7, right: 34 },
   text: { fontSize: 20, lineHeight: 30, fontWeight: '500' },
+  // On a laptop the sentence must not be drowned out by the title.
+  large: { fontSize: 23, lineHeight: 34 },
   medium: { fontSize: 18, lineHeight: 28 },
   long: { fontSize: 16, lineHeight: 25 },
 });

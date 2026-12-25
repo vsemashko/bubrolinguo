@@ -121,12 +121,12 @@ export function Verdict({
         </Pressable>
       ) : null}
       {r.feedback ? (
-        <Mixed selectable style={s.text}>
+        <Mixed selectable style={ui.why}>
           {r.feedback}
         </Mixed>
       ) : null}
       {explained ? (
-        <Mixed selectable style={s.text}>
+        <Mixed selectable style={ui.why}>
           {local(t.why, lang)}
         </Mixed>
       ) : null}
@@ -145,6 +145,8 @@ export function Verdict({
 
 const ui = StyleSheet.create({
   key: { fontSize: 19, lineHeight: 26, fontWeight: '800', marginBottom: 2 },
+  // Quieter than the answer above it.
+  why: { fontSize: 16, lineHeight: 23, fontWeight: '500', marginTop: 3 },
   missed: {
     color: c.wrongInk,
     fontWeight: '800',
