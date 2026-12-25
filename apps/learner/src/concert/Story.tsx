@@ -173,6 +173,8 @@ export function Story({
         places={(room) => <Backdrops {...{ stage, reduced, room }} />}
         reduced={reduced}
         size="high"
+        // The question needs room, and the line before it should stay in sight.
+        narrow={ready && !wide}
         head={
           <LessonHead
             {...{ lang, onExit, sounds, total }}

@@ -148,7 +148,7 @@ const ui = StyleSheet.create({
   },
   tap: Platform.select({ web: { cursor: 'pointer' }, default: {} }) as TextStyle,
   asked: { color: c.fresh },
-  waits: { opacity: 0.5 },
+  waits: { opacity: 0.62 },
   tooltip: { position: 'absolute', width: WIDTH, zIndex: 3, alignItems: 'center' },
   bubble: {
     backgroundColor: c.ink,

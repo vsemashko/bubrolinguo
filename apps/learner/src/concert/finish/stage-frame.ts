@@ -42,7 +42,7 @@ const groups = [
   { row: [2, 0, 1, 3], sizes: [1, 0.92, 0.8, 0.8], reach: 0.88, part: 0.47 },
 ];
 /** Three on a narrow stage are bigger, up to this size: there an elbow may be cut off. */
-const CLOSER = { part: 0.61, size: 350 };
+const CLOSER = { part: 0.56, size: 350 };
 /** Side by side four would be small on a phone: two of them step onto drums behind the others. */
 const pyramid = { sizes: [1, 0.96, 0.82, 0.82], near: 0.27, lift: 0.4, part: 0.6 };
 

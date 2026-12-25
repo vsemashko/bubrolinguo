@@ -136,7 +136,7 @@ export function LessonHead({
       <Close label={tr('К урокам', 'Back to lessons')} onPress={onExit} floats={floats} />
       <View style={s.progress}>
         {run > 1 ? (
-          <Text key={run} style={[s.run, floats && s.tied, motion.pop]}>
+          <Text key={run} style={[s.run, motion.pop]}>
             {tr(run + ' подряд', run + ' in a row')}
           </Text>
         ) : null}
@@ -238,20 +238,16 @@ export const s = StyleSheet.create({
     boxShadow: '0 3px 0 rgba(16,32,24,0.18)',
   },
   progress: { flex: 1, flexDirection: 'row', alignItems: 'center' },
+  /** Hangs from the bar. */
   run: {
     position: 'absolute',
-    left: 4,
-    bottom: 17,
-    fontSize: 13,
-    lineHeight: 16,
-    fontWeight: '800',
-    color: c.goldText,
-  },
-  /** Hangs from the bar. */
-  tied: {
-    bottom: 'auto',
     top: 24,
     left: 10,
+    zIndex: 1,
+    fontSize: 14,
+    lineHeight: 17,
+    fontWeight: '800',
+    color: c.goldText,
     paddingHorizontal: 9,
     paddingVertical: 2,
     borderRadius: 10,

@@ -46,10 +46,13 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   );
 }
 
-/** A phone that lies on its side. What stands one above the other elsewhere is side by side there. */
+/**
+ * A phone that lies on its side, or a very low window. What stands one above the other elsewhere is
+ * side by side there.
+ */
 export function useFlat() {
   const { width, height } = useWindowDimensions();
-  return Platform.OS === 'web' && height < 480 && width > 1.4 * height;
+  return Platform.OS === 'web' && height < 600 && width > 1.4 * height;
 }
 /** A window as wide as a laptop's. */
 export function useWide() {

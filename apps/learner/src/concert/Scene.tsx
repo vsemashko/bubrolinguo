@@ -42,7 +42,7 @@ export function Scene({
   /** The answer is in: on a phone the stage keeps its height, as long as there is room for it. */
   held?: boolean;
   size?: keyof typeof heights;
-  /** The sentence is long, so on a phone the character makes room for it. */
+  /** There is much to read, so on a phone the character makes room for it. */
   narrow?: boolean;
   head: ReactNode;
   figure?: ReactNode;

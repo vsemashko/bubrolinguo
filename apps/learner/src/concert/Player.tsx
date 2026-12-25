@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState, type ComponentProps } from 'react';
 import { Image, Keyboard, StyleSheet, useWindowDimensions, View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { doingFor } from '../mascots/doing';
@@ -112,6 +112,8 @@ export function Player({
   const body = useBody();
   const room = useRoom();
   const [heard, setHeard] = useState('');
+  /** The tools that few need are open too. */
+  const [more, setMore] = useState(false);
   const [why, setWhy] = useState(false),
     [transcript, setTranscript] = useState(false),
     [hinted, setHinted] = useState(input.helped),
@@ -394,81 +396,80 @@ export function Player({
       <Text style={[s.text, { flexShrink: 1 }]}>{local(t.hint, lang)}</Text>
     </View>
   );
-  /** `bare`: only the signs, for a low phone. */
-  function help(bare: boolean) {
-    if (timed || check || master) return null;
-    return (
-      <View style={[ui.pills, wide && ui.widePills]}>
-        {t.kind === 'flash' && !input.text ? (
-          <Tool
-            bare={bare}
-            icon="refresh"
-            label={tr('Не помню', 'I forgot')}
-            onPress={() => answer({ verdict: 'retry' })}
-          />
-        ) : hinted ? null : (
-          <Tool
-            bare={bare}
-            icon="bulb-outline"
-            label={tr('Подсказка', 'Hint')}
-            onPress={() => {
-              setHinted(true);
-              setInput({ helped: true });
-            }}
-            disabled={waiting}
-          />
-        )}
-        {aloud ? (
-          <Tool
-            bare={bare}
-            icon="pencil"
-            label={tr('Написать', 'Type it')}
-            onPress={() => setTyping(true)}
-            disabled={voice.listening}
-          />
-        ) : null}
-        {isText && words.length > 0 && !waiting ? (
-          <Tool
-            bare={bare}
-            icon={mode === 'bank' ? 'pencil' : 'apps'}
-            label={mode === 'bank' ? tr('Написать', 'Type it') : tr('Из слов', 'Word bank')}
-            onPress={() => {
-              if (voice.listening) voice.stop();
-              // From the tiles it goes on in the field, and not back to the microphone.
-              setTyping(mode === 'bank');
-              setInput({ mode: mode === 'bank' ? 'keys' : 'bank', picks: [] });
-            }}
-          />
-        ) : null}
-        {(hasAudioChoice && !withText) || (unread && !wide) ? (
-          <Tool
-            bare={bare}
-            icon="document-text-outline"
-            label={wide ? tr('Показать текст', 'Show text') : tr('Текст', 'Text')}
-            onPress={reveal}
-          />
-        ) : null}
-        {needs(t, lesson.kind, 'listen') ? (
-          <Tool
-            bare={bare}
-            icon="volume-mute-outline"
-            label={tr('Не могу слушать', 'Can’t listen now')}
-            onPress={() => cannot('listen')}
-            disabled={waiting}
-          />
-        ) : null}
-        {needs(t, lesson.kind, 'speak') ? (
-          <Tool
-            bare={bare}
-            icon="mic-off-outline"
-            label={tr('Не могу говорить', 'Can’t speak now')}
-            onPress={() => cannot('speak')}
-            disabled={waiting}
-          />
-        ) : null}
-      </View>
-    );
+  /** What helps in this exercise. `spare`: only a few need it. */
+  function tools() {
+    if (timed || check || master) return [];
+    const all: (ComponentProps<typeof Tool> & { spare?: boolean })[] = [];
+    if (t.kind === 'flash' && !input.text)
+      all.push({
+        icon: 'refresh',
+        label: tr('Не помню', 'I forgot'),
+        onPress: () => answer({ verdict: 'retry' }),
+      });
+    else if (!hinted)
+      all.push({
+        icon: 'bulb-outline',
+        label: tr('Подсказка', 'Hint'),
+        onPress: () => {
+          setHinted(true);
+          setInput({ helped: true });
+        },
+        disabled: waiting,
+      });
+    if (aloud)
+      all.push({
+        icon: 'pencil',
+        label: tr('Написать', 'Type it'),
+        onPress: () => setTyping(true),
+        disabled: voice.listening,
+        spare: true,
+      });
+    if (isText && words.length > 0 && !waiting)
+      all.push({
+        icon: mode === 'bank' ? 'pencil' : 'apps',
+        label: mode === 'bank' ? tr('Написать', 'Type it') : tr('Из слов', 'Word bank'),
+        onPress: () => {
+          if (voice.listening) voice.stop();
+          // From the tiles it goes on in the field, and not back to the microphone.
+          setTyping(mode === 'bank');
+          setInput({ mode: mode === 'bank' ? 'keys' : 'bank', picks: [] });
+        },
+        spare: true,
+      });
+    if ((hasAudioChoice && !withText) || (unread && !wide))
+      all.push({
+        icon: 'document-text-outline',
+        label: wide ? tr('Показать текст', 'Show text') : tr('Текст', 'Text'),
+        onPress: reveal,
+        spare: true,
+      });
+    if (needs(t, lesson.kind, 'listen'))
+      all.push({
+        icon: 'volume-mute-outline',
+        label: tr('Не могу слушать', 'Can’t listen now'),
+        onPress: () => cannot('listen'),
+        disabled: waiting,
+      });
+    if (needs(t, lesson.kind, 'speak'))
+      all.push({
+        icon: 'mic-off-outline',
+        label: tr('Не могу говорить', 'Can’t speak now'),
+        onPress: () => cannot('speak'),
+        disabled: waiting,
+      });
+    // Four of them are a crowd on a phone.
+    if (wide || more || all.length < 4) return all;
+    const open = { icon: 'ellipsis-horizontal' as const, label: tr('Ещё', 'More') };
+    return [...all.filter((x) => !x.spare), { ...open, onPress: () => setMore(true) }];
   }
+  /** `bare`: only the signs, for a low phone. */
+  const help = (bare: boolean) => (
+    <View style={[ui.pills, wide && ui.widePills]}>
+      {tools().map(({ spare: _, ...tool }) => (
+        <Tool key={tool.icon} {...tool} bare={bare} />
+      ))}
+    </View>
+  );
 
   const mood: Mood | undefined = result && (retry ? 'wrong' : compare ? 'calm' : 'right');
   // In a wrong sentence only the mistake is marked, not everything around it.
