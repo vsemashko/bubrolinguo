@@ -17,7 +17,11 @@ import { marked, type Entry, type Forms, type Phrase } from '../dictionary';
 import { FormsTable } from './FormsTable';
 import { Marked, READER, type Say } from './WordParts';
 
-const plainText = (phrase: string) => phrase.replaceAll('*', '');
+/** Keep the spelling on screen. Only the marked shortcut is read out in full. */
+function spokenText(phrase: string, expansion?: string) {
+  const [before, form, after] = marked(phrase);
+  return before + (expansion ?? form) + after;
+}
 
 /** What a word is, how it changes, who says it, what it stands with, and where one goes wrong. */
 export function WordTexts({
@@ -41,7 +45,9 @@ export function WordTexts({
 }) {
   const tr = (ru: string, en: string) => (lang === 'ru' ? ru : en);
   const speaking = voice.speaking ? voice.activeLine?.[1] : undefined;
-  const reading = page.uses.some((use) => plainText(use.pl) === speaking);
+  const inText = word.readingInText ?? word.expansion;
+  const read = (text: string) => spokenText(text, inText);
+  const reading = page.uses.some((use) => read(use.pl) === speaking);
   const [translated, setTranslated] = useChoice('translated');
   const story = origin(word);
   const [teach, ...faces] = tellers(
@@ -50,7 +56,7 @@ export function WordTexts({
     story?.actor
   );
   function sentence(actor: Actor, phrase: string, meaning?: string) {
-    const text = plainText(phrase);
+    const text = read(phrase);
     const line: Line = [actor, text];
     return (
       <View key={phrase}>
@@ -60,7 +66,7 @@ export function WordTexts({
           reached={voice.reached}
           onPlay={() => voice.speak([line])}
         >
-          {(upTo) => <Glossed text={phrase} {...{ gloss, upTo }} />}
+          {(upTo) => <Glossed text={phrase} {...{ gloss, upTo }} spokenLength={inText?.length} />}
         </Spoken>
         {translated && meaning ? (
           <Text selectable style={[s.small, ui.prose, ui.subtitle, motion.appear]}>
@@ -74,7 +80,7 @@ export function WordTexts({
     <>
       <Meaning plain={page.plain} {...{ lang, gloss }} />
       <Section
-        title={usesTitle(word.kind, forms, tr)}
+        title={word.expansion ? tr('Как пишут', 'In messages') : usesTitle(word.kind, forms, tr)}
         side={
           <Pill
             icon={reading ? 'stop' : 'volume-medium'}
@@ -83,13 +89,13 @@ export function WordTexts({
             onPress={() =>
               reading
                 ? voice.stop()
-                : voice.speak(page.uses.map((use): Line => [READER, plainText(use.pl)]))
+                : voice.speak(page.uses.map((use): Line => [READER, read(use.pl)]))
             }
             style={ui.side}
           />
         }
       >
-        <Uses uses={page.uses} lang={lang} speaking={speaking} say={say} />
+        <Uses uses={page.uses} lang={lang} speaking={speaking} say={say} read={read} />
         {forms ? <AllForms {...{ name: word.pl, forms, lang, say }} /> : null}
       </Section>
       <Section
@@ -123,8 +129,8 @@ export function WordTexts({
                 key={p.pl}
                 lip={3}
                 round={14}
-                tone={speaking === plainText(p.pl) ? 'chosen' : 'plain'}
-                onPress={() => say(plainText(p.pl))}
+                tone={speaking === read(p.pl) ? 'chosen' : 'plain'}
+                onPress={() => say(read(p.pl))}
                 style={ui.chip}
               >
                 <Text style={ui.pair}>
@@ -226,10 +232,12 @@ function Glossed({
   text,
   gloss,
   upTo = Infinity,
+  spokenLength,
 }: {
   text: string;
   gloss: Glosses;
   upTo?: number;
+  spokenLength?: number;
 }) {
   const [before, form, after] = marked(text);
   // A comma never begins a line.
@@ -241,7 +249,10 @@ function Glossed({
         <Span style={ui.form}>{form}</Span>
         {stop}
       </Span>
-      {gloss(after.slice(stop.length), upTo - before.length - form.length - stop.length)}
+      {gloss(
+        after.slice(stop.length),
+        upTo - before.length - (spokenLength ?? form.length) - stop.length
+      )}
     </>
   );
 }
@@ -285,7 +296,9 @@ function Uses({
   lang,
   speaking,
   say,
+  read,
 }: {
+  read: (text: string) => string;
   uses: Phrase[];
   lang: Lang;
   speaking?: string;
@@ -294,7 +307,7 @@ function Uses({
   return (
     <View style={ui.uses}>
       {uses.map((use, i) => {
-        const text = plainText(use.pl);
+        const text = read(use.pl);
         return (
           <Pressable
             key={use.pl}

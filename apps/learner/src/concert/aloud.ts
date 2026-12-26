@@ -6,6 +6,8 @@ export const gap = /_{2,}/;
 
 const written = (t: Task) => {
   const text = t.context ?? t.prompt;
+  // A text shortcut is meant to be read on screen, even after its gap is filled.
+  if (t.expansion) return;
   // A recording and a talk are heard already.
   return typeof text === 'string' && !t.listen && !t.lines ? text : undefined;
 };

@@ -67,6 +67,13 @@ import * as chatSupport from './parts/chat-support.ts';
 import * as idiomsBusy from './parts/idioms-busy.ts';
 import * as idiomsMood from './parts/idioms-mood.ts';
 import * as idiomsTalk from './parts/idioms-talk.ts';
+import * as textShort from './parts/text-short.ts';
+import * as textSlang from './parts/text-slang.ts';
+import * as textReact from './parts/text-react.ts';
+import * as textDirect from './parts/text-direct.ts';
+import * as textPlans from './parts/text-plans.ts';
+import * as textGroup from './parts/text-group.ts';
+import * as textMarket from './parts/text-market.ts';
 import * as often01 from './parts/often-01.ts';
 import * as often02 from './parts/often-02.ts';
 import * as often03 from './parts/often-03.ts';
@@ -168,6 +175,13 @@ export const parts = {
   'idioms-busy': idiomsBusy,
   'idioms-mood': idiomsMood,
   'idioms-talk': idiomsTalk,
+  'text-short': textShort,
+  'text-slang': textSlang,
+  'text-react': textReact,
+  'text-direct': textDirect,
+  'text-plans': textPlans,
+  'text-group': textGroup,
+  'text-market': textMarket,
   'often-01': often01,
   'often-02': often02,
   'often-03': often03,

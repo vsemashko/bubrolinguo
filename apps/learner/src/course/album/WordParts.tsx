@@ -121,6 +121,7 @@ export function WordHead({
 }) {
   const tr = (ru: string, en: string) => (lang === 'ru' ? ru : en);
   const { label, sample, pair } = kindOf(word, forms);
+  const spoken = word.expansion ?? word.pl;
   return (
     <View style={ui.head}>
       <View style={ui.line}>
@@ -131,12 +132,12 @@ export function WordHead({
           <Key
             tone="sound"
             accessibilityLabel={tr('Послушать', 'Listen')}
-            onPress={() => say(word.pl)}
+            onPress={() => say(spoken)}
             style={ui.play}
           >
             <Ionicons
               accessible={false}
-              name={speaking === word.pl ? 'volume-high' : 'volume-medium'}
+              name={speaking === spoken ? 'volume-high' : 'volume-medium'}
               size={28}
               color={c.soundInk}
             />
@@ -144,7 +145,7 @@ export function WordHead({
           <Key
             tone="sound"
             accessibilityLabel={tr('Медленно', 'Slowly')}
-            onPress={() => say(word.pl, true)}
+            onPress={() => say(spoken, true)}
             style={ui.slow}
           >
             <Text style={ui.half}>½</Text>

@@ -11,6 +11,7 @@ import { words } from './words.ts';
 /** The shelves on which the themes stand. */
 export const sections = [
   { id: 'poland', title: bi('В Польше', 'In Poland') },
+  { id: 'messages', title: bi('Сленг и чаты', 'Slang and chats') },
   { id: 'phrases', title: bi('Фразы', 'Phrases') },
   { id: 'everyday', title: bi('Быт', 'Everyday') },
   { id: 'people', title: bi('Люди', 'People') },
@@ -87,6 +88,55 @@ const written: Theme[] = [
     title: bi('Банк и приложение', 'Everyday banking'),
     cover: 'umowa',
     words: own('daily-bank'),
+  },
+  {
+    id: 'text-short',
+    section: 'messages',
+    title: bi('Сокращения', 'Chat abbreviations'),
+    cover: 'w ogóle',
+    words: own('text-short'),
+  },
+  {
+    id: 'text-slang',
+    section: 'messages',
+    title: bi('Сленг в компании', 'Slang with friends'),
+    cover: 'na żywo',
+    words: own('text-slang'),
+  },
+  {
+    id: 'text-react',
+    section: 'messages',
+    title: bi('Реакции и мемы', 'Reactions and memes'),
+    cover: 'przesłyszeć się',
+    words: own('text-react'),
+  },
+  {
+    id: 'text-direct',
+    section: 'messages',
+    title: bi('Личные сообщения', 'Direct messages'),
+    cover: 'słuchawki',
+    words: own('text-direct'),
+  },
+  {
+    id: 'text-plans',
+    section: 'messages',
+    title: bi('Планы и встречи', 'Making plans'),
+    cover: 'plany',
+    words: own('text-plans'),
+  },
+  {
+    id: 'text-group',
+    section: 'messages',
+    title: bi('Группы и соцсети', 'Groups and social media'),
+    cover: 'rozmawiać',
+    words: own('text-group'),
+  },
+  {
+    id: 'text-market',
+    section: 'messages',
+    title: bi('Покупки с рук', 'Local listings'),
+    cover: 'za darmo',
+    words: own('text-market'),
   },
   {
     id: 'chat-replies',

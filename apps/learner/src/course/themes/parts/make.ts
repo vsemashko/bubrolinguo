@@ -1,6 +1,6 @@
 import type { Word } from '../../vocabulary.ts';
 
-type More = Pick<Word, 'also' | 'like' | 'pair'>;
+type More = Pick<Word, 'also' | 'like' | 'pair' | 'expansion' | 'readingInText'>;
 const word =
   (kind: Word['kind']) =>
   (pl: string, ru: string, en: string, example: string, more: More = {}): Word => ({

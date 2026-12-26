@@ -133,7 +133,7 @@ export function Player({
   const room = useRoom();
   const [heard, setHeard] = useState('');
   const [rating, setRating] = useState<Rating>();
-  const assess = !deadline && lesson.id !== 'jump';
+  const assess = !deadline && lesson.id !== 'jump' && !task.expansion;
   const [keyboardMic, setKeyboardMic] = useState(false);
   const [model, setModel] = useState(false);
   const [editing, setEditing] = useState<Result>();
@@ -179,14 +179,16 @@ export function Player({
           : undefined,
       pause: isOpen ? 2 * PAUSE : PAUSE,
       complete(text) {
-        if (spelling) return sameWords(spelling, text);
+        if (spelling)
+          return sameWords(spelling, text) || (!!task.expansion && sameWords(task.expansion, text));
         if (task.kind !== 'speak') return false;
         const { verdict, note } = evaluate(task, { ...input, text, mode: 'keys' }, accepted);
         // The browser often finds the right ending of the last word a moment later.
         return verdict === 'correct' && !note;
       },
       compare(browser, own) {
-        const expected = task.kind === 'speak' ? task.answers[0] : (spelling ?? '');
+        const expected =
+          task.kind === 'speak' ? task.answers[0] : (task.expansion ?? spelling ?? '');
         if (expected) void note({ kind: 'speech', task: task.id, expected, browser, own });
       },
     }
@@ -323,7 +325,7 @@ export function Player({
     if (line && (r.verdict === 'correct' || r.reply) && sounds.enabled && !quiet && voice.canSpeak)
       echo.current = setTimeout(() => speak([line]), ECHO);
     // Otherwise the chosen word is heard, after the verdict.
-    else if (instant(t) && 'options' in t) {
+    else if (instant(t) && 'options' in t && !t.expansion) {
       const word = tileWord(t.options[next.picks[0]]);
       if (word) sounds.word(word);
     }

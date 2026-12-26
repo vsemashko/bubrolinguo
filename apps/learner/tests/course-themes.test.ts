@@ -179,7 +179,12 @@ test('tapping an inflected phrase can take you back to the full dictionary entry
 test('the cover of a theme is a living picture, of one of its words where it has one, and no two are alike', () => {
   for (const t of themes) {
     assert(Object.hasOwn(pictures, t.cover), t.id);
-    assert(t.words.includes(t.cover) !== (t.id === 'proverbs'), t.id);
+    // Like proverbs, chat topics borrow a cover when none of their own entries has a picture.
+    assert.equal(
+      t.words.includes(t.cover),
+      t.words.some((w) => Object.hasOwn(pictures, w)),
+      t.id
+    );
     assert(local(t.title, 'ru') && local(t.title, 'en'));
   }
   assert.equal(new Set(themes.map((t) => t.cover)).size, themes.length);
@@ -189,7 +194,7 @@ test('the cover of a theme is a living picture, of one of its words where it has
 const fixed = new Set(
   (
     'żeby gdyby dopóki pomiędzy tędy i czy jeśli by kiedy gdy nigdy przy dzięki aby wtedy ani ' +
-    'jeżeli między jakby niby póki powoli okay oby choćby czyżby ni'
+    'jeżeli między jakby niby póki powoli okay oby choćby czyżby ni sorki'
   ).split(' ')
 );
 
@@ -225,7 +230,9 @@ test('every sign stands for one word only, so that nobody takes one for another'
   // nobody can draw a phrase. Whatever has none is seen in its sentence.
   const drawn = more.units
     .filter(
-      (u) => !u.id.startsWith('often') && !['phrases', 'poland'].includes(themeById(u.id)!.section!)
+      (u) =>
+        !u.id.startsWith('often') &&
+        !['phrases', 'poland', 'messages'].includes(themeById(u.id)!.section!)
     )
     .flatMap((u) => u.vocabulary!);
   const bare = drawn.filter((w) => !Object.hasOwn(signs, w.pl)).map((w) => w.pl);

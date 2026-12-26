@@ -48,6 +48,11 @@ export const alsoRight: Record<string, string> = {
   'już idę': 'zaraz',
   'no raczej': 'chyba',
   'wyrobić się w czasie': 'o',
+  'wyślij pinezkę': 'wyślijcie',
+  'wbijaj do nas': 'wbijajcie',
+  'nie czekaj na mnie': 'czekajcie',
+  'daj lajka': 'dajcie',
+  'zostaw serduszko': 'zostawcie',
 };
 /** For a phrase whose neighbours have nothing to lend. */
 const usual = ['do', 'na', 'się', 'z', 'od', 'nie', 'co', 'jak'];

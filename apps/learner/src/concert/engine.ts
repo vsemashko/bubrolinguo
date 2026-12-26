@@ -341,6 +341,9 @@ export function evaluate(t: Task, input: Input, accepted: string[] = []): Verdic
     return closed(picks.length === t.pairs.length && t.pairs.every((_, i) => picks[i] === i));
   const mode = modeOf(t, input);
   if ((mode === 'letters' || mode === 'words') && !ready(t, input, accepted)) return closed(false);
+  // A single changed letter can be a different chat shortcut.
+  if (t.kind === 'flash' && t.expansion)
+    return closed([...t.answers, ...accepted].some((a) => sameWords(a, text)));
   if (mode === 'bank' && 'answers' in t) {
     if (new Set(picks).size !== picks.length) return closed(false);
     // Every mark counts: „szczera” for „szczerą” is another tile and not a slip of the finger.

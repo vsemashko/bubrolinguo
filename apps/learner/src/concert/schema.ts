@@ -63,6 +63,8 @@ export type Task = {
   prompt: Label;
   context?: Label;
   noGloss?: string[];
+  /** Texting exercises show the written form and keep its reading for dictation. */
+  expansion?: string;
   lines?: Line[];
   /** The line after them, with ___ in it. The right option takes its place. */
   fill?: Line;

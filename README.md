@@ -20,6 +20,12 @@ office, a clinic or pharmacy, the post office, on public transport, at a checkou
 when renting a flat and when using a bank. Each theme has 20 new entries and ten
 related words from the rest of the course.
 
+In **Dictionary → Themes → Slang and chats**, choose from seven groups of 20
+cards. Try **Chat abbreviations** to decode *nwm* (*nie wiem*) or **Local listings**
+to practise messages such as *Ile za całość?* Shortcuts can be found by their
+letters or their full Polish wording. On a shortcut card, dictating the full
+Polish expression puts the short spelling in the editable answer.
+
 In **Dictionary → Themes → Phrases**, try **Quick replies** for short answers like
 *No raczej!* or **Calls and meetups** for making plans. Seven conversation and
 idiom themes add 140 expressions. Open a card to see a short exchange and a note

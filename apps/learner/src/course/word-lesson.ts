@@ -119,7 +119,10 @@ const pairsOf = (words: KnownWord[], id: string, heard: boolean): Task => ({
   prompt: heard
     ? bi('Послушай и составь пары.', 'Listen and match the pairs.')
     : bi('Составь пары.', 'Match the pairs.'),
-  pairs: words.map(({ pl, ru, en }) => [heard ? { audio: pl } : pl, bi(ru, en)]),
+  pairs: words.map(({ pl, ru, en, expansion }) => [
+    expansion ? bi(pl, pl) : heard ? { audio: pl } : pl,
+    bi(ru, en),
+  ]),
   hint: bi('Начни со слов, в которых нет сомнений.', 'Start with the words you’re sure of.'),
   why: bi('Все эти слова вместе.', 'All of these words together.'),
 });
@@ -171,7 +174,7 @@ function exercisesFor(batch: KnownWord[], p: Profile, random: Random, focus?: Kn
     const first = spread(deal(words, (w) => recognise(w, card), random));
     const order = first.map((a) => a.word);
     const apart = order.filter((w, n) => !order.slice(0, n).some((x) => alike(x, w)));
-    const heard = i > 0 && !p.paused?.listen;
+    const heard = i > 0 && !p.paused?.listen && !apart.some((w) => w.expansion);
     return {
       first,
       // Two pairs would be a guess, and one is none at all.

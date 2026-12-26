@@ -119,7 +119,7 @@ function entryOf(word: AlbumWord, forms: Record<string, Forms>): Entry {
   entries.set(forms, known);
   const entry = known.get(word.pl) ?? {
     name: bare(word.pl),
-    meanings: [word.ru, word.en].map(bare),
+    meanings: [word.ru, word.en, ...(word.expansion ? [word.expansion] : [])].map(bare),
     forms: [word.pl, word.pair]
       .flatMap((name) => (name ? [name, ...(forms[name] ? formsIn(forms[name]) : [])] : []))
       .map((form) => ({ form, bare: bare(form) })),

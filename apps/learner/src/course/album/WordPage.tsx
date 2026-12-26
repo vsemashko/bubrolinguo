@@ -97,7 +97,8 @@ export function WordPage({
   const below = passed === name;
   const voice = useVoice(ignore, clips);
   const speaking = voice.speaking ? voice.activeLine?.[1] : undefined;
-  const say: Say = (text, slow) => voice.speak([[READER, text]], slow);
+  const say: Say = (text, slow) =>
+    voice.speak([[READER, text === name ? (word.expansion ?? text) : text]], slow);
   const { frame, gloss, tooltip, open, hide, touch } = useGloss(nowhere, nothing, lang, say);
   // A screen reader begins with the page, and Enter does not press the first key on it.
   useEffect(() => frame.current?.focus(), [frame]);

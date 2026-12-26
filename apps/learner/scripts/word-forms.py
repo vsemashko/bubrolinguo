@@ -23,6 +23,8 @@ MARKED = {
 }
 # The gender people use when the dictionary allows two.
 GENDER = {
+    'sztos': 'm3',  # In the sense of something great, biernik is usually sztos.
+    'przypał': 'm3',  # An embarrassing situation, not the person who caused one.
     'oryginał': 'm3',  # An original document. The eccentric person takes oryginała.
     **{word: 'm3' for word in ('pączek', 'kwadrans', 'kaloryfer', 'grafik', 'kapeć', 'lek', 'katar')},
     **{word: 'm3' for word in ('plaster', 'parasol', 'kosz', 'młotek', 'gwóźdź', 'kabel', 'paznokieć')},
@@ -33,8 +35,8 @@ GENDER = {
     **{word: 'm3' for word in ('marsz', 'typ', 'link', 'post', 'tysiąc', 'czerwiec', 'łeb', 'funt')},
     **{word: 'm3' for word in ('sport', 'autobus', 'talent', 'rock', 'mail', 'biegun')},
 }
-# A person and a thing at once. The table shows the person, and a tap finds the thing too.
-BOTH = {'przewodnik'}
+# Show the preferred gender in the table and let a search find the other forms too.
+BOTH = {'przewodnik', 'sztos'}
 # Two words in one: przestanę, to stop, and not przestoję, to stand through; rządu, of the
 # government, and not rzędu, of the row.
 TWINS = {

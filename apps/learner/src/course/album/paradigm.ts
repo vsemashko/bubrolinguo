@@ -245,9 +245,10 @@ const aspects = {
 
 /** What a word is, for people who have never heard of genders and aspects. */
 export function kindOf(
-  { pl, kind, pair }: Pick<Word, 'pl' | 'kind' | 'pair'>,
+  { pl, kind, pair, expansion }: Pick<Word, 'pl' | 'kind' | 'pair' | 'expansion'>,
   forms: Record<string, Forms>
 ): { label: Label; sample?: string; pair?: { pl: string; label: Label } } {
+  if (expansion) return { label: bi('по-польски', 'in Polish'), sample: expansion };
   const f = forms[pl];
   if (kind === 'noun' && f?.kind === 'noun') {
     const { label, before } = genders[f.gender];

@@ -87,7 +87,9 @@ export const also: Record<string, string> = {
     kasa samoobsługowa; płatność zbliżeniowa; przyłożyć kartę; kasjer; skaner; banknot;
     reklamówka; zeskanować kod kreskowy; anulować; karta stałego klienta; dowód zakupu;
     złożyć reklamację; zwrócić towar; zwrot na kartę; za pobraniem; kod odbioru;
-    numer przesyłki; punkt odbioru; doręczyć
+    numer przesyłki; punkt odbioru; doręczyć;
+    jaka cena; stan bardzo dobry; czy są jakieś wady; odbiór osobisty; cena do negocjacji;
+    czy jest możliwość wysyłki; wysyłka w cenie
   `,
   looks: `
     wyglądać; wysoki; piękny; twarz; nosić; czerwony; styl; włosy; ładny; but; materiał; związać;
@@ -140,7 +142,8 @@ export const also: Record<string, string> = {
     mieszkać; wpaść; impreza; mieszkaniec; okolica; właściciel; cicho; sąsiad; dźwięk; walić;
     spokojny; dzielnica; klatka; głośno; piętro; społeczność; cichy; blok; ogłoszenie; zebranie;
     dogadać się; kłótnia; zalać; kamienica; klatka schodowa; domofon; lokator; osiedle;
-    współlokator; śmieci; śmietnik; skrzypieć; drzeć koty; płot
+    współlokator; śmieci; śmietnik; skrzypieć; drzeć koty; płot;
+    oddam za darmo; możecie kogoś polecić; chętnie przygarnę; do odbioru od zaraz
   `,
   health: `
     stan; głowa; ciało; źle; krew; lekarz; spać; ruch; wynik; przyjąć; wypadek; martwić się;
@@ -209,7 +212,8 @@ export const also: Record<string, string> = {
     cicha woda brzegi rwie; samotność; wrażliwość; obojętność; rozkosz; frajer; chytry; dojrzały;
     zarozumiały;
     przykro mi; być w siódmym niebie; kamień spadł mi z serca; ręce mi opadają;
-    nie mogę się doczekać
+    nie mogę się doczekać;
+    rel; ale lipa; ale cringe; padłam ze śmiechu; to mi zrobiło dzień
   `,
   behaviour: `
     przeprosić; zasada; miły; ukryć; kazać; traktować; popełnić; zmusić; szacunek; śmiać się;
@@ -261,7 +265,8 @@ export const also: Record<string, string> = {
     prosto z mostu; kto pyta, nie błądzi; prawdziwych przyjaciół poznaje się w biedzie;
     kontrowersyjny; sprzeciwić się; potępić; dopytać; wypytać; wygadać się; zagadać; ubliżać;
     no raczej; o co chodzi; w sensie; daj mi dokończyć; o wilku mowa; tak między nami;
-    trafić w sedno
+    trafić w sedno;
+    siema; hejka; sorki; nara; pisz śmiało; nie ten czat; dzięki za info; trzymajmy się tematu
   `,
   mind: `
     wiedzieć; myśleć; może; rozumieć; prawda; znać; pamiętać; pewnie; pewien; na pewno; myśl;
@@ -393,7 +398,9 @@ export const also: Record<string, string> = {
     sztuczna inteligencja; załącznik; w załączniku; bajer; nawalić; mysz; abonament;
     wylogować się; nie mogę się zalogować; infolinia; skaner; zeskanować kod kreskowy;
     przelew na telefon;
-    zaraz oddzwonię; do usłyszenia; odezwij się
+    zaraz oddzwonię; do usłyszenia; odezwij się;
+    nwm; dzk; pw; napisz na priv; podeślij link; wyślij mi głosówkę; podeślij screena;
+    to autokorekta; przypnij wiadomość; wyciszam czat
   `,
   goals: `
     problem; sposób; plan; wygrać; potrafić; stworzyć; walczyć; zdobyć; zamierzać; nagroda;
@@ -500,7 +507,8 @@ export const also: Record<string, string> = {
     komiks; słuchawki; zwiedzać; namiot; wypożyczyć; atrakcja; opalać się; bałwan; sadzić; narty;
     łyżwy; wspinać się; powieść; czasopismo; dusza towarzystwa; mieć bzika na punkcie;
     przejść się; bańka;
-    wyskoczymy na kawę
+    wyskoczymy na kawę;
+    zajawka; sztos; idziemy na szamę; dać czadu
   `,
   sport: `
     grać; siła; gra; walczyć; walka; punkt; ruch; wynik; zespół; zdobyć; atak; klub; zaatakować;
@@ -535,7 +543,8 @@ export const also: Record<string, string> = {
     fragment; scenariusz; prasa; post; wydanie; portal; dziennik; plotka; ujawnić; medium;
     oświadczenie; tło; ukazać się; telewizor; korekta; studio; telewizyjny; wideo; treść;
     protest; blog; sława; wizerunek; prasowy; wypowiedź; przekaz; filmik; radiowy; publiczność;
-    zapowiadać; komentować; debata; dezinformacja; kontrowersyjny; donieść
+    zapowiadać; komentować; debata; dezinformacja; kontrowersyjny; donieść;
+    podaj dalej; oznacz mnie; link w komentarzu; daj lajka; udostępnij post
   `,
   society: `
     człowiek; kraj; grupa; wojna; dobro; głos; prezydent; ofiara; udział; członek; akcja; proces;
@@ -584,7 +593,9 @@ export const also: Record<string, string> = {
     w mgnieniu oka; lepiej późno niż wcale; wyrobić; przeczekać; odczekać; zaspać;
     zasiedzieć się; kalendarz; od czasu do czasu;
     masz chwilę; jak ci pasuje; jestem w drodze; trochę się spóźnię; na ostatnią chwilę;
-    na styk
+    na styk;
+    kto wpada; za ile będziesz; o której się widzimy; mam obsuwę; plan aktualny;
+    daj znać, jak dojedziesz
   `,
   links: `
     i; że; jak; a; ale; który; czy; tylko; jeśli; by; bo; więc; kiedy; też; gdy; dlaczego; bez;

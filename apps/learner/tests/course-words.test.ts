@@ -116,7 +116,10 @@ test('every word has fair exercises', () => {
       const english = t.options.map((o) => local(o as string, 'en'));
       assert.equal(new Set(english).size, 3, t.id + ' ' + english);
       // „Naraz” and „jednocześnie” have one translation, and it is the right answer to both.
-      const same = word.like.filter((l) => l !== word.ru && options.includes(l));
+      // In a chat exercise the correct choice can itself be the full Polish expression.
+      const same = options.filter(
+        (label, i) => !t.correct.includes(i) && word.like.includes(label)
+      );
       assert.deepEqual(same, [], t.id + ' has a synonym');
     }
     assert('correct' in meaning && 'correct' in pick && meaning.correct[0] !== pick.correct[0]);

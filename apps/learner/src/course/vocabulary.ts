@@ -25,6 +25,10 @@ export type Word = {
   kind: 'noun' | 'verb' | 'other';
   /** The expression of the unit it belongs to, when that is written differently. */
   about?: string;
+  /** Polish reading of a short written message, e.g. nwm → nie wiem. */
+  expansion?: string;
+  /** Reading inside a sentence when the dictionary form would not fit, e.g. PW → pe wu. */
+  readingInText?: string;
   /** Other answers to accept. */
   also?: string[];
   /** The same verb in the other aspect. */
@@ -114,7 +118,7 @@ function begins(pl: string, letters: number): Label {
 
 const everyone = Object.keys(actors) as Actor[];
 /** The word has to be found in a sentence, by its meaning. */
-function missing({ pl, ru, en, gap }: Word, about: string[], id: string, place: number) {
+function missing({ pl, ru, en, gap, expansion }: Word, about: string[], id: string, place: number) {
   if (!gap) return;
   const [context, list, who] = gap;
   const options = list.split(' | ');
@@ -126,7 +130,10 @@ function missing({ pl, ru, en, gap }: Word, about: string[], id: string, place: 
     kind: 'choice',
     about,
     actor: who ?? fit[whole.length % fit.length],
-    prompt: bi('Какое слово здесь пропущено?', 'Which word is missing here?'),
+    expansion,
+    prompt: expansion
+      ? bi('Что напишешь в чате?', 'What would you text?')
+      : bi('Какое слово здесь пропущено?', 'Which word is missing here?'),
     context,
     options: places[place].map((n) => options[n]),
     correct: [places[place].indexOf(0)],
@@ -145,7 +152,7 @@ function exercises(
   clear: Clear,
   decoys: Decoys
 ): KnownWord['tasks'] {
-  const { pl, ru, en, also = [], example } = word;
+  const { pl, ru, en, also = [], example, expansion } = word;
   const id = unit.id + 'w.' + pl + '.';
   const about = [word.about ?? pl];
   const three = [word, ...others(word, unit.vocabulary!, all, forms)];
@@ -157,7 +164,8 @@ function exercises(
     options: turned(by).map((n) => bi(three[n].ru, three[n].en)),
     correct: [turned(by).indexOf(0)],
   });
-  const why = bi(pl + ' – ' + ru, pl + ': ' + en);
+  const full = expansion ? pl + ' → ' + expansion : pl;
+  const why = bi(full + ' – ' + ru, full + ': ' + en);
   const seen = bi('В примере: ' + plain(example), 'In a sentence: ' + plain(example));
   const four = gallery(word, unit.vocabulary!, clear);
   const gap = missing(word, about, id, (place + pl.length) % 3);
@@ -179,6 +187,7 @@ function exercises(
     meaning: {
       id: id + 'meaning',
       kind: 'choice',
+      expansion,
       prompt: bi('Что значит „' + pl + '”?', 'What does „' + pl + '” mean?'),
       context: plain(example),
       noGloss: [example.split('*')[1]],
@@ -186,41 +195,59 @@ function exercises(
       hint: bi('Подумай, какой перевод подходит к примеру.', 'Which one fits the example?'),
       why,
     },
-    ear: {
-      id: id + 'ear',
-      kind: 'choice',
-      prompt: bi('Что это значит?', 'What does it mean?'),
-      listen: pl,
-      noGloss: [pl],
-      ...translated(1),
-      hint: seen,
-      why,
-    },
+    // For written shorthand the second recognition exercise asks for its full wording.
+    ear: expansion
+      ? {
+          id: id + 'expand',
+          kind: 'choice',
+          expansion,
+          prompt: bi('Как понять „' + pl + '” в чате?', 'What does “' + pl + '” mean in chat?'),
+          options: turned(1).map((n) => three[n].expansion ?? three[n].pl),
+          correct: [turned(1).indexOf(0)],
+          hint: bi(ru, en),
+          why,
+        }
+      : {
+          id: id + 'ear',
+          kind: 'choice',
+          prompt: bi('Что это значит?', 'What does it mean?'),
+          listen: pl,
+          noGloss: [pl],
+          ...translated(1),
+          hint: seen,
+          why,
+        },
     pick: {
       id: id + 'pick',
       kind: 'choice',
       about,
-      prompt: bi('Как это по-польски?', 'How do you say it in Polish?'),
+      expansion,
+      prompt: expansion
+        ? bi('Как это пишут в чате?', 'How would you text this?')
+        : bi('Как это по-польски?', 'How do you say it in Polish?'),
       context: bi(ru, en),
       shows: pl,
       options: turned(2).map((n) => three[n].pl),
       correct: [turned(2).indexOf(0)],
       hint: begins(pl, 1),
-      why: seen,
+      why: expansion ? why : seen,
     },
     card: {
       id: id + 'card',
       kind: 'flash',
       about,
-      prompt: bi(
-        ru[0].toLocaleUpperCase('ru') + ru.slice(1),
-        en[0].toUpperCase() + en.slice(1) + wanted(word, forms?.[pl])
-      ),
+      expansion,
+      prompt: expansion
+        ? bi('Напиши коротко в чате «' + ru + '»', 'Text “' + en + '” in short form')
+        : bi(
+            ru[0].toLocaleUpperCase('ru') + ru.slice(1),
+            en[0].toUpperCase() + en.slice(1) + wanted(word, forms?.[pl])
+          ),
       shows: pl,
       answers: [pl, ...also],
       ...(pl.includes(' ') && { spares: decoys(word, i, unit.vocabulary!) }),
       hint: begins(pl, 2),
-      why: seen,
+      why: expansion ? why : seen,
     },
   };
 }

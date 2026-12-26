@@ -149,8 +149,8 @@ Tailscale names in the request with the one signed in here.
   two wrong ones in the same form. Exactly one may fit, and a joke counts as fitting.
   So give new sentences to somebody without the key. `npm test` checks that all of
   them are there and that their words have a translation, but not the meaning.
-- The 68 **themes** (health, food, money, family and so on) are lists of words in
-  [themes/index.ts](src/course/themes/index.ts), and each stands in one of eight sections. A word is
+- The 75 **themes** (health, food, money, family and so on) are lists of words in
+  [themes/index.ts](src/course/themes/index.ts), and each stands in one of nine sections. A word is
   in every theme that it fits: those written for another place come from `themes/also.ts`. The page
   of a word names all its themes, and a tap opens one. What a theme brings itself, because no lesson has it, is in `themes/parts/<theme>.ts`: the words, a
   sentence with a gap for each, and a sign until somebody draws a picture. Without a good sign the
@@ -166,6 +166,18 @@ Tailscale names in the request with the one signed in here.
   phrases such as *wypełniłam wniosek* and *urzędu skarbowego*. For noun phrases,
   `PAIRS` in the forms generator inflects the adjective too. Use `TAILS` when only the
   first noun changes.
+- **Slang and chats** groups 140 entries by use. Each `text-*` theme has two
+  ten-card sets. Short examples show who is writing to whom. A usage note
+  explains tone or gives a neutral alternative. Themes without an illustrated
+  word borrow a cover without adding that word to the lesson.
+- Set `expansion` on a written shortcut to its Polish equivalent. Search finds
+  that wording and the headword. Instead of asking learners to recognise a
+  written code by ear, the lesson asks for the equivalent in Polish and shows
+  both columns of the matching exercise as text. The recall card accepts the
+  listed chat spellings. Dictating the full phrase produces an editable
+  shortcut. Set `readingInText` if an example needs another reading, as
+  with *pe wu* in *napisz na PW*. Keep slang that people pronounce normally
+  as regular vocabulary.
 - **Phrases** includes everyday conversation, idioms, collocations, written
   expressions and proverbs. Each of the four `chat-*` and three new `idioms-*`
   themes starts with 20 expressions and links to ten existing cards. Each new
