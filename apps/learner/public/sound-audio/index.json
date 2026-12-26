@@ -96,5 +96,247 @@
       "clip": "/sound-audio/571084aedf0fc898409a.m4a",
       "fragment": "/sound-audio/6483830dbfe9bfb43b9b.m4a"
     }
+  ],
+  "plac": [
+    {
+      "word": "płac",
+      "sound": "c",
+      "ru": "зарплат",
+      "en": "of wages",
+      "clip": "/sound-audio/a6ccbc293783ec3302f8.m4a",
+      "fragment": "/sound-audio/c6bc035538cde489c2d2.m4a"
+    },
+    {
+      "word": "płacz",
+      "sound": "cz",
+      "ru": "плач",
+      "en": "crying",
+      "clip": "/sound-audio/e9007ec3c97577d792e2.m4a",
+      "fragment": "/sound-audio/1e1cceff2363f3c5ba91.m4a"
+    },
+    {
+      "word": "płać",
+      "sound": "ć",
+      "ru": "плати!",
+      "en": "pay!",
+      "clip": "/sound-audio/11c37b6c193004184a69.m4a",
+      "fragment": "/sound-audio/1672c5ba8d7f43c5b2bf.m4a"
+    }
+  ],
+  "cala": [
+    {
+      "word": "cała",
+      "sound": "c",
+      "ru": "целая",
+      "en": "whole (f.)",
+      "clip": "/sound-audio/3b5d737d214ad2fc1912.m4a",
+      "fragment": "/sound-audio/223870e4b7795b8e16a4.m4a"
+    },
+    {
+      "word": "ciała",
+      "sound": "ć",
+      "ru": "тела",
+      "en": "bodies",
+      "clip": "/sound-audio/42003c1191960acc7118.m4a",
+      "fragment": "/sound-audio/9ae58915b55818bfd46d.m4a"
+    }
+  ],
+  "czary": [
+    {
+      "word": "czary",
+      "sound": "cz",
+      "ru": "чары",
+      "en": "magic spells",
+      "clip": "/sound-audio/2d0d5bb1cd272c2e45da.m4a",
+      "fragment": "/sound-audio/2674142c85dee770b082.m4a"
+    },
+    {
+      "word": "ciary",
+      "sound": "ć",
+      "ru": "мурашки",
+      "en": "goosebumps",
+      "clip": "/sound-audio/80a135f97c3df84cc060.m4a",
+      "fragment": "/sound-audio/0bfb513b8e0d8de1ef66.m4a"
+    }
+  ],
+  "tacka": [
+    {
+      "word": "tacka",
+      "sound": "c",
+      "ru": "поднос",
+      "en": "small tray",
+      "clip": "/sound-audio/d8895ea5cf3892e90338.m4a",
+      "fragment": "/sound-audio/ddb638d8caf938a24bb1.m4a"
+    },
+    {
+      "word": "taczka",
+      "sound": "cz",
+      "ru": "тачка",
+      "en": "wheelbarrow",
+      "clip": "/sound-audio/a97b9e894addafb8b87d.m4a",
+      "fragment": "/sound-audio/750ab5d061972b3bf96a.m4a"
+    }
+  ],
+  "zebra": [
+    {
+      "word": "zebra",
+      "sound": "z",
+      "ru": "зебра",
+      "en": "zebra",
+      "clip": "/sound-audio/8e11aab893e0f46f4cb6.m4a",
+      "fragment": "/sound-audio/5a0b4d915a9f5565e691.m4a"
+    },
+    {
+      "word": "żebra",
+      "sound": "ż",
+      "ru": "рёбра",
+      "en": "ribs",
+      "clip": "/sound-audio/fcf90ffd4f1e46f1eba7.m4a",
+      "fragment": "/sound-audio/21eec5dbd19767ca8548.m4a"
+    }
+  ],
+  "ziarna": [
+    {
+      "word": "żarna",
+      "sound": "ż",
+      "ru": "жернова",
+      "en": "millstones",
+      "clip": "/sound-audio/5f7da80c16dccbe24f26.m4a",
+      "fragment": "/sound-audio/bcb26075813d5913582f.m4a"
+    },
+    {
+      "word": "ziarna",
+      "sound": "ź",
+      "ru": "зёрна",
+      "en": "grains",
+      "clip": "/sound-audio/db90a8cc37155f69fdd6.m4a",
+      "fragment": "/sound-audio/29d61b7192c9c84947cc.m4a"
+    }
+  ],
+  "koza": [
+    {
+      "word": "koza",
+      "sound": "z",
+      "ru": "коза",
+      "en": "goat",
+      "clip": "/sound-audio/974771be7de8e791fe79.m4a",
+      "fragment": "/sound-audio/f49150ff102b328ccf66.m4a"
+    },
+    {
+      "word": "kozia",
+      "sound": "ź",
+      "ru": "козья",
+      "en": "goat’s",
+      "clip": "/sound-audio/72430eb30025ab30d386.m4a",
+      "fragment": "/sound-audio/41f57978b73e5406fb90.m4a"
+    }
+  ],
+  "laska": [
+    {
+      "word": "laska",
+      "sound": "l",
+      "ru": "трость",
+      "en": "walking stick",
+      "clip": "/sound-audio/ee31782ff8e49a27ee44.m4a",
+      "fragment": "/sound-audio/3600d32b908f27aa84b0.m4a"
+    },
+    {
+      "word": "łaska",
+      "sound": "ł",
+      "ru": "милость",
+      "en": "grace",
+      "clip": "/sound-audio/0771874585e1ada6cc40.m4a",
+      "fragment": "/sound-audio/8328f1877395aed6a506.m4a"
+    }
+  ],
+  "lata": [
+    {
+      "word": "lata",
+      "sound": "l",
+      "ru": "годы",
+      "en": "years",
+      "clip": "/sound-audio/0e3a0398eb64f1720555.m4a",
+      "fragment": "/sound-audio/e37db5be4047baf3d7ae.m4a"
+    },
+    {
+      "word": "łata",
+      "sound": "ł",
+      "ru": "заплатка",
+      "en": "patch",
+      "clip": "/sound-audio/fef4d6383b5ee4b827ba.m4a",
+      "fragment": "/sound-audio/23f972d3e79188858e02.m4a"
+    }
+  ],
+  "pola": [
+    {
+      "word": "pola",
+      "sound": "l",
+      "ru": "поля",
+      "en": "fields",
+      "clip": "/sound-audio/c3a0473fc69e951f3973.m4a",
+      "fragment": "/sound-audio/b4811c5f98e01d8be4ad.m4a"
+    },
+    {
+      "word": "poła",
+      "sound": "ł",
+      "ru": "пола пальто",
+      "en": "coat front",
+      "clip": "/sound-audio/b83e7b86450fb16c6032.m4a",
+      "fragment": "/sound-audio/c5daa4dd7558ac3bb617.m4a"
+    }
+  ],
+  "byc": [
+    {
+      "word": "być",
+      "sound": "y",
+      "ru": "быть",
+      "en": "to be",
+      "clip": "/sound-audio/93e829ad8e1353f7305d.m4a",
+      "fragment": "/sound-audio/debd19f3af4810e27b87.m4a"
+    },
+    {
+      "word": "bić",
+      "sound": "i",
+      "ru": "бить",
+      "en": "to hit",
+      "clip": "/sound-audio/d57599c93c8bc2a3358c.m4a",
+      "fragment": "/sound-audio/37a30714545e734161cb.m4a"
+    }
+  ],
+  "pyl": [
+    {
+      "word": "pył",
+      "sound": "y",
+      "ru": "пыль",
+      "en": "dust",
+      "clip": "/sound-audio/ce8ff2f6c2f5cc63f23a.m4a",
+      "fragment": "/sound-audio/8f63460fa28f636e9444.m4a"
+    },
+    {
+      "word": "pił",
+      "sound": "i",
+      "ru": "он пил",
+      "en": "he drank",
+      "clip": "/sound-audio/edfd1878e86d9a5c7e93.m4a",
+      "fragment": "/sound-audio/2ec62472d8e19a63907a.m4a"
+    }
+  ],
+  "wyje": [
+    {
+      "word": "wyje",
+      "sound": "y",
+      "ru": "воет",
+      "en": "howls",
+      "clip": "/sound-audio/8397e66d641aa13ce3b1.m4a",
+      "fragment": "/sound-audio/340607ae70871009bafe.m4a"
+    },
+    {
+      "word": "wije",
+      "sound": "i",
+      "ru": "вьёт",
+      "en": "weaves",
+      "clip": "/sound-audio/b1805b0b54e92c0ccaa4.m4a",
+      "fragment": "/sound-audio/4c61e9a383f5b147a609.m4a"
+    }
   ]
 }

@@ -8,15 +8,11 @@ import { clipKey } from '../concert/voice-profiles';
 import { Key, type Tone } from '../ui/Key';
 import { c, display } from '../ui/paint';
 import { Span, Text } from '../ui/Text';
-import { parts, type Example, type Group } from './training';
+import { parts, syllable, type Example, type Group, type Sound } from './training';
 
 export const say = (lang: Lang) => (ru: string, en: string) => (lang === 'ru' ? ru : en);
 export const line = ({ word }: Example): Line => ['karolina', word];
-/** The fragment is the marked consonant and the start of the vowel, e.g. sa, sza, sia. */
-export function fragment(item: Example): Line {
-  const [, letters, after] = parts(item);
-  return ['karolina', letters + after[0]];
-}
+export const fragment = (item: Example): Line => ['karolina', syllable(item)];
 const ignore = () => undefined;
 export function useExamples(group: Group) {
   // Two groups can share a syllable, each taken from its own model word.
@@ -34,7 +30,7 @@ export function useExamples(group: Group) {
 }
 export type Voice = ReturnType<typeof useExamples>;
 
-export const tips = {
+const tips = {
   s: bi(
     'Оставь кончик языка у нижних зубов. Выпусти воздух узкой струйкой.',
     'Keep the tip of your tongue by your lower teeth. Let a thin stream of air through.'
@@ -44,10 +40,69 @@ export const tips = {
     'Raise the tip of your tongue behind your upper teeth and round your lips slightly.'
   ),
   ś: bi(
-    'Кончик языка оставь внизу, а середину подними к нёбу. Здесь ś пишется si.',
-    'Keep the tip down and lift the middle of your tongue towards the roof of your mouth. Here ś is spelled si.'
+    'Кончик языка оставь внизу, а середину подними к нёбу.',
+    'Keep the tip down and lift the middle of your tongue towards the roof of your mouth.'
   ),
-};
+  c: bi(
+    'Произнеси «ц». Коротко задержи воздух у зубов и сразу выпусти со свистом.',
+    'Make a quick ts sound, as at the end of cats. Keep the two parts together.'
+  ),
+  cz: bi(
+    'Подними кончик языка за верхние зубы. Произнеси твёрдое «ч», слегка округлив губы.',
+    'Move your tongue a little farther back than for English ch. Round your lips slightly.'
+  ),
+  ć: bi(
+    'Подними середину языка к нёбу и произнеси короткое мягкое «ч».',
+    'Lift the middle of your tongue towards the roof of your mouth for a softer ch.'
+  ),
+  z: bi(
+    'Произнеси s с голосом. Кончик языка держи у нижних зубов.',
+    'Add your voice to s. Keep the tip of your tongue by your lower teeth.'
+  ),
+  ż: bi(
+    'Добавь голос к sz. Слегка округли губы, как для твёрдого «ж».',
+    'Add your voice to sz. Keep your tongue back and your lips slightly rounded.'
+  ),
+  ź: bi(
+    'Подними середину языка к нёбу, как для ś, и добавь голос.',
+    'Lift the middle of your tongue as for ś, then add your voice.'
+  ),
+  l: bi(
+    'Коснись кончиком языка бугорка за верхними зубами. Воздух идёт по бокам языка.',
+    'Touch the ridge behind your upper teeth with your tongue tip. Let air flow around the sides.'
+  ),
+  ł: bi(
+    'Округли губы, как для «у», и сразу перейди к гласной. Язык не касается зубов.',
+    'Round your lips as for the w in we and glide straight into the vowel.'
+  ),
+  y: bi(
+    'Начни с i. Чуть опусти язык и сдвинь его назад. Губы оставь расслабленными.',
+    'Start with i. Lower your tongue a little and move it back. Keep your lips relaxed.'
+  ),
+  i: bi(
+    'Слегка растяни губы и подними переднюю часть языка высоко к нёбу.',
+    'Spread your lips slightly and raise the front of your tongue high, as for ee in see.'
+  ),
+} satisfies Record<Sound, ReturnType<typeof bi>>;
+
+export function tip(item: Example, lang: Lang) {
+  const sound = item.sound;
+  const letters = parts(item)[1];
+  if (item.word === 'płac')
+    return say(lang)(
+      'Закончи слово коротким «ц». Wzrost płac значит «рост зарплат».',
+      'End the word with a short ts. Wzrost płac means a rise in wages.'
+    );
+  const text = tips[sound][lang];
+  if (letters === sound) return text;
+  return (
+    text +
+    say(lang)(
+      ' Здесь ' + sound + ' пишется ' + letters + '.',
+      ' Here ' + sound + ' is spelled ' + letters + '.'
+    )
+  );
+}
 
 export function VoiceError({ error, lang }: { error: Failure | null; lang: Lang }) {
   if (!error) return null;

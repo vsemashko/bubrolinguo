@@ -3,7 +3,10 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import {
+  adjacent,
   checkSound,
+  families,
+  familyOf,
   groups,
   parts,
   remember,
@@ -11,8 +14,10 @@ import {
   reminderKey,
   results,
   review,
+  syllable,
   targets,
   type Check,
+  type Reminders,
 } from '../src/sounds/training.ts';
 
 const [kasa, prosze] = groups;
@@ -20,23 +25,76 @@ const now = Date.UTC(2026, 11, 12);
 const due = now + 3 * 86400000;
 const missed = { target: 1, choice: 0 };
 
-test('only the highlighted spelling changes between the words of a contrast', () => {
+test('the 13 sounds are reachable from five families and every set has a stable recording ID', () => {
   assert.deepEqual(
-    groups.map((g) => g.id),
-    ['kasa', 'prosze', 'sok', 'sala', 'sanie']
+    families.map((f) => [f.sounds.join(' '), f.groups.map((g) => g.id)]),
+    [
+      ['s sz ś', ['kasa', 'prosze', 'sok', 'sala', 'sanie']],
+      ['c cz ć', ['plac', 'cala', 'czary', 'tacka']],
+      ['z ż ź', ['zebra', 'ziarna', 'koza']],
+      ['l ł', ['laska', 'lata', 'pola']],
+      ['y i', ['byc', 'pyl', 'wyje']],
+    ]
   );
+  assert.deepEqual(
+    families.flatMap((f) => f.groups),
+    groups
+  );
+  const words = groups.flatMap((g) => g.words);
+  assert.equal(new Set(words.map((w) => w.word)).size, 38);
+  const sounds = families.flatMap((f) => f.sounds);
+  assert.equal(new Set(sounds).size, 13);
+  for (const sound of sounds) assert(words.filter((w) => w.sound === sound).length >= 2, sound);
+  for (const family of families) {
+    const list = family.groups;
+    for (const [i, g] of list.entries()) {
+      assert.equal(familyOf(g), family);
+      assert.equal(adjacent(g, 1), list[(i + 1) % list.length]);
+      assert.equal(adjacent(g, -1), list.at(i - 1));
+    }
+  }
+});
+
+test('one sound can be written with two letters or occur at the very end of a word', () => {
+  const examples = Object.fromEntries(
+    groups.flatMap((g) => g.words.map((w) => [w.word, w] as const))
+  );
+  for (const [word, before, letters, after, cut] of [
+    ['płac', 'pła', 'c', '', 'ac'],
+    ['płacz', 'pła', 'cz', '', 'acz'],
+    ['płać', 'pła', 'ć', '', 'ać'],
+    ['taczka', 'ta', 'cz', 'ka', 'acz'],
+    ['ciary', '', 'ci', 'ary', 'cia'],
+    ['ciała', '', 'ci', 'ała', 'cia'],
+    ['ziarna', '', 'zi', 'arna', 'zia'],
+    ['kozia', 'ko', 'zi', 'a', 'zia'],
+    ['poła', 'po', 'ł', 'a', 'ła'],
+    ['być', 'b', 'y', 'ć', 'by'],
+    ['wije', 'w', 'i', 'je', 'wi'],
+    ['pił', 'p', 'i', 'ł', 'pi'],
+  ]) {
+    assert.deepEqual(parts(examples[word]), [before, letters, after], word);
+    assert.equal(syllable(examples[word]), cut, word);
+  }
+});
+
+test('only the highlighted spelling changes between the words of a contrast', () => {
   assert.deepEqual(kasa.words.map(parts), [
     ['ka', 's', 'a'],
     ['ka', 'sz', 'a'],
     ['Ka', 'si', 'a'],
   ]);
   assert.deepEqual(parts(prosze.words[1]), ['pro', 'si', 'ę']);
-  for (const { words } of groups) {
+  for (const group of groups) {
+    const { words } = group;
     assert.equal(new Set(words.map((w) => w.sound)).size, words.length);
     const surrounding = new Set<string>();
+    const labels = words.flatMap((w) => [w.word, syllable(w)]);
+    assert.equal(new Set(labels).size, labels.length, group.id);
+    assert(labels.every((w) => /^[a-ząćęłńóśźż]+$/iu.test(w) && !w.includes('undefined')));
     for (const word of words) {
       const [before, letters, after] = parts(word);
-      assert(word.ru && word.en && word.word && ['s', 'sz', 'ś'].includes(word.sound));
+      assert(word.ru && word.en && word.word && familyOf(group).sounds.includes(word.sound));
       assert.equal(before + letters + after, word.word);
       surrounding.add(before.toLowerCase() + '-' + after);
     }
@@ -46,7 +104,7 @@ test('only the highlighted spelling changes between the words of a contrast', ()
 
 test('each Polish prompt has its own verified recording in the offline pack', () => {
   const clips = groups.flatMap((g) => g.words.flatMap((w) => [w.clip, w.fragment]));
-  assert.equal(clips.length, 22);
+  assert.equal(clips.length, 76);
   assert.equal(new Set(clips).size, clips.length);
   for (const path of clips) {
     assert.match(path, /^\/sound-audio\/[a-f0-9]{20}\.m4a$/);
@@ -234,4 +292,30 @@ test('a broken local reminder cannot supply text, recordings or new groups', () 
   ])
     assert.deepEqual(reminders(raw), []);
   assert.deepEqual(reminders(JSON.stringify([{ ...good, recording: 'private' }, good])), [good]);
+});
+
+test('all 13 reminders survive a reload and the next word stays within the requested family', () => {
+  let notes: Reminders = remember([], kasa, missed, now);
+  const original = JSON.stringify(notes);
+  for (const family of families) {
+    for (const sound of family.sounds) {
+      if (sound === 'sz') continue;
+      const group = family.groups.find((g) => g.words.some((w) => w.sound === sound))!;
+      const target = group.words.findIndex((w) => w.sound === sound);
+      notes = remember(notes, group, { target, choice: target ? 0 : 1 }, now);
+    }
+  }
+  assert.equal(notes.length, 13);
+  assert.deepEqual(reminders(JSON.stringify(notes)), notes);
+  assert.deepEqual(reminders(original), notes.slice(0, 1));
+  assert.deepEqual(reminders(JSON.stringify([...notes, notes[0]])), []);
+  for (const f of families) {
+    const next = review(notes, due, f.groups)!;
+    assert.equal(familyOf(next.group), f);
+    assert.notEqual(next.group.id, next.due.group);
+    assert.equal(next.group.words[next.first].sound, next.due.sound);
+    const passed = remember(notes, next.group, { target: next.first, choice: next.first }, due);
+    assert.equal(passed.length, 12);
+    assert(!passed.some((n) => n.sound === next.due.sound));
+  }
 });

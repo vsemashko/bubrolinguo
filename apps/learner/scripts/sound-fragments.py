@@ -6,19 +6,19 @@ import subprocess
 
 import numpy as np
 
-from contrasts import INDEX, _window
+from contrasts import INDEX, focus_window
 from pronunciation import FRAME, RATE
 
 
-def fragment(clip):
-    """Keep the fricative and the start of the vowel. Fade the cut and leave a beat between clips."""
+def fragment(clip, group):
+    """Keep the region used for this comparison. Fade the cut and leave a beat between clips."""
     source = INDEX.parent / Path(clip).name
     samples = np.frombuffer(subprocess.check_output([
         'ffmpeg', '-v', 'error', '-i', str(source), '-ac', '1', '-ar', str(RATE), '-f', 'f32le', '-',
     ]), np.float32)
-    region = _window(samples[:len(samples) // FRAME * FRAME])
+    region = focus_window(samples[:len(samples) // FRAME * FRAME], group)
     if not isinstance(region, slice):
-        raise ValueError(f'No clear fricative in {source.name}')
+        raise ValueError(f'No clear target in {source.name}: {region}')
     start = max(0, region.start * FRAME / RATE - .008)
     length = region.stop * FRAME / RATE - start
     filters = (f'atrim=start={start}:duration={length},asetpts=PTS-STARTPTS,'
@@ -33,9 +33,9 @@ def fragment(clip):
 
 if __name__ == '__main__':
     groups = json.loads(INDEX.read_text(encoding='utf-8'))
-    for words in groups.values():
+    for group, words in groups.items():
         for word in words:
-            data = fragment(word['clip'])
+            data = fragment(word['clip'], group)
             name = hashlib.sha256(data).hexdigest()[:20] + '.m4a'
             (INDEX.parent / name).write_bytes(data)
             word['fragment'] = '/sound-audio/' + name

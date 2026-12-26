@@ -20,15 +20,19 @@ import { c, display, displaySmall } from '../ui/paint';
 import { Text } from '../ui/Text';
 import { useFlat } from '../ui/Theme';
 import { useWayBack } from '../ui/useWayBack';
-import { ExampleKey, fragment, line, say, tips, useExamples, VoiceError } from './Examples';
+import { ExampleKey, fragment, line, say, tip, useExamples, VoiceError } from './Examples';
 import { Round } from './Round';
 import {
+  adjacent,
+  families,
+  familyOf,
   groups,
   remember,
   reminderKey,
   reminders,
   review,
   targets,
+  type Family,
   type Group,
   type Mode,
   type Turn,
@@ -48,8 +52,13 @@ export function SoundTrainer({ owner, ...props }: Props & { owner: string }) {
       return [];
     }
   });
-  const due = review(notes, Date.now());
-  const [group, setGroup] = useState(due?.group ?? groups[0]);
+  const [group, setGroup] = useState(() => {
+    const requested =
+      typeof window !== 'undefined' && new URLSearchParams(window.location?.search).get('sounds');
+    return groups.find((g) => g.id === requested) ?? review(notes, Date.now())?.group ?? groups[0];
+  });
+  const family = familyOf(group);
+  const due = review(notes, Date.now(), family.groups);
   const [run, setRun] = useState<Run>();
   const [saved, setSaved] = useState(true);
   const leave = () => setRun(undefined);
@@ -74,10 +83,6 @@ export function SoundTrainer({ owner, ...props }: Props & { owner: string }) {
       setSaved(false);
     }
   }
-  function move(step: number) {
-    setGroup(groups[(groups.indexOf(group) + step + groups.length) % groups.length]);
-    leave();
-  }
   return (
     <SafeAreaView style={s.root}>
       {run ? (
@@ -89,15 +94,20 @@ export function SoundTrainer({ owner, ...props }: Props & { owner: string }) {
           start={start}
           keep={keep}
           saved={saved}
-          nextGroup={() => move(1)}
+          nextGroup={() => {
+            setGroup(groups[(groups.indexOf(group) + 1) % groups.length]);
+            leave();
+          }}
         />
       ) : (
         <Explore
           key={group.id}
           {...props}
           group={group}
+          family={family}
           start={start}
-          move={move}
+          choose={(f) => setGroup(review(notes, Date.now(), f.groups)?.group ?? f.groups[0])}
+          move={(step) => setGroup(adjacent(group, step))}
           due={due?.group === group ? due : undefined}
         />
       )}
@@ -107,6 +117,8 @@ export function SoundTrainer({ owner, ...props }: Props & { owner: string }) {
 
 function Explore({
   group,
+  family,
+  choose,
   start,
   move,
   lang,
@@ -115,6 +127,8 @@ function Explore({
   due,
 }: Props & {
   group: Group;
+  family: Family;
+  choose: (family: Family) => void;
   start: (mode: Mode, first?: number) => void;
   move: (step: number) => void;
   due: ReturnType<typeof review>;
@@ -122,16 +136,22 @@ function Explore({
   const tr = say(lang);
   const voice = useExamples(group);
   const { width, height } = useWindowDimensions();
-  const compact = height < 680;
+  const compact = height < 735;
   const flat = useFlat();
+  const low = !flat && height < 640;
   const [first, select] = useState<number | undefined>(due?.first);
   const { words } = group;
   const picked = first === undefined ? undefined : words[first];
   const active = voice.activeLine?.[1];
   const playing = words.findIndex((w) => active === w.word || active === fragment(w)[1]);
-  const number = groups.indexOf(group) + 1;
+  const number = family.groups.indexOf(group) + 1;
   const playAll = (slow = false) => voice.speak(words.map(line), slow);
   const sounds = words.map((w) => w.sound).join(' · ');
+  const compare = {
+    accessibilityRole: 'button' as const,
+    accessibilityLabel: tr('Послушать все слова', 'Play all words'),
+    onPress: () => playAll(),
+  };
   function pick(i: number) {
     select(i);
     voice.speak([line(words[i])]);
@@ -147,34 +167,60 @@ function Explore({
                 {tr('Тренажёр звуков', 'Sound trainer')}
               </Text>
             </View>
-            <Window
-              id={karolina}
-              moving={reduced === false}
-              below={42}
-              style={[ui.window, compact && ui.shortWindow]}
+            <View
+              accessibilityRole="radiogroup"
+              accessibilityLabel={tr('Выбери звуки', 'Choose sounds')}
+              style={ui.tabs}
             >
-              <View style={[ui.figure, compact && ui.shortFigure]}>
-                <Performer
-                  presenter={{ id: karolina, reduced }}
-                  size="fill"
-                  doing="mic"
-                  talking={voice.speaking}
-                />
-              </View>
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel={tr('Послушать все слова', 'Play all words')}
-                onPress={() => playAll()}
+              {families.map((f) => {
+                const current = family === f;
+                return (
+                  <Pressable
+                    accessibilityRole="radio"
+                    accessibilityLabel={f.sounds.join(' · ')}
+                    aria-checked={current}
+                    key={f.sounds[0]}
+                    onPress={() => {
+                      if (!current) choose(f);
+                    }}
+                    style={[ui.tab, current && ui.selected]}
+                  >
+                    <Text
+                      numberOfLines={1}
+                      style={[ui.tabName, width < 360 && ui.tightTab, current && ui.selectedText]}
+                    >
+                      {f.sounds.join('·')}
+                    </Text>
+                  </Pressable>
+                );
+              })}
+            </View>
+            {low ? null : (
+              <Window
+                id={karolina}
+                moving={reduced === false}
+                below={42}
+                style={[ui.window, compact && ui.shortWindow]}
               >
-                <Bubble style={ui.bubble}>
-                  <Text style={ui.sounds}>{sounds}</Text>
-                  <View style={ui.line}>
-                    <Loud on={voice.speaking} />
-                    <Text style={ui.listen}>{tr('Сравнить', 'Compare')}</Text>
-                  </View>
-                </Bubble>
-              </Pressable>
-            </Window>
+                <View style={[ui.figure, compact && ui.shortFigure]}>
+                  <Performer
+                    presenter={{ id: karolina, reduced }}
+                    size="fill"
+                    doing="mic"
+                    talking={voice.speaking}
+                  />
+                </View>
+                <Pressable {...compare}>
+                  <Bubble style={ui.bubble}>
+                    <Text style={ui.sounds}>{sounds}</Text>
+                    <View style={ui.line}>
+                      <Loud on={voice.speaking} />
+                      <Text style={ui.listen}>{tr('Сравнить', 'Compare')}</Text>
+                    </View>
+                  </Bubble>
+                </Pressable>
+              </Window>
+            )}
             <View style={ui.pager}>
               <Pill
                 bare
@@ -183,8 +229,16 @@ function Explore({
                 onPress={() => move(-1)}
                 color={c.main}
               />
+              {low ? (
+                <Pressable {...compare} style={[ui.line, ui.smallCompare]}>
+                  <Loud on={voice.speaking} />
+                  <Text style={ui.listen}>{sounds}</Text>
+                </Pressable>
+              ) : null}
               <Text style={s.small} accessibilityLiveRegion="polite">
-                {tr('Группа ', 'Group ') + number + tr(' из ', ' of ') + groups.length}
+                {low
+                  ? number + '/' + family.groups.length
+                  : tr('Набор ', 'Set ') + number + tr(' из ', ' of ') + family.groups.length}
               </Text>
               <Pill
                 bare
@@ -234,13 +288,13 @@ function Explore({
             <VoiceError error={voice.error} lang={lang} />
             <View style={ui.tip}>
               <Ionicons accessible={false} color={c.goldText} name="bulb-outline" size={22} />
-              <Text style={[s.small, s.body]}>
+              <Text style={[s.small, s.body]} accessibilityLiveRegion="polite">
                 {!picked
                   ? tr(
                       'Нажми на слово, чтобы услышать его и увидеть подсказку.',
                       'Tap a word to hear it and see a pronunciation tip.'
                     )
-                  : tips[picked.sound][lang]}
+                  : tip(picked, lang)}
               </Text>
             </View>
           </View>
@@ -282,6 +336,19 @@ const ui = StyleSheet.create({
   short: { gap: 6 },
   columns: { maxWidth: 940, flexDirection: 'row', gap: 22 },
   narrow: { paddingHorizontal: 3 },
+  tabs: { flexDirection: 'row', backgroundColor: c.soft, borderRadius: 17, padding: 3, gap: 2 },
+  tab: {
+    flexGrow: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 14,
+    minHeight: 42,
+    paddingHorizontal: 3,
+  },
+  tabName: { fontSize: 17, lineHeight: 22, ...displaySmall, color: c.muted },
+  tightTab: { fontSize: 15 },
+  selected: { backgroundColor: c.main },
+  selectedText: { color: c.mainInk },
   shortWindow: { minHeight: 114, paddingVertical: 8 },
   shortFigure: { maxWidth: 148 },
   window: {
@@ -303,6 +370,12 @@ const ui = StyleSheet.create({
   bubble: { alignSelf: 'stretch', alignItems: 'center', paddingHorizontal: 6, gap: 4 },
   sounds: { ...display, fontSize: 29, lineHeight: 39 },
   line: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  smallCompare: {
+    minHeight: 44,
+    backgroundColor: c.soundSoft,
+    paddingHorizontal: 12,
+    borderRadius: 14,
+  },
   listen: { fontSize: 16, fontWeight: '700', color: c.soundText },
   pager: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   actions: { flexDirection: 'row', justifyContent: 'center', gap: 12 },

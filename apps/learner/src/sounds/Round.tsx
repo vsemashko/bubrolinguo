@@ -27,7 +27,7 @@ import {
   fragment,
   line,
   say,
-  tips,
+  tip,
   useExamples,
   VoiceError,
   Word,
@@ -276,7 +276,7 @@ function Trial({
             <Feedback {...{ item, other, check, lang, voice, record }} />
           ) : (
             <>
-              <Text style={s.text}>{tips[item.sound][lang]}</Text>
+              <Text style={s.text}>{tip(item, lang)}</Text>
               <Microphone lang={lang} listening={listening} hearing="" onPress={record} />
             </>
           )}
@@ -372,7 +372,7 @@ function Feedback({
                 )}
         </Text>
         {reason || other ? (
-          <Text style={s.text}>{reason ? prompts[reason][lang] : tips[item.sound][lang]}</Text>
+          <Text style={s.text}>{reason ? prompts[reason][lang] : tip(item, lang)}</Text>
         ) : null}
         {other ? (
           <Pill

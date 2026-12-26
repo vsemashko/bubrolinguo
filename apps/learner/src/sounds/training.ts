@@ -3,7 +3,14 @@ import { compareTake, type Post } from '../concert/compare.ts';
 import { contrastOf, type Contrast } from './contrast.ts';
 
 export type Mode = 'hear' | 'say';
-export type Sound = 's' | 'sz' | 'ś';
+const sounds = [
+  ['s', 'sz', 'ś'],
+  ['c', 'cz', 'ć'],
+  ['z', 'ż', 'ź'],
+  ['l', 'ł'],
+  ['y', 'i'],
+] as const;
+export type Sound = (typeof sounds)[number][number];
 export type Example = {
   word: string;
   sound: Sound;
@@ -18,11 +25,38 @@ export const groups: Group[] = Object.entries(pack).map(([id, words]) => ({
   words: words as Example[],
 }));
 
-/** In these words the vowel after ś changes the spelling to si. */
+/** The family chooses the sound contrast. The arrows choose words for that contrast. */
+export type Family = { sounds: readonly Sound[]; groups: Group[] };
+export const families: Family[] = sounds
+  .map((row) => ({
+    sounds: row,
+    groups: groups.filter((g) => row.some((s) => s === g.words[0].sound)),
+  }))
+  .filter((f) => f.groups.length);
+
+export function familyOf(group: Group) {
+  return families.find((f) => f.groups.includes(group))!;
+}
+
+export function adjacent(group: Group, step: number) {
+  const list = familyOf(group).groups;
+  return list[(list.indexOf(group) + step + list.length) % list.length];
+}
+
+/** Before another vowel the soft consonants ś, ć and ź are spelled si, ci and zi. */
+const soft: Partial<Record<Sound, string>> = { ś: 'si', ć: 'ci', ź: 'zi' };
 export function parts({ word, sound }: Example) {
-  const letters = sound === 'ś' ? 'si' : sound;
+  const letters = word.includes(sound) ? sound : (soft[sound] ?? sound);
   const at = word.indexOf(letters);
   return [word.slice(0, at), letters, word.slice(at + letters.length)];
+}
+
+/** A pronounceable key for each cut, also used by the speech fallback if a clip cannot play. */
+export function syllable(item: Example) {
+  const [before, letters, after] = parts(item);
+  if (item.sound === 'y' || item.sound === 'i' || !/^[aąeęiouóy]/.test(after))
+    return before.slice(-1) + letters;
+  return letters + after[0];
 }
 
 /** Hear each option twice in unpredictable order. For speech start with the selected word. */
@@ -71,7 +105,7 @@ export function reminders(raw: string | null): Reminders {
   if (!raw) return [];
   try {
     const rows = JSON.parse(raw);
-    if (!Array.isArray(rows) || rows.length > 3) return [];
+    if (!Array.isArray(rows) || rows.length > sounds.flat().length) return [];
     const safe: Reminders = [];
     for (const row of rows) {
       if (!row || typeof row !== 'object') continue;
@@ -106,12 +140,12 @@ export function remember(notes: Reminders, group: Group, { target, choice }: Tur
   return [...rest, { sound, near, group: group.id, due, count: (old?.count ?? 0) + 1 }];
 }
 
-export function review(notes: Reminders, now: number) {
+export function review(notes: Reminders, now: number, list = groups) {
   const due = notes
-    .filter((r) => r.due <= now)
+    .filter((r) => r.due <= now && list.some((g) => g.id === r.group))
     .sort((a, b) => b.count - a.count || a.due - b.due)[0];
   if (!due) return;
-  const other = groups.filter(
+  const other = list.filter(
     (g) => g.id !== due.group && g.words.some((w) => w.sound === due.sound)
   );
   const group = other.find((g) => g.words.some((w) => w.sound === due.near)) ?? other[0];

@@ -124,7 +124,7 @@ export function PracticeView({
           <Waiting
             icon="ear"
             title={tr('Тренажёр звуков', 'Sound trainer')}
-            note={tr('Различай и произноси s, sz и ś', 'Hear and pronounce s, sz and ś')}
+            note={tr('13 польских звуков · 38 слов', '13 Polish sounds · 38 words')}
             onPress={onTrainer}
           />
         ) : null}

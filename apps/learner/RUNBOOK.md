@@ -317,23 +317,40 @@ with `apps/learner/.speech/venv/bin/python apps/learner/scripts/test_pronunciati
 ### Sound trainer
 
 Open [Practice hub → Sound trainer](http://127.0.0.1:8086/?sounds=1) at any time.
-The arrows switch between five groups, including *kasa, kasza, Kasia*.
-**Compare** plays the group. Tap a word to start with that word and see a
-pronunciation tip. **Slowly** plays at 0.72×. **Sound by sound** plays the
-marked consonants with the start of the next vowel. After selecting a word,
-the short example plays twice. The [University of Łódź](https://www.poradnia-jezykowa.uni.lodz.pl/szczegoly/ortograficzny-zapis-spolglosek-miekkich)
-explains the spelling *si* in these words. See also the
-[LMU Polish phonetics examples](https://www.phonetik.uni-muenchen.de/studium/skripten/languagedemos/Demos/polish.html).
+Select a row of sounds, then use the arrows to change the words within it.
+There are 18 sets. These links open the first set for each contrast.
+
+| Sounds | Example | More sets |
+| --- | --- | --- |
+| [s / sz / ś](http://127.0.0.1:8086/?sounds=kasa) | kasa, kasza, Kasia | proszę / prosię, sok / szok, sala / szala, sanie / sianie |
+| [c / cz / ć](http://127.0.0.1:8086/?sounds=plac) | płac, płacz, płać | cała / ciała, czary / ciary, tacka / taczka |
+| [z / ż / ź](http://127.0.0.1:8086/?sounds=zebra) | zebra, żebra | żarna / ziarna, koza / kozia |
+| [l / ł](http://127.0.0.1:8086/?sounds=laska) | laska, łaska | lata / łata, pola / poła |
+| [y / i](http://127.0.0.1:8086/?sounds=byc) | być, bić | pył / pił, wyje / wije |
+
+**Compare** plays every word in the set. Tap a word to start with it and see
+a pronunciation tip. **Slowly** plays at 0.72×. **Sound by sound** plays the
+short excerpts in order. Select a word to hear just its excerpt twice. The
+[University of Łódź](https://www.poradnia-jezykowa.uni.lodz.pl/szczegoly/ortograficzny-zapis-spolglosek-miekkich)
+explains why the trainer highlights *si*, *ci* and *zi* before another vowel.
+For the pronunciation cues see the [LMU Polish phonetics examples](https://www.phonetik.uni-muenchen.de/studium/skripten/languagedemos/Demos/polish.html)
+and [Jassem’s description of Polish](https://doi.org/10.1017/S0025100303001191).
 
 **Listen** plays each option twice in shuffled order. Choose a word, then
 replay any of the alternatives. This mode needs no microphone or model.
-**Speak** uses the local web speech setup above. Each take is sent only to
-the same server at `POST /speech/contrast` with a fixed group ID in
-`x-polish-group`. The worker receives no target index or transcript. It
-compares the fricative and the next 60 ms with each Zosia reference, using
-the full word to reject a mismatched context. It may decline a comparison
-because of noise, lost high frequencies or a close tie. These experimental
-hints have not been calibrated against teachers' ratings of learners.
+**Speak** records on the learner’s device. The speech server on the Mac
+checks words, including when a phone opens the app over Tailscale. Each
+take goes to the same origin at `POST /speech/contrast` with a fixed set
+ID in `x-polish-group`. The worker receives no target index or transcript.
+
+The region of interest depends on the sound and its position. A final
+affricate in *płacz* includes the transition from the preceding vowel.
+For *być* and *bić* the comparison focuses on the vowel. The server uses
+the full word to check the context. The original *s / sz / ś* sets use
+Zosia as before. Other sets combine Zosia’s reference with Karolina’s
+recording. Conflicting decisions, weak matches, noise and close ties
+leave the take unrated. These hints have not been calibrated against
+teachers’ ratings of learners. A connection failure still allows replay.
 
 Replay or replace a recording before moving on. Only the last confirmed,
 rated attempt counts. Audio stays in memory and is discarded on leaving
