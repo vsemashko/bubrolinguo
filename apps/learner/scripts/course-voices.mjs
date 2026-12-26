@@ -2,6 +2,7 @@
 // this list names, and this file checks what has come out.
 //   node --experimental-strip-types scripts/course-voices.mjs           what is ready
 //   … --missing [t01u1]    lines without a recording, one JSON per line, in the order of the course
+//   … --missing-listening [t01u1]    just the two listening places of each ordinary lesson
 //   … --prune              forget recordings of lines that nobody says any more
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
@@ -16,7 +17,7 @@ import { tasksOf } from '../src/course/course.ts';
 const dir = fileURLToPath(new URL('../public/course-audio/', import.meta.url));
 
 /** Who says what, in the order in which a learner meets it. `only`: the units to take. */
-export function collectVoices(topics, only = /./) {
+export function collectVoices(topics, only = /./, listeningOnly = false) {
   const lines = new Map();
   function add(who, text) {
     if (!text?.trim()) return;
@@ -24,6 +25,7 @@ export function collectVoices(topics, only = /./) {
     lines.set(clipKey(who, text), [who, text]);
   }
   function collect(t, lesson) {
+    if (listeningOnly && !t.byEar) return;
     for (const [who, text] of linesOf(t)) add(who, text);
     if (t.listen) add(taskActor(t, lesson), t.listen);
     // The one the learner sees is the one who reads.
@@ -35,7 +37,7 @@ export function collectVoices(topics, only = /./) {
   for (const u of units)
     for (const l of u.lessons) for (const t of l.debut ?? l.tasks) collect(t, l);
   for (const { call } of units) {
-    if (!call) continue;
+    if (!call || listeningOnly) continue;
     for (const t of call.tasks) {
       collect(t, call);
       for (const text of everyReply(t)) add(call.actor, text);
@@ -77,8 +79,8 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const [mode, unit = '.'] = process.argv.slice(2);
   const index = join(dir, 'index.json');
   const clips = existsSync(index) ? JSON.parse(readFileSync(index, 'utf8')) : {};
-  if (mode === '--missing') {
-    for (const line of collectVoices(topics, new RegExp(unit)))
+  if (mode === '--missing' || mode === '--missing-listening') {
+    for (const line of collectVoices(topics, new RegExp(unit), mode === '--missing-listening'))
       if (!Object.hasOwn(clips, clipKey(...line)))
         process.stdout.write(JSON.stringify(line) + '\n');
   } else {

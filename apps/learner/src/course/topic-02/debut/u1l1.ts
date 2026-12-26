@@ -8,6 +8,7 @@ export const debut: Debut = {
     'Объясни, что сделать сначала, а что потом: zanim.',
     'Explain what has to be done first: zanim.',
   ],
+  listening: { first: [4, 8], again: [1, 7] },
   tasks: [
     meaning(
       'Gdzie Szarlotka ma złożyć szafę?',

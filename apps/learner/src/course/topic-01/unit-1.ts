@@ -742,8 +742,9 @@ const final = lesson(
     scene(
       'Kiedy w środę Teodor ma okienko?',
       {
-        context:
-          'Cześć! W środę jestem zajęty do piątej. Potem mam dwie godziny wolnego, bo na siódmą mam bilet do kina. Może w czwartek? Teodor',
+        actor: 'teodor',
+        listen:
+          'Cześć, tu Teodor. W środę jestem zajęty do piątej. Potem mam dwie godziny wolnego, bo na siódmą mam bilet do kina. Może w czwartek?',
       },
       ['Między piątą a siódmą.', 'Przed piątą.', 'Po siódmej.'],
       0,

@@ -10,7 +10,7 @@ import { wordKey } from './words';
 const clips: Record<string, string> = index;
 const key = 'bubrolinguo:concert:sounds';
 
-export function useSounds() {
+export function useSounds(quiet = false) {
   const [enabled, setEnabled] = useState(() => {
     try {
       return load(key) !== 'off';
@@ -27,6 +27,9 @@ export function useSounds() {
   );
   /** A lesson is open, so a cue may be needed at any moment. */
   const open = useRef(false);
+  useEffect(() => {
+    if (quiet) player.clear();
+  }, [quiet, player]);
   useEffect(() => {
     const subscription = AppState.addEventListener('change', (state) => {
       if (state === 'active') {
@@ -54,10 +57,10 @@ export function useSounds() {
       }
     },
     word(text: string) {
-      if (enabled) player.word(wordKey(text));
+      if (enabled && !quiet) player.word(wordKey(text));
     },
     cue(cue: Cue, run?: number) {
-      if (enabled) player.cue(cue, run);
+      if (enabled && !quiet) player.cue(cue, run);
     },
     clear: player.clear,
     /** A lesson begins, or it is over. */

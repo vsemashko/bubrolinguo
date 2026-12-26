@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState } from 'react-native';
 import { createAudioPlayer } from 'expo-audio';
-import { clipKey } from './voice-profiles';
+import { clipKey, slowRate } from './voice-profiles';
 import type { Line } from './schema';
 
 export type Listening = {
@@ -80,7 +80,7 @@ export function useVoice(
         });
         if (slow) {
           player.shouldCorrectPitch = true;
-          player.setPlaybackRate(0.72, 'high');
+          player.setPlaybackRate(slowRate, 'high');
         }
         player.play();
       } catch {

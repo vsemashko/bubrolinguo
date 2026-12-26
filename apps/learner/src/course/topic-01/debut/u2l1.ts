@@ -8,6 +8,7 @@ export const debut: Debut = {
     'Объясни, почему время не подходит: dopiero, jeszcze, już.',
     'Explain why a time doesn’t suit you: dopiero, jeszcze, już.',
   ],
+  listening: { first: [2, 7], again: [1, 9] },
   tasks: [
     meaning(
       'Kiedy Karolina będzie w domu?',

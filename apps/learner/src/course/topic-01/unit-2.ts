@@ -546,8 +546,9 @@ const final = lesson(
     scene(
       'Co powinni zrobić przyjaciele Karoliny?',
       {
-        context:
-          'Cześć! Pociąg ma godzinę opóźnienia, jestem dopiero w Radomiu. Zacznijcie obiad beze mnie, już coś jem w pociągu. Karolina',
+        actor: 'karolina',
+        listen:
+          'Cześć, tu Karolina. Pociąg ma godzinę opóźnienia, jestem dopiero w Radomiu. Zacznijcie obiad beze mnie, już coś jem w pociągu.',
       },
       ['Czekać z obiadem.', 'Zacząć jeść bez niej.', 'Pojechać do Radomia.'],
       1,

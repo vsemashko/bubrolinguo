@@ -8,6 +8,7 @@ export const debut: Debut = {
     'Опиши поломку так, чтобы всё было ясно, и вызови мастера.',
     'Describe a fault clearly and get somebody in to fix it.',
   ],
+  listening: { first: [4, 9], again: [4, 10] },
   tasks: [
     meaning(
       'Co nie podoba się Bocianie?',

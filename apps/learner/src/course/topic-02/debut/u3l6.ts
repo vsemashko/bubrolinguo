@@ -11,6 +11,7 @@ export const debut: Debut = {
     'Договорись с соседями о тишине: извинись, объясни, попроси.',
     'Come to an understanding about noise: apologise, explain, ask.',
   ],
+  listening: { first: [1, 5], again: [2, 7] },
   tasks: [
     meaning(
       'Co planuje Teodor?',

@@ -5,14 +5,31 @@ import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { collectVoices, validateVoices } from './course-voices.mjs';
-import { clipKey, companion } from '../src/concert/voice-profiles.ts';
+import { clipKey, companion, taskActor } from '../src/concert/voice-profiles.ts';
 import { linesOf } from '../src/concert/tale.ts';
+import { path, tasksOf } from '../src/course/course.ts';
 import { topic01 } from '../src/course/topic-01/index.ts';
 import { topic02 } from '../src/course/topic-02/index.ts';
 
 const topics = [topic01, topic02];
 const all = collectVoices(topics);
 const keys = new Set(all.map((line) => clipKey(...line)));
+
+test('the listening pack contains exactly the selected scenes and their variants', () => {
+  const wanted = new Set();
+  for (const l of path(topics)) {
+    for (const t of tasksOf(l).filter((t) => t.byEar)) {
+      if (t.listen) wanted.add(clipKey(taskActor(t, l), t.listen));
+      for (const line of t.lines ?? []) wanted.add(clipKey(...line));
+    }
+  }
+  const selected = collectVoices(topics, /./, true).map((line) => clipKey(...line));
+  assert.deepEqual(new Set(selected), wanted);
+  assert(selected.length && selected.every((k) => keys.has(k)));
+  const first = collectVoices(topics, /^t01u1$/, true);
+  assert(first.length > 0 && first.length < selected.length);
+  assert.deepEqual(first, collectVoices([{ units: [topic01.units[0]] }], /./, true));
+});
 
 test('every line of the stories, the radio, the debuts and the calls has a voice', () => {
   for (const u of topics.flatMap((t) => t.units)) {

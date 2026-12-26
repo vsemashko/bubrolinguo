@@ -4,7 +4,7 @@ import { findEar, localEar, wakeEar } from './ear.web.ts';
 import { sameWords } from './grade.ts';
 import { hush, read } from './reader.ts';
 import type { Failure, Listening } from './voice.ts';
-import { clipKey, profiles, voiceOf } from './voice-profiles.ts';
+import { clipKey, profiles, slowRate, voiceOf } from './voice-profiles.ts';
 import type { Line, Speaker } from './schema.ts';
 
 type Mode = 'speaking' | 'listening' | Failure | null;
@@ -81,7 +81,7 @@ export function browserVoice(
 
   function speak(lines: Line[], slow = false, clips: Record<string, string> = {}) {
     if (!lines.length) return stop();
-    const rate = slow ? 0.72 : 1;
+    const rate = slow ? slowRate : 1;
     // Reuse the element unlocked by the first tap across the entire radio dialogue.
     let audio: HTMLAudioElement | undefined;
     function play(index: number, fallback = false) {

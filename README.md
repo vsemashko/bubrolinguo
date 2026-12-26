@@ -9,6 +9,10 @@ whose exercises change every time they are opened, video calls with the
 characters, a practice hub and a dictionary with a living picture for every word. The [runbook](apps/learner/RUNBOOK.md#the-course)
 says how it works and how to add to it.
 
+Two of the ten questions in each ordinary lesson start with audio. Choose
+**Can’t listen now** to read the same scenes for 15 minutes. Your place, answers
+and score stay the same.
+
 In **Dictionary**, open a word and choose **A lesson with this word**. After
 seeing the word and matching pairs, you can type it, dictate it or build it
 letter by letter. Switch methods before checking the answer to edit the same draft.

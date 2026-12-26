@@ -8,6 +8,7 @@ export const debut: Debut = {
     'Расскажи, что сломалось, что вещь перестала делать и что начала.',
     'Say what has broken, what it has stopped doing and what it has started doing.',
   ],
+  listening: { first: [4, 7], again: [3, 10] },
   tasks: [
     meaning(
       'Kto zdaniem Szarlotki zepsuł robota?',

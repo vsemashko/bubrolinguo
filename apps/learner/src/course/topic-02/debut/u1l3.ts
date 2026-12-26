@@ -8,6 +8,7 @@ export const debut: Debut = {
     'Предупреди и посоветуй, пока не поздно: zanim, zakręcić, na wszelki wypadek.',
     'Warn and advise before it’s too late: zanim, zakręcić, na wszelki wypadek.',
   ],
+  listening: { first: [2, 9], again: [4, 10] },
   tasks: [
     meaning(
       'Dlaczego Dzejson nie może spłukać farby?',

@@ -29,6 +29,7 @@ export const debut: Debut = {
     'Сделай вывод из того, что уже известно: skoro…, to…',
     'Draw a conclusion from what everybody knows: skoro…, to…',
   ],
+  listening: { first: [2, 4], again: [4, 7] },
   tasks: [
     meaning(
       'Czy profesor umie pływać?',

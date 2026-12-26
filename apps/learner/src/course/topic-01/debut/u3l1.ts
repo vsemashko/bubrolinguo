@@ -8,6 +8,7 @@ export const debut: Debut = {
     'Уточни, что человек имеет в виду, и распутай недоразумение.',
     'Find out what somebody means and clear up a misunderstanding.',
   ],
+  listening: { first: [1, 6], again: [8, 10] },
   tasks: [
     meaning(
       'Na co czekała Karolina?',

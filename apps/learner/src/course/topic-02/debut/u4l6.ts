@@ -12,6 +12,7 @@ export const debut: Debut = {
     'Договорись о ночных дежурствах: кто, когда и за кого.',
     'Settle the night shifts: who, when and in whose place.',
   ],
+  listening: { first: [2, 7], again: [4, 7] },
   tasks: [
     meaning(
       'Co Karolina ma robić o trzeciej?',

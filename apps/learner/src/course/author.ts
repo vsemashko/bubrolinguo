@@ -1,4 +1,6 @@
 import { bank } from '../concert/grade.ts';
+import { readInstead } from '../concert/pause.ts';
+import { companion } from '../concert/voice-profiles.ts';
 import {
   bi,
   type Actor,
@@ -370,9 +372,20 @@ export type Debut = {
   title: Pair;
   goal: Pair;
   tasks: Draft[];
+  /** Exercise numbers in the story and in the later rounds, counting from one. */
+  listening?: { first: [number, number]; again: [number, number] };
   /** Words that mean something else in this story. */
   glossary?: Lesson['glossary'];
 };
+
+/** All variants at the same place have the same listening or reading mode. */
+function present(t: Task, i: number, places?: number[]): Task {
+  if (!places) return t;
+  if (!places.includes(i + 1)) return t.listen ? readInstead(t) : t;
+  if (t.lines || t.listen) return { ...t, byEar: true };
+  if (typeof t.context !== 'string') return t;
+  return { ...t, byEar: true, listen: t.context, actor: companion(t), context: undefined };
+}
 
 /**
  * Give a lesson its first performance, and every place of its later rounds more exercises to pick
@@ -388,18 +401,22 @@ export const vary = (
   unit({
     ...u,
     lessons: u.lessons.map((l) => {
+      const { title, goal, tasks, glossary: own, listening } = debuts[l.id] ?? {};
+      const again = (t: Task, i: number) => present(t, i, listening?.again);
       const id = (i: number, n: number) => l.tasks[i]?.id + 'abcdef'[n];
       const variants = stock[l.id]?.map((row, i) =>
-        row.map((d, n) => ({ ...d, id: id(i, n) }) as Task)
+        row.map((d, n) => again({ ...d, id: id(i, n) } as Task, i))
       );
-      const { title, goal, tasks, glossary: own } = debuts[l.id] ?? {};
       const more = glossaries[l.id] ?? own;
       const glossary = more && { ...l.glossary, ...glossaries[l.id], ...own };
       return {
         ...l,
         ...(title && { title: both(title) }),
         ...(goal && { goal: both(goal) }),
-        ...(tasks && { debut: group(l.id + '.s', tasks) }),
+        ...(tasks && {
+          debut: group(l.id + '.s', tasks).map((t, i) => present(t, i, listening?.first)),
+        }),
+        tasks: l.tasks.map(again),
         ...(glossary && { glossary }),
         ...(variants && { variants }),
       };

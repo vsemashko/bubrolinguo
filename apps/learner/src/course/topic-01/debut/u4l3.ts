@@ -8,6 +8,7 @@ export const debut: Debut = {
     'Договорись о новом дне, когда старый никому не подходит.',
     'Agree on a new date when the old one suits nobody.',
   ],
+  listening: { first: [2, 9], again: [4, 9] },
   tasks: [
     meaning(
       'Czego chciał Dzejson?',

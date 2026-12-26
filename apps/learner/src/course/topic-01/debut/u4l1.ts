@@ -8,6 +8,7 @@ export const debut: Debut = {
     'Перенеси, отмени или подтверди визит так, чтобы все поняли одинаково.',
     'Move, cancel or confirm an appointment so that nobody gets it wrong.',
   ],
+  listening: { first: [2, 4], again: [5, 10] },
   tasks: [
     meaning(
       'Co Dzejson chciał powiedzieć?',

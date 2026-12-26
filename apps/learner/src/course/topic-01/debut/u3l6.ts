@@ -11,6 +11,7 @@ export const debut: Debut = {
     'Разберись в туманном объявлении и уточни, о чём речь.',
     'Make sense of a vague notice and find out what it’s about.',
   ],
+  listening: { first: [4, 9], again: [4, 7] },
   tasks: [
     scene(
       'Który tytuł pasuje do ogłoszenia?',

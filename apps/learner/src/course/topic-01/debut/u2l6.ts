@@ -12,6 +12,7 @@ export const debut: Debut = {
     'Объясни, что ещё рано, уже поздно или надо подождать.',
     'Explain that it’s too early, too late or not time yet.',
   ],
+  listening: { first: [2, 9], again: [4, 8] },
   tasks: [
     meaning(
       'Którą porę dnia ma na myśli pan Rudek?',

@@ -261,7 +261,8 @@ export const variants: Draft[][] = [
     scene(
       'Co planuje babcia?',
       {
-        context:
+        actor: 'bociana',
+        listen:
           'Kochani! W niedzielę skaczę ze spadochronem, ale obiadu nie odwołuję. Rosół wezmę w termosie, na lotnisku są ławki. Babcia',
       },
       ['Obiad na lotnisku.', 'Obiad dzień wcześniej.', 'Niedzielę bez obiadu.'],

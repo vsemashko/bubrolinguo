@@ -537,8 +537,9 @@ const final = lesson(
     scene(
       'Czego potrzebuje Karolina?',
       {
-        context:
-          'Dzień dobry! Prosiłam o dwa bilety na szóstego maja, a dostałam sześć biletów na drugiego. Ktoś mnie chyba źle zrozumiał. Czy można to zmienić? Karolina',
+        actor: 'karolina',
+        listen:
+          'Dzień dobry! Prosiłam o dwa bilety na szóstego maja, a dostałam sześć biletów na drugiego. Ktoś mnie chyba źle zrozumiał. Czy można to zmienić?',
       },
       [
         'Sześciu biletów na drugiego maja.',

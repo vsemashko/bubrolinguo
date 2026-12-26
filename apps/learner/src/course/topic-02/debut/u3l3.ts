@@ -8,6 +8,7 @@ export const debut: Debut = {
     'Скажи, что мешает, и вежливо попроси говорить тише или громче.',
     'Say what’s bothering you and politely ask people to be quieter or louder.',
   ],
+  listening: { first: [2, 9], again: [4, 9] },
   tasks: [
     meaning(
       'Czego chce Karolina?',

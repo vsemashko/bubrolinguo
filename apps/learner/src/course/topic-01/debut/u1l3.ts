@@ -8,6 +8,7 @@ export const debut: Debut = {
     'Договорись с тем, у кого нет ни минуты.',
     'Arrange something with a person who hasn’t got a minute.',
   ],
+  listening: { first: [2, 7], again: [3, 8] },
   tasks: [
     meaning(
       'Ile czasu Teodor będzie czekał na Bocianę?',

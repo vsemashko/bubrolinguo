@@ -50,8 +50,8 @@ export function useSessions(
   /** What lies in the store, as far as this tab knows. */
   const known = useRef(loaded.raw);
   const shared = useRef<ReturnType<typeof share>>(undefined);
-  const sounds = useSounds();
   const [profile, setProfile] = useState<Profile>(loaded.profile);
+  const sounds = useSounds(!!profile.paused?.listen);
   const [failed, setFailed] = useState(loaded.failed);
   const [id, setId] = useState<string>();
   const [done, setDone] = useState<Session>();
@@ -182,6 +182,7 @@ export function useSessions(
     /** "I can't listen now" or "I can't speak now". */
     cannot(skill: Skill) {
       if (!active) return;
+      if (skill === 'listen') sounds.clear();
       const now = Date.now();
       const out = pause(profile, active, skill, now, path);
       setNotice(skill);

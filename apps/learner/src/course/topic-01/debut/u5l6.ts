@@ -15,6 +15,7 @@ export const debut: Debut = {
     'Договорись о празднике, пойми вежливый отказ и откажись вежливо.',
     'Fix a date for a party, understand a polite refusal and give one yourself.',
   ],
+  listening: { first: [1, 9], again: [4, 7] },
   tasks: [
     meaning(
       'Co musi zrobić Dzejson, żeby Karolina przyszła?',

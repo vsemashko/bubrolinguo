@@ -11,6 +11,7 @@ import { nameOf } from './speaker';
 import { Text } from '../ui/Text';
 import { useRoom, useWide } from '../ui/Theme';
 import type { useVoice } from './voice';
+import { slowLabel } from './voice-profiles';
 
 /** Heights of a voice, from edge to edge. */
 const bars = [12, 26, 38, 20, 32, 16];
@@ -56,7 +57,7 @@ const Slow = ({ lang, sound, speak }: Props) => (
     onPress={() => speak(sound, true)}
     style={ui.slow}
   >
-    <Text style={ui.half}>½</Text>
+    <Text style={ui.rate}>{slowLabel(lang)}</Text>
   </Key>
 );
 
@@ -144,8 +145,8 @@ const ui = StyleSheet.create({
   keys: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   play: { width: 74, height: 68, alignItems: 'center', justifyContent: 'center' },
   lowPlay: { width: 62, height: 52, alignItems: 'center', justifyContent: 'center' },
-  slow: { width: 48, height: 46, alignItems: 'center', justifyContent: 'center' },
-  half: { fontSize: 23, lineHeight: 28, fontWeight: '800', color: c.soundInk },
+  slow: { width: 56, height: 46, alignItems: 'center', justifyContent: 'center' },
+  rate: { fontSize: 15, lineHeight: 20, fontWeight: '800', color: c.soundInk },
   // On a small phone the keys need the room.
   voice: {
     height: 40,

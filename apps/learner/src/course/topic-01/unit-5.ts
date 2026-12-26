@@ -571,8 +571,9 @@ const final = lesson(
     scene(
       'Co Karolina myśli o wyjeździe?',
       {
-        context:
-          'Cześć! Dzięki, że o mnie pomyślałeś. Chętnie bym pojechała nad morze, ale w ten weekend pracuję. A może przełożymy wyjazd o tydzień? Wtedy mam wolne już od piątku. Karolina',
+        actor: 'karolina',
+        listen:
+          'Cześć! Dzięki, że o mnie pomyślałeś. Chętnie bym pojechała nad morze, ale w ten weekend pracuję. A może przełożymy wyjazd o tydzień? Wtedy mam wolne już od piątku.',
       },
       [
         'Nie ma na niego ochoty.',

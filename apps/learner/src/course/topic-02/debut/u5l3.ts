@@ -8,6 +8,7 @@ export const debut: Debut = {
     'Поспорь о деньгах спокойно: приведи довод, скажи, кто что должен, и договорись.',
     'Argue about money calmly: give a reason, say who should pay, and settle it.',
   ],
+  listening: { first: [1, 6], again: [3, 9] },
   tasks: [
     meaning(
       'Co wynika ze słów Karoliny?',

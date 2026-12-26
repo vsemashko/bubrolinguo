@@ -13,6 +13,7 @@ import type { useGloss } from './Gloss';
 import { local, type Actor, type Lang, type Line, type Task } from './schema';
 import { nameOf } from './speaker';
 import type { useVoice } from './voice';
+import { slowLabel } from './voice-profiles';
 
 type Shared = {
   lang: Lang;
@@ -51,7 +52,7 @@ export function SpokenLine({
             }}
             style={ui.slow}
           >
-            {'\u00a0½\u00a0 '}
+            {'\u00a0' + slowLabel(lang) + '\u00a0 '}
           </Span>
         ) : null}
         <Following talking={voice.speaking || !!soon} reached={voice.reached}>

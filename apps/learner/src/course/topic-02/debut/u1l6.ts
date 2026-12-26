@@ -11,6 +11,7 @@ export const debut: Debut = {
     'Пойми записку с просьбами, предупреди о воде и успокой хозяина.',
     'Follow a note full of requests, warn about water and calm the owner down.',
   ],
+  listening: { first: [2, 9], again: [4, 7] },
   tasks: [
     meaning(
       'Jaki błąd popełniła Szarlotka?',

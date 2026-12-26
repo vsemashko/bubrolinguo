@@ -9,6 +9,7 @@ const notice =
 export const debut: Debut = {
   title: ['Диван между этажами', 'A sofa between two floors'],
   goal: ['Найди время, которое подойдёт всем.', 'Find a time that suits everybody.'],
+  listening: { first: [2, 9], again: [4, 8] },
   tasks: [
     meaning(
       'Co Teodor obiecuje Karolinie?',

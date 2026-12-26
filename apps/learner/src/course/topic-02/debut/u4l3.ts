@@ -8,6 +8,7 @@ export const debut: Debut = {
     'Договорись об обмене: кто что делает и за кого.',
     'Arrange a swap: who does what, and in whose place.',
   ],
+  listening: { first: [2, 6], again: [4, 9] },
   tasks: [
     meaning(
       'Co Teodor otworzy jutro o ósmej?',

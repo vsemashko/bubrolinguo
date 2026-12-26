@@ -16,8 +16,9 @@ export function beside(t: Task) {
   return text && !gap.test(text) ? text : undefined;
 }
 
-/** A letter, a notice or an ad: longer than anything one would say in one breath. */
-export const isLetter = (t: Task) => (written(t)?.length ?? 0) > 220;
+/** A long message gets the full width of the page, sooner on a small phone. */
+export const isLetter = (t: Task, compact = false) =>
+  (beside(t)?.length ?? 0) > (compact ? 80 : 220);
 /** The greeting and the signature get lines of their own. Every letter keeps its place. */
 export const laidOut = (text: string) =>
   text

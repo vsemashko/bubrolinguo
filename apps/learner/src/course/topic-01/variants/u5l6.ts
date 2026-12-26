@@ -247,7 +247,8 @@ export const variants: Draft[][] = [
       scene(
         'Co zrobi Ola?',
         {
-          context:
+          actor: 'karolina',
+          listen:
             'Dzięki za zaproszenie! Niestety jestem już w piżamie. Tak, wiem, że jest dopiero siódma. Bawcie się dobrze! Ola',
         },
         ['Przyjdzie w piżamie.', 'Przyjdzie o siódmej.', 'Zostanie w domu.'],

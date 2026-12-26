@@ -12,8 +12,21 @@ export const hasClips = (t: Task) =>
 /** The lines are heard first. Their text opens on request or after the answer. */
 export const isHeard = (t: Task, kind: LessonKind) =>
   !!t.lines &&
-  (['radio', 'listen'].includes(kind) ||
+  (t.byEar === true ||
+    ['radio', 'listen'].includes(kind) ||
     ['05.01', '05.02', '05.03', '02.10', '02.11'].includes(t.id));
+
+/** A recording becomes a written message, a dialogue keeps its speakers and lines. */
+export function readInstead(t: Task): Task {
+  const { byEar: _, listen, ...written } = t;
+  return listen ? { ...written, context: listen } : written;
+}
+
+/** In dedicated listening practice the point is to hear even a familiar scene. */
+export function withReading(l: Lesson): Lesson {
+  if (l.kind === 'listen' || l.kind === 'radio' || !l.tasks.some((t) => t.byEar)) return l;
+  return { ...l, tasks: l.tasks.map((t) => (t.byEar ? readInstead(t) : t)) };
+}
 
 export function needs(t: Task, kind: LessonKind, skill: Skill) {
   if (skill === 'speak') return ['speak', 'respond', 'talk'].includes(t.kind);

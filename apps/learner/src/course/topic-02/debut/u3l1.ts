@@ -8,6 +8,7 @@ export const debut: Debut = {
     'Пожалуйся на шум вежливо: извинение, факт, просьба.',
     'Complain about noise politely: sorry, fact, request.',
   ],
+  listening: { first: [2, 7], again: [5, 10] },
   tasks: [
     meaning(
       'Co obudziło Karolinę?',

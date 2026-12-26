@@ -3,7 +3,16 @@ import { second } from './second.ts';
 import { third } from './third.ts';
 import { placement, practiceLessons, timers } from './practice.ts';
 import { bank, gradeAnswer, sameWords, split, type Note } from './grade.ts';
-import { blocked, needs, PAUSE, still, waits, type Paused, type Skill } from './pause.ts';
+import {
+  blocked,
+  needs,
+  PAUSE,
+  still,
+  waits,
+  withReading,
+  type Paused,
+  type Skill,
+} from './pause.ts';
 import { local, type Lang, type Lesson, type Task } from './schema.ts';
 import { filled, wordToSpell } from './spelling.ts';
 import { linesOf } from './tale.ts';
@@ -185,15 +194,15 @@ export function open(
 /** A test and a timed game are the same for everyone. */
 const fixed = (s: Session) => s.lesson.id === 'jump' || !!s.deadline;
 function without(s: Session, p: Profile, paused: Paused): Session {
-  const { lesson } = s;
+  const lesson = paused.listen ? withReading(s.lesson) : s.lesson;
   const queue = s.queue.filter((id) => {
     const task = lesson.tasks.find((t) => t.id === id);
     return !task || !blocked(task, lesson.kind, paused);
   });
   const same = queue[0] === s.queue[0];
   return same
-    ? { ...s, queue }
-    : { ...s, queue, input: blank(lesson, queue, p), result: undefined };
+    ? { ...s, lesson, queue }
+    : { ...s, lesson, queue, input: blank(lesson, queue, p), result: undefined };
 }
 
 /** Open a lesson without the exercises on pause. Choosing one that has no others ends the pause. */

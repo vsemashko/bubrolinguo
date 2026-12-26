@@ -330,7 +330,8 @@ export const variants: Draft[][] = [
     scene(
       'Co planuje Ola?',
       {
-        context:
+        actor: 'karolina',
+        listen:
           'Zanim Marek wejdzie, zgaście światło i schowajcie się za kanapą. Tort stoi w wannie, bo nie zmieścił się w lodówce. Ola',
       },
       ['Niespodziankę dla Marka.', 'Zabawę w chowanego.', 'Oszczędzanie prądu.'],

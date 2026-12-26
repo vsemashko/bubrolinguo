@@ -12,6 +12,7 @@ export const debut: Debut = {
     'Подготовь дом к съёмкам: вода, тишина, соседи и деньги – и всё по-польски.',
     'Get the house ready for a film: water, quiet, neighbours and money, all in Polish.',
   ],
+  listening: { first: [2, 9], again: [4, 7] },
   tasks: [
     scene(
       'Który tytuł najlepiej pasuje do tego listu?',

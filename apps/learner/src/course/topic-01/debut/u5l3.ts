@@ -8,6 +8,7 @@ export const debut: Debut = {
     'Откажись мягко: спасибо, причина и другой день.',
     'Say no gently: thanks, a reason and another day.',
   ],
+  listening: { first: [2, 5], again: [3, 9] },
   tasks: [
     meaning(
       'Czego Karolina uczy Teodora?',

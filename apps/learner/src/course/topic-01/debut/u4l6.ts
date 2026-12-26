@@ -11,6 +11,7 @@ export const debut: Debut = {
     'Разберись в письме фирмы, перенеси свои планы и вежливо попроси новую дату.',
     'Work out a company’s letter, move your plans and politely ask for a new date.',
   ],
+  listening: { first: [4, 9], again: [4, 7] },
   tasks: [
     scene(
       'Który tytuł pasuje do tego listu?',

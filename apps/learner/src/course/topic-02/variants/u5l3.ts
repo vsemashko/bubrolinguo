@@ -172,7 +172,8 @@ export const variants: Draft[][] = [
     scene(
       'Czego chce Natalia?',
       {
-        context:
+        actor: 'szarlotka',
+        listen:
           'Dzień dobry! Po pierwszym praniu mój nowy sweter jest o połowę mniejszy. Skoro tak, to chyba powinien też być o połowę tańszy. Natalia',
       },
       ['Zwrotu połowy pieniędzy.', 'Nowego, większego swetra.', 'Rady, jak prać sweter.'],

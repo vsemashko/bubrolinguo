@@ -12,6 +12,7 @@ export const debut: Debut = {
     'Откажись вежливо и распознай вежливый отказ: chętnie bym…, ale.',
     'Say no politely, and spot a polite no: chętnie bym…, ale.',
   ],
+  listening: { first: [2, 6], again: [1, 7] },
   tasks: [
     meaning(
       'Czy Karolina przyjdzie w piątek?',

@@ -89,7 +89,7 @@ const given = lesson(
       ]
     ),
     meaning(
-      'Co znaczy „dogadaliśmy się”?',
+      'Co w końcu zrobiliśmy?',
       { context: 'Ja chciałam w góry, on nad morze. Dogadaliśmy się: jedziemy nad jezioro.' },
       'dogadaliśmy się',
       ['Znaleźliśmy dobry kompromis.', 'Zgadliśmy, dokąd jechać.', 'Pokłóciliśmy się o urlop.'],

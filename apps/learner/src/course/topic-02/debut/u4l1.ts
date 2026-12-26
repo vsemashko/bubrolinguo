@@ -8,6 +8,7 @@ export const debut: Debut = {
     'Напомни, как вы договорились и чья теперь очередь.',
     'Remind people what you agreed and whose turn it is.',
   ],
+  listening: { first: [2, 6], again: [3, 7] },
   tasks: [
     meaning(
       'Co teraz robi Teodor?',

@@ -8,6 +8,7 @@ export const debut: Debut = {
     'Скажи, что ещё продолжается, а что уже закончилось.',
     'Say what’s still going on and what’s over.',
   ],
+  listening: { first: [4, 6], again: [4, 10] },
   tasks: [
     meaning(
       'Co wiemy o choince?',

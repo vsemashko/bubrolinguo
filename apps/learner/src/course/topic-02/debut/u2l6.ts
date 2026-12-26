@@ -11,6 +11,7 @@ export const debut: Debut = {
     'Сообщи о неисправности устно и письменно и добейся, чтобы пришёл мастер.',
     'Report a fault aloud and in writing, and get somebody to come.',
   ],
+  listening: { first: [2, 9], again: [4, 7] },
   tasks: [
     meaning(
       'Kiedy na schodach robi się ciemno?',

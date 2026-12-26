@@ -1,6 +1,19 @@
 import { lessons } from './engine.ts';
-import { actors, type Actor, type Lesson, type Line, type Speaker, type Task } from './schema.ts';
+import {
+  actors,
+  type Actor,
+  type Lang,
+  type Lesson,
+  type Line,
+  type Speaker,
+  type Task,
+} from './schema.ts';
 import { canSay, isActor, men } from './tale.ts';
+
+/** The slow key shows the same fraction of normal speed that the two players use. */
+export const slowRate = 0.72;
+export const slowLabel = (lang: Lang) =>
+  (lang === 'ru' ? String(slowRate).replace('.', ',') : String(slowRate)) + '×';
 
 // Only used for browser speech when a recording is unavailable, including new AI replies.
 // Pre-recorded dialogue retains its original voice, pitch and delivery.

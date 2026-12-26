@@ -707,8 +707,9 @@ const final = lesson(
     scene(
       'Co Teodor znajdzie w kuchni?',
       {
-        context:
-          'Teodorze, upiekłam dla ciebie tort! Długo nie wracałeś, więc zjadłam go za ciebie. Był pyszny! Szarlotka',
+        actor: 'szarlotka',
+        listen:
+          'Teodorze, tu Szarlotka. Upiekłam dla ciebie tort! Długo nie wracałeś, więc zjadłam go za ciebie. Był pyszny!',
       },
       ['Cały tort.', 'Połowę tortu.', 'Pusty talerz.'],
       2,

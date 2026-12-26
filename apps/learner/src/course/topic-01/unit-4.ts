@@ -557,8 +557,9 @@ const final = lesson(
     scene(
       'Gdzie i kiedy jest teraz spotkanie?',
       {
-        context:
-          'Cześć! Przekładamy sobotę na niedzielę. Godzina się nie zmienia, dalej szesnasta. Ale nie u mnie, tylko u Teodora, bo u mnie jest remont. Karolina',
+        actor: 'karolina',
+        listen:
+          'Cześć! Przekładamy sobotę na niedzielę. Godzina się nie zmienia, dalej szesnasta. Ale nie u mnie, tylko u Teodora, bo u mnie jest remont.',
       },
       [
         'W sobotę o szesnastej u Teodora.',

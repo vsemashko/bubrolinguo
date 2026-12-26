@@ -10,6 +10,7 @@ export const debut: Debut = {
     'Put somebody right and explain what you really mean.',
   ],
   glossary: { 'spokojna głowa': bi('не волнуйся', 'don’t worry') },
+  listening: { first: [2, 7], again: [4, 9] },
   tasks: [
     meaning(
       'O czym mówił Dzejson?',

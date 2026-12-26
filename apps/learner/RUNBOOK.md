@@ -48,6 +48,11 @@ Tailscale names in the request with the one signed in here.
   a free answer. [What makes a lesson good](../../content/course/lessons.md) has the
   rules and says where they come from, and `npm test` applies those in
   [debut-check.ts](src/course/debut-check.ts).
+- Two of the ten exercises start with a recording. In each debut, `listening.first`
+  gives their numbers in the story and `listening.again` their numbers on later
+  visits, counting from one. Pick two separate comprehension questions with
+  complete lines. Check every variant at those places. The learner needs enough
+  information to answer from the voices alone.
 - After its debut a lesson is never the same twice. Each of its ten places has four
   exercises: the one in `unit-N.ts`, and an easier, a similar and a harder one in
   `variants/`. When the lesson opens, [variety.ts](src/course/variety.ts) takes one the
@@ -71,9 +76,13 @@ Tailscale names in the request with the one signed in here.
   answers in character. Without it the replies in `calls.ts` listen for a day, an hour
   or a word.
 - A week after a topic the path offers ten expressions from memory.
-- **Can't listen now** and **Can't speak now** put such exercises off for 15
-  minutes. Opening a lesson that has nothing else ends the pause. Radio does not
-  hold up the path meanwhile.
+- **Can't listen now** switches the two questions to reading in place, including the
+  one already playing. For 15 minutes new lessons also open with written versions,
+  and automatic voices, word sounds and feedback cues stay quiet. Reading this way
+  earns full credit. **Show text** on a working recording still counts as a hint.
+  If playback fails, the question opens as text without starting a pause.
+  Dedicated listening practice and radio wait for later. Opening either ends the
+  listening pause. **Can't speak now** has its own 15-minute pause.
 - Words of an answer can be dragged to another place in it.
 - A typed answer may have one wrong letter in a word, unless that makes another
   word: `włącz` is not a slip in `wyłącz`. The pairs are in `src/concert/twins.ts`.
@@ -208,7 +217,9 @@ Tailscale names in the request with the one signed in here.
   which git ignores.
 - `node --experimental-strip-types scripts/course-voices.mjs` counts what is ready,
   `--missing t01u1` lists the lines of a unit for the generator, and `--prune` forgets
-  the recordings of lines that nobody says any more. A unit takes about 45 minutes, and
+  the recordings of lines that nobody says any more. Use `--missing-listening`
+  to record just the two listening questions in ordinary lessons and all their
+  variants. Add a unit ID to limit the list. A unit takes about 45 minutes, and
   it can be stopped at any time. In `apps/learner`:
 
   ```bash

@@ -35,7 +35,7 @@ import { sameWords } from './grade';
 import { focus, release, useKeys } from './keys';
 import { localServer, log as note } from './log';
 import { marks } from './marks';
-import { hasClips, isHeard, needs, type Skill } from './pause';
+import { hasClips, isHeard, needs, readInstead, type Skill } from './pause';
 import { pictures } from './pictures';
 import { OnAir, Recording } from './Recording';
 import { Alone, Frame, Scene, Sheet, Talkers, useBody } from './Scene';
@@ -108,8 +108,8 @@ export function Player({
   expire,
 }: Props) {
   const { lesson, input, result, log, deadline, preview } = session;
-  const t = currentTask(session);
-  const spelling = wordToSpell(t);
+  const task = currentTask(session);
+  const spelling = wordToSpell(task);
   const tr = (ru: string, en: string) => (lang === 'ru' ? ru : en);
   const { width, height } = useWindowDimensions();
   const wide = useWide();
@@ -125,16 +125,16 @@ export function Player({
   const echo = useRef<ReturnType<typeof setTimeout>>(undefined);
   const setInput = (patch: Partial<typeof input>) =>
     update({ ...session, input: { ...input, ...patch } });
-  const isOpen = 'sample' in t;
+  const isOpen = 'sample' in task;
   /** An answer of several sentences grows with every recording. */
   const together = (text: string) =>
     isOpen && input.text.trim() ? input.text.trim() + ' ' + text : text;
   const voice = useVoice(
     (text) => {
       const next: Input = { ...input, text: together(text), mode: 'keys' };
-      const r = evaluate(t, next, accepted);
+      const r = evaluate(task, next, accepted);
       // A misheard word is not a mistake, so only a match is graded without asking.
-      if (t.kind === 'speak' && r.verdict === 'correct') return answer(r, next);
+      if (task.kind === 'speak' && r.verdict === 'correct') return answer(r, next);
       setHeard(next.text);
       setInput(next);
     },
@@ -142,17 +142,21 @@ export function Player({
     {
       complete(text) {
         if (spelling) return sameWords(spelling, text);
-        if (t.kind !== 'speak') return false;
-        const { verdict, note } = evaluate(t, { ...input, text, mode: 'keys' }, accepted);
+        if (task.kind !== 'speak') return false;
+        const { verdict, note } = evaluate(task, { ...input, text, mode: 'keys' }, accepted);
         // The browser often finds the right ending of the last word a moment later.
         return verdict === 'correct' && !note;
       },
       compare(browser, own) {
-        const expected = t.kind === 'speak' ? t.answers[0] : (spelling ?? '');
-        void note({ kind: 'speech', task: t.id, expected, browser, own });
+        const expected = task.kind === 'speak' ? task.answers[0] : (spelling ?? '');
+        void note({ kind: 'speech', task: task.id, expected, browser, own });
       },
     }
   );
+  // A pause can arrive from another tab. A playback failure affects this question alone.
+  const reading =
+    task.byEar && lesson.kind !== 'listen' && (quiet || !voice.canSpeak || voice.error === 'audio');
+  const t = reading ? readInstead(task) : task;
   const { setBusy } = sounds;
   React.useLayoutEffect(() => {
     setBusy(voice.speaking || voice.listening);
@@ -204,11 +208,18 @@ export function Player({
   const check = lesson.id === 'jump';
   const [born] = useState(() => Date.now());
   const timed = !!deadline;
-  const first = arriving(t);
+  const first = sound ? undefined : arriving(t);
   /** The character is about to say its sentence. */
   const [soon, setSoon] = useState(
     !!first && !result && !quiet && !check && !timed && sounds.enabled && voice.canSpeak
   );
+  // Stop the current line and pending autoplay once, leaving manual replay available.
+  useEffect(() => {
+    if (!quiet) return;
+    clearTimeout(echo.current);
+    setSoon(false);
+    if (voice.speaking) voice.stop();
+  }, [quiet]);
   /** A talk is acted by those who have a voice of their own. */
   const talking =
     check || timed || !voice.canSpeak || !sounds.enabled
@@ -220,7 +231,7 @@ export function Player({
         setSoon(false);
         speak([[actor, first!]]);
       }, ARRIVAL);
-    } else if (sound && !result && !quiet) speak(sound);
+    } else if (sound && !result && !quiet && (!t.byEar || sounds.enabled)) speak(sound);
     else if (talking && !result && !quiet) echo.current = setTimeout(() => speak(talking), ARRIVAL);
   });
   // A recording starts by itself, and so does a sentence. The player is mounted anew for every
@@ -350,15 +361,19 @@ export function Player({
   const play = (text: string) => speak([[actor, text]]);
   const master = lesson.id === '09c' && t.id === '09.11';
 
-  // One line belongs into the bubble of the one who says it. A longer talk is a list.
+  // In a short window the written alternative must leave room for the answers.
+  const compactReading = !wide && room !== 'full' && t.kind === 'choice' && !!(quiet || reading);
+  // One line usually fits beside the character. In compact mode even one gets the full width.
   const told = [...(t.lines ?? []), ...(t.fill ? [(result && completed(t)) || t.fill] : [])];
-  const talk = !isAudio && told.length > 1 ? told : undefined;
+  const talk = !isAudio && told.length > (compactReading ? 0 : 1) ? told : undefined;
   const spoken = t.lines && !talk && !isAudio ? t.lines[0] : undefined;
-  const letter = isLetter(t);
+  const letter = isLetter(t, compactReading);
+  const readBelow = compactReading && talk && talk.length > 2;
+  const cast = pair ?? (readBelow ? onAir(talk) : undefined);
   /** Two lines of a headline would push the answers off a phone. */
   const headline = local(t.prompt, lang).length;
   /** So many lines that a phone needs all its room. */
-  const crowd = !wide && !!talk && talk.length > 2;
+  const crowd = !wide && !!talk && (talk.length > 2 || compactReading);
   /** A story above three answers: on a phone all of them have to be in sight. */
   const story = !wide && oneTap && !paired && (!!talk || letter);
   /** With enough room a short talk is a picture of a comic. */
@@ -488,7 +503,10 @@ export function Player({
       all.push({
         icon: 'volume-mute-outline',
         label: tr('Не могу слушать', 'Can’t listen now'),
-        onPress: () => cannot('listen'),
+        onPress: () => {
+          voice.stop();
+          cannot('listen');
+        },
         disabled: waiting,
       });
     if (needs(t, lesson.kind, 'speak'))
@@ -591,18 +609,18 @@ export function Player({
           >
             {list(talk, picture.sides)}
           </Frame>
-        ) : talk ? (
+        ) : talk && !readBelow ? (
           <View style={[ui.talk, crowd && ui.crowd]}>{list(talk)}</View>
         ) : letter ? (
           <View style={ui.talk}>
             <Letter task={t} {...{ actor, lang, voice, speak, gloss }} />
           </View>
-        ) : paired ? (
+        ) : paired || (readBelow && !cast) ? (
           <Alone>{figure}</Alone>
-        ) : pair ? (
+        ) : cast ? (
           <Talkers>
             <Troupe
-              stage={pair}
+              stage={cast}
               speaker={voice.activeActor ?? 'narrator'}
               talking={voice.speaking}
               {...{ reduced, cue }}
@@ -636,7 +654,7 @@ export function Player({
               {tr('Игрок ', 'Player ') + (session.firstScore === undefined ? '1' : '2')}
             </Text>
           ) : null}
-          {isAudio && transcript ? list(t.lines!) : null}
+          {readBelow ? list(talk) : isAudio && transcript ? list(t.lines!) : null}
           {inBubble || cramped ? null : (
             <Text
               style={[
@@ -660,10 +678,15 @@ export function Player({
             <Text accessibilityRole="alert" style={s.error}>
               {
                 {
-                  audio: tr(
-                    'Не удалось воспроизвести. Можно открыть текст.',
-                    'Audio unavailable. You can read the transcript.'
-                  ),
+                  audio: reading
+                    ? tr(
+                        'Звук недоступен. Прочитай текст.',
+                        'Audio unavailable. Read the text instead.'
+                      )
+                    : tr(
+                        'Не удалось воспроизвести. Можно открыть текст.',
+                        'Audio unavailable. You can read the transcript.'
+                      ),
                   mic: spelling
                     ? tr(
                         'Микрофон недоступен. Впиши ответ или собери его по буквам.',

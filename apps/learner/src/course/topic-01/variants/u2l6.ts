@@ -244,7 +244,8 @@ export const variants: Draft[][] = [
     scene(
       'O co Ania prosi sąsiadów?',
       {
-        context:
+        actor: 'szarlotka',
+        listen:
           'Drodzy sąsiedzi! W sobotę urządzam parapetówkę. Do ósmej będzie cicho, później już nie. Zamiast dzwonić na policję, proszę wpaść na ciasto. Ania spod piątki',
       },
       ['Żeby zadzwonili na policję.', 'Żeby po ósmej byli cicho.', 'Żeby przyszli na imprezę.'],

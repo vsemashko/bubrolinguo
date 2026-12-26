@@ -8,6 +8,7 @@ export const debut: Debut = {
     'Предложи время, откажись и скажи, когда сможешь.',
     'Suggest a time, turn one down and say when you can make it.',
   ],
+  listening: { first: [2, 9], again: [6, 10] },
   tasks: [
     meaning(
       'Co Karolina chce powiedzieć?',

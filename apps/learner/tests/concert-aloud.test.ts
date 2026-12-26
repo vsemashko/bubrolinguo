@@ -164,6 +164,13 @@ test('a letter is read by the learner, and laid out like a letter', () => {
   assert.equal(isLetter({ ...gap, context: 'Pasuje mi czwartek.' }), false);
 });
 
+test('a long written alternative uses the full width on short screens and gaps stay editable', () => {
+  const message = { ...gap, context: 'Proszę o zwrot drabiny. '.repeat(7) };
+  assert(!isLetter(message));
+  assert(isLetter(message, true));
+  assert(!isLetter({ ...gap, context: message.context + '___' }, true));
+});
+
 test('a talk is acted by itself when everybody in it has a voice of his own', () => {
   const lines: Line[] = [
     ['narrator', 'Piątek.'],

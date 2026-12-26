@@ -65,6 +65,8 @@ export type Task = {
   /** The line after them, with ___ in it. The right option takes its place. */
   fill?: Line;
   listen?: string;
+  /** Hear the scene first. The same question can be read during a listening pause. */
+  byEar?: true;
   picture?: Picture;
   /** The word whose living picture stands beside the question. */
   shows?: string;

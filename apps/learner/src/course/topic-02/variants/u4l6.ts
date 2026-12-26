@@ -286,7 +286,8 @@ export const variants: Draft[][] = [
     scene(
       'Dlaczego Ania się przestraszyła?',
       {
-        context:
+        actor: 'teodor',
+        listen:
           'Aniu, spokojnie! Telefon znowu pisał za mnie. Nie siedzę w więzieniu, tylko w Wiedniu. Wracam w czwartek. Tomek',
       },
       [
