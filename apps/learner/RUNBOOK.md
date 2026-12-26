@@ -107,8 +107,14 @@ Tailscale names in the request with the one signed in here.
   ones and those from lessons in turn. Every word is recognised, then stands among
   pairs, and at last is found in Polish: 22 exercises, four to five minutes. Only the
   last answer counts for the memory, and the days are 1, 3, 7, 16 and 35. A lesson
-  from the page of a word is the same, with that word in it.
-  [word-lesson.ts](src/course/word-lesson.ts) builds it.
+  from a dictionary page opens with that word and asks for it on the first recall card.
+  [word-lesson.ts](src/course/word-lesson.ts) keeps the order of lessons already in progress.
+- Each group of up to five words has one recall card. **Type**, **Speak** and **Letters**
+  share one draft, one **Check** button and one memory entry. Speech starts on request
+  and the transcript stays editable. Without a speech service, use keyboard dictation.
+  [Letters](src/concert/spelling.ts) offers one word at a time, counts repeated letters
+  and adds spaces and punctuation automatically. A new word appears in writing before
+  its card. The separate one-week review still asks for answers from memory.
 - Every word has a sentence with a gap, for the units in `gaps.ts`: the word that fits first, then
   two wrong ones in the same form. Exactly one may fit, and a joke counts as fitting.
   So give new sentences to somebody without the key. `npm test` checks that all of
@@ -178,8 +184,9 @@ Tailscale names in the request with the one signed in here.
   model loads when an exercise that can be spoken opens, and leaves the memory after
   fifteen idle minutes.
 - The browser's own recognition runs beside it, where there is one. It shows the words
-  while they are said, and a right answer is accepted at once. Otherwise Whisper has the
-  last word. Without it the browser decides alone, as before.
+  while they are said. In speaking exercises a right answer is accepted at once.
+  On a dictionary card it fills the draft and waits for **Check**. Otherwise Whisper
+  has the last word. Without it the browser decides alone, as before.
 - The recording goes to the local server only and is not kept. What both listeners have
   understood is written to `course-log.jsonl` as text, and the summary counts who was
   right. The recognition of Chrome sends the sound to Google.

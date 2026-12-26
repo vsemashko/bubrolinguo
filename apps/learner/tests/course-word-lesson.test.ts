@@ -104,11 +104,43 @@ test('the next lesson is another one, but nothing changes by itself', () => {
   assert.deepEqual(ids(after(12, moods[3])), ids(after(12, moods[3])));
 });
 
-test('little is typed: no new word, and three cards at most', () => {
-  for (const mood of moods) {
-    assert(!make(after(12, mood)).tasks.some((t) => t.kind === 'flash'));
-    const cards = make(known(after(30, mood), 3)).tasks.filter((t) => t.kind === 'flash');
-    assert(cards.length > 0 && cards.length <= 3);
+test('one card per half, even on the first day, after seeing the Polish spelling', () => {
+  for (const mood of moods)
+    for (const p of [after(12, mood), known(after(30, mood), 3)]) {
+      const lesson = make(p);
+      const { tasks } = lesson;
+      const cards = tasks.filter((t) => t.kind === 'flash');
+      assert.equal(cards.length, 2);
+      const second = tasks.findLastIndex((t) => t.kind === 'pairs');
+      assert(tasks.indexOf(cards[0]) < second && tasks.indexOf(cards[1]) > second);
+      for (const card of cards) {
+        const w = one(card.shows!);
+        assert.deepEqual(card.about, [w.name]);
+        const first = tasks[places(lesson, w)[0]];
+        if (!p.memory?.[w.name]) assert(['look', 'meaning'].includes(what(first)), first.id);
+      }
+    }
+});
+
+test('the first ten words in a theme also have two cards, with sound on or off', () => {
+  for (const paused of [{}, { listen: now + PAUSE, speak: now + PAUSE }])
+    for (const theme of themes) {
+      const { tasks } = lessonOf(topics, after(0, { paused }), now, theme);
+      const cards = tasks.filter((t) => t.kind === 'flash');
+      assert.equal(cards.length, 2, theme.id);
+      for (const card of cards)
+        assert(
+          tasks.some((t) => t.id === one(card.shows!).tasks.meaning.id),
+          card.id
+        );
+    }
+});
+
+test('a short lesson recalls one word by card, once, and never repeats an exercise', () => {
+  for (let n = 1; n <= 5; n++) {
+    const lesson = make(study(after(0), words.slice(0, n), true));
+    assert.equal(lesson.tasks.filter((t) => t.kind === 'flash').length, 1);
+    assert.equal(new Set(lesson.tasks.map((t) => t.id)).size, lesson.tasks.length);
   }
 });
 
@@ -195,6 +227,17 @@ test('practising one word is a lesson of ten with this word in it', () => {
   const own = namesOf(lesson);
   assert.equal(own.length, SIZE);
   assert(own.includes('okienko'));
+});
+
+test('opening a lesson from a word puts it first and makes it the first card', () => {
+  for (const mood of moods)
+    for (const pl of ['okienko', 'w', 'umówić się, że']) {
+      const p = known(after(30, mood), 2);
+      const { tasks } = lessonWith(topics, p, now, pl, clear);
+      assert.equal(tasks.find((t) => t.kind === 'flash')?.id, one(pl).tasks.card.id, pl);
+      assert(Object.values(one(pl).tasks).includes(tasks[0]), pl);
+      assert.equal(tasks.filter((t) => t.id === one(pl).tasks.card.id).length, 1, pl);
+    }
 });
 
 test('a word that is still asleep brings its neighbours, and wakes up', () => {

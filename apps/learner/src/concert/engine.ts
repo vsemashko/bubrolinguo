@@ -2,14 +2,15 @@ import { first } from './first.ts';
 import { second } from './second.ts';
 import { third } from './third.ts';
 import { placement, practiceLessons, timers } from './practice.ts';
-import { bank, gradeAnswer, split, type Note } from './grade.ts';
+import { bank, gradeAnswer, sameWords, split, type Note } from './grade.ts';
 import { blocked, needs, PAUSE, still, waits, type Paused, type Skill } from './pause.ts';
 import { local, type Lang, type Lesson, type Task } from './schema.ts';
+import { filled, wordToSpell } from './spelling.ts';
 import { linesOf } from './tale.ts';
 
 export const lessons = [...first, ...second, ...third];
-/** The learner can switch between word tiles and typing or speaking, as in Duolingo. */
-export type Mode = 'bank' | 'keys';
+/** Letters, typing and dictation share one editable text. Only whole word tiles use picks. */
+export type Mode = 'bank' | 'keys' | 'letters';
 export type Input = { picks: number[]; text: string; helped: boolean; mode?: Mode };
 export type Verdict = {
   verdict: 'correct' | 'retry' | 'compare';
@@ -255,6 +256,7 @@ export function tiles(t: Task): string[] {
   return [];
 }
 export function modeOf(t: Task, input: Input): Mode {
+  if (input.mode === 'letters') return wordToSpell(t) ? 'letters' : 'keys';
   if (!tiles(t).length) return 'keys';
   return input.mode ?? (t.kind === 'speak' || t.part === 'own' ? 'keys' : 'bank');
 }
@@ -263,10 +265,16 @@ export const instant = (t: Task) =>
   (t.kind === 'choice' || t.kind === 'action') &&
   !t.options.some((o) => typeof o === 'object' && 'audio' in o);
 
-export function ready(t: Task, input: Input) {
+export function ready(t: Task, input: Input, accepted: string[] = []) {
   const { picks, text } = input;
   if (t.kind === 'pairs') return picks.length === t.pairs.length && picks.every((i) => i >= 0);
-  if ('options' in t || modeOf(t, input) === 'bank') return picks.length > 0;
+  const mode = modeOf(t, input);
+  if ('options' in t || mode === 'bank') return picks.length > 0;
+  // An unfinished spelling is not a typo. A shorter synonym typed before switching still counts.
+  if (mode === 'letters' && 'answers' in t)
+    return (
+      filled(t.answers[0], text) || [...t.answers, ...accepted].some((a) => sameWords(a, text))
+    );
   return text.trim().length > 0;
 }
 
@@ -283,6 +291,7 @@ export function evaluate(t: Task, input: Input, accepted: string[] = []): Verdic
   }
   if (t.kind === 'pairs')
     return closed(picks.length === t.pairs.length && t.pairs.every((_, i) => picks[i] === i));
+  if (input.mode === 'letters' && !ready(t, input, accepted)) return closed(false);
   if (modeOf(t, input) === 'bank' && 'answers' in t) {
     if (new Set(picks).size !== picks.length) return closed(false);
     // Every mark counts: „szczera” for „szczerą” is another tile and not a slip of the finger.

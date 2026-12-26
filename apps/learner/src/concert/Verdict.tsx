@@ -13,6 +13,7 @@ import { Outcome, Why, type Mood } from './Foot';
 import type { marks } from './marks';
 import { praise } from './praise';
 import { local, type Actor, type Lang, type Task } from './schema';
+import { wordToSpell } from './spelling';
 
 /** What came of the answer: praise, or the right answer with the mistake marked, and the reason. */
 export function Verdict({
@@ -58,7 +59,7 @@ export function Verdict({
   const words = marked?.key.map(({ text }) => text).join(' ') ?? '';
   // When most of it is missing, marks would only make the sentence hard to read.
   const few = marked && marked.key.filter(({ missed }) => missed).length * 2 <= marked.key.length;
-  const model = retry ? solved(t, words) : undefined;
+  const model = retry ? (wordToSpell(t) ? words : solved(t, words)) : undefined;
   const explained = why || (retry && !r.feedback);
   const picks = !('options' in t) && t.kind !== 'pairs';
   const notes = {

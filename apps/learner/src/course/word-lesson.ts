@@ -17,8 +17,6 @@ export const SIZE = 10;
 const DUE = 6;
 /** More pairs than this do not fit on a phone. */
 const PAIRS = 5;
-/** Typing is the hardest, and nobody likes much of it. */
-const CARDS = 3;
 
 type Random = () => number;
 /** The same numbers for the same seed, so a lesson does not change while one looks at it. */
@@ -131,34 +129,41 @@ const pairsOf = (words: KnownWord[], id: string, heard: boolean): Task => ({
  * ear, then it stands among pairs, and at last it has to be found in Polish. Only this last answer
  * counts for its memory. The second half of the words comes in while the first is being recalled.
  */
-function exercisesFor(batch: KnownWord[], p: Profile, random: Random): Task[] {
+function exercisesFor(batch: KnownWord[], p: Profile, random: Random, focus?: KnownWord): Task[] {
   const quiet = (t: Task) => blocked(t, 'words', p.paused);
   const known = (w: KnownWord) => level(p, w.name) > 0;
-  const recognise = (w: KnownWord): Kind[] => [
+  const recognise = (w: KnownWord, card: KnownWord): Kind[] => [
     ...(w.tasks.look ? (['look'] as const) : []),
     'meaning',
-    // Three translations for a sound are a guess, so whoever is new shows a picture if there is one.
-    ...((known(w) || !w.tasks.look) && !quiet(w.tasks.ear) ? (['ear'] as const) : []),
+    // See a new word in writing at least once before being asked to spell it.
+    ...((known(w) || (!w.tasks.look && w !== card)) && !quiet(w.tasks.ear)
+      ? (['ear'] as const)
+      : []),
   ];
-  // The words that are known best are typed.
-  const typed = batch
-    .filter(known)
-    .sort((a, b) => level(p, b.name) - level(p, a.name))
-    .slice(0, CARDS);
   const recall = (w: KnownWord, not?: Kind): Kind[] =>
-    [
-      ...(w.tasks.gap ? (['gap'] as const) : []),
-      'pick' as const,
-      ...(typed.includes(w) ? (['card'] as const) : []),
-    ].filter((kind) => kind !== not);
+    [...(w.tasks.gap ? (['gap'] as const) : []), 'pick' as const].filter((kind) => kind !== not);
   /** `before`: another exercise than last time. */
-  function found(words: KnownWord[], before: Asked[] = []) {
+  function found(words: KnownWord[], card?: KnownWord, before: Asked[] = []) {
     const last = (w: KnownWord) => before.find((a) => a.word === w)?.kind;
-    const asked = deal(words, (w) => recall(w, last(w)), random);
+    const asked = deal(words, (w) => (w === card ? ['card'] : recall(w, last(w))), random);
     return spread(asked);
   }
-  const rounds = halves(shuffled(batch, random)).map((words, i) => {
-    const first = spread(deal(words, recognise, random));
+  // The chosen word opens the lesson and comes back as its first card, after the pairs.
+  const groups = halves(shuffled(batch, random));
+  if (focus && groups[1]?.includes(focus)) groups.reverse();
+  if (focus) groups[0] = [focus, ...groups[0].filter((w) => w !== focus)];
+  // One card per half. Rotate the words, preferring familiar ones with some spelling to do.
+  const seen = (w: KnownWord) => p.seen?.[w.tasks.card.id] ?? 0;
+  const rounds = groups.map((words, i) => {
+    const card =
+      (i === 0 && focus) ||
+      [...words].sort(
+        (a, b) =>
+          seen(a) - seen(b) ||
+          Number(a.pl.length < 3) - Number(b.pl.length < 3) ||
+          level(p, b.name) - level(p, a.name)
+      )[0];
+    const first = spread(deal(words, (w) => recognise(w, card), random));
     const order = first.map((a) => a.word);
     const apart = order.filter((w, n) => !order.slice(0, n).some((x) => alike(x, w)));
     const heard = i > 0 && !p.paused?.listen;
@@ -166,7 +171,7 @@ function exercisesFor(batch: KnownWord[], p: Profile, random: Random): Task[] {
       first,
       // Two pairs would be a guess, and one is none at all.
       pairs: apart.length > 2 ? [pairsOf(apart, WORDS + '.pairs' + (i || ''), heard)] : [],
-      last: found(order),
+      last: found(order, card),
     };
   });
   const tasks = (asked: Asked[]) => asked.map((a) => a.task);
@@ -174,6 +179,7 @@ function exercisesFor(batch: KnownWord[], p: Profile, random: Random): Task[] {
   if (!b) {
     const again = found(
       a.last.map((x) => x.word),
+      undefined,
       a.last
     );
     return [...tasks(a.first), ...a.pairs, ...tasks(a.last), ...tasks(again)];
@@ -188,7 +194,14 @@ function exercisesFor(batch: KnownWord[], p: Profile, random: Random): Task[] {
 }
 
 /** A lesson about these words. One that was left halfway goes on. */
-function compose(id: string, title: Label, words: KnownWord[], p: Profile, now: number): Lesson {
+function compose(
+  id: string,
+  title: Label,
+  words: KnownWord[],
+  p: Profile,
+  now: number,
+  focus?: KnownWord
+): Lesson {
   const saved = p.sessions[id]?.lesson;
   if (saved) return saved;
   return {
@@ -197,7 +210,7 @@ function compose(id: string, title: Label, words: KnownWord[], p: Profile, now: 
     actor: 'szarlotka',
     title,
     goal: bi('Выучи новые и вспомни старые.', 'Learn new ones and recall the old ones.'),
-    tasks: exercisesFor(words.slice(0, SIZE), p, dice(seedOf(p, now, id))),
+    tasks: exercisesFor(words.slice(0, SIZE), p, dice(seedOf(p, now, id)), focus),
   };
 }
 
@@ -240,7 +253,7 @@ export function lessonWith(
     p,
     now
   );
-  return compose('word.' + pl, pl, [...new Set([word, ...learned, ...near])], p, now);
+  return compose('word.' + pl, pl, [...new Set([word, ...learned, ...near])], p, now, word);
 }
 
 /** What goes on after a lesson about words: more of the same, if something in it is new or due. */

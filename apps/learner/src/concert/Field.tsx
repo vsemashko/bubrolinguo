@@ -1,5 +1,5 @@
 import React from 'react';
-import { Platform, StyleSheet, View } from 'react-native';
+import { Platform, StyleSheet, View, type TextInput as NativeInput } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Key } from '../ui/Key';
 import { motion } from '../ui/motion';
@@ -73,6 +73,7 @@ export function Field({
   onSubmit,
   onListen,
   loud,
+  inputRef,
 }: {
   lang: Lang;
   text: string;
@@ -90,6 +91,7 @@ export function Field({
   onListen?: () => void;
   /** Speaking is what the exercise is for. */
   loud: boolean;
+  inputRef?: React.Ref<NativeInput>;
 }) {
   const t = tr(lang);
   const room = useRoom();
@@ -98,8 +100,9 @@ export function Field({
     <View style={{ gap: 9 }}>
       <View>
         <TextInput
+          ref={inputRef}
           value={text}
-          autoFocus={hasKeys}
+          autoFocus={hasKeys && !mark && !listening}
           editable={!disabled && !mark && !listening}
           autoCorrect={false}
           autoCapitalize="none"

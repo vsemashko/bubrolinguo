@@ -97,11 +97,15 @@ const wanted = (word: Word, forms?: Forms) =>
 
 /** How a word begins, but never so much of a short one that it would be the answer. */
 function begins(pl: string, letters: number): Label {
-  const [word] = pl.split(' ');
+  const [word, more] = pl.split(' ');
   if (word.length <= 3)
     return bi(
-      'В нём ' + ['одна буква', 'две буквы', 'три буквы'][word.length - 1] + '.',
-      'It has ' + ['one letter', 'two letters', 'three letters'][word.length - 1] + '.'
+      (more ? 'В первом слове ' : 'В нём ') +
+        ['одна буква', 'две буквы', 'три буквы'][word.length - 1] +
+        '.',
+      (more ? 'The first word has ' : 'It has ') +
+        ['one letter', 'two letters', 'three letters'][word.length - 1] +
+        '.'
     );
   const start = '„' + pl.slice(0, letters) + '…”';
   return bi('Начинается на ' + start, 'It starts with ' + start);

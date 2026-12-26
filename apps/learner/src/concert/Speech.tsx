@@ -5,6 +5,7 @@ import { motion } from '../ui/motion';
 import { c } from '../ui/paint';
 import { hasPicture, Picture } from '../ui/Picture';
 import { Span, Text } from '../ui/Text';
+import { useFlat, useRoom } from '../ui/Theme';
 import { beside, gap, laidOut, solved } from './aloud';
 import { Blank } from './Blank';
 import { Following } from './Following';
@@ -140,9 +141,15 @@ export function Sentence({
 }) {
   const text = t.context ?? t.prompt;
   const written = local(text, lang);
+  const flat = useFlat();
+  const keyboard = useRoom() === 'tight' && !flat;
   const picture =
-    t.shows && hasPicture(t.shows) ? (
-      <Picture name={t.shows} live={reduced === false} style={ui.picture} />
+    t.shows && hasPicture(t.shows) && !(small && keyboard) ? (
+      <Picture
+        name={t.shows}
+        live={reduced === false}
+        style={[ui.picture, small && ui.smallPicture]}
+      />
     ) : null;
   const length = small ? 200 : written.length;
   if (typeof text !== 'string')
@@ -208,6 +215,7 @@ const ui = StyleSheet.create({
   letter: { fontSize: 15.5, lineHeight: 23, fontWeight: '500' },
   corner: { position: 'absolute', right: 10, bottom: 8 },
   picture: { width: 212, maxWidth: '100%' },
+  smallPicture: { width: 116 },
   filled: { color: c.rightInk, fontWeight: '800' },
   slow: { color: c.soundText, fontWeight: '800' },
 });

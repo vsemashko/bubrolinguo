@@ -31,6 +31,7 @@ import { Field, Microphone } from './Field';
 import { Foot, Friends, Tool, type Mood } from './Foot';
 import { hostOf } from './finish/opening-facts';
 import { useGloss } from './Gloss';
+import { sameWords } from './grade';
 import { focus, release, useKeys } from './keys';
 import { localServer, log as note } from './log';
 import { marks } from './marks';
@@ -41,6 +42,7 @@ import { Alone, Frame, Scene, Sheet, Talkers, useBody } from './Scene';
 import { Scroller } from './Scroller';
 import { actors, local, type Lang, type Line } from './schema';
 import { Letter, Sentence, SpokenLine } from './Speech';
+import { wordToSpell } from './spelling';
 import { Spoken } from './Spoken';
 import { completed, framed, isActor, onAir } from './tale';
 import { Troupe } from './Troupe';
@@ -51,6 +53,7 @@ import { useTutor } from './useTutor';
 import { Verdict } from './Verdict';
 import { useVoice } from './voice';
 import { clipKey, companion, taskActor } from './voice-profiles';
+import { WordAnswer } from './WordAnswer';
 import { tileWord } from './words';
 
 /** An exercise has slid in, and then there is a breath. */
@@ -106,6 +109,7 @@ export function Player({
 }: Props) {
   const { lesson, input, result, log, deadline, preview } = session;
   const t = currentTask(session);
+  const spelling = wordToSpell(t);
   const tr = (ru: string, en: string) => (lang === 'ru' ? ru : en);
   const { width, height } = useWindowDimensions();
   const wide = useWide();
@@ -137,13 +141,14 @@ export function Player({
     clips,
     {
       complete(text) {
+        if (spelling) return sameWords(spelling, text);
         if (t.kind !== 'speak') return false;
         const { verdict, note } = evaluate(t, { ...input, text, mode: 'keys' }, accepted);
         // The browser often finds the right ending of the last word a moment later.
         return verdict === 'correct' && !note;
       },
       compare(browser, own) {
-        const expected = t.kind === 'speak' ? t.answers[0] : '';
+        const expected = t.kind === 'speak' ? t.answers[0] : (spelling ?? '');
         void note({ kind: 'speech', task: t.id, expected, browser, own });
       },
     }
@@ -232,8 +237,9 @@ export function Player({
   const paired = t.kind === 'pairs';
   const gallery = 'options' in t && t.options.some((o) => typeof o === 'object' && 'shows' in o);
   const oneTap = instant(t) || paired;
-  const canCheck = ready(t, input);
+  const canCheck = ready(t, input, accepted);
   const retry = result?.verdict === 'retry';
+  const forgot = spelling && retry && !input.text.trim();
   const compare = result?.verdict === 'compare';
   /** Right answers in a row before this one. */
   const before = log.length - 1 - log.findLastIndex((a) => a.verdict !== 'correct');
@@ -306,7 +312,7 @@ export function Player({
       return true;
     }
     if (key !== 'Enter' || focus() === 'control') return;
-    if (aloud && !result) listen();
+    if ((aloud || (spelling && voice.listening)) && !result) listen();
     else submit();
     return true;
   });
@@ -403,7 +409,7 @@ export function Player({
         word={
           right && 'answers' in t ? (result.answer ?? said(t, input)) : result && keyText(t, lang)
         }
-        small={bank?.small}
+        small={bank?.small || (!!spelling && !wide && height < 620)}
       />
     );
   }
@@ -433,13 +439,15 @@ export function Player({
   function tools() {
     if (timed || check || master) return [];
     const all: (ComponentProps<typeof Tool> & { spare?: boolean })[] = [];
-    if (t.kind === 'flash' && !input.text)
+    const emptyCard = t.kind === 'flash' && !input.text.trim();
+    if (emptyCard)
       all.push({
         icon: 'refresh',
         label: tr('Не помню', 'I forgot'),
         onPress: () => answer({ verdict: 'retry' }),
+        disabled: voice.listening || waiting,
       });
-    else if (!hinted)
+    if (!hinted && (!emptyCard || spelling))
       all.push({
         icon: 'bulb-outline',
         label: tr('Подсказка', 'Hint'),
@@ -538,7 +546,10 @@ export function Player({
   /** Tiles say themselves what to do with them. */
   const cramped = !wide && room !== 'full' && !!bank?.small;
   // The more there is to read, the more of the stage belongs to it.
-  const narrow = bank?.small || (!sound && local(t.context ?? '', lang).length > 110);
+  const narrow =
+    bank?.small ||
+    (!!spelling && width < 370) ||
+    (!sound && local(t.context ?? '', lang).length > 110);
   return (
     <View
       ref={frame}
@@ -549,7 +560,7 @@ export function Player({
         id={home ? actors[home] : onStage}
         reduced={reduced}
         lit={!!mood && mood !== 'wrong'}
-        held={!!result}
+        held={!!result && !forgot}
         size={paired || gallery ? 'low' : tallest ? 'high' : 'usual'}
         narrow={narrow}
         figure={talk || paired || pair || letter ? undefined : figure}
@@ -653,10 +664,15 @@ export function Player({
                     'Не удалось воспроизвести. Можно открыть текст.',
                     'Audio unavailable. You can read the transcript.'
                   ),
-                  mic: tr(
-                    'Микрофон недоступен. Впиши ответ.',
-                    'Microphone unavailable. Type your answer.'
-                  ),
+                  mic: spelling
+                    ? tr(
+                        'Микрофон недоступен. Впиши ответ или собери его по буквам.',
+                        'Microphone unavailable. Type your answer or use the letters.'
+                      )
+                    : tr(
+                        'Микрофон недоступен. Впиши ответ.',
+                        'Microphone unavailable. Type your answer.'
+                      ),
                   silent: tr(
                     'Ничего не слышно. Попробуй ещё раз или напиши ответ.',
                     'Nothing was heard. Try again or type your answer.'
@@ -682,7 +698,17 @@ export function Player({
               pairSound={(match, n) => sounds.cue(match ? 'right' : 'wrong', n)}
               showText={withText}
             />
-          ) : aloud ? (
+          ) : spelling && !disabled ? (
+            <WordAnswer
+              {...{ lang, input, voice }}
+              answer={spelling}
+              ready={canCheck}
+              heard={!!heard && heard === input.text}
+              onInput={setInput}
+              onListen={listen}
+              onSubmit={submit}
+            />
+          ) : forgot ? null : aloud ? (
             <Microphone
               {...{ lang, listening: voice.listening, hearing: voice.hearing }}
               onPress={listen}
@@ -724,7 +750,7 @@ export function Player({
             play={voice.canSpeak ? play : undefined}
             speaking={voice.speaking}
             onProtest={
-              retry && isText && (mode === 'keys' || arguable(t, input)) && !preview
+              retry && isText && canCheck && (mode !== 'bank' || arguable(t, input)) && !preview
                 ? () => advance({ verdict: 'correct', learn: true })
                 : undefined
             }

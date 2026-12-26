@@ -1,10 +1,5 @@
 import React from 'react';
-import {
-  Text as NativeText,
-  TextInput as NativeInput,
-  type TextInputProps,
-  type TextProps,
-} from 'react-native';
+import { Text as NativeText, TextInput as NativeInput, type TextProps } from 'react-native';
 import { web } from './motion';
 import { c, face } from './paint';
 import { polishIn, tied } from './type';
@@ -37,6 +32,6 @@ export const Mixed = ({
     ))}
   </Text>
 );
-export const TextInput = ({ style, ...props }: TextInputProps) => (
+export const TextInput = ({ style, ...props }: React.ComponentPropsWithRef<typeof NativeInput>) => (
   <NativeInput placeholderTextColor={c.muted} {...props} style={[base, style]} />
 );

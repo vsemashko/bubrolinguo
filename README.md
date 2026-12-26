@@ -9,6 +9,10 @@ whose exercises change every time they are opened, video calls with the
 characters, a practice hub and a dictionary with a living picture for every word. The [runbook](apps/learner/RUNBOOK.md#the-course)
 says how it works and how to add to it.
 
+In **Dictionary**, open a word and choose **A lesson with this word**. After
+seeing the word and matching pairs, you can type it, dictate it or build it
+letter by letter. Switch methods before checking the answer to edit the same draft.
+
 ## Try Cichy koncert
 
 Open [the Polish lesson prototype](http://127.0.0.1:8086/?concert=1) in the
