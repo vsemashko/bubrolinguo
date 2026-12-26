@@ -757,6 +757,13 @@ Zod 3, while the [collection validation fix](https://github.com/advisories/GHSA-
 requires 4.6.6 or later. When changing the CLI, recheck its resolved version with
 `npm ls zod`, DevTools plugin validation, and both web exports before dropping the override.
 
+Expo 55 requests glob 13 and minimatch 10. TypeScript ESLint requests minimatch 9.
+The [glob fix](https://github.com/advisories/GHSA-qxr8-q827-836c) and
+[minimatch fix](https://github.com/advisories/GHSA-c859-jr93-m5j4) require newer
+major versions. The root overrides target only those ranges so older consumers
+retain the callable glob 7 and minimatch 3 APIs. When upgrading Expo or ESLint,
+check `npm ls glob minimatch`, workspace discovery, lint and both web exports.
+
 A lockfile-based `npm ci --ignore-scripts` was run successfully; non-destructive stack startup plus local migration push returned up-to-date and preserved test progress. Two separate fresh environments remain unverified. Native Xcode build warnings originate in vendor nullability declarations and build script dependency annotations; they were not disabled. Source formatting and the final transient-language notice fix were followed by type/lint/domain/import checks; native evidence names the exact observed artifact.
 
 After **any** `npm ci` or replacement of node_modules, rerun the documented `pod install` before xcodebuild. ExpoSQLite copies its vendored header during CocoaPods evaluation; stale Pods with freshly replaced node_modules otherwise produce missing exsqlite3 symbol errors. The clean-install rerun exposed this and the native preparation step repairs it without touching learner data.
