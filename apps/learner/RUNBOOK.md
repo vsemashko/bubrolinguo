@@ -9,6 +9,16 @@ topics, Meetings and plans, and Home and neighbours. It uses the same player, ch
 on the device. The [course plan](../../docs/superpowers/specs/2026-12-24-course-plan-design.md)
 explains the levels and lesson types.
 
+### On a phone, through Tailscale
+
+`tailscale serve --bg --https=8086 http://127.0.0.1:8086` opens the running course at
+`https://<this Mac>.<tailnet>.ts.net:8086` for the devices of the tailnet, and not for the
+internet. It outlives a restart; `tailscale serve --https=8086 off` ends it. The server itself
+still listens on this Mac only. The AI check, speech recognition and the log answer the owner
+of the Mac alone: [local-request.mjs](scripts/local-request.mjs) compares the user whom
+Tailscale names in the request with the one signed in here. Every browser keeps progress of
+its own, so a phone starts from the beginning.
+
 ### Lessons
 
 - Lessons are data in [topic-01](src/course/topic-01/) and [topic-02](src/course/topic-02/). A unit has six short ones, ten
@@ -191,12 +201,14 @@ explains the levels and lesson types.
   its end its last syllable slips into the next line. [voice-sample.py](scripts/voice-sample.py)
   cleans a recording, brings its tone half of the way to the common one and adds the
   silence. Run it for every new sample, and put its text into `voices.json`.
-- Every line is levelled to -21 LUFS, and gasps between words are softened. The last
+- Every line is levelled to -21 LUFS, with only its peaks held down (a rough voice like
+  Rudek's was up to 3 dB too quiet without that), and gasps between words are softened. The last
   consonant of „list” is a faint click after a gap: `trimmed` looks for it, a plain
   threshold cuts it off.
 - In a whole sentence Whisper guesses a garbled first word from the rest and calls it
   right. The script lets it hear the first 0.6 and 0.9 seconds alone, which shows such a
-  word. Lines that never pass are named at the end: `listen to`.
+  word. Lines that never pass are named at the end: `listen to`. „Rutku” for „Rudku” is
+  right: that is how it is pronounced.
 - What the model misreads as it is written goes into `SPELL`: „Dzejson” is given as „Jason”.
 - What has no recording is read by the browser in its own Polish voice.
 - A talk whose lines are all recorded begins by itself and stops at the answer. After a

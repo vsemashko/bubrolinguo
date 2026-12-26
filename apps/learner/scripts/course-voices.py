@@ -22,6 +22,7 @@ import soundfile as sf
 from mlx_audio.tts.utils import load
 from mlx_whisper import transcribe
 from mlx_whisper.tokenizer import get_tokenizer
+from scipy.ndimage import minimum_filter1d, uniform_filter1d
 from scipy.signal import lfilter, resample_poly
 
 here = pathlib.Path(__file__).resolve().parent
@@ -135,6 +136,13 @@ def loudness(wave):
     return -0.691 + 10 * np.log10(power[power > power.mean() * 0.1].mean())
 
 
+def held(wave, top=0.84):
+    """Turns down only the peaks, for 10 ms each: a rough voice has high ones and would stay too quiet."""
+    size = rate // 100
+    gain = np.minimum(1, top / np.maximum(np.abs(wave), 1e-9))
+    return (wave * uniform_filter1d(minimum_filter1d(gain, size), size)).astype(np.float32)
+
+
 def trimmed(wave):
     """Without the silence around the voice, and as loud as every other line."""
     step = rate // 100
@@ -146,7 +154,7 @@ def trimmed(wave):
     after = level[loud[-1] : loud[-1] + 40] > max(level.max() * 0.004, 0.0004)
     end = loud[-1] + max(13, np.flatnonzero(after)[-1] + 4)
     wave = wave[max(0, loud[0] - 6) * step : end * step].copy()
-    wave *= min(10 ** ((LOUD - loudness(wave)) / 20), 0.84 / np.abs(wave).max())
+    wave = held(wave * 10 ** ((LOUD - loudness(wave)) / 20))
     edge = np.linspace(0, 1, step)
     wave[:step] *= edge
     wave[-step:] *= edge[::-1]

@@ -1,5 +1,6 @@
 import { Platform } from 'react-native';
 import type { Verdict } from './engine';
+import { ownServer } from './own-server';
 import type { Lang } from './schema';
 
 type Entry =
@@ -8,8 +9,7 @@ type Entry =
   | { kind: 'lesson'; lesson: string; ms: number; tasks: number; wrong: string[] };
 
 /** The page was opened from the local server, which also runs the AI check and keeps the log. */
-export const localServer =
-  Platform.OS === 'web' && ['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname);
+export const localServer = Platform.OS === 'web' && ownServer(window.location.hostname);
 
 export async function log(entry: Entry) {
   if (!localServer) return false;
