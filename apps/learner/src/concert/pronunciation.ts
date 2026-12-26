@@ -56,7 +56,8 @@ export async function rateTake(
   const request = new AbortController();
   const cancel = () => request.abort();
   signal.addEventListener('abort', cancel, { once: true });
-  const timer = setTimeout(cancel, 12000);
+  // Give the local worker its 20 s cold-start window plus time for transport.
+  const timer = setTimeout(cancel, 22_000);
   show({ band: 'pending' });
   let result: Rating | undefined;
   try {

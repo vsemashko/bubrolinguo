@@ -158,3 +158,26 @@ test('five read-aloud prompts come from different existing speakers and only rat
     { close: 2, judged: 4, skipped: 1 }
   );
 });
+
+test('a cold model may take longer than twelve seconds, but a stalled comparison still ends', async (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const result: (Rating | undefined)[] = [];
+  const request = rateTake(
+    blob,
+    reference,
+    new AbortController().signal,
+    (value) => result.push(value),
+    async (_, options) =>
+      new Promise<Response>((_, reject) => {
+        options.signal!.addEventListener('abort', () => reject(new Error('timeout')), {
+          once: true,
+        });
+      })
+  );
+  t.mock.timers.tick(15000);
+  await new Promise(setImmediate);
+  assert.deepEqual(result, [{ band: 'pending' }]);
+  t.mock.timers.tick(8000);
+  await request;
+  assert.equal(result.at(-1)?.band, 'unavailable');
+});
