@@ -20,6 +20,11 @@ office, a clinic or pharmacy, the post office, on public transport, at a checkou
 when renting a flat and when using a bank. Each theme has 20 new entries and ten
 related words from the rest of the course.
 
+In **Dictionary → Themes → Phrases**, try **Quick replies** for short answers like
+*No raczej!* or **Calls and meetups** for making plans. Seven conversation and
+idiom themes add 140 expressions. Open a card to see a short exchange and a note
+on tone or usage. Turn on **Translation** to see how each line sounds in context.
+
 In **Dictionary**, open an entry and choose **A lesson with this word**.
 Expressions open in **Words** mode. Tap the suggested words in order, drag
 to reorder them or tap a selected word to remove it. You can also type,

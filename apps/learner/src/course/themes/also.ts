@@ -28,6 +28,35 @@ export const also: Record<string, string> = {
   'daily-bank': `
     umowa; konto; przelew; bank; karta; bankomat; aplikacja; zalogować się; hasło; transakcja
   `,
+  'chat-replies': `
+    niestety; spoko; serio; no właśnie; no co ty; daj spokój; bez przesady; nie ma sprawy;
+    no weź; nie ma mowy
+  `,
+  'chat-plans': `
+    coś mi wypadło; co słychać; jak leci; dać znać; umówić się; innym razem; nie dam rady;
+    przełożyć; na razie; trzymaj się
+  `,
+  'chat-flow': `
+    chodzi mi o; dobrze rozumiem, że; mieć na myśli; w ogóle; przy okazji; w każdym razie;
+    na przykład; z drugiej strony; wejść w słowo; zmienić temat
+  `,
+  'chat-support': `
+    dzięki, że; trzymać kciuki; spokojna głowa; dać radę; poradzić sobie; poprawić humor;
+    przejmować się; zrobić przykrość; zgadzać się; trzymaj się
+  `,
+  'idioms-busy': `
+    zajęty; mieć na głowie; mieć pełne ręce roboty; od ręki; w samą porę; od razu;
+    od czasu do czasu; zdążyć; spieszyć się; krok po kroku
+  `,
+  'idioms-mood': `
+    wstydzić się; wstać lewą nogą; mieć muchy w nosie; wyjść z siebie; działać na nerwy;
+    zachować zimną krew; wpaść w złość; wziąć się w garść; mieć dość; dumny jak paw
+  `,
+  'idioms-talk': `
+    dogadać się; trzymać język za zębami; mieć na końcu języka; owijać w bawełnę;
+    prosto z mostu; lać wodę; dotrzymać słowa; rzucać słowa na wiatr; robić z igły widły;
+    wziąć do siebie
+  `,
   food: `
     woda; jeść; pić; jedzenie; dodać; wino; przygotować; kawa; kawałek; ilość; słodki; piwo;
     domowy; ryba; obiad; zdrowy; kuchnia; naturalny; gorący; jajo; stół; kolacja; nóż; herbata;
@@ -129,7 +158,8 @@ export const also: Record<string, string> = {
     chusteczka; wątroba; nerka; połykać; rejestracja;
     umówić się na wizytę; lekarz rodzinny; teleporada; przełożyć wizytę; odwołać wizytę;
     zrealizować receptę; zamiennik; poradnia; rejestracja telefoniczna; poczekalnia;
-    odebrać wyniki badań; farmaceuta; kod e-recepty; bez recepty; apteka dyżurna
+    odebrać wyniki badań; farmaceuta; kod e-recepty; bez recepty; apteka dyżurna;
+    wracaj do zdrowia
   `,
   body: `
     oko; ręka; głowa; serce; ciało; siła; twarz; krew; język; noga; silny; włosy; sen; ludzki;
@@ -149,7 +179,8 @@ export const also: Record<string, string> = {
     dziecięcy; pocałunek; urodzenie; lalka; kłótnia; uroczystość; troska; opiekun;
     wyprowadzać się; kołysanka; awantura; wigilia; imieniny; gra planszowa; huśtawka;
     złożyć życzenia; czarna owca; nosić na rękach; wejść na głowę; żyć jak pies z kotem;
-    jak dwie krople wody; rozejść się; krewny
+    jak dwie krople wody; rozejść się; krewny;
+    dobrze, że jesteś; możesz na mnie liczyć
   `,
   feelings: `
     zły; lubić; kochać; podobać się; serce; związek; miłość; bać się; głupi; sprawić; miły;
@@ -176,7 +207,9 @@ export const also: Record<string, string> = {
     wyjść z siebie; zadzierać nosa; mieć bzika na punkcie; bratnia dusza;
     w gorącej wodzie kąpany; uparty jak osioł; dumny jak paw; wpaść w oko;
     cicha woda brzegi rwie; samotność; wrażliwość; obojętność; rozkosz; frajer; chytry; dojrzały;
-    zarozumiały
+    zarozumiały;
+    przykro mi; być w siódmym niebie; kamień spadł mi z serca; ręce mi opadają;
+    nie mogę się doczekać
   `,
   behaviour: `
     przeprosić; zasada; miły; ukryć; kazać; traktować; popełnić; zmusić; szacunek; śmiać się;
@@ -193,7 +226,8 @@ export const also: Record<string, string> = {
     zachować zimną krew; dusza towarzystwa; mieć grubą skórę; robić dobrą minę do złej gry;
     patrzeć przez palce; wejść na głowę; mieć serce na dłoni; zadzierać nosa;
     chodzić własnymi drogami; w gorącej wodzie kąpany; uparty jak osioł; robić z igły widły;
-    szukać dziury w całym; tolerancja; skłonny; nadużywać; niedbały; kpić
+    szukać dziury w całym; tolerancja; skłonny; nadużywać; niedbały; kpić;
+    puścić mimo uszu; iść w zaparte; mieć ostatnie słowo
   `,
   talk: `
     nie; tak; mówić; powiedzieć; pan; no; prosić; pani; prawda; dziękować; dzięki; pomóc; można;
@@ -225,7 +259,9 @@ export const also: Record<string, string> = {
     żyć jak pies z kotem; drzeć koty; bratnia dusza; owijać w bawełnę; rzucać słowa na wiatr;
     lać wodę; co ma piernik do wiatraka; dolać oliwy do ognia; nie mój cyrk, nie moje małpy;
     prosto z mostu; kto pyta, nie błądzi; prawdziwych przyjaciół poznaje się w biedzie;
-    kontrowersyjny; sprzeciwić się; potępić; dopytać; wypytać; wygadać się; zagadać; ubliżać
+    kontrowersyjny; sprzeciwić się; potępić; dopytać; wypytać; wygadać się; zagadać; ubliżać;
+    no raczej; o co chodzi; w sensie; daj mi dokończyć; o wilku mowa; tak między nami;
+    trafić w sedno
   `,
   mind: `
     wiedzieć; myśleć; może; rozumieć; prawda; znać; pamiętać; pewnie; pewien; na pewno; myśl;
@@ -241,7 +277,8 @@ export const also: Record<string, string> = {
     moim zdaniem; z mojego punktu widzenia; o ile wiem; załapać; czaić;
     chodzić z głową w chmurach; mieć głowę na karku; mieć nosa; mieć na końcu języka;
     patrzeć przez różowe okulary; spaść z księżyca; nie w ciemię bity; pójść po rozum do głowy;
-    uprzedzenie; stereotyp; uwzględnić; rozmyślić się; zamyślić się
+    uprzedzenie; stereotyp; uwzględnić; rozmyślić się; zamyślić się;
+    w sumie; coś w tym jest; nie mam zielonego pojęcia
   `,
   holidays: `
     gość; szczęście; zaprosić; święty; impreza; przyjęcie; obóz; życzyć; urodziny; ksiądz;
@@ -270,7 +307,8 @@ export const also: Record<string, string> = {
     pilny; odnieść sukces; spełnić oczekiwania; wprowadzić zmiany; wziąć się do pracy;
     wziąć na siebie; dotrzymać terminu; przejąć inicjatywę; fucha; mieć pełne ręce roboty;
     bez pracy nie ma kołaczy; gdzie kucharek sześć, tam nie ma co jeść; dyskryminacja; dorobić;
-    owocny
+    owocny;
+    mieć urwanie głowy; na już; dobra robota; wyrobić się w czasie
   `,
   business: `
     firma; sprzedać; udział; interes; klient; zarobić; właściciel; partner; dostarczyć; oferować;
@@ -330,7 +368,8 @@ export const also: Record<string, string> = {
     nauczycielka; matematyka; odmiana; literatura; fizyka; chemia; prezentacja; zaznaczyć;
     filozofia; poprawa; mówienie; zdalny; obliczyć; przedszkole; popełnić błąd; zrobić postępy;
     nabrać wprawy; zadać pytanie; piątka; lać wodę; od deski do deski; krok po kroku;
-    bez pracy nie ma kołaczy; kto pyta, nie błądzi; przepisać; wypisać; przerobić; odrobić
+    bez pracy nie ma kołaczy; kto pyta, nie błądzi; przepisać; wypisać; przerobić; odrobić;
+    mieć tremę; iść na łatwiznę
   `,
   science: `
     ziemia; moc; działanie; źródło; proces; nauka; przeprowadzić; wysokość; jednostka; misja;
@@ -353,7 +392,8 @@ export const also: Record<string, string> = {
     link; licencja; laptop; prywatność; awaria; gniazdko; kabel; głośnik; zdalny;
     sztuczna inteligencja; załącznik; w załączniku; bajer; nawalić; mysz; abonament;
     wylogować się; nie mogę się zalogować; infolinia; skaner; zeskanować kod kreskowy;
-    przelew na telefon
+    przelew na telefon;
+    zaraz oddzwonię; do usłyszenia; odezwij się
   `,
   goals: `
     problem; sposób; plan; wygrać; potrafić; stworzyć; walczyć; zdobyć; zamierzać; nagroda;
@@ -361,7 +401,8 @@ export const also: Record<string, string> = {
     przygotowanie; postęp; osiągnięcie; perspektywa; strategia; zaangażować się; umożliwić;
     zrealizować; zdobycie; oszczędzać; trudność; potencjał; priorytet; rozwijać; podjąć decyzję;
     ponieść porażkę; odnieść sukces; osiągnąć cel; rozwiązać problem; stawić czoła;
-    zrobić postępy; podjąć ryzyko; dać z siebie wszystko; mieć na celu; słomiany zapał
+    zrobić postępy; podjąć ryzyko; dać z siebie wszystko; mieć na celu; słomiany zapał;
+    tak trzymaj; jeszcze nic straconego; wierzę w ciebie
   `,
   city: `
     miasto; droga; jechać; samochód; prowadzić; przejść; ruch; ulica; szpital; kościół; budynek;
@@ -376,7 +417,8 @@ export const also: Record<string, string> = {
     przesiąść się; podjechać; dworzec; rejestracja;
     tramwaj; pętla; bilet miesięczny; bilet jednorazowy; przystanek na żądanie;
     komunikacja zastępcza; jechać z przesiadką; jechać na gapę; punkt odbioru; wpłatomat;
-    urząd skarbowy
+    urząd skarbowy;
+    rzut beretem; utknąć w korku
   `,
   travel: `
     świat; wrócić; droga; jechać; kraj; zabrać; góra; pokój; państwo; powrót; lecieć; przyjechać;
@@ -457,7 +499,8 @@ export const also: Record<string, string> = {
     przyłączyć się; fotografia; wyprawa; gitara; polowanie; pasja; kawał; lalka; wstęp; zagadka;
     komiks; słuchawki; zwiedzać; namiot; wypożyczyć; atrakcja; opalać się; bałwan; sadzić; narty;
     łyżwy; wspinać się; powieść; czasopismo; dusza towarzystwa; mieć bzika na punkcie;
-    przejść się; bańka
+    przejść się; bańka;
+    wyskoczymy na kawę
   `,
   sport: `
     grać; siła; gra; walczyć; walka; punkt; ruch; wynik; zespół; zdobyć; atak; klub; zaatakować;
@@ -539,7 +582,9 @@ export const also: Record<string, string> = {
     w międzyczasie; siódmy; poranek; aktualnie; rozkład jazdy; sylwester; świt; zmierzch;
     pora roku; na bieżąco; dojść do skutku; dotrzymać terminu; musztarda po obiedzie;
     w mgnieniu oka; lepiej późno niż wcale; wyrobić; przeczekać; odczekać; zaspać;
-    zasiedzieć się; kalendarz; od czasu do czasu
+    zasiedzieć się; kalendarz; od czasu do czasu;
+    masz chwilę; jak ci pasuje; jestem w drodze; trochę się spóźnię; na ostatnią chwilę;
+    na styk
   `,
   links: `
     i; że; jak; a; ale; który; czy; tylko; jeśli; by; bo; więc; kiedy; też; gdy; dlaczego; bez;

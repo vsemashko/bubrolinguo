@@ -687,7 +687,7 @@ export const gaps: Record<string, Gap> = {
     'szok | urlop | ślub',
   ],
   startować: [
-    'W biegu ___ trzysta osób, a do mety dobiegło tylko dwieście.',
+    'W tym biegu ___ trzysta osób, a do mety dobiegło tylko dwieście.',
     'startowało | wygrało | dojechało',
   ],
   zmęczony: [

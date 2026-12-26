@@ -60,6 +60,13 @@ import * as dailyTransit from './parts/daily-transit.ts';
 import * as dailyCheckout from './parts/daily-checkout.ts';
 import * as dailyRent from './parts/daily-rent.ts';
 import * as dailyBank from './parts/daily-bank.ts';
+import * as chatReplies from './parts/chat-replies.ts';
+import * as chatPlans from './parts/chat-plans.ts';
+import * as chatFlow from './parts/chat-flow.ts';
+import * as chatSupport from './parts/chat-support.ts';
+import * as idiomsBusy from './parts/idioms-busy.ts';
+import * as idiomsMood from './parts/idioms-mood.ts';
+import * as idiomsTalk from './parts/idioms-talk.ts';
 import * as often01 from './parts/often-01.ts';
 import * as often02 from './parts/often-02.ts';
 import * as often03 from './parts/often-03.ts';
@@ -154,6 +161,13 @@ export const parts = {
   'daily-checkout': dailyCheckout,
   'daily-rent': dailyRent,
   'daily-bank': dailyBank,
+  'chat-replies': chatReplies,
+  'chat-plans': chatPlans,
+  'chat-flow': chatFlow,
+  'chat-support': chatSupport,
+  'idioms-busy': idiomsBusy,
+  'idioms-mood': idiomsMood,
+  'idioms-talk': idiomsTalk,
   'often-01': often01,
   'often-02': often02,
   'often-03': often03,

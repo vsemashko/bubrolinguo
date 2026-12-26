@@ -425,11 +425,9 @@ def verb(word):
         out['now'] = ['', '', out['now'][2], '', '', out['now'][5]]
         out['order'] = ['', '', '']
         all_ = [x for x in all_ if not any(part & {'pri', 'sec'} for part in x[1][1:])]
-    if word == 'być':
-        # The only verb with a future of its own.
-        out['future'] = [
-            next(f for f, tag, _ in all_ if 'bedzie' in tag[0] and n in tag[1] and p in tag[2]) for n, p in people
-        ]
+    if lemma == 'być':
+        # Być keeps its own future in expressions too, e.g. „będę w siódmym niebie”.
+        out['future'] = [full(form('bedzie', n, p)) for n, p in people]
     shown = [f for key in ('now', 'future', 'past', 'order') for f in out.get(key, [])]
     # I and you in the past, and would. A neuter „I” exists on paper only.
     whole = [

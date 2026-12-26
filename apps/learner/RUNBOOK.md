@@ -144,7 +144,7 @@ Tailscale names in the request with the one signed in here.
   two wrong ones in the same form. Exactly one may fit, and a joke counts as fitting.
   So give new sentences to somebody without the key. `npm test` checks that all of
   them are there and that their words have a translation, but not the meaning.
-- The 61 **themes** (health, food, money, family and so on) are lists of words in
+- The 68 **themes** (health, food, money, family and so on) are lists of words in
   [themes/index.ts](src/course/themes/index.ts), and each stands in one of eight sections. A word is
   in every theme that it fits: those written for another place come from `themes/also.ts`. The page
   of a word names all its themes, and a tap opens one. What a theme brings itself, because no lesson has it, is in `themes/parts/<theme>.ts`: the words, a
@@ -161,11 +161,17 @@ Tailscale names in the request with the one signed in here.
   phrases such as *wypełniłam wniosek* and *urzędu skarbowego*. For noun phrases,
   `PAIRS` in the forms generator inflects the adjective too. Use `TAILS` when only the
   first noun changes.
-- The section **Phrases** holds what words do together: collocations, phrases for essays and
-  letters, everyday speech, idioms and proverbs. An expression is a word like any other. Its forms
-  are made from its first verb („podjęła decyzję”), its exercises offer other expressions of the
-  same kind, and half of its gaps ask only for the key word. A new expression with a verb needs
-  nothing in `word-forms.py` unless it happens to things only („wejść w życie”).
+- **Phrases** includes everyday conversation, idioms, collocations, written
+  expressions and proverbs. Each of the four `chat-*` and three new `idioms-*`
+  themes starts with 20 expressions and links to ten existing cards. Each new
+  entry has a short exchange under **In real life**, a note on usage, translations
+  and a gap in context. Keep valid alternative replies in `also` and use `like`
+  to separate similar meanings when choosing distractors.
+- In an idiom that starts with an infinitive, `verb` inflects the first word and
+  keeps the rest of the phrase. This includes the future of *być*, as in
+  *będę w siódmym niebie*. Use `other` for fixed replies like *o wilku mowa*.
+  For a phrase whose subject can only be a thing, see `THINGS_ONLY` in
+  [word-forms.py](scripts/word-forms.py).
 - The **3000 most used words** stand in [often.ts](src/course/themes/often.ts), the most used one
   first, and the dictionary shows them a hundred at a time. The ranking comes from two lists of
   frequencies, wordfreq for writing and FrequencyWords (OpenSubtitles) for speech, both CC BY-SA

@@ -80,6 +80,41 @@ test('what holds words together has a section of its own', () => {
   }
 });
 
+test('everyday expressions have a dialogue, a usage note and a playable example', async () => {
+  const spoken = themesIn('phrases');
+  for (const [id, sample] of [
+    ['chat-replies', 'no raczej'],
+    ['chat-plans', 'zaraz oddzwonię'],
+    ['chat-flow', 'w sumie'],
+    ['chat-support', 'nic się nie stało'],
+    ['idioms-busy', 'mieć urwanie głowy'],
+    ['idioms-mood', 'kamień spadł mi z serca'],
+    ['idioms-talk', 'o wilku mowa'],
+  ]) {
+    const theme = spoken.find((t) => t.id === id)!;
+    const entries = wordsOf(theme, words).filter((w) => w.unit.id === id);
+    assert(entries.length >= 20 && entries.some((w) => w.pl === sample), id);
+    const pages = await more.later!(id);
+    for (const { pl, tasks } of entries) {
+      assert(pl.includes(' ') && scenes[pl] && tasks.gap, pl);
+      const { examples, careful } = pages[pl];
+      assert(careful?.ru && careful.en, pl);
+      assert(
+        examples.some((e) => e.pl.includes(' – ')),
+        pl
+      );
+      const { card, pick } = tasks;
+      assert(card.kind === 'flash' && pick.kind === 'choice');
+      // A perfectly good alternative reply must not be offered as a wrong answer.
+      assert.deepEqual(
+        pick.options.filter((o) => typeof o === 'string' && card.answers.includes(o)),
+        [pl],
+        pl
+      );
+    }
+  }
+});
+
 test('every false friend says which word misleads', async () => {
   const pages = await more.later!('false-friends');
   for (const [pl, page] of Object.entries(pages)) assert(page.careful, pl);
@@ -133,6 +168,10 @@ test('tapping an inflected phrase can take you back to the full dictionary entry
     ['umówić się na wizytę', 'umówiłam się na wizytę'],
     ['bilet miesięczny', 'biletu miesięcznego'],
     ['oryginał', 'oryginału'],
+    ['być w stanie', 'będziemy w stanie'],
+    ['być w siódmym niebie', 'będę w siódmym niebie'],
+    ['mieć urwanie głowy', 'mam urwanie głowy'],
+    ['trafić w sedno', 'trafiłaś w sedno'],
   ])
     assert(formsIn(more.forms![head]).includes(form), form);
 });
