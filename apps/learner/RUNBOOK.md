@@ -9,6 +9,16 @@ topics, Meetings and plans, and Home and neighbours. It uses the same player, ch
 on the device. The [course plan](../../docs/superpowers/specs/2026-12-24-course-plan-design.md)
 explains the levels and lesson types.
 
+### On a phone, through Tailscale
+
+`tailscale serve --bg --https=8086 http://127.0.0.1:8086` opens the running course at
+`https://<this Mac>.<tailnet>.ts.net:8086` for the devices of the tailnet, and not for the
+internet. It outlives a restart; `tailscale serve --https=8086 off` ends it. The server itself
+still listens on this Mac only. The AI check, speech recognition and the log answer the owner
+of the Mac alone: [local-request.mjs](scripts/local-request.mjs) compares the user whom
+Tailscale names in the request with the one signed in here. Every browser keeps progress of
+its own, so a phone starts from the beginning.
+
 ### Lessons
 
 - Lessons are data in [topic-01](src/course/topic-01/) and [topic-02](src/course/topic-02/). A unit has six short ones, ten
