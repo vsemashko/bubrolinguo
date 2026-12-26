@@ -182,12 +182,14 @@ explains the levels and lesson types.
   its end its last syllable slips into the next line. [voice-sample.py](scripts/voice-sample.py)
   cleans a recording, brings its tone half of the way to the common one and adds the
   silence. Run it for every new sample, and put its text into `voices.json`.
-- Every line is levelled to -21 LUFS, and gasps between words are softened. The last
+- Every line is levelled to -21 LUFS, with only its peaks held down (a rough voice like
+  Rudek's was up to 3 dB too quiet without that), and gasps between words are softened. The last
   consonant of „list” is a faint click after a gap: `trimmed` looks for it, a plain
   threshold cuts it off.
 - In a whole sentence Whisper guesses a garbled first word from the rest and calls it
   right. The script lets it hear the first 0.6 and 0.9 seconds alone, which shows such a
-  word. Lines that never pass are named at the end: `listen to`.
+  word. Lines that never pass are named at the end: `listen to`. „Rutku” for „Rudku” is
+  right: that is how it is pronounced.
 - What the model misreads as it is written goes into `SPELL`: „Dzejson” is given as „Jason”.
 - What has no recording is read by the browser in its own Polish voice.
 - A talk whose lines are all recorded begins by itself and stops at the answer. After a
