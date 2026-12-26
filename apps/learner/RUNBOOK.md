@@ -747,7 +747,15 @@ Sources inspected for the selected stack: [Expo SDK compatibility](https://docs.
 
 ## Dependency audit and reproduction notes
 
-The final audit has **0 high,0 critical,9 moderate findings** in Expo's Xcode/UUID build-tool chain. Full report: `evidence/dependency-audit-final.json`. The9 entries reflect the transitive UUID advisory and its affected parent packages, not9 separate application exploits. No clean-security claim is made. A plain npm audit fix attempted an incompatible nested Expo downgrade; that dependency tree was discarded, reconstructed from the clean baseline and exact manifests, and compatible transitive fixes were applied explicitly. The root Expo55.0.31 override prevents version drift. Do not use `npm audit fix --force` on this stack.
+Run `npm audit` from the repository root for the current report and
+`npm audit --audit-level=high` to check for high or critical findings.
+The [earlier audit](evidence/dependency-audit-final.json) covers the original feasibility build.
+Keep Expo at 55.0.31. Do not use `npm audit fix --force` on this stack.
+
+The root manifest overrides Zod only for `@expo/cli@55.0.36`. That CLI requests
+Zod 3, while the [collection validation fix](https://github.com/advisories/GHSA-mrhx-c7xc-m3w5)
+requires 4.6.6 or later. When changing the CLI, recheck its resolved version with
+`npm ls zod`, DevTools plugin validation, and both web exports before dropping the override.
 
 A lockfile-based `npm ci --ignore-scripts` was run successfully; non-destructive stack startup plus local migration push returned up-to-date and preserved test progress. Two separate fresh environments remain unverified. Native Xcode build warnings originate in vendor nullability declarations and build script dependency annotations; they were not disabled. Source formatting and the final transient-language notice fix were followed by type/lint/domain/import checks; native evidence names the exact observed artifact.
 

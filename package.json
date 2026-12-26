@@ -54,7 +54,10 @@
   "overrides": {
     "react": "19.2.5",
     "react-dom": "19.2.5",
-    "expo": "55.0.31"
+    "expo": "55.0.31",
+    "@expo/cli@55.0.36": {
+      "zod": "4.6.7"
+    }
   },
   "packageManager": "npm@11.6.0"
 }
