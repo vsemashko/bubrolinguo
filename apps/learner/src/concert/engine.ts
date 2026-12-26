@@ -18,8 +18,8 @@ import { filled, wordToSpell } from './spelling.ts';
 import { linesOf } from './tale.ts';
 
 export const lessons = [...first, ...second, ...third];
-/** Letters, typing and dictation share one editable text. Only whole word tiles use picks. */
-export type Mode = 'bank' | 'keys' | 'letters';
+/** Dictionary cards share the same text across input methods. Sentence banks use picks alone. */
+export type Mode = 'bank' | 'keys' | 'letters' | 'words';
 export type Input = { picks: number[]; text: string; helped: boolean; mode?: Mode };
 export type Verdict = {
   verdict: 'correct' | 'retry' | 'compare';
@@ -275,6 +275,8 @@ export function tiles(t: Task): string[] {
 }
 export function modeOf(t: Task, input: Input): Mode {
   if (input.mode === 'letters') return wordToSpell(t) ? 'letters' : 'keys';
+  if (input.mode === 'words' || (!input.mode && !input.text && t.kind === 'flash'))
+    return wordToSpell(t)?.includes(' ') ? 'words' : 'keys';
   if (!tiles(t).length) return 'keys';
   return input.mode ?? (t.byVoice || t.kind === 'speak' || t.part === 'own' ? 'keys' : 'bank');
 }
@@ -289,10 +291,10 @@ export function ready(t: Task, input: Input, accepted: string[] = []) {
   const mode = modeOf(t, input);
   if ('options' in t || mode === 'bank') return picks.length > 0;
   // An unfinished spelling is not a typo. A shorter synonym typed before switching still counts.
-  if (mode === 'letters' && 'answers' in t) {
+  if ((mode === 'letters' || mode === 'words') && 'answers' in t) {
     const [main, ...others] = t.answers;
     return (
-      filled(main, text) ||
+      (mode === 'letters' ? filled(main, text) : wordCount(text) >= wordCount(main)) ||
       [...others, ...accepted].some(
         (a) => sameWords(a, text) || gradeAnswer(text, [a], true).note === 'marks'
       )
@@ -314,8 +316,9 @@ export function evaluate(t: Task, input: Input, accepted: string[] = []): Verdic
   }
   if (t.kind === 'pairs')
     return closed(picks.length === t.pairs.length && t.pairs.every((_, i) => picks[i] === i));
-  if (input.mode === 'letters' && !ready(t, input, accepted)) return closed(false);
-  if (modeOf(t, input) === 'bank' && 'answers' in t) {
+  const mode = modeOf(t, input);
+  if ((mode === 'letters' || mode === 'words') && !ready(t, input, accepted)) return closed(false);
+  if (mode === 'bank' && 'answers' in t) {
     if (new Set(picks).size !== picks.length) return closed(false);
     // Every mark counts: „szczera” for „szczerą” is another tile and not a slip of the finger.
     const built = split(said(t, input)).join(' ');
@@ -323,6 +326,8 @@ export function evaluate(t: Task, input: Input, accepted: string[] = []): Verdic
   }
   const keys = [...('answers' in t ? t.answers : [t.sample]), ...accepted];
   const graded = gradeAnswer(text, keys, aboutForm(t));
+  // A different tile is a deliberate choice. A typed prefix may still lack Polish marks.
+  if (mode === 'words' && (graded.note === 'form' || graded.note === 'typo')) return closed(false);
   // A model answer can conflict with the day, place or plan suggested in the previous turn.
   if (graded.ok && t.kind !== 'talk' && !t.previous)
     return { verdict: 'correct', ...(graded.note && { note: graded.note, answer: graded.answer }) };

@@ -86,7 +86,8 @@ export type Task = {
   | { kind: 'choice' | 'multi' | 'action'; options: Option[]; correct: number[] }
   | { kind: 'pairs'; pairs: [Tile, Tile][] }
   | { kind: 'order'; words: string[]; answers: string[] }
-  | { kind: 'type' | 'speak' | 'flash'; answers: string[] }
+  | { kind: 'type' | 'speak'; answers: string[] }
+  | { kind: 'flash'; answers: string[]; spares?: string[] }
   | { kind: 'write' | 'respond' | 'talk'; sample: string; goal: string }
 );
 export type LessonKind =

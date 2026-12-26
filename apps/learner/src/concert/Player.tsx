@@ -877,8 +877,10 @@ export function Player({
             />
           ) : spelling && !disabled ? (
             <WordAnswer
-              {...{ lang, input, voice }}
+              {...{ lang, input, voice, mode }}
               answer={spelling}
+              spares={t.kind === 'flash' ? t.spares : undefined}
+              say={sounds.word}
               ready={canCheck}
               heard={hasTake}
               onInput={setInput}

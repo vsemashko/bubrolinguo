@@ -407,8 +407,11 @@ function Movable({
  * Tap the tiles or simply type the words: finished words jump into the answer. Words of the answer
  * can be dragged to another place in it.
  */
-function WordBank({
+export function WordBank({
   words,
+  offered = words,
+  placeholder,
+  onType,
   bank = { small: false, rows: 2 },
   picks,
   onPicks,
@@ -419,6 +422,11 @@ function WordBank({
   marked,
 }: Pick<Props, 'say' | 'picks' | 'onPicks' | 'disabled' | 'lang' | 'marked' | 'bank'> & {
   words: string[];
+  /** A typed word can be in the answer without being one of the suggestions. */
+  offered?: string[];
+  placeholder?: string;
+  /** On dictionary cards, typing continues the draft immediately. */
+  onType?: (key: string) => void;
   /** Once the answer is in. */
   right?: boolean;
 }) {
@@ -493,7 +501,8 @@ function WordBank({
       return true;
     }
     if (/^[\p{L}\p{N}.]$/u.test(key)) {
-      add(typed + key, false);
+      if (onType) onType(key);
+      else add(typed + key, false);
       return true;
     }
   });
@@ -527,6 +536,9 @@ function WordBank({
   return (
     <View ref={place('frame')} style={[s.bankFrame, (low || small) && s.lowFrame]}>
       <View ref={frame} style={[s.sentence, ruled(row, bank.rows), holding && s.above]}>
+        {placeholder && !picks.length && !typed ? (
+          <Text style={[s.typed, { lineHeight: row }]}>{placeholder}</Text>
+        ) : null}
         {picks.map((i) => (
           <Movable
             key={i}
@@ -559,7 +571,7 @@ function WordBank({
       </View>
       {right !== undefined && !wide ? null : (
         <View style={[s.bank, small && s.smallBank]}>
-          {words.map((text, i) => (
+          {offered.map((text, i) => (
             // The place of a used tile stays, so the others keep theirs.
             <View key={i} ref={place('bank' + i)} style={s.movable}>
               {picks.includes(i) ? (

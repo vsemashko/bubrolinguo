@@ -1,9 +1,75 @@
-import { bank, begins } from './grade.ts';
+import type { Input } from './engine.ts';
+import { bank, begins, matchWord, sameWords, split } from './grade.ts';
 import type { Task } from './schema.ts';
 
 /** Dictionary cards carry their Polish headword, even on a saved card without a drawing. */
 export const wordToSpell = (task: Task) =>
   task.kind === 'flash' && task.shows ? task.answers[0] : undefined;
+
+/** One tile per word. For short phrases take a spare or two from nearby dictionary entries. */
+function phraseTiles(answer: string, spares: string[]) {
+  const parts = answer.split(' ');
+  const count = parts.length === 2 ? 2 : parts.length < 5 ? 1 : 0;
+  const extras: string[] = [];
+  for (const phrase of [...spares, 'do', 'na', 'się', 'z']) {
+    if (extras.length >= count) break;
+    const spare = phrase
+      .split(' ')
+      .find((w) => !w.includes(',') && !extras.includes(w) && !parts.some((p) => sameWords(p, w)));
+    if (spare) extras.push(spare);
+  }
+  const tiles = bank(answer, answer, extras);
+  // A shuffle sometimes leaves a short answer in plain sight.
+  if (sameWords(tiles.slice(0, parts.length).join(' '), answer)) tiles.push(tiles.shift()!);
+  return tiles;
+}
+
+/**
+ * Project an editable draft onto whole-word tiles. Remember which copy of a repeated word moved.
+ * Unmatched fragments from typing or dictation stay removable in the answer only.
+ */
+export function phraseBoard(answer: string, input: Input, spares: string[] = []) {
+  const offered = phraseTiles(answer, spares);
+  const words = [...offered];
+  const typed = input.text.trim().split(/\s+/).filter(Boolean);
+  const picks: number[] = [];
+  for (const word of typed) {
+    const old = input.picks[picks.length];
+    const i =
+      words[old] && !picks.includes(old) && sameWords(words[old], word)
+        ? old
+        : matchWord(split(word).join(' '), offered, picks, true);
+    const index = i < 0 ? words.length : i;
+    words[index] = word;
+    picks.push(index);
+  }
+  const parts = answer.split(' ');
+  const last = picks.at(-1);
+  function type(key: string) {
+    const space = last !== undefined && last < offered.length && !/\s$/.test(input.text);
+    return input.text + (space ? ' ' : '') + key;
+  }
+  function change(next: number[]): Input {
+    // A tap on „umówić” can finish „umó”, even when the learner started with letters.
+    if (
+      last !== undefined &&
+      last >= offered.length &&
+      next.length > picks.length &&
+      !/\s$/.test(input.text) &&
+      begins(words[next.at(-1)!], words[last])
+    )
+      next = next.filter((i) => i !== last);
+    const text = next
+      .map((i, at) => {
+        const part = parts[at];
+        const word = words[i].replace(/[,!?.…]+$/u, '');
+        return part?.endsWith(',') && sameWords(part, word) ? word + ',' : word;
+      })
+      .join(' ');
+    return { ...input, mode: 'words', text, picks: next };
+  }
+  return { words, offered, picks, change, type };
+}
 
 const letters = (s: string) => s.normalize('NFC').match(/[\p{L}\p{N}]/gu) ?? [];
 export const filled = (answer: string, text: string) =>

@@ -154,14 +154,19 @@ function exercisesFor(batch: KnownWord[], p: Profile, random: Random, focus?: Kn
   if (focus) groups[0] = [focus, ...groups[0].filter((w) => w !== focus)];
   // One card per half. Rotate the words, preferring familiar ones with some spelling to do.
   const seen = (w: KnownWord) => p.seen?.[w.tasks.card.id] ?? 0;
+  // When the words are equally fresh, practise both a phrase and a single word if possible.
+  const phrase = (w: KnownWord) => w.pl.includes(' ');
+  const phraseRound = groups.findIndex((group) => group.some(phrase));
   const rounds = groups.map((words, i) => {
+    const preferred = (w: KnownWord) => Number(phrase(w) === (i === phraseRound));
     const card =
       (i === 0 && focus) ||
       [...words].sort(
         (a, b) =>
           seen(a) - seen(b) ||
           Number(a.pl.length < 3) - Number(b.pl.length < 3) ||
-          level(p, b.name) - level(p, a.name)
+          level(p, b.name) - level(p, a.name) ||
+          preferred(b) - preferred(a)
       )[0];
     const first = spread(deal(words, (w) => recognise(w, card), random));
     const order = first.map((a) => a.word);

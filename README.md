@@ -18,9 +18,10 @@ office, a clinic or pharmacy, the post office, on public transport, at a checkou
 when renting a flat and when using a bank. Each theme has 20 new entries and ten
 related words from the rest of the course.
 
-In **Dictionary**, open a word and choose **A lesson with this word**. After
-seeing the word and matching pairs, you can type it, dictate it or build it
-letter by letter. Switch methods before checking the answer to edit the same draft.
+In **Dictionary**, open an entry and choose **A lesson with this word**.
+Expressions open in **Words** mode. Tap the suggested words in order, drag
+to reorder them or tap a selected word to remove it. You can also type,
+dictate or build the answer letter by letter. Switching methods keeps the draft.
 
 In lessons, choose **Speak** beside the word bank or tap the microphone in a text
 field. You can listen to your take, edit the transcript and press **Check** when

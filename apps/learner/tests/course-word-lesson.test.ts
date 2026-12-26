@@ -136,6 +136,18 @@ test('the first ten words in a theme also have two cards, with sound on or off',
     }
 });
 
+test('a first lesson about an everyday situation includes a phrase to assemble', () => {
+  for (const theme of themes.filter((t) => t.section === 'poland'))
+    for (const mood of moods) {
+      const { tasks } = lessonOf(topics, after(0, mood), now, theme);
+      assert.equal(tasks.length, 22, theme.id);
+      assert(
+        tasks.some((t) => t.kind === 'flash' && t.shows?.includes(' ')),
+        theme.id
+      );
+    }
+});
+
 test('a short lesson recalls one word by card, once, and never repeats an exercise', () => {
   for (let n = 1; n <= 5; n++) {
     const lesson = make(study(after(0), words.slice(0, n), true));

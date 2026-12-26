@@ -216,6 +216,7 @@ function exercises(
       ),
       shows: pl,
       answers: [pl, ...also],
+      ...(pl.includes(' ') && { spares: three.slice(1).map((w) => w.pl) }),
       hint: begins(pl, 2),
       why: seen,
     },

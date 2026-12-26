@@ -13,19 +13,24 @@ import { motion, web } from '../ui/motion';
 import { c } from '../ui/paint';
 import { Span, Text } from '../ui/Text';
 import { useFlat, useRoom } from '../ui/Theme';
+import { WordBank } from './Choices';
 import { s } from './design';
 import { THINKING } from './ear';
-import type { Input } from './engine';
+import type { Input, Mode } from './engine';
 import { Field } from './Field';
 import { focus, useKeys } from './keys';
 import type { Lang } from './schema';
-import { letterBoard, undoLetter } from './spelling';
+import { letterBoard, phraseBoard, undoLetter } from './spelling';
+import { tileRows } from './tile-rows';
 import type { useVoice } from './voice';
 
 /** A word has one draft and one Check button. Dictation never submits it on the learner's behalf. */
 export function WordAnswer({
   lang,
   answer,
+  spares,
+  mode: methodOfAnswer,
+  say,
   input,
   voice,
   heard,
@@ -36,6 +41,9 @@ export function WordAnswer({
 }: {
   lang: Lang;
   answer: string;
+  spares?: string[];
+  mode: Mode;
+  say: (word: string) => void;
   input: Input;
   voice: ReturnType<typeof useVoice>;
   heard: boolean;
@@ -48,17 +56,18 @@ export function WordAnswer({
   const field = useRef<TextInput>(null);
   const [keyboardMic, setKeyboardMic] = useState(false);
   const { listening, hearing, canListen } = voice;
-  const letters = input.mode === 'letters' && !listening;
-  const mode = listening || keyboardMic ? 'voice' : letters ? 'letters' : 'keys';
+  const phrase = answer.includes(' ');
+  const mode = listening || keyboardMic ? 'voice' : methodOfAnswer;
+  const board = mode === 'words' ? phraseBoard(answer, input, spares) : undefined;
   const compact = useRoom() !== 'full';
   const flat = useFlat();
   const width = useWindowDimensions().width * (flat ? 0.57 : 1);
 
-  function write(withMic = false) {
+  function write(withMic = false, text = input.text) {
     voice.stop();
     setKeyboardMic(withMic);
-    onInput({ mode: 'keys' });
-    if (letters || listening) requestAnimationFrame(() => field.current?.focus());
+    onInput({ mode: 'keys', text });
+    if (mode !== 'keys') requestAnimationFrame(() => field.current?.focus());
     else field.current?.focus();
   }
   function speak() {
@@ -67,11 +76,11 @@ export function WordAnswer({
     setKeyboardMic(false);
     onListen();
   }
-  function build() {
+  function build(mode: 'letters' | 'words') {
     voice.stop();
     Keyboard.dismiss();
     setKeyboardMic(false);
-    onInput({ mode: 'letters' });
+    onInput({ mode });
   }
   function method(id: typeof mode, icon: Glyph, label: string, onPress: () => void) {
     const active = mode === id;
@@ -84,14 +93,19 @@ export function WordAnswer({
         onPress={onPress}
         style={({ pressed }) => [ui.mode, motion.key, active && ui.active, pressed && ui.pressed]}
       >
-        {width < 370 ? null : <Ionicons accessible={false} name={icon} size={19} color={color} />}
-        <Text style={[ui.name, { color }]}>{label}</Text>
+        {width < (phrase ? 490 : 370) ? null : (
+          <Ionicons accessible={false} name={icon} size={19} color={color} />
+        )}
+        <Text style={[ui.name, { color }]}>
+          {phrase && width < 400 && id === 'letters' ? tr('Буквы', 'Letters') : label}
+        </Text>
       </Pressable>
     );
   }
   return (
     <View style={compact ? ui.tight : ui.panel}>
       <View style={ui.methods}>
+        {phrase ? method('words', 'layers', tr('Из слов', 'Words'), () => build('words')) : null}
         {method('keys', 'pencil', tr('Вписать', 'Type'), () => write())}
         {method(
           'voice',
@@ -99,9 +113,22 @@ export function WordAnswer({
           listening ? tr('Стоп', 'Stop') : tr('Сказать', 'Speak'),
           speak
         )}
-        {method('letters', 'apps', tr('По буквам', 'Letters'), build)}
+        {method('letters', 'apps', tr('По буквам', 'Letters'), () => build('letters'))}
       </View>
-      {letters ? (
+      {board ? (
+        <WordBank
+          words={board.words}
+          offered={board.offered}
+          picks={board.picks}
+          onPicks={(picks) => onInput(board.change(picks))}
+          onType={(key) => write(false, board.type(key))}
+          lang={lang}
+          say={say}
+          bank={tileRows(board.offered, [answer], Math.min(width - 32, 744), compact, 1)}
+          placeholder={tr('Собери фразу по-польски', 'Build the phrase in Polish')}
+          disabled={false}
+        />
+      ) : mode === 'letters' ? (
         <Letters
           answer={answer}
           text={input.text}

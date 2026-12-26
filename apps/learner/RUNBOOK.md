@@ -119,12 +119,16 @@ Tailscale names in the request with the one signed in here.
   last answer counts for the memory, and the days are 1, 3, 7, 16 and 35. A lesson
   from a dictionary page opens with that word and asks for it on the first recall card.
   [word-lesson.ts](src/course/word-lesson.ts) keeps the order of lessons already in progress.
-- Each group of up to five words has one recall card. **Type**, **Speak** and **Letters**
-  share one draft, one **Check** button and one memory entry. Speech starts on request
+- Each group of up to five words has one recall card. A new word appears in writing
+  before its card. **Type**, **Speak**, **Letters** and, for expressions, **Words**
+  share a draft, a **Check** button and a memory entry. Dictation starts on request
   and the transcript stays editable. Without a speech service, use keyboard dictation.
-  [Letters](src/concert/spelling.ts) offers one word at a time, counts repeated letters
-  and adds spaces and punctuation automatically. A new word appears in writing before
-  its card. The separate one-week review still asks for answers from memory.
+- [WordAnswer](src/concert/WordAnswer.tsx) opens an expression with the word tiles
+  from the lesson player. Short phrases have one or two spare tiles. Five words or
+  more need only their own tiles. A tap can finish a partially typed word. Typing
+  directly on a physical keyboard opens the field. [The draft](src/concert/spelling.ts)
+  keeps repeated words separate and puts commas back as the phrase takes shape.
+  **Letters** offers one word at a time. The separate one-week review stays unaided.
 - Every word has a sentence with a gap, for the units in `gaps.ts`: the word that fits first, then
   two wrong ones in the same form. Exactly one may fit, and a joke counts as fitting.
   So give new sentences to somebody without the key. `npm test` checks that all of
