@@ -43,6 +43,16 @@ import * as change from './parts/change.ts';
 import * as places from './parts/places.ts';
 import * as senses from './parts/senses.ts';
 import * as qualities from './parts/qualities.ts';
+import * as decisions from './parts/decisions.ts';
+import * as relations from './parts/relations.ts';
+import * as essays from './parts/essays.ts';
+import * as spoken from './parts/spoken.ts';
+import * as idiomsPeople from './parts/idioms-people.ts';
+import * as idiomsLife from './parts/idioms-life.ts';
+import * as proverbs from './parts/proverbs.ts';
+import * as issues from './parts/issues.ts';
+import * as prefixes from './parts/prefixes.ts';
+import * as falseFriends from './parts/false-friends.ts';
 import * as often01 from './parts/often-01.ts';
 import * as often02 from './parts/often-02.ts';
 import * as often03 from './parts/often-03.ts';
@@ -120,6 +130,16 @@ export const parts = {
   places,
   senses,
   qualities,
+  decisions,
+  relations,
+  essays,
+  spoken,
+  'idioms-people': idiomsPeople,
+  'idioms-life': idiomsLife,
+  proverbs,
+  issues,
+  prefixes,
+  'false-friends': falseFriends,
   'often-01': often01,
   'often-02': often02,
   'often-03': often03,

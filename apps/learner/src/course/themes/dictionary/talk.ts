@@ -1167,4 +1167,51 @@ export const entries: Record<string, Entry> = {
       ['cytować *dosłownie*', 'цитировать дословно', 'to quote word for word'],
     ]
   ),
+  'dać sobie spokój': page(
+    [
+      'Przestać próbować, bo coś jest za trudne albo nie ma sensu.',
+      'Перестать пытаться, потому что это слишком трудно или нет смысла.',
+      'To stop trying because something is too hard or there’s no point.',
+    ],
+    [
+      ['*daj sobie spokój*', 'брось, не трать силы', 'just drop it'],
+      ['*dałam sobie spokój* z bieganiem', 'я забросила бег', 'I’ve given up on running'],
+      ['chyba *dam sobie spokój*', 'пожалуй, я махну на это рукой', 'I think I’ll give it up'],
+      [
+        '*dajmy sobie spokój* z tym filmem',
+        'давай бросим этот фильм',
+        'let’s give up on this film',
+      ],
+      [
+        'pora *dać sobie spokój* z tym remontem',
+        'пора плюнуть на этот ремонт',
+        'it’s time to give up on this renovation',
+      ],
+    ],
+    [
+      [
+        '*Daj sobie spokój* z kolejką, kup bilety przez internet.',
+        'Брось ты эту очередь, купи билеты в интернете.',
+        'Forget the queue, buy the tickets online.',
+      ],
+      [
+        'Próbowaliśmy naprawić ten czajnik, ale w końcu *daliśmy sobie spokój* i kupiliśmy nowy.',
+        'Мы пробовали починить этот чайник, но в итоге плюнули и купили новый.',
+        'We tried to fix the kettle, but in the end we gave up and bought a new one.',
+      ],
+      [
+        'Bociana *dała sobie spokój* z dietą dokładnie wtedy, kiedy Szarlotka wyjęła ciasto z piekarnika.',
+        'Бочана бросила диету ровно в ту минуту, когда Шарлотка достала пирог из духовки.',
+        'Bociana gave up on her diet at the very moment Szarlotka took the cake out of the oven.',
+      ],
+    ],
+    [
+      ['*dać sobie spokój* z dietą', 'бросить диету', 'to give up on a diet'],
+      ['*dać sobie spokój* z szukaniem', 'бросить поиски', 'to give up looking'],
+    ],
+    [
+      'Без sobie смысл другой: daj mi spokój – «оставь меня в покое». Бросают – z czymś: z и творительный падеж.',
+      'Without sobie it changes: daj mi spokój is “leave me alone”. What you give up on takes z: z dietą.',
+    ]
+  ),
 };

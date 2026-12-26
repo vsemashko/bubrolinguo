@@ -219,6 +219,47 @@ export const vocabulary: Word[] = [
     'invalid; unimportant',
     'Mój bilet jest *nieważny*, a pan konduktor ma bardzo dobry wzrok.'
   ),
+  noun(
+    'rejestracja',
+    'регистратура; номер машины',
+    'a registration desk; a number plate',
+    'Dzwonię do *rejestracji* od ósmej. Jestem dwudziesty trzeci i znam już całą melodię.',
+    { also: ['tablica rejestracyjna'], like: ['recepcja', 'odprawa', 'meldunek', 'zameldowanie'] }
+  ),
+  noun(
+    'zameldowanie',
+    'прописка; заселение в отель',
+    'address registration; a hotel check-in',
+    '*Zameldowanie* trwało pięć minut, a szukanie właściwego pokoju w urzędzie godzinę.',
+    { also: ['meldunek'], like: ['meldunek', 'rejestracja', 'pobyt'] }
+  ),
+  noun(
+    'przesyłka',
+    'почтовое отправление, посылка',
+    'a parcel, an item of mail',
+    'Twoja *przesyłka* jest już w drodze, pisze sklep. Od wtorku stoi w tym samym mieście.',
+    { like: ['paczka', 'list'] }
+  ),
+  noun(
+    'kurier',
+    'курьер',
+    'a courier',
+    '*Kurier* pyta, czy odbiorę paczkę za sąsiadkę. Mam ich już siedem, niedługo otwieram pocztę.',
+    { like: ['dostawca', 'listonosz'] }
+  ),
+  noun(
+    'paczkomat',
+    'постамат, автомат для посылок',
+    'a parcel locker',
+    '*Paczkomat* stoi pod samym domem, a ja i tak ubieram się do niego jak na randkę.',
+    { also: ['automat paczkowy'] }
+  ),
+  noun(
+    'kalendarz',
+    'календарь, ежедневник',
+    'a calendar, a diary for appointments',
+    'W *kalendarzu* mam dziś jedno słowo: „pamiętać”. Nie zapisałam tylko, o czym.'
+  ),
 ];
 
 export const gaps: Record<string, Gap> = {
@@ -354,6 +395,30 @@ export const gaps: Record<string, Gap> = {
     'Data w paszporcie minęła w zeszłym roku, więc dokument jest już ___.',
     'nieważny | niezbędny | świeży',
   ],
+  rejestracja: [
+    'Zanim usiądziesz pod gabinetem lekarza, podejdź do ___ i podaj swój PESEL.',
+    'rejestracji | karetki | windy',
+  ],
+  zameldowanie: [
+    'Urząd wpisał już mój nowy adres, więc mam ___ na pobyt stały.',
+    'zameldowanie | zaproszenie | ubezpieczenie',
+  ],
+  przesyłka: [
+    'Kod przyszedł SMS-em, więc po pracy odbiorę ___ z paczkomatu. Mam na to dwa dni.',
+    'przesyłkę | wypłatę | receptę',
+  ],
+  kurier: [
+    'Nie jedziemy do sklepu po telewizor, w środę przywiezie go ___.',
+    'kurier | hydraulik | kasjer',
+  ],
+  paczkomat: [
+    'Paczka jest już w ___ przy sklepie. Wpisz kod z SMS-a i skrytka sama się otworzy.',
+    'paczkomacie | biletomacie | bankomacie',
+  ],
+  kalendarz: [
+    'Zaraz sprawdzę w ___, jaki dzień tygodnia wypada trzeciego maja.',
+    'kalendarzu | słowniku | portfelu',
+  ],
 };
 
 export const signs: Record<string, Sign> = {
@@ -393,4 +458,10 @@ export const signs: Record<string, Sign> = {
   pobyt: 'mdi:bed-king',
   odwołanie: 'mdi:file-undo',
   nieważny: 'mdi:file-remove',
+  rejestracja: 'mdi:clipboard-text-search',
+  zameldowanie: 'mdi:home-map-marker',
+  przesyłka: 'fa:box',
+  kurier: 'fa:truck-fast',
+  paczkomat: 'mdi:locker-multiple',
+  kalendarz: 'fa:calendar-days',
 };

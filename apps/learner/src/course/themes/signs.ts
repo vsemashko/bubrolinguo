@@ -39,10 +39,46 @@ export function glimpse(example: string): Glimpse {
   return [lead && lead + ' ', word, rest && ' ' + rest];
 }
 
+/** A phrase of this length says enough itself. */
+const ALONE = 11;
+
 /** What nobody can draw is shown at work: „w”, „że”, „właśnie”. */
 export const scenes: Record<string, Glimpse> = Object.fromEntries(
   vocabulary
     .flat()
     .filter(({ pl }) => !Object.hasOwn(signs, pl))
-    .map(({ pl, example }) => [pl, glimpse(example)])
+    .map(({ pl, example }) => [
+      pl,
+      pl.includes(' ') && pl.length >= ALONE ? ['', pl, ''] : glimpse(example),
+    ])
 );
+
+/** The stage has so much room for letters, in hundredths of its height. */
+const [WIDE, HIGH] = [112, 78];
+/** Wide and narrow letters, in the size of the text: they break its lines at different words. */
+const LETTERS = [0.6, 0.52];
+/** Three lines of a card reach its button, unless they are as low as this or the first is short. */
+const [LOW, SHORT] = [40, 130];
+
+function fits(text: string, size: number, letter: number) {
+  const inLine = Math.floor(WIDE / (size * letter));
+  const lines: number[] = [];
+  for (const { length } of text.split(' ')) {
+    if (length > inLine) return false;
+    const longer = lines.length ? lines.at(-1)! + 1 + length : length;
+    if (lines.length && longer <= inLine) lines[lines.length - 1] = longer;
+    else lines.push(length);
+  }
+  const high = lines.length * size * 1.2;
+  return high <= HIGH && (lines.length < 3 || high <= LOW || lines[0] * size <= SHORT);
+}
+
+/**
+ * How large a word is written on its stage, in hundredths of the height: as large as it can be when
+ * no part of it is broken, all lines of a phrase are seen and none runs under the button.
+ */
+export function sizeOnStage(text: string) {
+  let size = 19;
+  while (size > 8 && !LETTERS.every((letter) => fits(text, size, letter))) size -= 0.5;
+  return size;
+}

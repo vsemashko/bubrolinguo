@@ -807,4 +807,130 @@ export const entries: Record<string, Entry> = {
       '“I’m bored” is usually nudzę się. Out of boredom is z nudów, plural.',
     ]
   ),
+  sanki: page(
+    [
+      'Siadasz na nich i zjeżdżasz z górki po śniegu.',
+      'На них садятся и съезжают с горки по снегу.',
+      'You sit on it and slide down a snowy hill.',
+    ],
+    [
+      ['iść na *sanki*', 'пойти кататься на санках', 'to go sledging'],
+      ['zjeżdżać na *sankach*', 'съезжать на санках', 'to sledge down a hill'],
+      ['dwie pary *sanek*', 'двое санок', 'two sledges'],
+      [
+        'za *sankami* biegnie pies',
+        'за санками бежит собака',
+        'a dog is running behind the sledge',
+      ],
+      ['drewniane *sanki*', 'деревянные санки', 'a wooden sledge'],
+    ],
+    [
+      [
+        'W sobotę idziemy z dziećmi na *sanki*, chcecie iść z nami?',
+        'В субботу мы идём с детьми кататься на санках, хотите с нами?',
+        'We’re taking the kids sledging on Saturday, do you want to come?',
+      ],
+      [
+        'Profesor zjeżdżał na *sankach* i tłumaczył, czym jest prędkość, aż wjechał w krzak.',
+        'Профессор ехал с горки на санках и объяснял, что такое скорость, пока не въехал в куст.',
+        'The professor sledged down the hill explaining what speed is, until he ran into a bush.',
+      ],
+      [
+        '*Sanki* stoją w piwnicy, a śnieg widzieliśmy ostatnio na pocztówce.',
+        'Санки стоят в подвале, а снег мы в последний раз видели на открытке.',
+        'The sledge is in the cellar, and the last time we saw snow was on a postcard.',
+      ],
+    ],
+    [
+      ['jazda na *sankach*', 'катание на санках', 'sledging'],
+      [
+        'zabrać dzieci na *sanki*',
+        'взять детей кататься на санках',
+        'to take the children sledging',
+      ],
+    ],
+    [
+      'Большие сани с лошадью – sanie. Идут кататься – na sanki, а катаются – na sankach.',
+      'Always plural, even when there’s one: te sanki są nowe. A big horse-drawn sleigh is sanie.',
+    ]
+  ),
+  grill: page(
+    [
+      'Urządzenie, na którym piecze się mięso i warzywa nad gorącym węglem. Także spotkanie przy nim.',
+      'Приспособление, на котором жарят мясо и овощи над горячими углями. И сама встреча возле него.',
+      'The thing you cook meat and vegetables on over hot charcoal, and the party around it.',
+    ],
+    [
+      ['zaprosić na *grilla*', 'позвать на гриль', 'to invite people to a barbecue'],
+      ['*grill* stoi na tarasie', 'гриль стоит на террасе', 'the barbecue is on the terrace'],
+      ['warzywa na *grillu*', 'овощи на гриле', 'vegetables on the barbecue'],
+      ['tata stoi nad *grillem*', 'папа стоит над грилем', 'Dad is standing over the barbecue'],
+      ['sezon na *grilla*', 'сезон гриля', 'the barbecue season'],
+    ],
+    [
+      [
+        'Może zrobimy w weekend *grilla* nad jeziorem?',
+        'Может, в выходные устроим гриль у озера?',
+        'How about a barbecue by the lake at the weekend?',
+      ],
+      [
+        'W tym parku można korzystać z *grilla* tylko w wyznaczonych miejscach.',
+        'В этом парке пользоваться грилем можно только в отведённых местах.',
+        'In this park you may use a barbecue only in the designated areas.',
+      ],
+      [
+        'Pan Rudek nie lubi *grillów*, dopóki nie dostanie talerza.',
+        'Рудек не любит посиделки у гриля, пока ему не дадут тарелку.',
+        'Rudek doesn’t like barbecues until somebody hands him a plate.',
+      ],
+    ],
+    [
+      ['rozpalić *grilla*', 'разжечь гриль', 'to light the barbecue'],
+      ['kurczak z *grilla*', 'курица на гриле', 'grilled chicken'],
+      ['robić *grilla*', 'устраивать гриль', 'to have a barbecue'],
+    ],
+    [
+      'Винительный – как у одушевлённых: robimy grilla, idę na grilla. В меню «на гриле» – z grilla.',
+      'The accusative is grilla: robimy grilla, idę na grilla. On a menu “grilled” is z grilla.',
+    ]
+  ),
+  nurkować: page(
+    [
+      'Pływać pod wodą, czasem z maską i butlą z powietrzem.',
+      'Плавать под водой, иногда с маской и баллоном.',
+      'To swim under the water, sometimes with a mask and an air tank.',
+    ],
+    [
+      ['uczę się *nurkować*', 'учусь нырять', 'I’m learning to dive'],
+      ['*nurkujemy* z instruktorem', 'мы ныряем с инструктором', 'we dive with an instructor'],
+      ['*nurkował* w Egipcie', 'он нырял в Египте', 'he went diving in Egypt'],
+      ['kaczka *zanurkowała*', 'утка нырнула', 'the duck dived'],
+      ['*zanurkuj* i otwórz oczy', 'нырни и открой глаза', 'dive down and open your eyes'],
+    ],
+    [
+      [
+        'Latem chcę się nauczyć *nurkować*, szukam kursu dla początkujących.',
+        'Летом я хочу научиться нырять с аквалангом, ищу курс для начинающих.',
+        'I want to learn to scuba-dive this summer, so I’m looking for a beginners’ course.',
+      ],
+      [
+        '*Zanurkowałam* po okulary i wypłynęłam z cudzymi.',
+        'Я нырнула за своими очками, а вынырнула с чужими.',
+        'I dived for my glasses and came up with somebody else’s.',
+      ],
+      [
+        'W tym jeziorze nie wolno *nurkować* bez zezwolenia.',
+        'В этом озере нельзя нырять без разрешения.',
+        'You’re not allowed to dive in this lake without a permit.',
+      ],
+    ],
+    [
+      ['*nurkować* z butlą', 'нырять с аквалангом', 'to scuba-dive'],
+      ['*nurkować* w morzu', 'нырять в море', 'to dive in the sea'],
+    ],
+    [
+      'Прыгнуть в воду с вышки – skoczyć do wody. Nurkować – плавать или уходить под воду.',
+      'To dive off a board is skoczyć do wody. Nurkować is about being under the water.',
+    ]
+  ),
 };

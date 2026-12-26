@@ -235,6 +235,33 @@ export const vocabulary: Word[] = [
     'Zrobiliśmy *zrzutkę* na ekspres do kawy i od tej pory każdy jest ekspertem od kawy.',
     { also: ['składka'] }
   ),
+  noun(
+    'płatność',
+    'платёж, оплата',
+    'a payment',
+    '*Płatność* odrzucona. Ja patrzę na terminal, a cała kolejka na mnie.',
+    { like: ['opłata', 'przelew', 'wypłata'] }
+  ),
+  noun(
+    'abonament',
+    'подписка, абонемент',
+    'a subscription, a phone plan',
+    'Mam *abonament* na siłownię. Bank pamięta o nim co miesiąc, ja trochę rzadziej.',
+    { also: ['subskrypcja', 'karnet'], like: ['opłata'] }
+  ),
+  noun(
+    'nadpłata',
+    'переплата',
+    'an overpayment',
+    '*Nadpłata* za prąd wyniosła cztery złote. Świętowaliśmy przy zapalonym świetle.'
+  ),
+  noun(
+    'niedopłata',
+    'недоплата, долг по счёту',
+    'an underpayment, an amount still due',
+    '*Niedopłata* wynosi osiem groszy. W tej sprawie przyszedł list polecony.',
+    { also: ['zaległość'], like: ['dług'] }
+  ),
 ];
 
 export const gaps: Record<string, Gap> = {
@@ -386,6 +413,22 @@ export const gaps: Record<string, Gap> = {
     'Kupujemy koleżance prezent od całego zespołu, więc robimy ___ po dwadzieścia złotych.',
     'zrzutkę | zniżkę | kłótnię',
   ],
+  płatność: [
+    'Nie bierzemy gotówki, możliwa jest tylko ___ kartą lub telefonem.',
+    'płatność | dostawa | gwarancja',
+  ],
+  abonament: [
+    'Co miesiąc płacę ten sam ___ i mogę dzwonić, ile chcę.',
+    'abonament | mandat | podatek',
+  ],
+  nadpłata: [
+    'Za ogrzewanie zapłaciliśmy więcej, niż trzeba, więc spółdzielnia odda nam ___.',
+    'nadpłatę | niedopłatę | pożyczkę',
+  ],
+  niedopłata: [
+    'Zima była mroźna, więc za ogrzewanie mamy ___ i musimy wpłacić jeszcze trzysta złotych.',
+    'niedopłatę | nadpłatę | zniżkę',
+  ],
 };
 
 export const signs: Record<string, Sign> = {
@@ -426,4 +469,8 @@ export const signs: Record<string, Sign> = {
   kwota: 'mdi:cash-multiple',
   skarbonka: 'mdi:piggy-bank',
   zrzutka: 'mdi:charity',
+  płatność: 'fa:credit-card',
+  abonament: 'fa:repeat',
+  nadpłata: 'mdi:plus-circle-multiple',
+  niedopłata: 'mdi:minus-circle-multiple',
 };

@@ -845,4 +845,558 @@ export const entries: Record<string, Entry> = {
       'A ręcznik is a towel. A car’s handbrake is the hamulec ręczny.',
     ]
   ),
+  łyżka: page(
+    [
+      'Jesz nią zupę, a w przepisach mierzysz nią mąkę, olej i cukier.',
+      'Ею едят суп, а в рецептах отмеряют муку, масло и сахар.',
+      'You eat soup with it, and in recipes you measure flour, oil and sugar with it.',
+    ],
+    [
+      ['jeść zupę *łyżką*', 'есть суп ложкой', 'to eat soup with a spoon'],
+      ['dwie *łyżki* oliwy', 'две ложки оливкового масла', 'two tablespoons of olive oil'],
+      ['pięć *łyżek* mąki', 'пять ложек муки', 'five tablespoons of flour'],
+      ['drewniana *łyżka*', 'деревянная ложка', 'a wooden spoon'],
+    ],
+    [
+      [
+        'Dodaj trzy *łyżki* cukru i dokładnie wymieszaj.',
+        'Добавь три ложки сахара и хорошо перемешай.',
+        'Add three tablespoons of sugar and mix well.',
+      ],
+      [
+        'Kelner przyniósł zupę, ale zapomniał o *łyżce*.',
+        'Официант принёс суп, но забыл про ложку.',
+        'The waiter brought the soup but forgot the spoon.',
+      ],
+      [
+        'Synek macha *łyżką* jak dyrygent, więc połowa kaszki gra już na ścianie.',
+        'Сынок машет ложкой, как дирижёр, так что половина каши уже играет на стене.',
+        'My little boy waves his spoon like a conductor, so half his porridge is already playing on the wall.',
+      ],
+    ],
+    [
+      ['*łyżka* stołowa', 'столовая ложка', 'a tablespoon'],
+      ['*łyżka* do butów', 'рожок для обуви', 'a shoehorn'],
+    ],
+    [
+      'Чайная ложка – łyżeczka. В рецепте łyżka без пояснений – столовая.',
+      'The small one for tea is łyżeczka. In a recipe łyżka on its own means a tablespoon.',
+    ]
+  ),
+  widelec: page(
+    [
+      'Ma trzy albo cztery zęby i leży po lewej stronie talerza.',
+      'У неё три или четыре зубца, а лежит она слева от тарелки.',
+      'It has three or four prongs and lies to the left of the plate.',
+    ],
+    [
+      ['podać *widelec*', 'подать вилку', 'to pass a fork'],
+      ['jeść *widelcem*', 'есть вилкой', 'to eat with a fork'],
+      ['brakuje jednego *widelca*', 'не хватает одной вилки', 'there’s one fork missing'],
+      ['noże i *widelce*', 'ножи и вилки', 'knives and forks'],
+    ],
+    [
+      [
+        'Przepraszam, spadł mi *widelec*, mogę prosić o drugi?',
+        'Простите, у меня упала вилка, можно другую?',
+        'Excuse me, I’ve dropped my fork, could I have another one?',
+      ],
+      [
+        'Rozgnieć banana *widelcem* i dodaj do owsianki.',
+        'Разомни банан вилкой и добавь в овсянку.',
+        'Mash the banana with a fork and add it to your porridge.',
+      ],
+      [
+        'Kotlet był tak twardy, że zgiął się na nim *widelec*.',
+        'Котлета была такая жёсткая, что об неё погнулась вилка.',
+        'The cutlet was so tough that it bent my fork.',
+      ],
+    ],
+    [
+      ['nóż i *widelec*', 'нож и вилка', 'a knife and fork'],
+      ['nabić na *widelec*', 'наколоть на вилку', 'to spear with a fork'],
+    ],
+    [
+      'Электрическая вилка – wtyczka, а садовые вилы – widły.',
+      'A garden fork is widły, and a fork in the road is rozwidlenie.',
+    ]
+  ),
+  szklanka: page(
+    [
+      'Wysoka, ze szkła i bez ucha. Do wody, soku albo herbaty. W przepisach to też miara.',
+      'Высокий, из стекла и без ручки. Для воды, сока или чая. В рецептах это ещё и мера.',
+      'Tall, made of glass, with no handle. For water, juice or tea. In recipes it’s a measure too.',
+    ],
+    [
+      ['*szklanka* soku', 'стакан сока', 'a glass of juice'],
+      ['wypić *szklankę* mleka', 'выпить стакан молока', 'to drink a glass of milk'],
+      ['pić ze *szklanki*', 'пить из стакана', 'to drink from a glass'],
+      ['herbata w *szklance*', 'чай в стакане', 'tea in a glass'],
+      ['sześć *szklanek*', 'шесть стаканов', 'six glasses'],
+    ],
+    [
+      [
+        'Czy mogę prosić o *szklankę* wody z kranu?',
+        'Можно мне стакан воды из-под крана?',
+        'Could I have a glass of tap water, please?',
+      ],
+      [
+        'Na to ciasto potrzebne są dwie *szklanki* mąki.',
+        'Для этого теста нужны два стакана муки.',
+        'You need two cups of flour for this dough.',
+      ],
+      [
+        'Na drogach jest *szklanka*, kurier wjechał na podwórko bokiem.',
+        'На дорогах каток, курьер въехал во двор боком.',
+        'The roads are like glass, the courier came into the yard sideways.',
+      ],
+    ],
+    [
+      ['pół *szklanki* cukru', 'полстакана сахара', 'half a cup of sugar'],
+      ['burza w *szklance* wody', 'буря в стакане воды', 'a storm in a teacup'],
+    ],
+    [
+      'Szklanka – только из стекла, а бумажный стаканчик – kubek. В разговоре szklanka – ещё и гололёд.',
+      'It’s always made of glass: a paper cup is kubek. In spoken Polish szklanka is also ice on the road.',
+    ]
+  ),
+  kubek: page(
+    [
+      'Duży, z uchem i bez spodka. Do herbaty, kakao i grzania rąk.',
+      'Большая, с ручкой и без блюдца. Для чая, какао и согревания рук.',
+      'Big, with a handle and no saucer. For tea, cocoa and warming your hands.',
+    ],
+    [
+      ['mój ulubiony *kubek*', 'моя любимая кружка', 'my favourite mug'],
+      ['pić z *kubka*', 'пить из кружки', 'to drink from a mug'],
+      ['kawa w papierowym *kubku*', 'кофе в бумажном стаканчике', 'coffee in a paper cup'],
+      ['półka z *kubkami*', 'полка с кружками', 'a shelf of mugs'],
+    ],
+    [
+      [
+        'Zostaw *kubek* w zlewie, zaraz go umyję.',
+        'Оставь кружку в раковине, я сейчас помою.',
+        'Leave the mug in the sink, I’ll wash it in a minute.',
+      ],
+      [
+        'Kawa we własnym *kubku* kosztuje tu o złotówkę mniej.',
+        'Кофе в свою кружку здесь стоит на злотый дешевле.',
+        'Coffee in your own mug is a zloty cheaper here.',
+      ],
+      [
+        'Teodor podpisał wszystkie *kubki* w kuchni, nawet te jednorazowe.',
+        'Теодор подписал все кружки на кухне, даже одноразовые стаканчики.',
+        'Teodor has put names on all the mugs in the kitchen, even the disposable cups.',
+      ],
+    ],
+    [
+      ['*kubek* herbaty', 'кружка чая', 'a mug of tea'],
+      ['*kubek* termiczny', 'термокружка', 'a travel mug'],
+    ],
+    [
+      'Не кубок и не кубик: спортивный кубок – puchar, кубик – kostka.',
+      'A mug with a handle is kubek, a cup with a saucer is filiżanka, and a cup you win is puchar.',
+    ]
+  ),
+  korkociąg: page(
+    [
+      'Metalowa spirala z rączką. Wkręcasz ją w korek i ciągniesz.',
+      'Металлическая спираль с ручкой: вкручиваешь в пробку и тянешь.',
+      'A metal spiral with a handle: you screw it into the cork and pull.',
+    ],
+    [
+      ['szukać *korkociągu*', 'искать штопор', 'to look for the corkscrew'],
+      ['otworzyć wino *korkociągiem*', 'открыть вино штопором', 'to open wine with a corkscrew'],
+      [
+        'wkręcić *korkociąg* w korek',
+        'вкрутить штопор в пробку',
+        'to screw the corkscrew into the cork',
+      ],
+      ['szuflada pełna *korkociągów*', 'ящик, полный штопоров', 'a drawer full of corkscrews'],
+    ],
+    [
+      [
+        'Masz w domu *korkociąg*? Przyniosłem wino do kolacji.',
+        'У тебя дома есть штопор? Я принёс вино к ужину.',
+        'Have you got a corkscrew at home? I’ve brought some wine for dinner.',
+      ],
+      [
+        'W domku na wakacje były cztery *korkociągi* i ani jednego noża do chleba.',
+        'В домике, который мы сняли на отпуск, было четыре штопора и ни одного хлебного ножа.',
+        'In our holiday cottage there were four corkscrews and not a single bread knife.',
+      ],
+      [
+        'Ta butelka ma zakrętkę, *korkociąg* nie będzie potrzebny.',
+        'На этой бутылке винтовая крышка, штопор не понадобится.',
+        'This bottle has a screw cap, we won’t need the corkscrew.',
+      ],
+    ],
+    [
+      ['*korkociąg* do wina', 'штопор для вина', 'a wine corkscrew'],
+      ['otworzyć bez *korkociągu*', 'открыть без штопора', 'to open without a corkscrew'],
+    ],
+    [
+      'Слово подсказывает себя само: korek – «пробка», ciągnąć – «тянуть».',
+      'The word explains itself: korek is a cork and ciągnąć is to pull.',
+    ]
+  ),
+  otwieracz: page(
+    [
+      'Małe narzędzie kuchenne: zdejmuje kapsel z butelki albo otwiera puszkę.',
+      'Маленькая кухонная вещь: снимает крышку с бутылки или открывает банку.',
+      'A small kitchen tool that takes the cap off a bottle or opens a tin.',
+    ],
+    [
+      ['*otwieracz* do butelek', 'открывашка для бутылок', 'a bottle opener'],
+      [
+        'otworzyć puszkę *otwieraczem*',
+        'открыть банку открывашкой',
+        'to open a tin with a tin opener',
+      ],
+      ['nie mam *otwieracza*', 'у меня нет открывашки', 'I haven’t got an opener'],
+      ['elektryczne *otwieracze*', 'электрические открывашки', 'electric openers'],
+    ],
+    [
+      [
+        'Czy w tym mieszkaniu jest *otwieracz* do konserw?',
+        'В этой квартире есть консервный нож?',
+        'Is there a tin opener in this flat?',
+      ],
+      [
+        'Bez *otwieracza* ta puszka jest tylko ładną ozdobą.',
+        'Без открывашки эта банка – всего лишь красивое украшение.',
+        'Without an opener this tin is just a pretty ornament.',
+      ],
+      [
+        'Mam *otwieracz* przy kluczach, więc na każdym grillu jestem ważną osobą.',
+        'У меня открывашка на связке ключей, поэтому на любых шашлыках я важная персона.',
+        'I keep a bottle opener on my key ring, so I’m an important person at every barbecue.',
+      ],
+    ],
+    [
+      ['*otwieracz* do konserw', 'консервный нож', 'a tin opener'],
+      ['*otwieracz* do piwa', 'открывашка для пива', 'a bottle opener for beer'],
+    ],
+    [
+      'Для чего открывашка, говорят с do: otwieracz do butelek, do puszek. А для винной пробки нужен korkociąg.',
+      'What it opens comes after do: otwieracz do butelek, do puszek. A wine cork needs a korkociąg.',
+    ]
+  ),
+  materac: page(
+    [
+      'Gruby i miękki, leży na łóżku pod prześcieradłem. Może być też dmuchany.',
+      'Толстый и мягкий, лежит на кровати под простынёй. Бывает и надувной.',
+      'Thick and soft, it lies on the bed under the sheet. There are inflatable ones too.',
+    ],
+    [
+      ['twardy *materac*', 'жёсткий матрас', 'a firm mattress'],
+      ['spać na *materacu*', 'спать на матрасе', 'to sleep on a mattress'],
+      ['łóżko z *materacem*', 'кровать с матрасом', 'a bed with a mattress'],
+      ['wybór *materaca*', 'выбор матраса', 'choosing a mattress'],
+    ],
+    [
+      [
+        'Szukam *materaca* o wymiarach sto sześćdziesiąt na dwieście.',
+        'Я ищу матрас размером сто шестьдесят на двести.',
+        'I’m looking for a mattress, a hundred and sixty by two hundred.',
+      ],
+      [
+        'Wujek położył się wieczorem na dmuchanym *materacu*, a obudził się na podłodze.',
+        'Дядя вечером лёг на надувной матрас, а проснулся на полу.',
+        'In the evening my uncle lay down on an airbed, and he woke up on the floor.',
+      ],
+      [
+        'Co kilka miesięcy warto odwrócić *materac* na drugą stronę.',
+        'Раз в несколько месяцев матрас стоит переворачивать.',
+        'It’s a good idea to turn the mattress over every few months.',
+      ],
+    ],
+    [
+      ['dmuchany *materac*', 'надувной матрас', 'an airbed'],
+      ['wygodny *materac*', 'удобный матрас', 'a comfortable mattress'],
+    ],
+    [
+      'В конце не «с», а «ц»: materac, без materaca, na materacu.',
+      'It ends in c, pronounced ts: materac, bez materaca, na materacu.',
+    ]
+  ),
+  prześcieradło: page(
+    [
+      'Duży kawałek materiału na materac. Na nim się śpi, a przykrywa się kołdrą.',
+      'Большой кусок ткани поверх матраса. На ней спят, а укрываются одеялом.',
+      'The big piece of cloth over the mattress. You sleep on it, with the duvet on top of you.',
+    ],
+    [
+      ['zmienić *prześcieradło*', 'сменить простыню', 'to change the sheet'],
+      ['kilka *prześcieradeł*', 'несколько простыней', 'a few sheets'],
+      ['spać na świeżym *prześcieradle*', 'спать на свежей простыне', 'to sleep on a fresh sheet'],
+      [
+        'przykryć kanapę *prześcieradłem*',
+        'накрыть диван простынёй',
+        'to cover the sofa with a sheet',
+      ],
+    ],
+    [
+      [
+        'Potrzebne mi jest *prześcieradło* na łóżko dziewięćdziesiąt na dwieście.',
+        'Мне нужна простыня на кровать девяносто на двести.',
+        'I need a sheet for a bed ninety by two hundred.',
+      ],
+      [
+        'Duch w przedpokoju potknął się o własne *prześcieradło* i zaczął chichotać.',
+        'Привидение в прихожей споткнулось о собственную простыню и захихикало.',
+        'The ghost in the hall tripped over its own sheet and began to giggle.',
+      ],
+      [
+        'W upały śpię pod samym *prześcieradłem*, bez kołdry.',
+        'В жару я сплю под одной простынёй, без одеяла.',
+        'In hot weather I sleep under just a sheet, without a duvet.',
+      ],
+    ],
+    [
+      ['*prześcieradło* z gumką', 'простыня на резинке', 'a fitted sheet'],
+      ['czyste *prześcieradło*', 'чистая простыня', 'a clean sheet'],
+    ],
+    [
+      'Пододеяльник – poszwa, наволочка – poszewka, а весь комплект – pościel.',
+      'The duvet cover is poszwa, the pillowcase is poszewka, and the whole set is pościel.',
+    ]
+  ),
+  zasłona: page(
+    [
+      'Gruby materiał po bokach okna. Wieczorem go zaciągasz i nikt nie widzi, co robisz.',
+      'Плотная ткань по бокам окна. Вечером её задёргивают, и никто не видит, чем ты занимаешься.',
+      'The thick fabric at the sides of a window. Draw it in the evening and nobody can see in.',
+    ],
+    [
+      ['zaciągnąć *zasłony*', 'задёрнуть шторы', 'to draw the curtains'],
+      ['pokój bez *zasłon*', 'комната без штор', 'a room without curtains'],
+      ['schować się za *zasłoną*', 'спрятаться за шторой', 'to hide behind the curtain'],
+      ['odsunąć *zasłonę*', 'отодвинуть штору', 'to pull back the curtain'],
+      ['*zasłona* prysznicowa', 'шторка для душа', 'a shower curtain'],
+    ],
+    [
+      [
+        'Rozsuń *zasłony*, niech wpadnie trochę słońca.',
+        'Раздвинь шторы, пусть станет посветлее.',
+        'Open the curtains and let some sun in.',
+      ],
+      [
+        'Pan Rudek zaciąga *zasłony* o trzeciej po południu i ogłasza noc.',
+        'Рудек задёргивает шторы в три часа дня и объявляет ночь.',
+        'Rudek draws the curtains at three in the afternoon and declares it night.',
+      ],
+      [
+        'Te *zasłony* trzeba skrócić o dziesięć centymetrów, bo leżą na podłodze.',
+        'Эти шторы нужно укоротить на десять сантиметров, они лежат на полу.',
+        'These curtains need shortening by ten centimetres, they’re lying on the floor.',
+      ],
+    ],
+    [
+      ['grube *zasłony*', 'плотные шторы', 'heavy curtains'],
+      ['*zasłona* dymna', 'дымовая завеса', 'a smokescreen'],
+    ],
+    [
+      'Плотная – zasłona, тонкая и прозрачная – firanka. А занавес в театре – kurtyna.',
+      'The thick one is zasłona and the net one is firanka. The curtain in a theatre is kurtyna.',
+    ]
+  ),
+  firanka: page(
+    [
+      'Cienki, prawie przezroczysty materiał w oknie. Wpuszcza światło, ale trochę zasłania pokój.',
+      'Тонкая, почти прозрачная ткань на окне: свет пропускает, а комнату немного прячет.',
+      'Thin, almost see-through fabric in a window. It lets the light in but hides the room a little.',
+    ],
+    [
+      ['prać *firanki*', 'стирать тюль', 'to wash the net curtains'],
+      ['okno bez *firanek*', 'окно без занавесок', 'a window without net curtains'],
+      ['powiesić *firankę*', 'повесить тюль', 'to hang a net curtain'],
+      ['kwiaty za *firanką*', 'цветы за занавеской', 'flowers behind the net curtain'],
+    ],
+    [
+      [
+        'Nie mamy *firanek*, bo lubimy dużo światła.',
+        'У нас нет занавесок, потому что мы любим, когда много света.',
+        'We have no net curtains because we like a lot of light.',
+      ],
+      [
+        'Przed świętami wszyscy piorą *firanki*, więc na osiedlu widać cudze choinki.',
+        'Перед праздниками все стирают тюль, поэтому во всём районе видны чужие ёлки.',
+        'Before Christmas everybody washes their net curtains, so you can see other people’s trees.',
+      ],
+      [
+        'Wieszanie *firanek* to sport: drabina, sto żabek i jedna osoba od dobrych rad.',
+        'Вешать тюль – это спорт: стремянка, сто зажимов и один человек, который даёт советы.',
+        'Hanging net curtains is a sport: a ladder, a hundred clips and one person giving advice.',
+      ],
+    ],
+    [
+      ['*firanki* w oknach', 'занавески на окнах', 'net curtains in the windows'],
+      ['zdjąć *firanki*', 'снять тюль', 'to take down the net curtains'],
+    ],
+    [
+      'Тюль по-польски чаще во множественном: firanki. У многих на окне и то и другое: firanki и zasłony.',
+      'Many Polish windows have both: thin white firanki all day, and thick zasłony for the night.',
+    ]
+  ),
+  umywalka: page(
+    [
+      'Jest w łazience pod lustrem. Myjesz w niej ręce, a nad nią zęby.',
+      'Она в ванной, под зеркалом. В ней моют руки, а над ней чистят зубы.',
+      'It’s in the bathroom, under the mirror. You wash your hands in it and brush your teeth over it.',
+    ],
+    [
+      ['umyć ręce w *umywalce*', 'помыть руки в раковине', 'to wash your hands in the basin'],
+      ['lustro nad *umywalką*', 'зеркало над раковиной', 'the mirror over the washbasin'],
+      ['wyczyścić *umywalkę*', 'почистить раковину', 'to clean the washbasin'],
+      ['zatkana *umywalka*', 'засорившаяся раковина', 'a blocked washbasin'],
+    ],
+    [
+      [
+        'Nie odkręcaj wody, pierścionek wpadł mi do *umywalki*!',
+        'Не включай воду, у меня кольцо упало в раковину!',
+        'Don’t turn on the tap, I’ve dropped my ring in the washbasin!',
+      ],
+      [
+        'Hydraulik wymienił *umywalkę* w godzinę, a szukaliśmy go miesiąc.',
+        'Сантехник поменял раковину за час, а искали мы его месяц.',
+        'The plumber changed the washbasin in an hour, and it took us a month to find him.',
+      ],
+      [
+        'Mamy dwie *umywalki*, żeby rano nikt się nie kłócił. Kłócimy się o lustro.',
+        'У нас две раковины, чтобы утром никто не ссорился. Ссоримся из-за зеркала.',
+        'We have two washbasins so that nobody argues in the morning. We argue over the mirror.',
+      ],
+    ],
+    [
+      ['szafka pod *umywalką*', 'шкафчик под раковиной', 'the cabinet under the washbasin'],
+      ['kran przy *umywalce*', 'кран у раковины', 'the washbasin tap'],
+    ],
+    [
+      'В ванной – umywalka, на кухне – zlew. А морская раковина – muszla.',
+      'In the bathroom it’s umywalka, in the kitchen zlew. English can call both a sink, Polish can’t.',
+    ]
+  ),
+  wanna: page(
+    [
+      'Stoi w łazience. Nalewasz do niej wody i leżysz, aż ktoś zapuka.',
+      'Стоит в ванной комнате. Наливаешь воду и лежишь, пока кто-нибудь не постучит.',
+      'It’s in the bathroom. You fill it with water and lie there until somebody knocks.',
+    ],
+    [
+      ['leżeć w *wannie*', 'лежать в ванне', 'to lie in the bath'],
+      ['nalać wody do *wanny*', 'набрать ванну', 'to run a bath'],
+      ['umyć *wannę*', 'помыть ванну', 'to clean the bath'],
+      ['łazienka z *wanną*', 'санузел с ванной', 'a bathroom with a bath'],
+    ],
+    [
+      [
+        'Czy w tym pokoju jest *wanna*, czy tylko prysznic?',
+        'В этом номере есть ванна или только душ?',
+        'Does this room have a bath, or just a shower?',
+      ],
+      [
+        'Profesor czyta w *wannie*, dlatego jego książki są dwa razy grubsze.',
+        'Профессор читает в ванне, поэтому его книги в два раза толще.',
+        'The professor reads in the bath, which is why his books are twice as thick.',
+      ],
+      [
+        'Po całym dniu na nartach marzę tylko o *wannie* i gorącej herbacie.',
+        'После целого дня на лыжах я мечтаю только о ванне и горячем чае.',
+        'After a whole day’s skiing all I dream of is a bath and some hot tea.',
+      ],
+    ],
+    [
+      ['wejść do *wanny*', 'залезть в ванну', 'to get into the bath'],
+      ['*wanna* z hydromasażem', 'ванна с гидромассажем', 'a whirlpool bath'],
+    ],
+    [
+      'Wanna – только сама ванна, а комната – łazienka. Принять ванну – wziąć kąpiel.',
+      'Wanna is only the tub. The room is łazienka, and to have a bath is wziąć kąpiel.',
+    ]
+  ),
+  strych: page(
+    [
+      'Miejsce pod samym dachem, zwykle pełne rzeczy, których szkoda wyrzucić.',
+      'Место под самой крышей, обычно полное вещей, которые жалко выбросить.',
+      'The space right under the roof, usually full of things nobody wants to throw away.',
+    ],
+    [
+      ['wejść na *strych*', 'подняться на чердак', 'to go up to the loft'],
+      ['zejść ze *strychu*', 'спуститься с чердака', 'to come down from the loft'],
+      ['dach nad *strychem*', 'крыша над чердаком', 'the roof above the loft'],
+      [
+        'na *strychach* kamienic',
+        'на чердаках старых домов',
+        'in the lofts of old tenement houses',
+      ],
+    ],
+    [
+      [
+        'Zanieś te pudła na *strych*, w piwnicy jest za wilgotno.',
+        'Отнеси эти коробки на чердак, в подвале слишком сыро.',
+        'Take these boxes up to the loft, it’s too damp in the cellar.',
+      ],
+      [
+        'Dach przecieka i na *strychu* stoją już trzy wiadra.',
+        'Крыша протекает, и на чердаке стоят уже три ведра.',
+        'The roof is leaking, and there are already three buckets in the loft.',
+      ],
+      [
+        'Znalazłam na *strychu* listy miłosne do babci. To nie jest pismo dziadka.',
+        'Я нашла на чердаке любовные письма к бабушке. Почерк не дедушкин.',
+        'In the attic I found some love letters to Grandma. The handwriting isn’t Grandpa’s.',
+      ],
+    ],
+    [
+      ['graty na *strychu*', 'хлам на чердаке', 'junk in the loft'],
+      ['suszyć pranie na *strychu*', 'сушить бельё на чердаке', 'to dry the washing in the loft'],
+    ],
+    [
+      'На чердаке не живут. Если под крышей сделали жильё, мансарду, это уже poddasze.',
+      'Strych is for storage. If somebody lives up there, it’s poddasze: mieszkanie na poddaszu.',
+    ]
+  ),
+  taras: page(
+    [
+      'Duże miejsce przy domu na świeżym powietrzu, z podłogą, ale zwykle bez dachu.',
+      'Большая открытая площадка у дома: пол есть, а крыши обычно нет.',
+      'A large open-air space next to a house, with a floor but usually no roof.',
+    ],
+    [
+      ['siedzieć na *tarasie*', 'сидеть на террасе', 'to sit on the terrace'],
+      ['mieszkanie z *tarasem*', 'квартира с террасой', 'a flat with a terrace'],
+      ['wyjść na *taras*', 'выйти на террасу', 'to go out onto the terrace'],
+      [
+        'schody z *tarasu* do ogrodu',
+        'лестница с террасы в сад',
+        'steps from the terrace to the garden',
+      ],
+    ],
+    [
+      [
+        'Szukamy mieszkania z *tarasem*, najlepiej blisko metra.',
+        'Мы ищем квартиру с террасой, лучше недалеко от метро.',
+        'We’re looking for a flat with a terrace, preferably near the metro.',
+      ],
+      [
+        'Zjedzmy kolację na *tarasie*, póki nie pada.',
+        'Давайте поужинаем на террасе, пока нет дождя.',
+        'Let’s have dinner on the terrace while it isn’t raining.',
+      ],
+      [
+        '*Taras* widokowy jest na trzydziestym piętrze, a winda dzisiaj odpoczywa.',
+        'Смотровая площадка на тридцатом этаже, а лифт сегодня отдыхает.',
+        'The viewing terrace is on the thirtieth floor, and the lift is having a rest today.',
+      ],
+    ],
+    [
+      ['*taras* widokowy', 'смотровая площадка', 'a viewing terrace'],
+      ['drzwi na *taras*', 'дверь на террасу', 'the terrace door'],
+    ],
+    [
+      'По-русски она, по-польски он: duży taras, na tarasie. Balkon меньше и висит на стене дома.',
+      'A balkon hangs on the wall of a building. A taras is bigger and lies on the ground or on a roof.',
+    ]
+  ),
 };

@@ -164,6 +164,60 @@ export const vocabulary: Word[] = [
     { like: ['cienki'] }
   ),
   other('pełny', 'полный', 'full', 'Mam *pełną* szafę ubrań i ani jednej rzeczy na tę okazję.'),
+  other(
+    'fioletowy',
+    'фиолетовый',
+    'purple',
+    'Czerwona kapusta jest tak naprawdę *fioletowa*, ale w sklepie nikt się do tego nie przyznaje.'
+  ),
+  other(
+    'pomarańczowy',
+    'оранжевый; апельсиновый',
+    'orange',
+    'W *pomarańczowej* kurtce widać mnie z daleka, więc szef zawsze wie, o której przyszłam.'
+  ),
+  other(
+    'granatowy',
+    'тёмно-синий',
+    'navy blue',
+    'Wyprałam białe ręczniki z *granatową* bluzą. Teraz wszystko w łazience do siebie pasuje.',
+    { also: ['ciemnoniebieski'], like: ['niebieski'] }
+  ),
+  other(
+    'beżowy',
+    'бежевый',
+    'beige',
+    'W *beżowym* salonie mamy beżowego psa. Widać go tylko w porze obiadu.',
+    { like: ['brązowy'] }
+  ),
+  other(
+    'okrągły',
+    'круглый',
+    'round',
+    'Naleśnik miał być *okrągły*, a wyszła mapa Polski. Hel już zjadłam.',
+    { like: ['runda'] }
+  ),
+  other(
+    'kwadratowy',
+    'квадратный',
+    'square',
+    'Pizza jest okrągła, pudełko *kwadratowe*, a kawałki trójkątne. Matematyka też bywa smaczna.',
+    { like: ['plac'] }
+  ),
+  other(
+    'tępy',
+    'тупой (нож, боль)',
+    'blunt; dull',
+    'Kroję chleb *tępym* nożem, więc każda kromka ma własny charakter.',
+    { like: ['głupi', 'nudny'] }
+  ),
+  other(
+    'zarozumiały',
+    'высокомерный, заносчивый',
+    'conceited, big-headed',
+    'On wcale nie jest *zarozumiały*. Sam mówi, że skromniejszego człowieka w Polsce nie ma.',
+    { also: ['przemądrzały', 'wyniosły', 'arogancki'], like: ['dumny'] }
+  ),
 ];
 
 export const gaps: Record<string, Gap> = {
@@ -285,6 +339,35 @@ export const gaps: Record<string, Gap> = {
     'Kosz jest ___ po brzegi i nic więcej się do niego nie zmieści.',
     'pełny | pusty | czysty',
   ],
+  fioletowy: [
+    'Zmieszałam czerwoną farbę z niebieską i wyszedł kolor ___.',
+    'fioletowy | zielony | żółty',
+  ],
+  pomarańczowy: [
+    'Te mandarynki nie są dojrzałe: są jeszcze zielone, a powinny być ___.',
+    'pomarańczowe | fioletowe | niebieskie',
+  ],
+  granatowy: [
+    'Myślałam, że ten garnitur jest czarny, a on jest ciemnoniebieski, czyli ___.',
+    'granatowy | brązowy | szary',
+  ],
+  beżowy: [
+    'Ściany mają kolor kawy z dużą ilością mleka, czyli są ___.',
+    'beżowe | czarne | różowe',
+  ],
+  okrągły: [
+    'Przy naszym stole nikt nie siedzi na rogu, bo stół jest ___.',
+    'okrągły | kwadratowy | drewniany',
+  ],
+  kwadratowy: [
+    'Pokój ma trzy metry długości i trzy metry szerokości, więc jest ___.',
+    'kwadratowy | okrągły | wąski',
+  ],
+  tępy: ['Ten nóż jest tak ___, że nie przekroi nawet miękkiego masła.', 'tępy | ostry | czysty'],
+  zarozumiały: [
+    'Nowy kolega jest ___: uważa, że wszystko robi najlepiej, i mówi to każdemu w windzie.',
+    'zarozumiały | skromny | nieśmiały',
+  ],
 };
 
 export const signs: Record<string, Sign> = {
@@ -319,4 +402,6 @@ export const signs: Record<string, Sign> = {
   nowoczesny: 'mdi:home-modern',
   rzadki: 'mdi:diamond',
   pełny: 'mdi:fuel',
+  okrągły: 'fa:circle',
+  kwadratowy: 'fa:square',
 };

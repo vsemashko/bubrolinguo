@@ -135,6 +135,99 @@ export const vocabulary: Word[] = [
     'a towel',
     'Świeży *ręcznik* dla gości leży na półce tak ładnie, że wszyscy wycierają ręce w spodnie.'
   ),
+  noun(
+    'łyżka',
+    'ложка',
+    'a spoon',
+    '*Łyżka* miodu do herbaty, druga od razu do buzi, żeby było sprawiedliwie.'
+  ),
+  noun(
+    'widelec',
+    'вилка (столовая)',
+    'a fork',
+    'Po przeprowadzce mamy jeden *widelec*, więc makaron jemy na zmianę.',
+    { like: ['sztućce'] }
+  ),
+  noun(
+    'szklanka',
+    'стакан',
+    'a glass',
+    '*Szklanka* wody stoi przy łóżku po to, żeby rano było co przewrócić.',
+    { like: ['kubek', 'kieliszek', 'filiżanka', 'szkło'] }
+  ),
+  noun(
+    'kubek',
+    'кружка',
+    'a mug',
+    'W biurze każdy ma swój *kubek*. Kto weźmie cudzy, ten jest bohaterem maila do wszystkich.',
+    { like: ['szklanka', 'filiżanka', 'morda', 'gęba', 'frajer'] }
+  ),
+  noun(
+    'korkociąg',
+    'штопор',
+    'a corkscrew',
+    'Na pikniku mieliśmy wino, kieliszki i widok na jezioro. *Korkociąg* miał widok na kuchnię.',
+    { like: ['otwieracz'] }
+  ),
+  noun(
+    'otwieracz',
+    'открывашка',
+    'a bottle opener, a tin opener',
+    'Dzejson to osiedlowy *otwieracz* do słoików. Kolejka ustawia się od rana.',
+    { like: ['korkociąg'] }
+  ),
+  noun(
+    'materac',
+    'матрас',
+    'a mattress',
+    'Sprzedawca kazał mi wypróbować *materac*. Obudził mnie przed zamknięciem sklepu.'
+  ),
+  noun(
+    'prześcieradło',
+    'простыня',
+    'a sheet',
+    '*Prześcieradło* z gumką umie złożyć tylko Teodor. Reszta świata zwija je w kulkę.',
+    { like: ['pościel'] }
+  ),
+  noun(
+    'zasłona',
+    'штора, портьера',
+    'a curtain',
+    '*Zasłony* w hotelu były tak grube, że przespaliśmy śniadanie, obiad i godzinę wyjazdu.',
+    { like: ['firanka', 'kurtyna'] }
+  ),
+  noun(
+    'firanka',
+    'тюль, прозрачная занавеска',
+    'a net curtain',
+    'Za *firanką* stoi pani z parteru i wcale nie patrzy, kto wraca o drugiej w nocy.',
+    { like: ['zasłona'] }
+  ),
+  noun(
+    'umywalka',
+    'раковина (в ванной)',
+    'a washbasin',
+    'W *umywalce* leżą grzebień, kolczyk i budzik. To był szybki poranek.',
+    { like: ['zlew'] }
+  ),
+  noun(
+    'wanna',
+    'ванна',
+    'a bath, a bathtub',
+    'Bociana ćwiczy arie w *wannie*, bo ma tam najlepszą akustykę i ciepłe nogi.'
+  ),
+  noun(
+    'strych',
+    'чердак',
+    'a loft, an attic',
+    'Na *strychu* stoją narty, kołyska i rzeczy, które miały tam poczekać tylko do maja.'
+  ),
+  noun(
+    'taras',
+    'терраса',
+    'a terrace',
+    'Śniadanie na *tarasie* to świetny pomysł. Osy są tego samego zdania.'
+  ),
 ];
 
 export const gaps: Record<string, Gap> = {
@@ -226,6 +319,59 @@ export const gaps: Record<string, Gap> = {
     'Po prysznicu owinęłam mokre włosy ___ i odebrałam domofon.',
     'ręcznikiem | dywanem | materacem',
   ],
+  łyżka: [
+    'Barszczu nie zjesz widelcem, weź sobie z szuflady dużą ___.',
+    'łyżkę | serwetkę | tarkę',
+  ],
+  widelec: ['Spaghetti nie nabieraj łyżką, tylko nawiń je na ___.', 'widelec | talerz | kubek'],
+  szklanka: [
+    'Upuściłam pustą ___ i teraz zbieram z podłogi kawałki szkła.',
+    'szklankę | puszkę | torebkę',
+  ],
+  kubek: [
+    'Gorącą herbatę nalej mi do grubego ___ z uchem, bo cienkie szkło parzy mnie w palce.',
+    'kubka | talerza | koszyka',
+  ],
+  korkociąg: [
+    'Butelka stoi, kieliszki są, tylko jak wyciągniemy korek? Zapomniałem ___.',
+    'korkociągu | kubka | koca',
+  ],
+  otwieracz: [
+    'Nasz ___ się złamał, więc puszkę z fasolą otwieram nożem i bardzo ostrożnie.',
+    'otwieracz | czajnik | piekarnik',
+  ],
+  materac: [
+    'Łóżko jest jeszcze dobre, ale ___ się zapadł i co rano bolą mnie plecy.',
+    'materac | dywan | koc',
+  ],
+  prześcieradło: [
+    'Zmieniam pościel: na materac idzie czyste ___, a na kołdrę świeża poszwa.',
+    'prześcieradło | ubranie | mydło',
+  ],
+  zasłona: [
+    'Latarnia świeci mi w nocy prosto w oczy. Muszę powiesić grube, ciemne ___.',
+    'zasłony | obrazy | półki',
+  ],
+  firanka: [
+    'Przez białą, cienką ___ w oknie i tak widać, co kto je na śniadanie.',
+    'firankę | klamkę | ścianę',
+  ],
+  umywalka: [
+    'W łazience zatkała się ___ i woda po myciu rąk nie chce spłynąć.',
+    'umywalka | zmywarka | żarówka',
+  ],
+  wanna: [
+    'Nalej ciepłej wody do ___, a ja przyniosę dziecku ręcznik i gumową kaczkę.',
+    'wanny | pralki | lodówki',
+  ],
+  strych: [
+    'Mieszkamy na ostatnim piętrze, a nad nami jest już tylko ___ i dach.',
+    'strych | parter | garaż',
+  ],
+  taras: [
+    'Z salonu wychodzimy prosto na drewniany ___, gdzie stoją leżaki i grill.',
+    'taras | parapet | sufit',
+  ],
 };
 
 export const signs: Record<string, Sign> = {
@@ -251,4 +397,15 @@ export const signs: Record<string, Sign> = {
   wieszak: 'mdi:coat-rack',
   próg: 'mdi:stairs-up',
   ręcznik: 'mdi:hand-wash',
+  łyżka: 'fa:spoon',
+  widelec: 'fa:utensils',
+  szklanka: 'fa:glass-water',
+  kubek: 'fa:mug-hot',
+  korkociąg: 'fa:wine-bottle',
+  zasłona: 'mdi:roller-shade',
+  firanka: 'mdi:blinds-open',
+  umywalka: 'fa:sink',
+  wanna: 'fa:bath',
+  strych: 'mdi:home-floor-a',
+  taras: 'fa:umbrella-beach',
 };

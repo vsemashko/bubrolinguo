@@ -249,6 +249,52 @@ export const vocabulary: Word[] = [
     'a leaflet',
     'Przeczytałam *ulotkę* do końca i teraz mam wszystkie objawy po kolei.'
   ),
+  noun(
+    'przeziębienie',
+    'простуда',
+    'a cold',
+    'Mam lekkie *przeziębienie*, więc cała rodzina przysyła mi przepisy na rosół.',
+    { also: ['zaziębienie'], like: ['grypa', 'katar', 'zimny', 'zimno'] }
+  ),
+  noun(
+    'grypa',
+    'грипп',
+    'the flu',
+    'Lekarz mówi, że to *grypa*: tydzień w łóżku, dużo picia i żadnej pracy.',
+    { like: ['przeziębienie'] }
+  ),
+  noun(
+    'syrop',
+    'сироп',
+    'syrup, cough mixture',
+    'Syn nie lubi lekarstw, ale o *syrop* malinowy pyta także wtedy, kiedy jest zdrowy.'
+  ),
+  noun(
+    'apteka',
+    'аптека',
+    'a pharmacy, a chemist’s',
+    'Weszłam do *apteki* po krople, a wyszłam z kremem, herbatką i bez kropli.'
+  ),
+  noun(
+    'dentysta',
+    'стоматолог, зубной врач',
+    'a dentist',
+    '*Dentysta* zapytał, kiedy ostatnio używałam nitki. Powinien pamiętać, był przy tym.',
+    { also: ['stomatolog', 'dentystka'], like: ['lekarz', 'doktor'] }
+  ),
+  noun(
+    'okulista',
+    'окулист, глазной врач',
+    'an eye doctor',
+    'Profesor był u *okulisty* dwa razy: raz na badaniu, a raz po parasol, który tam zostawił.',
+    { also: ['okulistka'], like: ['lekarz', 'doktor', 'specjalista'] }
+  ),
+  noun(
+    'znieczulenie',
+    'обезболивание, анестезия',
+    'an anaesthetic',
+    'Po *znieczuleniu* mówię tak niewyraźnie, że infolinia wreszcie łączy mnie z człowiekiem.'
+  ),
 ];
 
 export const gaps: Record<string, Gap> = {
@@ -410,6 +456,34 @@ export const gaps: Record<string, Gap> = {
     'Jak brać ten lek, sprawdź w ___ z pudełka. Wszystko tam jest, choć drobnym drukiem.',
     'ulotce | kolejce | przychodni',
   ],
+  przeziębienie: [
+    'To nie grypa, tylko zwykłe ___: trochę kataru, drapie w gardle i 37 stopni.',
+    'przeziębienie | zatrucie | złamanie',
+  ],
+  grypa: [
+    'Przeziębienie zaczyna się powoli, a ___ nagle: rano nic ci nie jest, wieczorem masz 39 stopni.',
+    'grypa | alergia | kontuzja',
+  ],
+  syrop: [
+    'Na kaszel dostałam ___. Mam go pić trzy razy dziennie po jednej łyżce.',
+    'syrop | plaster | zastrzyk',
+  ],
+  apteka: [
+    'Kod recepty mam w telefonie, teraz tylko muszę znaleźć ___ otwartą w niedzielę.',
+    'aptekę | kawiarnię | szkołę',
+  ],
+  dentysta: [
+    'Usiadłam w fotelu, szeroko otworzyłam usta, a ___ zapytał, jak minęły mi wakacje.',
+    'dentysta | fryzjer | okulista',
+  ],
+  okulista: [
+    '___ kazał mi zakryć jedno oko i czytać coraz mniejsze litery.',
+    'Okulista | Dentysta | Kelner',
+  ],
+  znieczulenie: [
+    'Dostałam ___ i przez dwie godziny nie czułam połowy twarzy, za to ząb nie bolał ani trochę.',
+    'znieczulenie | zwolnienie | skierowanie',
+  ],
 };
 
 export const signs: Record<string, Sign> = {
@@ -454,4 +528,10 @@ export const signs: Record<string, Sign> = {
   kaszleć: 'mdi:emoticon-sick',
   leczyć: 'mdi:doctor',
   ulotka: 'mdi:note-text',
+  przeziębienie: 'fa:head-side-mask',
+  grypa: 'fa:thermometer',
+  syrop: 'fa:prescription-bottle',
+  apteka: 'fa:mortar-pestle',
+  dentysta: 'fa:tooth',
+  okulista: 'fa:glasses',
 };

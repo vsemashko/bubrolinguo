@@ -230,6 +230,48 @@ export const vocabulary: Word[] = [
     'hitchhiking',
     '*Autostop* jest tani: płaci się tylko słuchaniem, jak kierowca śpiewa.'
   ),
+  noun(
+    'odlot',
+    'вылет (самолёта)',
+    'a departure (of a plane)',
+    'Do *odlotu* zostały cztery godziny, więc tata mówi, że już prawie nie mamy czasu.',
+    { also: ['wylot'], like: ['start', 'lot', 'wyjazd', 'odejście'] }
+  ),
+  noun(
+    'przylot',
+    'прилёт (самолёта)',
+    'an arrival (of a plane)',
+    'Czekam z kwiatami w hali *przylotów*, a mama wyszła innym wyjściem i stoi za mną.',
+    { like: ['przybycie'] }
+  ),
+  noun(
+    'pensjonat',
+    'пансионат, гостевой дом',
+    'a guest house',
+    'W *pensjonacie* miał być widok na morze. Jest, na obrazie nad łóżkiem.',
+    { like: ['hotel', 'schronisko'] }
+  ),
+  noun(
+    'recepcja',
+    'ресепшен, стойка администратора',
+    'a reception desk, a front desk',
+    'W *recepcji* stoi miska z cukierkami, więc dzieci już czwarty raz zgubiły klucz.',
+    { like: ['rejestracja'] }
+  ),
+  verb(
+    'zameldować się',
+    'заселиться (в отель); прописаться',
+    'to check in (at a hotel); to register',
+    '*Zameldowałam się* w hotelu, otworzyłam walizkę i znalazłam w niej cudze garnitury.',
+    { like: ['wprowadzić się', 'księga', 'rejestr'], pair: 'meldować się' }
+  ),
+  verb(
+    'wymeldować się',
+    'выехать из отеля; выписаться',
+    'to check out (of a hotel)',
+    '*Wymeldowaliśmy się* o dziesiątej, a o jedenastej wróciliśmy po kurtkę, ładowarkę i wujka.',
+    { like: ['wyprowadzać się', 'wyjechać'] }
+  ),
 ];
 
 export const gaps: Record<string, Gap> = {
@@ -375,6 +417,30 @@ export const gaps: Record<string, Gap> = {
     'Nie mieliśmy pieniędzy na bilet, więc wracaliśmy ___: staliśmy przy drodze z kartką „Kraków”.',
     'autostopem | promem | samolotem',
   ],
+  odlot: [
+    'Bądź na lotnisku dwie godziny przed ___, bo czeka nas jeszcze odprawa i kontrola bagażu.',
+    'odlotem | przylotem | lądowaniem',
+  ],
+  przylot: [
+    'Samolot z ciocią jest jeszcze w powietrzu, a my już od godziny czekamy na jego ___.',
+    'przylot | odlot | remont',
+  ],
+  pensjonat: [
+    'Ciotka ma w górach osiem pokoi dla turystów i sama gotuje im obiady. Prowadzi mały ___.',
+    'pensjonat | sklep | parking',
+  ],
+  recepcja: [
+    'W tym hotelu klucz do pokoju odbiera się w ___. Tam też płaci się za nocleg.',
+    'recepcji | sypialni | windzie',
+  ],
+  'zameldować się': [
+    'Właśnie ___ się w hotelu, więc mam już klucz do pokoju i idę na plażę.',
+    'zameldowałam | wymeldowałam | zgubiłam',
+  ],
+  'wymeldować się': [
+    'Do jedenastej trzeba się ___ i oddać klucz, bo w południe w naszym pokoju będą już nowi goście.',
+    'wymeldować | zameldować | zadomowić',
+  ],
 };
 
 export const signs: Record<string, Sign> = {
@@ -415,4 +481,10 @@ export const signs: Record<string, Sign> = {
   trasa: 'mdi:routes',
   przedział: 'mdi:train-car-passenger',
   autostop: 'mdi:car',
+  odlot: 'fa:plane-departure',
+  przylot: 'fa:plane-arrival',
+  pensjonat: 'mdi:home-heart',
+  recepcja: 'fa:bell-concierge',
+  'zameldować się': 'mdi:login-variant',
+  'wymeldować się': 'mdi:logout-variant',
 };

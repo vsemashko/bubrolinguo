@@ -236,6 +236,66 @@ export const vocabulary: Word[] = [
     '*Podkreśliłam* w książce wszystko, co ważne, i teraz ważniejsze są miejsca bez kresek.',
     { pair: 'podkreślać' }
   ),
+  noun(
+    'zeszyt',
+    'тетрадь',
+    'an exercise book, a notebook',
+    'Na okładce *zeszytu* napisałem „Nowe życie”. W środku jest lista zakupów.'
+  ),
+  noun(
+    'długopis',
+    'ручка (шариковая)',
+    'a pen, a ballpoint',
+    'Bank rozdaje klientom *długopisy*, ale ten przy okienku wisi na łańcuszku.',
+    { like: ['pokrętło', 'ucho'] }
+  ),
+  noun(
+    'ołówek',
+    'карандаш (простой)',
+    'a pencil',
+    'Postanowienia noworoczne piszę *ołówkiem*. W lutym łatwiej je poprawić.'
+  ),
+  noun(
+    'gumka',
+    'ластик; резинка (для волос)',
+    'an eraser; a hair band',
+    'Moja *gumka* wymazuje tak dokładnie, że razem z błędem znika kawałek kartki.',
+    { also: ['gumka do mazania', 'gumka do włosów', 'gumka recepturka'] }
+  ),
+  noun(
+    'linijka',
+    'линейка; строчка (текста)',
+    'a ruler; a line (of text)',
+    'Teodor zmierzył *linijką* plasterki sera. Różnica wynosi milimetr, trzeba będzie to omówić.',
+    { like: ['linia', 'bajer', 'władca'] }
+  ),
+  noun(
+    'nożyczki',
+    'ножницы',
+    'scissors',
+    'Na opakowaniu *nożyczek* jest napis: „Otwierać nożyczkami”.'
+  ),
+  noun(
+    'świadectwo',
+    'школьный табель; свидетельство',
+    'a school report; a certificate',
+    'Brat schował *świadectwo* tak dobrze, że do dziś nie wiemy, co miał z fizyki.',
+    { like: ['zaświadczenie', 'dyplom', 'dowód', 'akt'] }
+  ),
+  noun(
+    'dyplom',
+    'диплом',
+    'a diploma, a degree certificate',
+    'Nad biurkiem wisi mój *dyplom*, a obok instrukcja drukarki. Zaglądam tylko do niej.',
+    { like: ['świadectwo', 'zaświadczenie'] }
+  ),
+  noun(
+    'matura',
+    'матура, выпускной экзамен',
+    'final exams at secondary school',
+    'Po *maturze* z matematyki wszyscy liczyli punkty. Każdemu wyszło inaczej.',
+    { also: ['egzamin maturalny', 'egzamin dojrzałości'], like: ['egzamin'] }
+  ),
 ];
 
 export const gaps: Record<string, Gap> = {
@@ -381,6 +441,39 @@ export const gaps: Record<string, Gap> = {
     'Weź ołówek i ___ w tekście wszystkie czasowniki. Linijka leży na biurku.',
     'podkreśl | podlej | podłącz',
   ],
+  zeszyt: [
+    'Nauczyciel dyktuje temat lekcji, a uczniowie zapisują go w ___.',
+    'zeszytach | plecakach | piórnikach',
+  ],
+  długopis: ['Umowę proszę podpisać ___, bo ołówek łatwo wytrzeć.', 'długopisem | linijką | gumką'],
+  ołówek: [
+    'Zaznacz na ścianie miejsce na półkę, ale ___, żeby potem łatwo wytrzeć ślad gumką.',
+    'ołówkiem | farbą | tuszem',
+  ],
+  gumka: [
+    'Narysowałam krzesło z pięcioma nogami. Masz ___? Jedną zaraz wymażę.',
+    'gumkę | linijkę | kredkę',
+  ],
+  linijka: [
+    'Weź ___ i zmierz, czy ta kreska ma dokładnie dwanaście centymetrów.',
+    'linijkę | gumkę | kredkę',
+  ],
+  nożyczki: [
+    'Nie rwij papieru rękami, gwiazdki na choinkę wycina się ___.',
+    'nożyczkami | pędzlami | farbami',
+  ],
+  świadectwo: [
+    'Na koniec roku szkolnego każdy uczeń dostaje ___ z ocenami, a potem ma dwa miesiące wakacji.',
+    'świadectwo | stypendium | zwolnienie',
+  ],
+  dyplom: [
+    'Po pięciu latach studiów odebrałam ___ magistra i mama od razu powiesiła go na ścianie.',
+    'dyplom | rachunek | plakat',
+  ],
+  matura: [
+    'Skończył liceum, ale na studia w tym roku nie pójdzie, bo nie zdał ___.',
+    'matury | sesji | jazdy',
+  ],
 };
 
 export const signs: Record<string, Sign> = {
@@ -421,4 +514,13 @@ export const signs: Record<string, Sign> = {
   opanować: 'mdi:yoga',
   sprawdzić: 'mdi:check',
   podkreślić: 'mdi:check-underline',
+  zeszyt: 'mdi:notebook-multiple',
+  długopis: 'fa:pen',
+  ołówek: 'fa:pencil',
+  gumka: 'fa:eraser',
+  linijka: 'fa:ruler',
+  nożyczki: 'fa:scissors',
+  świadectwo: 'fa:certificate',
+  dyplom: 'fa:award',
+  matura: 'fa:graduation-cap',
 };

@@ -1110,4 +1110,500 @@ export const entries: Record<string, Entry> = {
       'The vowel changes in the past: zwiądł, but zwiędła and zwiędły.',
     ]
   ),
+  owca: page(
+    [
+      'Zwierzę, które daje wełnę i mleko. Lubi żyć w stadzie.',
+      'Домашнее животное, которое даёт шерсть и молоко и держится стада.',
+      'A farm animal that gives wool and milk and likes to stay with the flock.',
+    ],
+    [
+      ['stado *owiec*', 'стадо овец', 'a flock of sheep'],
+      ['hodować *owce*', 'разводить овец', 'to keep sheep'],
+      ['strzyc *owcę*', 'стричь овцу', 'to shear a sheep'],
+      ['*owca* z małym', 'овца с ягнёнком', 'a sheep with her lamb'],
+      ['pies biegnie za *owcami*', 'собака бежит за овцами', 'the dog is running after the sheep'],
+    ],
+    [
+      [
+        'W górach nasz autobus czekał kwadrans, aż *owce* przejdą przez drogę.',
+        'В горах наш автобус четверть часа ждал, пока овцы перейдут дорогу.',
+        'In the mountains our bus waited a quarter of an hour for the sheep to cross the road.',
+      ],
+      [
+        'Prawdziwy oscypek robi się głównie z mleka *owiec*, dlatego zimą trudno go kupić.',
+        'Настоящий осцыпек делают в основном из овечьего молока, поэтому зимой его трудно купить.',
+        'Real oscypek is made mainly from sheep’s milk, which is why it’s hard to get in winter.',
+      ],
+      [
+        'Nawet *owca* zna głos swojego pasterza, a nasz pies udaje, że nas nie zna.',
+        'Даже овца знает голос своего пастуха, а наш пёс делает вид, что мы незнакомы.',
+        'Even a sheep knows its shepherd’s voice, while our dog pretends he’s never met us.',
+      ],
+    ],
+    [
+      ['czarna *owca*', 'паршивая овца', 'the black sheep'],
+      ['i wilk syty, i *owca* cała', 'и волки сыты, и овцы целы', 'everybody gets what they want'],
+    ],
+    [
+      'Чтобы уснуть, поляки считают не овец, а баранов: liczyć barany.',
+      'To fall asleep, Poles count not sheep but rams: liczyć barany.',
+    ]
+  ),
+  koza: page(
+    [
+      'Zwierzę z rogami i bródką. Daje mleko i wejdzie na każdą skałę.',
+      'Животное с рогами и бородкой. Даёт молоко и залезет на любую скалу.',
+      'An animal with horns and a little beard. It gives milk and can climb any rock.',
+    ],
+    [
+      ['mleko od *kozy*', 'козье молоко', 'goat’s milk'],
+      ['karmić *kozę*', 'кормить козу', 'to feed a goat'],
+      ['*koza* na skale', 'коза на скале', 'a goat on a rock'],
+      ['stado *kóz*', 'стадо коз', 'a herd of goats'],
+      ['zagroda z *kozami*', 'загон с козами', 'a goat pen'],
+    ],
+    [
+      [
+        'Gospodarz trzyma dwie *kozy* i sprzedaje świeży ser.',
+        'Хозяин держит двух коз и продаёт свежий сыр.',
+        'The farmer keeps two goats and sells fresh cheese.',
+      ],
+      [
+        'Teodor obliczył wysokość płotu, ale *koza* nie czytała jego obliczeń.',
+        'Теодор рассчитал высоту забора, но коза его расчётов не читала.',
+        'Teodor calculated the height of the fence, but the goat hadn’t read his calculations.',
+      ],
+      [
+        'Nie znam tego tańca, ale raz *kozie* śmierć, idę na parkiet.',
+        'Я не знаю этого танца, но была не была, иду танцевать.',
+        'I don’t know this dance, but here goes, I’m off to the dance floor.',
+      ],
+    ],
+    [
+      ['raz *kozie* śmierć', 'была не была', 'here goes nothing'],
+      [
+        'przyszła *koza* do woza',
+        'сам прибежал, как понадобилось',
+        'now you come running, when you need something',
+      ],
+    ],
+    [
+      'Koza – ещё и печка-буржуйка, а siedzieć w kozie – сидеть в школе после уроков за плохое поведение.',
+      'Koza is also a small iron stove, and siedzieć w kozie means to be kept in after school.',
+    ]
+  ),
+  kura: page(
+    [
+      'Ptak, który chodzi po podwórku i znosi jajka.',
+      'Домашняя птица, которая несёт яйца.',
+      'The farmyard bird that lays eggs.',
+    ],
+    [
+      ['*kura* znosi jajka', 'курица несёт яйца', 'a hen lays eggs'],
+      ['karmić *kury*', 'кормить кур', 'to feed the hens'],
+      ['jajka od szczęśliwych *kur*', 'яйца от счастливых кур', 'eggs from happy hens'],
+      ['rosół z *kury*', 'куриный бульон', 'chicken broth'],
+      ['gonić *kurę* po podwórku', 'гоняться за курицей по двору', 'to chase a hen round the yard'],
+    ],
+    [
+      [
+        'Na wsi chodzę spać z *kurami*, ale wstaję dopiero na obiad.',
+        'В деревне я ложусь с курами, но встаю только к обеду.',
+        'In the country I go to bed with the hens, but I only get up for lunch.',
+      ],
+      [
+        'Kod na jajku zaczyna się od trójki, czyli *kura* żyła w klatce.',
+        'Код на яйце начинается с тройки, значит, курица жила в клетке.',
+        'The code on the egg starts with a three, so the hen was kept in a cage.',
+      ],
+      [
+        'Lekarz pisze jak *kura* pazurem, na szczęście receptę dostałam w telefonie.',
+        'Врач пишет как курица лапой, хорошо, что рецепт пришёл мне на телефон.',
+        'The doctor’s handwriting is a scrawl. Luckily, the prescription came to my phone.',
+      ],
+    ],
+    [
+      ['pisać jak *kura* pazurem', 'писать как курица лапой', 'to have terrible handwriting'],
+      ['*kura* domowa', 'домохозяйка (пренебрежительно)', 'a housewife (dismissive)'],
+    ],
+    [
+      'Живая птица – kura, а мясо в магазине – чаще kurczak: pierś z kurczaka, kurczak z ryżem.',
+      'The live bird is kura, but the meat in the shop is usually kurczak: pierś z kurczaka, kurczak z ryżem.',
+    ]
+  ),
+  kaczka: page(
+    [
+      'Ptak z szerokim dziobem, który dobrze pływa.',
+      'Птица с широким клювом, которая отлично плавает.',
+      'A water bird with a broad beak.',
+    ],
+    [
+      ['*kaczka* z jabłkami', 'утка с яблоками', 'duck with apples'],
+      ['karmić *kaczki*', 'кормить уток', 'to feed the ducks'],
+      ['pierś z *kaczki*', 'утиная грудка', 'a duck breast'],
+      ['staw pełen *kaczek*', 'пруд, полный уток', 'a pond full of ducks'],
+      ['*kaczkę* pieczemy dwie godziny', 'утку запекаем два часа', 'roast the duck for two hours'],
+    ],
+    [
+      [
+        'Nie karm *kaczek* chlebem, bo im szkodzi. Lepsza jest sałata.',
+        'Не корми уток хлебом, он им вреден. Лучше дай салат.',
+        'Don’t feed the ducks bread, it’s bad for them. Lettuce is better.',
+      ],
+      [
+        'Wiadomość o darmowej kawie okazała się *kaczką* dziennikarską, ale kolejka już stała.',
+        'Новость о бесплатном кофе оказалась газетной уткой, но очередь уже стояла.',
+        'The news about free coffee turned out to be a hoax, but the queue had already formed.',
+      ],
+      [
+        'W niedzielę Szarlotka piecze *kaczkę* z jabłkami, wpadnij o drugiej.',
+        'В воскресенье Шарлотка запекает утку с яблоками, заходи в два.',
+        'Szarlotka is roasting a duck with apples on Sunday, drop by at two.',
+      ],
+    ],
+    [
+      ['puszczać *kaczki* na wodzie', 'пускать «блинчики» по воде', 'to skim stones'],
+      ['*kaczka* dziennikarska', 'газетная утка', 'a hoax in the press'],
+    ],
+    [
+      'Kwakać по-польски – «крякать»: kaczka kwacze. А лягушка «квакает» иначе: żaba kumka.',
+      'Puszczać kaczki has no ducks in it: you skim stones across the water. Real ducks kwaczą.',
+    ]
+  ),
+  indyk: page(
+    [
+      'Duży ptak z czerwoną szyją. Jego mięso jest chude.',
+      'Крупная птица с красной шеей. Мясо у неё нежирное.',
+      'A big bird with a red neck. Its meat is lean.',
+    ],
+    [
+      ['pierś z *indyka*', 'грудка индейки', 'a turkey breast'],
+      ['*indyk* w sosie', 'индейка в соусе', 'turkey in sauce'],
+      ['sałatka z *indykiem*', 'салат с индейкой', 'turkey salad'],
+      ['hodować *indyki*', 'разводить индюков', 'to raise turkeys'],
+      ['farma *indyków*', 'индюшачья ферма', 'a turkey farm'],
+    ],
+    [
+      [
+        'Poproszę pół kilo mielonego z *indyka*.',
+        'Полкило фарша из индейки, пожалуйста.',
+        'Half a kilo of turkey mince, please.',
+      ],
+      [
+        'Zamiast wędliny kładę na chleb pieczonego *indyka*, jest mniej słony.',
+        'Вместо колбасы кладу на хлеб запечённую индейку, она не такая солёная.',
+        'I put roast turkey on my bread instead of cold cuts, it’s less salty.',
+      ],
+      [
+        'Nadął się jak *indyk*, bo kelner podał zupę najpierw mnie.',
+        'Он надулся как индюк, потому что официант сначала подал суп мне.',
+        'He puffed himself up like a turkey because the waiter had served me my soup first.',
+      ],
+    ],
+    [
+      ['nadęty jak *indyk*', 'надутый как индюк', 'as puffed up as a turkey'],
+      ['kotlet z *indyka*', 'котлета из индейки', 'a turkey cutlet'],
+    ],
+    [
+      '«Индейка» в магазине – мужского рода, indyk: filet z indyka. Indyczka – это самка.',
+      'The bird and its meat are the same word: filet z indyka. An indyczka is a female turkey.',
+    ]
+  ),
+  mysz: page(
+    [
+      'Małe szare zwierzę z długim ogonem. Także to, czym klikasz przy komputerze.',
+      'Маленький серый зверёк с длинным хвостом. И то, чем щёлкают у компьютера.',
+      'A small grey animal with a long tail. Also what you click with at a computer.',
+    ],
+    [
+      ['biała *mysz*', 'белая мышь', 'a white mouse'],
+      ['ogon *myszy*', 'мышиный хвост', 'a mouse’s tail'],
+      ['ruszyć *myszą*', 'пошевелить мышкой', 'to move the mouse'],
+      ['kot poluje na *myszy*', 'кот охотится на мышей', 'the cat hunts mice'],
+      ['pułapka na *myszy*', 'мышеловка', 'a mousetrap'],
+    ],
+    [
+      [
+        'Kliknij prawym przyciskiem *myszy* i wybierz „kopiuj”.',
+        'Щёлкни правой кнопкой мыши и выбери «копировать».',
+        'Right-click and choose “copy”.',
+      ],
+      [
+        'Siedziałam cicho jak *mysz* pod miotłą, a szef i tak zapytał właśnie mnie.',
+        'Я сидела тихо как мышь, а начальник всё равно спросил именно меня.',
+        'I kept as quiet as a mouse, but the boss asked me anyway.',
+      ],
+      [
+        'Bociana zobaczyła *mysz* i zaśpiewała najwyższy dźwięk w karierze.',
+        'Бочана увидела мышь и взяла самую высокую ноту в карьере.',
+        'Bociana saw a mouse and hit the highest note of her career.',
+      ],
+    ],
+    [
+      ['szara *mysz*', 'серая мышка, незаметный человек', 'somebody nobody notices'],
+      ['cicho jak *mysz* pod miotłą', 'тихо как мышь', 'as quiet as a mouse'],
+    ],
+    [
+      'У компьютера чаще говорят myszka: kliknij myszką. Дословно cicho jak mysz pod miotłą – «тихо как мышь под метлой».',
+      'The one by the computer is mostly called myszka: kliknij myszką. And the quiet Polish mouse sits under a broom.',
+    ]
+  ),
+  jeleń: page(
+    [
+      'Duże zwierzę leśne. Samiec ma piękne, wielkie rogi.',
+      'Крупный лесной зверь. У самца большие ветвистые рога.',
+      'A large forest animal. The male has big branching antlers.',
+    ],
+    [
+      ['stado *jeleni*', 'стадо оленей', 'a herd of deer'],
+      ['rogi *jelenia*', 'рога оленя', 'a stag’s antlers'],
+      ['uwaga na *jelenie*', 'осторожно, олени', 'watch out for deer'],
+      ['młody *jeleń*', 'молодой олень', 'a young stag'],
+      ['spotkanie z *jeleniem*', 'встреча с оленем', 'an encounter with a deer'],
+    ],
+    [
+      [
+        'Zwolnij, wieczorem *jelenie* często przechodzą przez drogę.',
+        'Сбавь скорость, вечером олени часто переходят дорогу.',
+        'Slow down, deer often cross the road in the evening.',
+      ],
+      [
+        'We wrześniu w Bieszczadach słychać nocą ryk *jeleni*.',
+        'В сентябре в Бещадах по ночам слышно, как ревут олени.',
+        'In September you can hear the stags roaring at night in the Bieszczady mountains.',
+      ],
+      [
+        'Dwieście złotych za przyszycie guzika? Proszę poszukać innego *jelenia*.',
+        'Двести злотых за пришитую пуговицу? Поищите другого простака.',
+        'Two hundred zlotys to sew on a button? Find yourself another mug.',
+      ],
+    ],
+    [
+      ['robić z kogoś *jelenia*', 'держать кого-то за дурака', 'to take somebody for a mug'],
+      ['szukać *jelenia*', 'искать простака', 'to look for a sucker'],
+    ],
+    [
+      'В разговоре jeleń – ещё и простак, которого легко обмануть. А маленькая стройная косуля – это sarna.',
+      'Colloquially jeleń is also a sucker, somebody easy to cheat. The small, slender roe deer is sarna.',
+    ]
+  ),
+  wróbel: page(
+    [
+      'Mały, szaro-brązowy ptak, który mieszka w mieście i nie boi się ludzi.',
+      'Маленькая серо-коричневая птица. Живёт в городе и не боится людей.',
+      'A small grey-brown bird that lives in towns and isn’t afraid of people.',
+    ],
+    [
+      ['mały *wróbel*', 'маленький воробей', 'a little sparrow'],
+      ['gniazdo *wróbla*', 'гнездо воробья', 'a sparrow’s nest'],
+      ['karmić *wróble*', 'кормить воробьёв', 'to feed the sparrows'],
+      ['stado *wróbli*', 'стая воробьёв', 'a flock of sparrows'],
+      [
+        'podzielić się bułką z *wróblem*',
+        'поделиться булкой с воробьём',
+        'to share your roll with a sparrow',
+      ],
+    ],
+    [
+      [
+        'Zimą wieszam na balkonie karmnik dla *wróbli*.',
+        'Зимой я вешаю на балконе кормушку для воробьёв.',
+        'In winter I put up a bird feeder on the balcony for the sparrows.',
+      ],
+      [
+        'Umowa jest mała, ale pewna: lepszy *wróbel* w garści niż gołąb na dachu.',
+        'Контракт небольшой, зато надёжный: лучше синица в руках, чем журавль в небе.',
+        'It’s a small contract but a sure one: a bird in the hand is worth two in the bush.',
+      ],
+      [
+        'O ich ślubie ćwierkają już wszystkie *wróble*, tylko pan młody jeszcze nic nie wie.',
+        'Об их свадьбе уже все воробьи чирикают, только жених ещё ничего не знает.',
+        'The whole town is talking about their wedding. Only the groom hasn’t heard yet.',
+      ],
+    ],
+    [
+      ['lepszy *wróbel* w garści', 'лучше синица в руках', 'a bird in the hand'],
+      [
+        'strzelać z armaty do *wróbla*',
+        'стрелять из пушки по воробьям',
+        'to use a sledgehammer to crack a nut',
+      ],
+    ],
+    [
+      'Вместо синицы и журавля у поляков воробей и голубь: lepszy wróbel w garści niż gołąb na dachu.',
+      'In the Polish proverb the bird in the hand is a sparrow, and the one you can’t catch is a pigeon on the roof.',
+    ]
+  ),
+  wrona: page(
+    [
+      'Duży, mądry ptak, szary z czarną głową i czarnymi skrzydłami.',
+      'Крупная умная птица, серая с чёрной головой и крыльями.',
+      'A big, clever bird, grey with a black head and wings.',
+    ],
+    [
+      ['*wrona* kracze', 'ворона каркает', 'a crow is cawing'],
+      ['gniazdo *wrony*', 'гнездо вороны', 'a crow’s nest'],
+      ['stado *wron*', 'стая ворон', 'a flock of crows'],
+      [
+        'przegonić *wronę* z balkonu',
+        'прогнать ворону с балкона',
+        'to chase a crow off the balcony',
+      ],
+      ['pies szczeka na *wrony*', 'собака лает на ворон', 'the dog barks at the crows'],
+    ],
+    [
+      [
+        'Nie zostawiaj śniadania na ławce, *wrony* tylko na to czekają.',
+        'Не оставляй завтрак на скамейке, вороны только этого и ждут.',
+        'Don’t leave your breakfast on the bench, that’s just what the crows are waiting for.',
+      ],
+      [
+        'W tym biurze wszyscy szepczą. Kiedy wejdziesz między *wrony*, musisz krakać jak i one.',
+        'В этом офисе все говорят шёпотом. С волками жить – по-волчьи выть.',
+        'Everyone in this office whispers. When in Rome, do as the Romans do.',
+      ],
+      [
+        '*Wrony* zapamiętują twarze, więc lepiej im się nie narażać.',
+        'Вороны запоминают лица, так что лучше с ними не ссориться.',
+        'Crows remember faces, so it’s best not to get on the wrong side of them.',
+      ],
+    ],
+    [
+      ['kiedy wejdziesz między *wrony*', 'с волками жить…', 'when in Rome…'],
+      ['*wrona* siwa', 'серая ворона', 'a hooded crow'],
+    ],
+    [
+      'Ворон – это kruk. А biały kruk – очень редкая книга, а не «белая ворона».',
+      'The raven is kruk, and a biały kruk, “a white raven”, is a very rare book.',
+    ]
+  ),
+  osa: page(
+    [
+      'Owad w żółto-czarne paski. Żądli, a miodu nie robi.',
+      'Насекомое в жёлто-чёрную полоску. Жалит, а мёда не даёт.',
+      'A yellow and black striped insect that stings and makes no honey.',
+    ],
+    [
+      ['użądliła mnie *osa*', 'меня ужалила оса', 'I’ve been stung by a wasp'],
+      ['gniazdo *os*', 'осиное гнездо', 'a wasps’ nest'],
+      ['odgonić *osę*', 'отогнать осу', 'to shoo a wasp away'],
+      ['*osy* lecą do słodkiego', 'осы летят на сладкое', 'wasps go for anything sweet'],
+      [
+        'uważaj, siedzisz obok *osy*',
+        'осторожно, рядом с тобой оса',
+        'careful, there’s a wasp next to you',
+      ],
+    ],
+    [
+      [
+        'Nie machaj rękami, *osa* sama odleci.',
+        'Не маши руками, оса сама улетит.',
+        'Don’t wave your arms about, the wasp will go away on its own.',
+      ],
+      [
+        'Pod dachem jest gniazdo *os*, trzeba wezwać fachowca.',
+        'Под крышей осиное гнездо, надо вызвать специалиста.',
+        'There’s a wasps’ nest under the roof, we’ll have to call somebody in.',
+      ],
+      [
+        'Od rana jest zła jak *osa*, bo ktoś wypił jej kawę.',
+        'Она с утра злая как оса: кто-то выпил её кофе.',
+        'She’s been in a foul mood since morning, because somebody drank her coffee.',
+      ],
+    ],
+    [
+      ['zły jak *osa*', 'злой как оса', 'like a bear with a sore head'],
+      ['talia *osy*', 'осиная талия', 'a wasp waist'],
+    ],
+    [
+      'Осы и пчёлы żądlą: użądliła mnie osa. А комары gryzą: pogryzły mnie komary.',
+      'Wasps and bees żądlą: użądliła mnie osa. Mosquitoes gryzą: pogryzły mnie komary.',
+    ]
+  ),
+  biedronka: page(
+    [
+      'Mały czerwony owad w czarne kropki, przyjaciel ogrodników.',
+      'Маленький красный жук в чёрную точку. Садоводы его любят.',
+      'A small red beetle with black spots, and a gardener’s friend.',
+    ],
+    [
+      ['*biedronka* na liściu', 'божья коровка на листе', 'a ladybird on a leaf'],
+      ['kropki *biedronki*', 'точки божьей коровки', 'a ladybird’s spots'],
+      ['znaleźć *biedronkę*', 'найти божью коровку', 'to find a ladybird'],
+      ['bajka o *biedronce*', 'сказка о божьей коровке', 'a story about a ladybird'],
+      ['kubek w *biedronki*', 'кружка с божьими коровками', 'a mug with ladybirds on it'],
+    ],
+    [
+      [
+        '*Biedronki* zjadają mszyce, więc nie usuwaj ich z róż.',
+        'Божьи коровки едят тлю, так что не убирай их с роз.',
+        'Ladybirds eat greenfly, so leave them on the roses.',
+      ],
+      [
+        'Córka nosi kalosze w *biedronki* nawet w słońce, tak na wszelki wypadek.',
+        'Дочка носит резиновые сапоги с божьими коровками даже в солнечный день, просто на всякий случай.',
+        'My daughter wears her ladybird wellies even in the sunshine, just in case.',
+      ],
+      [
+        'Jesienią *biedronki* chowają się w oknach i śpią tam do wiosny.',
+        'Осенью божьи коровки забираются в оконные рамы и спят там до весны.',
+        'In autumn ladybirds hide in the window frames and sleep there until spring.',
+      ],
+    ],
+    [
+      ['*biedronka* siedmiokropka', 'семиточечная божья коровка', 'a seven-spot ladybird'],
+      ['sukienka w *biedronki*', 'платье с божьими коровками', 'a dress with ladybirds on it'],
+    ],
+    [
+      'Рисунок на вещи – w и винительный: kubek w biedronki, sukienka w kropki. А в стишке просят: biedronko, leć do nieba!',
+      'A pattern takes w with the accusative: kubek w biedronki, sukienka w kropki. And in the children’s rhyme: biedronko, leć do nieba!',
+    ]
+  ),
+  ślimak: page(
+    [
+      'Małe, bardzo powolne zwierzę. Swój dom nosi ze sobą.',
+      'Маленькое и очень медленное животное, которое носит дом с собой.',
+      'A small, very slow creature that carries its house around.',
+    ],
+    [
+      ['muszla *ślimaka*', 'раковина улитки', 'a snail’s shell'],
+      [
+        'poruszać się w tempie *ślimaka*',
+        'двигаться со скоростью улитки',
+        'to move at a snail’s pace',
+      ],
+      ['*ślimaki* zjadły mi sałatę', 'улитки съели мой салат', 'the snails have eaten my lettuce'],
+      ['walczyć ze *ślimakami*', 'бороться с улитками', 'to fight the snails in your garden'],
+      ['*ślimak* na liściu kapusty', 'улитка на капустном листе', 'a snail on a cabbage leaf'],
+    ],
+    [
+      [
+        'Po deszczu patrz pod nogi, na chodniku jest pełno *ślimaków*.',
+        'После дождя смотри под ноги, на тротуаре полно улиток.',
+        'Watch your step after the rain, the pavement is full of snails.',
+      ],
+      [
+        'Internet działa dziś jak *ślimak*, film załaduje się chyba na święta.',
+        'Интернет сегодня ползёт как улитка, фильм загрузится разве что к праздникам.',
+        'The internet is crawling today, the film might load by Christmas.',
+      ],
+      [
+        'Zjazd z autostrady to długi *ślimak*, więc zwolnij wcześniej.',
+        'Съезд с автострады – это длинная петля, так что притормози заранее.',
+        'The motorway exit is a long loop, so slow down in good time.',
+      ],
+    ],
+    [
+      [
+        '*ślimak*, ślimak, pokaż rogi',
+        'улитка, улитка, высуни рога',
+        'snail, snail, put out your horns',
+      ],
+      ['wlec się jak *ślimak*', 'плестись как улитка', 'to crawl along at a snail’s pace'],
+    ],
+    [
+      'Слизень по-польски – тоже ślimak, только без домика: ślimak bez muszli.',
+      'A slug is a ślimak too, only without a shell: ślimak bez muszli.',
+    ]
+  ),
 };

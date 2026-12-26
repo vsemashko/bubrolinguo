@@ -1347,4 +1347,110 @@ export const entries: Record<string, Entry> = {
       ['*właściwie* tak', 'в общем-то, да', 'well, yes, actually'],
     ]
   ),
+  'w razie czego': page(
+    [
+      'Mówisz tak o kłopotach, których pewnie nie będzie, ale lepiej się przygotować.',
+      'Так говорят о проблемах, которых, скорее всего, не будет, но лучше подготовиться.',
+      'You say it about trouble that probably won’t come, but it’s better to be ready.',
+    ],
+    [
+      ['*w razie czego* dzwoń', 'если что, звони', 'call me if anything comes up'],
+      ['*w razie czego* pomogę', 'если что, я помогу', 'I’ll help if need be'],
+      [
+        'mam *w razie czego* drugi klucz',
+        'если что, у меня есть второй ключ',
+        'I’ve got a spare key, just in case',
+      ],
+      [
+        'co robimy *w razie czego*?',
+        'что делаем, если что?',
+        'what do we do if something goes wrong?',
+      ],
+      [
+        '*w razie czego* nic nie wiesz',
+        'если что, ты ничего не знаешь',
+        'if anyone asks, you know nothing',
+      ],
+    ],
+    [
+      [
+        'Zapisałam numer lekarza na lodówce, żeby *w razie czego* był pod ręką.',
+        'Я записала номер врача на холодильнике, чтобы, если что, был под рукой.',
+        'I’ve put the doctor’s number on the fridge so that it’s handy if need be.',
+      ],
+      [
+        '*W razie czego* wrócimy taksówką, bo ostatni tramwaj jest przed północą.',
+        'Если что, вернёмся на такси: последний трамвай ходит до полуночи.',
+        'If need be we’ll take a taxi back, because the last tram is before midnight.',
+      ],
+      [
+        'Teodor zabrał *w razie czego* śrubokręt, linę i instrukcję namiotu. Jechał do hotelu.',
+        'На всякий случай Теодор взял отвёртку, верёвку и инструкцию к палатке. Он ехал в отель.',
+        'Just in case, Teodor took a screwdriver, a rope and the instructions for a tent. He was going to a hotel.',
+      ],
+    ],
+    [
+      ['a *w razie czego*', 'а если что', 'and if anything happens'],
+      ['tak *w razie czego*', 'так, на всякий случай', 'just in case, you know'],
+    ],
+    [
+      'Разговорное, форма не меняется: czego, а не coś. В официальном письме – w razie potrzeby, w razie pytań.',
+      'It’s for everyday talk. In a formal letter write w razie potrzeby or w razie pytań.',
+    ]
+  ),
+  'od czasu do czasu': page(
+    [
+      'Nie codziennie, ale też nie raz w życiu: co jakiś czas.',
+      'Не каждый день, но и не раз в жизни: иногда, с перерывами.',
+      'Not every day, but not once in a lifetime either: now and again.',
+    ],
+    [
+      [
+        'widujemy się *od czasu do czasu*',
+        'мы видимся время от времени',
+        'we see each other from time to time',
+      ],
+      [
+        '*od czasu do czasu* mieszaj zupę',
+        'время от времени помешивай суп',
+        'stir the soup now and then',
+      ],
+      ['pada tylko *od czasu do czasu*', 'дождь идёт лишь временами', 'it only rains now and then'],
+      ['pomagam jej *od czasu do czasu*', 'я ей иногда помогаю', 'I help her now and then'],
+      [
+        'warto *od czasu do czasu* odpocząć',
+        'иногда стоит отдохнуть',
+        'it’s good to have a rest from time to time',
+      ],
+    ],
+    [
+      [
+        '*Od czasu do czasu* trzeba zmieniać hasło do banku.',
+        'Время от времени нужно менять пароль от банка.',
+        'You need to change your bank password from time to time.',
+      ],
+      [
+        'Babcia dzwoni *od czasu do czasu*, żeby sprawdzić, czy jem i czy smacznie.',
+        'Бабушка время от времени звонит узнать, ем ли я и вкусно ли.',
+        'Grandma calls now and then to check whether I’m eating, and whether it’s any good.',
+      ],
+      [
+        'Pan Rudek *od czasu do czasu* otwiera jedno oko, żeby nikt nie mówił, że śpi.',
+        'Рудек время от времени открывает один глаз, чтобы никто не говорил, что он спит.',
+        'Every now and then Rudek opens one eye, so that nobody can say he’s asleep.',
+      ],
+    ],
+    [
+      ['tylko *od czasu do czasu*', 'лишь время от времени', 'only now and then'],
+      [
+        '*od czasu do czasu* zaglądać do rodziców',
+        'время от времени заглядывать к родителям',
+        'to drop in on your parents now and then',
+      ],
+    ],
+    [
+      'Здесь не один предлог, как в русском, а два: od и do, и после обоих родительный – czasu.',
+      'Two prepositions, and both take the genitive: od czasu, do czasu.',
+    ]
+  ),
 };

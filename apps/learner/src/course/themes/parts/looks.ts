@@ -146,6 +146,52 @@ export const vocabulary: Word[] = [
     'appearance',
     'Sernik może i opadł, ale smakiem nadrabia to, czego mu brakuje w *wyglądzie*.'
   ),
+  noun(
+    'rękaw',
+    'рукав',
+    'a sleeve',
+    'Magik pokazał puste *rękawy*, a potem z jednego wyszedł królik i ziewnął.'
+  ),
+  noun(
+    'kolczyk',
+    'серьга, серёжка',
+    'an earring',
+    'Bociana zgubiła na scenie *kolczyk* i całą arię śpiewała, patrząc w podłogę.',
+    { like: ['biżuteria'] }
+  ),
+  noun(
+    'pierścionek',
+    'кольцо, колечко (на палец)',
+    'a ring (on your finger)',
+    'Schował *pierścionek* zaręczynowy w torcie i właśnie ten kawałek dostał jej dziadek.',
+    { like: ['pierścień', 'biżuteria', 'kółko', 'rondo', 'dzwonić', 'krąg'] }
+  ),
+  noun(
+    'naszyjnik',
+    'ожерелье, колье',
+    'a necklace',
+    'Córka zrobiła mi *naszyjnik* z makaronu. Po deszczu był gotowy na obiad.',
+    { like: ['biżuteria'] }
+  ),
+  noun(
+    'szalik',
+    'шарф',
+    'a scarf',
+    'W kwietniu schowałem zimowe rzeczy w piwnicy, a w maju zszedłem tam po *szalik*.'
+  ),
+  noun(
+    'skarpetka',
+    'носок',
+    'a sock',
+    'Profesor miał jedną *skarpetkę* w paski, a drugą w kropki, i studenci zanotowali to jako przykład.'
+  ),
+  other(
+    'schludny',
+    'опрятный',
+    'neat, well-kept',
+    'Teodor jest tak *schludny*, że nawet fartuch do malowania ma wyprasowany.',
+    { like: ['czysty', 'porządny'] }
+  ),
 ];
 
 export const gaps: Record<string, Gap> = {
@@ -242,6 +288,34 @@ export const gaps: Record<string, Gap> = {
     'Nie oceniaj tej knajpy po ___. Drzwi ma odrapane i szyld krzywy, a pierogi świetne.',
     'wyglądzie | zapachu | hałasie',
   ],
+  rękaw: [
+    'Zakasaliśmy ___ i do wieczora cały garaż był posprzątany.',
+    'rękawy | kieszenie | guziki',
+  ],
+  kolczyk: [
+    'Mam przekłute tylko lewe ucho, więc wystarczy mi jeden ___.',
+    'kolczyk | pierścionek | zegarek',
+  ],
+  pierścionek: [
+    'Uklęknął, wsunął mi na palec złoty ___ i zapytał, czy za niego wyjdę.',
+    'pierścionek | naszyjnik | zegarek',
+  ],
+  naszyjnik: [
+    'Do sukienki z dużym dekoltem załóż na szyję jakiś ładny ___.',
+    'naszyjnik | pierścionek | kolczyk',
+  ],
+  szalik: [
+    'Wiatr wieje mi prosto w szyję, a ja zostawiłem w domu ciepły ___.',
+    'szalik | pasek | plecak',
+  ],
+  skarpetka: [
+    'Zanim włożysz buty, załóż ciepłe ___, bo zmarzną ci palce u nóg.',
+    'skarpetki | rękawiczki | okulary',
+  ],
+  schludny: [
+    'Na rozmowę o pracę nie potrzebujesz garnituru, wystarczy czysty i ___ strój.',
+    'schludny | pognieciony | dziurawy',
+  ],
 };
 
 export const signs: Record<string, Sign> = {
@@ -269,4 +343,7 @@ export const signs: Record<string, Sign> = {
   szczupły: 'mdi:human',
   'golić się': 'mdi:razor-double-edge',
   wygląd: 'mdi:face-woman',
+  rękaw: 'fa:shirt',
+  pierścionek: 'fa:ring',
+  naszyjnik: 'fa:gem',
 };

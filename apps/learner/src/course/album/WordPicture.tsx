@@ -8,7 +8,7 @@ import { isOwn, Signs } from '../../ui/signs/Signs';
 import { Span, Text } from '../../ui/Text';
 import { useTheme } from '../../ui/Theme';
 import { useStory } from '../onstage';
-import { scenes, signs } from '../themes/signs';
+import { scenes, signs, sizeOnStage } from '../themes/signs';
 
 const stages = [
   { ground: c.goldSoft, ink: c.goldText },
@@ -18,10 +18,11 @@ const stages = [
   { ground: c.right, ink: c.rightInk },
 ];
 
-/** As large as the height allows, but the longest part of the word still fits into one line. */
+/** The stage may be narrower than usual, and then its width decides. */
 const sizeOf = (word: string) => {
-  const longest = Math.max(...word.split(' ').map((part) => part.length));
-  return web({ fontSize: `min(19cqh, ${Math.round(1350 / longest) / 10}cqw)` }) as TextStyle;
+  const size = sizeOnStage(word);
+  const fontSize = `min(${size}cqh, ${(size * 0.75).toFixed(1)}cqw)`;
+  return web({ fontSize, lineHeight: `calc(1.21 * ${fontSize})` }) as TextStyle;
 };
 
 /** React puts a drawing in anew each time it renders one, and a story would jump to its beginning. */
@@ -46,7 +47,7 @@ function Sign({ name, live }: { name: string; live: boolean }) {
         ) : sign ? (
           <Ionicons accessible={false} name={sign} size={64} color={ink} style={ui.sign} />
         ) : (
-          <Text style={[ui.scene, { color: ink }]}>
+          <Text style={[ui.scene, { color: ink }, !before && !after && sizeOf(word)]}>
             {before}
             <Span style={[ui.word, sizeOf(word)]}>{word}</Span>
             {after}
@@ -123,6 +124,6 @@ const ui = StyleSheet.create({
       textWrap: 'balance',
     }),
   },
-  word: { fontWeight: '800', ...web({ lineHeight: '23cqh' }) },
+  word: { fontWeight: '800' },
 });
 const sleeps = { light: ui.sleeps, dark: [ui.sleeps, ui.dim] };

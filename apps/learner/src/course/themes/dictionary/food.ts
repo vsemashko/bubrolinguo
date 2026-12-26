@@ -1468,4 +1468,843 @@ export const entries: Record<string, Entry> = {
       'Gorzki is bitter, gorący is hot. Gorzka herbata simply means tea without sugar.',
     ]
   ),
+  marchew: page(
+    [
+      'Pomarańczowe warzywo, które rośnie pod ziemią. Na co dzień prawie każdy mówi „marchewka”.',
+      'Оранжевый овощ, который растёт в земле. В быту почти все говорят marchewka.',
+      'An orange vegetable that grows under the ground. In everyday speech nearly everyone says marchewka.',
+    ],
+    [
+      ['kroić *marchew* w kostkę', 'резать морковь кубиками', 'to dice carrots'],
+      ['kilogram *marchwi*', 'килограмм моркови', 'a kilo of carrots'],
+      [
+        'kurczak z *marchwią* i ryżem',
+        'курица с морковью и рисом',
+        'chicken with carrots and rice',
+      ],
+      ['trzy duże *marchwie*', 'три крупные морковки', 'three large carrots'],
+    ],
+    [
+      [
+        'Zetrzyj *marchew* na tarce i wymieszaj ją z jabłkiem.',
+        'Натри морковь на тёрке и смешай её с яблоком.',
+        'Grate the carrots and mix them with apple.',
+      ],
+      [
+        'Do tej zupy potrzebne są dwie *marchwie*, pietruszka i kawałek selera.',
+        'Для этого супа нужны две морковки, корень петрушки и кусочек сельдерея.',
+        'For this soup you need two carrots, a parsley root and a piece of celeriac.',
+      ],
+      [
+        'Profesor całe lato podlewał śliczne zielone listki i dopiero jesienią odkrył pod nimi *marchew*.',
+        'Профессор всё лето поливал красивые зелёные листочки и только осенью обнаружил под ними морковь.',
+        'All summer the professor watered some pretty green leaves, and only in autumn did he discover the carrots underneath.',
+      ],
+    ],
+    [
+      ['tarta *marchew*', 'тёртая морковь', 'grated carrot'],
+      ['sok z *marchwi*', 'морковный сок', 'carrot juice'],
+    ],
+    [
+      'Перед окончаниями «e» выпадает: marchew, но marchwi, marchwią. И считать можно тем же словом: dwie marchwie – две морковки.',
+      'The e drops out before an ending: marchew, but marchwi, marchwią. You can count them with the same word: dwie marchwie.',
+    ]
+  ),
+  burak: page(
+    [
+      'Ciemnoczerwone warzywo, z którego robi się barszcz. Brudzi wszystko, czego dotknie.',
+      'Тёмно-красный овощ, из которого варят борщ. Пачкает всё, к чему прикоснётся.',
+      'The dark red vegetable that barszcz is made from. It stains everything it touches.',
+    ],
+    [
+      ['ugotować *buraki*', 'сварить свёклу', 'to boil beetroot'],
+      ['obrać kilo *buraków*', 'почистить килограмм свёклы', 'to peel a kilo of beetroot'],
+      ['pół *buraka*', 'половина свёклы', 'half a beetroot'],
+      ['sałatka z *burakiem* i serem', 'салат со свёклой и сыром', 'a beetroot and cheese salad'],
+    ],
+    [
+      [
+        'Owiń *buraki* w folię i piecz je przez godzinę.',
+        'Заверни свёклу в фольгу и запекай её час.',
+        'Wrap the beetroot in foil and bake it for an hour.',
+      ],
+      [
+        'Kupiłem gotowane *buraki*, żeby nie pobrudzić kuchni. Pobrudziłem samochód.',
+        'Я купил варёную свёклу, чтобы не испачкать кухню. Испачкал машину.',
+        'I bought cooked beetroot so as not to make a mess of the kitchen. I made a mess of the car.',
+      ],
+      [
+        'Pomyliłam imię nowej szefowej i zrobiłam się czerwona jak *burak*.',
+        'Я перепутала имя новой начальницы и покраснела как рак.',
+        'I got my new boss’s name wrong and went as red as a beetroot.',
+      ],
+    ],
+    [
+      ['czerwony jak *burak*', 'красный как рак', 'as red as a beetroot'],
+      ['tarte *buraki*', 'тёртая свёкла', 'grated beetroot'],
+    ],
+    [
+      'О человеке burak – слово грубое: «хам, невежа». А краснеют поляки не как рак, а как свёкла: czerwony jak burak.',
+      'Said of a person, burak is an insult: somebody rude, with no manners.',
+    ]
+  ),
+  sałata: page(
+    [
+      'Zielone liście, które jesz na surowo: na kanapce albo z oliwą i cytryną.',
+      'Зелёные листья, которые едят сырыми: в бутерброде или с маслом и лимоном.',
+      'Green leaves that you eat raw, in a sandwich or with oil and lemon.',
+    ],
+    [
+      ['świeża *sałata* z targu', 'свежий салат с рынка', 'fresh lettuce from the market'],
+      ['umyć *sałatę*', 'помыть салат', 'to wash the lettuce'],
+      [
+        'kanapka z *sałatą* i pomidorem',
+        'бутерброд с салатом и помидором',
+        'a lettuce and tomato sandwich',
+      ],
+      [
+        'kurczak podany na *sałacie*',
+        'курица на листьях салата',
+        'chicken served on a bed of lettuce',
+      ],
+    ],
+    [
+      [
+        '*Sałatę* wystarczy opłukać i osuszyć papierowym ręcznikiem.',
+        'Салат достаточно ополоснуть и обсушить бумажным полотенцем.',
+        'Just rinse the lettuce and pat it dry with kitchen paper.',
+      ],
+      [
+        'Posiałam w ogródku *sałatę*, a ślimaki już przyszły na otwarcie bufetu.',
+        'Я посеяла на огороде салат, а улитки уже пришли на открытие буфета.',
+        'I sowed some lettuce in the garden, and the snails have already come for the opening of the buffet.',
+      ],
+      [
+        'W lodówce została tylko *sałata*, więc dziś na kolację jest pizza.',
+        'В холодильнике остался только салат, поэтому на ужин сегодня пицца.',
+        'There’s only lettuce left in the fridge, so tonight we’re having pizza.',
+      ],
+    ],
+    [
+      ['główka *sałaty*', 'кочан салата', 'a head of lettuce'],
+      ['liść *sałaty*', 'лист салата', 'a lettuce leaf'],
+    ],
+    [
+      'Салат как блюдо – обычно sałatka: sałatka grecka, sałatka z tuńczykiem. А sałata – это сами листья.',
+      'The dish in a bowl is usually sałatka, as in sałatka grecka. Sałata is the leaves themselves.',
+    ]
+  ),
+  kasza: page(
+    [
+      'Ziarna, które gotujesz i jesz na obiad zamiast ziemniaków albo na śniadanie z mlekiem.',
+      'Зёрна, которые варят и едят вместо картошки или на завтрак с молоком.',
+      'Grains that you boil and eat instead of potatoes, or for breakfast with milk.',
+    ],
+    [
+      ['*kasza* na sypko', 'рассыпчатая каша', 'groats cooked so that they don’t stick'],
+      ['ugotować *kaszę*', 'сварить кашу', 'to cook groats'],
+      ['torebka *kaszy*', 'пакетик крупы', 'a boil-in bag of groats'],
+      ['gulasz z *kaszą*', 'гуляш с кашей', 'goulash with groats'],
+      ['różne *kasze*', 'разные крупы', 'different kinds of groats'],
+    ],
+    [
+      [
+        'Do mięsa podać ryż, ziemniaki czy *kaszę*?',
+        'К мясу подать рис, картошку или кашу?',
+        'Would you like rice, potatoes or groats with the meat?',
+      ],
+      [
+        'Zostawiłam *kaszę* na kuchence tylko na chwilę, a garnek moczy się już trzeci dzień.',
+        'Я оставила кашу на плите всего на минутку, а кастрюля отмокает уже третий день.',
+        'I only left the groats on the stove for a moment, and the pot has been soaking for three days.',
+      ],
+      [
+        'W przedszkolu nikt nie lubił *kaszy* manny, a teraz wszyscy ją wspominamy.',
+        'В детском саду манную кашу никто не любил, а теперь мы все её вспоминаем.',
+        'Nobody liked semolina at nursery school, and now we all look back on it fondly.',
+      ],
+    ],
+    [
+      ['*kasza* gryczana', 'гречка', 'buckwheat'],
+      ['*kasza* manna', 'манная каша, манка', 'semolina'],
+    ],
+    [
+      'Овсяная каша – owsianka, а не kasza. А nie dać sobie w kaszę dmuchać значит «не давать себя в обиду».',
+      'Porridge made from oats is owsianka. And somebody who nie da sobie w kaszę dmuchać won’t be pushed around.',
+    ]
+  ),
+  truskawka: page(
+    [
+      'Słodki czerwony owoc z drobnymi pestkami na wierzchu. W Polsce sezon zaczyna się pod koniec maja.',
+      'Сладкая красная ягода с крошечными семечками снаружи. Сезон в Польше начинается в конце мая.',
+      'A sweet red fruit with tiny seeds on the outside. In Poland the season starts in late May.',
+    ],
+    [
+      [
+        'pierwsza *truskawka* w tym roku',
+        'первая клубничка в этом году',
+        'the first strawberry of the year',
+      ],
+      ['zbierać *truskawki*', 'собирать клубнику', 'to pick strawberries'],
+      ['łubianka *truskawek*', 'корзинка клубники', 'a basket of strawberries'],
+      ['koktajl z *truskawkami*', 'коктейль с клубникой', 'a strawberry milkshake'],
+    ],
+    [
+      [
+        'Czy te *truskawki* są polskie, czy z importu?',
+        'Эта клубника польская или импортная?',
+        'Are these strawberries Polish or imported?',
+      ],
+      [
+        'Kilo *truskawek* nie dojechało do domu. Korek był długi.',
+        'Килограмм клубники до дома не доехал. Пробка была длинная.',
+        'A kilo of strawberries never made it home. It was a long traffic jam.',
+      ],
+      [
+        'Latem Szarlotka podaje makaron z *truskawkami*, a goście z zagranicy myślą, że to pomyłka.',
+        'Летом Шарлотка подаёт макароны с клубникой, и гости из-за границы думают, что это ошибка.',
+        'In summer Szarlotka serves pasta with strawberries, and guests from abroad think it’s a mistake.',
+      ],
+    ],
+    [
+      ['*truskawki* ze śmietaną', 'клубника со сметаной', 'strawberries and cream'],
+      ['sezon na *truskawki*', 'сезон клубники', 'strawberry season'],
+    ],
+    [
+      'О ягодах говорят во множественном: lubię truskawki, kilo truskawek. А лесная земляника – это poziomka.',
+      'The tiny wild strawberry from the forest has a name of its own: poziomka.',
+    ]
+  ),
+  malina: page(
+    [
+      'Miękki, różowoczerwony owoc z kolczastego krzaka. Pije się z nim herbatę, kiedy łapie nas przeziębienie.',
+      'Мягкая розово-красная ягода с колючего куста. Чай с ней пьют при простуде.',
+      'A soft, pinkish-red fruit from a prickly bush. Poles have it in their tea when they’re getting a cold.',
+    ],
+    [
+      ['sok z *malin*', 'малиновый сироп', 'raspberry syrup'],
+      ['zerwać *malinę* z krzaka', 'сорвать малину с куста', 'to pick a raspberry off the bush'],
+      ['ciasto z *malinami*', 'пирог с малиной', 'a raspberry cake'],
+      ['jedna *malina* na torcie', 'одна малинка на торте', 'a single raspberry on the cake'],
+    ],
+    [
+      [
+        'Herbata z *malinami* nie leczy kataru, ale choruje się po niej przyjemniej.',
+        'Чай с малиной насморк не лечит, но болеть с ним приятнее.',
+        'Raspberry tea won’t cure a cold, but it makes being ill nicer.',
+      ],
+      [
+        '*Maliny* szybko się psują, więc lepiej zjeść je dzisiaj.',
+        'Малина быстро портится, поэтому лучше съесть её сегодня.',
+        'Raspberries go off quickly, so we’d better eat them today.',
+      ],
+      [
+        'Za domem rosną dzikie *maliny*, ale ptaki wstają wcześniej niż my.',
+        'За домом растёт дикая малина, но птицы встают раньше нас.',
+        'There are wild raspberries growing behind the house, but the birds get up earlier than we do.',
+      ],
+    ],
+    [
+      ['herbata z *malinami*', 'чай с малиной', 'tea with raspberries'],
+      [
+        'wpuścić kogoś w *maliny*',
+        'обвести кого-то вокруг пальца',
+        'to lead somebody up the garden path',
+      ],
+    ],
+    [
+      'Wpuścić kogoś w maliny – дословно «запустить в малинник»: обмануть, направить не туда.',
+      'Wpuścić kogoś w maliny is literally “to let somebody into the raspberry bushes”: to mislead them.',
+    ]
+  ),
+  wiśnia: page(
+    [
+      'Mała, ciemnoczerwona i kwaśna. Najlepsza w cieście, kompocie i dżemie.',
+      'Маленькая, тёмно-красная и кислая. Лучше всего в пироге, компоте и варенье.',
+      'Small, dark red and sour. At its best in cakes, compote and jam.',
+    ],
+    [
+      ['kilogram *wiśni*', 'килограмм вишни', 'a kilo of sour cherries'],
+      ['ciasto z *wiśniami*', 'пирог с вишней', 'a cherry cake'],
+      ['wejść na *wiśnię*', 'залезть на вишню', 'to climb a cherry tree'],
+      ['kwitnące *wiśnie*', 'цветущие вишни', 'cherry trees in blossom'],
+    ],
+    [
+      [
+        'Poproszę kawałek sernika z *wiśniami* i czarną kawę.',
+        'Можно мне кусочек чизкейка с вишней и чёрный кофе?',
+        'A slice of cherry cheesecake and a black coffee, please.',
+      ],
+      [
+        'Na naszej starej *wiśni* jest co roku mało owoców i dużo szpaków.',
+        'На нашей старой вишне каждый год мало ягод и много скворцов.',
+        'Every year our old cherry tree has very few cherries and plenty of starlings.',
+      ],
+      [
+        'Do kompotu z *wiśni* trzeba dodać sporo cukru.',
+        'В вишнёвый компот нужно добавить побольше сахара.',
+        'You need to add quite a lot of sugar to sour cherry compote.',
+      ],
+    ],
+    [
+      ['kompot z *wiśni*', 'вишнёвый компот', 'sour cherry compote'],
+      ['*wiśnie* w czekoladzie', 'вишня в шоколаде', 'chocolate cherries'],
+    ],
+    [
+      'Кислая – wiśnia, сладкая – czereśnia. Родительный во множественном без «-ей»: kilogram wiśni, bez wiśni.',
+      'English has one word, Polish has two: the sour cherry is wiśnia, and the sweet one you eat by the handful is czereśnia.',
+    ]
+  ),
+  czereśnia: page(
+    [
+      'Słodka siostra wiśni: większa, twardsza i do jedzenia prosto z drzewa.',
+      'Сладкая сестра вишни: крупнее, твёрже, её едят прямо с дерева.',
+      'The sour cherry’s sweet sister: bigger, firmer and good to eat straight from the tree.',
+    ],
+    [
+      ['miska *czereśni*', 'миска черешни', 'a bowl of cherries'],
+      ['jeść *czereśnie* garściami', 'есть черешню горстями', 'to eat cherries by the handful'],
+      [
+        'ostatnia *czereśnia* w misce',
+        'последняя черешенка в миске',
+        'the last cherry in the bowl',
+      ],
+      ['siedzieć pod *czereśnią*', 'сидеть под черешней', 'to sit under the cherry tree'],
+    ],
+    [
+      [
+        'Po ile są te żółte *czereśnie*?',
+        'Почём эта жёлтая черешня?',
+        'How much are these yellow cherries?',
+      ],
+      [
+        'Kupiłem torebkę *czereśni* na później. „Później” nastąpiło na przystanku.',
+        'Я купил пакетик черешни на потом. «Потом» наступило на остановке.',
+        'I bought a bag of cherries for later. “Later” came at the bus stop.',
+      ],
+      [
+        'Kto najdalej plunie pestką z *czereśni*, ten nie musi zmywać.',
+        'Кто дальше всех плюнет косточкой от черешни, тот не моет посуду.',
+        'Whoever spits a cherry stone the furthest doesn’t have to wash up.',
+      ],
+    ],
+    [
+      ['pestka z *czereśni*', 'косточка от черешни', 'a cherry stone'],
+      ['czarne *czereśnie*', 'тёмная черешня', 'dark cherries'],
+    ],
+    [
+      'О ягодах – во множественном: lubię czereśnie. Единственное число – одна ягода или само дерево.',
+      'On its own czereśnia is one cherry or the whole tree: pod czereśnią means under the cherry tree.',
+    ]
+  ),
+  winogrono: page(
+    [
+      'Mały okrągły owoc, zielony albo ciemny. Robi się z niego wino i rodzynki.',
+      'Маленькая круглая ягода, зелёная или тёмная. Из неё делают вино и изюм.',
+      'A small round fruit, green or dark. Wine and raisins are made from it.',
+    ],
+    [
+      ['kiść *winogron*', 'гроздь винограда', 'a bunch of grapes'],
+      ['jedno *winogrono*', 'одна виноградина', 'one grape'],
+      ['jasne *winogrona*', 'белый виноград', 'white grapes'],
+      ['deska serów z *winogronami*', 'сырная тарелка с виноградом', 'a cheeseboard with grapes'],
+    ],
+    [
+      [
+        'Czy te *winogrona* są bez pestek?',
+        'Этот виноград без косточек?',
+        'Are these grapes seedless?',
+      ],
+      [
+        'Karolina jadła *winogrona* przy włączonym mikrofonie, a słuchacze liczyli razem z nią.',
+        'Каролина ела виноград при включённом микрофоне, а слушатели считали вместе с ней.',
+        'Karolina was eating grapes with the microphone on, and the listeners counted along with her.',
+      ],
+      [
+        'Dla małego dziecka lepiej przekroić każde *winogrono* na pół.',
+        'Для маленького ребёнка каждую виноградину лучше разрезать пополам.',
+        'For a small child it’s better to cut every grape in half.',
+      ],
+    ],
+    [
+      ['*winogrona* bez pestek', 'виноград без косточек', 'seedless grapes'],
+      ['sok z *winogron*', 'виноградный сок', 'grape juice'],
+    ],
+    [
+      'Виноград по-польски почти всегда во множественном: lubię winogrona. А в родительном – просто winogron, без «-ów»: kilo winogron.',
+      'The genitive plural has no ending at all: kilo winogron. Even Poles sometimes slip and say winogronów.',
+    ]
+  ),
+  arbuz: page(
+    [
+      'Wielki, okrągły i zielony, a w środku czerwony i bardzo soczysty. Ratuje w upały.',
+      'Большой, круглый, зелёный, а внутри красный и очень сочный. Спасает в жару.',
+      'Big, round and green outside, red and very juicy inside. A lifesaver in hot weather.',
+    ],
+    [
+      [
+        'zimny *arbuz* z lodówki',
+        'холодный арбуз из холодильника',
+        'cold watermelon from the fridge',
+      ],
+      ['pół *arbuza*', 'половина арбуза', 'half a watermelon'],
+      ['sałatka z *arbuzem* i fetą', 'салат с арбузом и фетой', 'a watermelon and feta salad'],
+      ['słodkie *arbuzy*', 'сладкие арбузы', 'sweet watermelons'],
+    ],
+    [
+      [
+        'Proszę mi przekroić tego *arbuza*, całego nie uniosę.',
+        'Разрежьте мне, пожалуйста, этот арбуз: целый я не унесу.',
+        'Could you cut this watermelon for me, please? I can’t carry a whole one.',
+      ],
+      [
+        'Pan Rudek puka w *arbuzy* i czeka, aż któryś odpowie.',
+        'Рудек стучит по арбузам и ждёт, когда какой-нибудь ответит.',
+        'Rudek knocks on the watermelons and waits for one of them to answer.',
+      ],
+      [
+        'Pokrojony *arbuz* wytrzyma w lodówce dwa, trzy dni.',
+        'Разрезанный арбуз простоит в холодильнике два-три дня.',
+        'A cut watermelon will keep in the fridge for two or three days.',
+      ],
+    ],
+    [
+      ['kawałek *arbuza*', 'кусок арбуза', 'a slice of watermelon'],
+      ['pestki *arbuza*', 'арбузные семечки', 'watermelon seeds'],
+    ],
+    [
+      'Винительный как у живых: kroję arbuza, kupiłam arbuza. И осторожно с соседями: dynia – это тыква, а дыня – melon.',
+      'In the accusative it behaves like a living thing: kroję arbuza. And dynia next to it is a pumpkin.',
+    ]
+  ),
+  szynka: page(
+    [
+      'Różowa wędlina, zwykle w cienkich plasterkach na kanapkę.',
+      'Розовая мясная нарезка, обычно тонкими ломтиками на бутерброд.',
+      'A pink cold meat, usually in thin slices for a sandwich.',
+    ],
+    [
+      ['dziesięć deka *szynki*', 'сто граммов ветчины', 'a hundred grams of ham'],
+      ['kanapka z *szynką*', 'бутерброд с ветчиной', 'a ham sandwich'],
+      ['*szynka* z indyka', 'ветчина из индейки', 'turkey ham'],
+      ['pokroić *szynkę*', 'нарезать ветчину', 'to slice the ham'],
+    ],
+    [
+      [
+        'Poproszę trzydzieści deka gotowanej *szynki* w cienkich plasterkach.',
+        'Триста граммов варёной ветчины, пожалуйста, тонкими ломтиками.',
+        'Three hundred grams of cooked ham, please, thinly sliced.',
+      ],
+      [
+        'Ta *szynka* ma w składzie więcej wody niż mój kaktus.',
+        'В составе этой ветчины больше воды, чем в моём кактусе.',
+        'There’s more water in this ham than in my cactus.',
+      ],
+      [
+        'Na Wielkanoc cała rodzina czeka na domową *szynkę* z chrzanem.',
+        'На Пасху вся семья ждёт домашнюю ветчину с хреном.',
+        'At Easter the whole family looks forward to home-made ham with horseradish.',
+      ],
+    ],
+    [
+      ['*szynka* gotowana', 'варёная ветчина', 'cooked ham'],
+      ['plasterek *szynki*', 'ломтик ветчины', 'a slice of ham'],
+    ],
+    [
+      'У прилавка просят не граммы, а deka: 100 г – dziesięć deka. Это слово не склоняется.',
+      'At the deli counter people ask for deka, not grams: 100 g is dziesięć deka, and deka never changes.',
+    ]
+  ),
+  boczek: page(
+    [
+      'Tłuste mięso w paskach, często wędzone. Najlepiej smakuje chrupiące, prosto z patelni.',
+      'Жирное мясо с прослойками, часто копчёное. Вкуснее всего хрустящее, прямо со сковороды.',
+      'Streaky pork, often smoked. At its best crispy, straight from the pan.',
+    ],
+    [
+      ['chrupiący *boczek*', 'хрустящий бекон', 'crispy bacon'],
+      ['trzy plastry *boczku*', 'три ломтика бекона', 'three rashers of bacon'],
+      ['fasolka z *boczkiem*', 'фасоль с беконом', 'beans with bacon'],
+      [
+        'dzięki *boczkowi* zupa lepiej smakuje',
+        'с грудинкой суп вкуснее',
+        'the bacon makes the soup taste better',
+      ],
+    ],
+    [
+      [
+        'Do żurku dodaję *boczek* i białą kiełbasę.',
+        'В журек я добавляю грудинку и белую колбасу.',
+        'I put bacon and white sausage in my żurek.',
+      ],
+      [
+        'Owiń suszone śliwki *boczkiem* i wstaw je na kwadrans do piekarnika.',
+        'Заверни чернослив в бекон и поставь на пятнадцать минут в духовку.',
+        'Wrap the prunes in bacon and put them in the oven for fifteen minutes.',
+      ],
+      [
+        'Zapach smażonego *boczku* budzi moich współlokatorów skuteczniej niż telefon.',
+        'Запах жареного бекона будит моих соседей по квартире надёжнее телефона.',
+        'The smell of frying bacon wakes my flatmates better than any phone.',
+      ],
+    ],
+    [
+      ['wędzony *boczek*', 'копчёная грудинка', 'smoked bacon'],
+      ['jajecznica na *boczku*', 'яичница-болтунья на беконе', 'scrambled eggs with bacon'],
+    ],
+    [
+      'Дословно «бочок»: это мясо с бока. Слово bekon тоже есть, но в магазине и в рецептах обычно boczek.',
+      'Literally “little side”, because it’s meat from the side. Bekon exists too, but shops and recipes usually say boczek.',
+    ]
+  ),
+  wieprzowina: page(
+    [
+      'Mięso ze świni. Robi się z niego kotlety schabowe, szynkę i kiełbasę.',
+      'Мясо свиньи. Из него делают отбивные, ветчину и колбасу.',
+      'Meat from a pig. It’s made into cutlets, ham and sausages.',
+    ],
+    [
+      ['kawałek *wieprzowiny*', 'кусок свинины', 'a piece of pork'],
+      ['ryż z *wieprzowiną*', 'рис со свининой', 'rice with pork'],
+      ['kupić *wieprzowinę* na gulasz', 'купить свинину на гуляш', 'to buy pork for a goulash'],
+      ['mielona *wieprzowina*', 'свиной фарш', 'minced pork'],
+    ],
+    [
+      [
+        'Nie jem *wieprzowiny*. Czy mają państwo coś z indyka?',
+        'Я не ем свинину. У вас есть что-нибудь из индейки?',
+        'I don’t eat pork. Do you have anything with turkey?',
+      ],
+      [
+        '*Wieprzowina* nie może być w środku surowa, trzeba ją dobrze dopiec.',
+        'Свинина не должна быть внутри сырой, её нужно хорошо пропечь.',
+        'Pork mustn’t be raw in the middle, it has to be cooked through.',
+      ],
+      [
+        'Teodor dusi *wieprzowinę* równo dziewięćdziesiąt minut. Goście są zaproszeni na dziewięćdziesiątą pierwszą.',
+        'Теодор тушит свинину ровно девяносто минут. Гости приглашены на девяносто первую.',
+        'Teodor stews pork for exactly ninety minutes. The guests are invited for the ninety-first.',
+      ],
+    ],
+    [
+      ['pieczona *wieprzowina*', 'запечённая свинина', 'roast pork'],
+      ['gulasz z *wieprzowiny*', 'гуляш из свинины', 'pork goulash'],
+    ],
+    [
+      'Животное – świnia, а мясо называется иначе: wieprzowina, от слова wieprz – «боров».',
+      'The animal is świnia, but the meat has a name of its own, just like pig and pork.',
+    ]
+  ),
+  łosoś: page(
+    [
+      'Duża ryba o różowym mięsie. Jemy ją pieczoną, wędzoną albo w sushi.',
+      'Крупная рыба с розовым мясом. Её едят запечённой, копчёной или в суши.',
+      'A big fish with pink flesh, eaten baked, smoked or in sushi.',
+    ],
+    [
+      ['wędzony *łosoś*', 'копчёный лосось', 'smoked salmon'],
+      ['upiec *łososia*', 'запечь лосося', 'to bake salmon'],
+      ['makaron z *łososiem*', 'паста с лососем', 'pasta with salmon'],
+      ['hodowla *łososi*', 'лососёвая ферма', 'a salmon farm'],
+    ],
+    [
+      [
+        'Poproszę dwa kawałki *łososia*, najlepiej bez ości.',
+        'Два куска лосося, пожалуйста, лучше без костей.',
+        'Two pieces of salmon, please, without bones if possible.',
+      ],
+      [
+        '*Łosoś* potrzebuje tylko cytryny, kwadransa w piekarniku i świętego spokoju.',
+        'Лососю нужны только лимон, пятнадцать минут в духовке и полный покой.',
+        'All salmon needs is lemon, fifteen minutes in the oven and to be left in peace.',
+      ],
+      [
+        'Na weselu podano *łososia* z głową i nikt nie chciał siedzieć naprzeciwko niego.',
+        'На свадьбе подали лосося с головой, и никто не хотел сидеть напротив него.',
+        'At the wedding they served a salmon with its head on, and nobody wanted to sit opposite it.',
+      ],
+    ],
+    [
+      ['filet z *łososia*', 'филе лосося', 'a salmon fillet'],
+      ['kanapka z *łososiem*', 'бутерброд с лососем', 'a salmon sandwich'],
+    ],
+    [
+      'Łosoś плавает, а łoś – это лось. В винительном -a, даже если это еда: jem łososia.',
+      'Łosoś swims, but łoś is an elk and lives in the forest. Even on a plate it takes -a in the accusative: jem łososia.',
+    ]
+  ),
+  śledź: page(
+    [
+      'Nieduża, tłusta ryba, zwykle solona. W Wigilię prawie w każdym domu leży na stole.',
+      'Небольшая жирная рыба, обычно солёная. В сочельник она на столе почти в каждом польском доме.',
+      'A small oily fish, usually salted. On Christmas Eve it’s on the table in nearly every Polish home.',
+    ],
+    [
+      ['*śledź* w oleju', 'селёдка в масле', 'herring in oil'],
+      ['zjeść *śledzia*', 'съесть селёдку', 'to eat a herring'],
+      ['sałatka ze *śledziem*', 'салат с селёдкой', 'herring salad'],
+      ['słoik *śledzi*', 'банка селёдки', 'a jar of herrings'],
+    ],
+    [
+      [
+        'Wolisz *śledzie* w oleju czy w śmietanie?',
+        'Тебе больше нравится селёдка в масле или в сметане?',
+        'Do you prefer your herring in oil or in cream?',
+      ],
+      [
+        'Zjadłem *śledzia* z cebulą i w tramwaju nagle zrobiło się luźno.',
+        'Я съел селёдку с луком, и в трамвае вдруг стало свободно.',
+        'I had herring with onions, and suddenly there was plenty of room on the tram.',
+      ],
+      [
+        'Wiatr porwał nam namiot, bo nikt nie wbił *śledzi*.',
+        'Ветер унёс нашу палатку, потому что никто не забил колышки.',
+        'The wind took our tent because nobody had hammered in the pegs.',
+      ],
+    ],
+    [
+      ['*śledź* w śmietanie', 'селёдка в сметане', 'herring in cream'],
+      ['jak *śledzie* w beczce', 'как сельди в бочке', 'packed in like sardines'],
+    ],
+    [
+      'Колышек для палатки – тоже śledź. Так что в походе wbić śledzie – не про еду.',
+      'A tent peg is śledź too, so when somebody on a campsite is looking for śledzie, it isn’t about lunch.',
+    ]
+  ),
+  rosół: page(
+    [
+      'Przezroczysta zupa z kury albo wołowiny, podawana z makaronem. Klasyk niedzielnego obiadu.',
+      'Прозрачный суп из курицы или говядины с лапшой. Классика воскресного обеда.',
+      'A clear chicken or beef soup with noodles, the classic start to a Sunday lunch.',
+    ],
+    [
+      ['gotować *rosół*', 'варить бульон', 'to make broth'],
+      ['talerz *rosołu*', 'тарелка бульона', 'a bowl of broth'],
+      ['garnek z *rosołem*', 'кастрюля с бульоном', 'a pot of broth'],
+      ['kluski w *rosole*', 'клёцки в бульоне', 'dumplings in broth'],
+    ],
+    [
+      [
+        'Dobry *rosół* musi się gotować powoli, co najmniej trzy godziny.',
+        'Хороший бульон должен вариться медленно, не меньше трёх часов.',
+        'A good broth has to simmer slowly, for at least three hours.',
+      ],
+      [
+        'Z wczorajszego *rosołu* robimy dziś pomidorową, tak jak pół Polski.',
+        'Из вчерашнего бульона мы сегодня варим томатный суп, как и пол-Польши.',
+        'We’re turning yesterday’s broth into tomato soup today, like half of Poland.',
+      ],
+      [
+        'Profesor szukał w *rosole* makaronu, a potem okularów.',
+        'Профессор искал в бульоне лапшу, а потом очки.',
+        'The professor was looking for noodles in his soup, and then for his glasses.',
+      ],
+    ],
+    [
+      ['niedzielny *rosół*', 'воскресный бульон', 'Sunday broth'],
+      ['*rosół* z makaronem', 'бульон с лапшой', 'broth with noodles'],
+    ],
+    [
+      'Это не «рассол»! Рассол от огурцов – sok z kiszonych ogórków, а rosół – горячий суп.',
+      'Rosół is a dish of its own, eaten as soup with noodles. The stock cube takes its name from it: kostka rosołowa.',
+    ]
+  ),
+  naleśnik: page(
+    [
+      'Cienki, okrągły placek z patelni, zwykle zwinięty, z twarogiem albo dżemem w środku.',
+      'Тонкий круглый блин со сковороды, обычно свёрнутый, с творогом или вареньем внутри.',
+      'A thin round pancake, usually rolled up with curd cheese or jam inside.',
+    ],
+    [
+      ['smażyć *naleśniki*', 'жарить блины', 'to fry pancakes'],
+      ['ostatni *naleśnik*', 'последний блин', 'the last pancake'],
+      ['zjeść *naleśnika* z dżemem', 'съесть блин с вареньем', 'to eat a pancake with jam'],
+      ['góra *naleśników*', 'гора блинов', 'a mountain of pancakes'],
+    ],
+    [
+      [
+        'Do ciasta na *naleśniki* dodaj trochę wody gazowanej, będą lżejsze.',
+        'Добавь в тесто для блинов немного газированной воды, они будут легче.',
+        'Add a little sparkling water to the pancake batter, they’ll be lighter.',
+      ],
+      [
+        'Dzieci proszą o *naleśniki* na obiad, na kolację i w ogóle na zawsze.',
+        'Дети просят блины на обед, на ужин и вообще навсегда.',
+        'The children want pancakes for lunch, for dinner and basically for ever.',
+      ],
+      [
+        'Dzejson podrzucił *naleśnika* tak energicznie, że teraz mamy nową lampę.',
+        'Джейсон подбросил блин так энергично, что теперь у нас новая люстра.',
+        'Dzejson tossed the pancake with such energy that we now have a new lamp.',
+      ],
+    ],
+    [
+      ['*naleśniki* z serem', 'блинчики с творогом', 'pancakes with curd cheese'],
+      ['ciasto na *naleśniki*', 'тесто для блинов', 'pancake batter'],
+    ],
+    [
+      'Naleśniki z serem – это с творогом (biały ser), а не с жёлтым сыром.',
+      'The ser in naleśniki z serem is white curd cheese, usually sweet, and not yellow cheese.',
+    ]
+  ),
+  bułka: page(
+    [
+      'Małe pieczywo dla jednej osoby. Najlepsze rano, prosto z piekarni.',
+      'Маленький хлебец на одного человека. Лучше всего утром, прямо из пекарни.',
+      'A small piece of bread for one person. Best in the morning, straight from the bakery.',
+    ],
+    [
+      ['ciepła *bułka* z masłem', 'тёплая булочка с маслом', 'a warm roll with butter'],
+      ['przekroić *bułkę*', 'разрезать булочку', 'to cut a roll in half'],
+      ['kotlet w *bułce*', 'котлета в булочке', 'a burger in a bun'],
+      ['pięć *bułek*', 'пять булочек', 'five rolls'],
+    ],
+    [
+      [
+        'Poproszę sześć *bułek* i jeden krojony chleb.',
+        'Шесть булочек и один нарезанный хлеб, пожалуйста.',
+        'Six rolls and a sliced loaf, please.',
+      ],
+      [
+        'Rano te *bułki* chrupią, a wieczorem można nimi wbijać gwoździe.',
+        'Утром эти булочки хрустят, а вечером ими можно забивать гвозди.',
+        'In the morning these rolls are crunchy, and by evening you could hammer nails in with them.',
+      ],
+      [
+        'Obtocz kotlet w jajku i w tartej *bułce*.',
+        'Обваляй котлету в яйце и панировочных сухарях.',
+        'Coat the cutlet in egg and then in breadcrumbs.',
+      ],
+    ],
+    [
+      ['*bułka* tarta', 'панировочные сухари', 'breadcrumbs'],
+      ['*bułka* z masłem', 'раз плюнуть, проще простого', 'a piece of cake'],
+    ],
+    [
+      'Bułka tarta – не булка, а сухари для котлет. А о чём-то очень лёгком говорят: to bułka z masłem.',
+      'Something very easy is bułka z masłem, a roll with butter, where English has a piece of cake.',
+    ]
+  ),
+  słony: page(
+    [
+      'Ma smak soli, jak morska woda albo chipsy.',
+      'На вкус как морская вода или чипсы.',
+      'It tastes of salt, like seawater or crisps.',
+    ],
+    [
+      ['*słone* paluszki', 'солёная соломка', 'salted pretzel sticks'],
+      ['*słona* woda', 'солёная вода', 'salt water'],
+      ['za *słony* ser', 'слишком солёный сыр', 'cheese that’s too salty'],
+      [
+        'mam ochotę na coś *słonego*',
+        'мне хочется чего-нибудь солёного',
+        'I fancy something salty',
+      ],
+    ],
+    [
+      [
+        'Ten sos jest dla mnie za *słony*, dolejmy trochę śmietany.',
+        'Этот соус для меня слишком солёный, давай добавим немного сметаны.',
+        'This sauce is too salty for me, let’s add a little cream.',
+      ],
+      [
+        'Rano wolę *słone* śniadania, a słodkie zostawiam na deser.',
+        'Утром я люблю завтракать чем-нибудь солёным, а сладкое оставляю на десерт.',
+        'In the morning I prefer a savoury breakfast and keep the sweet things for dessert.',
+      ],
+      [
+        'Widok z restauracji był piękny, a rachunek *słony*.',
+        'Вид из ресторана был прекрасный, а счёт – кусачий.',
+        'The view from the restaurant was lovely, and the bill was steep.',
+      ],
+    ],
+    [
+      ['*słony* rachunek', 'счёт на кругленькую сумму', 'a hefty bill'],
+      ['*słone* przekąski', 'солёные закуски', 'savoury snacks'],
+    ],
+    [
+      'Солёные огурцы – ogórki kiszone: их квасят. А słony rachunek – это не про вкус, а про очень высокую цену.',
+      'Pickled cucumbers are ogórki kiszone, not słone. And a słony rachunek is a bill that hurts.',
+    ]
+  ),
+  dojrzały: page(
+    [
+      'O owocu: już miękki i słodki. O człowieku: myśli i decyduje jak dorosły.',
+      'О фрукте: уже мягкий и сладкий. О человеке: думает и решает по-взрослому.',
+      'Of fruit: soft and sweet at last. Of a person: thinking and deciding like an adult.',
+    ],
+    [
+      ['*dojrzałe* pomidory', 'спелые помидоры', 'ripe tomatoes'],
+      ['*dojrzały* ser', 'выдержанный сыр', 'mature cheese'],
+      ['*dojrzała* decyzja', 'взрослое решение', 'a mature decision'],
+      [
+        'jest *dojrzalszy* niż koledzy z klasy',
+        'он взрослее своих одноклассников',
+        'he’s more mature than his classmates',
+      ],
+    ],
+    [
+      [
+        'Czy to mango jest już *dojrzałe*, czy ma jeszcze poleżeć?',
+        'Это манго уже спелое или пусть ещё полежит?',
+        'Is this mango ripe yet, or should it be left a bit longer?',
+      ],
+      [
+        'Zachowaliśmy się jak *dojrzali* ludzie: oboje przeprosiliśmy i oboje twierdzimy, że pierwsi.',
+        'Мы повели себя как зрелые люди: оба извинились, и каждый говорит, что первым.',
+        'We behaved like mature people: we both apologised, and we both say we did it first.',
+      ],
+      [
+        'Jak na swoje piętnaście lat córka jest bardzo *dojrzała*, można jej zaufać.',
+        'Для своих пятнадцати дочка очень взрослая, ей можно доверять.',
+        'My daughter is very mature for fifteen, you can trust her.',
+      ],
+    ],
+    [
+      ['*dojrzały* owoc', 'спелый фрукт', 'ripe fruit'],
+      ['*dojrzałe* podejście', 'зрелый подход', 'a mature attitude'],
+    ],
+    [
+      'Взрослый по возрасту – dorosły, а dojrzały – по уму. Поэтому и подросток может быть bardzo dojrzały.',
+      'Grown-up by age is dorosły. Dojrzały is about how you think, so a teenager can be dojrzały too.',
+    ]
+  ),
+  zepsuty: page(
+    [
+      'Jedzenie, którego już nie można jeść, albo rzecz, która przestała działać.',
+      'Еда, которую уже нельзя есть, или вещь, которая перестала работать.',
+      'Food that you can’t eat any more, or a thing that has stopped working.',
+    ],
+    [
+      ['*zepsute* mięso', 'испорченное мясо', 'meat that’s gone off'],
+      ['*zepsuta* winda', 'сломанный лифт', 'a broken lift'],
+      ['*zepsuty* zamek w kurtce', 'сломанная молния на куртке', 'a broken zip on a jacket'],
+      ['zapach *zepsutych* jajek', 'запах тухлых яиц', 'the smell of rotten eggs'],
+    ],
+    [
+      [
+        'Przepraszam, ten automat jest *zepsuty*, połknął mi pięć złotych.',
+        'Извините, этот автомат сломан, он проглотил мои пять злотых.',
+        'Excuse me, this machine is broken, it’s swallowed my five zlotys.',
+      ],
+      [
+        'Ta szynka ma dziwny kolor, chyba jest *zepsuta*. Lepiej ją wyrzuć.',
+        'У этой ветчины странный цвет, похоже, испортилась. Лучше выброси её.',
+        'This ham is a funny colour, I think it’s gone off. You’d better throw it away.',
+      ],
+      [
+        'Teodor nie ma *zepsutych* rzeczy, ma tylko takie, których jeszcze nie naprawił.',
+        'У Теодора нет сломанных вещей, есть только те, которые он ещё не починил.',
+        'Teodor has no broken things, only ones he hasn’t mended yet.',
+      ],
+    ],
+    [
+      ['*zepsuty* ząb', 'больной зуб', 'a bad tooth'],
+      ['mieć *zepsuty* humor', 'быть в плохом настроении', 'to be in a bad mood'],
+    ],
+    [
+      'Сломанный телефон – zepsuty telefon. А złamany говорят о том, что переломилось: złamana noga, złamany ołówek.',
+      'Złamany is for things that have snapped: a leg, a pencil. A phone that doesn’t work is zepsuty.',
+    ]
+  ),
 };

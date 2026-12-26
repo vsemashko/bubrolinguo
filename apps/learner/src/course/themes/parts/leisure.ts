@@ -130,6 +130,26 @@ export const vocabulary: Word[] = [
     'boredom',
     'Na siłowni *nuda*: znam już na pamięć cały regulamin, nawet punkt o klapkach.'
   ),
+  noun(
+    'sanki',
+    'санки',
+    'a sledge',
+    'Tata kupił dzieciom *sanki* i od rana tłumaczy im, że teraz jego kolej.'
+  ),
+  noun(
+    'grill',
+    'гриль; посиделки у гриля',
+    'a barbecue',
+    'Zaprosiłem na *grilla* całe biuro. Przyszli wszyscy, łącznie z deszczem.',
+    { like: ['ognisko', 'impreza'] }
+  ),
+  verb(
+    'nurkować',
+    'нырять (в том числе с аквалангом)',
+    'to dive, to scuba-dive',
+    'Dzejson *nurkuje* w basenie po cudze kolczyki, dlatego wszyscy go tam lubią.',
+    { pair: 'zanurkować' }
+  ),
 ];
 
 export const gaps: Record<string, Gap> = {
@@ -210,6 +230,18 @@ export const gaps: Record<string, Gap> = {
     'majsterkować | medytować | plotkować',
   ],
   nuda: ['Na tym wykładzie jest taka ___, że nawet prowadzący ziewa.', 'nuda | kłótnia | radość'],
+  sanki: [
+    'Spadł śnieg, więc dzieci ciągną ___ na górkę i zjeżdżają na siedząco.',
+    'sanki | narty | łyżwy',
+  ],
+  grill: [
+    'W sobotę robimy na działce ___: ja kupię kiełbaski i węgiel, a ty przynieś sałatkę.',
+    'grilla | trening | remont',
+  ],
+  nurkować: [
+    'Wrak leży trzydzieści metrów pod wodą, więc zobaczą go tylko ci, którzy umieją ___.',
+    'nurkować | żeglować | wiosłować',
+  ],
 };
 
 export const signs: Record<string, Sign> = {
@@ -233,4 +265,7 @@ export const signs: Record<string, Sign> = {
   'wesołe miasteczko': 'mdi:horse',
   majsterkować: 'mdi:screwdriver',
   nuda: 'fa:face-meh',
+  sanki: 'mdi:sledding',
+  grill: 'mdi:grill',
+  nurkować: 'mdi:diving-scuba-mask',
 };

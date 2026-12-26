@@ -1635,4 +1635,290 @@ export const entries: Record<string, Entry> = {
       'Młodość is a time of life; young people as a group are młodzież.',
     ]
   ),
+  teść: page(
+    [
+      'Ojciec żony albo ojciec męża.',
+      'Отец жены или отец мужа: для обоих в польском одно слово.',
+      'Your wife’s father or your husband’s father.',
+    ],
+    [
+      ['mój *teść*', 'мой тесть', 'my father-in-law'],
+      ['samochód *teścia*', 'машина тестя', 'my father-in-law’s car'],
+      [
+        'pomóc *teściowi* w ogrodzie',
+        'помочь тестю в саду',
+        'to help your father-in-law in the garden',
+      ],
+      [
+        'grać z *teściem* w szachy',
+        'играть со свёкром в шахматы',
+        'to play chess with your father-in-law',
+      ],
+      ['obiad u *teściów*', 'обед у родителей мужа', 'lunch at my in-laws’'],
+    ],
+    [
+      [
+        '*Teść* pożyczył nam wiertarkę i przyjechał razem z nią.',
+        'Тесть одолжил нам дрель и приехал вместе с ней.',
+        'My father-in-law lent us his drill and came along with it.',
+      ],
+      [
+        'W niedzielę jedziemy do *teściów*, więc muszę jeszcze kupić kwiaty.',
+        'В воскресенье мы едем к родителям мужа, так что мне ещё нужно купить цветы.',
+        'We’re going to my in-laws’ on Sunday, so I still have to buy flowers.',
+      ],
+      [
+        'Z *teściem* rozmawiam głównie o pogodzie i zawsze się zgadzamy.',
+        'С тестем мы говорим в основном о погоде и всегда друг с другом согласны.',
+        'My father-in-law and I mostly talk about the weather, and we always agree.',
+      ],
+    ],
+    [
+      ['przyszły *teść*', 'будущий тесть', 'a future father-in-law'],
+      ['mieszkać z *teściami*', 'жить с родителями жены', 'to live with your in-laws'],
+    ],
+    [
+      'Teściowie – оба родителя мужа или жены вместе: jedziemy do teściów. По отдельности – teść и teściowa.',
+      'Teściowie are both parents-in-law together: jedziemy do teściów.',
+    ]
+  ),
+  szwagier: page(
+    [
+      'Mąż siostry albo brat żony czy męża.',
+      'Муж сестры, брат жены или брат мужа: по-польски всё это одно слово.',
+      'Your sister’s husband, or your wife’s or husband’s brother.',
+    ],
+    [
+      ['mój *szwagier*', 'мой шурин', 'my brother-in-law'],
+      ['firma *szwagra*', 'фирма шурина', 'my brother-in-law’s company'],
+      [
+        'oddać *szwagrowi* przyczepę',
+        'вернуть шурину прицеп',
+        'to give your brother-in-law his trailer back',
+      ],
+      [
+        'robić remont ze *szwagrem*',
+        'делать ремонт с шурином',
+        'to do up a flat with your brother-in-law',
+      ],
+      ['mam dwóch *szwagrów*', 'у меня два шурина', 'I have two brothers-in-law'],
+    ],
+    [
+      [
+        'Mój *szwagier* pracuje w urzędzie i wie, które okienko jest naprawdę czynne.',
+        'Муж моей сестры работает в городской администрации и знает, какое окошко действительно работает.',
+        'My brother-in-law works at the council office and knows which window is actually open.',
+      ],
+      [
+        'Zapytaj *szwagra*, czy pomoże nam w sobotę przy przeprowadzce.',
+        'Спроси мужа сестры, не поможет ли он нам в субботу с переездом.',
+        'Ask your brother-in-law if he’ll help us with the move on Saturday.',
+      ],
+      [
+        'Na weselu siedziałam obok *szwagra*, więc wiem już wszystko o silnikach.',
+        'На свадьбе я сидела рядом с деверем, так что теперь знаю о двигателях всё.',
+        'At the wedding I sat next to my brother-in-law, so now I know everything about engines.',
+      ],
+    ],
+    [
+      ['były *szwagier*', 'бывший шурин', 'an ex-brother-in-law'],
+      [
+        'kupić samochód od *szwagra*',
+        'купить машину у шурина',
+        'to buy a car from your brother-in-law',
+      ],
+    ],
+    [
+      'Zięć – только муж дочери. Муж сестры, хотя по-русски он тоже зять, – это szwagier.',
+      'Don’t mix it up with zięć, your daughter’s husband. Your sister’s husband is szwagier.',
+    ]
+  ),
+  szwagierka: page(
+    [
+      'Siostra męża albo żony. Także żona brata.',
+      'Сестра мужа, сестра жены или жена брата.',
+      'Your husband’s or wife’s sister, or your brother’s wife.',
+    ],
+    [
+      ['moja *szwagierka*', 'моя золовка', 'my sister-in-law'],
+      ['dzieci *szwagierki*', 'дети золовки', 'my sister-in-law’s children'],
+      [
+        'kupić prezent *szwagierce*',
+        'купить подарок свояченице',
+        'to buy your sister-in-law a present',
+      ],
+      [
+        'bardzo lubię *szwagierkę*',
+        'я очень люблю свою золовку',
+        'I’m very fond of my sister-in-law',
+      ],
+      [
+        'iść ze *szwagierką* na zakupy',
+        'пойти со свояченицей по магазинам',
+        'to go shopping with your sister-in-law',
+      ],
+    ],
+    [
+      [
+        'Moja *szwagierka* jest pielęgniarką i cała rodzina dzwoni do niej zamiast na infolinię.',
+        'Моя золовка медсестра, и вся родня звонит ей вместо горячей линии.',
+        'My sister-in-law is a nurse, and the whole family rings her instead of the helpline.',
+      ],
+      [
+        'Dzieci zostają w sobotę u *szwagierki*, więc mamy wolny wieczór.',
+        'В субботу дети остаются у свояченицы, так что вечер у нас свободный.',
+        'The children are staying at my sister-in-law’s on Saturday, so we have the evening free.',
+      ],
+      [
+        'Przepis na ten sernik dała mi *szwagierka*, ale o jednym składniku zapomniała powiedzieć. Specjalnie.',
+        'Рецепт этого чизкейка дала мне золовка, но об одном ингредиенте сказать забыла. Нарочно.',
+        'My sister-in-law gave me the recipe for this cheesecake but forgot to mention one ingredient. On purpose.',
+      ],
+    ],
+    [
+      ['przyszła *szwagierka*', 'будущая золовка', 'a future sister-in-law'],
+      ['dogadywać się ze *szwagierką*', 'ладить с золовкой', 'to get on with your sister-in-law'],
+    ],
+    [
+      'Жену брата называют ещё и bratowa. А вот жена сына, невестка, – это synowa.',
+      'A brother’s wife is also called bratowa. Your son’s wife is synowa.',
+    ]
+  ),
+  narzeczony: page(
+    [
+      'Mężczyzna między zaręczynami a ślubem.',
+      'Мужчина после помолвки, но до свадьбы.',
+      'A man after the engagement and before the wedding.',
+    ],
+    [
+      ['mój *narzeczony*', 'мой жених', 'my fiancé'],
+      ['rodzice *narzeczonego*', 'родители жениха', 'my fiancé’s parents'],
+      ['dała *narzeczonemu* klucze', 'она дала жениху ключи', 'she gave her fiancé the keys'],
+      ['mieszkać z *narzeczonym*', 'жить с женихом', 'to live with your fiancé'],
+      ['para *narzeczonych*', 'помолвленная пара', 'an engaged couple'],
+    ],
+    [
+      [
+        'Poznajcie się, to mój *narzeczony*.',
+        'Познакомьтесь, это мой жених.',
+        'I’d like you to meet my fiancé.',
+      ],
+      [
+        'Zostawiłam *narzeczonego* na godzinę z babcią i widział już wszystkie moje zdjęcia z przedszkola.',
+        'Я на час оставила жениха с бабушкой, и он уже видел все мои детсадовские фотографии.',
+        'I left my fiancé with Grandma for an hour, and he’s already seen all my nursery school photos.',
+      ],
+      [
+        'Wybieramy z *narzeczonym* salę na wesele i na razie zgadzamy się tylko co do daty.',
+        'Мы с женихом выбираем зал для свадьбы и пока сошлись только на дате.',
+        'My fiancé and I are choosing a wedding venue, and so far we only agree on the date.',
+      ],
+    ],
+    [
+      ['były *narzeczony*', 'бывший жених', 'a former fiancé'],
+      ['przyjść z *narzeczonym*', 'прийти с женихом', 'to come with your fiancé'],
+    ],
+    [
+      'На самой свадьбе жених уже не narzeczony, а pan młody. Склоняется слово как прилагательное: bez narzeczonego.',
+      'On the wedding day itself he’s pan młody. The word is declined like an adjective: bez narzeczonego, z narzeczonym.',
+    ]
+  ),
+  narzeczona: page(
+    [
+      'Kobieta, która przyjęła pierścionek i czeka na ślub.',
+      'Девушка, которая приняла предложение и ждёт свадьбы.',
+      'A woman who has said yes to a proposal and is waiting for the wedding.',
+    ],
+    [
+      ['jego *narzeczona*', 'его невеста', 'his fiancée'],
+      ['pierścionek dla *narzeczonej*', 'кольцо для невесты', 'a ring for his fiancée'],
+      [
+        'przedstawić rodzicom *narzeczoną*',
+        'познакомить родителей с невестой',
+        'to introduce your fiancée to your parents',
+      ],
+      ['tydzień bez *narzeczonej*', 'неделя без невесты', 'a week without his fiancée'],
+      [
+        'obie *narzeczone* znają się ze szkoły',
+        'обе невесты знакомы ещё со школы',
+        'the two fiancées know each other from school',
+      ],
+    ],
+    [
+      [
+        'Przyjdę na kolację z *narzeczoną*, ona nie je mięsa.',
+        'Я приду на ужин с невестой, она не ест мяса.',
+        'I’ll be bringing my fiancée to dinner. She doesn’t eat meat.',
+      ],
+      [
+        'Mamy wspólnego psa, pralkę i ogródek, ale w formularzu to wciąż tylko *narzeczona*.',
+        'У нас общая собака, общая стиралка и общий огород, но в анкете она всё ещё просто невеста.',
+        'We share a dog, a washing machine and a garden, but on the form she’s still only my fiancée.',
+      ],
+      [
+        '*Narzeczona* mojego brata uczy się polskiego i już poprawia jego błędy.',
+        'Невеста моего брата учит польский и уже исправляет его ошибки.',
+        'My brother’s fiancée is learning Polish and already corrects his mistakes.',
+      ],
+    ],
+    [
+      ['była *narzeczona*', 'бывшая невеста', 'a former fiancée'],
+      [
+        'wyjechać z *narzeczoną* na weekend',
+        'уехать с невестой на выходные',
+        'to go away with your fiancée for the weekend',
+      ],
+    ],
+    [
+      'На свадьбе невеста – уже panna młoda. А невестка, жена сына, – это synowa.',
+      'On the wedding day she’s panna młoda. The word is declined like an adjective: dla narzeczonej, z narzeczoną.',
+    ]
+  ),
+  chrzest: page(
+    [
+      'Uroczystość w kościele, podczas której ktoś staje się chrześcijaninem.',
+      'Церковный обряд, после которого человек становится христианином.',
+      'The church ceremony at which somebody becomes a Christian.',
+    ],
+    [
+      ['zaproszenie na *chrzest*', 'приглашение на крещение', 'an invitation to a christening'],
+      ['data *chrztu*', 'дата крещения', 'the date of the baptism'],
+      ['obiad po *chrzcie*', 'праздничный обед после крещения', 'the lunch after the christening'],
+      [
+        'przed *chrztem* rozmawiamy z księdzem',
+        'перед крещением мы беседуем со священником',
+        'before the baptism we talk to the priest',
+      ],
+      [
+        'w tę niedzielę są dwa *chrzty*',
+        'в это воскресенье два крещения',
+        'there are two christenings this Sunday',
+      ],
+    ],
+    [
+      [
+        '*Chrzest* córki odbędzie się dwunastego maja o jedenastej, serdecznie zapraszamy.',
+        'Крещение дочери состоится двенадцатого мая в одиннадцать, будем рады вас видеть.',
+        'Our daughter’s christening is on the twelfth of May at eleven, and we’d love you to come.',
+      ],
+      [
+        'Za datę *chrztu* Polski uważa się rok 966.',
+        'Датой крещения Польши считается 966 год.',
+        'The year 966 is regarded as the date of Poland’s baptism.',
+      ],
+      [
+        'Dzień przed świętami w okienku na poczcie to był mój *chrzest* bojowy.',
+        'День перед праздниками в окошке на почте стал моим боевым крещением.',
+        'A day at the post office counter just before Christmas was my baptism of fire.',
+      ],
+    ],
+    [
+      ['*chrzest* bojowy', 'боевое крещение', 'a baptism of fire'],
+      ['trzymać dziecko do *chrztu*', 'быть крёстным или крёстной', 'to be a child’s godparent'],
+    ],
+    [
+      'Chrzest – сам обряд, а chrzciny – ещё и семейный праздник после него. Русский «крест» – это krzyż.',
+      'Chrzest is the ceremony, chrzciny is the family party as well. Mind the endings: chrztu, chrztem, but po chrzcie.',
+    ]
+  ),
 };

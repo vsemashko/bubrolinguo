@@ -873,4 +873,245 @@ export const entries: Record<string, Entry> = {
       'Colloquial jestem spłukany has nothing to do with water: it means “I’m broke”.',
     ]
   ),
+  mydło: page(
+    [
+      'Dzięki niemu ręce są naprawdę czyste. Bywa w kostce i w płynie.',
+      'С ним руки становятся по-настоящему чистыми. Бывает в куске и жидкое.',
+      'It gets your hands properly clean. It comes in a bar or as a liquid.',
+    ],
+    [
+      ['umyć ręce *mydłem*', 'помыть руки с мылом', 'to wash your hands with soap'],
+      ['kostka *mydła*', 'кусок мыла', 'a bar of soap'],
+      ['skończyło się *mydło*', 'закончилось мыло', 'we’ve run out of soap'],
+      [
+        'kilka *mydeł* o różnych zapachach',
+        'несколько кусков мыла с разными запахами',
+        'a few bars of soap with different scents',
+      ],
+    ],
+    [
+      [
+        'Przepraszam, w toalecie nie ma *mydła*.',
+        'Извините, в туалете нет мыла.',
+        'Excuse me, there’s no soap in the toilet.',
+      ],
+      [
+        'Dostałam na urodziny siedem *mydeł*. Zaczynam się zastanawiać.',
+        'Мне на день рождения подарили семь кусков мыла. Я начинаю задумываться.',
+        'I got seven bars of soap for my birthday. I’m beginning to wonder.',
+      ],
+      [
+        'Mokre *mydło* uciekło mi z ręki i zwiedziło całą łazienkę.',
+        'Мокрое мыло выскользнуло у меня из руки и осмотрело всю ванную.',
+        'The wet soap slipped out of my hand and went on a tour of the bathroom.',
+      ],
+    ],
+    [
+      ['*mydło* w płynie', 'жидкое мыло', 'liquid soap'],
+      ['woda z *mydłem*', 'вода с мылом', 'soap and water'],
+    ],
+    [
+      'Mydło i powidło, дословно «мыло и повидло», – это «всякая всячина»: w tym sklepie jest mydło i powidło.',
+      'Mydło i powidło, literally “soap and plum jam”, means a mix of everything: w tym sklepie jest mydło i powidło.',
+    ]
+  ),
+  grzebień: page(
+    [
+      'Płaski, z rzędem cienkich zębów. Czeszesz nim włosy albo brodę.',
+      'Плоская, с рядом тонких зубьев. Ею расчёсывают волосы или бороду.',
+      'Flat, with a row of thin teeth. You comb your hair or your beard with it.',
+    ],
+    [
+      ['drewniany *grzebień*', 'деревянная расчёска', 'a wooden comb'],
+      ['czesać się *grzebieniem*', 'причёсываться расчёской', 'to comb your hair with a comb'],
+      ['szukać *grzebienia*', 'искать расчёску', 'to look for a comb'],
+      ['nożyczki i *grzebienie*', 'ножницы и расчёски', 'scissors and combs'],
+    ],
+    [
+      [
+        'Pożyczysz mi *grzebień*? Zaraz robię zdjęcie do dowodu.',
+        'Одолжишь расчёску? Мне сейчас фотографироваться на удостоверение.',
+        'Can you lend me a comb? I’m about to have my ID photo taken.',
+      ],
+      [
+        'Do długich mokrych włosów lepszy jest *grzebień* z szerokimi zębami.',
+        'Для длинных мокрых волос лучше расчёска с широкими зубьями.',
+        'A comb with wide teeth is better for long wet hair.',
+      ],
+      [
+        'Mój *grzebień* stracił połowę zębów w walce z wilgotnym powietrzem nad morzem.',
+        'Моя расчёска потеряла половину зубьев в борьбе с влажным морским воздухом.',
+        'My comb lost half its teeth in the battle with the damp sea air.',
+      ],
+    ],
+    [
+      ['*grzebień* do brody', 'расчёска для бороды', 'a beard comb'],
+      ['*grzebień* i nożyczki', 'расчёска и ножницы', 'a comb and scissors'],
+    ],
+    [
+      'С щетиной – это уже szczotka do włosów. А у петуха на голове тоже grzebień.',
+      'With bristles it’s szczotka do włosów. And a cock has a grzebień on its head too.',
+    ]
+  ),
+  chusteczka: page(
+    [
+      'Mała i miękka: do nosa, do łez albo do brudnych palców.',
+      'Маленький и мягкий: для носа, для слёз или для грязных пальцев.',
+      'Small and soft, for your nose, your tears or your sticky fingers.',
+    ],
+    [
+      ['paczka *chusteczek*', 'пачка бумажных платочков', 'a packet of tissues'],
+      ['wytrzeć nos *chusteczką*', 'вытереть нос платком', 'to wipe your nose with a tissue'],
+      ['podać komuś *chusteczkę*', 'подать кому-то платок', 'to hand somebody a tissue'],
+      ['nawilżane *chusteczki*', 'влажные салфетки', 'wet wipes'],
+    ],
+    [
+      [
+        'Przepraszam, czy ma pani może *chusteczkę*?',
+        'Простите, у вас не найдётся платочка?',
+        'Excuse me, do you happen to have a tissue?',
+      ],
+      [
+        'Zapomniałem wyjąć *chusteczkę* z kieszeni i całe pranie jest w białych kłaczkach.',
+        'Я забыл вынуть из кармана бумажный платок, и теперь всё бельё в белых клочках.',
+        'I forgot to take a tissue out of my pocket, and the whole wash is covered in white fluff.',
+      ],
+      [
+        'W sezonie na katar kupuję *chusteczki* w dużych pudełkach.',
+        'В сезон насморка я покупаю бумажные платки большими коробками.',
+        'In the runny-nose season I buy tissues in big boxes.',
+      ],
+    ],
+    [
+      ['*chusteczki* higieniczne', 'бумажные носовые платки', 'paper tissues'],
+      ['*chusteczki* dla niemowląt', 'детские влажные салфетки', 'baby wipes'],
+    ],
+    [
+      'Платок на голову или на плечи – chustka, а салфетка на столе – serwetka.',
+      'A scarf for your head is chustka, and the one on the dinner table is serwetka.',
+    ]
+  ),
+  miotła: page(
+    [
+      'Długi kij z włosiem albo gałązkami na końcu. Do zamiatania podłogi, schodów i liści.',
+      'Длинная палка со щетиной или прутьями на конце. Ею метут пол, лестницу и листья.',
+      'A long stick with bristles or twigs at the end, for sweeping floors, stairs and leaves.',
+    ],
+    [
+      ['zamiatać *miotłą*', 'мести метлой', 'to sweep with a broom'],
+      ['*miotła* i szufelka', 'метла и совок', 'a broom and a dustpan'],
+      ['chwycić za *miotłę*', 'взяться за метлу', 'to grab a broom'],
+      ['kupić dwie *miotły*', 'купить две метлы', 'to buy two brooms'],
+    ],
+    [
+      [
+        'Weź *miotłę* i zamieć schody, zanim przyjdą goście.',
+        'Возьми метлу и подмети лестницу, пока не пришли гости.',
+        'Take the broom and sweep the stairs before the guests come.',
+      ],
+      [
+        'Dozorca od godziny opiera się na *miotle* i bada, skąd wieje wiatr.',
+        'Дворник уже час стоит, опершись на метлу, и изучает, откуда дует ветер.',
+        'The caretaker has been leaning on a broom for an hour, studying which way the wind is blowing.',
+      ],
+      [
+        'Po remoncie sama *miotła* nie wystarczy, trzeba jeszcze umyć podłogę.',
+        'После ремонта одной метлы мало, нужно ещё помыть пол.',
+        'After building work a broom isn’t enough, the floor has to be washed too.',
+      ],
+    ],
+    [
+      ['kij od *miotły*', 'палка от метлы', 'a broom handle'],
+      ['czarownica na *miotle*', 'ведьма на метле', 'a witch on a broomstick'],
+    ],
+    [
+      'Веник для пола – тоже miotła. А похожее слово wieniec – это «венок».',
+      'The little brush that comes with a dustpan is zmiotka. Miotła is the one you sweep with standing up.',
+    ]
+  ),
+  ściereczka: page(
+    [
+      'Mały kawałek miękkiego materiału: do naczyń, do kurzu, do okularów.',
+      'Кусочек мягкой ткани: для посуды, для пыли, для очков.',
+      'A small piece of soft cloth, for the dishes, for dust or for glasses.',
+    ],
+    [
+      [
+        'wytrzeć talerz *ściereczką*',
+        'вытереть тарелку полотенцем',
+        'to dry a plate with a tea towel',
+      ],
+      ['*ściereczka* do okularów', 'салфетка для очков', 'a cloth for your glasses'],
+      ['zmoczyć *ściereczkę*', 'намочить тряпочку', 'to wet the cloth'],
+      ['komplet *ściereczek*', 'набор кухонных полотенец', 'a set of tea towels'],
+    ],
+    [
+      [
+        'Przykryj ciasto wilgotną *ściereczką* i zostaw je na godzinę.',
+        'Накрой тесто влажным полотенцем и оставь на час.',
+        'Cover the dough with a damp tea towel and leave it for an hour.',
+      ],
+      [
+        'Ty zmywasz, ja wycieram. Widzisz, już trzymam *ściereczkę*.',
+        'Ты моешь, я вытираю. Видишь, полотенце уже у меня в руках.',
+        'You wash, I’ll dry. Look, I’m already holding the tea towel.',
+      ],
+      [
+        'Kupiłam lniane *ściereczki*, ale są za ładne, żeby je brudzić.',
+        'Я купила льняные полотенца, но они слишком красивые, чтобы их пачкать.',
+        'I bought some linen tea towels, but they’re too pretty to get dirty.',
+      ],
+    ],
+    [
+      ['*ściereczka* kuchenna', 'кухонное полотенце', 'a tea towel'],
+      ['*ściereczka* do kurzu', 'тряпочка для пыли', 'a duster'],
+    ],
+    [
+      'Ścierka грубее и больше, ею моют и пол. Ściereczkę берут для посуды, очков и экрана.',
+      'Ścierka is the bigger, rougher one, good for the floor too. Ściereczka is for dishes, glasses and screens.',
+    ]
+  ),
+  odkurzać: page(
+    [
+      'Zbierać kurz z podłogi albo z dywanu maszyną, która głośno buczy.',
+      'Собирать пыль с пола или ковра машиной, которая громко гудит.',
+      'To pick up dust from the floor or the carpet with a machine that hums loudly.',
+    ],
+    [
+      ['*odkurzamy* w każdą sobotę', 'мы пылесосим каждую субботу', 'we vacuum every Saturday'],
+      ['*odkurz* pod łóżkiem', 'пропылесось под кроватью', 'vacuum under the bed'],
+      [
+        '*odkurzyła* całe mieszkanie',
+        'она пропылесосила всю квартиру',
+        'she vacuumed the whole flat',
+      ],
+      ['nie *odkurzaj* po dziesiątej', 'не пылесось после десяти', 'don’t vacuum after ten'],
+      ['trzeba *odkurzyć* samochód', 'надо пропылесосить машину', 'the car needs vacuuming'],
+    ],
+    [
+      [
+        '*Odkurzyłem* już salon, została tylko sypialnia.',
+        'Я уже пропылесосил гостиную, осталась только спальня.',
+        'I’ve already vacuumed the living room, there’s only the bedroom left.',
+      ],
+      [
+        'Nasz robot codziennie *odkurza* i codziennie utyka pod tą samą kanapą.',
+        'Наш робот каждый день пылесосит и каждый день застревает под тем же диваном.',
+        'Our robot vacuums every day, and every day it gets stuck under the same sofa.',
+      ],
+      [
+        'Możesz *odkurzyć*, a ja w tym czasie umyję łazienkę?',
+        'Можешь пропылесосить, пока я мою ванную?',
+        'Could you do the vacuuming while I clean the bathroom?',
+      ],
+    ],
+    [
+      ['*odkurzyć* dywan', 'пропылесосить ковёр', 'to vacuum the carpet'],
+      ['*odkurzyć* stary przebój', 'вспомнить старый хит', 'to dust off an old hit'],
+    ],
+    [
+      'Внутри слова kurz – «пыль», а не курение: «курить» по-польски palić.',
+      'The word has kurz in it, dust. You can also odkurzyć an old song or plan: dust it off.',
+    ]
+  ),
 };

@@ -823,4 +823,537 @@ export const entries: Record<string, Entry> = {
       ['włączyć *drzemkę*', 'отложить будильник', 'to hit snooze'],
     ]
   ),
+  nadgarstek: page(
+    [
+      'Miejsce między dłonią a resztą ręki. Tu nosi się zegarek.',
+      'Место, где кисть соединяется с рукой. Там носят часы и браслеты.',
+      'The joint between your hand and your arm, where a watch goes.',
+    ],
+    [
+      ['boli mnie *nadgarstek*', 'у меня болит запястье', 'my wrist hurts'],
+      ['ruch *nadgarstka*', 'движение запястья', 'a flick of the wrist'],
+      ['tatuaż na *nadgarstku*', 'татуировка на запястье', 'a tattoo on your wrist'],
+      [
+        'złapać kogoś za *nadgarstek*',
+        'схватить кого-то за запястье',
+        'to grab somebody by the wrist',
+      ],
+      [
+        'rozgrzać *nadgarstki* przed treningiem',
+        'размять запястья перед тренировкой',
+        'to warm up your wrists before training',
+      ],
+    ],
+    [
+      [
+        'Przy komputerze trzymaj *nadgarstki* prosto, to nie będą cię bolały.',
+        'За компьютером держи запястья прямо, тогда они не будут болеть.',
+        'Keep your wrists straight at the computer and they won’t hurt.',
+      ],
+      [
+        'Upadłam na lodzie i mam spuchnięty *nadgarstek*, trzeba zrobić prześwietlenie.',
+        'Я упала на льду, и у меня распухло запястье, надо сделать рентген.',
+        'I fell on the ice and my wrist is swollen, so I need an X-ray.',
+      ],
+      [
+        'Po festiwalu przez miesiąc nosiła na *nadgarstku* opaskę, żeby ktoś wreszcie zapytał, jak było.',
+        'После фестиваля она целый месяц носила на запястье браслет, чтобы кто-нибудь наконец спросил, как всё прошло.',
+        'For a month after the festival she kept the band on her wrist, hoping somebody would finally ask what it was like.',
+      ],
+    ],
+    [
+      ['skręcić *nadgarstek*', 'растянуть запястье', 'to sprain your wrist'],
+      ['opaska na *nadgarstek*', 'напульсник', 'a wristband'],
+    ],
+    [
+      'Такое же место у стопы, щиколотка, – это kostka: skręcić kostkę. На приёме у врача их лучше не путать.',
+      'The ankle is kostka: skręcić kostkę is to sprain your ankle. Best not to mix the two up at the doctor’s.',
+    ]
+  ),
+  pięta: page(
+    [
+      'Tył stopy. Kiedy idziesz, najpierw stajesz właśnie na niej.',
+      'Задняя часть стопы. При ходьбе первой земли касается именно она.',
+      'The back part of your foot, the first to touch the ground when you walk.',
+    ],
+    [
+      ['boli mnie *pięta*', 'у меня болит пятка', 'my heel hurts'],
+      ['krem do *pięt*', 'крем для пяток', 'heel cream'],
+      ['obetrzeć sobie *piętę*', 'натереть пятку', 'to rub your heel sore'],
+      ['dziura na *pięcie*', 'дырка на пятке', 'a hole in the heel'],
+      ['stanąć na *piętach*', 'встать на пятки', 'to stand on your heels'],
+    ],
+    [
+      [
+        'Przyklej plaster na *piętę*, zanim założysz te buty.',
+        'Заклей пятку пластырем, прежде чем надевать эти туфли.',
+        'Put a plaster on your heel before you wear those shoes.',
+      ],
+      [
+        'Piasek był tak gorący, że biegliśmy do wody na samych *piętach*.',
+        'Песок был такой горячий, что мы бежали к воде на одних пятках.',
+        'The sand was so hot that we ran to the water on our heels.',
+      ],
+      [
+        'Konkurencja depcze nam po *piętach*, więc nowy sklep musimy otworzyć przed świętami.',
+        'Конкуренты наступают нам на пятки, так что новый магазин надо открыть до праздников.',
+        'The competition is hot on our heels, so we have to open the new shop before Christmas.',
+      ],
+    ],
+    [
+      ['deptać komuś po *piętach*', 'наступать кому-то на пятки', 'to be hot on somebody’s heels'],
+      [
+        'nie dorastać komuś do *pięt*',
+        'в подмётки кому-то не годиться',
+        'not to be a patch on somebody',
+      ],
+      ['*pięta* achillesowa', 'ахиллесова пята', 'an Achilles heel'],
+    ],
+    [
+      'Pięta – пятка, а piąta – «пятая»: piąta rano. «С головы до пят» по-польски od stóp do głów.',
+      'Don’t mix up pięta and piąta, “the fifth”: piąta rano is five in the morning.',
+    ]
+  ),
+  warga: page(
+    [
+      'Jedna z dwóch części ust: górna albo dolna.',
+      'Верхний или нижний край рта. Если речь о рте и губах вообще, чаще говорят usta.',
+      'The upper or the lower edge of your mouth. For the mouth as a whole Poles say usta.',
+    ],
+    [
+      ['dolna *warga*', 'нижняя губа', 'the lower lip'],
+      ['przygryźć *wargę*', 'прикусить губу', 'to bite your lip'],
+      ['oblizać *wargi*', 'облизать губы', 'to lick your lips'],
+      ['czytać z ruchu *warg*', 'читать по губам', 'to lip-read'],
+      ['ranka na *wardze*', 'ранка на губе', 'a small cut on your lip'],
+    ],
+    [
+      [
+        'Górna *warga* będzie zdrętwiała jeszcze przez dwie godziny, proszę nic nie jeść.',
+        'Верхняя губа будет онемевшей ещё два часа, ничего пока не ешьте.',
+        'Your upper lip will stay numb for another two hours, so please don’t eat anything.',
+      ],
+      [
+        'Profesor porusza *wargami*, kiedy czyta, więc cały tramwaj zna już zakończenie.',
+        'Профессор шевелит губами, когда читает, так что весь трамвай уже знает, чем всё кончится.',
+        'The professor moves his lips when he reads, so the whole tram knows the ending by now.',
+      ],
+      [
+        'Kiedy kłamie, drży mu dolna *warga*, dlatego tak lubimy grać z nim w pokera.',
+        'Когда он врёт, у него дрожит нижняя губа, поэтому мы так любим играть с ним в покер.',
+        'When he lies, his lower lip trembles, which is why we love playing poker with him.',
+      ],
+    ],
+    [
+      ['zacisnąć *wargi*', 'сжать губы', 'to press your lips together'],
+      ['spierzchnięte *wargi*', 'обветренные губы', 'chapped lips'],
+    ],
+    [
+      'Губы, которые красят или целуют, – обычно usta: pomalować usta. Usta – это и рот. А warga – одна губа: dolna warga.',
+      'The lips you paint or kiss are usually usta, and so is the mouth: pomalować usta. Warga is one lip: dolna warga.',
+    ]
+  ),
+  wątroba: page(
+    [
+      'Duży organ po prawej stronie brzucha. Czyści krew.',
+      'Большой орган справа, под рёбрами. Он очищает кровь.',
+      'A large organ on the right, under your ribs, which cleans your blood.',
+    ],
+    [
+      ['zdrowa *wątroba*', 'здоровая печень', 'a healthy liver'],
+      ['badanie *wątroby*', 'обследование печени', 'a liver check'],
+      ['dbać o *wątrobę*', 'беречь печень', 'to look after your liver'],
+      ['problemy z *wątrobą*', 'проблемы с печенью', 'liver trouble'],
+      [
+        'tran robi się z *wątroby* dorsza',
+        'рыбий жир делают из печени трески',
+        'cod liver oil is made from cod’s liver',
+      ],
+    ],
+    [
+      [
+        'Ten lek obciąża *wątrobę*, więc nie łącz go z alkoholem.',
+        'Это лекарство даёт нагрузку на печень, так что не сочетай его с алкоголем.',
+        'This medicine is hard on the liver, so don’t mix it with alcohol.',
+      ],
+      [
+        'Lekarka zleciła mi badanie krwi, żeby sprawdzić *wątrobę*.',
+        'Врач направила меня на анализ крови, чтобы проверить печень.',
+        'The doctor has ordered a blood test to check my liver.',
+      ],
+      [
+        'Powiedz wreszcie, co ci leży na *wątrobie*, bo od godziny myjesz jeden talerz.',
+        'Скажи наконец, что у тебя на душе, а то ты уже час моешь одну тарелку.',
+        'Come on, tell me what’s bothering you. You’ve been washing the same plate for an hour.',
+      ],
+    ],
+    [
+      ['leżeć komuś na *wątrobie*', 'не давать кому-то покоя', 'to weigh on somebody’s mind'],
+      ['przeszczep *wątroby*', 'пересадка печени', 'a liver transplant'],
+    ],
+    [
+      'Польская pieczeń – это жаркое, а не печень. Печень на тарелке – wątróbka: wątróbka z cebulą.',
+      'On a plate it’s wątróbka: wątróbka z cebulą. Wątroba is the organ in the body.',
+    ]
+  ),
+  nerka: page(
+    [
+      'Jeden z dwóch organów, które filtrują krew. Także mała torebka na pasku.',
+      'Один из двух органов, которые фильтруют кровь. А ещё небольшая сумка на поясе.',
+      'One of the two organs that filter your blood. Also a small bag worn on a belt.',
+    ],
+    [
+      ['zdrowa *nerka*', 'здоровая почка', 'a healthy kidney'],
+      ['kamienie w *nerkach*', 'камни в почках', 'kidney stones'],
+      ['przeszczep *nerki*', 'пересадка почки', 'a kidney transplant'],
+      ['telefon noszę w *nerce*', 'телефон ношу в сумке на поясе', 'I keep my phone in a bum bag'],
+      [
+        'przewiesić *nerkę* przez ramię',
+        'повесить бананку через плечо',
+        'to sling a bum bag over your shoulder',
+      ],
+    ],
+    [
+      [
+        'Jeśli bolą cię *nerki*, idź do lekarza, a nie na forum internetowe.',
+        'Если болят почки, иди к врачу, а не на форум в интернете.',
+        'If your kidneys hurt, go to a doctor, not to an internet forum.',
+      ],
+      [
+        'Na targu trzymaj portfel w *nerce*, a nie w tylnej kieszeni.',
+        'На рынке держи кошелёк в сумке на поясе, а не в заднем кармане.',
+        'At the market keep your wallet in a bum bag, not in your back pocket.',
+      ],
+      [
+        'Teodor ma w *nerce* plaster, latarkę i listę rzeczy, które ma w nerce.',
+        'У Теодора в бананке пластырь, фонарик и список вещей, которые лежат в бананке.',
+        'In his bum bag Teodor keeps a plaster, a torch and a list of the things in his bum bag.',
+      ],
+    ],
+    [
+      ['zapalenie *nerek*', 'воспаление почек', 'a kidney infection'],
+      ['dawca *nerki*', 'донор почки', 'a kidney donor'],
+    ],
+    [
+      'Почка на ветке – pąk, а не nerka. Зато orzechy nerkowca – это кешью: по форме они и правда как почки.',
+      'The bag got its name from its shape, and so did the cashew nut: orzech nerkowca.',
+    ]
+  ),
+  klęczeć: page(
+    [
+      'Opierać się na kolanach, na przykład przy myciu podłogi albo w kościele.',
+      'Опираться на колени: например, когда моют пол или молятся.',
+      'To be down on your knees, for example to scrub a floor or to pray.',
+    ],
+    [
+      ['*klęczę* na podłodze', 'стою на коленях на полу', 'I’m kneeling on the floor'],
+      [
+        '*klęczała* przy łóżku dziecka',
+        'она стояла на коленях у кровати ребёнка',
+        'she was kneeling by the child’s bed',
+      ],
+      ['*uklęknąć* przed ołtarzem', 'встать на колени перед алтарём', 'to kneel before the altar'],
+      [
+        '*uklęknij* i zajrzyj pod łóżko',
+        'встань на колени и загляни под кровать',
+        'kneel down and look under the bed',
+      ],
+      ['*uklęknął* na jedno kolano', 'он опустился на одно колено', 'he went down on one knee'],
+    ],
+    [
+      [
+        'Weź poduszkę pod kolana, jeśli chcesz *klęczeć* na tych kafelkach.',
+        'Подложи под колени подушку, если собираешься стоять на коленях на этой плитке.',
+        'Put a cushion under your knees if you’re going to kneel on these tiles.',
+      ],
+      [
+        '*Uklęknął* przed nią na środku dworca, a ona myślała, że wiąże sznurowadło.',
+        'Он встал перед ней на колено посреди вокзала, а она решила, что он завязывает шнурок.',
+        'He went down on one knee in the middle of the station, and she thought he was tying his shoelace.',
+      ],
+      [
+        'W kościele jedni *klęczeli*, inni stali, ale wszyscy milczeli.',
+        'В костёле одни стояли на коленях, другие просто стояли, но все молчали.',
+        'In the church some people were kneeling and others standing, but everyone was silent.',
+      ],
+    ],
+    [
+      ['*uklęknąć* do modlitwy', 'встать на колени для молитвы', 'to kneel down to pray'],
+      ['*klęczeć* przy grządce', 'стоять на коленях у грядки', 'to kneel by a vegetable bed'],
+    ],
+    [
+      'Klęczeć – на коленях, kucać – на корточках. Оба прошедших времени верны: uklęknął и ukląkł, uklęknęła и uklękła.',
+      'Klęczeć is on your knees, kucać is squatting. Both past forms are correct: uklęknął or ukląkł, uklęknęła or uklękła.',
+    ]
+  ),
+  kucać: page(
+    [
+      'Siedzieć nisko na zgiętych nogach, bez krzesła. Kolana nie dotykają ziemi.',
+      'Сидеть низко на согнутых ногах, без стула. Колени не касаются земли.',
+      'To sit low on bent legs without a chair. Your knees don’t touch the ground.',
+    ],
+    [
+      ['*kucać* za krzakiem', 'сидеть на корточках за кустом', 'to crouch behind a bush'],
+      ['*kucnij*, bo cię widać', 'пригнись, тебя видно', 'get down, they can see you'],
+      [
+        '*kucnęła* obok dziecka',
+        'она присела рядом с ребёнком',
+        'she crouched down next to the child',
+      ],
+      ['nie *kucaj* tak długo', 'не сиди так долго на корточках', 'don’t squat for so long'],
+      [
+        '*kucnę* i zajrzę pod szafę',
+        'я присяду и загляну под шкаф',
+        'I’ll crouch down and look under the wardrobe',
+      ],
+    ],
+    [
+      [
+        'Wysocy stają z tyłu, niscy *kucają* z przodu i robimy zdjęcie.',
+        'Высокие встают сзади, невысокие присаживаются впереди, и фотографируемся.',
+        'Tall people stand at the back, short ones squat in front, and we take the photo.',
+      ],
+      [
+        '*Kucnął*, żeby pogłaskać psa, i wtedy pękły mu spodnie.',
+        'Он присел погладить собаку, и тут у него лопнули брюки.',
+        'He squatted down to pat the dog, and that was when his trousers split.',
+      ],
+      [
+        'Kiedy mówisz do małego dziecka, *kucnij*, żeby widziało twoją twarz.',
+        'Когда говоришь с маленьким ребёнком, присядь, чтобы он видел твоё лицо.',
+        'When you talk to a small child, crouch down so that they can see your face.',
+      ],
+    ],
+    [
+      ['*kucnąć* przy wózku', 'присесть на корточки у коляски', 'to crouch by the pram'],
+      ['*kucać* w kącie', 'сидеть на корточках в углу', 'to crouch in the corner'],
+    ],
+    [
+      'Kucnąć – присесть на корточки. А «присесть на минутку» на стул – usiąść na chwilę.',
+      'Kucać is on your feet with your knees bent. Once your knees are on the floor, it’s klęczeć.',
+    ]
+  ),
+  połykać: page(
+    [
+      'Przesuwać jedzenie, tabletkę albo ślinę z ust do gardła i dalej.',
+      'Отправлять еду, таблетку или слюну изо рта в горло и дальше.',
+      'To send food, a pill or saliva down your throat.',
+    ],
+    [
+      ['boli mnie, kiedy *połykam*', 'мне больно глотать', 'it hurts when I swallow'],
+      ['*połknąć* tabletkę', 'проглотить таблетку', 'to swallow a pill'],
+      ['nie *połykaj* pestek', 'не глотай косточки', 'don’t swallow the stones'],
+      ['ryba *połknęła* haczyk', 'рыба проглотила крючок', 'the fish swallowed the hook'],
+      [
+        'ona *połyka* książki jedną po drugiej',
+        'она глотает книги одну за другой',
+        'she devours one book after another',
+      ],
+    ],
+    [
+      [
+        'Dziecko *połknęło* guzik, więc od razu pojechaliśmy do szpitala.',
+        'Ребёнок проглотил пуговицу, и мы сразу поехали в больницу.',
+        'The child swallowed a button, so we went straight to the hospital.',
+      ],
+      [
+        'Nie *połykaj* końcówek, bo po polsku to one mówią, kto komu co zrobił.',
+        'Не глотай окончания: в польском именно они говорят, кто кому что сделал.',
+        'Don’t swallow the endings: in Polish they’re what tells you who did what to whom.',
+      ],
+      [
+        'Siedział na zebraniu tak sztywno, jakby kij *połknął*.',
+        'Он сидел на собрании, будто аршин проглотил.',
+        'He sat through the meeting as stiffly as if he’d swallowed a poker.',
+      ],
+    ],
+    [
+      ['*połknąć* haczyk', 'попасться на удочку', 'to take the bait'],
+      ['*połykać* łzy', 'глотать слёзы', 'to choke back your tears'],
+    ],
+    [
+      'В прошедшем времени ą – только в мужском роде единственного числа: połknąłem, połknął. Дальше ę: połknęła, połknęli. Так же krzyknął, но krzyknęła.',
+      'In the past tense ą is only for the masculine singular: połknąłem, połknął. Everywhere else it’s ę: połknęła, połknęli. In the same way: krzyknął, but krzyknęła.',
+    ]
+  ),
+  żuć: page(
+    [
+      'Długo pracować zębami nad jedzeniem. Gumę żujesz, ale jej nie połykasz.',
+      'Долго работать зубами, прежде чем проглотить. Жвачку, правда, не глотают вовсе.',
+      'To keep working on something with your teeth. Gum is the one thing you never swallow.',
+    ],
+    [
+      ['*żuć* gumę', 'жевать жвачку', 'to chew gum'],
+      ['*żuję* powoli', 'я жую медленно', 'I chew slowly'],
+      ['koń *żuje* siano', 'лошадь жуёт сено', 'the horse is chewing hay'],
+      ['nie *żuj* z otwartymi ustami', 'не жуй с открытым ртом', 'don’t chew with your mouth open'],
+      [
+        '*żuł* ołówek i myślał',
+        'он жевал карандаш и думал',
+        'he was chewing his pencil and thinking',
+      ],
+    ],
+    [
+      [
+        'Na rozmowie o pracę nie *żuj* gumy, nawet miętowej.',
+        'На собеседовании не жуй жвачку, даже мятную.',
+        'Don’t chew gum at a job interview, not even mint.',
+      ],
+      [
+        'Mięso było tak twarde, że *żuliśmy* je aż do deseru.',
+        'Мясо было такое жёсткое, что мы жевали его до самого десерта.',
+        'The meat was so tough that we were still chewing it when dessert came.',
+      ],
+      [
+        'Po wizycie u dentysty przez kilka godzin *żuj* tylko po drugiej stronie.',
+        'После стоматолога несколько часов жуй только на другой стороне.',
+        'After the dentist, chew only on the other side for a few hours.',
+      ],
+    ],
+    [
+      ['długo *żuć* każdy kęs', 'тщательно пережёвывать каждый кусок', 'to chew every bite well'],
+      ['*żuć* tytoń', 'жевать табак', 'to chew tobacco'],
+    ],
+    [
+      'Одна буква меняет всё: żuję – жую, а żyję – живу. Жвачка – guma do żucia, в разговоре просто guma.',
+      'One letter changes everything: żuję is “I’m chewing”, żyję is “I’m alive”. Chewing gum is guma do żucia, or just guma.',
+    ]
+  ),
+  'czesać się': page(
+    [
+      'Układać sobie włosy grzebieniem albo szczotką.',
+      'Приводить свои волосы в порядок расчёской или щёткой.',
+      'To make your hair tidy with a comb or a brush.',
+    ],
+    [
+      [
+        '*czeszę się* przed lustrem',
+        'я причёсываюсь перед зеркалом',
+        'I do my hair in front of the mirror',
+      ],
+      ['muszę *się uczesać*', 'мне надо причесаться', 'I need to comb my hair'],
+      ['*uczesz się*, wychodzimy!', 'причешись, мы выходим!', 'comb your hair, we’re leaving!'],
+      ['ładnie *się uczesała*', 'она красиво причесалась', 'she’s done her hair nicely'],
+      [
+        'babcia *czesała się* w kok',
+        'бабушка убирала волосы в пучок',
+        'Grandma wore her hair in a bun',
+      ],
+    ],
+    [
+      [
+        '*Uczesz się* do zdjęcia, bo z tym dowodem będziesz chodzić dziesięć lat.',
+        'Причешись перед фото, ведь с этим удостоверением ходить десять лет.',
+        'Comb your hair for the photo, because you’ll be carrying this ID around for ten years.',
+      ],
+      [
+        'Dzejson *czesze się* dłużej niż wszystkie jego klientki razem.',
+        'Джейсон причёсывается дольше, чем все его клиентки вместе.',
+        'Dzejson takes longer over his hair than all his clients put together.',
+      ],
+      [
+        'Daj mi dwie minuty, tylko *się uczeszę* i możemy iść.',
+        'Дай мне две минуты, только причешусь, и можем идти.',
+        'Give me two minutes. I’ll just comb my hair and we can go.',
+      ],
+    ],
+    [
+      [
+        '*czesać się* z przedziałkiem',
+        'носить причёску с пробором',
+        'to wear your hair with a parting',
+      ],
+      [
+        '*czesać się* u fryzjera',
+        'делать причёску в парикмахерской',
+        'to have your hair done at the hairdresser’s',
+      ],
+    ],
+    [
+      'Чесаться – это drapać się, а «у меня чешется нос» – swędzi mnie nos. Czesać się – только про причёску.',
+      'With się it’s your own hair. Somebody else’s goes without się, in the accusative: czesać córkę, czesać lalkę.',
+    ]
+  ),
+  drzemać: page(
+    [
+      'Spać lekko i krótko, często na siedząco.',
+      'Спать недолго и неглубоко, часто сидя.',
+      'To sleep lightly for a short while, often in a chair.',
+    ],
+    [
+      ['*drzemię* po obiedzie', 'я дремлю после обеда', 'I have a nap after lunch'],
+      ['*drzemać* w fotelu', 'дремать в кресле', 'to doze in an armchair'],
+      ['pies *drzemie* pod stołem', 'пёс дремлет под столом', 'the dog is dozing under the table'],
+      ['*drzemał* na wykładzie', 'он дремал на лекции', 'he was dozing in the lecture'],
+      ['pasażerowie *drzemią*', 'пассажиры дремлют', 'the passengers are dozing'],
+    ],
+    [
+      [
+        'W nocnym pociągu trochę *drzemałam*, ale porządnie się nie wyspałam.',
+        'В ночном поезде я немного подремала, но толком не выспалась.',
+        'I dozed a little on the night train but didn’t get any proper sleep.',
+      ],
+      [
+        'Jeśli *drzemiesz* przy komputerze, to znak, że czas na przerwę.',
+        'Если дремлешь за компьютером, значит, пора сделать перерыв.',
+        'If you’re dozing at your computer, it’s time for a break.',
+      ],
+      [
+        'Studenci sądzą, że profesor myśli, a on po prostu *drzemie*.',
+        'Студенты считают, что профессор думает, а он просто дремлет.',
+        'The students believe the professor is thinking, but he’s simply dozing.',
+      ],
+    ],
+    [
+      ['*drzemać* przed telewizorem', 'дремать перед телевизором', 'to doze in front of the TV'],
+      [
+        'talent, który w kimś *drzemie*',
+        'талант, который в ком-то дремлет',
+        'a talent lying dormant in somebody',
+      ],
+    ],
+    [
+      'Drzemać – само состояние. Вздремнуть – zdrzemnąć się или uciąć sobie drzemkę.',
+      'Drzemać is the state of dozing. “To take a nap” is zdrzemnąć się or uciąć sobie drzemkę.',
+    ]
+  ),
+  chrapać: page(
+    [
+      'Głośno oddychać przez sen, tak że słyszą to wszyscy oprócz ciebie.',
+      'Громко дышать во сне, так что слышно всем, кроме самого спящего.',
+      'To breathe so noisily in your sleep that everyone hears it except you.',
+    ],
+    [
+      ['czy ja *chrapię*?', 'я храплю?', 'do I snore?'],
+      ['głośno *chrapiesz*', 'ты громко храпишь', 'you snore loudly'],
+      ['*chrapać* przez całą noc', 'храпеть всю ночь', 'to snore all night'],
+      ['nie *chrap*!', 'не храпи!', 'stop snoring!'],
+      ['ktoś *chrapał* za ścianą', 'за стеной кто-то храпел', 'somebody was snoring next door'],
+    ],
+    [
+      [
+        'Połóż się na boku, wtedy mniej *chrapiesz*.',
+        'Ляг на бок, так ты меньше храпишь.',
+        'Lie on your side, you snore less that way.',
+      ],
+      [
+        'W schronisku *chrapała* cała sala, ale rano nikt się nie przyznał.',
+        'В горном приюте храпела вся комната, но утром никто не признался.',
+        'The whole dormitory in the mountain hut was snoring, but in the morning nobody owned up.',
+      ],
+      [
+        'Jeśli ktoś często *chrapie* i budzi się zmęczony, powinien iść do lekarza.',
+        'Если человек часто храпит и просыпается уставшим, ему стоит сходить к врачу.',
+        'Anyone who often snores and wakes up tired should see a doctor.',
+      ],
+    ],
+    [
+      ['*chrapać* w najlepsze', 'преспокойно храпеть', 'to snore away happily'],
+      ['strasznie *chrapać*', 'ужасно храпеть', 'to snore terribly'],
+    ],
+    [
+      'Храп – это chrapanie. А mieć chrapkę na coś – очень хотеть чего-то: mam chrapkę na sernik.',
+      'Mieć chrapkę na coś has nothing to do with sleep. It means you fancy something: mam chrapkę na sernik.',
+    ]
+  ),
 };

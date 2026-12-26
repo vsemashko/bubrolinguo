@@ -143,6 +143,13 @@ export const vocabulary: Word[] = [
     'a review',
     'Ciasto dostało w domu jedną *recenzję*: pustą blachę.'
   ),
+  noun(
+    'kurtyna',
+    'театральный занавес',
+    'a stage curtain',
+    '*Kurtyna* poszła w górę, a na scenie stał elektryk z drabiną. Dostał duże brawa.',
+    { like: ['zasłona', 'firanka'] }
+  ),
 ];
 
 export const gaps: Record<string, Gap> = {
@@ -238,6 +245,10 @@ export const gaps: Record<string, Gap> = {
     'Krytyk napisał tak złą ___, że pół miasta z ciekawości poszło do teatru.',
     'recenzję | okładkę | wystawę',
   ],
+  kurtyna: [
+    'Aktorzy ukłonili się ostatni raz, ___ opadła i widzowie ruszyli do szatni.',
+    'kurtyna | orkiestra | publiczność',
+  ],
 };
 
 export const signs: Record<string, Sign> = {
@@ -264,4 +275,5 @@ export const signs: Record<string, Sign> = {
   chór: 'mdi:music-clef-treble',
   skrzypce: 'mdi:violin',
   recenzja: 'mdi:star-half-full',
+  kurtyna: 'fa:masks-theater',
 };

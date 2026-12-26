@@ -26,11 +26,11 @@ GENDER = {
     **{word: 'm3' for word in ('pączek', 'kwadrans', 'kaloryfer', 'grafik', 'kapeć', 'lek', 'katar')},
     **{word: 'm3' for word in ('plaster', 'parasol', 'kosz', 'młotek', 'gwóźdź', 'kabel', 'paznokieć')},
     **{word: 'm3' for word in ('powód', 'strach', 'lód')},
-    **{'przodek': 'm1', 'bałwan': 'm2', 'pilot': 'm2'},
+    **{'przodek': 'm1', 'bałwan': 'm2', 'pilot': 'm2', 'burak': 'm2'},
     **{word: 'm2' for word in ('anioł', 'wampir', 'pies', 'kot', 'orzeł', 'sms', 'dzieciak', 'wąż')},
     **{word: 'm3' for word in ('model', 'aparat', 'but', 'palec', 'ząb', 'plus', 'dół', 'stop', 'metal')},
     **{word: 'm3' for word in ('marsz', 'typ', 'link', 'post', 'tysiąc', 'czerwiec', 'łeb', 'funt')},
-    **{word: 'm3' for word in ('sport', 'autobus', 'talent', 'rock', 'mail')},
+    **{word: 'm3' for word in ('sport', 'autobus', 'talent', 'rock', 'mail', 'biegun')},
 }
 # A person and a thing at once. The table shows the person, and a tap finds the thing too.
 BOTH = {'przewodnik'}
@@ -42,7 +42,7 @@ TWINS = {
     **{'powód': 'Sm3', 'strach': 'Sm3', 'lód': 'Sm3', 'bałwan': 'Sm2', 'pilot': 'Sm2'},
     **{'młotek': 'Sm3', 'kabel': 'Sm3', 'marsz': 'Sm3', 'kupić': 'Vp', 'paść': 'Vp'},
     **{'wypaść': '~dnę', 'upaść': '~dnę', 'przejrzeć': '~zę', 'boleć': '~lę'},
-    **{'przesłać': '~ślę', 'przysłać': '~ślę'},
+    **{'przesłać': '~ślę', 'przysłać': '~ślę', 'stawić': 'Vp'},
 }
 # Correct, but hardly anybody says them.
 RARE = {
@@ -64,6 +64,7 @@ RARE = {
 # The same, by the beginning: zmarźniesz, zmarźliśmy, obleliście.
 RARE_STEMS = (
     *('marźn', 'marźl', 'zmarźn', 'zmarźl', 'obleli', 'wieli', 'zawieli', 'odtch'),
+    *('leli', 'doleli', 'przeleli', 'rozleli', 'zawrzał', 'zawrzel'),
     *('policzeka', 'policzeki', 'policzeko', 'policzeku', 'policzekó'),
 )
 # The same, where the form belongs to another word as well: przyjaźń, friendship.
@@ -104,6 +105,9 @@ RARE_OF = {
     'wszechświat': {'wszechświatu'},
     'organizm': {'organiźmie'},
     'mechanizm': {'mechaniźmie'},
+    'konsumpcjonizm': {'konsumpcjoniźmie'},
+    # A contract is concluded, and water only comes to the boil.
+    'zawrzeć': {'zawrzę', 'zawresz', 'zawre', 'zawremy', 'zawrecie', 'zawrzą'},
     'lew': {'lew' + end for end in ('a', 'owi', 'em', 'ie', 'y', 'ów', 'om', 'ami', 'ach')},
     'protokół': {'protokół' + end for end in ('u', 'owi', 'em', 'y', 'ów', 'om', 'ami', 'ach')} | {'protokóle'},
     'sms': {'sms' + end for end in ('a', 'owi', 'em', 'ie', 'y', 'ów', 'om', 'ami', 'ach')},
@@ -123,18 +127,22 @@ SHORT_GENITIVE = {
     *('hotel', 'koleś', 'serial', 'model', 'nóż', 'alkohol', 'kumpel', 'profil', 'symbol', 'gracz'),
     *('fundusz', 'scenariusz', 'portal', 'festiwal', 'krzyż', 'mail', 'geniusz', 'towarzysz', 'tunel'),
     *('funkcjonariusz', 'wąż', 'cykl', 'tatuaż', 'sojusz', 'lokal', 'wrzesień', 'kwiecień', 'grudzień'),
-    *('sierpień', 'styczeń', 'handel'),
+    *('sierpień', 'styczeń', 'handel', 'nudziarz', 'listonosz', 'jeleń'),
 }
 OFFICIALS = {
     **{word: 'owie' for word in ('profesor', 'oficer', 'burmistrz', 'senator', 'inżynier', 'ambasador')},
     **{word: 'owie' for word in ('opiekun',)},
     **{word: 'rzy' for word in ('dyrektor', 'autor', 'prokurator', 'gubernator', 'inspektor')},
-    **{'prezes': 'esi', 'kuzyn': 'yni'},
+    **{'prezes': 'esi', 'kuzyn': 'yni', 'kanar': 'rzy'},
 }
 for word in ('przypadek', 'program', 'wieczór', 'samolot', 'lot', 'bar', 'bal', 'kawał'):
     stem = {'przypadek': 'przypadk', 'wieczór': 'wieczor'}.get(word, word)
     USUAL[word, 'sg', 'gen'] = stem + 'u'
 USUAL['metr', 'sg', 'gen'] = 'metra'
+USUAL['krawat', 'sg', 'gen'] = 'krawata'
+USUAL['odlot', 'sg', 'gen'] = 'odlotu'
+USUAL['kumpela', 'pl', 'gen'] = 'kumpeli'
+USUAL['gęba', 'pl', 'gen'] = 'gąb'
 USUAL['poranek', 'sg', 'gen'] = 'poranka'
 USUAL['bal', 'pl', 'gen'] = 'balów'
 for word in ('fala', 'koszula', 'sala', 'skala', 'kula', 'mila', 'cela'):
@@ -142,8 +150,8 @@ for word in ('fala', 'koszula', 'sala', 'skala', 'kula', 'mila', 'cela'):
 for word, stem in (('oko', 'ocz'), ('ucho', 'usz')):
     for case, end in zip(CASES, ('y', 'u', 'om', 'y', 'ami', 'ach')):
         USUAL[word, 'pl', case] = stem + end
-for word in ('postać',):
-    USUAL[word, 'pl', 'nom'] = USUAL[word, 'pl', 'acc'] = 'postacie'
+for word, many in (('postać', 'postacie'), ('przepaść', 'przepaści')):
+    USUAL[word, 'pl', 'nom'] = USUAL[word, 'pl', 'acc'] = many
 # Forms that the dictionary keeps apart, though everybody uses them.
 MORE = {'wnuk': ['wnuki']}
 # People say „patrzeć” and „patrzył”: the dictionary has them as two verbs.
@@ -159,10 +167,11 @@ HEADS = {
     'nadgodziny': 'nadgodzina',
     **{'śmieci': 'śmieć', 'narty': 'narta', 'łyżwy': 'łyżwa', 'zakwasy': 'zakwas', 'wąsy': 'wąs'},
     **{'fajerwerki': 'fajerwerk', 'życzenia': 'życzenie', 'pieniądze': 'pieniądz', 'włosy': 'włos'},
+    'pozory': 'pozór',
 }
 ONLY_PLURAL = {
     *('plany', 'kapcie', 'słuchawki', 'nadgodziny', 'śmieci', 'narty', 'łyżwy', 'zakwasy', 'wąsy'),
-    *('fajerwerki', 'życzenia', 'pieniądze', 'włosy'),
+    *('fajerwerki', 'życzenia', 'pieniądze', 'włosy', 'pozory'),
 }
 # A noun with its adjective: both change. The adjective, the noun, and which of them comes first.
 PAIRS = {
@@ -184,8 +193,10 @@ TAILS = {
 # An adjective that the dictionary keeps as a form of its verb.
 MADE_OF = {
     **{'umeblowany': 'umeblować', 'zatłoczony': 'zatłoczyć', 'używany': 'używać'},
-    'polecony': 'polecić',
+    **{'polecony': 'polecić', 'narażony': 'narazić', 'zepsuty': 'zepsuć'},
 }
+# A noun that the dictionary keeps as a form of its verb.
+DONE_OF = {'wykluczenie': 'wykluczyć', 'zameldowanie': 'zameldować'}
 # Adjectives the dictionary keeps under their positive degree.
 SUPERLATIVES = {'najbliższy': 'bliski'}
 # The dictionary compares what nobody compares: a shop is not more closed than another.
@@ -201,6 +212,7 @@ NO_MORE = {
     *('nieczynny', 'nieaktualny', 'zamknięty', 'jedyny', 'dorosły', 'niezbędny', 'nieważny'),
     *('doświadczony', 'główny', 'zbędny', 'odpowiedni', 'nagły', 'doskonały', 'niezwykły'),
     *('zwykły', 'fałszywy', 'głuchy', 'ogromny', 'wściekły', 'przezroczysty', 'sztuczny', 'okropny'),
+    *('słony', 'zepsuty', 'narażony'),
 }
 
 # Pronouns by hand: the dictionary does not say which form follows a preposition. The columns are the
@@ -237,6 +249,8 @@ POINTING = {
 THINGS_ONLY = {
     *('boleć', 'dziać się', 'wydarzyć się', 'zdarzyć się', 'zdarzać się', 'odbyć się', 'odbywać się'),
     *('wynikać', 'obowiązywać', 'kosztować', 'nadejść', 'nadchodzić', 'zajść', 'zachodzić'),
+    *('wejść w życie', 'wchodzić w życie', 'dojść do skutku', 'dochodzić do skutku', 'iść jak po maśle'),
+    *('wyjść na jaw', 'wychodzić na jaw'),
 }
 
 # Whole past forms, założyłam, and not the stem and the ending apart.
@@ -325,6 +339,8 @@ def noun(word):
         return {**own, **{n: [f'{form} {tail}' for form in own[n]] for n in ('sg', 'pl')}}
     lemma = HEADS.get(word, word)
     all_ = [x for x in tagged(lemma) if 'subst' in x[1][0]]
+    if word in DONE_OF:
+        all_ = [x for x in tagged(DONE_OF[word]) if 'ger' in x[1][0] and 'aff' in x[1][5]]
     genders = [next(iter(tag[3])) for _, tag, _ in all_]
     gender = GENDER.get(lemma) or max(sorted(set(genders)), key=genders.count)
     mine = [x for x in all_ if gender in x[1][3]]

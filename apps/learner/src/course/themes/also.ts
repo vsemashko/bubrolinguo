@@ -11,12 +11,15 @@ export const also: Record<string, string> = {
     baba; chleb; picie; napić się; głód; ser; kanapka; cukier; sos; torebka; pachnieć; danie;
     masło; lodówka; lunch; kostka; sok; żywność; ostro; sól; zupa; napój; olej; czekolada;
     smaczny; ugryźć; ziemniak; jabłko; dieta; pyszny; ciastko; wódka; puszka; grecki; kucharz;
-    talerz; filiżanka; porcja; deser; nakryć; piekarnik; grzyb; nalać
+    talerz; filiżanka; porcja; deser; nakryć; piekarnik; grzyb; nalać; głodny jak wilk; nastawić;
+    dołożyć; nałożyć; dosypać; dolać; przejeść się; dynia; ukrop; jagoda; chudy; łyżka; widelec;
+    szklanka; kubek; korkociąg; otwieracz; połykać; żuć; syrop; kura; kaczka; indyk; grill
   `,
   cafe: `
     woda; jeść; płacić; pić; jedzenie; wino; kawa; piwo; restauracja; kolacja; bar; herbata;
     alkohol; pizza; picie; napić się; zestaw; sos; lunch; zamówienie; sok; zupa; czekolada;
-    lokal; smaczny; obsługiwać; pyszny; ciastko; sztućce; nalać
+    lokal; smaczny; obsługiwać; pyszny; ciastko; sztućce; nalać; knajpa; dosiąść się; dolać;
+    naleśnik; łyżka; widelec; szklanka; kubek
   `,
   shopping: `
     ile; kupić; płacić; odebrać; wydać; sklep; cena; karta; pasować; klient; but; kasa; drogi;
@@ -24,7 +27,9 @@ export const also: Record<string, string> = {
     model; marka; produkt; butelka; zakup; tani; torba; waga; otwarcie; świeży; darmowy; wymiana;
     handlowy; handel; chleb; porównać; gwarantować; zestaw; przywieźć; odbiór; galeria; pudełko;
     zapas; próbka; zamówienie; żywność; grosz; ważyć; skarga; zamknięcie; atrakcyjny; obsługiwać;
-    ciuch; dział; puszka; zakupy; kaucja; pamiątka; wypożyczyć; mebel; stać mnie na; jednorazowy
+    ciuch; dział; puszka; zakupy; kaucja; pamiątka; wypożyczyć; mebel; stać mnie na; jednorazowy;
+    wpaść w oko; nabić w butelkę; kupić kota w worku; nie wszystko złoto, co się świeci;
+    konsumpcjonizm; dostępność; przecenić; lada; apteka; przesyłka; kurier; paczkomat; płatność
   `,
   looks: `
     wyglądać; wysoki; piękny; twarz; nosić; czerwony; styl; włosy; ładny; but; materiał; związać;
@@ -32,7 +37,9 @@ export const also: Record<string, string> = {
     torba; spodnie; mucha; sukienka; koszulka; sportowy; strój; zegarek; koszula; salon; śliczny;
     moda; lustro; torebka; marynarka; przystojny; brzydki; pierścień; szary; pranie; różowy;
     brązowy; kurtka; tatuaż; kapelusz; dopasować; atrakcyjny; gust; seksowny; czapka; ciuch;
-    wygodny; kostium; blizna; metka; żelazko; prasować; przebranie; parasol; zapiąć
+    wygodny; kostium; blizna; metka; żelazko; prasować; przebranie; parasol; zapiąć; nałożyć;
+    uroda; krawat; chudy; grzebień; nerka; czesać się; fioletowy; pomarańczowy; granatowy;
+    beżowy; gumka
   `,
   home: `
     dom; pokój; otwierać; mieszkać; zamknąć; spać; drzwi; postawić; światło; mieszkanie; obraz;
@@ -46,30 +53,32 @@ export const also: Record<string, string> = {
     zakręcić; odkręcić; zawór; grzać; kapcie; klatka schodowa; odkurzacz; domofon; garnek;
     patelnia; czajnik; sztućce; miska; talerz; filiżanka; kieliszek; nakryć; półka; żelazko;
     parter; przeprowadzka; ogrzewanie; podwórko; wtyczka; ozdoba; grzyb; komin; włamanie; zgasić;
-    budzik; przykryć; stłuc; na dole; na górze; skrzypieć
+    budzik; przykryć; stłuc; na dole; na górze; skrzypieć; spać jak suseł;
+    wszędzie dobrze, ale w domu najlepiej; nastawić; przespać się; zaspać; wyspać się; odespać;
+    stołek; płot; mydło; chusteczka; miotła; ściereczka; odkurzać
   `,
   chores: `
     środek; robota; czysty; dbać; pozbyć się; gotować; odłożyć; umyć; schować; brudny; powiesić;
     generalny; ogarnąć; oczyścić; wstawić; naczynie; nakryć; dywan; pościel; pralka; zmywarka;
-    śmieci; śmietnik; segregować; stłuc
+    śmieci; śmietnik; segregować; stłuc; rozsypać; rozlać; prześcieradło; firanka
   `,
   repairs: `
     zbudować; ściana; wezwać; klucz; gaz; silnik; dach; ekipa; dziura; wymiana; elektryczny;
     serwis; uszkodzić; generalny; napięcie; uszkodzenie; łańcuch; dopasować; deska; szyba;
     mechanizm; sufit; zlew; gniazdko; klamka; ogrzewanie; licznik; odnowić; wtyczka; ocieplenie;
-    majsterkować; malarz
+    majsterkować; malarz; nawalić; wkręcić; mieć dwie lewe ręce; mieć złote ręce; zepsuty
   `,
   renting: `
     pokój; mieszkać; mieszkanie; agent; klucz; naprawić; powierzchnia; media; agencja; własność;
     prąd; medium; prysznic; piec; administracja; wspólnota; nieruchomość; lokalizacja; grunt;
     lokal; tymczasowy; zamieszkać; rura; zalać; naprawa; ciec; kran; sufit; usterka; awaria;
-    kaloryfer; mebel; remont
+    kaloryfer; mebel; remont; zawrzeć umowę
   `,
   neighbours: `
     mieszkać; wpaść; impreza; mieszkaniec; okolica; właściciel; cicho; sąsiad; dźwięk; walić;
     spokojny; dzielnica; klatka; głośno; piętro; społeczność; cichy; blok; ogłoszenie; zebranie;
     dogadać się; kłótnia; zalać; kamienica; klatka schodowa; domofon; lokator; osiedle;
-    współlokator; śmieci; śmietnik; skrzypieć
+    współlokator; śmieci; śmietnik; skrzypieć; drzeć koty; płot
   `,
   health: `
     stan; głowa; ciało; źle; krew; lekarz; spać; ruch; wynik; przyjąć; wypadek; martwić się;
@@ -82,14 +91,17 @@ export const also: Record<string, string> = {
     depresja; słabo; aktywność; zapobiec; uraz; izba; klinika; wzmocnić; ugryźć; zaburzenie;
     równowaga; bolesny; dieta; zapalenie; niedobrze; dawka; okienko; zmarznąć; weterynarz;
     szkodliwy; poślizgnąć się; siłownia; kondycja; kontuzja; zakwasy; przewrócić się;
-    pogorszyć się; słuch; głuchy
+    pogorszyć się; słuch; głuchy; padać z nóg; zdrowy jak ryba; uzależnienie; niepełnosprawność;
+    niedobór; narażony; nadużywać; przepisać; wypisać; odstawić; wyspać się; przytomny;
+    chusteczka; wątroba; nerka; połykać; rejestracja
   `,
   body: `
     oko; ręka; głowa; serce; ciało; siła; twarz; krew; język; noga; silny; włosy; sen; ludzki;
     boleć; palec; usta; złamać; stopa; mina; ucho; nos; plecy; ząb; wzrost; tyłek; rana; bok;
     obejmować; głodny; fizyczny; uśmiech; pierś; umyć; brzuch; łeb; organ; wzrok; łza; krzyż;
     płuco; nagi; postawa; organizm; kostka; odczuwać; ważyć; pragnienie; broda; tlen; równowaga;
-    gorączka; odcisk; blizna; wąsy; szczupły; golić się; ręcznik; zakwasy; słuch
+    gorączka; odcisk; blizna; wąsy; szczupły; golić się; ręcznik; zakwasy; słuch; gęba;
+    starzeć się; czaszka; mydło
   `,
   family: `
     dziecko; rodzina; kochać; ojciec; pozwolić; dziewczyna; mama; przyjaciel; matka; młody; syn;
@@ -99,7 +111,9 @@ export const also: Record<string, string> = {
     wujek; zdradzić; kumpel; obudzić; samotny; album; pogrzeb; zmarły; kuzyn; urodzić; młodzież;
     zabawka; pochodzenie; ukochany; ciocia; romans; wózek; karmić; romantyczny; spadek; zdrada;
     dziecięcy; pocałunek; urodzenie; lalka; kłótnia; uroczystość; troska; opiekun;
-    wyprowadzać się; kołysanka; awantura; wigilia; imieniny; gra planszowa; huśtawka
+    wyprowadzać się; kołysanka; awantura; wigilia; imieniny; gra planszowa; huśtawka;
+    złożyć życzenia; czarna owca; nosić na rękach; wejść na głowę; żyć jak pies z kotem;
+    jak dwie krople wody; rozejść się; krewny
   `,
   feelings: `
     zły; lubić; kochać; podobać się; serce; związek; miłość; bać się; głupi; sprawić; miły;
@@ -117,7 +131,16 @@ export const also: Record<string, string> = {
     wkurzyć; odczuwać; krzyk; uznanie; słabość; pragnienie; pocałunek; pasja; cierpliwość;
     presja; okrutny; przeżycie; godność; nerwowy; bolesny; winić; obsesja; agresywny; płacz;
     troska; opanować; głupio; panika; życzliwy; skąpy; rozrzutny; pracowity; przytulić; hojny;
-    skromny; towarzyski; pocieszyć; nuda
+    skromny; towarzyski; pocieszyć; nuda; wziąć się w garść; stracić cierpliwość; mieć pretensje;
+    zrobić wrażenie; mieć zaufanie do; mieć dość; wpaść w złość; wziąć do siebie; poprawić humor;
+    działać na nerwy; mieć poczucie humoru; zrobić przykrość; zyskać zaufanie; obciach; nudziarz;
+    wyluzować; zwariować; strzelić focha; mieć muchy w nosie; zachować zimną krew;
+    mieć grubą skórę; zapomnieć języka w gębie; robić dobrą minę do złej gry;
+    patrzeć przez różowe okulary; nosić na rękach; wstać lewą nogą; mieć serce na dłoni;
+    wyjść z siebie; zadzierać nosa; mieć bzika na punkcie; bratnia dusza;
+    w gorącej wodzie kąpany; uparty jak osioł; dumny jak paw; wpaść w oko;
+    cicha woda brzegi rwie; samotność; wrażliwość; obojętność; rozkosz; frajer; chytry; dojrzały;
+    zarozumiały
   `,
   behaviour: `
     przeprosić; zasada; miły; ukryć; kazać; traktować; popełnić; zmusić; szacunek; śmiać się;
@@ -128,7 +151,13 @@ export const also: Record<string, string> = {
     uczciwy; sumienie; nabrać; postawa; postępowanie; przestrzegać; zwyczaj; łaska; zdrajca;
     ostrożnie; okrutny; delikatnie; pochwalić; pomocny; winić; agresywny; brutalny; milczeć;
     przepuścić; awantura; podsłuchiwać; plotkować; wtrącać się; życzliwy; rozrzutny; nieśmiały;
-    zmyślić
+    zmyślić; ponieść konsekwencje; dotrzymać słowa; okazać szacunek; wejść w słowo;
+    postawić na swoim; stanąć w obronie; zrobić na złość; ściema; na luzie; kombinować;
+    ściemniać; mieć muchy w nosie; chodzić z głową w chmurach; słomiany zapał; czarna owca;
+    zachować zimną krew; dusza towarzystwa; mieć grubą skórę; robić dobrą minę do złej gry;
+    patrzeć przez palce; wejść na głowę; mieć serce na dłoni; zadzierać nosa;
+    chodzić własnymi drogami; w gorącej wodzie kąpany; uparty jak osioł; robić z igły widły;
+    szukać dziury w całym; tolerancja; skłonny; nadużywać; niedbały; kpić
   `,
   talk: `
     nie; tak; mówić; powiedzieć; pan; no; prosić; pani; prawda; dziękować; dzięki; pomóc; można;
@@ -148,7 +177,19 @@ export const also: Record<string, string> = {
     znajomość; pogodzić się; skrót; argument; sprzeciw; spór; omówić; wysłuchać; podkreślić;
     wypowiedź; naturalnie; publicznie; przeprosiny; kawał; przeciwnie; żądanie; mile; komentować;
     mówienie; przysługa; zgodny; wzajemnie; uprzejmy; rozłączyć się; plotkować; wtrącać się;
-    negocjować; wymowa; odpisać; oddzwonić; gaduła; towarzyski; pomachać
+    negocjować; wymowa; odpisać; oddzwonić; gaduła; towarzyski; pomachać; pójść na kompromis;
+    zadać pytanie; zabrać głos; nawiązać kontakt; utrzymywać kontakt; dotrzymać towarzystwa;
+    mieć pretensje; zawracać głowę; mieć rację; dojść do porozumienia; mieć zaufanie do;
+    wejść w słowo; zmienić temat; utrzymać w tajemnicy; dać do zrozumienia; mieć coś przeciwko;
+    pójść na rękę; wziąć do siebie; działać na nerwy; zrobić przykrość; udzielić rady;
+    zostawić w spokoju; zrobić na złość; zyskać zaufanie; daj spokój; no weź; nie ma sprawy;
+    kumpela; gadać bzdury; dać znać; bez przesady; no właśnie; dawaj; trzymaj się; jak leci;
+    spokojna głowa; co słychać; nie ma mowy; no co ty; dusza towarzystwa;
+    trzymać język za zębami; mieć na końcu języka; zapomnieć języka w gębie;
+    żyć jak pies z kotem; drzeć koty; bratnia dusza; owijać w bawełnę; rzucać słowa na wiatr;
+    lać wodę; co ma piernik do wiatraka; dolać oliwy do ognia; nie mój cyrk, nie moje małpy;
+    prosto z mostu; kto pyta, nie błądzi; prawdziwych przyjaciół poznaje się w biedzie;
+    kontrowersyjny; sprzeciwić się; potępić; dopytać; wypytać; wygadać się; zagadać; ubliżać
   `,
   mind: `
     wiedzieć; myśleć; może; rozumieć; prawda; znać; pamiętać; pewnie; pewien; na pewno; myśl;
@@ -159,14 +200,20 @@ export const also: Record<string, string> = {
     podejrzewać; świadomość; przeznaczenie; przemyśleć; pogląd; dowodzić; rozważyć; idea;
     wykluczyć; założenie; świadomy; zrozumienie; przekonanie; geniusz; przypuszczać; rozum;
     ogarnąć; osobowość; zorientować się; słuszny; argument; świadczyć; prawdopodobny; zwolennik;
-    słusznie; obsesja; uświadomić; filozofia; moralny
+    słusznie; obsesja; uświadomić; filozofia; moralny; podjąć decyzję; wyciągnąć wnioski;
+    dojść do wniosku; wziąć pod uwagę; zdać sobie sprawę; mieć rację; wyjść z założenia;
+    moim zdaniem; z mojego punktu widzenia; o ile wiem; załapać; czaić;
+    chodzić z głową w chmurach; mieć głowę na karku; mieć nosa; mieć na końcu języka;
+    patrzeć przez różowe okulary; spaść z księżyca; nie w ciemię bity; pójść po rozum do głowy;
+    uprzedzenie; stereotyp; uwzględnić; rozmyślić się; zamyślić się
   `,
   holidays: `
     gość; szczęście; zaprosić; święty; impreza; przyjęcie; obóz; życzyć; urodziny; ksiądz;
     wakacje; anioł; tradycja; życzenie; wycieczka; grudzień; odpocząć; grób; wyjazd; religijny;
     pogratulować; baba; modlitwa; zmarły; świętować; domek; wesele; tradycyjny; bal; katolicki;
     świąteczny; narodzenie; ceremonia; niepodległość; pączek; nocleg; zarezerwować; zwiedzać;
-    pamiątka; namiot; opalać się
+    pamiątka; namiot; opalać się; złożyć życzenia; co kraj, to obyczaj;
+    darowanemu koniowi w zęby się nie zagląda; śledź; chrzest
   `,
   work: `
     praca; pracować; stracić; skończyć; zajmować się; zmiana; firma; spotkanie; szef; lekarz;
@@ -184,7 +231,10 @@ export const also: Record<string, string> = {
     presja; nadzór; kongres; odejście; korporacja; asystent; zarządzanie; prezentacja; podlegać;
     laptop; obsługiwać; zlecenie; dział; profesjonalny; priorytet; fachowiec; hydraulik;
     złota rączka; kucharz; kelner; wypowiedzenie; weterynarz; strażak; zawody; tłumacz; malarz;
-    pilny
+    pilny; odnieść sukces; spełnić oczekiwania; wprowadzić zmiany; wziąć się do pracy;
+    wziąć na siebie; dotrzymać terminu; przejąć inicjatywę; fucha; mieć pełne ręce roboty;
+    bez pracy nie ma kołaczy; gdzie kucharek sześć, tam nie ma co jeść; dyskryminacja; dorobić;
+    owocny
   `,
   business: `
     firma; sprzedać; udział; interes; klient; zarobić; właściciel; partner; dostarczyć; oferować;
@@ -193,7 +243,9 @@ export const also: Record<string, string> = {
     kontrakt; handel; korzyść; przedstawiciel; prowadzenie; gwarantować; siedziba; struktura;
     strategia; założenie; przemysł; spółka; inwestycja; sektor; budżet; prezentować;
     porozumienie; dostawa; centrala; flota; ekonomiczny; imperium; zasób; zainwestować;
-    przedsiębiorstwo; lokal; korporacja; zarządzanie; obrót; zlecenie; negocjacje; transakcja
+    przedsiębiorstwo; lokal; korporacja; zarządzanie; obrót; zlecenie; negocjacje; transakcja;
+    zawrzeć umowę; podjąć ryzyko; dojść do porozumienia; gruba ryba; utknąć w martwym punkcie;
+    globalizacja; korzystny
   `,
   money: `
     pieniądze; kupić; stracić; płacić; oddać; milion; tysiąc; policzyć; cena; karta; interes;
@@ -203,7 +255,8 @@ export const also: Record<string, string> = {
     miliard; inwestycja; budżet; stawka; utrzymanie; euro; gospodarka; płaca; majątek; funt;
     doradca; nieruchomość; ekonomiczny; grosz; cięcie; mandat; zainwestować; przekaz; finanse;
     pokryć; moneta; pożyczka; wypłata; kredytowy; transakcja; pensja; napiwek; licznik; faktura;
-    zbankrutować
+    zbankrutować; stówa; dycha; piątka; mieć węża w kieszeni; na czarną godzinę; dobroczynność;
+    ubóstwo; korzystny; dorobić; dołożyć; przelać
   `,
   office: `
     sprawa; stan; prawo; ważny; imię; informacja; wysłać; system; dowód; nazwisko; otrzymać;
@@ -215,7 +268,10 @@ export const also: Record<string, string> = {
     administracja; postępowanie; placówka; podanie; rozwód; notatka; kodeks; urodzenie; paszport;
     obowiązywać; zaznaczyć; licencja; legalny; wydrukować; potwierdzenie; protokół; rejestr;
     okienko; wiza; wypowiedzenie; zasiłek; życiorys; faktura; prawo jazdy; ratusz; klawiatura;
-    drukarka; nadawca; odbiorca; tłumacz; ankieta
+    drukarka; nadawca; odbiorca; tłumacz; ankieta; złożyć wniosek; wyrazić zgodę; wejść w życie;
+    w związku z tym; na podstawie; w odpowiedzi na; z poważaniem; zwracać się z prośbą o;
+    z góry dziękuję; uprzejmie informuję, że; w załączniku; zgodnie z; od ręki; wyrobić; donieść;
+    listonosz; zameldować się; wymeldować się; długopis
   `,
   study: `
     rozumieć; znać; pisać; szkoła; słowo; pytanie; znaczyć; historia; czytać; grupa; temat;
@@ -229,7 +285,9 @@ export const also: Record<string, string> = {
     studiować; pisanie; trójka; dziedzina; zajęcie; czytanie; akademia; geniusz; zapis; zaliczyć;
     litera; instytut; znajomość; wprowadzenie; poprawka; starożytny; ukończyć; podanie;
     nauczycielka; matematyka; odmiana; literatura; fizyka; chemia; prezentacja; zaznaczyć;
-    filozofia; poprawa; mówienie; zdalny; obliczyć; przedszkole
+    filozofia; poprawa; mówienie; zdalny; obliczyć; przedszkole; popełnić błąd; zrobić postępy;
+    nabrać wprawy; zadać pytanie; piątka; lać wodę; od deski do deski; krok po kroku;
+    bez pracy nie ma kołaczy; kto pyta, nie błądzi; przepisać; wypisać; przerobić; odrobić
   `,
   science: `
     ziemia; moc; działanie; źródło; proces; nauka; przeprowadzić; wysokość; jednostka; misja;
@@ -239,7 +297,7 @@ export const also: Record<string, string> = {
     dziedzina; medycyna; wszechświat; faza; metal; zidentyfikować; obserwacja; próbka; instytut;
     kosmos; rakieta; chemiczny; odkrycie; organizm; zjawisko; czynnik; opracować; ładunek;
     matematyka; populacja; fizyka; substancja; chemia; statystyka; tlen; kongres; testować;
-    cywilizacja; biologiczny; mechanizm
+    cywilizacja; biologiczny; mechanizm; przełom; biegun
   `,
   tech: `
     zdjęcie; telefon; dzwonić; system; program; numer; dane; internet; dostęp; pamięć; komputer;
@@ -250,13 +308,15 @@ export const also: Record<string, string> = {
     serwis; status; utworzyć; bateria; zabezpieczenie; operacyjny; komputerowy; blog; online;
     przysłać; małpa; lokalizacja; skrzynka; dysk; wpis; telefoniczny; tryb; filmik; testować;
     link; licencja; laptop; prywatność; awaria; gniazdko; kabel; głośnik; zdalny;
-    sztuczna inteligencja; załącznik
+    sztuczna inteligencja; załącznik; w załączniku; bajer; nawalić; mysz; abonament
   `,
   goals: `
     problem; sposób; plan; wygrać; potrafić; stworzyć; walczyć; zdobyć; zamierzać; nagroda;
     przegrać; zamiar; powodzenie; misja; pragnąć; kariera; zwycięstwo; wizja; etap;
     przygotowanie; postęp; osiągnięcie; perspektywa; strategia; zaangażować się; umożliwić;
-    zrealizować; zdobycie; oszczędzać; trudność; potencjał; priorytet; rozwijać
+    zrealizować; zdobycie; oszczędzać; trudność; potencjał; priorytet; rozwijać; podjąć decyzję;
+    ponieść porażkę; odnieść sukces; osiągnąć cel; rozwiązać problem; stawić czoła;
+    zrobić postępy; podjąć ryzyko; dać z siebie wszystko; mieć na celu; słomiany zapał
   `,
   city: `
     miasto; droga; jechać; samochód; prowadzić; przejść; ruch; ulica; szpital; kościół; budynek;
@@ -267,7 +327,8 @@ export const also: Record<string, string> = {
     tor; przejechać; odległość; wieża; port; blok; ciężarówka; poruszać się; pasażer; miasteczko;
     galeria; ominąć; ograniczenie; rejon; tunel; samochodowy; skrót; siedzenie; autostrada;
     parking; cmentarz; taksówka; tkwić; pomnik; karetka; zawrócić; nieczynny; kamienica;
-    zgubić się; prom; zabytek; osiedle; bankomat; gołąb; zanieczyszczenie; spaliny; zderzyć się
+    zgubić się; prom; zabytek; osiedle; bankomat; gołąb; zanieczyszczenie; spaliny; zderzyć się;
+    przesiąść się; podjechać; dworzec; rejestracja
   `,
   travel: `
     świat; wrócić; droga; jechać; kraj; zabrać; góra; pokój; państwo; powrót; lecieć; przyjechać;
@@ -282,7 +343,9 @@ export const also: Record<string, string> = {
     skała; funt; siedzenie; autostrada; wyprawa; taksówka; przystanek; ładunek; przybycie;
     turysta; pustynia; paszport; zatoka; powietrzny; piasek; jaskinia; grecki; latarka; kantor;
     karta pobytu; dowód osobisty; cudzoziemiec; korek; zaparkować; rozkład jazdy; skasować;
-    bagażnik; ładowarka; utonąć; ognisko; leżak; narty
+    bagażnik; ładowarka; utonąć; ognisko; leżak; narty; wszędzie dobrze, ale w domu najlepiej;
+    co kraj, to obyczaj; dosiąść się; przesiąść się; zjechać; dworzec; mielizna; biletomat;
+    ulgowy; zameldowanie
   `,
   safety: `
     zabić; pomoc; uwaga; policja; broń; sąd; dowód; zginąć; ochrona; więzienie; atak; spaść;
@@ -296,7 +359,8 @@ export const also: Record<string, string> = {
     zaginąć; zidentyfikować; pocisk; sprawca; funkcjonariusz; banda; płonąć; zabezpieczenie;
     areszt; pułapka; aresztowanie; napad; uwięzić; zapobiec; napaść; zaginiony; cela;
     dochodzenie; mandat; ostrożnie; sierżant; śmiertelny; posterunek; nadzór; komisarz;
-    prokuratura; narazić; oskarżony; dym; oszustwo; powódź; pogotowie; stłuczka
+    prokuratura; narazić; oskarżony; dym; oszustwo; powódź; pogotowie; stłuczka;
+    mieć oczy dookoła głowy; narażony; przeciwdziałać; podrobić; zasadzka
   `,
   places: `
     w; z; na; do; za; przez; tu; tam; gdzie; miejsce; przed; tutaj; pod; przy; strona; koniec; u;
@@ -320,17 +384,18 @@ export const also: Record<string, string> = {
     padać; ciepły; zima; ciepło; gorąco; ocean; wybrzeże; morski; wiosna; śnieg; ciemność;
     słoneczny; dwór; front; skała; dolina; klimat; wzgórze; ostrzeżenie; echo; szlak; mokry;
     pustynia; ciemno; zapowiadać; jesień; jaskinia; grzać; wodospad; opalać się; ocieplenie;
-    śliski
+    śliski; przeczekać; biegun; mielizna
   `,
   animals: `
     pies; zwierzę; drzewo; koń; kot; ryba; kwiat; rak; ptak; stworzenie; gatunek; mucha; klatka;
     róg; świnia; skrzydło; łeb; opiekować się; dziki; rasa; łapa; terytorium; wąż; krowa; lew;
     morda; róża; małpa; polowanie; szczur; populacja; trawa; farma; stado; bestia; orzeł;
-    schronisko; szczekać; łąka; wyginąć
+    schronisko; szczekać; łąka; wyginąć; jagoda; uprawa; hodować
   `,
   ecology: `
     ochrona; powietrze; energia; planeta; papier; zagrożenie; natura; paliwo; roślina; metal;
-    klimat; drewno; zasób; kosz; oszczędzać; zbiornik; szkło; zbiórka
+    klimat; drewno; zasób; kosz; oszczędzać; zbiornik; szkło; zbiórka; różnorodność;
+    zrównoważony
   `,
   leisure: `
     lubić; grać; zdjęcie; film; książka; gra; wolny; muzyka; spędzić; klub; piosenka; zabawa;
@@ -340,7 +405,8 @@ export const also: Record<string, string> = {
     wodny; nudny; kółko; zabawka; uczestnik; wciągnąć; rock; zajęcie; czytanie; bal;
     przyłączyć się; fotografia; wyprawa; gitara; polowanie; pasja; kawał; lalka; wstęp; zagadka;
     komiks; słuchawki; zwiedzać; namiot; wypożyczyć; atrakcja; opalać się; bałwan; sadzić; narty;
-    łyżwy; wspinać się; powieść; czasopismo
+    łyżwy; wspinać się; powieść; czasopismo; dusza towarzystwa; mieć bzika na punkcie;
+    przejść się; bańka
   `,
   sport: `
     grać; siła; gra; walczyć; walka; punkt; ruch; wynik; zespół; zdobyć; atak; klub; zaatakować;
@@ -350,7 +416,7 @@ export const also: Record<string, string> = {
     prowadzenie; uderzenie; startować; wodny; ćwiczenie; przewaga; medal; obrońca; sektor;
     wysiłek; kij; finał; banda; kopać; runda; mistrzostwa; rakieta; zapisać się; rzut; aktywność;
     pływać; uraz; karny; odbić; rekord; strzelec; dysk; nota; szlak; dystans; cios; stadion;
-    plecak
+    plecak; ponieść porażkę; dać z siebie wszystko; dawaj; dobiec; kask; nurkować
   `,
   culture: `
     grać; film; historia; czytać; książka; zespół; muzyka; kościół; król; akcja; opowiadać; styl;
@@ -366,7 +432,7 @@ export const also: Record<string, string> = {
     biblia; wampir; starożytny; słynny; smok; rozrywka; korona; twórca; sława; artystyczny;
     gitara; zaprojektować; zbiór; literatura; muzyk; gust; aktorka; wstęp; pomnik; publiczność;
     przewodnik; ceremonia; komiks; kostium; mit; kołysanka; zwiedzać; zabytek; pędzel; farba;
-    czytelnik
+    czytelnik; flaki z olejem; fabuła
   `,
   media: `
     strona; słuchać; informacja; dowiedzieć się; program; fakt; bohater; polityka; wystąpić;
@@ -375,7 +441,7 @@ export const also: Record<string, string> = {
     fragment; scenariusz; prasa; post; wydanie; portal; dziennik; plotka; ujawnić; medium;
     oświadczenie; tło; ukazać się; telewizor; korekta; studio; telewizyjny; wideo; treść;
     protest; blog; sława; wizerunek; prasowy; wypowiedź; przekaz; filmik; radiowy; publiczność;
-    zapowiadać; komentować; debata
+    zapowiadać; komentować; debata; dezinformacja; kontrowersyjny; donieść
   `,
   society: `
     człowiek; kraj; grupa; wojna; dobro; głos; prezydent; ofiara; udział; członek; akcja; proces;
@@ -398,7 +464,11 @@ export const also: Record<string, string> = {
     uchodźca; parlament; ambasador; komisarz; zwolennik; rozprawa; podlegać; bezdomny;
     obowiązywać; cywilizacja; legalny; żądanie; prokuratura; niepodległość; imigrant; debata;
     oskarżony; pokojowy; zasiłek; bezrobocie; karta pobytu; dowód osobisty; zezwolenie;
-    cudzoziemiec
+    cudzoziemiec; wejść w życie; nierówność; tolerancja; uprzedzenie; stereotyp; migracja;
+    wolontariat; dobroczynność; globalizacja; konsumpcjonizm; wykluczenie; ubóstwo; bezdomność;
+    mniejszość; różnorodność; równouprawnienie; dyskryminacja; przepaść; dostępność;
+    niepełnosprawność; przywilej; przynależność; starzeć się; przeciwdziałać; sprzeciwić się;
+    potępić
   `,
   time: `
     w; o; za; po; od; rok; czas; teraz; raz; dzień; kiedy; gdy; pierwszy; przed; nigdy; właśnie;
@@ -416,7 +486,9 @@ export const also: Record<string, string> = {
     doczekać się; faza; sprzed; oczekiwanie; współczesny; wyznaczyć; rozpoczęcie; szósty; ciągły;
     wiecznie; codzienny; wczorajszy; nareszcie; ranek; przegapić; popołudnie; era;
     w międzyczasie; siódmy; poranek; aktualnie; rozkład jazdy; sylwester; świt; zmierzch;
-    pora roku; na bieżąco
+    pora roku; na bieżąco; dojść do skutku; dotrzymać terminu; musztarda po obiedzie;
+    w mgnieniu oka; lepiej późno niż wcale; wyrobić; przeczekać; odczekać; zaspać;
+    zasiedzieć się; kalendarz; od czasu do czasu
   `,
   links: `
     i; że; jak; a; ale; który; czy; tylko; jeśli; by; bo; więc; kiedy; też; gdy; dlaczego; bez;
@@ -427,7 +499,12 @@ export const also: Record<string, string> = {
     podobnie; rzeczywiście; zarówno; gdyż; zapewne; wyłącznie; owszem; równie; faktycznie;
     pomimo; wynikać; zaś; nim; ostatecznie; wręcz; jednakże; odnośnie; byle; dodatkowo; oby;
     ponadto; niezależnie; widocznie; choćby; czyżby; ni; ogólnie; czym; przeciwnie;
-    w międzyczasie
+    w międzyczasie; z jednej strony; po pierwsze; po drugie; na przykład; w związku z tym;
+    w przeciwieństwie do; w porównaniu z; w zależności od; mimo że; wręcz przeciwnie; co więcej;
+    w rezultacie; dzięki temu; pod względem; podsumowując; tym bardziej, że;
+    nie da się ukryć, że; warto zauważyć, że; nie ulega wątpliwości, że; jak wiadomo;
+    jeśli chodzi o; w gruncie rzeczy; co prawda; bez względu na; na podstawie; krótko mówiąc;
+    na zakończenie; ewentualnie; zgodnie z
   `,
   change: `
     jeden; raz; cały; dwa; pierwszy; wiele; dużo; niż; kilka; trochę; drugi; więcej; trzy; ile;
@@ -440,7 +517,9 @@ export const also: Record<string, string> = {
     kilometr; skala; zniszczenie; zakończyć; spory; dziewięć; ledwo; lekko; ulec; wielkość;
     wzrosnąć; rewolucja; utrata; miliard; miara; zaledwie; trójka; dwadzieścia; troszkę; liczny;
     szereg; tempo; pełno; szósty; spadek; cykl; masowy; ułatwić; wzmocnić; powyżej; zerwać;
-    statystyka; łącznie; odejście; siódmy; obrót; znaczny; poprawa; zużyć
+    statystyka; łącznie; odejście; siódmy; obrót; znaczny; poprawa; zużyć; mieć wpływ na;
+    wprowadzić zmiany; kropla w morzu; na oko; przełom; niedobór; nadmierny; stopniowo;
+    stosunkowo; przyczynić się; przerobić
   `,
   motion: `
     do; po; iść; chodzić; stać; wrócić; wyjść; przyjść; jechać; szybko; siedzieć; uciec; dojść;
@@ -449,7 +528,8 @@ export const also: Record<string, string> = {
     ucieczka; paść; biegać; upaść; zmierzać; skok; upadek; przejechać; wóz; wsiąść; spacer;
     odnieść; wnieść; poruszać się; wpuścić; ominąć; marsz; nieść; dookoła; wyruszyć; tempo;
     podążać; gonić; naprzód; pływać; cofnąć się; dojechać; przybycie; spieszyć się; wyskoczyć;
-    toczyć się; przeprowadzić się; tupać; poślizgnąć się; wspinać się
+    toczyć się; przeprowadzić się; tupać; poślizgnąć się; wspinać się; wziąć nogi za pas;
+    przejść się; dobiec; wybiec; zjechać; podjechać; klęczeć; kucać
   `,
   hands: `
     dać; wziąć; brać; zamknąć; nosić; rzucić; ukryć; złapać; wyciągnąć; uderzyć; bić; umieścić;
@@ -457,13 +537,14 @@ export const also: Record<string, string> = {
     ustawić; ciągnąć; uwolnić; włączyć; lina; kręcić; schować; uderzenie; odciąć; wsadzić;
     wciągnąć; nieść; przyciągnąć; kij; kopać; nabrać; oprzeć; rozwalić; cięcie; zerwać; rozbić;
     pokryć; wyrwać; ciąć; poukładać; rozdawać; zrzucić; mieszać; zapalić; kroić; trzasnąć;
-    przytulić; smycz; zgasić; majsterkować; pchać
+    przytulić; smycz; zgasić; majsterkować; pchać; mieć dwie lewe ręce; mieć złote ręce; unieść
   `,
   senses: `
     widzieć; oko; zobaczyć; słuchać; pokazać; patrzeć; jasny; głos; obejrzeć; wyraźnie; widok;
     cicho; sygnał; śledzić; cień; głośno; dostrzec; zajrzeć; smak; spojrzenie; okulary;
     śmierdzieć; obserwacja; podziwiać; widoczny; obrzydliwy; ślepy; odbić; echo; krzyk; wyczuwać;
-    ujrzeć; ciemno; kwaśny; gorzki; podsłuchiwać
+    ujrzeć; ciemno; kwaśny; gorzki; podsłuchiwać; mieć oczy dookoła głowy; na pierwszy rzut oka;
+    woń
   `,
   qualities: `
     dobry; inny; nowy; wielki; mały; duży; zły; stary; ważny; wysoki; piękny; jasny; źle; wolny;
@@ -484,6 +565,7 @@ export const also: Record<string, string> = {
     pojedynczy; suchy; ostro; malutki; srebrny; szeroko; skuteczny; realny; wyjątkowo;
     niewłaściwy; zwyczajny; mokry; niesamowicie; olbrzymi; mroczny; marny; seksowny; wstępny;
     dolny; pomocny; znaczny; beznadziejny; miękki; profesjonalny; indywidualny; zgodny; kwaśny;
-    gorzki; zaleta; płytki; wąski; przezroczysty; gładki; szorstki; lepki; śliski
+    gorzki; zaleta; płytki; wąski; przezroczysty; gładki; szorstki; lepki; śliski;
+    jak dwie krople wody; schludny
   `,
 };

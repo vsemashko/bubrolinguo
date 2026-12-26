@@ -947,4 +947,279 @@ export const entries: Record<string, Entry> = {
       'The verb wyglądać means to look like something, but wyglądać przez okno is to look out of the window.',
     ]
   ),
+  rękaw: page(
+    [
+      'Część koszuli albo swetra, w którą wkładasz rękę.',
+      'Часть рубашки или свитера, в которую просовывают руку.',
+      'The part of a shirt or a jumper that your arm goes into.',
+    ],
+    [
+      ['koszula z krótkim *rękawem*', 'рубашка с коротким рукавом', 'a short-sleeved shirt'],
+      ['plama na *rękawie*', 'пятно на рукаве', 'a stain on the sleeve'],
+      ['skrócić *rękawy*', 'укоротить рукава', 'to shorten the sleeves'],
+      ['sweter bez *rękawów*', 'свитер без рукавов', 'a sleeveless jumper'],
+    ],
+    [
+      [
+        'W tej marynarce *rękawy* są za długie, da się je skrócić?',
+        'У этого пиджака слишком длинные рукава, их можно укоротить?',
+        'The sleeves are too long on this jacket, can they be shortened?',
+      ],
+      [
+        'Synek pociągnął mnie za *rękaw* i na cały autobus zapytał, czemu ten pan śpi.',
+        'Сынок потянул меня за рукав и на весь автобус спросил, почему дядя спит.',
+        'My little boy tugged at my sleeve and asked, for the whole bus to hear, why that man was asleep.',
+      ],
+      [
+        'Szef na razie mówi „nie”, ale mam jeszcze asa w *rękawie*: sernik.',
+        'Начальник пока говорит «нет», но у меня ещё есть козырь в рукаве: чизкейк.',
+        'The boss is saying no for now, but I’ve still got an ace up my sleeve: cheesecake.',
+      ],
+    ],
+    [
+      ['zakasać *rękawy*', 'засучить рукава', 'to roll up your sleeves'],
+      ['as w *rękawie*', 'козырь в рукаве', 'an ace up your sleeve'],
+    ],
+    [
+      '«Засучить рукава» – zakasać rękawy, а вот «спустя рукава» – просто byle jak.',
+      'Somebody who tells one joke after another sypie żartami jak z rękawa, as if out of a sleeve.',
+    ]
+  ),
+  kolczyk: page(
+    [
+      'Mała ozdoba, którą nosi się w uchu. Zwykle są dwie, dopóki jedna nie zginie.',
+      'Маленькое украшение для уха. Обычно их два, пока одно не потеряется.',
+      'A little ornament for your ear. There are usually two, until one gets lost.',
+    ],
+    [
+      ['para *kolczyków*', 'пара серёжек', 'a pair of earrings'],
+      ['nosić *kolczyki*', 'носить серёжки', 'to wear earrings'],
+      ['szukać *kolczyka*', 'искать серёжку', 'to look for an earring'],
+      ['chłopak z *kolczykiem* w uchu', 'парень с серьгой в ухе', 'a boy with an earring'],
+    ],
+    [
+      [
+        'Te *kolczyki* są srebrne czy tylko wyglądają na srebrne?',
+        'Эти серьги серебряные или только выглядят как серебряные?',
+        'Are these earrings silver, or do they only look it?',
+      ],
+      [
+        'Przed badaniem proszę zdjąć *kolczyki* i łańcuszek.',
+        'Перед обследованием снимите, пожалуйста, серьги и цепочку.',
+        'Please take off your earrings and chain before the examination.',
+      ],
+      [
+        'Jeden *kolczyk* wpadł za szafę, więc szafa jest dziś bardziej elegancka ode mnie.',
+        'Одна серёжка упала за шкаф, так что шкаф сегодня наряднее меня.',
+        'One earring fell behind the wardrobe, so today the wardrobe is better dressed than I am.',
+      ],
+    ],
+    [
+      ['złote *kolczyki*', 'золотые серёжки', 'gold earrings'],
+      ['*kolczyk* w nosie', 'пирсинг в носу', 'a nose ring'],
+    ],
+    [
+      'Похоже на «кольцо», но это серьга. Кольцо на палец – pierścionek или obrączka.',
+      'A piercing in the nose or the eyebrow is a kolczyk too: kolczyk w nosie, w brwi.',
+    ]
+  ),
+  pierścionek: page(
+    [
+      'Ozdoba na palec, często z małym kamieniem. Taką dostaje się przy zaręczynach.',
+      'Украшение на палец, часто с камешком. Такое дарят при помолвке.',
+      'Jewellery for your finger, often with a small stone. It’s what people give when they propose.',
+    ],
+    [
+      ['*pierścionek* po babci', 'бабушкино кольцо', 'my grandmother’s ring'],
+      ['ręce bez *pierścionków*', 'руки без колец', 'hands without rings'],
+      ['pudełko z *pierścionkiem*', 'коробочка с кольцом', 'a box with a ring in it'],
+      ['rozmiar *pierścionka*', 'размер кольца', 'the size of a ring'],
+    ],
+    [
+      [
+        'Ten *pierścionek* jest trochę za luźny, czy można go zmniejszyć?',
+        'Это кольцо немного велико, его можно уменьшить?',
+        'This ring is a bit too loose, can it be made smaller?',
+      ],
+      [
+        'Zdejmij *pierścionki*, zanim zaczniesz wyrabiać ciasto.',
+        'Сними кольца, прежде чем месить тесто.',
+        'Take your rings off before you start kneading the dough.',
+      ],
+      [
+        'Przymierzyłam *pierścionek* dla żartu i już nie zszedł. Kosztował trzy pensje.',
+        'Я ради шутки примерила кольцо, а снять его не получилось. Стоило оно три зарплаты.',
+        'I tried on a ring for a laugh, and it wouldn’t come off. It cost three months’ pay.',
+      ],
+    ],
+    [
+      ['*pierścionek* zaręczynowy', 'помолвочное кольцо', 'an engagement ring'],
+      ['srebrny *pierścionek*', 'серебряное колечко', 'a silver ring'],
+    ],
+    [
+      'Гладкое обручальное кольцо, которым обмениваются на свадьбе, – obrączka. Pierścionek дарят раньше, на помолвку.',
+      'The plain ring from the wedding itself is obrączka. The one with a stone, for the engagement, is pierścionek.',
+    ]
+  ),
+  naszyjnik: page(
+    [
+      'Ozdoba na szyję: z pereł, ze srebra albo z kolorowych kamieni.',
+      'Украшение на шею: из жемчуга, серебра или цветных камней.',
+      'A piece of jewellery for your neck, made of pearls, silver or coloured stones.',
+    ],
+    [
+      ['zapiąć *naszyjnik*', 'застегнуть ожерелье', 'to fasten a necklace'],
+      [
+        'suknia i *naszyjnik* do kompletu',
+        'платье и ожерелье к нему',
+        'a gown with a necklace to match',
+      ],
+      ['zapięcie *naszyjnika*', 'застёжка ожерелья', 'the clasp of a necklace'],
+      ['zdjęcie w *naszyjniku* mamy', 'фото в мамином ожерелье', 'a photo in Mum’s necklace'],
+      ['kolekcja *naszyjników*', 'коллекция ожерелий', 'a collection of necklaces'],
+    ],
+    [
+      [
+        'Pomożesz mi zapiąć z tyłu ten *naszyjnik*?',
+        'Поможешь мне застегнуть сзади это ожерелье?',
+        'Could you help me fasten this necklace at the back?',
+      ],
+      [
+        '*Naszyjnik* słynnej aktorki sprzedano na aukcji za dwa miliony dolarów.',
+        'Ожерелье знаменитой актрисы продали на аукционе за два миллиона долларов.',
+        'A famous actress’s necklace was sold at auction for two million dollars.',
+      ],
+      [
+        'Bociana ma na szyi *naszyjnik* tak ciężki, że kłania się tylko raz.',
+        'На шее у Бочаны такое тяжёлое ожерелье, что кланяется она только один раз.',
+        'Bociana is wearing such a heavy necklace that she only bows once.',
+      ],
+    ],
+    [
+      ['*naszyjnik* z pereł', 'жемчужное ожерелье', 'a pearl necklace'],
+      ['złoty *naszyjnik*', 'золотое колье', 'a gold necklace'],
+    ],
+    [
+      'Не «ошейник»: у собаки – obroża. Тонкая цепочка – łańcuszek, а бусы – korale.',
+      'A thin chain is łańcuszek, a string of beads is korale, and what a dog wears is obroża.',
+    ]
+  ),
+  szalik: page(
+    [
+      'Długi, ciepły kawałek wełny albo materiału. Zimą owijasz nim szyję.',
+      'Длинная тёплая полоса шерсти или ткани. Зимой ею обматывают шею.',
+      'A long warm piece of wool or fabric that you wrap round your neck in winter.',
+    ],
+    [
+      ['gruby *szalik*', 'толстый шарф', 'a thick scarf'],
+      ['owinąć się *szalikiem*', 'замотаться шарфом', 'to wrap yourself in a scarf'],
+      [
+        'czapka i rękawiczki, ale bez *szalika*',
+        'шапка и перчатки, но без шарфа',
+        'a hat and gloves but no scarf',
+      ],
+      ['*szaliki* kibiców', 'шарфы болельщиков', 'football fans’ scarves'],
+    ],
+    [
+      [
+        'Załóż *szalik*, na dworze jest minus osiem.',
+        'Надень шарф, на улице минус восемь.',
+        'Put your scarf on, it’s minus eight outside.',
+      ],
+      [
+        'Zostawiłam wczoraj w szatni zielony *szalik*. Czy ktoś go oddał?',
+        'Я вчера оставила в гардеробе зелёный шарф. Его никто не передавал?',
+        'I left a green scarf in the cloakroom yesterday. Has anybody handed it in?',
+      ],
+      [
+        'Na meczu cały sektor podniósł *szaliki*, a mój tata kanapkę.',
+        'На матче весь сектор поднял шарфы, а мой папа – бутерброд.',
+        'At the match the whole stand held up their scarves, and my dad held up his sandwich.',
+      ],
+    ],
+    [
+      ['wełniany *szalik*', 'шерстяной шарф', 'a woollen scarf'],
+      ['*szalik* w paski', 'шарф в полоску', 'a striped scarf'],
+    ],
+    [
+      'Szalik – длинный и узкий. Широкая накидка на плечи – szal, а платок – chustka или apaszka.',
+      'Szalik is long and narrow. A wide wrap for your shoulders is szal, and a square scarf is chustka or apaszka.',
+    ]
+  ),
+  skarpetka: page(
+    [
+      'Nosi się ją na stopie, w bucie. Kupujesz zawsze dwie, a po praniu różnie bywa.',
+      'Его надевают на ногу под ботинок. Покупают всегда два, а после стирки бывает по-разному.',
+      'You wear it on your foot, inside your shoe. You always buy two, and after the wash you never know.',
+    ],
+    [
+      ['para *skarpetek*', 'пара носков', 'a pair of socks'],
+      ['wełniane *skarpetki*', 'шерстяные носки', 'woollen socks'],
+      ['dziura w *skarpetce*', 'дырка в носке', 'a hole in a sock'],
+      ['chodzić w samych *skarpetkach*', 'ходить в одних носках', 'to walk around in your socks'],
+    ],
+    [
+      [
+        'Kupiłam pięć par czarnych *skarpetek*, wszystkie takie same.',
+        'Я купила пять пар чёрных носков, все одинаковые.',
+        'I bought five pairs of black socks, all the same.',
+      ],
+      [
+        'U lekarza zauważyłem, że mam dziurę w *skarpetce*. Lekarz też miał.',
+        'У врача я заметил, что у меня дырка в носке. У врача тоже была.',
+        'At the doctor’s I noticed a hole in my sock. The doctor had one too.',
+      ],
+      [
+        'Weź w góry grube *skarpetki*, na szlaku jest mokro.',
+        'Возьми в горы толстые носки, на тропе мокро.',
+        'Take thick socks to the mountains, the trail is wet.',
+      ],
+    ],
+    [
+      ['*skarpetki* nie do pary', 'носки из разных пар', 'odd socks'],
+      ['bawełniane *skarpetki*', 'хлопковые носки', 'cotton socks'],
+    ],
+    [
+      'Nosek – это «носик», а не «носок». Большой толстый носок – skarpeta, в ней прячут и деньги от банка: w skarpecie.',
+      'A big thick one is skarpeta. People who don’t trust banks keep their money w skarpecie.',
+    ]
+  ),
+  schludny: page(
+    [
+      'Czysty, uprasowany, uczesany, wszystko na swoim miejscu. Niekoniecznie elegancki.',
+      'Чистый, отглаженный, причёсанный, всё на своих местах. Не обязательно нарядный.',
+      'Clean, ironed, combed, everything in its place. Not necessarily smart.',
+    ],
+    [
+      ['*schludny* wygląd', 'опрятный внешний вид', 'a neat appearance'],
+      ['*schludna* fryzura', 'аккуратная причёска', 'a neat haircut'],
+      ['*schludne* mieszkanie', 'чистенькая квартира', 'a neat flat'],
+      ['*schludniejszy* niż zwykle', 'опрятнее, чем обычно', 'neater than usual'],
+    ],
+    [
+      [
+        'Szukamy kelnera. Mile widziane doświadczenie i *schludny* wygląd.',
+        'Ищем официанта. Приветствуются опыт и опрятный внешний вид.',
+        'We’re looking for a waiter. Experience and a neat appearance are welcome.',
+      ],
+      [
+        'Pokój był mały, ale *schludny*, z oknem na park.',
+        'Комната была маленькая, но чистая и аккуратная, с окном в парк.',
+        'The room was small but neat, with a window onto the park.',
+      ],
+      [
+        'Przed wizytą mamy poprosiłem Dzejsona o coś *schludnego*. Wyszedłem z irokezem.',
+        'Перед приездом мамы я попросил Джейсона сделать что-нибудь аккуратное. Вышел с ирокезом.',
+        'Before Mum’s visit I asked Dzejson for something neat. I walked out with a mohican.',
+      ],
+    ],
+    [
+      ['*schludny* strój', 'опрятная одежда', 'neat clothes'],
+      ['czysty i *schludny*', 'чистый и опрятный', 'clean and tidy'],
+    ],
+    [
+      'Не путать со schudnąć, «похудеть»: там нет l. Противоположность schludny – niechlujny.',
+      'Don’t mix it up with schudnąć, to lose weight. The opposite of schludny is niechlujny, scruffy.',
+    ]
+  ),
 };

@@ -132,6 +132,86 @@ export const vocabulary: Word[] = [
     'a nap',
     '*Drzemka* pana Rudka miała trwać kwadrans, a przerwała ją dopiero poranna śmieciarka.'
   ),
+  noun(
+    'nadgarstek',
+    'запястье',
+    'a wrist',
+    'Na lewym *nadgarstku* Teodor ma zegarek, a na prawym drugi, zapasowy.'
+  ),
+  noun(
+    'pięta',
+    'пятка',
+    'a heel',
+    'W maju kąpałam się w Bałtyku. No dobrze, kąpała się jedna *pięta*.',
+    { like: ['obcas'] }
+  ),
+  noun(
+    'warga',
+    'губа',
+    'a lip',
+    'Z nerwów przygryzłam *wargę*, a egzaminator zapytał tylko o pogodę.',
+    { like: ['usta'] }
+  ),
+  noun(
+    'wątroba',
+    'печень',
+    'a liver',
+    'Po świętach moja *wątroba* prosi o kaszę, a w lodówce został sam bigos.'
+  ),
+  noun(
+    'nerka',
+    'почка (орган); сумка-бананка',
+    'a kidney; a bum bag',
+    'Pij więcej wody, *nerki* ci podziękują. Kawa się nie liczy, sprawdzałam.'
+  ),
+  verb(
+    'klęczeć',
+    'стоять на коленях',
+    'to kneel',
+    'Teodor od godziny *klęczy* przed pralką i czyta jej na głos instrukcję.',
+    { like: ['kucać'], pair: 'uklęknąć' }
+  ),
+  verb(
+    'kucać',
+    'сидеть на корточках',
+    'to squat, to crouch',
+    'Szarlotka *kuca* przed piekarnikiem i szeptem prosi ciasto, żeby urosło.',
+    { also: ['przykucnąć'], like: ['klęczeć'], pair: 'kucnąć' }
+  ),
+  verb(
+    'połykać',
+    'глотать',
+    'to swallow',
+    'Syn *połyka* pierogi w całości, a potem pyta, z czym były.',
+    { also: ['łykać', 'łyknąć', 'przełykać', 'przełknąć'], pair: 'połknąć' }
+  ),
+  verb(
+    'żuć',
+    'жевать',
+    'to chew',
+    'Krowa na łące spokojnie *żuje* i patrzy na nasz pociąg, który znowu stoi.',
+    { also: ['przeżuwać'] }
+  ),
+  verb(
+    'czesać się',
+    'причёсываться',
+    'to do your hair, to comb your hair',
+    '*Uczesałam się* przed lustrem, a na przystanku wiatr uczesał mnie jeszcze raz, po swojemu.',
+    { pair: 'uczesać się' }
+  ),
+  verb(
+    'drzemać',
+    'дремать',
+    'to doze, to nap',
+    'Pan Rudek nie śpi, on tylko *drzemie*, i dlatego słyszy, że ktoś otwiera jego czekoladę.',
+    { also: ['przysypiać'], like: ['spać', 'drzemka'] }
+  ),
+  verb(
+    'chrapać',
+    'храпеть',
+    'to snore',
+    'Nagrałam mężowi, jak *chrapie*. Twierdzi, że to nagranie traktora.'
+  ),
 ];
 
 export const gaps: Record<string, Gap> = {
@@ -219,6 +299,51 @@ export const gaps: Record<string, Gap> = {
     'Po obiedzie muszę na chwilę zamknąć oczy: krótka ___ i mogę pracować dalej.',
     'drzemka | kłótnia | kolacja',
   ],
+  nadgarstek: [
+    'Tata nosi zegarek na lewym ___, chociaż godzinę i tak sprawdza w telefonie.',
+    'nadgarstku | kolanie | łokciu',
+  ],
+  pięta: ['Nowe buty tak obtarły mi ___, że do domu wracałam boso.', 'pięty | kolana | łokcie'],
+  warga: [
+    'Na mrozie pękają mi ___, więc zawsze mam w kieszeni pomadkę ochronną.',
+    'wargi | uszy | stopy',
+  ],
+  wątroba: [
+    'Po badaniach lekarz kazał mi oszczędzać ___: nic smażonego i ani kropli alkoholu.',
+    'wątrobę | nogę | rękę',
+  ],
+  nerka: [
+    'Zdrowy człowiek ma dwie ___ i jedną z nich może oddać choremu.',
+    'nerki | nogi | wątroby',
+  ],
+  klęczeć: [
+    'Spodnie mam brudne tylko na kolanach, bo pół dnia ___ w ogródku przy kwiatach.',
+    'klęczałam | siedziałam | stałam',
+  ],
+  kucać: [
+    'Najtańszy makaron leży na najniższej półce. Muszę ___, żeby przeczytać cenę.',
+    'kucnąć | wstać | podskoczyć',
+  ],
+  połykać: [
+    'Proszę nie dzielić ani nie gryźć tej tabletki, tylko całą ___ i popić wodą.',
+    'połknąć | pogryźć | podzielić',
+  ],
+  żuć: [
+    'Przy starcie samolotu zawsze ___ gumę, żeby nie zatkało mi uszu.',
+    'żuję | wyrzucam | przyklejam',
+  ],
+  'czesać się': [
+    'Nie mam ani grzebienia, ani szczotki, więc ___ się palcami.',
+    'czeszę | myję | golę',
+  ],
+  drzemać: [
+    'Dziadek ___ w fotelu z zamkniętymi oczami, ale na słowo „obiad” od razu się budzi.',
+    'drzemie | czyta | je',
+  ],
+  chrapać: [
+    'Brat zasypia pierwszy i ___ tak głośno, że reszta namiotu nie śpi do rana.',
+    'chrapie | ziewa | tupie',
+  ],
 };
 
 export const signs: Record<string, Sign> = {
@@ -243,4 +368,13 @@ export const signs: Record<string, Sign> = {
   'drapać się': 'mdi:rake',
   'trząść się': 'mdi:vibrate',
   drzemka: 'mdi:power-sleep',
+  nadgarstek: 'mdi:watch-variant',
+  pięta: 'fa:shoe-prints',
+  warga: 'fa:face-kiss',
+  klęczeć: 'fa:person-praying',
+  połykać: 'fa:pills',
+  żuć: 'fa:teeth-open',
+  'czesać się': 'mdi:vanity-light',
+  drzemać: 'mdi:seat-recline-extra',
+  chrapać: 'mdi:volume-vibrate',
 };

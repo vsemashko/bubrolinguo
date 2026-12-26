@@ -168,6 +168,77 @@ export const vocabulary: Word[] = [
     'Sałata *więdnie* w lodówce po cichu, kiedy zamawiamy pizzę.',
     { pair: 'zwiędnąć' }
   ),
+  noun(
+    'owca',
+    'овца',
+    'a sheep',
+    'Pies pilnuje *owiec*, pasterz pilnuje psa, a jedna owca pilnuje turystów z kanapkami.'
+  ),
+  noun(
+    'koza',
+    'коза',
+    'a goat',
+    '*Koza* zjadła nam mapę, więc teraz tylko ona wie, gdzie jest schronisko.'
+  ),
+  noun(
+    'kura',
+    'курица (птица)',
+    'a hen',
+    'Nasza *kura* znosi jedno jajko w tygodniu, za to opowiada o nim codziennie.',
+    { like: ['kurczak'] }
+  ),
+  noun(
+    'kaczka',
+    'утка',
+    'a duck',
+    '*Kaczki* w parku jedzą dziś trzecie śniadanie, a ja nie miałam jeszcze pierwszego.'
+  ),
+  noun(
+    'indyk',
+    'индюк, индейка (мясо)',
+    'a turkey',
+    '*Indyk* chodzi po podwórku jak dyrektor i tak samo reaguje na pytania.'
+  ),
+  noun(
+    'mysz',
+    'мышь (и компьютерная)',
+    'a mouse',
+    'W piwnicy mieszka *mysz*. Czynszu nie płaci, ale przynajmniej nie hałasuje.',
+    { also: ['myszka'], like: ['szczur'] }
+  ),
+  noun(
+    'jeleń',
+    'олень',
+    'a deer, a stag',
+    '*Jeleń* wyszedł na drogę, popatrzył na korek i wrócił do lasu.'
+  ),
+  noun(
+    'wróbel',
+    'воробей',
+    'a sparrow',
+    '*Wróbel* zjadł pół mojej drożdżówki i wrócił z kolegami po drugą połowę.'
+  ),
+  noun(
+    'wrona',
+    'ворона',
+    'a crow',
+    '*Wrona* rzuciła orzech na jezdnię i czekała, aż otworzy go samochód.'
+  ),
+  noun('osa', 'оса', 'a wasp', 'Zamówiłam lemoniadę na tarasie, a *osa* uznała, że to dla niej.', {
+    like: ['pszczoła'],
+  }),
+  noun(
+    'biedronka',
+    'божья коровка',
+    'a ladybird',
+    '*Biedronka* usiadła mi na raporcie. Nie mogę pracować, szefie, przecież jej nie zrzucę.'
+  ),
+  noun(
+    'ślimak',
+    'улитка',
+    'a snail',
+    'Kolejka rusza się tak wolno, że wyprzedził nas *ślimak*, i to bez numerka.'
+  ),
 ];
 
 export const gaps: Record<string, Gap> = {
@@ -271,6 +342,48 @@ export const gaps: Record<string, Gap> = {
     'kwitną | więdną | schną',
   ],
   więdnąć: ['Bez wody kwiaty w wazonie szybko ___ i opuszczają głowy.', 'więdną | kwitną | rosną'],
+  owca: ['Wełna na ten sweter rosła na prawdziwej ___ z Podhala.', 'owcy | krowie | świni'],
+  koza: [
+    'Na podwórku stoi ___: ma rogi i bródkę, a na śniadanie zjadła nasze róże.',
+    'koza | krowa | kura',
+  ],
+  kura: ['Jajka mamy własne, bo w ogrodzie mieszkają cztery ___.', 'kury | krowy | wiewiórki'],
+  kaczka: [
+    'Po stawie pływają ___ i kwaczą na widok każdego, kto ma w ręku bułkę.',
+    'kaczki | kury | kozy',
+  ],
+  indyk: [
+    'Na obiad upiekłam ___. Ten ptak ważył osiem kilo i ledwo wszedł do piekarnika.',
+    'indyka | gołębia | wróbla',
+  ],
+  mysz: [
+    'Klawiatura działa, ale kursor się nie rusza, bo zepsuła się ___.',
+    'mysz | drukarka | kamera',
+  ],
+  jeleń: [
+    'Na skraju lasu stał ___ z rogami większymi niż nasz wieszak w przedpokoju.',
+    'jeleń | wilk | dzik',
+  ],
+  wróbel: [
+    'Za oknem od piątej rano ćwierka ___. Waży trzydzieści gramów, a budzi cały blok.',
+    'wróbel | orzeł | bocian',
+  ],
+  wrona: [
+    'Na drzewie siedzi duża, szaro-czarna ___ i kracze na każdego, kto wynosi śmieci.',
+    'wrona | kura | pszczoła',
+  ],
+  osa: [
+    'Zanim napijesz się soku, zajrzyj do szklanki. Jeśli wpadła tam ___, może użądlić cię w język.',
+    'osa | mucha | mrówka',
+  ],
+  biedronka: [
+    'Na liściu siedzi ___: mała, czerwona, w czarne kropki. Podobno przynosi szczęście.',
+    'biedronka | mrówka | osa',
+  ],
+  ślimak: [
+    'Po deszczu przez ścieżkę szedł ___ z domem na plecach. Dwa metry zajęły mu pół godziny.',
+    'ślimak | jeż | zając',
+  ],
 };
 
 export const signs: Record<string, Sign> = {
@@ -302,4 +415,9 @@ export const signs: Record<string, Sign> = {
   rosnąć: 'mdi:sprout',
   kwitnąć: 'mdi:flower-poppy',
   więdnąć: 'mdi:flower-tulip',
+  kura: 'fa:egg',
+  indyk: 'mdi:turkey',
+  mysz: 'mdi:mouse-variant',
+  wrona: 'fa:crow',
+  biedronka: 'mdi:ladybug',
 };

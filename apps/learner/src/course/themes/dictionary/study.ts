@@ -1539,4 +1539,359 @@ export const entries: Record<string, Entry> = {
       ['warto *podkreślić*', 'стоит подчеркнуть', 'it’s worth stressing'],
     ]
   ),
+  zeszyt: page(
+    [
+      'Cienka książka z pustymi kartkami, w której uczeń pisze na lekcji.',
+      'Тонкая книжечка с чистыми листами, в которой ученик пишет на уроке.',
+      'A thin book of blank pages that pupils write in at school.',
+    ],
+    [
+      ['*zeszyt* w kratkę', 'тетрадь в клетку', 'a squared exercise book'],
+      ['kartka z *zeszytu*', 'листок из тетради', 'a page from an exercise book'],
+      ['pisać w *zeszycie*', 'писать в тетради', 'to write in an exercise book'],
+      ['sprawdzić *zeszyty*', 'проверить тетради', 'to mark exercise books'],
+      ['książka leży pod *zeszytem*', 'книга лежит под тетрадью', 'the book is under the notebook'],
+    ],
+    [
+      [
+        'Na kurs polskiego wystarczy jeden *zeszyt* i coś do pisania.',
+        'Для курса польского хватит одной тетради и чего-нибудь, чем писать.',
+        'For the Polish course one notebook and something to write with is enough.',
+      ],
+      [
+        'Nauczycielka nie umiała przeczytać mojego *zeszytu*, więc na wszelki wypadek postawiła czwórkę.',
+        'Учительница не смогла разобрать мою тетрадь и на всякий случай поставила четвёрку.',
+        'The teacher couldn’t read what was in my exercise book, so she gave me a good mark to be on the safe side.',
+      ],
+      [
+        'Szarlotka trzyma przepisy w starym *zeszycie*, którego najważniejsza strona jest cała w maśle.',
+        'Шарлотка хранит рецепты в старой тетради, где самая важная страница вся в масле.',
+        'Szarlotka keeps her recipes in an old notebook whose most important page is covered in butter.',
+      ],
+    ],
+    [
+      ['*zeszyt* w linie', 'тетрадь в линейку', 'a lined exercise book'],
+      ['*zeszyt* do polskiego', 'тетрадь по польскому', 'a Polish exercise book'],
+    ],
+    [
+      'Тетрадь «по математике» – zeszyt do matematyki: предлог do и родительный падеж.',
+      'An exercise book for maths is zeszyt do matematyki, with do and the genitive.',
+    ]
+  ),
+  długopis: page(
+    [
+      'Piszesz nim codziennie. W środku ma cienki wkład z tuszem, zwykle niebieskim.',
+      'Ею пишут каждый день. Внутри тонкий стержень с пастой, обычно синей.',
+      'The thing you write with every day. Inside there’s a thin refill of ink, usually blue.',
+    ],
+    [
+      ['niebieski *długopis*', 'синяя ручка', 'a blue pen'],
+      ['pisać *długopisem*', 'писать ручкой', 'to write with a pen'],
+      ['nie mam *długopisu*', 'у меня нет ручки', 'I haven’t got a pen'],
+      ['kubek na *długopisy*', 'стакан для ручек', 'a pen pot'],
+      ['w *długopisie* skończył się tusz', 'в ручке кончилась паста', 'the pen has run out'],
+    ],
+    [
+      [
+        'Przepraszam, czy mogę na chwilę pożyczyć *długopis*?',
+        'Извините, можно на минутку взять вашу ручку?',
+        'Excuse me, may I borrow your pen for a moment?',
+      ],
+      [
+        'Na egzamin weź dwa *długopisy*, bo jeden zawsze przestaje pisać.',
+        'На экзамен возьми две ручки: одна обязательно перестанет писать.',
+        'Take two pens to the exam, because one always stops writing.',
+      ],
+      [
+        'Kupuję *długopisy* po dziesięć sztuk, a po tygodniu zostaje mi sama zatyczka.',
+        'Я покупаю ручки по десять штук, а через неделю у меня остаётся один колпачок.',
+        'I buy pens ten at a time, and a week later all I have left is one cap.',
+      ],
+    ],
+    [
+      ['podpisać się *długopisem*', 'расписаться ручкой', 'to sign in pen'],
+      ['wkład do *długopisu*', 'стержень для ручки', 'a pen refill'],
+    ],
+    [
+      'Ручка у двери – klamka, у чемодана – rączka. А пишут długopisem: творительный без предлога.',
+      'Długopis is a ballpoint, pióro a fountain pen. You write długopisem, in the instrumental and with no preposition.',
+    ]
+  ),
+  ołówek: page(
+    [
+      'Piszesz lub rysujesz nim na szaro, a błąd możesz wytrzeć gumką.',
+      'Им пишут и рисуют серым, а ошибку можно стереть ластиком.',
+      'You write or draw with it in grey, and you can rub out your mistakes.',
+    ],
+    [
+      ['rysować *ołówkiem*', 'рисовать карандашом', 'to draw in pencil'],
+      ['zatemperować *ołówek*', 'поточить карандаш', 'to sharpen a pencil'],
+      ['szukam *ołówka*', 'ищу карандаш', 'I’m looking for a pencil'],
+      ['trzy ostre *ołówki*', 'три острых карандаша', 'three sharp pencils'],
+      ['pudełko *ołówków*', 'коробка карандашей', 'a box of pencils'],
+    ],
+    [
+      [
+        'W pierwszej klasie dzieci uczą się pisać *ołówkiem*.',
+        'В первом классе дети учатся писать карандашом.',
+        'In the first year of school children learn to write in pencil.',
+      ],
+      [
+        'Masz może *ołówek*? Muszę szybko zapisać numer telefonu.',
+        'У тебя нет карандаша? Мне надо быстро записать номер телефона.',
+        'Do you happen to have a pencil? I need to write down a phone number quickly.',
+      ],
+      [
+        'Teodor zatemperował wszystkie *ołówki* do tej samej długości i dopiero wtedy odetchnął.',
+        'Теодор заточил все карандаши до одинаковой длины и только тогда вздохнул спокойно.',
+        'Teodor sharpened all his pencils to the same length, and only then could he relax.',
+      ],
+    ],
+    [
+      ['szkic *ołówkiem*', 'набросок карандашом', 'a pencil sketch'],
+      ['temperówka do *ołówków*', 'точилка для карандашей', 'a pencil sharpener'],
+    ],
+    [
+      'Ołówek – только простой карандаш, а цветной – kredka. Беглое e: ołówek, но ołówka.',
+      'Ołówek is only the grey one. A coloured pencil is kredka. The e drops out: ołówek, but ołówka.',
+    ]
+  ),
+  gumka: page(
+    [
+      'Miękka kostka, która usuwa ślady ołówka. Także elastyczne kółko do włosów.',
+      'Мягкий брусочек, который стирает карандаш. А ещё эластичное колечко для волос.',
+      'A soft little block that rubs out pencil marks. Also a stretchy band for your hair.',
+    ],
+    [
+      ['ołówek z *gumką*', 'карандаш с ластиком', 'a pencil with an eraser on the end'],
+      ['pożycz mi *gumkę*', 'одолжи мне ластик', 'lend me your eraser'],
+      ['dwie *gumki* do włosów', 'две резинки для волос', 'two hair bands'],
+      ['*gumka* pękła', 'резинка лопнула', 'the band has snapped'],
+      ['pudełko *gumek*', 'коробка резинок', 'a box of rubber bands'],
+    ],
+    [
+      [
+        'Zwiąż te papiery *gumką*, żeby się nie pogubiły.',
+        'Стяни эти бумаги резинкой, чтобы они не потерялись.',
+        'Put a rubber band round these papers so that they don’t get lost.',
+      ],
+      [
+        'Rysuj na początku lekko, wtedy *gumka* łatwo usunie zbędne linie.',
+        'Сначала рисуй без нажима, тогда ластик легко уберёт лишние линии.',
+        'Draw lightly at first, then the eraser will easily remove the lines you don’t need.',
+      ],
+      [
+        'Karolina zgubiła w tym roku sto *gumek* do włosów. Sto pierwsza była pożyczona.',
+        'Каролина потеряла в этом году сто резинок для волос. Сто первую она брала у подруги.',
+        'Karolina has lost a hundred hair bands this year. The hundred and first was borrowed.',
+      ],
+    ],
+    [
+      ['*gumka* do mazania', 'ластик', 'an eraser'],
+      ['*gumka* do włosów', 'резинка для волос', 'a hair band'],
+    ],
+    [
+      'Жвачка – guma do żucia. В аптеке слово gumka поймут как «презерватив», поэтому лучше уточнить: do włosów, do mazania.',
+      'Chewing gum is guma do żucia. Informally gumka is also a condom, so say which you mean: do włosów, do mazania.',
+    ]
+  ),
+  linijka: page(
+    [
+      'Prosty kawałek drewna albo plastiku z centymetrami. Także jeden rząd słów w tekście.',
+      'Прямая деревянная или пластиковая планка с сантиметрами. А ещё один ряд слов в тексте.',
+      'A straight piece of wood or plastic marked in centimetres. Also one row of words in a text.',
+    ],
+    [
+      ['drewniana *linijka*', 'деревянная линейка', 'a wooden ruler'],
+      ['zmierzyć *linijką*', 'измерить линейкой', 'to measure with a ruler'],
+      ['przeczytaj pierwszą *linijkę*', 'прочитай первую строчку', 'read the first line'],
+      ['wiersz ma osiem *linijek*', 'в стихотворении восемь строк', 'the poem has eight lines'],
+      ['błąd w drugiej *linijce*', 'ошибка во второй строке', 'a mistake in the second line'],
+    ],
+    [
+      [
+        'Proszę podpisać się w ostatniej *linijce*, pod datą.',
+        'Распишитесь, пожалуйста, в последней строке, под датой.',
+        'Please sign on the last line, under the date.',
+      ],
+      [
+        'Na jutrzejszą matematykę przynieście *linijkę*, ołówek i cyrkiel.',
+        'На завтрашнюю математику принесите линейку, карандаш и циркуль.',
+        'Bring a ruler, a pencil and a pair of compasses to tomorrow’s maths lesson.',
+      ],
+      [
+        'Mail od szefa miał dwie *linijki*, a analizowaliśmy go całą przerwę.',
+        'В письме шефа было две строчки, а мы анализировали его весь перерыв.',
+        'The email from our boss was two lines long, and we analysed it for the whole break.',
+      ],
+    ],
+    [
+      ['równo jak od *linijki*', 'ровно, как по линейке', 'as straight as if drawn with a ruler'],
+      ['kilka *linijek* tekstu', 'несколько строк текста', 'a few lines of text'],
+    ],
+    [
+      '«Читать между строк» – czytać między wierszami, а не linijkami. Тетрадь «в линейку» – zeszyt w linie.',
+      'To read between the lines is czytać między wierszami. Lined paper is papier w linie.',
+    ]
+  ),
+  nożyczki: page(
+    [
+      'Dwa połączone ostrza, którymi tnie się papier, materiał i włosy.',
+      'Два соединённых лезвия, которыми режут бумагу, ткань и волосы.',
+      'Two blades joined together, for cutting paper, cloth and hair.',
+    ],
+    [
+      ['ostre *nożyczki*', 'острые ножницы', 'sharp scissors'],
+      ['ciąć *nożyczkami*', 'резать ножницами', 'to cut with scissors'],
+      ['dwie pary *nożyczek*', 'двое ножниц', 'two pairs of scissors'],
+      ['ślad kleju na *nożyczkach*', 'след клея на ножницах', 'a smear of glue on the scissors'],
+    ],
+    [
+      [
+        'Pożycz mi *nożyczki*, muszę obciąć metkę.',
+        'Одолжи мне ножницы, надо срезать этикетку.',
+        'Lend me your scissors, I need to cut off the label.',
+      ],
+      [
+        'Dla dziecka wybierz *nożyczki* z zaokrąglonymi końcami.',
+        'Ребёнку возьми ножницы с закруглёнными концами.',
+        'For a child, choose scissors with rounded tips.',
+      ],
+      [
+        'Kiedy Dzejson bierze do ręki *nożyczki*, klientki przestają plotkować i wstrzymują oddech.',
+        'Когда Джейсон берёт в руки ножницы, клиентки перестают сплетничать и задерживают дыхание.',
+        'When Dzejson picks up his scissors, his customers stop gossiping and hold their breath.',
+      ],
+    ],
+    [
+      ['*nożyczki* do paznokci', 'маникюрные ножницы', 'nail scissors'],
+      ['*nożyczki* fryzjerskie', 'парикмахерские ножницы', 'hairdressing scissors'],
+    ],
+    [
+      'Большие, для сада или металла, – nożyce. Счёт: jedne nożyczki, dwie pary nożyczek.',
+      'Always plural: te nożyczki, dwie pary nożyczek. Big ones, for a hedge or metal, are nożyce.',
+    ]
+  ),
+  świadectwo: page(
+    [
+      'Dokument ze szkoły ze wszystkimi ocenami. Uczniowie dostają go w czerwcu, ostatniego dnia szkoły.',
+      'Школьный документ со всеми оценками. Его вручают в июне, в последний день учёбы.',
+      'A document from school with all your marks. Pupils get it in June, on the last day of school.',
+    ],
+    [
+      [
+        '*świadectwo* z czerwonym paskiem',
+        'табель отличника (с красной полосой)',
+        'a school report with honours (a red stripe)',
+      ],
+      ['oceny na *świadectwie*', 'оценки в табеле', 'the marks on your school report'],
+      ['kopia *świadectwa*', 'копия аттестата', 'a copy of the certificate'],
+      ['wrócić ze *świadectwem*', 'вернуться с табелем', 'to come home with your report'],
+      ['rozdanie *świadectw*', 'вручение табелей', 'the giving out of school reports'],
+    ],
+    [
+      [
+        'Do podania o pracę proszę dołączyć *świadectwo* ukończenia szkoły.',
+        'К заявлению о приёме на работу приложите, пожалуйста, свидетельство об окончании школы.',
+        'Please attach your school-leaving certificate to your job application.',
+      ],
+      [
+        'Po odejściu z firmy dostaje się *świadectwo* pracy.',
+        'При увольнении работник получает документ о своём стаже в фирме.',
+        'When you leave a company, you get a certificate of employment.',
+      ],
+      [
+        'Tata wciąż się chwali, że miał na *świadectwie* szóstkę. Z wuefu.',
+        'Папа всё ещё хвастается, что у него в табеле была шестёрка. По физкультуре.',
+        'Dad still boasts about the top mark on his school report. It was in PE.',
+      ],
+    ],
+    [
+      ['*świadectwo* dojrzałości', 'аттестат зрелости', 'a secondary-school leaving certificate'],
+      ['*świadectwo* pracy', 'документ о стаже от работодателя', 'a certificate of employment'],
+    ],
+    [
+      '«Свидетельство о рождении» – akt urodzenia, а справка – zaświadczenie. Świadectwo чаще всего школьное.',
+      'A birth certificate is akt urodzenia, and a certificate that you need for some office is a zaświadczenie.',
+    ]
+  ),
+  dyplom: page(
+    [
+      'Dokument po studiach albo nagroda na papierze, na przykład za pierwsze miejsce w zawodach.',
+      'Документ после вуза или бумажная награда, например за первое место в соревнованиях.',
+      'The document you get after university, or an award on paper, for example for coming first in a competition.',
+    ],
+    [
+      ['*dyplom* ukończenia studiów', 'диплом о высшем образовании', 'a degree certificate'],
+      ['praca bez *dyplomu*', 'работа без диплома', 'a job without a degree'],
+      ['lekarka z *dyplomem*', 'врач с дипломом', 'a qualified doctor'],
+      ['nazwisko na *dyplomie*', 'фамилия в дипломе', 'the name on the diploma'],
+      ['wręczyć *dyplomy*', 'вручить дипломы', 'to hand out the diplomas'],
+    ],
+    [
+      [
+        'Pierwszego dnia pracy proszę przynieść oryginał *dyplomu* i dowód osobisty.',
+        'В первый рабочий день принесите, пожалуйста, оригинал диплома и удостоверение личности.',
+        'On your first day at work please bring your original degree certificate and your ID card.',
+      ],
+      [
+        'Zapytaj na uczelni, czy twój zagraniczny *dyplom* będzie tu uznany.',
+        'Спроси в вузе, признают ли здесь твой иностранный диплом.',
+        'Ask at the university whether your foreign degree will be recognised here.',
+      ],
+      [
+        'Szarlotka dostała *dyplom* za sernik, a jury dostało przepis, ale bez jednego składnika.',
+        'Шарлотка получила диплом за творожный пирог, а жюри – рецепт, но без одного ингредиента.',
+        'Szarlotka got a diploma for her cheesecake, and the jury got the recipe, minus one ingredient.',
+      ],
+    ],
+    [
+      ['*dyplom* magistra', 'диплом магистра', 'a master’s degree'],
+      ['*dyplom* za pierwsze miejsce', 'грамота за первое место', 'a certificate for first place'],
+    ],
+    [
+      'После школы дают świadectwo, а не dyplom. «Диплом с отличием» – dyplom z wyróżnieniem, грамота за победу – тоже dyplom.',
+      'After school you get a świadectwo, after university a dyplom. With distinction is z wyróżnieniem.',
+    ]
+  ),
+  matura: page(
+    [
+      'Duży egzamin po liceum albo technikum. Bez niego nie można iść na studia.',
+      'Большой экзамен после лицея или техникума. Без него не поступить в вуз.',
+      'The big exams at the end of secondary school. Without them you can’t go to university.',
+    ],
+    [
+      ['zdać *maturę*', 'сдать матуру', 'to pass your school-leaving exams'],
+      ['*matura* z polskiego', 'матура по польскому', 'the school-leaving exam in Polish'],
+      ['uczyć się do *matury*', 'готовиться к матуре', 'to study for the final exams'],
+      ['wakacje po *maturze*', 'каникулы после матуры', 'the holidays after the final exams'],
+      ['tuż przed *maturą*', 'перед самой матурой', 'just before the final exams'],
+    ],
+    [
+      [
+        '*Matury* zaczynają się na początku maja, zaraz po długim weekendzie.',
+        'Матура начинается в начале мая, сразу после майских праздников.',
+        'The school-leaving exams start in early May, right after the long holiday weekend.',
+      ],
+      [
+        'Syn napisał *maturę* i śpi, a my wreszcie możemy włączyć telewizor.',
+        'Сын написал матуру и спит, а мы наконец-то можем включить телевизор.',
+        'Our son has sat his final exams and is asleep, and at last we can turn on the TV.',
+      ],
+      [
+        'Karolinie do dziś śni się, że za godzinę zaczyna się *matura* z fizyki.',
+        'Каролине до сих пор снится, что через час начнётся матура по физике.',
+        'Karolina still dreams that her physics final starts in an hour.',
+      ],
+    ],
+    [
+      ['*matura* próbna', 'пробная матура', 'mock final exams'],
+      ['wyniki *matury*', 'результаты матуры', 'final exam results'],
+      ['pisać *maturę*', 'писать матуру', 'to sit the final exams'],
+    ],
+    [
+      'Matura – сам экзамен, а аттестат о нём – świadectwo dojrzałości. «Матура по физике» – matura z fizyki, с предлогом z.',
+      'Zdawać maturę is to sit it, zdać maturę is to pass it. The subject takes z: matura z fizyki.',
+    ]
+  ),
 };

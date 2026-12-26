@@ -225,6 +225,59 @@ export const vocabulary: Word[] = [
     'a car boot (trunk)',
     'W *bagażniku* wożę koc, łopatę i jeden but, którego pary nikt nie widział.'
   ),
+  noun(
+    'kasownik',
+    'компостер в транспорте',
+    'a ticket validator',
+    'W tramwaju są cztery *kasowniki*. Trzy nie działają, a przy czwartym stoi cała wycieczka.'
+  ),
+  noun(
+    'kanar',
+    'контролёр в транспорте (разг.)',
+    'a ticket inspector (informal)',
+    '*Kanar* sprawdził wszystkim bilety, a potem zapytał, gdzie się wysiada na dworzec.',
+    { also: ['kontroler', 'kontroler biletów'] }
+  ),
+  noun(
+    'rondo',
+    'круговое движение, кольцо (на дороге)',
+    'a roundabout',
+    'Nie zdążyłam zjechać z *ronda*, więc robimy już trzecie kółko. Dzieci są zachwycone.',
+    { like: ['skrzyżowanie', 'pierścień', 'pierścionek'] }
+  ),
+  noun(
+    'hamulec',
+    'тормоз',
+    'a brake',
+    '*Hamulce* w moim rowerze słychać już na sąsiedniej ulicy, więc dzwonek nie jest mi potrzebny.',
+    { like: ['hamować'] }
+  ),
+  noun(
+    'kierownica',
+    'руль',
+    'a steering wheel, handlebars',
+    'Za *kierownicą* siedzi mój brat, ale skręcamy tam, gdzie każe babcia z tyłu.'
+  ),
+  noun(
+    'kask',
+    'шлем (для езды), каска',
+    'a helmet (for cycling, for work)',
+    'Kupiłam *kask* pod kolor roweru, a potem rower pod kolor butów.'
+  ),
+  noun(
+    'biletomat',
+    'автомат по продаже билетов',
+    'a ticket machine',
+    '*Biletomat* nie przyjął ani monet, ani karty. Chciał chyba tylko porozmawiać.',
+    { also: ['automat biletowy', 'automat z biletami'] }
+  ),
+  other(
+    'ulgowy',
+    'льготный (билет, тариф)',
+    'reduced-price, concessionary',
+    'Kasjerka od razu dała mi bilet *ulgowy*. Albo wyglądam bardzo młodo, albo bardzo staro.',
+    { also: ['zniżkowy'] }
+  ),
 ];
 
 export const gaps: Record<string, Gap> = {
@@ -368,6 +421,38 @@ export const gaps: Record<string, Gap> = {
     'Walizki nie zmieściły się w ___, więc jedna jedzie z nami na tylnym siedzeniu.',
     'bagażniku | plecaku | piekarniku',
   ],
+  kasownik: [
+    'Masz już papierowy bilet? To włóż go od razu do ___, bo bez stempla jest nieważny.',
+    'kasownika | plecaka | portfela',
+  ],
+  kanar: [
+    'Szukaj biletu, i to szybko! Do tramwaju wszedł ___ i od drzwi wypisuje mandaty.',
+    'kanar | turysta | listonosz',
+  ],
+  rondo: [
+    'Na ___ samochody jeżdżą dookoła wysepki, więc jeśli przegapisz zjazd, zrób jeszcze jedno kółko.',
+    'rondzie | moście | autostradzie',
+  ],
+  hamulec: [
+    'Rower jedzie świetnie, tylko nie chce się zatrzymać. Trzeba naprawić ___.',
+    'hamulec | bagażnik | dzwonek',
+  ],
+  kierownica: [
+    'Kierowca powinien trzymać ___ obiema rękami, a nie jedną, jak na filmach.',
+    'kierownicę | komórkę | mapę',
+  ],
+  kask: [
+    'Na rower zakładam ___. Nową głowę trudno kupić, nawet w internecie.',
+    'kask | plecak | szalik',
+  ],
+  biletomat: [
+    'Kasa na dworcu jest już zamknięta, więc bilet kupimy w ___ na peronie.',
+    'biletomacie | paczkomacie | bankomacie',
+  ],
+  ulgowy: [
+    'Jadę sam i mam ważną legitymację studencką, więc poproszę bilet ___.',
+    'ulgowy | normalny | grupowy',
+  ],
 };
 
 export const signs: Record<string, Sign> = {
@@ -406,4 +491,10 @@ export const signs: Record<string, Sign> = {
   ratusz: 'mdi:town-hall',
   ławka: 'mdi:bench-back',
   bagażnik: 'mdi:car-back',
+  kasownik: 'fa:ticket',
+  kanar: 'fa:id-badge',
+  rondo: 'fa:rotate',
+  hamulec: 'mdi:car-brake-parking',
+  kask: 'fa:helmet-safety',
+  biletomat: 'mdi:atm',
 };

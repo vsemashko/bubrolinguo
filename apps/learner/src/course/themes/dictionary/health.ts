@@ -1706,4 +1706,325 @@ export const entries: Record<string, Entry> = {
       ['rozdawać *ulotki*', 'раздавать листовки', 'to hand out flyers'],
     ]
   ),
+  przeziębienie: page(
+    [
+      'Lekka choroba: masz katar, kaszlesz i boli cię gardło.',
+      'Лёгкая болезнь с насморком, кашлем и больным горлом.',
+      'A mild illness with a runny nose, a cough and a sore throat.',
+    ],
+    [
+      ['zwykłe *przeziębienie*', 'обычная простуда', 'an ordinary cold'],
+      ['objawy *przeziębienia*', 'симптомы простуды', 'the symptoms of a cold'],
+      ['leżeć z *przeziębieniem*', 'лежать с простудой', 'to be in bed with a cold'],
+      [
+        'po *przeziębieniu* został mi kaszel',
+        'после простуды у меня остался кашель',
+        'I still have a cough after my cold',
+      ],
+      ['jesienne *przeziębienia*', 'осенние простуды', 'autumn colds'],
+    ],
+    [
+      [
+        'Poproszę coś na *przeziębienie*, ale bez recepty.',
+        'Дайте, пожалуйста, что-нибудь от простуды, но без рецепта.',
+        'I’d like something for a cold, please, but without a prescription.',
+      ],
+      [
+        'To tylko *przeziębienie*, za kilka dni wrócę do pracy.',
+        'Это просто простуда, через несколько дней я выйду на работу.',
+        'It’s only a cold, I’ll be back at work in a few days.',
+      ],
+      [
+        'Na *przeziębienie* babcia poleca miód, czosnek i szalik, najlepiej wszystko naraz.',
+        'От простуды бабушка советует мёд, чеснок и шарф, а лучше всё сразу.',
+        'For a cold, Grandma recommends honey, garlic and a scarf, preferably all at once.',
+      ],
+    ],
+    [
+      ['złapać *przeziębienie*', 'подхватить простуду', 'to catch a cold'],
+      ['lek na *przeziębienie*', 'лекарство от простуды', 'a cold remedy'],
+    ],
+    [
+      'Лекарство «от» простуды по-польски «на» простуду: lek na przeziębienie, coś na gardło.',
+      'A remedy “for” a cold takes na with the accusative: lek na przeziębienie, coś na gardło.',
+    ]
+  ),
+  grypa: page(
+    [
+      'Choroba z wysoką gorączką i bólem mięśni, najczęściej zimą.',
+      'Болезнь с высокой температурой и ломотой в мышцах. Начинается резко, чаще зимой.',
+      'An illness with a high fever and aching muscles. It comes on suddenly, mostly in winter.',
+    ],
+    [
+      ['chorować na *grypę*', 'болеть гриппом', 'to have the flu'],
+      ['szczepić się przeciw *grypie*', 'делать прививку от гриппа', 'to get a flu jab'],
+      ['objawy *grypy*', 'симптомы гриппа', 'flu symptoms'],
+      ['*grypa* żołądkowa', 'кишечный грипп', 'stomach flu'],
+      ['leżeć z *grypą*', 'лежать с гриппом', 'to be in bed with the flu'],
+    ],
+    [
+      [
+        'Na *grypę* możesz się zaszczepić nawet w aptece.',
+        'Прививку от гриппа можно сделать даже в аптеке.',
+        'You can even get your flu jab at a pharmacy.',
+      ],
+      [
+        'Połowa biura ma *grypę*, więc zebranie przenosimy na przyszły tydzień.',
+        'У половины офиса грипп, поэтому собрание переносим на следующую неделю.',
+        'Half the office has the flu, so we’re moving the meeting to next week.',
+      ],
+      [
+        'Po *grypie* długo czułem się słaby i nie miałem siły na sport.',
+        'После гриппа я долго чувствовал слабость, и на спорт не было сил.',
+        'After the flu I felt weak for a long time and had no energy for sport.',
+      ],
+    ],
+    [
+      ['zachorować na *grypę*', 'заболеть гриппом', 'to come down with the flu'],
+      ['sezon na *grypę*', 'сезон гриппа', 'flu season'],
+    ],
+    [
+      'Болеть «чем-то» – chorować na и винительный: chorować na grypę. Слово женского рода: ta grypa, ciężka grypa.',
+      'It takes na with the accusative: chorować na grypę, zachorować na grypę. Mam grypę is fine too.',
+    ]
+  ),
+  syrop: page(
+    [
+      'Gęsty, słodki płyn: lekarstwo na kaszel albo dodatek do naleśników.',
+      'Густая сладкая жидкость: лекарство от кашля или добавка к блинам.',
+      'A thick, sweet liquid: medicine for a cough or something to pour over pancakes.',
+    ],
+    [
+      ['*syrop* na kaszel', 'сироп от кашля', 'cough syrup'],
+      ['łyżka *syropu*', 'ложка сиропа', 'a spoonful of syrup'],
+      ['naleśniki z *syropem* klonowym', 'блины с кленовым сиропом', 'pancakes with maple syrup'],
+      ['witaminy w *syropie*', 'витамины в сиропе', 'vitamins in syrup form'],
+      ['*syropy* dla dzieci', 'детские сиропы', 'children’s syrups'],
+    ],
+    [
+      [
+        'Ten *syrop* trzeba brać po jedzeniu, a nie na pusty żołądek.',
+        'Этот сироп нужно принимать после еды, а не на пустой желудок.',
+        'Take this syrup after a meal, not on an empty stomach.',
+      ],
+      [
+        'Po otwarciu trzymaj ten *syrop* w lodówce, najwyżej miesiąc.',
+        'После вскрытия храни этот сироп в холодильнике, не дольше месяца.',
+        'Once it’s open, keep this syrup in the fridge, for a month at most.',
+      ],
+      [
+        'Szarlotka rozdaje wszystkim *syrop* z malin, ale puste butelki liczy bardzo dokładnie.',
+        'Шарлотка раздаёт всем малиновый сироп, но пустые бутылки считает очень тщательно.',
+        'Szarlotka gives everyone her raspberry syrup, but she counts the empty bottles very carefully.',
+      ],
+    ],
+    [
+      ['*syrop* z cebuli', 'луковый сироп', 'onion syrup, a home remedy'],
+      ['*syrop* z czarnego bzu', 'сироп из бузины', 'elderberry syrup'],
+    ],
+    [
+      'Густой малиновый сироп к чаю поляки часто называют sok: herbata z sokiem malinowym. Нальют именно сироп.',
+      'The thick raspberry syrup for tea is often called sok: herbata z sokiem malinowym. What you get is syrup, not juice.',
+    ]
+  ),
+  apteka: page(
+    [
+      'Sklep z lekami. Tylko tutaj zrealizujesz receptę.',
+      'Магазин лекарств. Лекарство по рецепту можно получить только здесь.',
+      'The shop where you buy medicines and collect prescriptions.',
+    ],
+    [
+      ['*apteka* całodobowa', 'круглосуточная аптека', 'a 24-hour pharmacy'],
+      ['iść do *apteki*', 'идти в аптеку', 'to go to the pharmacy'],
+      ['kupić coś w *aptece*', 'купить что-то в аптеке', 'to buy something at the chemist’s'],
+      [
+        'spotkajmy się przed *apteką*',
+        'встретимся перед аптекой',
+        'let’s meet in front of the pharmacy',
+      ],
+      [
+        'w centrum jest dużo *aptek*',
+        'в центре много аптек',
+        'there are lots of pharmacies in the centre',
+      ],
+    ],
+    [
+      [
+        'W *aptece* wystarczy podać kod recepty i PESEL.',
+        'В аптеке достаточно назвать код рецепта и PESEL.',
+        'At the pharmacy you only need to give the prescription code and your PESEL number.',
+      ],
+      [
+        'Przepraszam, gdzie tu jest najbliższa *apteka*?',
+        'Извините, где здесь ближайшая аптека?',
+        'Excuse me, where’s the nearest pharmacy?',
+      ],
+      [
+        'Szarlotka mówi „trochę mąki”, a u Teodora musi być jak w *aptece*: dwieście pięćdziesiąt trzy gramy.',
+        'Шарлотка говорит «немного муки», а у Теодора всё должно быть как в аптеке: двести пятьдесят три грамма.',
+        'Szarlotka says “a bit of flour”, but Teodor needs it exact to the gram: two hundred and fifty-three.',
+      ],
+    ],
+    [
+      ['*apteka* dyżurna', 'дежурная аптека', 'the duty pharmacy'],
+      ['dokładnie jak w *aptece*', 'точно как в аптеке', 'precise down to the last gram'],
+    ],
+    [
+      'Drogeria – не аптека: там шампунь, косметика и порошок. Лекарства по рецепту продаёт только apteka.',
+      'A drogeria isn’t a pharmacy: it sells shampoo, make-up and washing powder. For a prescription you need an apteka.',
+    ]
+  ),
+  dentysta: page(
+    [
+      'Idziesz do niego, kiedy boli cię ząb, a najlepiej trochę wcześniej.',
+      'К нему идут, когда болит зуб, а лучше бы немного раньше.',
+      'The person you see when you have toothache, or better still, a bit earlier.',
+    ],
+    [
+      ['iść do *dentysty*', 'идти к стоматологу', 'to go to the dentist'],
+      ['dobry *dentysta*', 'хороший стоматолог', 'a good dentist'],
+      [
+        'polecić komuś *dentystę*',
+        'посоветовать кому-то стоматолога',
+        'to recommend a dentist to somebody',
+      ],
+      [
+        'porozmawiać z *dentystą* o cenie',
+        'обсудить цену со стоматологом',
+        'to discuss the price with the dentist',
+      ],
+      [
+        '*dentyści* przyjmują do osiemnastej',
+        'стоматологи принимают до шести',
+        'the dentists see patients until six',
+      ],
+    ],
+    [
+      [
+        'Wizyta u *dentysty* kosztuje mniej, jeśli nie odkładasz jej latami.',
+        'Визит к стоматологу обойдётся дешевле, если не откладывать его годами.',
+        'A visit to the dentist costs less if you don’t put it off for years.',
+      ],
+      [
+        'Czy ten *dentysta* przyjmuje na NFZ, czy tylko prywatnie?',
+        'Этот стоматолог принимает по NFZ или только платно?',
+        'Does this dentist take NFZ patients or only private ones?',
+      ],
+      [
+        'Bociana mówi „aaa” u *dentysty* tak pięknie, że poczekalnia bije brawo.',
+        'Бочана так красиво говорит «ааа» у стоматолога, что в коридоре ей аплодируют.',
+        'Bociana says “aaah” at the dentist’s so beautifully that the waiting room applauds.',
+      ],
+    ],
+    [
+      ['przegląd u *dentysty*', 'осмотр у стоматолога', 'a dental check-up'],
+      ['bać się *dentysty*', 'бояться стоматолога', 'to be afraid of the dentist'],
+    ],
+    [
+      'К стоматологу – do dentysty, у стоматолога – u dentysty. Мужчина, а окончания женские: widzę dobrego dentystę.',
+      'He’s a man with feminine endings in the singular: widzę dobrego dentystę, z dobrym dentystą.',
+    ]
+  ),
+  okulista: page(
+    [
+      'Lekarz od oczu. Bada wzrok i wypisuje receptę na okulary.',
+      'Врач, который проверяет зрение и выписывает рецепт на очки.',
+      'A doctor who tests your eyesight and prescribes glasses.',
+    ],
+    [
+      ['wizyta u *okulisty*', 'приём у окулиста', 'an eye appointment'],
+      ['*okulista* dziecięcy', 'детский окулист', 'a children’s eye doctor'],
+      [
+        'zapytaj *okulistę* o soczewki',
+        'спроси окулиста про линзы',
+        'ask the eye doctor about contact lenses',
+      ],
+      ['rozmowa z *okulistą*', 'разговор с окулистом', 'a talk with the eye doctor'],
+      ['kolejki do *okulistów*', 'очереди к окулистам', 'waiting lists for eye doctors'],
+    ],
+    [
+      [
+        'Coraz gorzej widzę z daleka, muszę się zapisać do *okulisty*.',
+        'Я всё хуже вижу вдаль, надо записаться к окулисту.',
+        'My distance vision is getting worse, so I need to make an appointment with an eye doctor.',
+      ],
+      [
+        '*Okulista* powiedział, że oczy mam zdrowe, tylko litery w umowach są za małe.',
+        'Окулист сказал, что глаза у меня здоровые, просто буквы в договорах слишком мелкие.',
+        'The eye doctor said my eyes are fine, it’s the print in contracts that’s too small.',
+      ],
+      [
+        'Po kroplach od *okulisty* przez kilka godzin nie wolno prowadzić samochodu.',
+        'После капель у окулиста несколько часов нельзя водить машину.',
+        'After the eye doctor’s drops you mustn’t drive for a few hours.',
+      ],
+    ],
+    [
+      ['iść do *okulisty*', 'идти к окулисту', 'to go to the eye doctor'],
+      ['kontrola u *okulisty*', 'проверка у окулиста', 'an eye check-up'],
+    ],
+    [
+      'Зрение проверяет okulista, а очки делает optyk. Okularnik – это очкарик.',
+      'The okulista examines your eyes, the optyk makes your glasses.',
+    ]
+  ),
+  znieczulenie: page(
+    [
+      'Zastrzyk albo lek, dzięki któremu zabieg nie boli.',
+      'Укол или лекарство, после которого лечат без боли.',
+      'A jab or a drug that stops you feeling pain during treatment.',
+    ],
+    [
+      ['*znieczulenie* miejscowe', 'местная анестезия', 'a local anaesthetic'],
+      [
+        'zabieg w *znieczuleniu* ogólnym',
+        'операция под общим наркозом',
+        'a procedure under general anaesthetic',
+      ],
+      [
+        'leczyć ząb bez *znieczulenia*',
+        'лечить зуб без анестезии',
+        'to have a tooth treated without an anaesthetic',
+      ],
+      [
+        'tuż przed *znieczuleniem* trochę się bałam',
+        'прямо перед уколом я немного боялась',
+        'I was a bit scared just before the jab',
+      ],
+      [
+        'podać pacjentowi *znieczulenie*',
+        'сделать пациенту обезболивание',
+        'to give a patient an anaesthetic',
+      ],
+    ],
+    [
+      [
+        'Czy *znieczulenie* jest w cenie, czy trzeba dopłacić?',
+        'Анестезия входит в цену или нужно доплатить?',
+        'Is the anaesthetic included, or do I have to pay extra?',
+      ],
+      [
+        '*Znieczulenie* przestanie działać za dwie godziny, do tego czasu proszę uważać na język.',
+        'Анестезия отойдёт через два часа, а до тех пор осторожнее с языком.',
+        'The anaesthetic will wear off in two hours. Until then, be careful not to bite your tongue.',
+      ],
+      [
+        'Szefowa powiedziała bez *znieczulenia*: projekt jest do poprawki, od pierwszej strony.',
+        'Начальница сказала прямо, без наркоза: проект надо переделать, с первой страницы.',
+        'The boss didn’t sugar-coat it: the project needs redoing, from page one.',
+      ],
+    ],
+    [
+      ['*znieczulenie* przestaje działać', 'анестезия отходит', 'the anaesthetic is wearing off'],
+      [
+        'powiedzieć coś bez *znieczulenia*',
+        'сказать что-то напрямик, не смягчая',
+        'to say something without sugar-coating it',
+      ],
+    ],
+    [
+      'Похожее znieczulica – совсем о другом: это чёрствость, равнодушие людей к чужой беде.',
+      'Don’t confuse it with znieczulica: that’s people’s indifference to somebody else’s trouble.',
+    ]
+  ),
 };

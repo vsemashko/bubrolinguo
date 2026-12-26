@@ -246,6 +246,48 @@ export const vocabulary: Word[] = [
     'youth',
     'W *młodości* pan Rudek podobno tańczył i nawet się przy tym uśmiechał.'
   ),
+  noun(
+    'teść',
+    'тесть, свёкор',
+    'a father-in-law',
+    '*Teść* chwali mój bigos, ale po dokładkę sięga tylko do garnka teściowej.',
+    { like: ['szwagier', 'zięć'] }
+  ),
+  noun(
+    'szwagier',
+    'шурин, деверь, муж сестры',
+    'a brother-in-law',
+    '*Szwagier* powiedział, że naprawi kran w pięć minut. To było w sobotę, dziś jest środa.',
+    { like: ['teść', 'zięć'] }
+  ),
+  noun(
+    'szwagierka',
+    'золовка, свояченица, жена брата',
+    'a sister-in-law',
+    '*Szwagierka* pyta przez telefon, kiedy wpadniemy, a w tle słyszę, że brat już chowa ciasto.',
+    { also: ['bratowa'], like: ['synowa', 'teściowa'] }
+  ),
+  noun(
+    'narzeczony',
+    'жених',
+    'a fiancé',
+    'Mój *narzeczony* zna już moją mamę, moje wady i nasz wspólny kredyt. Można brać ślub.',
+    { like: ['chłopak', 'partner', 'narzeczona'] }
+  ),
+  noun(
+    'narzeczona',
+    'невеста',
+    'a fiancée',
+    'Moja *narzeczona* zaplanowała wesele w tabeli. Ja jestem w wierszu czterdziestym drugim.',
+    { like: ['dziewczyna', 'panna', 'narzeczony'] }
+  ),
+  noun(
+    'chrzest',
+    'крещение, крестины',
+    'a christening, a baptism',
+    'Na *chrzest* syna przyjechała cała rodzina, nawet wujek z Kanady.',
+    { also: ['chrzciny'] }
+  ),
 ];
 
 export const gaps: Record<string, Gap> = {
@@ -401,6 +443,30 @@ export const gaps: Record<string, Gap> = {
     'W ___ dziadek tańczył do rana, a teraz zasypia w fotelu przed wiadomościami.',
     'młodości | starości | przyszłości',
   ],
+  teść: [
+    'Ojciec mojej żony to mój ___, ale na ryby jeździmy jak dwaj koledzy.',
+    'teść | zięć | wujek',
+  ],
+  szwagier: [
+    'Moja siostra wyszła za mąż i mam teraz ___, który zna się absolutnie na wszystkim.',
+    'szwagra | zięcia | teścia',
+  ],
+  szwagierka: [
+    'Mój brat się ożenił, więc mam wreszcie ___, z którą mogę na niego narzekać.',
+    'szwagierkę | synową | teściową',
+  ],
+  narzeczony: [
+    'Ten wysoki to jeszcze nie mąż mojej siostry, tylko ___. Ślub biorą dopiero w czerwcu.',
+    'narzeczony | kuzyn | szwagier',
+  ],
+  narzeczona: [
+    'Zapytał, ona powiedziała „tak” i dostała pierścionek, więc to już nie jego dziewczyna, tylko ___.',
+    'narzeczona | koleżanka | siostra',
+  ],
+  chrzest: [
+    'Siostra urodziła synka. W niedzielę jest jego ___ i to ja będę matką chrzestną.',
+    'chrzest | ślub | egzamin',
+  ],
 };
 
 export const signs: Record<string, Sign> = {
@@ -442,4 +508,7 @@ export const signs: Record<string, Sign> = {
   wierny: 'mdi:dog',
   'przyjaźnić się': 'mdi:human-greeting-proximity',
   młodość: 'mdi:skateboard',
+  narzeczony: 'fa:champagne-glasses',
+  narzeczona: 'mdi:head-heart',
+  chrzest: 'fa:church',
 };

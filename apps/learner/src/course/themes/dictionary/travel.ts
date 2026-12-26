@@ -1529,4 +1529,285 @@ export const entries: Record<string, Entry> = {
       'In everyday speech it’s usually shorter: jechać stopem, łapać stopa.',
     ]
   ),
+  odlot: page(
+    [
+      'Chwila, kiedy samolot wyrusza w drogę. Na tablicy na lotnisku odloty są osobno, przyloty osobno.',
+      'Момент, когда самолёт отправляется. На табло в аэропорту вылеты отдельно, прилёты отдельно.',
+      'The moment a plane leaves. On the airport board departures and arrivals are listed separately.',
+    ],
+    [
+      ['godzina *odlotu*', 'время вылета', 'the departure time'],
+      ['*odlot* o szóstej rano', 'вылет в шесть утра', 'departure at six in the morning'],
+      ['tuż przed *odlotem*', 'перед самым вылетом', 'just before departure'],
+      [
+        '*odloty* na górze, przyloty na dole',
+        'вылеты наверху, прилёты внизу',
+        'departures upstairs, arrivals downstairs',
+      ],
+      ['tablica *odlotów*', 'табло вылетов', 'the departures board'],
+    ],
+    [
+      [
+        '*Odlot* naszego samolotu opóźni się o czterdzieści minut.',
+        'Вылет нашего самолёта задержится на сорок минут.',
+        'The departure of our plane will be delayed by forty minutes.',
+      ],
+      [
+        'Godzinę przed *odlotem* zamykają odprawę bagażu, więc lepiej się pospieszmy.',
+        'За час до вылета закрывают приём багажа, так что давайте поторопимся.',
+        'They close the baggage drop an hour before departure, so we’d better hurry.',
+      ],
+      [
+        'Karolina tak długo żegnała się z babcią, że przegapiła *odlot*.',
+        'Каролина так долго прощалась с бабушкой, что пропустила вылет.',
+        'Karolina spent so long saying goodbye to her grandmother that she missed her flight.',
+      ],
+    ],
+    [
+      ['hala *odlotów*', 'зал вылета', 'the departures hall'],
+      ['opóźniony *odlot*', 'задержанный вылет', 'a delayed departure'],
+    ],
+    [
+      'Разговорное Ale odlot! – это «Улёт!», восторг, а не самолёт. На дорожных знаках у аэропорта – odloty и przyloty.',
+      'Said with a sigh of delight, Ale odlot! means “Awesome!” and has nothing to do with planes.',
+    ]
+  ),
+  przylot: page(
+    [
+      'Chwila, kiedy samolot dociera na miejsce. Kto odbiera gości z lotniska, szuka na tablicy tego słowa.',
+      'Момент, когда самолёт прибывает. Это слово ищет на табло тот, кто приехал в аэропорт встречать гостей.',
+      'The moment a plane gets there. It’s the word to look for on the board when you’re picking somebody up.',
+    ],
+    [
+      ['data *przylotu*', 'дата прилёта', 'the arrival date'],
+      ['zaraz po *przylocie*', 'сразу после прилёта', 'right after landing'],
+      ['czekać na *przylot*', 'ждать прилёта', 'to wait for the plane to arrive'],
+      ['przed *przylotem* gości', 'перед прилётом гостей', 'before the guests fly in'],
+      ['hala *przylotów*', 'зал прилёта', 'the arrivals hall'],
+    ],
+    [
+      [
+        'Zadzwoń do mnie zaraz po *przylocie*, odbiorę cię z lotniska.',
+        'Позвони мне сразу после прилёта, я заберу тебя из аэропорта.',
+        'Call me as soon as you land and I’ll pick you up from the airport.',
+      ],
+      [
+        'Na tablicy *przylotów* nasz samolot raz jest, a raz go nie ma.',
+        'На табло прилётов наш самолёт то есть, то его нет.',
+        'On the arrivals board our plane keeps appearing and disappearing.',
+      ],
+      [
+        'Kierowca czekał przy *przylotach* z kartką, a profesor przeczytał ją z ciekawością i poszedł dalej.',
+        'Водитель ждал у выхода с табличкой, а профессор с интересом её прочитал и пошёл дальше.',
+        'The driver was waiting at arrivals with a sign. The professor read it with interest and walked on.',
+      ],
+    ],
+    [
+      ['planowana godzina *przylotu*', 'плановое время прилёта', 'the scheduled arrival time'],
+      ['*przylot* z opóźnieniem', 'прилёт с опозданием', 'a delayed arrival'],
+    ],
+    [
+      'Przylot бывает только по воздуху. На табло поездов и автобусов стоит слово przyjazdy.',
+      'Przylot is only for flying. On the board for trains and buses the word is przyjazdy.',
+    ]
+  ),
+  pensjonat: page(
+    [
+      'Nieduży dom z pokojami dla turystów, często prowadzony przez jedną rodzinę.',
+      'Небольшой дом с комнатами для туристов, часто семейный и почти всегда с завтраком.',
+      'A small house with rooms for tourists, often run by a family and nearly always with breakfast.',
+    ],
+    [
+      ['*pensjonat* nad morzem', 'гостевой дом у моря', 'a guest house by the sea'],
+      ['pokój w *pensjonacie*', 'комната в гостевом доме', 'a room in a guest house'],
+      ['właścicielka *pensjonatu*', 'хозяйка гостевого дома', 'the owner of the guest house'],
+      ['ogród za *pensjonatem*', 'сад за гостевым домом', 'the garden behind the guest house'],
+      [
+        'w górach jest dużo *pensjonatów*',
+        'в горах много гостевых домов',
+        'there are lots of guest houses in the mountains',
+      ],
+    ],
+    [
+      [
+        'Ten *pensjonat* jest czysty, cichy i pięć minut od plaży.',
+        'Этот гостевой дом чистый, тихий и в пяти минутах от пляжа.',
+        'This guest house is clean, quiet and five minutes from the beach.',
+      ],
+      [
+        'W małym *pensjonacie* gospodyni pyta rano, czy się wyspaliśmy, i czeka na szczegóły.',
+        'В маленьком гостевом доме хозяйка утром спрашивает, выспались ли мы, и ждёт подробностей.',
+        'In a small guest house the landlady asks in the morning whether we slept well, and waits for details.',
+      ],
+      [
+        'Pan Rudek wybrał *pensjonat* bez dzieci, bez basenu i bez innych gości.',
+        'Рудек выбрал гостевой дом без детей, без бассейна и без других гостей.',
+        'Rudek chose a guest house with no children, no pool and no other guests.',
+      ],
+    ],
+    [
+      ['prowadzić *pensjonat*', 'держать гостевой дом', 'to run a guest house'],
+      ['rodzinny *pensjonat*', 'семейный гостевой дом', 'a family guest house'],
+    ],
+    [
+      'Польский pensjonat – это скорее маленькая гостиница, а не большой дом отдыха. Пансионат для пожилых – dom seniora.',
+      'It has nothing to do with a pension: that is emerytura.',
+    ]
+  ),
+  recepcja: page(
+    [
+      'Miejsce przy wejściu do hotelu albo biura, gdzie witają gości, dają klucz i odpowiadają na pytania.',
+      'Место у входа в гостиницу или офис, где встречают гостей, дают ключ и отвечают на вопросы.',
+      'The place by the entrance of a hotel or an office where they greet you, give you a key and answer questions.',
+    ],
+    [
+      [
+        'proszę zejść do *recepcji*',
+        'спуститесь, пожалуйста, на ресепшен',
+        'please come down to reception',
+      ],
+      [
+        '*recepcja* czynna całą dobę',
+        'ресепшен работает круглосуточно',
+        'reception is open 24 hours',
+      ],
+      ['zadzwonić na *recepcję*', 'позвонить на ресепшен', 'to call reception'],
+      [
+        'tuż za *recepcją* jest winda',
+        'сразу за стойкой администратора – лифт',
+        'the lift is just past reception',
+      ],
+    ],
+    [
+      [
+        'Bagaż może pani zostawić w *recepcji* do piętnastej.',
+        'Вы можете оставить багаж на ресепшене до трёх часов.',
+        'You can leave your luggage at reception until three o’clock.',
+      ],
+      [
+        'Poskarżyłem się w *recepcji*, że w pokoju jest za cicho i nie mogę zasnąć.',
+        'Я пожаловался на ресепшене, что в номере слишком тихо и я не могу уснуть.',
+        'I complained at reception that my room was too quiet and I couldn’t get to sleep.',
+      ],
+      [
+        'W tym biurowcu goście wpisują się w *recepcji* i dostają przepustkę.',
+        'В этом бизнес-центре посетители записываются на ресепшене и получают пропуск.',
+        'In this office building visitors sign in at reception and get a pass.',
+      ],
+    ],
+    [
+      ['pracować w *recepcji*', 'работать на ресепшене', 'to work at reception'],
+      ['*recepcja* hotelu', 'ресепшен гостиницы', 'the hotel reception'],
+    ],
+    [
+      'Не путать с recepta – рецептом от врача. А в поликлинике вместо recepcja обычно rejestracja.',
+      'Don’t mix it up with recepta, a prescription. And a wedding reception is wesele or przyjęcie.',
+    ]
+  ),
+  'zameldować się': page(
+    [
+      'W hotelu: podać nazwisko i dostać klucz. W urzędzie: podać adres, pod którym się mieszka.',
+      'В гостинице: назвать фамилию и получить ключ. В ведомстве: сообщить адрес, по которому живёшь.',
+      'At a hotel: to give your name and get your key. At an office: to give the address where you live.',
+    ],
+    [
+      ['chcę *się zameldować*', 'я хочу заселиться', 'I’d like to check in'],
+      [
+        '*zameldowaliśmy się* po południu',
+        'мы заселились после обеда',
+        'we checked in in the afternoon',
+      ],
+      [
+        '*zamelduj się* na pobyt czasowy',
+        'оформи временную регистрацию',
+        'register as a temporary resident',
+      ],
+      [
+        'goście *meldują się* od czternastej',
+        'гости заселяются с двух часов',
+        'guests check in from two o’clock',
+      ],
+      ['gdzie pani *się zameldowała*?', 'где вы прописались?', 'where did you register?'],
+    ],
+    [
+      [
+        'W hotelu *zameldujemy się* dopiero wieczorem, bo pociąg mamy o szóstej.',
+        'В отель мы заселимся только вечером: поезд у нас в шесть.',
+        'We won’t check into the hotel until the evening, because our train is at six.',
+      ],
+      [
+        'Żeby *zameldować się* na pobyt stały, trzeba iść do urzędu gminy albo złożyć wniosek przez internet.',
+        'Чтобы оформить постоянную регистрацию, нужно пойти в администрацию гмины или подать заявление через интернет.',
+        'To register as a permanent resident, you go to the local council office or apply online.',
+      ],
+      [
+        'Bociana *zameldowała się* z sześcioma walizkami, na jedną noc.',
+        'Бочана заселилась с шестью чемоданами, на одну ночь.',
+        'Bociana checked in with six suitcases, for one night.',
+      ],
+    ],
+    [
+      ['*zameldować się* w hotelu', 'заселиться в отель', 'to check into a hotel'],
+      [
+        '*zameldować się* pod nowym adresem',
+        'прописаться по новому адресу',
+        'to register at your new address',
+      ],
+    ],
+    [
+      '«Зарегистрироваться на рейс» – odprawić się. Zameldować się можно в гостинице или по адресу.',
+      'For a flight the verb is odprawić się. Zameldować się is for a hotel or a home address.',
+    ]
+  ),
+  'wymeldować się': page(
+    [
+      'Oddać klucz, zapłacić i wyjechać z hotelu. W urzędzie: zgłosić, że już się tu nie mieszka.',
+      'Сдать ключ, расплатиться и уехать из гостиницы. В ведомстве: сообщить, что больше здесь не живёшь.',
+      'To hand in your key, pay and leave the hotel. At an office: to report that you no longer live there.',
+    ],
+    [
+      [
+        'muszę *się wymeldować* do jedenastej',
+        'мне нужно выехать до одиннадцати',
+        'I have to check out by eleven',
+      ],
+      ['*wymeldowaliśmy się* rano', 'мы выехали утром', 'we checked out in the morning'],
+      ['goście już *się wymeldowali*', 'гости уже выехали', 'the guests have already checked out'],
+      ['*wymelduję się* jutro', 'я выеду завтра', 'I’ll check out tomorrow'],
+      [
+        '*wymelduj się* ze starego adresu',
+        'выпишись со старого адреса',
+        'deregister from your old address',
+      ],
+    ],
+    [
+      [
+        'Chciałabym *się wymeldować* i zapłacić za parking.',
+        'Я хотела бы выехать и оплатить парковку.',
+        'I’d like to check out and pay for the parking.',
+      ],
+      [
+        'Goście spod dwunastki *wymeldowali się* tak cicho, że śniadanie czekało na nich do południa.',
+        'Гости из двенадцатого номера выехали так тихо, что завтрак ждал их до полудня.',
+        'The guests in room twelve checked out so quietly that their breakfast waited for them until noon.',
+      ],
+      [
+        'Sprzedaliśmy mieszkanie, więc musimy *się wymeldować* w urzędzie gminy.',
+        'Мы продали квартиру, поэтому нужно выписаться в администрации гмины.',
+        'We’ve sold our flat, so we have to deregister at the local council office.',
+      ],
+    ],
+    [
+      ['*wymeldować się* z hotelu', 'выехать из отеля', 'to check out of a hotel'],
+      [
+        '*wymeldować się* z pobytu stałego',
+        'сняться с постоянной регистрации',
+        'to deregister as a permanent resident',
+      ],
+    ],
+    [
+      '«Выписаться из больницы» – wyjść ze szpitala или wypisać się. Wymeldować się можно из гостиницы и с адреса.',
+      'You check out z hotelu, but check in w hotelu. Leaving hospital is wyjść ze szpitala.',
+    ]
+  ),
 };

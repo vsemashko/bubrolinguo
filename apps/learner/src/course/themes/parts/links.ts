@@ -212,6 +212,23 @@ export const vocabulary: Word[] = [
     'Wszedłem do piwnicy i stoję. Po co ja tu *właściwie* przyszedłem?',
     { also: ['w zasadzie', 'w sumie'], like: ['w ogóle', 'zresztą'] }
   ),
+  other(
+    'w razie czego',
+    'если что, в случае чего',
+    'if anything comes up, if need be',
+    '*W razie czego* dzwoń. Telefon mam wyciszony, ale do świąt na pewno oddzwonię.',
+    {
+      also: ['jakby co', 'gdyby coś', 'w razie potrzeby'],
+      like: ['na wszelki wypadek', 'w razie potrzeby'],
+    }
+  ),
+  other(
+    'od czasu do czasu',
+    'время от времени, иногда',
+    'from time to time, now and then',
+    '*Od czasu do czasu* gotuję coś zdrowego, żeby pizza nie czuła się zbyt pewnie.',
+    { also: ['czasami', 'czasem', 'co jakiś czas', 'niekiedy', 'raz na jakiś czas'] }
+  ),
 ];
 
 export const gaps: Record<string, Gap> = {
@@ -330,6 +347,14 @@ export const gaps: Record<string, Gap> = {
     'Co rano mówimy sobie dzień dobry, a ___ nie wiem, jak ten pan ma na imię.',
     'właściwie | punktualnie | wzajemnie',
   ],
+  'w razie czego': [
+    'Pralka powinna działać, a ___ proszę dzwonić, mój numer jest na gwarancji.',
+    'w razie czego | raz na zawsze | na pamięć',
+  ],
+  'od czasu do czasu': [
+    'Nie biegam codziennie, tylko ___, zwykle kiedy ucieka mi autobus.',
+    'od czasu do czasu | od rana do wieczora | z dnia na dzień',
+  ],
 };
 
 export const signs: Record<string, Sign> = {
@@ -364,4 +389,6 @@ export const signs: Record<string, Sign> = {
   zresztą: 'mdi:hand-wave',
   inaczej: 'mdi:shuffle-disabled',
   właściwie: 'mdi:check-decagram',
+  'w razie czego': 'fa:life-ring',
+  'od czasu do czasu': 'mdi:metronome-tick',
 };

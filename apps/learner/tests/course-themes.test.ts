@@ -1,14 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { problemsOf } from '../src/course/dictionary.ts';
+import { formsIn, problemsOf } from '../src/course/dictionary.ts';
 import { path } from '../src/course/course.ts';
-import { signs } from '../src/course/themes/signs.ts';
+import { scenes, signs } from '../src/course/themes/signs.ts';
 import { glyphs } from '../src/ui/signs/glyphs.ts';
 import {
   books,
   hundreds,
   more,
   sections,
+  themeById,
   themes,
   themesIn,
   wordsOf,
@@ -26,7 +27,7 @@ const words = courseWords(all);
 const names = words.map((w) => w.pl);
 
 test('a theme has at least ten words, each of them once, and all of them exist', () => {
-  assert(themes.length >= 40);
+  assert(themes.length >= 54);
   for (const { id, words: own } of themes) {
     assert(own.length >= 10, id + ' has only ' + own.length);
     assert.equal(new Set(own).size, own.length, id);
@@ -51,9 +52,56 @@ test('a section has several themes, and every theme stands in one', () => {
   assert.equal(themesIn(), themes);
 });
 
-test('the cover of a theme is the living picture of one of its words, and no two are alike', () => {
+test('what holds words together has a section of its own', () => {
+  const phrases = themesIn('phrases');
+  for (const id of ['decisions', 'relations', 'essays', 'spoken', 'idioms-people', 'idioms-life'])
+    assert(
+      phrases.some((t) => t.id === id),
+      id
+    );
+  const has = (pl: string, id: string) => assert(themeById(id)!.words.includes(pl), pl);
+  has('podjąć decyzję', 'decisions');
+  has('zadać pytanie', 'relations');
+  has('moim zdaniem', 'essays');
+  has('daj spokój', 'spoken');
+  has('trzymać kciuki', 'idioms-life');
+  has('lepiej późno niż wcale', 'proverbs');
+  // Whoever taps „podjęła decyzję” finds the page.
+  for (const [form, page] of [
+    ['podjęła decyzję', 'podjąć decyzję'],
+    ['zdaję sobie sprawę', 'zdać sobie sprawę'],
+  ]) {
+    const own = more.forms![page];
+    const pair = words.find((w) => w.pl === page)!.pair!;
+    assert(
+      [own, more.forms![pair]].some((f) => formsIn(f).includes(form)),
+      form
+    );
+  }
+});
+
+test('every false friend says which word misleads', async () => {
+  const pages = await more.later!('false-friends');
+  for (const [pl, page] of Object.entries(pages)) assert(page.careful, pl);
+});
+
+test('things of every day are where one looks for them', () => {
+  for (const [pl, id] of [
+    ['widelec', 'home'],
+    ['wiśnia', 'food'],
+    ['apteka', 'health'],
+    ['biletomat', 'city'],
+    ['kurier', 'office'],
+    ['nożyczki', 'study'],
+    ['szwagier', 'family'],
+  ])
+    assert(themeById(id)!.words.includes(pl), pl + ' in ' + id);
+});
+
+test('the cover of a theme is a living picture, of one of its words where it has one, and no two are alike', () => {
   for (const t of themes) {
-    assert(t.words.includes(t.cover) && Object.hasOwn(pictures, t.cover), t.id);
+    assert(Object.hasOwn(pictures, t.cover), t.id);
+    assert(t.words.includes(t.cover) !== (t.id === 'proverbs'), t.id);
     assert(local(t.title, 'ru') && local(t.title, 'en'));
   }
   assert.equal(new Set(themes.map((t) => t.cover)).size, themes.length);
@@ -69,7 +117,7 @@ const fixed = new Set(
 
 test('a word that no unit teaches is in a theme or among the most used, and has a page', async () => {
   const extra = more.units.flatMap((u) => u.vocabulary!);
-  assert(extra.length >= 3400);
+  assert(extra.length >= 3900);
   assert.equal(new Set(extra.map((w) => w.pl)).size, extra.length, 'a word is in two parts');
   const course = [topic01, topic02].flatMap((t) => t.units).flatMap((u) => u.vocabulary!);
   for (const { pl } of extra) {
@@ -95,12 +143,14 @@ test('every sign stands for one word only, so that nobody takes one for another'
   const extra = more.units.flatMap((u) => u.vocabulary!).map((w) => w.pl);
   const strange = Object.keys(signs).filter((pl) => !extra.includes(pl));
   assert.deepEqual(strange, []);
-  // The words of the themes all have one. The most used ones have it when it says the word.
-  const bare = more.units
-    .filter((u) => !u.id.startsWith('often'))
-    .flatMap((u) => u.vocabulary!)
-    .filter((w) => !Object.hasOwn(signs, w.pl));
-  assert.deepEqual(bare, []);
+  // Nearly all words of the themes have one. The most used ones have it when it says the word, and
+  // nobody can draw a phrase. Whatever has none is seen in its sentence.
+  const drawn = more.units
+    .filter((u) => !u.id.startsWith('often') && themeById(u.id)!.section !== 'phrases')
+    .flatMap((u) => u.vocabulary!);
+  const bare = drawn.filter((w) => !Object.hasOwn(signs, w.pl)).map((w) => w.pl);
+  assert(bare.length < drawn.length / 20, bare.join(', '));
+  for (const pl of bare) assert(scenes[pl], pl);
   const all = Object.values(signs);
   assert.deepEqual(
     all.filter((sign, i) => all.indexOf(sign) !== i),

@@ -1541,4 +1541,178 @@ export const entries: Record<string, Entry> = {
       'It is a colloquial word. “We all chipped in” is zrzuciliśmy się.',
     ]
   ),
+  płatność: page(
+    [
+      'Oddanie pieniędzy za towar albo usługę: kartą, przelewem, BLIK-iem.',
+      'Передача денег за товар или услугу: картой, переводом, через BLIK. Слово с терминала и из счёта.',
+      'Giving money for goods or a service. It’s the word you see on card terminals and invoices.',
+    ],
+    [
+      ['*płatność* kartą', 'оплата картой', 'payment by card'],
+      ['termin *płatności*', 'срок оплаты', 'the payment deadline'],
+      ['kłopot z *płatnością*', 'проблема с оплатой', 'trouble with a payment'],
+      ['potwierdzić *płatność*', 'подтвердить платёж', 'to confirm a payment'],
+      ['*płatności* przez internet', 'онлайн-платежи', 'online payments'],
+    ],
+    [
+      [
+        'Termin *płatności* minął wczoraj, proszę zrobić przelew jeszcze dziś.',
+        'Срок оплаты истёк вчера, сделайте, пожалуйста, перевод ещё сегодня.',
+        'The payment was due yesterday, so please make the transfer today.',
+      ],
+      [
+        'Bank prosi, żebym potwierdziła *płatność* w aplikacji, a telefon leży w domu.',
+        'Банк просит подтвердить платёж в приложении, а телефон лежит дома.',
+        'The bank wants me to confirm the payment in the app, and my phone is at home.',
+      ],
+      [
+        'Przy *płatności* gotówką pani w kiosku robi minę, jakby zobaczyła dinozaura.',
+        'Когда платишь наличными, у продавщицы в киоске такое лицо, будто она увидела динозавра.',
+        'When you pay in cash, the woman at the kiosk looks as if she’d seen a dinosaur.',
+      ],
+    ],
+    [
+      ['*płatność* przy odbiorze', 'оплата при получении', 'payment on delivery'],
+      ['*płatność* zbliżeniowa', 'бесконтактная оплата', 'contactless payment'],
+      ['*płatność* z góry', 'предоплата', 'payment in advance'],
+    ],
+    [
+      'Сумма, которую берут за услугу, – opłata: opłata za parking. А płatność – сам платёж: płatność kartą.',
+      'The amount charged for a service is opłata: opłata za parking. Płatność is the act of paying: płatność kartą.',
+    ]
+  ),
+  abonament: page(
+    [
+      'Stała opłata, zwykle co miesiąc, za coś, z czego korzystasz bez przerwy: telefon, internet, telewizję.',
+      'Постоянная плата, обычно раз в месяц, за то, чем пользуешься всё время: телефон, интернет, телевидение.',
+      'A regular payment, usually monthly, for something you use all the time: a phone, the internet, TV.',
+    ],
+    [
+      ['telefon na *abonament*', 'телефон по контракту', 'a phone on contract'],
+      ['zrezygnować z *abonamentu*', 'отказаться от подписки', 'to cancel a subscription'],
+      ['rozmowy są w *abonamencie*', 'звонки входят в тариф', 'calls are included in the plan'],
+      [
+        'telefon razem z *abonamentem*',
+        'телефон вместе с контрактом',
+        'a phone together with a plan',
+      ],
+      ['porównać *abonamenty*', 'сравнить тарифы', 'to compare plans'],
+    ],
+    [
+      [
+        'Chcę przedłużyć *abonament* na kolejny rok, ale taniej niż teraz.',
+        'Хочу продлить контракт ещё на год, но дешевле, чем сейчас.',
+        'I’d like to renew my plan for another year, but for less than now.',
+      ],
+      [
+        'Umowa na *abonament* kończy się w maju, wcześniej nie zmienię operatora.',
+        'Договор на связь заканчивается в мае, раньше я оператора не сменю.',
+        'My phone contract ends in May, and until then I won’t be changing operators.',
+      ],
+      [
+        'W *abonamencie* mam tysiąc filmów, a co wieczór oglądam ten sam odcinek.',
+        'По подписке у меня тысяча фильмов, а каждый вечер я смотрю одну и ту же серию.',
+        'My subscription gives me a thousand films, and every evening I watch the same episode.',
+      ],
+    ],
+    [
+      ['przedłużyć *abonament*', 'продлить подписку', 'to renew a subscription'],
+      ['miesięczny *abonament*', 'месячная абонентская плата', 'a monthly subscription fee'],
+      ['*abonament* na siłownię', 'абонемент в спортзал', 'a gym membership'],
+    ],
+    [
+      'Telefon na abonament – по контракту, telefon na kartę – с предоплатой. Абонемент в бассейн чаще называют karnet.',
+      'Telefon na abonament is a phone on contract, telefon na kartę is pay-as-you-go. A pass for a pool is often a karnet.',
+    ]
+  ),
+  nadpłata: page(
+    [
+      'Kiedy zapłacisz za dużo: za prąd, czynsz albo podatek. Tę różnicę dostajesz z powrotem.',
+      'Когда заплатишь больше, чем нужно: за свет, за квартиру или налог. Разницу возвращают.',
+      'When you’ve paid more than you had to, for electricity, rent or tax. The difference comes back to you.',
+    ],
+    [
+      ['mam *nadpłatę* za gaz', 'у меня переплата за газ', 'I’ve overpaid for gas'],
+      ['zwrot *nadpłaty*', 'возврат переплаты', 'a refund of the overpayment'],
+      [
+        '*nadpłata* wynosi sto złotych',
+        'переплата составляет сто злотых',
+        'the overpayment is a hundred zlotys',
+      ],
+      [
+        'co zrobić z *nadpłatą*?',
+        'что делать с переплатой?',
+        'what should I do with the overpayment?',
+      ],
+      ['pismo o *nadpłacie*', 'письмо о переплате', 'a letter about an overpayment'],
+    ],
+    [
+      [
+        'Urząd skarbowy zwrócił mi *nadpłatę* podatku po trzech tygodniach.',
+        'Налоговая вернула мне переплату по налогу через три недели.',
+        'The tax office refunded my overpaid tax after three weeks.',
+      ],
+      [
+        'Ma pani *nadpłatę* za wodę, więc następny rachunek będzie niższy.',
+        'У вас переплата за воду, поэтому следующий счёт будет меньше.',
+        'You’ve overpaid for water, so your next bill will be lower.',
+      ],
+      [
+        'Pan Rudek żyje tak cicho, że co roku ma *nadpłatę* za prąd.',
+        'Рудек живёт так тихо, что у него каждый год переплата за электричество.',
+        'Rudek lives so quietly that every year it turns out he has overpaid for electricity.',
+      ],
+    ],
+    [
+      ['*nadpłata* podatku', 'переплата по налогу', 'overpaid tax'],
+      [
+        'wniosek o zwrot *nadpłaty*',
+        'заявление на возврат переплаты',
+        'an application for a refund of an overpayment',
+      ],
+    ],
+    [
+      'Nadpłata – деньги сверх счёта, их вернут. А купить слишком дорого – przepłacić, и тут уже никто ничего не вернёт.',
+      'A nadpłata comes back to you. To pay too high a price for something is przepłacić, and that money is gone.',
+    ]
+  ),
+  niedopłata: page(
+    [
+      'Kiedy zapłacisz za mało i trzeba jeszcze coś dopłacić.',
+      'Когда заплачено меньше, чем нужно, и придётся внести остальное.',
+      'When you’ve paid too little and still owe the rest.',
+    ],
+    [
+      ['*niedopłata* za ogrzewanie', 'недоплата за отопление', 'money still owed for heating'],
+      ['mamy *niedopłatę*', 'у нас недоплата', 'we still owe some money'],
+      ['kwota *niedopłaty*', 'сумма недоплаты', 'the amount still due'],
+      ['rachunek z *niedopłatą*', 'счёт с недоплатой', 'a bill with an amount outstanding'],
+      ['informacja o *niedopłacie*', 'сообщение о недоплате', 'a notice of an underpayment'],
+    ],
+    [
+      [
+        'Proszę wpłacić *niedopłatę* do końca miesiąca na konto spółdzielni.',
+        'Внесите, пожалуйста, недостающую сумму на счёт кооператива до конца месяца.',
+        'Please pay the amount outstanding into the housing association’s account by the end of the month.',
+      ],
+      [
+        'Syn śpiewał godzinami pod prysznicem, a my mamy teraz *niedopłatę* za wodę.',
+        'Сын часами пел в душе, а у нас теперь недоплата за воду.',
+        'Our son sang in the shower for hours on end, and now we owe extra for water.',
+      ],
+      [
+        'Z podatku wyszła mi *niedopłata*, więc muszę zapłacić do trzydziestego kwietnia.',
+        'По налогу у меня вышла недоплата, поэтому нужно заплатить до тридцатого апреля.',
+        'It turns out that I still owe some tax, so I have to pay by the thirtieth of April.',
+      ],
+    ],
+    [
+      ['*niedopłata* podatku', 'недоплата по налогу', 'underpaid tax'],
+      ['uregulować *niedopłatę*', 'погасить недоплату', 'to settle the amount due'],
+    ],
+    [
+      'Приставка решает, кто платит: при nadpłata деньги вернут тебе, при niedopłata остаток придётся внести.',
+      'The prefix decides who pays: with a nadpłata the money comes back to you, with a niedopłata you pay the rest.',
+    ]
+  ),
 };

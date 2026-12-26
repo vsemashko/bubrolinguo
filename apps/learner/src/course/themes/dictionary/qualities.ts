@@ -1242,4 +1242,324 @@ export const entries: Record<string, Entry> = {
       'Full of takes the genitive: pełen ludzi, pełna wody. The short form pełen is masculine only.',
     ]
   ),
+  fioletowy: page(
+    [
+      'Taki jak lawenda, śliwka albo bakłażan.',
+      'Такого цвета, как лаванда, слива или баклажан.',
+      'The colour of lavender, plums and aubergines.',
+    ],
+    [
+      ['*fioletowy* sweter', 'фиолетовый свитер', 'a purple jumper'],
+      ['*fioletowa* sukienka', 'фиолетовое платье', 'a purple dress'],
+      ['*fioletowe* włosy', 'фиолетовые волосы', 'purple hair'],
+      ['pisać *fioletowym* długopisem', 'писать фиолетовой ручкой', 'to write with a purple pen'],
+      ['bukiet *fioletowych* kwiatów', 'букет фиолетовых цветов', 'a bunch of purple flowers'],
+    ],
+    [
+      [
+        'W lipcu pole lawendy jest całe *fioletowe* i pełne pszczół.',
+        'В июле лавандовое поле всё фиолетовое, и на нём полно пчёл.',
+        'In July the lavender field is all purple and full of bees.',
+      ],
+      [
+        'Klientka poprosiła Dzejsona o lekki połysk, a wyszła z *fioletową* głową. Zachwycona.',
+        'Клиентка попросила у Джейсона лёгкий блеск, а вышла с фиолетовой головой. В восторге.',
+        'The client asked Dzejson for a touch of shine and left with a purple head. She was delighted.',
+      ],
+      [
+        'To *fioletowe* krzesło kupiłem przez internet, na zdjęciu było szare.',
+        'Этот фиолетовый стул я купил через интернет, на фото он был серый.',
+        'I bought this purple chair online. In the photo it was grey.',
+      ],
+    ],
+    [
+      ['kolor *fioletowy*', 'фиолетовый цвет', 'the colour purple'],
+      ['*fioletowy* atrament', 'фиолетовые чернила', 'purple ink'],
+    ],
+    [
+      '«Покрасить в фиолетовый» – pomalować na fioletowo: предлог na и окончание -o. Так со всеми цветами: na zielono, na czarno.',
+      '“To paint it purple” is pomalować na fioletowo: na and a form in -o, as with every colour: na zielono, na czarno.',
+    ]
+  ),
+  pomarańczowy: page(
+    [
+      'Taki jak marchewka albo dynia. Także: z pomarańczy.',
+      'Такого цвета, как морковь или тыква. А ещё – сделанный из апельсинов.',
+      'The colour of carrots and pumpkins. Also: made from oranges.',
+    ],
+    [
+      ['sok *pomarańczowy*', 'апельсиновый сок', 'orange juice'],
+      ['*pomarańczowa* kamizelka', 'оранжевый жилет', 'an orange vest'],
+      ['*pomarańczowe* światło', 'жёлтый свет светофора', 'an amber light'],
+      ['w *pomarańczowym* kasku', 'в оранжевой каске', 'in an orange helmet'],
+      ['szklanka soku *pomarańczowego*', 'стакан апельсинового сока', 'a glass of orange juice'],
+    ],
+    [
+      [
+        'Poproszę sok *pomarańczowy*, najlepiej świeżo wyciskany.',
+        'Апельсиновый сок, пожалуйста, лучше свежевыжатый.',
+        'An orange juice, please, preferably freshly squeezed.',
+      ],
+      [
+        'Na jesiennych zdjęciach drzewa są *pomarańczowe*, a my mamy czerwone nosy.',
+        'На осенних фотографиях деревья оранжевые, а носы у нас красные.',
+        'In the autumn photos the trees are orange and our noses are red.',
+      ],
+      [
+        'Na *pomarańczowym* świetle trzeba się zatrzymać, a nie przyspieszać.',
+        'На жёлтый свет нужно останавливаться, а не прибавлять газу.',
+        'At an amber light you’re supposed to stop, not speed up.',
+      ],
+    ],
+    [
+      ['dżem *pomarańczowy*', 'апельсиновый джем', 'orange marmalade'],
+      ['skórka *pomarańczowa*', 'апельсиновая цедра', 'orange peel'],
+    ],
+    [
+      'Одно слово на «оранжевый» и «апельсиновый». Сам апельсин – pomarańcza, женского рода: jedna pomarańcza.',
+      'Pomarańczowy is only an adjective: the colour, or made from oranges. The fruit is pomarańcza: jedna pomarańcza.',
+    ]
+  ),
+  granatowy: page(
+    [
+      'Bardzo ciemny niebieski, jak niebo późnym wieczorem.',
+      'Очень тёмный синий, как небо поздним вечером.',
+      'A very dark blue, like the sky late in the evening.',
+    ],
+    [
+      ['*granatowy* płaszcz', 'тёмно-синее пальто', 'a navy coat'],
+      ['*granatowa* marynarka', 'тёмно-синий пиджак', 'a navy jacket'],
+      ['*granatowe* spodnie', 'тёмно-синие брюки', 'navy trousers'],
+      ['w *granatowym* mundurze', 'в тёмно-синей форме', 'in a navy uniform'],
+      ['szukam *granatowej* spódnicy', 'ищу тёмно-синюю юбку', 'I’m looking for a navy skirt'],
+    ],
+    [
+      [
+        'Na rozmowę o pracę załóż *granatową* koszulę, wygląda poważnie.',
+        'На собеседование надень тёмно-синюю рубашку, она смотрится солидно.',
+        'Wear a navy shirt to the interview, it looks professional.',
+      ],
+      [
+        'Niebo było już *granatowe*, kiedy zeszliśmy ze szlaku.',
+        'Небо было уже тёмно-синим, когда мы спустились с маршрута.',
+        'The sky was already dark blue when we came down from the trail.',
+      ],
+      [
+        'Teodor ma krawat na każdy dzień tygodnia, wszystkie *granatowe*.',
+        'У Теодора галстук на каждый день недели, все тёмно-синие.',
+        'Teodor has a tie for every day of the week, all of them navy.',
+      ],
+    ],
+    [
+      ['*granatowe* dżinsy', 'тёмно-синие джинсы', 'dark blue jeans'],
+      ['*granatowe* niebo', 'тёмно-синее небо', 'a deep blue sky'],
+    ],
+    [
+      'Это не «гранатовый»! Тёмно-красный – bordowy, гранатовый сок – sok z granatów, а granatowy всегда синий.',
+      'Granat is a pomegranate, but granatowy isn’t red at all: it’s always navy blue. Dark red is bordowy.',
+    ]
+  ),
+  beżowy: page(
+    [
+      'Taki jak piasek albo kawa, w której jest więcej mleka niż kawy.',
+      'Цвета песка или кофе, в котором молока больше, чем кофе.',
+      'The colour of sand, or of coffee that is mostly milk.',
+    ],
+    [
+      ['*beżowy* dywan', 'бежевый ковёр', 'a beige carpet'],
+      ['*beżowa* kanapa', 'бежевый диван', 'a beige sofa'],
+      ['*beżowe* buty', 'бежевые туфли', 'beige shoes'],
+      ['szukam *beżowej* torebki', 'ищу бежевую сумочку', 'I’m looking for a beige handbag'],
+      ['ściany w kolorze *beżowym*', 'стены бежевого цвета', 'beige walls'],
+    ],
+    [
+      [
+        'Czy ten sweter jest też w kolorze *beżowym*, czy tylko w szarym?',
+        'Этот свитер есть и в бежевом цвете или только в сером?',
+        'Does this jumper come in beige too, or only in grey?',
+      ],
+      [
+        'Na *beżowej* kanapie widać każdą kawę, jaką kiedykolwiek wypiliśmy.',
+        'На бежевом диване видна каждая чашка кофе, которую мы когда-либо выпили.',
+        'On a beige sofa you can see every coffee we’ve ever had.',
+      ],
+      [
+        'Właściciel zgodził się na malowanie ścian, ale tylko na kolor *beżowy*.',
+        'Хозяин разрешил покрасить стены, но только в бежевый цвет.',
+        'The landlord agreed to let us paint the walls, but only beige.',
+      ],
+    ],
+    [
+      ['*beżowe* spodnie', 'бежевые брюки', 'beige trousers'],
+      ['w odcieniu *beżowym*', 'бежевого оттенка', 'in a shade of beige'],
+    ],
+    [
+      'Одна точка, и цвет превращается в десерт: beżowy – бежевый, а bezowy – из безе: tort bezowy.',
+      'One dot turns the colour into a dessert: beżowy is beige, but tort bezowy is a meringue cake.',
+    ]
+  ),
+  okrągły: page(
+    [
+      'Taki jak piłka, moneta albo księżyc w pełni.',
+      'Такой формы, как мяч, монета или полная луна.',
+      'Shaped like a ball, a coin or a full moon.',
+    ],
+    [
+      ['*okrągły* stół', 'круглый стол', 'a round table'],
+      ['*okrągła* twarz', 'круглое лицо', 'a round face'],
+      ['*okrągłe* okulary', 'круглые очки', 'round glasses'],
+      [
+        'siedzimy przy *okrągłym* stole',
+        'мы сидим за круглым столом',
+        'we’re sitting at a round table',
+      ],
+      ['*okrągłe* urodziny', 'юбилей, круглая дата', 'a big birthday'],
+    ],
+    [
+      [
+        'W przyszłym roku mam *okrągłe* urodziny i już teraz nie chcę o tym mówić.',
+        'В следующем году у меня круглая дата, и я уже сейчас не хочу о ней говорить.',
+        'I have a big birthday next year, and I already don’t want to talk about it.',
+      ],
+      [
+        'Do małej kuchni lepiej kupić *okrągły* stolik, łatwiej go obejść.',
+        'Для маленькой кухни лучше купить круглый столик, его легче обойти.',
+        'For a small kitchen a round table is better, it’s easier to get around.',
+      ],
+      [
+        'Ten basen jest czynny przez *okrągły* rok.',
+        'Этот бассейн работает круглый год.',
+        'This pool is open all year round.',
+      ],
+    ],
+    [
+      ['*okrągła* rocznica', 'круглая годовщина', 'a milestone anniversary'],
+      ['*okrągła* sumka', 'кругленькая сумма', 'a tidy sum'],
+    ],
+    [
+      'Круглые сутки – całą dobę: sklep jest czynny całą dobę. «Круглосуточный» – całodobowy.',
+      '“All year round” is przez okrągły rok, but “round the clock” is całą dobę, and a 24-hour shop is całodobowy.',
+    ]
+  ),
+  kwadratowy: page(
+    [
+      'Taki, który ma cztery równe boki i cztery kąty proste.',
+      'С четырьмя равными сторонами, как клетка на шахматной доске.',
+      'With four equal sides, like each space on a chessboard.',
+    ],
+    [
+      ['*kwadratowy* stolik', 'квадратный столик', 'a small square table'],
+      ['*kwadratowa* serwetka', 'квадратная салфетка', 'a square napkin'],
+      ['*kwadratowe* okno', 'квадратное окно', 'a square window'],
+      ['40 metrów *kwadratowych*', '40 квадратных метров', '40 square metres'],
+      ['cena metra *kwadratowego*', 'цена квадратного метра', 'the price per square metre'],
+    ],
+    [
+      [
+        'Ile kosztuje metr *kwadratowy* w tej dzielnicy?',
+        'Сколько стоит квадратный метр в этом районе?',
+        'How much is a square metre in this part of town?',
+      ],
+      [
+        'Mieszkanie ma trzydzieści metrów *kwadratowych*, z czego dziesięć zajmuje fortepian Bociany.',
+        'В квартире тридцать квадратных метров, и десять из них занимает рояль Бочаны.',
+        'The flat is thirty square metres, and ten of them are taken up by Bociana’s grand piano.',
+      ],
+      [
+        'Potrzebuję *kwadratowej* ramki, bo to zdjęcie ma równe boki.',
+        'Мне нужна квадратная рамка, потому что у этого фото стороны одинаковые.',
+        'I need a square frame, because all the sides of this photo are equal.',
+      ],
+    ],
+    [
+      ['nawias *kwadratowy*', 'квадратная скобка', 'a square bracket'],
+      ['kilometr *kwadratowy*', 'квадратный километр', 'a square kilometre'],
+    ],
+    [
+      'В терминах прилагательное стоит вторым: metr kwadratowy, nawias kwadratowy. А просто форма – первым: kwadratowy stolik.',
+      'In fixed terms the adjective comes second: metr kwadratowy, nawias kwadratowy. A plain shape comes first: kwadratowy stolik.',
+    ]
+  ),
+  tępy: page(
+    [
+      'Tępy nóż źle kroi, a tępy ból nie jest ostry, ale ciągle go czujesz. O człowieku to brzydkie słowo.',
+      'О ноже: плохо режет. О боли: не острая, но постоянная. О человеке – грубо: глупый.',
+      'Of a knife: it won’t cut. Of a pain: constant but not sharp. Of a person it’s an insult: stupid.',
+    ],
+    [
+      ['*tępy* nóż', 'тупой нож', 'a blunt knife'],
+      ['*tępe* nożyczki', 'тупые ножницы', 'blunt scissors'],
+      ['*tępy* ból pleców', 'тупая боль в спине', 'a dull backache'],
+      ['pisać *tępym* ołówkiem', 'писать тупым карандашом', 'to write with a blunt pencil'],
+      ['golić się *tępą* maszynką', 'бриться тупой бритвой', 'to shave with a blunt razor'],
+    ],
+    [
+      [
+        'Czuję *tępy* ból w kolanie, zwłaszcza kiedy schodzę po schodach.',
+        'Я чувствую тупую боль в колене, особенно когда спускаюсь по лестнице.',
+        'I’ve got a dull ache in my knee, especially when I go down the stairs.',
+      ],
+      [
+        'Te nożyczki nie są *tępe*, tylko ktoś ciął nimi taśmę klejącą.',
+        'Эти ножницы не тупые, просто кто-то резал ими скотч.',
+        'These scissors aren’t blunt, somebody has just been cutting sticky tape with them.',
+      ],
+      [
+        'Po trzeciej godzinie szkolenia wszyscy patrzyli na ekran *tępym* wzrokiem.',
+        'На третьем часу обучения все смотрели в экран пустым взглядом.',
+        'By the third hour of the training session everyone was staring blankly at the screen.',
+      ],
+    ],
+    [
+      ['*tępy* wzrok', 'пустой, бессмысленный взгляд', 'a blank stare'],
+      ['*tępa* piła', 'тупая пила', 'a blunt saw'],
+    ],
+    [
+      'Сказать так о человеке – обидеть его, как и по-русски. А «тупик» – ślepa uliczka.',
+      'Calling a person tępy is an insult. The opposite of a blunt knife is ostry nóż.',
+    ]
+  ),
+  zarozumiały: page(
+    [
+      'Taki, który myśli, że jest lepszy od innych, i nie umie tego ukryć.',
+      'Считает себя лучше других и не скрывает этого.',
+      'Somebody who thinks they’re better than everyone else and lets it show.',
+    ],
+    [
+      ['*zarozumiały* aktor', 'заносчивый актёр', 'a conceited actor'],
+      ['nie bądź taka *zarozumiała*', 'не зазнавайся', 'don’t be so full of yourself'],
+      ['*zarozumiali* ludzie', 'высокомерные люди', 'conceited people'],
+      [
+        'pracować z *zarozumiałym* szefem',
+        'работать с высокомерным начальником',
+        'to work for a conceited boss',
+      ],
+      ['mieć *zarozumiałą* minę', 'сидеть с высокомерным видом', 'to look smug'],
+    ],
+    [
+      [
+        'Po pierwszej nagrodzie zrobił się *zarozumiały* i przestał mówić cześć.',
+        'После первой премии он зазнался и перестал здороваться.',
+        'After his first award he got big-headed and stopped saying hello.',
+      ],
+      [
+        'Wydaje się *zarozumiała*, ale tak naprawdę jest po prostu nieśmiała.',
+        'Она кажется высокомерной, а на самом деле просто стесняется.',
+        'She comes across as conceited, but really she’s just shy.',
+      ],
+      [
+        'Bociana nie jest *zarozumiała*: autografy daje także tym, którzy nie prosili.',
+        'Бочана не зазнаётся: автографы она даёт и тем, кто не просил.',
+        'Bociana isn’t big-headed: she gives autographs even to people who haven’t asked.',
+      ],
+    ],
+    [
+      ['strasznie *zarozumiały*', 'ужасно высокомерный', 'terribly conceited'],
+      ['*zarozumiały* ton', 'высокомерный тон', 'a superior tone'],
+    ],
+    [
+      'Не путай: zarozumiały – заносчивый, а zrozumiały – понятный: zrozumiały tekst.',
+      'Mind the beginning: zarozumiały is conceited, zrozumiały is easy to understand: zrozumiały tekst.',
+    ]
+  ),
 };

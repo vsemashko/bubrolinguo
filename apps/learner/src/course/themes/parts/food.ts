@@ -236,6 +236,145 @@ export const vocabulary: Word[] = [
     'bitter',
     '*Gorzka* kawa budzi najlepiej: człowiek od razu wstaje i szuka cukru.'
   ),
+  noun(
+    'marchew',
+    'морковь',
+    'carrots, a carrot',
+    'Podobno *marchew* poprawia wzrok. Na razie lepiej widzę, ile jej zostało w lodówce.',
+    { also: ['marchewka'] }
+  ),
+  noun(
+    'burak',
+    'свёкла',
+    'a beetroot',
+    'Zupę z *buraków* jadłam bardzo ostrożnie, a biała bluzka i tak wszystko pamięta.',
+    { also: ['buraczek'] }
+  ),
+  noun(
+    'sałata',
+    'салат (листья)',
+    'lettuce',
+    'Kanapka miała być zdrowa, więc na serze, szynce i majonezie leży jeden liść *sałaty*.'
+  ),
+  noun(
+    'kasza',
+    'крупа; каша',
+    'groats, cooked grains',
+    'Teodor odmierza *kaszę* na wadze i na koniec dosypuje jedno ziarenko.'
+  ),
+  noun(
+    'truskawka',
+    'клубника',
+    'a strawberry',
+    'Pierwsze polskie *truskawki* są takie drogie, że jem je powoli i przy świadkach.'
+  ),
+  noun(
+    'malina',
+    'малина',
+    'a raspberry',
+    'W naszych *malinach* coś się rusza. Albo jeż, albo profesor, który znalazł skrót.'
+  ),
+  noun(
+    'wiśnia',
+    'вишня',
+    'a sour cherry',
+    'Zjadłam *wiśnię* prosto z drzewa i przez minutę mrugałam jednym okiem.',
+    { like: ['czereśnia'] }
+  ),
+  noun(
+    'czereśnia',
+    'черешня',
+    'a sweet cherry',
+    'Pan Rudek dzieli *czereśnie* sprawiedliwie: jedna dla gościa, dwie dla pana Rudka.',
+    { like: ['wiśnia'] }
+  ),
+  noun(
+    'winogrono',
+    'виноград; виноградина',
+    'a grape',
+    '„Zjem tylko jedno *winogrono*” – powiedziałam. Na talerzu leży już sama gałązka.'
+  ),
+  noun(
+    'arbuz',
+    'арбуз',
+    'a watermelon',
+    'Dzejson niesie *arbuza* w jednej ręce i mówi, że to też trening.'
+  ),
+  noun(
+    'szynka',
+    'ветчина',
+    'ham',
+    'Kroję *szynkę* dla gości: dwa plasterki na talerz, jeden dla kucharza.',
+    { like: ['wędlina'] }
+  ),
+  noun(
+    'boczek',
+    'бекон, грудинка',
+    'bacon',
+    'Postanowiłem jeść zdrowiej, ale *boczek* na patelni ma mocniejsze argumenty.',
+    { like: ['wędlina', 'mięso'] }
+  ),
+  noun(
+    'wieprzowina',
+    'свинина',
+    'pork',
+    'Schabowy to *wieprzowina*, bułka tarta i niedzielny hałas tłuczka na całej klatce.',
+    { like: ['mięso'] }
+  ),
+  noun(
+    'łosoś',
+    'лосось, сёмга',
+    'salmon',
+    '*Łosoś* był w promocji, więc przez tydzień jemy jak milionerzy.',
+    { like: ['ryba'] }
+  ),
+  noun(
+    'śledź',
+    'селёдка, сельдь',
+    'a herring',
+    'Na Wigilię ciocia robi *śledzie* na sześć sposobów. Siódmy trzyma w tajemnicy.',
+    { like: ['ryba'] }
+  ),
+  noun(
+    'rosół',
+    'бульон (куриный, мясной)',
+    'clear chicken soup, broth',
+    'U babci w niedzielę jest *rosół*. Spóźnić się można na pociąg, ale nie na zupę.',
+    { also: ['bulion'], like: ['zupa'] }
+  ),
+  noun(
+    'naleśnik',
+    'блин, блинчик',
+    'a pancake, a crêpe',
+    'Pierwszy *naleśnik* nigdy nie wychodzi, dlatego smażę od razu drugi.'
+  ),
+  noun(
+    'bułka',
+    'булочка',
+    'a roll, a bun',
+    'Wyszedłem tylko po *bułki*. Wróciłem po trzech godzinach, z rowerem i bez pieczywa.',
+    { like: ['toczyć się'] }
+  ),
+  other(
+    'słony',
+    'солёный',
+    'salty',
+    'Zupa wyszła tak *słona*, że Morze Martwe poczuło konkurencję.'
+  ),
+  other(
+    'dojrzały',
+    'спелый; зрелый',
+    'ripe; mature',
+    'Awokado jest *dojrzałe* przez dziesięć minut, zwykle o trzeciej w nocy.',
+    { like: ['dorosły', 'rozsądny', 'gotowy', 'doświadczony'] }
+  ),
+  other(
+    'zepsuty',
+    'испорченный; сломанный',
+    'gone off; broken',
+    'Zegar w przedpokoju jest *zepsuty*, ale dwa razy na dobę ma rację.',
+    { also: ['popsuty'], like: ['nieczynny'] }
+  ),
 ];
 
 export const gaps: Record<string, Gap> = {
@@ -378,6 +517,90 @@ export const gaps: Record<string, Gap> = {
     'Zapomniałam posłodzić i kawa jest tak ___, że aż mnie wykrzywia.',
     'gorzka | słodka | słona',
   ],
+  marchew: [
+    'Bałwan ma już oczy z guzików. Na nos potrzebna jest długa, pomarańczowa ___.',
+    'marchew | sałata | kapusta',
+  ],
+  burak: [
+    'Gotuję czerwony barszcz i od obierania ___ mam różowe palce.',
+    'buraków | ziemniaków | ogórków',
+  ],
+  sałata: [
+    'Kanapka bez niczego zielonego? Połóż na serze chociaż jeden liść ___.',
+    'sałaty | szynki | kiełbasy',
+  ],
+  kasza: [
+    'Wsyp do garnka szklankę suchej ___ i wlej dwie szklanki wody. Ugotowane ziarenka nie mogą się kleić.',
+    'kaszy | mąki | śmietany',
+  ],
+  truskawka: [
+    'Cały dzień zbierałem ___ i bolą mnie plecy, bo te czerwone owoce rosną tuż przy ziemi.',
+    'truskawki | wiśnie | śliwki',
+  ],
+  malina: [
+    'Zbieraj ___ ostrożnie: krzaki mają kolce, a miękkie owoce rozpadają się w palcach.',
+    'maliny | jabłka | orzechy',
+  ],
+  wiśnia: [
+    'Zanim upieczesz ciasto, wyjmij z ___ twarde pestki, bo ktoś z gości straci ząb.',
+    'wiśni | malin | truskawek',
+  ],
+  czereśnia: [
+    'Słodkie ___ rosną parami na długich ogonkach, więc dzieci wieszają je sobie na uszach.',
+    'czereśnie | truskawki | śliwki',
+  ],
+  winogrono: [
+    'Rodzynki w tym cieście to nic innego jak suszone ___.',
+    'winogrona | jabłka | gruszki',
+  ],
+  arbuz: [
+    'Ten zielony ___ waży osiem kilo, a w środku jest czerwony i pełen pestek.',
+    'arbuz | ogórek | ananas',
+  ],
+  szynka: [
+    'Nie jem mięsa, więc proszę mi zrobić kanapkę z serem zamiast ___.',
+    'szynki | papryki | cebuli',
+  ],
+  boczek: [
+    'Najpierw podsmaż ___. Jest tłusty, więc oleju już nie dodawaj.',
+    'boczek | czosnek | szpinak',
+  ],
+  wieprzowina: [
+    'Kotlet schabowy robi się tylko z ___, bo schab to mięso ze świni.',
+    'wieprzowiny | wołowiny | ryby',
+  ],
+  łosoś: [
+    'Na stoisku z rybami leży świeży, różowy ___. Kosztuje dziewięćdziesiąt złotych za kilo.',
+    'łosoś | kurczak | boczek',
+  ],
+  śledź: [
+    'Do tej sałatki potrzebna jest słona ryba, więc kup słoik ___ w oleju.',
+    'śledzi | pomidorów | grzybów',
+  ],
+  rosół: [
+    'Na niedzielny obiad będzie gorący ___ z kury, z makaronem i zieloną pietruszką.',
+    'rosół | kompot | sernik',
+  ],
+  naleśnik: [
+    'Wlej na patelnię cienką warstwę ciasta. Kiedy ___ będzie złoty od spodu, przewróć go na drugą stronę.',
+    'naleśnik | sernik | makaron',
+  ],
+  bułka: [
+    'W piekarni kupiłam na śniadanie jeszcze ciepłą ___ z makiem.',
+    'bułkę | szynkę | kiełbasę',
+  ],
+  słony: [
+    'Zamiast cukru wsypałam do kremu sól i teraz jest okropnie ___.',
+    'słony | słodki | kwaśny',
+  ],
+  dojrzały: [
+    'Te banany są jeszcze twarde i zielone. Zjemy je za kilka dni, kiedy będą ___.',
+    'dojrzałe | surowe | kwaśne',
+  ],
+  zepsuty: [
+    'Nie pij tego mleka, jest ___. Stało dwa dni na słońcu i dziwnie pachnie.',
+    'zepsute | świeże | smaczne',
+  ],
 };
 
 export const signs: Record<string, Sign> = {
@@ -418,4 +641,17 @@ export const signs: Record<string, Sign> = {
   sztućce: 'mdi:silverware-fork-knife',
   surowy: 'mdi:food-steak',
   gorzki: 'mdi:coffee',
+  marchew: 'fa:carrot',
+  sałata: 'fa:leaf',
+  kasza: 'fa:bowl-rice',
+  winogrono: 'mdi:fruit-grapes',
+  arbuz: 'mdi:fruit-watermelon',
+  boczek: 'fa:bacon',
+  wieprzowina: 'mdi:pig-variant',
+  łosoś: 'fa:fish',
+  śledź: 'fa:fish-fins',
+  rosół: 'mdi:noodles',
+  bułka: 'fa:bread-slice',
+  słony: 'mdi:pretzel',
+  dojrzały: 'mdi:fruit-pineapple',
 };

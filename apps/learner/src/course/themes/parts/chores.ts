@@ -127,6 +127,47 @@ export const vocabulary: Word[] = [
     '*Spłukałem* pianę i dopiero wtedy zobaczyłem, że to był szampon dla psa.',
     { like: ['spłukiwać'], pair: 'spłukiwać' }
   ),
+  noun(
+    'mydło',
+    'мыло',
+    'soap',
+    'W hotelu dają *mydło* wielkości znaczka, ale za to pięknie zapakowane.'
+  ),
+  noun(
+    'grzebień',
+    'расчёска, гребень',
+    'a comb',
+    'Dzejson nosi *grzebień* za uchem, tak jak inni noszą ołówek.',
+    { like: ['szczotka'] }
+  ),
+  noun(
+    'chusteczka',
+    'носовой платок (и бумажный)',
+    'a tissue, a handkerchief',
+    'Siedziałam w kinie obok Dzejsona i *chusteczki* skończyły nam się już na reklamach.',
+    { like: ['serwetka'] }
+  ),
+  noun(
+    'miotła',
+    'метла',
+    'a broom',
+    'Kupiłam nową *miotłę*. Zięć pyta, ile pali na sto kilometrów.',
+    { like: ['szczotka'] }
+  ),
+  noun(
+    'ściereczka',
+    'тряпочка; кухонное полотенце',
+    'a small cloth, a tea towel',
+    'Teodor ma osobną *ściereczkę* do okularów, do ekranu i do pozostałych ściereczek.',
+    { like: ['ścierka', 'gąbka', 'ręcznik', 'serwetka'] }
+  ),
+  verb(
+    'odkurzać',
+    'пылесосить',
+    'to vacuum, to hoover',
+    'Goście dzwonią z dołu, więc jedno z nas *odkurza*, a drugie chowa resztę pod łóżko.',
+    { like: ['posprzątać', 'zamiatać'], pair: 'odkurzyć' }
+  ),
 ];
 
 export const gaps: Record<string, Gap> = {
@@ -203,6 +244,27 @@ export const gaps: Record<string, Gap> = {
     'Umyłem włosy, ale nie zdążyłem ___ szamponu, bo zakręcili wodę. Siedzę z pianą na głowie.',
     'spłukać | otworzyć | kupić',
   ],
+  mydło: ['Umyj ręce ciepłą wodą z ___, aż zrobi się dużo piany.', 'mydłem | kremem | cukrem'],
+  grzebień: [
+    'Fryzjer rozczesał mi mokre włosy ___, a potem wziął do ręki nożyczki.',
+    'grzebieniem | ręcznikiem | szamponem',
+  ],
+  chusteczka: [
+    'Kichasz i kichasz. Masz tu czystą ___ i wydmuchaj w nią nos.',
+    'chusteczkę | szczoteczkę | rękawiczkę',
+  ],
+  miotła: [
+    'Nie ma prądu, więc o odkurzaczu zapomnij. Podłogę zamieciemy ___.',
+    'miotłą | suszarką | pralką',
+  ],
+  ściereczka: [
+    'Umyte talerze wytrzyj do sucha czystą ___ i wstaw do szafki.',
+    'ściereczką | szczotką | pokrywką',
+  ],
+  odkurzać: [
+    'Poczekaj, nic nie słyszę, bo ___ dywan. Zaraz wyłączę i pogadamy.',
+    'odkurzam | zwijam | mierzę',
+  ],
 };
 
 export const signs: Record<string, Sign> = {
@@ -225,4 +287,8 @@ export const signs: Record<string, Sign> = {
   porządek: 'mdi:order-numeric-ascending',
   zabrudzić: 'mdi:tshirt-crew',
   spłukać: 'mdi:shower-head',
+  mydło: 'fa:soap',
+  chusteczka: 'fa:box-tissue',
+  miotła: 'fa:broom',
+  odkurzać: 'mdi:robot-vacuum-variant',
 };

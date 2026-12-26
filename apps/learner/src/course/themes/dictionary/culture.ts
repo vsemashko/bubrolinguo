@@ -934,4 +934,47 @@ export const entries: Record<string, Entry> = {
       ['zebrać dobre *recenzje*', 'получить хорошие отзывы', 'to get good reviews'],
     ]
   ),
+  kurtyna: page(
+    [
+      'Ciężki materiał przed sceną w teatrze. Idzie w górę na początku i opada na końcu.',
+      'Тяжёлая ткань перед сценой в театре. Поднимается в начале и опускается в конце.',
+      'The heavy cloth in front of a theatre stage. It goes up at the start and comes down at the end.',
+    ],
+    [
+      ['*kurtyna* w górę!', 'поднять занавес!', 'curtain up!'],
+      ['czekać za *kurtyną*', 'ждать за занавесом', 'to wait behind the curtain'],
+      ['opuścić *kurtynę*', 'опустить занавес', 'to lower the curtain'],
+      [
+        'zza *kurtyny* słychać śmiech',
+        'из-за занавеса слышен смех',
+        'you can hear laughter from behind the curtain',
+      ],
+      ['haft na *kurtynie*', 'вышивка на занавесе', 'the embroidery on the curtain'],
+    ],
+    [
+      [
+        '*Kurtyna* idzie w górę o dziewiętnastej, spóźnieni wchodzą dopiero po przerwie.',
+        'Занавес поднимается в семь вечера, опоздавших пускают только после антракта.',
+        'The curtain goes up at seven, and latecomers are let in only after the interval.',
+      ],
+      [
+        'Za *kurtyną* ekipa zmienia dekoracje przed drugim aktem.',
+        'За занавесом рабочие сцены меняют декорации перед вторым актом.',
+        'Behind the curtain the crew is changing the set for the second act.',
+      ],
+      [
+        'Bociana tak długo się kłaniała, że *kurtyna* opadła jej na suknię.',
+        'Бочана кланялась так долго, что занавес опустился ей на платье.',
+        'Bociana took so long over her bows that the curtain came down on her dress.',
+      ],
+    ],
+    [
+      ['*kurtyna* opada', 'занавес опускается', 'the curtain falls'],
+      ['żelazna *kurtyna*', 'железный занавес', 'the Iron Curtain'],
+    ],
+    [
+      'Дома на окнах – zasłony (плотные) и firanki (тюль), а kurtyna висит в театре.',
+      'The curtains at home are zasłony, and the net ones are firanki. A kurtyna hangs in a theatre.',
+    ]
+  ),
 };

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { album, hundredAt, search, themeOf, wordFinder } from '../src/course/album/collection.ts';
-import { glimpse, scenes, signs } from '../src/course/themes/signs.ts';
+import { glimpse, scenes, signs, sizeOnStage } from '../src/course/themes/signs.ts';
 import { often } from '../src/course/themes/often.ts';
 import {
   books,
@@ -151,5 +151,32 @@ test('a word that no sign can show is seen among its neighbours', () => {
       (before + word + after).length <= 32 || !(before + after),
       pl + ': ' + scenes[pl].join('')
     );
+  }
+});
+
+test('a phrase says enough itself: it stands alone, and all of it fits on the stage', () => {
+  assert.deepEqual(scenes['trzymać kciuki'], ['', 'trzymać kciuki', '']);
+  assert.deepEqual(scenes['do trzech razy sztuka'], ['', 'do trzech razy sztuka', '']);
+  assert(scenes['na oko'].join('').length > 'na oko'.length, 'a short one needs its neighbours');
+  assert.equal(sizeOnStage('kot'), 19);
+  for (const text of Object.values(scenes).map(([, word]) => word)) {
+    const size = sizeOnStage(text);
+    // In hundredths of the height. The stage is a third wider than high, and has a margin. Narrow
+    // letters break the lines elsewhere than wide ones.
+    for (const letter of [0.6, 0.52]) {
+      const inLine = Math.floor(112 / (size * letter));
+      const lines = [''];
+      for (const word of text.split(' ')) {
+        const longer = (lines.at(-1) + ' ' + word).trim();
+        if (longer.length <= inLine || !lines.at(-1)) lines[lines.length - 1] = longer;
+        else lines.push(word);
+      }
+      const [high, seen] = [lines.length * size * 1.2, text + ': ' + lines.join(' / ')];
+      assert(Math.max(...lines.map((l) => l.length)) <= inLine, seen + ' is too wide');
+      assert(high <= 78, seen + ' is too high');
+      // The button that adds the word hangs in the corner.
+      const free = lines.length < 3 || high <= 40 || lines[0].length * size <= 130;
+      assert(free, seen + ' runs under the button');
+    }
   }
 });

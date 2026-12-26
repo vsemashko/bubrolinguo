@@ -1468,4 +1468,372 @@ export const entries: Record<string, Entry> = {
       ['zapakować *bagażnik*', 'загрузить багажник', 'to pack the boot'],
     ]
   ),
+  kasownik: page(
+    [
+      'Małe urządzenie w autobusie i tramwaju. Wkładasz bilet, a ono drukuje na nim datę i godzinę.',
+      'Небольшой аппарат в автобусе и трамвае: вставляешь билет, и на нём печатаются дата и время.',
+      'The little machine on a bus or tram that prints the date and time on your ticket.',
+    ],
+    [
+      [
+        'włożyć bilet do *kasownika*',
+        'вставить билет в компостер',
+        'to put your ticket in the validator',
+      ],
+      ['ten *kasownik* nie działa', 'этот компостер не работает', 'this validator isn’t working'],
+      ['stoję przy *kasowniku*', 'я стою у компостера', 'I’m standing by the validator'],
+      [
+        '*kasowniki* są przy drzwiach',
+        'компостеры находятся у дверей',
+        'the validators are by the doors',
+      ],
+    ],
+    [
+      [
+        'Czy może mi pani skasować bilet? Stoję daleko od *kasownika*.',
+        'Вы не могли бы пробить мне билет? Я стою далеко от компостера.',
+        'Could you validate my ticket for me? I’m a long way from the machine.',
+      ],
+      [
+        '*Kasownik* połknął bilet i oddał go dopiero na ostatnim przystanku.',
+        'Компостер проглотил билет и вернул его только на конечной.',
+        'The validator swallowed my ticket and only gave it back at the last stop.',
+      ],
+      [
+        'Profesor przez trzy przystanki wkładał do *kasownika* zakładkę z książki.',
+        'Профессор три остановки подряд засовывал в компостер книжную закладку.',
+        'For three stops the professor kept trying to validate his bookmark.',
+      ],
+    ],
+    [
+      [
+        'skasować bilet w *kasowniku*',
+        'пробить билет в компостере',
+        'to validate your ticket in the machine',
+      ],
+      ['zepsuty *kasownik*', 'сломанный компостер', 'a broken validator'],
+    ],
+    [
+      '«Пробить билет» – skasować bilet. А похожий на «компостер» kompostownik стоит в саду: это ящик для компоста.',
+      'What you do there is skasować bilet. Kasjer is not the machine but the person who sells you the ticket.',
+    ]
+  ),
+  kanar: page(
+    [
+      'Tak potocznie mówi się o kontrolerze, który sprawdza bilety w autobusie i tramwaju.',
+      'Так в разговоре называют контролёра, который проверяет билеты в автобусе и трамвае.',
+      'What people informally call the person who checks tickets on buses and trams.',
+    ],
+    [
+      ['*kanar* w autobusie', 'контролёр в автобусе', 'an inspector on the bus'],
+      ['uciekać przed *kanarem*', 'убегать от контролёра', 'to run away from an inspector'],
+      ['nie widzę żadnego *kanara*', 'не вижу ни одного контролёра', 'I can’t see any inspectors'],
+      ['*kanarzy* w cywilu', 'контролёры в штатском', 'plain-clothes inspectors'],
+      [
+        'dwóch *kanarów* na przystanku',
+        'двое контролёров на остановке',
+        'two inspectors at the stop',
+      ],
+    ],
+    [
+      [
+        'Raz w życiu zapomniałam biletu i akurat wtedy przyszedł *kanar*.',
+        'Один раз в жизни я забыла билет, и именно тогда пришёл контролёр.',
+        'Once in my life I forgot my ticket, and that was the day the inspector came.',
+      ],
+      [
+        'Na tej linii *kanarzy* wsiadają zwykle przy dworcu.',
+        'На этой линии контролёры обычно садятся у вокзала.',
+        'On this line the inspectors usually get on at the railway station.',
+      ],
+      [
+        'Pan Rudek poprosił *kanarów*, żeby sprawdzali bilety trochę ciszej.',
+        'Рудек попросил контролёров проверять билеты чуть потише.',
+        'Rudek asked the inspectors to check the tickets a bit more quietly.',
+      ],
+    ],
+    [
+      [
+        '*kanar* sprawdza bilety',
+        'контролёр проверяет билеты',
+        'the inspector is checking tickets',
+      ],
+      [
+        'dostać mandat od *kanara*',
+        'получить штраф от контролёра',
+        'to get a fine from an inspector',
+      ],
+    ],
+    [
+      'Слово разговорное и грубоватое. В лицо и в письме говорят kontroler. А птица канарейка – kanarek.',
+      'It’s informal and a bit rude. To their face, or in writing, it’s kontroler. The bird, a canary, is kanarek.',
+    ]
+  ),
+  rondo: page(
+    [
+      'Okrągłe skrzyżowanie. Wszyscy jadą dookoła w jedną stronę i zjeżdżają tam, gdzie chcą.',
+      'Круглый перекрёсток: все едут по кругу в одну сторону и съезжают, где нужно.',
+      'A round junction. Everybody drives round it in one direction and leaves where they need to.',
+    ],
+    [
+      ['na *rondzie* w prawo', 'на кольце направо', 'right at the roundabout'],
+      ['zjechać z *ronda*', 'съехать с кольца', 'to leave the roundabout'],
+      ['wjechać na *rondo*', 'въехать на кольцо', 'to enter the roundabout'],
+      [
+        'zaraz za *rondem* jest szkoła',
+        'сразу за кольцом школа',
+        'there’s a school just past the roundabout',
+      ],
+      [
+        'miasto pełne *rond*',
+        'город, где круговое движение на каждом шагу',
+        'a town full of roundabouts',
+      ],
+    ],
+    [
+      [
+        'Na *rondzie* proszę jechać prosto, a potem skręcić w drugą ulicę po lewej.',
+        'На кольце поезжайте прямо, а потом сверните на вторую улицу налево.',
+        'Go straight on at the roundabout, then take the second street on the left.',
+      ],
+      [
+        'Na środku *ronda* stoi ogromna truskawka, żeby nikt nie miał wątpliwości, z czego słynie gmina.',
+        'В центре кольца стоит огромная клубничина, чтобы никто не сомневался, чем славится гмина.',
+        'There’s a giant strawberry in the middle of the roundabout, so that nobody doubts what the area is famous for.',
+      ],
+      [
+        'Umówiliśmy się przy *rondzie*, a w tym mieście jest ich czternaście.',
+        'Мы договорились встретиться у кольца, а в этом городе их четырнадцать.',
+        'We agreed to meet by the roundabout, and this town has fourteen of them.',
+      ],
+    ],
+    [
+      ['drugi zjazd na *rondzie*', 'второй съезд на кольце', 'the second exit at the roundabout'],
+      [
+        'objechać *rondo* dookoła',
+        'проехать полный круг по кольцу',
+        'to go all the way round the roundabout',
+      ],
+    ],
+    [
+      'Rondo – это ещё и поля шляпы: kapelusz z szerokim rondem. Поворачивают «на кольце» – na rondzie, едут «по кольцу» – po rondzie.',
+      'Rondo is also the brim of a hat: kapelusz z szerokim rondem. “At the roundabout” is na rondzie.',
+    ]
+  ),
+  hamulec: page(
+    [
+      'Część roweru albo samochodu, dzięki której można zwolnić i się zatrzymać.',
+      'Деталь велосипеда или машины, которая помогает сбросить скорость и остановиться.',
+      'The part of a bike or a car that slows it down and stops it.',
+    ],
+    [
+      ['nacisnąć *hamulec*', 'нажать на тормоз', 'to press the brake'],
+      ['sprawdzić *hamulce*', 'проверить тормоза', 'to check the brakes'],
+      ['rower bez *hamulców*', 'велосипед без тормозов', 'a bike with no brakes'],
+      ['trzymać nogę na *hamulcu*', 'держать ногу на тормозе', 'to keep your foot on the brake'],
+      ['jechać z zaciągniętym *hamulcem*', 'ехать на ручнике', 'to drive with the handbrake on'],
+    ],
+    [
+      [
+        'Przed zimą mechanik wymienił mi opony i *hamulce*.',
+        'Перед зимой механик поменял мне шины и тормоза.',
+        'Before the winter the mechanic changed my tyres and brakes.',
+      ],
+      [
+        'Dziadek uczył mnie jeździć i cały czas naciskał *hamulec*, którego po jego stronie nie było.',
+        'Дедушка учил меня водить и всё время жал на тормоз, которого с его стороны не было.',
+        'Grandad taught me to drive and kept pressing a brake that wasn’t there on his side.',
+      ],
+      [
+        'Za *hamulec* bezpieczeństwa wolno pociągnąć tylko w razie prawdziwego zagrożenia.',
+        'Стоп-кран можно дёргать только при настоящей опасности.',
+        'You may pull the emergency brake only when there is real danger.',
+      ],
+    ],
+    [
+      ['*hamulec* ręczny', 'ручной тормоз', 'the handbrake'],
+      ['pedał *hamulca*', 'педаль тормоза', 'the brake pedal'],
+      ['*hamulec* bezpieczeństwa', 'стоп-кран', 'the emergency brake'],
+    ],
+    [
+      'Беглое e: hamulec, но hamulca, hamulce. Про человека nie ma hamulców – «без тормозов», а медлительный «тормоз» – не hamulec.',
+      'The e drops out: hamulec, but hamulca, hamulce. About a person: nie ma hamulców means he or she knows no limits.',
+    ]
+  ),
+  kierownica: page(
+    [
+      'Kółko w samochodzie: kręcisz nim i auto skręca. W rowerze to ta rurka, za którą się trzymasz.',
+      'Круг в машине: крутишь его, и она поворачивает. У велосипеда – то, за что держатся руками.',
+      'The wheel you turn to steer a car. On a bike it’s the bar you hold on to.',
+    ],
+    [
+      ['siedzieć za *kierownicą*', 'сидеть за рулём', 'to be at the wheel'],
+      ['trzymać *kierownicę*', 'держать руль', 'to hold the wheel'],
+      ['nie puszczaj *kierownicy*', 'не отпускай руль', 'don’t let go of the wheel'],
+      ['*kierownica* jest krzywa', 'руль кривой', 'the handlebars are crooked'],
+      ['rowery z niskimi *kierownicami*', 'велосипеды с низким рулём', 'bikes with low handlebars'],
+    ],
+    [
+      [
+        'Po trzech godzinach za *kierownicą* zatrzymaj się i odpocznij.',
+        'После трёх часов за рулём остановись и отдохни.',
+        'After three hours at the wheel, stop and have a rest.',
+      ],
+      [
+        'W Londynie *kierownica* jest po prawej stronie, więc Dzejson dwa razy usiadł na miejscu pasażera.',
+        'В Лондоне руль справа, поэтому Джейсон дважды сел на место пассажира.',
+        'In London the steering wheel is on the right, so Dzejson got in on the passenger side twice.',
+      ],
+      [
+        'Rower jest w dobrym stanie, trzeba tylko podnieść *kierownicę*.',
+        'Велосипед в хорошем состоянии, нужно только поднять руль.',
+        'The bike is in good condition, you just need to raise the handlebars.',
+      ],
+    ],
+    [
+      ['usiąść za *kierownicą*', 'сесть за руль', 'to get behind the wheel'],
+      ['skręcić *kierownicę* w prawo', 'повернуть руль вправо', 'to turn the wheel to the right'],
+    ],
+    [
+      'Начальница – kierowniczka, а kierownica – только руль. «Сесть за руль» – usiąść za kierownicą, с творительным падежом.',
+      'Kierownica is a thing. The woman in charge is kierowniczka. “To get behind the wheel” is usiąść za kierownicą.',
+    ]
+  ),
+  kask: page(
+    [
+      'Twarda ochrona na głowę: na rower, na narty, na budowę.',
+      'Твёрдая защита для головы: для велосипеда, лыж или стройки.',
+      'Hard protection for your head: for cycling, skiing or a building site.',
+    ],
+    [
+      ['*kask* na narty', 'горнолыжный шлем', 'a ski helmet'],
+      ['jeździć w *kasku*', 'ездить в шлеме', 'to ride with a helmet on'],
+      ['nie wsiadaj bez *kasku*', 'не садись без шлема', 'don’t get on without a helmet'],
+      ['robotnicy w *kaskach*', 'рабочие в касках', 'workers in hard hats'],
+      ['wypożyczalnia nart i *kasków*', 'прокат лыж и шлемов', 'ski and helmet hire'],
+    ],
+    [
+      [
+        'Na stoku dzieci do szesnastego roku życia muszą jeździć w *kasku*.',
+        'На склоне дети до шестнадцати лет обязаны кататься в шлеме.',
+        'On the slopes children under sixteen have to wear a helmet.',
+      ],
+      [
+        '*Kask* musi dobrze leżeć, inaczej w ogóle nie chroni głowy.',
+        'Шлем должен хорошо сидеть, иначе он совсем не защищает голову.',
+        'A helmet has to fit well, otherwise it doesn’t protect your head at all.',
+      ],
+      [
+        'Po zdjęciu *kasku* Karolina ma fryzurę, której Dzejson nie widział nawet w podręczniku.',
+        'Когда Каролина снимает шлем, у неё такая причёска, какой Джейсон не видел даже в учебнике.',
+        'When Karolina takes off her helmet, she has a hairstyle Dzejson hasn’t seen even in a textbook.',
+      ],
+    ],
+    [
+      ['*kask* rowerowy', 'велосипедный шлем', 'a bike helmet'],
+      ['założyć *kask*', 'надеть шлем', 'to put a helmet on'],
+      ['zdjąć *kask*', 'снять шлем', 'to take a helmet off'],
+    ],
+    [
+      'Kask – это и велосипедный шлем, и строительная каска. А у солдата или рыцаря – hełm.',
+      'For cycling, skiing and building sites it’s kask. A soldier or a knight wears a hełm.',
+    ]
+  ),
+  biletomat: page(
+    [
+      'Automat na przystanku, na dworcu albo w tramwaju: wybierasz bilet, płacisz i jedziesz.',
+      'Аппарат на остановке, на вокзале или в трамвае: выбираешь билет, платишь и едешь.',
+      'A machine at a stop, at a station or on a tram: you choose a ticket, pay and go.',
+    ],
+    [
+      ['kupić bilet w *biletomacie*', 'купить билет в автомате', 'to buy a ticket from a machine'],
+      ['kolejka do *biletomatu*', 'очередь к билетному автомату', 'a queue for the ticket machine'],
+      ['*biletomat* nie wydaje reszty', 'автомат не даёт сдачи', 'the machine doesn’t give change'],
+      [
+        '*biletomaty* stoją przy wejściu',
+        'билетные автоматы стоят у входа',
+        'the ticket machines are by the entrance',
+      ],
+      [
+        'czekam przed *biletomatem*',
+        'жду перед билетным автоматом',
+        'I’m waiting in front of the ticket machine',
+      ],
+    ],
+    [
+      [
+        'Przepraszam, czy w tym tramwaju jest *biletomat*?',
+        'Извините, в этом трамвае есть билетный автомат?',
+        'Excuse me, is there a ticket machine on this tram?',
+      ],
+      [
+        'Ten *biletomat* przyjmuje tylko karty, gotówki nie bierze.',
+        'Этот автомат принимает только карты, наличные не берёт.',
+        'This ticket machine only takes cards, not cash.',
+      ],
+      [
+        'Profesor długo rozmawiał z *biletomatem* i na koniec grzecznie mu podziękował.',
+        'Профессор долго беседовал с билетным автоматом и в конце вежливо его поблагодарил.',
+        'The professor had a long talk with the ticket machine and thanked it politely at the end.',
+      ],
+    ],
+    [
+      ['bilet z *biletomatu*', 'билет из автомата', 'a ticket from the machine'],
+      [
+        '*biletomat* na przystanku',
+        'билетный автомат на остановке',
+        'a ticket machine at the stop',
+      ],
+    ],
+    [
+      'Не путать соседей: biletomat продаёт билет, kasownik его компостирует, а paczkomat выдаёт посылки.',
+      'Mind the neighbours: a biletomat sells you the ticket, a kasownik validates it, and a paczkomat hands out parcels.',
+    ]
+  ),
+  ulgowy: page(
+    [
+      'Tańszy, bo ktoś ma do tego prawo: uczeń, student, senior.',
+      'Дешевле обычного, потому что человеку положена скидка: школьнику, студенту, пенсионеру.',
+      'Cheaper, because the person has a right to it: pupils, students, older people.',
+    ],
+    [
+      ['bilet *ulgowy*', 'льготный билет', 'a reduced-fare ticket'],
+      ['opłata *ulgowa*', 'льготная плата', 'a reduced fee'],
+      [
+        'dwa *ulgowe* i jeden normalny',
+        'два льготных и один обычный',
+        'two concessions and one full fare',
+      ],
+      ['cena biletu *ulgowego*', 'цена льготного билета', 'the price of a reduced-fare ticket'],
+    ],
+    [
+      [
+        'Poproszę dwa bilety do Gdańska: normalny i *ulgowy* dla studenta.',
+        'Два билета до Гданьска, пожалуйста: обычный и льготный студенческий.',
+        'Two tickets to Gdańsk, please: one full fare and one student concession.',
+      ],
+      [
+        'Do biletu *ulgowego* trzeba mieć przy sobie legitymację.',
+        'К льготному билету нужно иметь при себе удостоверение.',
+        'If you travel on a reduced fare, you need to have your student or pensioner card with you.',
+      ],
+      [
+        'Babcia ma prawo do biletu *ulgowego*, ale obraża się, kiedy kasjerka sama go proponuje.',
+        'У бабушки есть право на льготный билет, но она обижается, когда кассирша сама его предлагает.',
+        'Grandma is entitled to a reduced fare, but takes offence when the cashier offers it without being asked.',
+      ],
+    ],
+    [
+      ['taryfa *ulgowa*', 'льготный тариф', 'a reduced rate'],
+      [
+        'jechać na bilecie *ulgowym*',
+        'ехать по льготному билету',
+        'to travel on a reduced-fare ticket',
+      ],
+    ],
+    [
+      '«Полный» билет – bilet normalny. А «студенческий билет» как документ – legitymacja studencka.',
+      'The full-price ticket is bilet normalny. Ulgowy comes from ulga, which means both a reduction and relief.',
+    ]
+  ),
 };

@@ -178,6 +178,17 @@ export const vocabulary: Word[] = [
     'literally',
     'Spóźniłam się *dosłownie* minutę i zobaczyłam tył autobusu.'
   ),
+  verb(
+    'dać sobie spokój',
+    'махнуть рукой, отступиться',
+    'to give up on it, to drop it',
+    'Po trzech godzinach *dałem sobie spokój* z instrukcją. Szafa stoi, ale otwiera się do tyłu.',
+    {
+      also: ['odpuścić', 'odpuścić sobie', 'zrezygnować'],
+      like: ['odpuścić', 'zrezygnować', 'poddać się', 'porzucić', 'daj spokój'],
+      pair: 'dawać sobie spokój',
+    }
+  ),
 ];
 
 export const gaps: Record<string, Gap> = {
@@ -285,6 +296,10 @@ export const gaps: Record<string, Gap> = {
     'Nie tłumacz przysłów ___, słowo po słowie, bo wyjdzie coś bardzo dziwnego.',
     'dosłownie | swobodnie | ogólnie',
   ],
+  'dać sobie spokój': [
+    'Po dwóch latach lekcji nie umiem zagrać nawet kolędy, więc ___ i sprzedaję skrzypce.',
+    'daję sobie spokój | daję sobie radę | daję sobie czas',
+  ],
 };
 
 export const signs: Record<string, Sign> = {
@@ -314,4 +329,5 @@ export const signs: Record<string, Sign> = {
   pocieszyć: 'fa:hand-holding-heart',
   szczegół: 'mdi:loupe',
   dosłownie: 'mdi:text-account',
+  'dać sobie spokój': 'fa:peace',
 };

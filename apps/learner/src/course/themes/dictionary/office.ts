@@ -1546,4 +1546,303 @@ export const entries: Record<string, Entry> = {
       'Ważny bilet is a valid ticket, so nieważny can mean both invalid and unimportant.',
     ]
   ),
+  rejestracja: page(
+    [
+      'Okienko w przychodni, gdzie zapisują do lekarza. Także numer samochodu na tablicy.',
+      'Окошко в поликлинике, где записывают к врачу. А ещё номер машины на табличке.',
+      'The desk at a clinic where they book you in to see a doctor. Also the number on a car’s plate.',
+    ],
+    [
+      ['zadzwonić do *rejestracji*', 'позвонить в регистратуру', 'to ring the clinic’s front desk'],
+      [
+        '*rejestracja* czynna od siódmej',
+        'регистратура работает с семи',
+        'the registration desk is open from seven',
+      ],
+      [
+        'samochód z warszawską *rejestracją*',
+        'машина с варшавскими номерами',
+        'a car with Warsaw plates',
+      ],
+      [
+        'zapisz *rejestrację* tego auta',
+        'запиши номер этой машины',
+        'write down that car’s number',
+      ],
+      [
+        'po *rejestracji* przyjdzie mail',
+        'после регистрации придёт письмо',
+        'you’ll get an email once you’ve registered',
+      ],
+    ],
+    [
+      [
+        '*Rejestracja* jest na parterze, a gabinety na pierwszym piętrze.',
+        'Регистратура на первом этаже, а кабинеты на втором.',
+        'The registration desk is on the ground floor and the doctors’ rooms are on the first.',
+      ],
+      [
+        'Po *rejestracji* widać, że są z Krakowa, a po parkowaniu, że się spieszyli.',
+        'По номерам видно, что они из Кракова, а по парковке – что спешили.',
+        'You can tell from the plates that they’re from Kraków, and from the parking that they were in a hurry.',
+      ],
+      [
+        'W *rejestracji* zapytali Teodora o wiek, a on podał go co do dnia.',
+        'В регистратуре Теодора спросили, сколько ему лет, и он ответил с точностью до дня.',
+        'At the registration desk they asked Teodor his age, and he gave it to them to the day.',
+      ],
+    ],
+    [
+      ['*rejestracja* samochodu', 'регистрация автомобиля', 'car registration'],
+      ['*rejestracja* do lekarza', 'запись к врачу', 'booking a doctor’s appointment'],
+    ],
+    [
+      'Не всякая «регистрация» – rejestracja: по адресу – zameldowanie, на рейс – odprawa.',
+      'Registering your address is zameldowanie, and checking in for a flight is odprawa.',
+    ]
+  ),
+  zameldowanie: page(
+    [
+      'Urzędowa informacja, pod jakim adresem mieszkasz: na stałe albo na pewien czas.',
+      'Официальная запись о том, по какому адресу человек живёт: постоянно или временно.',
+      'The official record of the address where you live, permanently or for a time.',
+    ],
+    [
+      ['*zameldowanie* na pobyt stały', 'постоянная регистрация', 'permanent registration'],
+      [
+        'zaświadczenie o *zameldowaniu*',
+        'справка о регистрации',
+        'proof of your registered address',
+      ],
+      [
+        'mieszkać bez *zameldowania*',
+        'жить без прописки',
+        'to live somewhere without being registered',
+      ],
+      ['poczekać z *zameldowaniem*', 'подождать с регистрацией', 'to put off registering'],
+      [
+        '*zameldowanie* w hotelu od czternastej',
+        'заселение в отель с двух часов',
+        'hotel check-in from two o’clock',
+      ],
+    ],
+    [
+      [
+        'We wniosku trzeba podać adres *zameldowania* i adres do korespondencji.',
+        'В заявлении нужно указать адрес регистрации и адрес для переписки.',
+        'On the form you have to give your registered address and your mailing address.',
+      ],
+      [
+        'Samo *zameldowanie* nic nie kosztuje, płaci się tylko za niektóre zaświadczenia.',
+        'Сама регистрация бесплатная, платить нужно только за некоторые справки.',
+        'Registering itself is free, you only pay for some of the certificates.',
+      ],
+      [
+        'Brat ma *zameldowanie* u rodziców, ale odwiedza tam już tylko lodówkę.',
+        'Брат прописан у родителей, но навещает там уже только холодильник.',
+        'My brother is still registered at our parents’ place, but the only one he visits there is the fridge.',
+      ],
+    ],
+    [
+      ['*zameldowanie* na pobyt czasowy', 'временная регистрация', 'temporary registration'],
+      ['adres *zameldowania*', 'адрес регистрации', 'your registered address'],
+    ],
+    [
+      'В разговоре чаще meldunek. И это не право жить в стране: «вид на жительство» – karta pobytu.',
+      'In everyday speech it’s often meldunek. And it isn’t a residence permit: that is karta pobytu.',
+    ]
+  ),
+  przesyłka: page(
+    [
+      'Wszystko, co wysyłamy pocztą albo przez kuriera: list, paczka, dokumenty.',
+      'Всё, что отправляют почтой или с курьером: письмо, посылка, документы.',
+      'Anything sent by post or courier: a letter, a parcel, documents.',
+    ],
+    [
+      ['*przesyłka* polecona', 'заказное отправление', 'registered mail'],
+      ['numer *przesyłki*', 'номер отправления', 'a tracking number'],
+      ['nadać *przesyłkę*', 'отправить посылку', 'to send a parcel'],
+      [
+        'co się stało z moją *przesyłką*?',
+        'что случилось с моей посылкой?',
+        'what has happened to my parcel?',
+      ],
+      ['dwie *przesyłki* do odbioru', 'две посылки ждут получения', 'two parcels to collect'],
+    ],
+    [
+      [
+        'Gdzie mogę odebrać *przesyłkę*, jeśli kuriera nie było?',
+        'Где можно забрать посылку, если курьер не приехал?',
+        'Where can I collect my parcel if the courier didn’t come?',
+      ],
+      [
+        'Bez numeru *przesyłki* na poczcie nic nie znajdą.',
+        'Без номера отправления на почте ничего не найдут.',
+        'Without a tracking number they won’t find anything at the post office.',
+      ],
+      [
+        'Sąsiadka odbiera *przesyłki* dla całego piętra i zna już wszystkich kurierów po imieniu.',
+        'Соседка получает посылки за весь этаж и уже знает всех курьеров по имени.',
+        'My neighbour takes in parcels for the whole floor and is on first-name terms with every courier.',
+      ],
+    ],
+    [
+      ['śledzić *przesyłkę*', 'отслеживать посылку', 'to track a parcel'],
+      ['*przesyłka* kurierska', 'курьерская доставка, отправление с курьером', 'a courier parcel'],
+    ],
+    [
+      'Paczka – это коробка или пакет, а przesyłka – любое отправление, даже письмо. «Бандероль», banderola, – акцизная марка.',
+      'A paczka is a box; a przesyłka is anything you send, even a letter. Banderola is the excise stamp on a bottle.',
+    ]
+  ),
+  kurier: page(
+    [
+      'Ktoś, kto przywozi paczki do domu albo do firmy.',
+      'Человек, который привозит посылки домой или в офис.',
+      'Somebody who brings parcels to your home or your office.',
+    ],
+    [
+      ['czekam na *kuriera*', 'жду курьера', 'I’m waiting for a courier'],
+      ['wysłać paczkę *kurierem*', 'отправить посылку курьером', 'to send a parcel by courier'],
+      ['podaj *kurierowi* kod', 'назови курьеру код', 'give the courier the code'],
+      [
+        '*kurier* będzie po południu',
+        'курьер будет после обеда',
+        'the courier will come in the afternoon',
+      ],
+      [
+        '*kurierzy* mają przed świętami dużo pracy',
+        'перед праздниками у курьеров много работы',
+        'couriers are very busy before Christmas',
+      ],
+    ],
+    [
+      [
+        'Proszę zostawić paczkę w sekretariacie, *kurier* odbierze ją przed trzecią.',
+        'Оставьте посылку в секретариате, курьер заберёт её до трёх.',
+        'Please leave the parcel in the secretary’s office, the courier will pick it up before three.',
+      ],
+      [
+        'Zapłaciłam *kurierowi* kartą przy odbiorze.',
+        'Я заплатила курьеру картой при получении.',
+        'I paid the courier by card on delivery.',
+      ],
+      [
+        '*Kurier* przyjeżdża do nas tak często, że pies wita go jak członka rodziny.',
+        'Курьер приезжает к нам так часто, что собака встречает его как члена семьи.',
+        'The courier comes so often that our dog greets him like one of the family.',
+      ],
+    ],
+    [
+      ['zamówić *kuriera*', 'вызвать курьера', 'to book a courier'],
+      [
+        'przesłać dokumenty *kurierem*',
+        'отправить документы курьером',
+        'to send documents by courier',
+      ],
+    ],
+    [
+      'Письма приносит listonosz, еду из ресторана чаще привозит dostawca. Kurier – это прежде всего посылки.',
+      'Letters come with the listonosz, a takeaway usually with a dostawca. A kurier mostly brings parcels.',
+    ]
+  ),
+  paczkomat: page(
+    [
+      'Metalowa szafa z wieloma skrytkami. Wpisujesz kod, skrytka się otwiera, a w środku jest paczka.',
+      'Металлический шкаф со множеством ячеек: вводишь код, ячейка открывается, внутри посылка.',
+      'A big metal cabinet full of little lockers. You type in a code, one opens, and your parcel is inside.',
+    ],
+    [
+      [
+        'odebrać paczkę z *paczkomatu*',
+        'забрать посылку из постамата',
+        'to pick up a parcel from the locker',
+      ],
+      [
+        'paczka czeka w *paczkomacie*',
+        'посылка ждёт в постамате',
+        'the parcel is waiting in the locker',
+      ],
+      ['*paczkomat* przy stacji', 'постамат у станции', 'the parcel locker by the station'],
+      [
+        '*paczkomaty* są czynne całą dobę',
+        'постаматы работают круглосуточно',
+        'parcel lockers are open day and night',
+      ],
+      [
+        'spotkajmy się przed *paczkomatem*',
+        'давай встретимся у постамата',
+        'let’s meet by the parcel locker',
+      ],
+    ],
+    [
+      [
+        'Kod do *paczkomatu* przyszedł SMS-em, na odbiór mamy dwa dni.',
+        'Код от постамата пришёл в эсэмэске, забрать посылку нужно в течение двух дней.',
+        'The code for the parcel locker came by text, and we have two days to pick the parcel up.',
+      ],
+      [
+        'Wybierz dostawę do *paczkomatu*, będzie taniej niż kurierem.',
+        'Выбери доставку в постамат, это выйдет дешевле, чем курьером.',
+        'Choose delivery to a parcel locker, it’ll be cheaper than a courier.',
+      ],
+      [
+        'Moja skrytka w *paczkomacie* jest zawsze albo przy samej ziemi, albo pod niebem.',
+        'Моя ячейка в постамате всегда или у самой земли, или под небесами.',
+        'My box in the parcel locker is always either right by the ground or up in the clouds.',
+      ],
+    ],
+    [
+      [
+        'nadać paczkę w *paczkomacie*',
+        'отправить посылку через постамат',
+        'to send a parcel from a locker',
+      ],
+      ['dostawa do *paczkomatu*', 'доставка в постамат', 'delivery to a parcel locker'],
+    ]
+  ),
+  kalendarz: page(
+    [
+      'Kartki albo aplikacja ze wszystkimi dniami roku. Zapisujesz tam spotkania, żeby o nich pamiętać.',
+      'Листки или приложение со всеми днями года. Туда записывают встречи, чтобы о них не забыть.',
+      'Pages or an app with all the days of the year, where you write down appointments so as not to forget them.',
+    ],
+    [
+      ['zapisać w *kalendarzu*', 'записать в календарь', 'to write it in your diary'],
+      ['zajrzeć do *kalendarza*', 'заглянуть в календарь', 'to check your calendar'],
+      ['*kalendarz* na nowy rok', 'календарь на новый год', 'a calendar for the new year'],
+      [
+        'pod *kalendarzem* wisi klucz',
+        'под календарём висит ключ',
+        'the key is hanging under the calendar',
+      ],
+      ['firmy rozdają *kalendarze*', 'фирмы раздают календари', 'companies give away calendars'],
+    ],
+    [
+      [
+        'Zajrzę do *kalendarza* i podam panu dwa wolne terminy.',
+        'Я посмотрю в календарь и предложу вам два свободных дня.',
+        'I’ll check my calendar and give you two dates that are free.',
+      ],
+      [
+        'Według *kalendarza* jest już wiosna, a według termometru pora kupić łopatę do śniegu.',
+        'По календарю уже весна, а по термометру пора покупать лопату для снега.',
+        'According to the calendar it’s spring, and according to the thermometer it’s time to buy a snow shovel.',
+      ],
+      [
+        'Teodor ma w *kalendarzu* wpisany odpoczynek: czwartek, od 17:10 do 17:25.',
+        'У Теодора в календарь вписан отдых: четверг, с 17:10 до 17:25.',
+        'Teodor has rest written in his calendar: Thursday, from 5:10 to 5:25 p.m.',
+      ],
+    ],
+    [
+      ['wpisać do *kalendarza*', 'внести в календарь', 'to put in the calendar'],
+      ['*kalendarz* ścienny', 'настенный календарь', 'a wall calendar'],
+      ['*kalendarz* adwentowy', 'адвент-календарь', 'an Advent calendar'],
+    ],
+    [
+      '«Записать в календарь» – zapisać w kalendarzu (предложный падеж) или wpisać do kalendarza (родительный).',
+      'The diary where you write about your day is a pamiętnik. Kalendarz is for dates and appointments.',
+    ]
+  ),
 };

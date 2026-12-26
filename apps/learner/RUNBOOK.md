@@ -119,16 +119,22 @@ Tailscale names in the request with the one signed in here.
   two wrong ones in the same form. Exactly one may fit, and a joke counts as fitting.
   So give new sentences to somebody without the key. `npm test` checks that all of
   them are there and that their words have a translation, but not the meaning.
-- The 44 **themes** (health, food, money, family and so on) are lists of words in
-  [themes/index.ts](src/course/themes/index.ts), and each stands in one of six sections. A word is
+- The 54 **themes** (health, food, money, family and so on) are lists of words in
+  [themes/index.ts](src/course/themes/index.ts), and each stands in one of seven sections. A word is
   in every theme that it fits: those written for another place come from `themes/also.ts`. The page
   of a word names all its themes, and a tap opens one. What a theme brings itself, because no lesson has it, is in `themes/parts/<theme>.ts`: the words, a
-  sentence with a gap for each, and a sign until somebody draws a picture. The pages are in
+  sentence with a gap for each, and a sign until somebody draws a picture. Without a good sign the
+  word is shown in its sentence. The pages are in
   `themes/dictionary/<theme>.ts` and the translations of all sentences in `themes/words.ts`.
   After new words run `word-forms.py themes` and `word-twins.py`. Once a unit teaches one of
   these words, take it out of the part and leave its name in the theme. The themes have no
   place on the path: `books(topics)` adds them for everything about words, and the road gets the
   plain topics.
+- The section **Phrases** holds what words do together: collocations, phrases for essays and
+  letters, everyday speech, idioms and proverbs. An expression is a word like any other. Its forms
+  are made from its first verb („podjęła decyzję”), its exercises offer other expressions of the
+  same kind, and half of its gaps ask only for the key word. A new expression with a verb needs
+  nothing in `word-forms.py` unless it happens to things only („wejść w życie”).
 - The **3000 most used words** stand in [often.ts](src/course/themes/often.ts), the most used one
   first, and the dictionary shows them a hundred at a time. The ranking comes from two lists of
   frequencies, wordfreq for writing and FrequencyWords (OpenSubtitles) for speech, both CC BY-SA
