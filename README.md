@@ -42,6 +42,11 @@ five Polish lines and try any one again. Short recordings in lessons also
 get [pronunciation feedback](apps/learner/RUNBOOK.md#pronunciation). It
 does not change your lesson score or progress.
 
+Open [**Practice hub → Sound trainer**](http://127.0.0.1:8086/?sounds=1) to
+compare Polish **s, sz, ś** in five sets of words. Play the highlighted parts,
+identify a word by ear or record yourself. The [local sound check](apps/learner/RUNBOOK.md#sound-trainer)
+can suggest which sound was closer. It has its own reminders and leaves lessons unchanged.
+
 ## Try Cichy koncert
 
 Open [the Polish lesson prototype](http://127.0.0.1:8086/?concert=1) in the

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { PAUSE, THINKING, type Ear } from './ear.ts';
-import { findEar, localEar, localTake, wakeEar } from './ear.web.ts';
+import { findEar, localEar, localRecorder, localTake, wakeEar } from './ear.web.ts';
 import { sameWords } from './grade.ts';
 import { hush, read } from './reader.ts';
 import type { Failure, Listening } from './voice.ts';
@@ -40,7 +40,9 @@ export function browserVoice(
   hear: (text: string) => void = () => undefined,
   /** The second listener, where there is one. */
   ear: () => Ear | undefined = () => undefined,
-  available: (canReplay: boolean) => void = () => undefined
+  available: (canReplay: boolean) => void = () => undefined,
+  /** A known word can be recorded even if the server probe failed. */
+  microphone: () => Ear | undefined = ear
 ) {
   const { Audio, speechSynthesis: synth, SpeechSynthesisUtterance: Utterance } = browser;
   const Recognizer = browser.SpeechRecognition ?? browser.webkitSpeechRecognition;
@@ -122,7 +124,7 @@ export function browserVoice(
   /** A known line needs only audio. It never starts the browser's speech-to-text service. */
   function record(ready: (audio: Blob, signal: AbortSignal) => void) {
     forgetTake();
-    const local = ear();
+    const local = microphone();
     if (!local) {
       cancel?.();
       update('mic');
@@ -427,7 +429,8 @@ export function useVoice(
         },
         setHearing,
         localEar,
-        setCanReplay
+        setCanReplay,
+        localRecorder
       ),
     []
   );
@@ -483,6 +486,7 @@ export function useVoice(
     speaking: mode === 'speaking' || mode === 'replaying',
     listening: mode === 'listening',
     canListen: voice.canListen,
+    canRecord: !!localRecorder(),
     canAssess: !!localEar(),
     checking: found === undefined,
     reconnect,

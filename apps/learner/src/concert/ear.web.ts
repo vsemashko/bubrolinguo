@@ -143,5 +143,8 @@ function open(tell?: (notice: Notice) => void, pause?: number) {
 /** The listener on the computer of the learner, where there is one. */
 export const localEar = (): Ear | undefined => (there ? { open } : undefined);
 
+/** A recording and its pause detector work independently of server availability. */
+export const localRecorder = (): Ear | undefined => (canRecord() ? { open } : undefined);
+
 /** When the browser does its own dictation, only a learner who wants replay needs a recorder. */
 export const localTake = () => (canRecord() ? open() : undefined);

@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import { s } from '../concert/design';
 import type { Lang, Lesson, Task } from '../concert/schema';
 import { begunIn, type Profile } from '../concert/engine';
@@ -37,6 +37,9 @@ import { WordCard } from './album/WordCard';
 
 /** Where the progress is kept, with the name of the learner behind it. */
 export const COURSE = 'bubrolinguo:course:v1:';
+const SoundTrainer = React.lazy(() =>
+  import('../sounds/SoundTrainer').then(({ SoundTrainer }) => ({ default: SoundTrainer }))
+);
 const topics = [topic01, topic02];
 /** The topics, and the words that only the themes have. */
 const withThemes = books(topics);
@@ -84,8 +87,12 @@ export function CourseScreen({
   const { profile, done, active } = course;
   const { lang, completed } = profile;
   const today = useToday();
-  const [tab, setTab] = useState<Tab>('path');
-  const [pronunciation, setPronunciation] = useState(false);
+  const [check, setCheck] = useState<'sounds' | 'phrases' | undefined>(() =>
+    typeof window !== 'undefined' && new URLSearchParams(window.location?.search).has('sounds')
+      ? 'sounds'
+      : undefined
+  );
+  const [tab, setTab] = useState<Tab>(check === 'sounds' ? 'practice' : 'path');
   /** A page of the dictionary that lies over a lesson. */
   const [card, setCard] = useState<string>();
   const [pages] = useState({ find, open: setCard });
@@ -130,13 +137,24 @@ export function CourseScreen({
     recall: !!recall,
     onTab: showTab,
   };
-  if (pronunciation)
+  if (check === 'sounds')
+    return (
+      <React.Suspense fallback={<ActivityIndicator style={s.body} />}>
+        <SoundTrainer
+          owner={owner}
+          lang={lang}
+          reduced={reduced}
+          onClose={() => setCheck(undefined)}
+        />
+      </React.Suspense>
+    );
+  if (check === 'phrases')
     return (
       <PronunciationCheck
         clips={clips ?? {}}
         lang={lang}
         reduced={reduced}
-        onClose={() => setPronunciation(false)}
+        onClose={() => setCheck(undefined)}
       />
     );
   const views = {
@@ -157,7 +175,8 @@ export function CourseScreen({
     ),
     practice: () => (
       <PracticeView
-        onPronunciation={localServer ? () => setPronunciation(true) : undefined}
+        onTrainer={() => setCheck('sounds')}
+        onPronunciation={localServer ? () => setCheck('phrases') : undefined}
         extras={extras}
         recallTurns={recallTurns}
         sets={sets}

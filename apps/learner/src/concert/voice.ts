@@ -113,6 +113,7 @@ export function useVoice(
     enough: stop,
     prepare: () => undefined,
     canListen: false,
+    canRecord: false,
     canAssess: false,
     checking: false,
     reconnect: () => undefined,

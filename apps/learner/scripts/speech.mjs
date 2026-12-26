@@ -1,10 +1,11 @@
 // What the learner says, taken down on this computer. The recording never leaves it and is not kept.
 // `npm run speech:install --workspace @bubrolinguo/learner` puts the listener into `.speech`.
 import { spawn } from 'node:child_process';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { createInterface } from 'node:readline';
 import { fileURLToPath } from 'node:url';
 import { sameOrigin } from './local-request.mjs';
+import { contrastOf, contrastWait } from '../src/sounds/contrast.ts';
 
 const path = (name) => fileURLToPath(new URL(name, import.meta.url));
 const python = path('../.speech/venv/bin/python');
@@ -16,8 +17,17 @@ const PATIENCE = 20_000;
 /** The model holds two gigabytes of memory. */
 const IDLE = 15 * 60_000;
 const ASSESS = '/speech/pronunciation';
+const CONTRAST = '/speech/contrast';
 export const speechRoute = (url) =>
-  ['/speech', '/speech/ready', '/speech/warm', ASSESS].includes(url);
+  ['/speech', '/speech/ready', '/speech/warm', ASSESS, CONTRAST].includes(url);
+
+/** Only this optional route needs the trainer pack. No file names come from a request. */
+let groups;
+function groupSize(name) {
+  if (typeof name !== 'string') return;
+  groups ??= JSON.parse(readFileSync(path('../public/sound-audio/index.json'), 'utf8'));
+  if (Object.hasOwn(groups, name)) return groups[name].length;
+}
 
 /** The synthesizer receives one short Polish phrase, with no markup or control characters. */
 function referenceOf(header) {
@@ -112,19 +122,25 @@ export function createEar({
       });
     return own;
   }
-  async function listen(sound, reference) {
+  async function listen(sound, reference, contrast) {
     const own = open();
     const id = ++last;
     // A slow optional comparison must not throw away another learner turn in progress.
-    const timer = setTimeout(() => {
-      if (child !== own) return;
-      if (reference && waiting.size > 1) waiting.get(id)?.reject(new Error('timeout'));
-      else close();
-    }, PATIENCE);
+    const timer = setTimeout(
+      () => {
+        if (child !== own) return;
+        if ((reference || contrast) && waiting.size > 1)
+          waiting.get(id)?.reject(new Error('timeout'));
+        else close();
+      },
+      contrast ? contrastWait : PATIENCE
+    );
     try {
       return await new Promise((resolve, reject) => {
         waiting.set(id, { resolve, reject });
-        own.stdin.write(JSON.stringify({ id, audio: sound.toString('base64'), reference }) + '\n');
+        own.stdin.write(
+          JSON.stringify({ id, audio: sound.toString('base64'), reference, contrast }) + '\n'
+        );
       });
     } finally {
       clearTimeout(timer);
@@ -149,20 +165,32 @@ export function createEar({
       }
       if (!/^audio\//.test(req.headers['content-type'] ?? '')) return respond(415);
       let reference;
+      let group;
+      let size;
       if (req.url === ASSESS) {
         reference = referenceOf(req.headers['x-polish-reference']);
         if (!reference) return respond(400);
+        if (!canPronounce()) return respond(503);
+      } else if (req.url === CONTRAST) {
+        group = req.headers['x-polish-group'];
+        size = groupSize(group);
+        if (!size) return respond(400);
         if (!canPronounce()) return respond(503);
       }
       const { status, sound } = await readSound(req, limit);
       if (status) return respond(status);
       if (res.destroyed) return;
-      if (reference) {
+      if (reference || group) {
         // The Python worker is sequential. Avoid a backlog of optional comparisons on retries.
         if (comparing) return respond(429);
         comparing = true;
         try {
-          const { pronunciation } = await listen(sound, reference);
+          const reply = await listen(sound, reference, group);
+          if (group) {
+            const contrast = contrastOf(reply.contrast, size);
+            return contrast ? respond(200, { contrast }) : respond(503);
+          }
+          const { pronunciation } = reply;
           return validAssessment(pronunciation, reference)
             ? respond(200, { pronunciation })
             : respond(503);

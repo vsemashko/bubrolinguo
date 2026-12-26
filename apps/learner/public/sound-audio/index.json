@@ -1,0 +1,100 @@
+{
+  "kasa": [
+    {
+      "word": "kasa",
+      "sound": "s",
+      "ru": "касса",
+      "en": "cash register",
+      "clip": "/sound-audio/717f2c4bf4d38dff287f.m4a",
+      "fragment": "/sound-audio/68216a7355cd709fa9b4.m4a"
+    },
+    {
+      "word": "kasza",
+      "sound": "sz",
+      "ru": "каша",
+      "en": "groats",
+      "clip": "/sound-audio/ef8fab2b76461054c4d7.m4a",
+      "fragment": "/sound-audio/ac1fee7861c619f94a25.m4a"
+    },
+    {
+      "word": "Kasia",
+      "sound": "ś",
+      "ru": "Катя",
+      "en": "Kasia (a name)",
+      "clip": "/sound-audio/91b5f04d9cc44391a8be.m4a",
+      "fragment": "/sound-audio/3053d9c6f93189c7bbd3.m4a"
+    }
+  ],
+  "prosze": [
+    {
+      "word": "proszę",
+      "sound": "sz",
+      "ru": "пожалуйста",
+      "en": "please",
+      "clip": "/sound-audio/3be855eb380e38ead26c.m4a",
+      "fragment": "/sound-audio/1ee9826b863e7364fbe3.m4a"
+    },
+    {
+      "word": "prosię",
+      "sound": "ś",
+      "ru": "поросёнок",
+      "en": "piglet",
+      "clip": "/sound-audio/a5ed60e4c52c2ad22b90.m4a",
+      "fragment": "/sound-audio/c3edfc846f63f5dbdd1b.m4a"
+    }
+  ],
+  "sok": [
+    {
+      "word": "sok",
+      "sound": "s",
+      "ru": "сок",
+      "en": "juice",
+      "clip": "/sound-audio/405e9f24dfac45749550.m4a",
+      "fragment": "/sound-audio/7d1ff4f2f2ac0b8af48c.m4a"
+    },
+    {
+      "word": "szok",
+      "sound": "sz",
+      "ru": "шок",
+      "en": "shock",
+      "clip": "/sound-audio/6d26a1bb9f4ba1d00eb3.m4a",
+      "fragment": "/sound-audio/117d83660cc9035f3c58.m4a"
+    }
+  ],
+  "sala": [
+    {
+      "word": "sala",
+      "sound": "s",
+      "ru": "зал",
+      "en": "hall",
+      "clip": "/sound-audio/c6a014d1a11c1a17e66f.m4a",
+      "fragment": "/sound-audio/397594aa7973fa8db9c1.m4a"
+    },
+    {
+      "word": "szala",
+      "sound": "sz",
+      "ru": "чаша весов",
+      "en": "scale pan",
+      "clip": "/sound-audio/4a8f726d1c806a7bf5b5.m4a",
+      "fragment": "/sound-audio/58f2f5eef7216b92a7d8.m4a"
+    }
+  ],
+  "sanie": [
+    {
+      "word": "sanie",
+      "sound": "s",
+      "ru": "сани",
+      "en": "sleigh",
+      "clip": "/sound-audio/2957c52e5a7777f85491.m4a",
+      "fragment": "/sound-audio/4f0d14cfdd5de15beda5.m4a"
+    },
+    {
+      "word": "sianie",
+      "sound": "ś",
+      "ru": "посев",
+      "en": "sowing",
+      "clip": "/sound-audio/571084aedf0fc898409a.m4a",
+      "fragment": "/sound-audio/6483830dbfe9bfb43b9b.m4a"
+    }
+  ]
+}

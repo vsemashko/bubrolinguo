@@ -122,13 +122,13 @@ export function PronunciationNote({
                   )
               : scripted
                 ? tr(
-                    'Для сравнения нужна чёткая запись всей фразы и доступный сервис речи. Можно повторить или пропустить эту фразу.',
-                    'Comparison needs a clear take of the full line and the speech service. Try again or skip this line.'
+                    'Сравни запись с образцом на слух. Можно повторить или пропустить фразу.',
+                    'Compare your recording with the model by ear. Try again or skip this line.'
                   )
                 : band === 'unavailable'
                   ? tr(
-                      'Для сравнения нужен местный сервис речи и польский голос. Можно проверить ответ без оценки произношения.',
-                      'Comparison needs the local speech service and a Polish voice. You can still check your answer.'
+                      'Можно проверить ответ без оценки произношения.',
+                      'You can check your answer without a pronunciation rating.'
                     )
                   : tr(
                       'Для надёжного сравнения нужна чёткая запись той же фразы. Баллы за ответ сохраняются.',

@@ -63,7 +63,12 @@ with contextlib.redirect_stdout(sys.stderr):
         reply = {'id': asked['id']}
         try:
             samples = sound(base64.b64decode(asked['audio'], validate=True))
-            if 'reference' in asked:
+            if 'contrast' in asked:
+                from contrasts import compare
+                reply['contrast'] = compare(
+                    samples, asked['contrast'], ModelHolder.get_model(model, mx.float16)
+                )
+            elif 'reference' in asked:
                 reply['pronunciation'] = assess(
                     samples, asked['reference'], ModelHolder.get_model(model, mx.float16), known
                 )
@@ -71,7 +76,9 @@ with contextlib.redirect_stdout(sys.stderr):
                 reply['text'] = heard(samples)
         except Exception:
             # Missing synthesis support or a rejected recording must not break the next dictation.
-            if 'reference' in asked:
+            if 'contrast' in asked:
+                reply['contrast'] = None
+            elif 'reference' in asked:
                 reply['pronunciation'] = None
             else:
                 reply['text'] = ''

@@ -39,6 +39,7 @@ export function PracticeView({
   recallTurns,
   counts,
   onPronunciation,
+  onTrainer,
   replays,
   calls,
   paused,
@@ -54,6 +55,7 @@ export function PracticeView({
   recallTurns?: Lesson;
   counts: Counts;
   onPronunciation?: () => void;
+  onTrainer?: () => void;
   /** Stories and broadcasts the learner has finished. */
   replays: Lesson[];
   /** Video calls that have been taken. */
@@ -118,6 +120,14 @@ export function PracticeView({
           </Window>
           {broad ? null : <View style={ui.foot}>{key}</View>}
         </View>
+        {onTrainer ? (
+          <Waiting
+            icon="ear"
+            title={tr('Тренажёр звуков', 'Sound trainer')}
+            note={tr('Различай и произноси s, sz и ś', 'Hear and pronounce s, sz and ś')}
+            onPress={onTrainer}
+          />
+        ) : null}
         {onPronunciation ? (
           <Waiting
             icon="mic"

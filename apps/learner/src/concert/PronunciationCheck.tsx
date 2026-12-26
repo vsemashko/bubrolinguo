@@ -40,7 +40,7 @@ function ReadLine({
   const id = actors[actor];
   const [rating, setRating] = useState<Rating>();
   const voice = useVoice(ignore, clips);
-  const { prepare, listening, speaking, replaying, canAssess, error } = voice;
+  const { prepare, listening, speaking, replaying, canRecord, error } = voice;
   useEffect(() => prepare(), [prepare]);
   const wide = useWide();
   const body = useBody();
@@ -50,7 +50,7 @@ function ReadLine({
     speaking && !replaying ? voice.stop() : voice.speak([[actor, text]], slow);
   function record() {
     if (listening) return voice.enough();
-    if (!canAssess || pending) return;
+    if (!canRecord || pending) return;
     setRating(undefined);
     voice.record(
       (audio, signal) => void rateTake(audio, split(phrase).join(' '), signal, setRating)
@@ -147,25 +147,13 @@ function ReadLine({
                   : tr('Не получилось воспроизвести запись.', 'Playback unavailable.')}
             </Text>
           ) : null}
-          {!canAssess ? (
-            voice.checking ? (
-              <Text style={s.small}>{tr('Проверяю подключение…', 'Connecting…')}</Text>
-            ) : (
-              <View>
-                <Text style={s.small}>
-                  {tr(
-                    'Для проверки нужен локальный сервис речи и доступ к микрофону.',
-                    'This check needs the local speech service and microphone access.'
-                  )}
-                </Text>
-                <Pill
-                  icon="refresh"
-                  label={tr('Подключиться снова', 'Reconnect')}
-                  onPress={voice.reconnect}
-                  color={c.soundText}
-                />
-              </View>
-            )
+          {!canRecord ? (
+            <Text style={s.small}>
+              {tr(
+                'Здесь микрофон недоступен. Послушай фразу и повтори вслух.',
+                'The microphone is unavailable. Listen to the line and repeat it aloud.'
+              )}
+            </Text>
           ) : finished ? (
             <View style={ui.row}>
               {voice.canReplay ? (
@@ -181,14 +169,6 @@ function ReadLine({
           ) : !pending ? (
             <Microphone lang={lang} listening={listening} hearing="" onPress={record} />
           ) : null}
-          {!rating ? (
-            <Text style={ui.disclosure}>
-              {tr(
-                'Запись обрабатывается локально и не сохраняется.',
-                'The recording is processed locally and is not saved.'
-              )}
-            </Text>
-          ) : null}
         </ScrollView>
       </Sheet>
       <Foot
@@ -201,7 +181,7 @@ function ReadLine({
           ) : undefined
         }
       >
-        {canAssess && !finished && !listening ? (
+        {!finished && !listening ? (
           <Pill label={tr('Пропустить', 'Skip')} onPress={() => next()} />
         ) : null}
       </Foot>
@@ -301,5 +281,4 @@ const ui = StyleSheet.create({
     gap: 12,
   },
   row: { flexDirection: 'row', justifyContent: 'center', flexWrap: 'wrap' },
-  disclosure: { ...StyleSheet.flatten(s.small), textAlign: 'center' },
 });

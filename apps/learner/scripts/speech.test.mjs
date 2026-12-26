@@ -41,8 +41,14 @@ function listener(answer = (audio) => ({ text: 'usłyszane ' + audio })) {
         },
       });
       child.stdin.on('data', (line) => {
-        const { id, audio, reference } = JSON.parse(line);
-        const said = answer(Buffer.from(audio, 'base64').toString(), child, reference, id);
+        const { id, audio, reference, contrast } = JSON.parse(line);
+        const said = answer(
+          Buffer.from(audio, 'base64').toString(),
+          child,
+          reference,
+          id,
+          contrast
+        );
         if (said) child.stdout.write(JSON.stringify({ id, ...said }) + '\n');
       });
       started.push(child);
@@ -126,6 +132,108 @@ const phrase = 'Czy pasuje ci środa';
 const reference = (words = phrase) => ({ 'x-polish-reference': encodeURIComponent(words) });
 const assess = (ear, opts = {}) => send(ear, { url: pronunciation, headers: reference(), ...opts });
 const available = { installed: () => true, canPronounce: () => true };
+
+const contrast = (ear, group, options = {}) =>
+  send(ear, { url: '/speech/contrast', headers: { 'x-polish-group': group }, ...options });
+
+test('a cold sound group has time for several references, but a stalled worker is released', async (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const { launch, started } = listener(() => undefined);
+  const ear = createEar({ ...available, launch });
+  t.after(ear.close);
+  const first = contrast(ear, 'kasa');
+  await new Promise(setImmediate);
+  t.mock.timers.tick(26_000);
+  assert.equal(started[0].killed, false);
+  started[0].stdout.write(JSON.stringify({ id: 1, contrast: { choice: 0 } }) + '\n');
+  assert.equal((await first).status, 200);
+  const stuck = contrast(ear, 'kasa');
+  await new Promise(setImmediate);
+  t.mock.timers.tick(35_000);
+  assert.equal((await stuck).status, 503);
+  assert.equal(started[0].killed, true);
+});
+
+test('sound comparison is blind to the intended word and cannot transcribe a take', async (t) => {
+  const calls = [];
+  const { launch } = listener((sound, _, words, id, group) => {
+    calls.push({ sound, words, group });
+    return group ? { contrast: { choice: 2 }, text: 'private' } : { text: sound };
+  });
+  const ear = createEar({ ...available, launch });
+  t.after(ear.close);
+  assert.deepEqual(
+    await contrast(ear, 'kasa', {
+      headers: { 'x-polish-group': 'kasa', ...reference('kasza') },
+    }),
+    { status: 200, data: { contrast: { choice: 2 } } }
+  );
+  assert.deepEqual(calls, [{ group: 'kasa', words: undefined, sound: 'sound' }]);
+  assert.equal((await contrast(ear, 'sok')).status, 503, 'no third choice in a pair');
+  assert.equal((await send(ear, { headers: { 'x-polish-group': 'sok' } })).data.text, 'sound');
+});
+
+test('the sound check accepts a fixed group only, with the same protections as dictation', async (t) => {
+  const { launch, started } = listener();
+  const ear = createEar({ ...available, launch, limit: 6 });
+  t.after(ear.close);
+  for (const group of [
+    undefined,
+    '',
+    ['kasa'],
+    '__proto__',
+    'constructor',
+    'kasa/..',
+    'kasza',
+    'kasa,sok',
+  ])
+    assert.equal((await contrast(ear, group)).status, 400);
+  for (const url of ['/speech/contrast/', '/speech/contrast?target=0'])
+    assert.equal((await contrast(ear, 'kasa', { url })).status, 404);
+  assert.equal((await contrast(ear, 'kasa', { method: 'GET' })).status, 405);
+  assert.equal(
+    (await contrast(ear, 'kasa', { headers: { origin: 'https://example.invalid' } })).status,
+    403
+  );
+  assert.equal(
+    (await contrast(ear, 'kasa', { headers: { 'content-type': 'text/plain' } })).status,
+    415
+  );
+  assert.equal((await contrast(ear, 'kasa', { body: '1234567' })).status, 413);
+  assert.equal((await contrast(ear, 'kasa', { body: '' })).status, 400);
+  const missing = createEar({ ...available, launch, canPronounce: () => false });
+  t.after(missing.close);
+  assert.equal((await contrast(missing, 'kasa')).status, 503);
+  assert.equal(started.length, 0);
+});
+
+test('only a choice or a known reason crosses the sound check boundary', async (t) => {
+  const bad = [
+    null,
+    {},
+    { choice: -1 },
+    { choice: 1.5 },
+    { choice: true },
+    { choice: '1' },
+    { choice: 1, text: 'private' },
+    { choice: 1, reason: 'uncertain' },
+    { reason: 'bogus' },
+  ];
+  const { launch } = listener((sound) => ({
+    contrast: bad[Number(sound)] ?? (sound === 'skip' ? { reason: 'uncertain' } : null),
+  }));
+  const ear = createEar({ ...available, launch });
+  t.after(ear.close);
+  for (const i of bad.keys())
+    assert.deepEqual(await contrast(ear, 'prosze', { body: String(i) }), {
+      status: 503,
+      data: undefined,
+    });
+  assert.deepEqual(await contrast(ear, 'sanie', { body: 'skip' }), {
+    status: 200,
+    data: { contrast: { reason: 'uncertain' } },
+  });
+});
 
 test('only the exact pronunciation route passes a validated Polish reference to the child', async (t) => {
   const { launch, started } = listener((sound, _, words) =>
@@ -302,6 +410,7 @@ test('a pending comparison cannot fill the queue in front of ordinary dictation'
   await new Promise(setImmediate);
   const b = assess(ear);
   await new Promise(setImmediate);
+  assert.equal((await contrast(ear, 'kasa')).status, 429);
   const answer = await send(ear, { body: 'next turn' });
   assert.equal(answer.data.text, 'next turn');
   started[0].stdout.write(JSON.stringify({ id: 1, pronunciation: { band: 'close' } }) + '\n');

@@ -1,3 +1,4 @@
+import { compareTake, type Post } from './compare.ts';
 import { sameWords, split } from './grade.ts';
 import type { Task } from './schema.ts';
 
@@ -40,8 +41,6 @@ export function assessment(value: unknown, phrase: string): Rating | undefined {
   return focus.length < 3 ? { band } : { band, word: focus };
 }
 
-type Post = (url: string, options: RequestInit) => Promise<Response>;
-
 /** This runs alongside editing and grading. Replacing the take invalidates even a completed rating. */
 export async function rateTake(
   blob: Blob,
@@ -53,34 +52,9 @@ export async function rateTake(
   if (signal.aborted) return;
   signal.addEventListener('abort', () => show(undefined), { once: true });
   if (typeof reference !== 'string') return show(reference);
-  const request = new AbortController();
-  const cancel = () => request.abort();
-  signal.addEventListener('abort', cancel, { once: true });
-  // Give the local worker its 20 s cold-start window plus time for transport.
-  const timer = setTimeout(cancel, 22_000);
   show({ band: 'pending' });
-  let result: Rating | undefined;
-  try {
-    const compare = () =>
-      post('/speech/pronunciation', {
-        method: 'POST',
-        redirect: 'error',
-        cache: 'no-store',
-        headers: { 'Content-Type': blob.type, 'x-polish-reference': encodeURIComponent(reference) },
-        body: blob,
-        signal: request.signal,
-      });
-    let response = await compare();
-    // The local voice can fail once on a cold start. Keep one deadline across both attempts.
-    if (response.status === 503 && !request.signal.aborted) response = await compare();
-    if (response.ok) result = assessment((await response.json())?.pronunciation, reference);
-  } catch {
-    // A missing model, interruption or timeout leaves the transcript editable.
-  } finally {
-    clearTimeout(timer);
-    signal.removeEventListener('abort', cancel);
-  }
-  if (!signal.aborted) show(result ?? { band: 'unavailable' });
+  const result = await compareTake(blob, signal, { reference }, post);
+  if (!signal.aborted) show(assessment(result, reference) ?? { band: 'unavailable' });
 }
 
 /** One short read-aloud check, usable even before the first lesson. */

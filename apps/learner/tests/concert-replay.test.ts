@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test, type TestContext } from 'node:test';
-import { findEar, localEar } from '../src/concert/ear.web.ts';
+import { findEar, localEar, localRecorder } from '../src/concert/ear.web.ts';
 import { browserVoice } from '../src/concert/voice.web.ts';
 
 const flush = () => new Promise(setImmediate);
@@ -470,4 +470,28 @@ test('a microphone-free check cannot fall through to the browser or keep a late 
   await flush();
   assert(!voice.canReplay);
   assert(s.tracks[0].stopped);
+});
+
+test('a failed transcription probe cannot hide the microphone or disable replay of a known word', async (t) => {
+  const s = studio(t);
+  const voice = browserVoice(
+    {},
+    () => {},
+    undefined,
+    () => undefined,
+    undefined,
+    localRecorder
+  );
+  t.after(() => voice.dispose());
+  assert.equal(voice.canListen, false);
+  const takes: Blob[] = [];
+  voice.record((audio) => takes.push(audio));
+  await flush();
+  s.captures[0].part('sz');
+  voice.enough();
+  await flush();
+  assert.equal(await takes[0].text(), 'szkoniec');
+  assert(voice.canReplay);
+  assert(s.tracks[0].stopped);
+  assert.equal(s.uploads.length, 0);
 });

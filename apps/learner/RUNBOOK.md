@@ -292,6 +292,42 @@ silence, clipping, unreliable alignment, or takes longer than 30 seconds, try
 a shorter or clearer recording. The signal tests run from the repository root
 with `apps/learner/.speech/venv/bin/python apps/learner/scripts/test_pronunciation.py`.
 
+### Sound trainer
+
+Open [Practice hub → Sound trainer](http://127.0.0.1:8086/?sounds=1) at any time.
+The arrows switch between five groups, including *kasa, kasza, Kasia*.
+**Compare** plays the group. Tap a word to start with that word and see a
+pronunciation tip. **Slowly** plays at 0.72×. **Sound by sound** plays the
+marked consonants with the start of the next vowel. After selecting a word,
+the short example plays twice. The [University of Łódź](https://www.poradnia-jezykowa.uni.lodz.pl/szczegoly/ortograficzny-zapis-spolglosek-miekkich)
+explains the spelling *si* in these words. See also the
+[LMU Polish phonetics examples](https://www.phonetik.uni-muenchen.de/studium/skripten/languagedemos/Demos/polish.html).
+
+**Listen** plays each option twice in shuffled order. Choose a word, then
+replay any of the alternatives. This mode needs no microphone or model.
+**Speak** uses the local web speech setup above. Each take is sent only to
+the same server at `POST /speech/contrast` with a fixed group ID in
+`x-polish-group`. The worker receives no target index or transcript. It
+compares the fricative and the next 60 ms with each Zosia reference, using
+the full word to reject a mismatched context. It may decline a comparison
+because of noise, lost high frequencies or a close tie. These experimental
+hints have not been calibrated against teachers' ratings of learners.
+
+Replay or replace a recording before moving on. Only the last confirmed,
+rated attempt counts. Audio stays in memory and is discarded on leaving
+the word. A difficult sound returns in a different word after three days.
+Reminders stay on this device under `bubrolinguo:sound-trainer:v1:<owner>`
+and contain only a sound pair, group ID, count and due time. The trainer
+does not write to lessons, the course log or the learner profile.
+
+[The index](public/sound-audio/index.json) fixes the order for the app,
+server and worker. Whole words use Karolina's local course voice. To rebuild
+the listening excerpts after replacing a word, run
+`apps/learner/.speech/venv/bin/python apps/learner/scripts/sound-fragments.py`
+from the repository root and check for unused clips. Run
+`apps/learner/.speech/venv/bin/python apps/learner/scripts/test_contrasts.py`
+for signal and abstention tests.
+
 ### Speech
 
 - What the learner says is taken down by Whisper on this Mac. Install it once with
