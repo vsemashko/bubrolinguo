@@ -1,4 +1,4 @@
-"""Takes down Polish speech with Whisper. One JSON line in, {"id", "audio"}, and one out, {"id", "text"}.
+"""Takes down speech, or compares a separate take with a Polish acoustic reference.
 
 The model is not told which sentence is expected: it would hear that sentence whatever was said.
 """
@@ -9,8 +9,11 @@ import subprocess
 import sys
 
 import numpy as np
+import mlx.core as mx
 from mlx_whisper import transcribe
 from mlx_whisper.tokenizer import get_tokenizer
+from mlx_whisper.transcribe import ModelHolder
+from pronunciation import assess
 
 RATE = 16000
 model = sys.argv[1]
@@ -26,10 +29,12 @@ digits = [
 def sound(data):
     """Any recording of a browser as the waveform that the model expects. Nothing touches the disk."""
     made = subprocess.run(
-        ['ffmpeg', '-loglevel', 'error', '-i', 'pipe:0', '-f', 'f32le', '-ac', '1', '-ar', str(RATE), '-'],
+        ['ffmpeg', '-loglevel', 'error', '-protocol_whitelist', 'pipe', '-i', 'pipe:0',
+         '-t', '61', '-f', 'f32le', '-ac', '1', '-ar', str(RATE), '-'],
         input=data,
         capture_output=True,
         check=True,
+        timeout=6,
     )
     return np.frombuffer(made.stdout, np.float32)
 
@@ -55,9 +60,22 @@ with contextlib.redirect_stdout(sys.stderr):
     heard(np.zeros(RATE, np.float32))
     for line in sys.stdin:
         asked = json.loads(line)
+        reply = {'id': asked['id']}
         try:
-            text = heard(sound(base64.b64decode(asked['audio'])))
-        except subprocess.CalledProcessError:
-            text = ''
-        answers.write(json.dumps({'id': asked['id'], 'text': text}) + '\n')
+            samples = sound(base64.b64decode(asked['audio'], validate=True))
+            if 'reference' in asked:
+                reply['pronunciation'] = assess(
+                    samples, asked['reference'], ModelHolder.get_model(model, mx.float16), known
+                )
+            else:
+                reply['text'] = heard(samples)
+        except Exception:
+            # Missing synthesis support or a rejected recording must not break the next dictation.
+            if 'reference' in asked:
+                reply['pronunciation'] = None
+            else:
+                reply['text'] = ''
+        answers.write(json.dumps(reply) + '\n')
         answers.flush()
+        del asked, line, reply
+        samples = None

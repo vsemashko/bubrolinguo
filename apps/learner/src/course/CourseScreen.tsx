@@ -7,6 +7,8 @@ import { blocked, waits } from '../concert/pause';
 import { learnedIn } from '../concert/finish/finish-facts';
 import { Pages } from '../concert/Gloss';
 import { LessonHost } from '../concert/LessonHost';
+import { localServer } from '../concert/log';
+import { PronunciationCheck } from '../concert/PronunciationCheck';
 import { moving } from '../concert/moving';
 import { nextName } from '../concert/finish/opening-facts';
 import { useClips, useSessions } from '../concert/useSessions';
@@ -83,6 +85,7 @@ export function CourseScreen({
   const { lang, completed } = profile;
   const today = useToday();
   const [tab, setTab] = useState<Tab>('path');
+  const [pronunciation, setPronunciation] = useState(false);
   /** A page of the dictionary that lies over a lesson. */
   const [card, setCard] = useState<string>();
   const [pages] = useState({ find, open: setCard });
@@ -127,6 +130,15 @@ export function CourseScreen({
     recall: !!recall,
     onTab: showTab,
   };
+  if (pronunciation)
+    return (
+      <PronunciationCheck
+        clips={clips ?? {}}
+        lang={lang}
+        reduced={reduced}
+        onClose={() => setPronunciation(false)}
+      />
+    );
   const views = {
     path: () => (
       <RoadView
@@ -145,6 +157,7 @@ export function CourseScreen({
     ),
     practice: () => (
       <PracticeView
+        onPronunciation={localServer ? () => setPronunciation(true) : undefined}
         extras={extras}
         recallTurns={recallTurns}
         sets={sets}

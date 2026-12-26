@@ -7,6 +7,8 @@ import type { Line } from './schema';
 export type Listening = {
   /** Keep just the latest take in memory for replay during this exercise. */
   keepTake?: boolean;
+  /** One local recording and its original transcript. Discarding the take aborts its analysis. */
+  onTake?: (blob: Blob, words: string, signal: AbortSignal) => void;
   /** Silence between sentences before the microphone finishes a longer answer, in ms. */
   pause?: number;
   /** Tells whether what has been heard is a whole answer. Then nobody has to wait for silence. */
@@ -111,6 +113,10 @@ export function useVoice(
     enough: stop,
     prepare: () => undefined,
     canListen: false,
+    canAssess: false,
+    checking: false,
+    reconnect: () => undefined,
+    record: (_ready: (audio: Blob, signal: AbortSignal) => void) => setError('mic'),
     canReplay: false,
     replaying: false,
     replay: () => undefined,

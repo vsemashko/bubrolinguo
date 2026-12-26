@@ -216,8 +216,7 @@ Tailscale names in the request with the one signed in here.
 - **Repeat after me** plays a model. Hearing or revealing the model before
   submitting counts as a hint. Listening to **My recording** does not. The
   latest recording lives only in memory on supported browsers until the next take,
-  a hidden tab or the end of the exercise. Neither transcripts nor recordings
-  receive a pronunciation score. Native devices use keyboard dictation.
+  a hidden tab or the end of the exercise. Native devices use keyboard dictation.
 - For a free answer, the tutor checks the meaning and gives one suggestion
   about content, grammar, natural phrasing or tone. **Revise** returns the learner
   to the draft with that suggestion. **Show example** reveals one possible answer.
@@ -235,6 +234,41 @@ Tailscale names in the request with the one signed in here.
   situation** in Practice and one open slot in a unit review revisit due expressions
   in other contexts, at intervals of 1, 3, 7, 16 and 35 days. Completing a choice
   or a word bank does not clear a pending spoken or written recall.
+
+### Pronunciation
+
+Open **Practice hub → Check pronunciation** on the local web app. Listen to the
+character at normal or slow speed and record the line. The five-phrase check
+compares the audio directly with a Polish reading of the displayed text. It
+bypasses the browser recognizer and the AI tutor. Revisit any phrase from the
+summary. Only its last rated take counts, and skipped or unrateable lines are
+shown separately. Closing the check discards the results.
+
+In ordinary lessons and word cards, the last take gets its own expandable
+**Pronunciation** note. The recognizer selects a valid wording for a fixed answer.
+If the words differ, check the transcript before trying again. A free reply uses
+the words recognized in that take. A transcription mistake can make that reference
+unreliable. Use **Record again** to replace the last part of a longer draft.
+Editing the text or changing input method clears the note. Pronunciation cannot
+affect the answer grade, word memory or course path. Calls and timed tests skip it.
+
+The [local comparison](scripts/pronunciation.py) needs the existing Whisper
+installation, ffmpeg and the macOS Polish voice Zosia. Check for the voice with
+`say -v '?'` on the Mac. The browser sends the recording and a short reference
+to the same local server at `POST /speech/pronunciation`. The reference sound is
+synthesized in a private temporary directory and removed immediately. The learner
+audio remains in memory. An unavailable service leaves dictation and typing
+independent of the comparison.
+
+The comparison aligns normalized intermediate Whisper encoder frames with dynamic
+time warping. It measures the match across the take and its weaker parts, allowing
+for differences in speed. The three broad bands describe acoustic similarity.
+A suggested word marks a passage to replay. It cannot diagnose a particular
+phoneme or measure accent, and the bands have no CEFR or exam interpretation.
+Short words, background noise and unusual voices are harder to compare. For
+silence, clipping, unreliable alignment, or takes longer than 30 seconds, try
+a shorter or clearer recording. The signal tests run from the repository root
+with `apps/learner/.speech/venv/bin/python apps/learner/scripts/test_pronunciation.py`.
 
 ### Speech
 
@@ -408,7 +442,8 @@ With Whisper installed, see [Speech](#speech), it takes the dictation.
 Browser dictation is started only on request, may depend on the browser vendor's speech service
 and fills an editable text field. Keyboard input is always available. On
 native devices, use keyboard dictation. Native clips use the configured
-media server. The player grades words and meaning, not pronunciation.
+media server. The player grades words and meaning. The optional [pronunciation
+comparison](#pronunciation) is separate.
 
 **Check with AI** explicitly sends a written or transcribed answer, task,
 reference answer, rubric and up to four previous replies in the current

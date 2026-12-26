@@ -4,7 +4,7 @@ import { createReviewer, createTutor } from './concert-tutor.mjs';
 import { createLog } from './course-log.mjs';
 import { createProgress } from './course-progress.mjs';
 import { createOwner } from './local-request.mjs';
-import { createEar } from './speech.mjs';
+import { createEar, speechRoute } from './speech.mjs';
 import { createFiles } from './static-files.mjs';
 
 const port = Number(process.env.PORT || 8086);
@@ -27,7 +27,7 @@ http
     if (/^\/concert\/tutor(\/warm)?$/.test(req.url)) return tutor(req, res);
     if (req.url === '/course/log') return log(req, res);
     if (req.url === '/course/progress') return progress(req, res);
-    if (/^\/speech(\/(ready|warm))?$/.test(req.url)) return ear(req, res);
+    if (speechRoute(req.url)) return ear(req, res);
     return files(req, res);
   })
   // The same address as in the documents: a browser keeps separate progress for „localhost”.

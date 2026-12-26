@@ -26,7 +26,13 @@ function studio(t: TestContext) {
   const tracks: { stopped: boolean }[] = [];
   const captures: Recorder[] = [];
   const players: Player[] = [];
-  const state = { permission: Promise.resolve(), broken: false, hold: false, rejected: false };
+  const state = {
+    permission: Promise.resolve(),
+    broken: false,
+    hold: false,
+    rejected: false,
+    transcript: 'W piątek.',
+  };
   class Recorder extends EventTarget {
     state = 'inactive';
     mimeType = 'audio/webm';
@@ -83,7 +89,7 @@ function studio(t: TestContext) {
   t.mock.method(globalThis, 'fetch', async (path: string, options: RequestInit) => {
     requests.push(path);
     if (path === '/speech') uploads.push(options.body as Blob);
-    return { status: 204, ok: true, json: () => ({ text: 'W piątek.' }) };
+    return { status: 204, ok: true, json: () => ({ text: state.transcript }) };
   });
   t.mock.method(URL, 'createObjectURL', (blob: Blob) => 'blob:' + heard.push(blob));
   t.mock.method(URL, 'revokeObjectURL', (url: string) => revoked.push(url));
@@ -276,4 +282,192 @@ test('cancel, denial, silence and playback errors or timeouts all release the au
   await flush();
   assert.deepEqual(s.revoked, ['blob:1', 'blob:2']);
   assert.equal(s.modes.at(-1), 'audio');
+});
+
+test('a fast match passes the original browser words and the same final blob to analysis', async (t) => {
+  const s = studio(t);
+  assert(await findEar());
+  const voice = s.open(true);
+  const onTake = t.mock.fn((_blob: Blob, _words: string, _signal: AbortSignal) => {});
+  const options = { onTake, complete: () => true, compare: () => {} };
+  for (const keepTake of [true, false]) {
+    const i = onTake.mock.callCount();
+    voice.listen(s.answer, { ...options, keepTake });
+    await flush();
+    s.captures[i].part('początek ');
+    s.mic().hear('w piątek');
+    assert.equal(s.answers[i], 'w piątek', 'dictation does not have to wait for analysis');
+    assert.equal(onTake.mock.callCount(), i, 'the recording still needs its last chunk');
+    await flush();
+    assert.equal(onTake.mock.callCount(), i + 1);
+    const [blob, words, signal] = onTake.mock.calls[i].arguments;
+    assert.equal(words, s.answers[i]);
+    assert.equal(await blob.text(), 'początek koniec');
+    assert.equal(blob, s.uploads[i]);
+    assert.equal(signal.aborted, false);
+    assert.equal(voice.canReplay, keepTake);
+    if (keepTake) {
+      voice.replay();
+      assert.equal(s.heard[0], blob);
+      voice.stop();
+      assert.equal(signal.aborted, false);
+    }
+  }
+  assert(onTake.mock.calls[0].arguments[2].aborted, 'identical words still make a new take');
+  voice.dispose();
+  assert(onTake.mock.calls[1].arguments[2].aborted);
+  assert.equal(s.tracks.length, 2);
+  assert.equal(s.uploads.length, 2);
+});
+
+test('Whisper alone delivers a raw take without replay, until undo or a hidden tab', async (t) => {
+  const s = studio(t);
+  assert(await findEar());
+  const voice = s.open(true, false);
+  const onTake = t.mock.fn((_blob: Blob, _words: string, _signal: AbortSignal) => {});
+  voice.listen(s.answer, { onTake });
+  await flush();
+  voice.enough();
+  await flush();
+  assert.equal(onTake.mock.callCount(), 1);
+  const [blob, words, signal] = onTake.mock.calls[0].arguments;
+  assert.equal(words, 'W piątek.');
+  assert.equal(words, s.answers[0]);
+  assert.equal(blob, s.uploads[0]);
+  assert(!voice.canReplay);
+  assert(!signal.aborted);
+  voice.stop();
+  voice.forgetTake();
+  assert(signal.aborted);
+});
+
+test('analysis ignores discarded recordings whose final chunk arrives late', async (t) => {
+  const s = studio(t);
+  assert(await findEar());
+  const voice = s.open(true);
+  const onTake = t.mock.fn();
+  s.state.hold = true;
+  for (const cleanup of [voice.forgetTake, () => voice.listen(s.answer), voice.dispose]) {
+    voice.listen(s.answer, { onTake, complete: () => true });
+    await flush();
+    const recorder = s.captures.at(-1)!;
+    s.mic().hear('Tak');
+    cleanup();
+    recorder.finish();
+    await flush();
+  }
+  assert.equal(onTake.mock.callCount(), 0);
+  assert.equal(s.uploads.length, 0);
+});
+
+test('analysis only sees a nonempty local take outside calls', async (t) => {
+  const s = studio(t);
+  assert(await findEar());
+  const onTake = t.mock.fn();
+  const browser = s.open();
+  browser.listen(s.answer, { onTake, keepTake: true });
+  await flush();
+  s.mic().hear('Jutro');
+  browser.enough();
+  await flush();
+  assert(browser.canReplay);
+  const voice = s.open(true);
+  voice.listen(s.answer, { onTake, stays: true });
+  await flush();
+  voice.enough();
+  await flush();
+  s.state.transcript = '';
+  voice.listen(s.answer, { onTake });
+  await flush();
+  voice.enough();
+  await flush();
+  assert.equal(s.modes.at(-1), 'silent');
+  voice.listen(s.answer, { onTake });
+  await flush();
+  s.mic().hear('Przerwa');
+  voice.stop();
+  voice.listen(s.answer, { onTake });
+  await flush();
+  s.mic().onerror({ error: 'not-allowed' });
+  await flush();
+  assert.equal(s.modes.at(-1), 'mic');
+  assert.equal(onTake.mock.callCount(), 0);
+  assert(s.tracks.every((track) => track.stopped));
+});
+
+test('a missing or failed recording never spoils the transcript or triggers analysis', async (t) => {
+  const onTake = t.mock.fn();
+  for (const take of [
+    undefined,
+    async () => new Blob(),
+    async () => {
+      throw Error('Recording failed');
+    },
+    () => {
+      throw Error('Recorder was already released');
+    },
+  ]) {
+    const answers: string[] = [];
+    const voice = browserVoice(
+      {},
+      () => {},
+      undefined,
+      () => ({
+        open: () => ({ text: async () => 'Jutro', take, drop: () => {} }),
+      })
+    );
+    voice.listen((words) => answers.push(words), { onTake });
+    voice.enough();
+    await flush();
+    assert.deepEqual(answers, ['Jutro']);
+    voice.dispose();
+  }
+  assert.equal(onTake.mock.callCount(), 0);
+});
+
+test('reading a known phrase records once locally without starting a browser recognizer or transcribing', async (t) => {
+  const s = studio(t);
+  await findEar();
+  const voice = s.open(true);
+  const recorded: { audio: Blob; signal: AbortSignal }[] = [];
+  voice.record((audio, signal) => recorded.push({ audio, signal }));
+  await flush();
+  assert.equal(s.mic(), undefined);
+  s.captures[0].part('my ');
+  voice.enough();
+  voice.enough();
+  await flush();
+  assert(s.tracks[0].stopped);
+  assert.equal(recorded.length, 1);
+  assert.equal(await recorded[0].audio.text(), 'my koniec');
+  assert(!recorded[0].signal.aborted);
+  assert.equal(s.uploads.length, 0);
+  voice.replay();
+  assert.equal(s.heard[0], recorded[0].audio);
+  voice.record(() => assert.fail('a cancelled capture must not be sent'));
+  assert(recorded[0].signal.aborted);
+  await flush();
+  voice.stop();
+  await flush();
+  assert(s.tracks[1].stopped);
+  assert(!voice.canReplay);
+});
+
+test('a microphone-free check cannot fall through to the browser or keep a late take', async (t) => {
+  const s = studio(t);
+  const absent = s.open();
+  absent.record(() => assert.fail('no local service'));
+  assert.equal(s.modes.at(-1), 'mic');
+  assert.equal(s.mic(), undefined);
+  await findEar();
+  const voice = s.open(true);
+  s.state.hold = true;
+  voice.record(() => assert.fail('a late final chunk must be ignored'));
+  await flush();
+  voice.enough();
+  voice.dispose();
+  s.captures[0].finish();
+  await flush();
+  assert(!voice.canReplay);
+  assert(s.tracks[0].stopped);
 });

@@ -38,6 +38,7 @@ export function PracticeView({
   extras,
   recallTurns,
   counts,
+  onPronunciation,
   replays,
   calls,
   paused,
@@ -52,6 +53,7 @@ export function PracticeView({
   extras: Lesson[];
   recallTurns?: Lesson;
   counts: Counts;
+  onPronunciation?: () => void;
   /** Stories and broadcasts the learner has finished. */
   replays: Lesson[];
   /** Video calls that have been taken. */
@@ -116,6 +118,17 @@ export function PracticeView({
           </Window>
           {broad ? null : <View style={ui.foot}>{key}</View>}
         </View>
+        {onPronunciation ? (
+          <Waiting
+            icon="mic"
+            title={tr('Проверить произношение', 'Check pronunciation')}
+            note={tr(
+              'Пять коротких фраз и разбор звучания',
+              'Read five lines and compare the sound'
+            )}
+            onPress={onPronunciation}
+          />
+        ) : null}
         {recall ? (
           <Waiting
             icon="sparkles"

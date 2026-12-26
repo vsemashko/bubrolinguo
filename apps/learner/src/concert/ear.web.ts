@@ -1,8 +1,10 @@
 import { pauses, type Ear, type Notice } from './ear.ts';
 
-const post = (path: string, body?: Blob) =>
+const post = (path: string, body?: Blob, signal?: AbortSignal) =>
   fetch('/speech' + path, {
     method: 'POST',
+    signal,
+    redirect: 'error',
     ...(body && { headers: { 'Content-Type': body.type }, body }),
   });
 
@@ -10,14 +12,24 @@ let asked: Promise<boolean> | undefined;
 let there = false;
 const canRecord = () =>
   typeof MediaRecorder !== 'undefined' && !!globalThis.navigator?.mediaDevices?.getUserMedia;
-/** Asks the server of the page, once, whether it can take down speech. Only the local one can. */
-export const findEar = () =>
-  (asked ??= !canRecord()
-    ? Promise.resolve(false)
-    : post('/ready').then(
-        ({ status }) => (there = status === 204),
-        () => false
-      ));
+/** Share one probe. A lesson opened offline must be able to reconnect later. */
+export function findEar() {
+  if (!canRecord()) return Promise.resolve(false);
+  if (there) return Promise.resolve(true);
+  if (asked) return asked;
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 4000);
+  asked = post('/ready', undefined, controller.signal)
+    .then(
+      ({ status }) => (there = status === 204),
+      () => false
+    )
+    .finally(() => {
+      clearTimeout(timeout);
+      asked = undefined;
+    });
+  return asked;
+}
 
 /** The model loads while the learner is still reading or speaking. */
 export const wakeEar = () =>

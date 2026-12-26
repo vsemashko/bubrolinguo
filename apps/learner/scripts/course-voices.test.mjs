@@ -10,10 +10,15 @@ import { linesOf } from '../src/concert/tale.ts';
 import { tasksOf } from '../src/course/course.ts';
 import { topic01 } from '../src/course/topic-01/index.ts';
 import { topic02 } from '../src/course/topic-02/index.ts';
+import { readings } from '../src/concert/pronunciation.ts';
 
 const topics = [topic01, topic02];
 const all = collectVoices(topics);
 const keys = new Set(all.map((line) => clipKey(...line)));
+
+test('the five pronunciation prompts have models in the original course cast', () => {
+  for (const [actor, phrase] of readings) assert(keys.has(clipKey(actor, phrase)), phrase);
+});
 
 test('the listening pack contains exactly the selected scenes and their variants', () => {
   const wanted = new Set();

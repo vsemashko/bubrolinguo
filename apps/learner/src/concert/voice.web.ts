@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { PAUSE, THINKING, type Ear } from './ear.ts';
 import { findEar, localEar, localTake, wakeEar } from './ear.web.ts';
 import { sameWords } from './grade.ts';
@@ -48,7 +48,7 @@ export function browserVoice(
   /** How many letters of the current line have been said, as far as the voice can tell. */
   let said: () => number | undefined = () => undefined;
   let enough: (() => void) | undefined;
-  let attempt = 0;
+  let attempt: AbortController | undefined;
   let take: Blob | undefined;
   let replaying = false;
 
@@ -85,7 +85,8 @@ export function browserVoice(
 
   /** A delayed 'stop' event from a discarded attempt must not restore its recording. */
   function forgetTake() {
-    attempt++;
+    attempt?.abort();
+    attempt = undefined;
     if (replaying) stop();
     if (take) {
       take = undefined;
@@ -116,6 +117,38 @@ export function browserVoice(
     } catch {
       failed();
     }
+  }
+
+  /** A known line needs only audio. It never starts the browser's speech-to-text service. */
+  function record(ready: (audio: Blob, signal: AbortSignal) => void) {
+    forgetTake();
+    const local = ear();
+    if (!local) {
+      cancel?.();
+      update('mic');
+      return;
+    }
+    attempt = new AbortController();
+    const { signal } = attempt;
+    let recording: ReturnType<Ear['open']> | undefined;
+    let finishing = false;
+    async function finish() {
+      if (finishing || !capture.current()) return;
+      finishing = true;
+      const audio = await recording?.take?.().catch(() => undefined);
+      if (!capture.current() || signal.aborted) return;
+      if (!audio?.size) return capture.finish('silent');
+      capture.finish();
+      take = audio;
+      available(true);
+      ready(audio, signal);
+    }
+    const capture = start('listening', () => recording?.drop(), { limit: 20000, late: finish });
+    enough = finish;
+    recording = local.open((notice) => {
+      if (notice === 'pause') void finish();
+      else capture.finish(notice === 'refused' ? 'mic' : 'silent');
+    });
   }
 
   function speak(lines: Line[], slow = false, clips: Record<string, string> = {}) {
@@ -200,16 +233,17 @@ export function browserVoice(
    */
   function listen(
     onText: (text: string) => void,
-    { complete, stays, compare, keepTake, pause = PAUSE }: Listening = {}
+    { complete, stays, compare, keepTake, onTake, pause = PAUSE }: Listening = {}
   ) {
     forgetTake();
-    const id = attempt;
     const second = ear();
     if (!Recognizer && !second) {
       cancel?.();
       update('mic');
       return;
     }
+    attempt = new AbortController();
+    const { signal } = attempt;
     const patient = !/Android/.test(browser.navigator?.userAgent ?? '');
     const save =
       keepTake &&
@@ -232,17 +266,20 @@ export function browserVoice(
       told = words;
       onText(words);
     }
-    function finish(words: string, refused = false) {
-      if (save && words && !refused) {
-        void (recording ?? solo)?.take?.().then(
-          (blob) => {
-            if (id !== attempt || !blob?.size) return;
-            take = blob;
-            available(true);
-          },
-          () => undefined
-        );
+    /** Ask for the last chunk before releasing the recorder. Only the local Ear can be assessed. */
+    async function deliver(words: string) {
+      const assess = recording && !stays ? onTake : undefined;
+      if (!save && !assess) return;
+      const blob = await (recording ?? solo)?.take?.();
+      if (signal.aborted || !blob?.size) return;
+      if (save) {
+        take = blob;
+        available(true);
       }
+      if (!signal.aborted && told === words) return assess?.(blob, words, signal);
+    }
+    function finish(words: string, refused = false) {
+      if (words && !refused) void deliver(words).catch(() => undefined);
       capture.finish(words ? null : refused ? 'mic' : 'silent');
       if (words) tell(words);
     }
@@ -342,6 +379,7 @@ export function browserVoice(
   return {
     speak,
     listen,
+    record,
     stop,
     replay,
     forgetTake,
@@ -353,7 +391,8 @@ export function browserVoice(
     reached: () => said(),
     dispose() {
       cancel?.();
-      attempt++;
+      attempt?.abort();
+      attempt = undefined;
       take = undefined;
     },
     get canListen() {
@@ -392,8 +431,16 @@ export function useVoice(
       ),
     []
   );
-  const [, setFound] = useState(false);
-  useEffect(() => void findEar().then(setFound), []);
+  const [found, setFound] = useState<boolean | undefined>(() => (localEar() ? true : undefined));
+  const reconnect = useCallback(() => {
+    if (!localEar()) setFound(undefined);
+    void findEar().then(setFound);
+  }, []);
+  useEffect(() => {
+    reconnect();
+    window.addEventListener('online', reconnect);
+    return () => window.removeEventListener('online', reconnect);
+  }, [reconnect]);
   useEffect(() => {
     const pause = () => {
       if (document.hidden) {
@@ -419,10 +466,12 @@ export function useVoice(
         complete: (text) => !!latest.current.how?.complete?.(text),
         stays: how?.stays,
         keepTake: how?.keepTake,
+        onTake: how?.onTake,
         pause: how?.pause,
         compare: (browser, own) => latest.current.how?.compare?.(browser, own),
       }),
     enough: voice.enough,
+    record: voice.record,
     /** The second listener needs some seconds to get ready. */
     prepare: wakeEar,
     /** What has been understood so far. It can still change. */
@@ -434,6 +483,9 @@ export function useVoice(
     speaking: mode === 'speaking' || mode === 'replaying',
     listening: mode === 'listening',
     canListen: voice.canListen,
+    canAssess: !!localEar(),
+    checking: found === undefined,
+    reconnect,
     canSpeak: voice.canSynthesize || Object.keys(clips).length > 0,
     error: mode === 'speaking' || mode === 'listening' || mode === 'replaying' ? null : mode,
   };

@@ -15,6 +15,39 @@ const LIMIT = 4 * 1024 * 1024;
 const PATIENCE = 20_000;
 /** The model holds two gigabytes of memory. */
 const IDLE = 15 * 60_000;
+const ASSESS = '/speech/pronunciation';
+export const speechRoute = (url) =>
+  ['/speech', '/speech/ready', '/speech/warm', ASSESS].includes(url);
+
+/** The synthesizer receives one short Polish phrase, with no markup or control characters. */
+function referenceOf(header) {
+  if (typeof header !== 'string' || header.length > 320 * 6) return;
+  let words;
+  try {
+    words = decodeURIComponent(header).normalize('NFC');
+  } catch {
+    return;
+  }
+  if (words.length > 320 || /[^A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż ]/u.test(words)) return;
+  const phrase = words.trim().replace(/ +/g, ' ');
+  if (phrase && phrase.split(' ').length <= 50) return phrase;
+}
+
+/** Word positions refer only to this request's reference, starting at zero. */
+function validAssessment(value, reference) {
+  return (
+    value &&
+    typeof value === 'object' &&
+    Object.keys(value).every((key) => ['band', 'word', 'reason'].includes(key)) &&
+    ['close', 'fair', 'practice', 'unclear'].includes(value.band) &&
+    (value.word === undefined ||
+      (Number.isInteger(value.word) &&
+        value.word >= 0 &&
+        value.word < reference.split(' ').length)) &&
+    (value.reason === undefined ||
+      ['quiet', 'noise', 'short', 'long', 'different', 'uncertain'].includes(value.reason))
+  );
+}
 
 const start = () =>
   spawn(python, [path('speech.py'), model], { stdio: ['pipe', 'pipe', 'ignore'] });
@@ -35,12 +68,14 @@ async function readSound(req, limit) {
 
 export function createEar({
   installed = () => existsSync(python) && existsSync(model),
+  canPronounce = () => existsSync('/usr/bin/say'),
   launch = start,
   limit = LIMIT,
 } = {}) {
   let child;
   let idle;
   let last = 0;
+  let comparing = false;
   const waiting = new Map();
 
   function close() {
@@ -63,21 +98,34 @@ export function createEar({
     };
     for (const source of [own, own.stdin, own.stdout]) source.on('error', gone);
     own.once('close', gone);
-    createInterface({ input: own.stdout }).on('line', (line) => {
-      const { id, text } = JSON.parse(line);
-      waiting.get(id)?.resolve(text);
-    });
+    createInterface({ input: own.stdout })
+      .on('error', gone)
+      .on('line', (line) => {
+        if (own !== child) return;
+        try {
+          const reply = JSON.parse(line);
+          if (!Number.isSafeInteger(reply?.id)) return gone();
+          waiting.get(reply.id)?.resolve(reply);
+        } catch {
+          gone();
+        }
+      });
     return own;
   }
-  async function takeDown(sound) {
+  async function listen(sound, reference) {
     const own = open();
     const id = ++last;
-    const answer = Promise.withResolvers();
-    waiting.set(id, answer);
-    const timer = setTimeout(close, PATIENCE);
+    // A slow optional comparison must not throw away another learner turn in progress.
+    const timer = setTimeout(() => {
+      if (child !== own) return;
+      if (reference && waiting.size > 1) waiting.get(id)?.reject(new Error('timeout'));
+      else close();
+    }, PATIENCE);
     try {
-      own.stdin.write(JSON.stringify({ id, audio: sound.toString('base64') }) + '\n');
-      return await answer.promise;
+      return await new Promise((resolve, reject) => {
+        waiting.set(id, { resolve, reject });
+        own.stdin.write(JSON.stringify({ id, audio: sound.toString('base64'), reference }) + '\n');
+      });
     } finally {
       clearTimeout(timer);
       waiting.delete(id);
@@ -86,22 +134,44 @@ export function createEar({
 
   const handler = async (req, res) => {
     const respond = (status, data) => {
+      if (res.destroyed) return;
       res.writeHead(status, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
       res.end(data && JSON.stringify(data));
     };
     if (req.method !== 'POST') return respond(405);
     if (!sameOrigin(req)) return respond(403);
-    if (!installed()) return respond(404);
-    if (req.url.endsWith('/ready')) return respond(204);
-    if (req.url.endsWith('/warm')) {
-      open();
-      return respond(204);
-    }
-    if (!/^audio\//.test(req.headers['content-type'] ?? '')) return respond(415);
+    if (!speechRoute(req.url) || !installed()) return respond(404);
+    if (req.url === '/speech/ready') return respond(204);
     try {
+      if (req.url === '/speech/warm') {
+        open();
+        return respond(204);
+      }
+      if (!/^audio\//.test(req.headers['content-type'] ?? '')) return respond(415);
+      let reference;
+      if (req.url === ASSESS) {
+        reference = referenceOf(req.headers['x-polish-reference']);
+        if (!reference) return respond(400);
+        if (!canPronounce()) return respond(503);
+      }
       const { status, sound } = await readSound(req, limit);
       if (status) return respond(status);
-      respond(200, { text: await takeDown(sound) });
+      if (res.destroyed) return;
+      if (reference) {
+        // The Python worker is sequential. Avoid a backlog of optional comparisons on retries.
+        if (comparing) return respond(429);
+        comparing = true;
+        try {
+          const { pronunciation } = await listen(sound, reference);
+          return validAssessment(pronunciation, reference)
+            ? respond(200, { pronunciation })
+            : respond(503);
+        } finally {
+          comparing = false;
+        }
+      }
+      const { text } = await listen(sound);
+      return typeof text === 'string' ? respond(200, { text }) : respond(503);
     } catch {
       respond(503);
     }

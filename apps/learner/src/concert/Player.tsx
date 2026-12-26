@@ -48,6 +48,8 @@ import { localServer, log as note } from './log';
 import { marks } from './marks';
 import { hasClips, isHeard, needs, readInstead, type Skill } from './pause';
 import { pictures } from './pictures';
+import { pronunciationFor, rateTake, type Rating } from './pronunciation';
+import { PronunciationNote } from './PronunciationNote';
 import { OnAir, Recording } from './Recording';
 import { Alone, Frame, Scene, Sheet, Talkers, useBody } from './Scene';
 import { Scroller } from './Scroller';
@@ -130,6 +132,8 @@ export function Player({
   const body = useBody();
   const room = useRoom();
   const [heard, setHeard] = useState('');
+  const [rating, setRating] = useState<Rating>();
+  const assess = !deadline && lesson.id !== 'jump';
   const [keyboardMic, setKeyboardMic] = useState(false);
   const [model, setModel] = useState(false);
   const [editing, setEditing] = useState<Result>();
@@ -137,6 +141,7 @@ export function Player({
   const [showTask, setShowTask] = useState(false);
   const field = useRef<TextInput>(null);
   const beforeTake = useRef('');
+  const replaceTake = useRef(false);
   /** The tools that few need are open too. */
   const [more, setMore] = useState(false);
   const [why, setWhy] = useState(false),
@@ -144,19 +149,34 @@ export function Player({
     [hinted, setHinted] = useState(input.helped),
     [typing, setTyping] = useState(false);
   const echo = useRef<ReturnType<typeof setTimeout>>(undefined);
-  const setInput = (patch: Partial<typeof input>) =>
+  const setInput = (patch: Partial<typeof input>) => {
+    // Typing the same words back must never bring a discarded assessment back.
+    if (patch.text !== undefined || patch.mode !== undefined) {
+      voice.forgetTake();
+      setHeard('');
+      setRating(undefined);
+    }
     update({ ...session, input: { ...input, ...patch } });
+  };
   const isOpen = 'sample' in task;
+  const draft = () => (replaceTake.current ? { ...input, text: beforeTake.current } : input);
   const voice = useVoice(
     (text) => {
-      const next = dictate(task, input, text);
-      beforeTake.current = input.text;
+      const base = draft();
+      const next = dictate(task, base, text);
+      beforeTake.current = base.text;
+      replaceTake.current = false;
       setHeard(next.text);
-      setInput(next);
+      update({ ...session, input: next });
     },
     clips,
     {
-      keepTake: !spelling && !deadline && lesson.id !== 'jump',
+      keepTake: assess,
+      onTake:
+        assess && localServer
+          ? (blob, words, signal) =>
+              void rateTake(blob, pronunciationFor(task, words, accepted), signal, setRating)
+          : undefined,
       pause: isOpen ? 2 * PAUSE : PAUSE,
       complete(text) {
         if (spelling) return sameWords(spelling, text);
@@ -490,9 +510,14 @@ export function Player({
   }
   function listen() {
     if (voice.listening) return voice.enough();
+    beginTake(false);
+  }
+  function beginTake(replace: boolean) {
     clearTimeout(echo.current);
     setSoon(false);
     if (!voice.canListen) return write(true);
+    replaceTake.current = replace;
+    setRating(undefined);
     Keyboard.dismiss();
     sounds.clear();
     setKeyboardMic(false);
@@ -504,6 +529,23 @@ export function Player({
   }
   const oral = speechFirst(t) && !noSpeaking;
   const hasTake = !!heard && heard === input.text;
+  // The browser can finish a word before the local recorder receives microphone permission.
+  // If no final audio chunk arrives, explain why this transcript has no acoustic result.
+  useEffect(() => {
+    if (!assess || !hasTake || voice.listening || rating || !voice.canAssess) return;
+    const timer = setTimeout(() => setRating({ band: 'unavailable' }), 1500);
+    return () => clearTimeout(timer);
+  }, [assess, hasTake, rating, voice.listening, voice.canAssess]);
+  const assessment =
+    hasTake && !voice.listening && assess && mode === 'keys'
+      ? (rating ??
+        (!localServer || !voice.canAssess ? { band: 'unavailable' as const } : undefined))
+      : undefined;
+  function replay() {
+    clearTimeout(echo.current);
+    if (voice.replaying) voice.stop();
+    else voice.replay();
+  }
   const example = 'answers' in t ? t.answers[0] : 'sample' in t ? t.sample : undefined;
   /** Asking for a model before submitting counts as a hint. Listening to yourself does not. */
   function hearExample() {
@@ -900,12 +942,12 @@ export function Player({
                 voice.hearing === THINKING
                   ? tr('Разбираю…', 'One moment…')
                   : voice.hearing
-                    ? dictate(t, input, voice.hearing).text
+                    ? dictate(t, draft(), voice.hearing).text
                     : input.text
               }
               long={isOpen || words.length > 0}
               mark={mood}
-              heard={hasTake && !isOpen && !voice.listening}
+              heard={hasTake && !assessment && !isOpen && !voice.listening}
               listening={voice.listening}
               disabled={waiting}
               onText={(text) => {
@@ -917,7 +959,16 @@ export function Player({
               loud={oral}
             />
           )}
-          {hasTake && isOpen && !voice.listening && !result ? (
+          {assessment ? (
+            <PronunciationNote
+              rating={assessment}
+              lang={lang}
+              repeat={!result && !waiting && voice.canListen ? () => beginTake(true) : undefined}
+              hear={voice.canSpeak ? (word) => speak([[actor, word]], true) : undefined}
+              replay={spelling && voice.canReplay ? replay : undefined}
+              replaying={voice.replaying}
+            />
+          ) : hasTake && isOpen && !voice.listening && !result ? (
             <Text style={s.small} accessibilityLiveRegion="polite">
               {tr(
                 'Поправь текст или добавь фразу голосом.',
@@ -947,11 +998,7 @@ export function Player({
                   icon={voice.replaying ? 'stop' : 'play'}
                   label={voice.replaying ? tr('Стоп', 'Stop') : tr('Моя запись', 'My recording')}
                   color={c.soundText}
-                  onPress={() => {
-                    clearTimeout(echo.current);
-                    if (voice.replaying) voice.stop();
-                    else voice.replay();
-                  }}
+                  onPress={replay}
                 />
               ) : null}
               {example && voice.canSpeak && (!isOpen || (!result && voice.canReplay)) ? (
@@ -972,8 +1019,6 @@ export function Player({
                   label={tr('Отменить диктовку', 'Undo dictation')}
                   bare={!wide && voice.canReplay}
                   onPress={() => {
-                    voice.forgetTake();
-                    setHeard('');
                     setInput({ text: beforeTake.current });
                   }}
                 />

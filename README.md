@@ -29,6 +29,11 @@ ready. On the result screen a second button opens a related message, conversatio
 or retelling. All 50 optional continuations are also available after their lessons
 in **Practice hub → In your own words**. See [speech and writing](apps/learner/RUNBOOK.md#speech-and-writing).
 
+On the local web app, **Practice hub → Check pronunciation** lets you read
+five Polish lines and try any one again. Short recordings in lessons also
+get [pronunciation feedback](apps/learner/RUNBOOK.md#pronunciation). It
+does not change your lesson score or progress.
+
 ## Try Cichy koncert
 
 Open [the Polish lesson prototype](http://127.0.0.1:8086/?concert=1) in the
