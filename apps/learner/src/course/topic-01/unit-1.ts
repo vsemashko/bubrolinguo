@@ -86,18 +86,22 @@ const words = lesson(
       ]
     ),
     scene(
-      'Która odpowiedź ma sens?',
-      { lines: [['karolina', 'Pasuje ci poniedziałek o piątej po pracy?']] },
-      [
-        'Tak, pracuję do szóstej.',
-        'Nie, mam wtedy okienko.',
-        'Nie, kończę najwcześniej o szóstej.',
-      ],
+      'Kiedy Dzejson ma ostatniego klienta?',
+      {
+        lines: [
+          ['karolina', 'Pasuje ci poniedziałek o piątej po pracy?'],
+          ['dzejson', 'Dopiero o szóstej mam ostatniego klienta.'],
+        ],
+      },
+      ['Godzinę przed piątą.', 'Dokładnie o piątej.', 'Godzinę po piątej.'],
       2,
-      ['Проверь, подходит ли причина к tak или nie.', 'Check that the reason fits tak or nie.'],
       [
-        'Если работа заканчивается самое раннее в шесть, пять не подходит. А okienko – повод сказать tak.',
-        'If you finish at six at the earliest, five won’t work. An okienko would be a reason to say tak.',
+        'Сравни время встречи и время последнего клиента.',
+        'Compare the proposed time with the last appointment.',
+      ],
+      [
+        'Dopiero o szóstej значит «только в шесть». В пять рабочий день Джейсона ещё не закончился, а Каролина зовёт его после работы.',
+        'Dopiero o szóstej means “not until six”. At five Dzejson still has an appointment ahead of him, and Karolina wants to meet after work.',
       ]
     ),
     meaning(
@@ -187,10 +191,12 @@ const busy = lesson(
     scene(
       'Do której pan Rudek ma czas?',
       {
-        listen: 'Może być w piątek. Mam czas od trzeciej, ale tylko przez godzinę.',
-        actor: 'rudek',
+        lines: [
+          ['karolina', 'Panie Rudku, w piątek mam dwie godziny. A pan?'],
+          ['rudek', 'Może być w piątek. Mam czas od trzeciej, ale tylko przez godzinę.'],
+        ],
       },
-      ['Do trzeciej.', 'Do późnego wieczora.', 'Do czwartej.'],
+      ['Do piętnastej.', 'Do siedemnastej.', 'Do szesnastej.'],
       2,
       ['Когда начинается этот час?', 'When does that hour start?'],
       ['С трёх на один час – значит, до четырёх.', 'An hour starting at three ends at four.']
@@ -746,7 +752,7 @@ const final = lesson(
         listen:
           'Cześć, tu Teodor. W środę jestem zajęty do piątej. Potem mam dwie godziny wolnego, bo na siódmą mam bilet do kina. Może w czwartek?',
       },
-      ['Między piątą a siódmą.', 'Przed piątą.', 'Po siódmej.'],
+      ['Między piątą a siódmą.', 'Między trzecią a piątą.', 'Między siódmą a dziewiątą.'],
       0,
       [
         'Найди два времени: когда освободится и когда уйдёт.',

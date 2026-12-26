@@ -28,7 +28,12 @@ const would = lesson(
   [
     meaning(
       'Co mówi Teodor?',
-      { lines: [['teodor', 'Chętnie bym poszedł na ten film, ale mam zebranie.']] },
+      {
+        lines: [
+          ['karolina', 'To jak, kupić ci bilet na dzisiejszy seans?'],
+          ['teodor', 'Chętnie bym poszedł na ten film, ale mam zebranie.'],
+        ],
+      },
       'chętnie bym poszedł',
       ['Idzie na film po zebraniu.', 'Chce iść, ale nie może.', 'Nie interesuje go ten film.'],
       1,
@@ -189,21 +194,26 @@ const practice = lesson(
       ]
     ),
     scene(
-      'Która odpowiedź jest najbardziej uprzejma?',
-      { lines: [['szarlotka', 'Upiekłam tort z cebulą! Chcesz kawałek?']] },
+      'Jak Karolina odpowiada na propozycję Szarlotki?',
+      {
+        lines: [
+          ['szarlotka', 'Upiekłam tort z cebulą! Chcesz kawałek?'],
+          ['karolina', 'Dziękuję, właśnie zjadłam obiad. Mogę wziąć kawałek dla brata?'],
+        ],
+      },
       [
-        'Tort z cebulą? To brzmi okropnie.',
-        'Nie chcę, daj go Rudkowi.',
-        'Dziękuję, że o mnie pomyślałaś, ale jestem już po obiedzie.',
+        'Prosi o kawałek dla siebie na później.',
+        'Chce spróbować tortu przed obiadem.',
+        'Prosi o kawałek dla brata.',
       ],
       2,
       [
-        'Как отказаться и не критиковать торт?',
-        'How can you decline without criticising the cake?',
+        'Различи предложение попробовать торт и просьбу взять кусочек с собой.',
+        'Distinguish the offer to try the cake from the request to take a slice away.',
       ],
       [
-        'Рецепт вежливого отказа: спасибо, ale и нейтральная причина. О торте лучше промолчать.',
-        'The recipe for a polite refusal: thanks, ale and a neutral reason. Say nothing about the cake.',
+        'Dziękuję, właśnie zjadłam obiad значит «спасибо, я только что пообедала». Дальше Каролина просит кусочек для брата, dla brata.',
+        'Dziękuję, właśnie zjadłam obiad means “thanks, I’ve just had lunch”. Karolina then asks for a piece dla brata, for her brother.',
       ]
     ),
     tiles(
@@ -282,13 +292,13 @@ const practice = lesson(
       ]
     ),
     scene(
-      'Co proponuje Bociana?',
+      'Na który dzień Bocianie pasowałyby bilety?',
       {
         listen:
           'Kochany, dziękuję za bilety! Chętnie bym poszła, ale w piątek śpiewam. Za to w sobotę jestem wolna jak ptak!',
         actor: 'bociana',
       },
-      ['Żeby pójść w sobotę.', 'Żeby oddać bilety do kasy.', 'Żeby przyjść na jej koncert.'],
+      ['Na sobotę.', 'Na piątek wieczorem.', 'Dopiero na niedzielę.'],
       0,
       ['Что она говорит после za to?', 'What does she say after za to?'],
       [
@@ -571,14 +581,18 @@ const final = lesson(
     scene(
       'Co Karolina myśli o wyjeździe?',
       {
-        actor: 'karolina',
-        listen:
-          'Cześć! Dzięki, że o mnie pomyślałeś. Chętnie bym pojechała nad morze, ale w ten weekend pracuję. A może przełożymy wyjazd o tydzień? Wtedy mam wolne już od piątku.',
+        lines: [
+          [
+            'karolina',
+            'Cześć! Dzięki, że o mnie pomyślałeś. Chętnie bym pojechała nad morze, ale w ten weekend pracuję. A może przełożymy wyjazd o tydzień? Wtedy mam wolne już od piątku.',
+          ],
+          ['dzejson', 'A ja w przyszły piątek pracuję do szóstej. Co powiesz na sobotę?'],
+        ],
       },
       [
-        'Nie ma na niego ochoty.',
-        'Chce jechać tydzień później.',
-        'Może jechać tylko w ten weekend.',
+        'Chce wyjechać w ten piątek po pracy.',
+        'Woli wyjechać tydzień później.',
+        'Proponuje wyjazd za dwa tygodnie.',
       ],
       1,
       ['Это отказ или встречное предложение?', 'Is this a refusal or a counter-offer?'],
@@ -636,7 +650,7 @@ const final = lesson(
           'Cześć, tu Teodor. W czwartek jestem zajęty do szóstej, a o ósmej mam już pociąg. Dam radę wpaść, ale najwyżej na godzinę.',
         actor: 'teodor',
       },
-      ['O piątej.', 'O wpół do siódmej.', 'O ósmej.'],
+      ['O wpół do szóstej.', 'O wpół do siódmej.', 'O ósmej wieczorem.'],
       1,
       ['Найди промежуток между делом и поездом.', 'Find the gap between work and the train.'],
       [

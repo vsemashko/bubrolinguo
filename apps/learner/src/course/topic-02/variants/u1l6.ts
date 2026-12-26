@@ -310,29 +310,38 @@ export const variants: Draft[][] = [
   [
     easier(
       scene(
-        'Kto to napisał?',
+        'O co autor prosi przed jutrzejszą wizytą?',
         {
-          context:
-            'Dzień dobry! Zanim Pan jutro przyjdzie, proszę umyć zęby. Ostatnio czułem czosnek. Do zobaczenia!',
+          lines: [
+            [
+              'professor',
+              'Dzień dobry! Zanim Pan jutro przyjdzie, proszę umyć zęby. Ostatnio czułem czosnek. Do zobaczenia!',
+            ],
+            ['dzejson', 'Czyli jednak poczuł ten sos, chociaż miał maseczkę!'],
+          ],
         },
-        ['Mama.', 'Kucharz.', 'Dentysta.'],
+        ['O założenie maseczki.', 'O zmianę sosu.', 'O umycie zębów.'],
         2,
         [
-          'Кто говорит «пан» и всё равно садится так близко?',
-          'Who calls you Pan and still gets that close?',
+          'Отдели просьбу в сообщении от воспоминания о прошлой встрече.',
+          'Separate the request in the message from the memory of the last visit.',
         ],
         [
-          'Мама сказала бы umyj, а повар чесноку только рад. Zanim Pan przyjdzie – вежливое «прежде чем вы придёте»: это стоматолог, которому хочется дышать.',
-          'Mum would say umyj, and a cook likes garlic. Zanim Pan przyjdzie is the polite “before you come”: this is a dentist who would like to breathe.',
+          'Zanim Pan jutro przyjdzie значит «прежде чем вы завтра придёте». Автор просит почистить зубы, а чеснок объясняет причину.',
+          'Zanim Pan jutro przyjdzie means “before you come tomorrow”. The request is to brush his teeth. The garlic explains why.',
         ]
       )
     ),
     scene(
       'Co planuje Ola?',
       {
-        actor: 'karolina',
-        listen:
-          'Zanim Marek wejdzie, zgaście światło i schowajcie się za kanapą. Tort stoi w wannie, bo nie zmieścił się w lodówce. Ola',
+        lines: [
+          ['szarlotka', 'W lodówce nic nie ma. Co napisała Ola?'],
+          [
+            'karolina',
+            'Zanim Marek wejdzie, zgaście światło i schowajcie się za kanapą. Tort stoi w wannie, bo nie zmieścił się w lodówce. Ola',
+          ],
+        ],
       },
       ['Niespodziankę dla Marka.', 'Zabawę w chowanego.', 'Oszczędzanie prądu.'],
       0,
@@ -349,8 +358,13 @@ export const variants: Draft[][] = [
       scene(
         'Co się stało rok temu?',
         {
-          context:
-            'W czwartek od ósmej nie będzie wody. Prosimy zakręcić krany, zanim wyjdą Państwo do pracy. Rok temu ktoś o tym zapomniał, a sąsiad z dołu pamięta do dziś.',
+          lines: [
+            [
+              'professor',
+              'W czwartek od ósmej nie będzie wody. Prosimy zakręcić krany, zanim wyjdą Państwo do pracy. Rok temu ktoś o tym zapomniał, a sąsiad z dołu pamięta do dziś.',
+            ],
+            ['karolina', 'To dlatego sąsiad z dołu musiał malować sufit!'],
+          ],
         },
         [
           'Sąsiad z dołu zapomniał o kranie.',
@@ -676,30 +690,33 @@ export const variants: Draft[][] = [
             'Dzień dobry, mówi kapitan. Zanim wystartujemy, muszę znaleźć drugiego pilota. Czy ktoś go widział?',
           actor: 'professor',
         },
-        ['Spóźnionego pasażera.', 'Drugiego pilota.', 'Nowej stewardesy.'],
+        ['Sternika jachtu.', 'Drugiego pilota.', 'Bramkarza drużyny.'],
         1,
-        ['Без кого он не может взлететь?', 'Who does he need before he can take off?'],
         [
-          'Drugi pilot – «второй пилот», а zanim wystartujemy – «прежде чем взлетим». Хорошо, что капитан хватился его ещё на земле.',
-          'Drugi pilot is the co-pilot, and zanim wystartujemy is “before we take off”. At least he’s noticed while they’re still on the ground.',
+          'Капитан бывает и на корабле, и в команде. Что он собирается делать?',
+          'A ship or a team can have a captain too. What is this one about to do?',
+        ],
+        [
+          'Zanim wystartujemy значит «перед взлётом». Капитан ищет drugiego pilota, второго пилота.',
+          'Zanim wystartujemy means “before we take off”. The captain is looking for drugiego pilota, the co-pilot.',
         ]
       )
     ),
     scene(
-      'Kiedy wstanie pan Rudek?',
+      'Co pan Rudek sprawdza przed snem?',
       {
         listen: 'Zanim pójdę spać, zawsze sprawdzam budzik. Dwa razy. Musi być wyłączony.',
         actor: 'rudek',
       },
-      ['Bardzo wcześnie rano.', 'O drugiej w nocy.', 'Kiedy sam się obudzi.'],
+      ['Czy budzik zadzwoni dwa razy.', 'Czy budzik jest na drugą.', 'Czy budzik jest wyłączony.'],
       2,
       [
-        'Зачем люди обычно проверяют будильник? А зачем он?',
-        'Why do people usually check their alarm clock? And why does he?',
+        'К чему относится dwa razy? Дослушай последнюю фразу.',
+        'What does dwa razy refer to? Listen to the last sentence.',
       ],
       [
-        'Wyłączony – «выключен». Другие проверяют, что будильник зазвонит, а Рудек – что не зазвонит.',
-        'Wyłączony is “switched off”. Other people make sure the alarm will ring. Rudek makes sure it won’t.',
+        'Dwa razy относится к sprawdzam, «проверяю дважды». Рудек следит, чтобы будильник был wyłączony, то есть выключен.',
+        'Dwa razy goes with sprawdzam, “I check twice”. Rudek makes sure his alarm is wyłączony, switched off.',
       ]
     ),
     harder(
@@ -1017,11 +1034,12 @@ export const words: Words = {
   'jak myślisz': ['как ты думаешь', 'what do you think'],
   jeż: ['ёж', 'a hedgehog'],
   kapitan: ['капитан', 'the captain'],
-  'kiedy wstanie': ['когда встанет', 'when will … get up'],
   'kogo szuka': ['кого ищет', 'who is … looking for'],
   kurtynę: ['занавес', 'the curtain'],
   'ma cztery lata': ['ему четыре года', 'he’s four'],
+  'miał maseczkę': ['был в маске', 'was wearing a mask'],
   'mówi kapitan': ['говорит командир корабля', 'this is your captain speaking'],
+  musiał: ['ему пришлось', 'had to'],
   'na cały dzień': ['на целый день', 'for the whole day'],
   'na podwórku': ['во дворе', 'in the yard'],
   'nie będzie wody': ['не будет воды', 'there’ll be no water'],
@@ -1032,7 +1050,10 @@ export const words: Words = {
   pamięta: ['помнит', 'remembers'],
   'pan jutro przyjdzie': ['вы завтра придёте', 'you come tomorrow'],
   pięciu: ['пять', 'five'],
+  'poczuł ten sos': ['почувствовал запах соуса', 'smelt that sauce'],
   podniesiemy: ['поднимем', 'we raise'],
+  'przed jutrzejszą wizytą': ['перед завтрашним визитом', 'before tomorrow’s appointment'],
+  'przed snem': ['перед сном', 'before bed'],
   przytulę: ['обниму', 'I’ll hug'],
   robiłaś: ['ты делала', 'you did'],
   samolot: ['самолёт', 'the plane'],

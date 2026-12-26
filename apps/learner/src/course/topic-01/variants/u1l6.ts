@@ -224,9 +224,12 @@ export const variants: Draft[][] = [
             ['teodor', 'Po piątej będę patrzeć, jak schnie.'],
           ],
         },
-        ['Patrzeć na ścianę.', 'Malować dalej.', 'Pić kawę z Karoliną.'],
+        ['Oglądać ścianę.', 'Kończyć malowanie.', 'Pić kawę z Karoliną.'],
         0,
-        ['Что будет сохнуть после пяти?', 'What will be drying after five?'],
+        [
+          'Обрати внимание на глаголы до и после po piątej.',
+          'Compare the verbs before and after po piątej.',
+        ],
         [
           'До пяти он красит, а потом смотрит, как сохнет стена. Кофе подождёт.',
           'He paints until five and then watches the wall dry. The coffee can wait.',
@@ -255,9 +258,13 @@ export const variants: Draft[][] = [
       scene(
         'Kiedy zegarmistrz może najwcześniej naprawić zegarek?',
         {
-          listen:
-            'Do środy jestem zajęty, a potem zamykam zakład na święta. Zegarek naprawię najwcześniej w styczniu. Chyba że przyjdzie pani teraz: mam akurat okienko, bo klient zaspał.',
-          actor: 'professor',
+          lines: [
+            ['karolina', 'Mogę przyjść teraz albo w środę. Kiedy pan ma czas?'],
+            [
+              'professor',
+              'Do środy jestem zajęty, a potem zamykam zakład na święta. Zegarek naprawię najwcześniej w styczniu. Chyba że przyjdzie pani teraz: mam akurat okienko, bo klient zaspał.',
+            ],
+          ],
         },
         ['W środę.', 'Od razu.', 'W styczniu.'],
         1,
@@ -266,8 +273,8 @@ export const variants: Draft[][] = [
           'Wait for chyba że: the plan changes after it.',
         ],
         [
-          'Chyba że – «разве что». Клиент проспал (часы-то сломаны), и окно есть прямо сейчас. Ждать января не нужно.',
-          'Chyba że means “unless”. A customer has overslept (well, his clock is broken), so there’s a free slot right now. No need to wait until January.',
+          'Chyba że значит «разве что». Из-за проспавшего клиента у часовщика есть окно прямо сейчас, а без этого окна пришлось бы ждать до января.',
+          'Chyba że means “unless”. A customer overslept, so the watchmaker can squeeze her in now. Otherwise she’d have to wait until January.',
         ]
       )
     ),
@@ -569,14 +576,14 @@ export const variants: Draft[][] = [
   [
     easier(
       scene(
-        'Kiedy wróci mama?',
+        'Kiedy mama najwcześniej wróci z boksu?',
         { context: 'Obiad masz w lodówce. Ja jestem na boksie do dziewiątej. Mama' },
-        ['Po dziewiątej.', 'Na obiad.', 'Dopiero jutro.'],
+        ['Po dziewiątej.', 'Przed dziewiątą.', 'Dokładnie o dziewiątej.'],
         0,
-        ['До какого часа мама на тренировке?', 'Until what time is Mum at boxing?'],
+        ['До какого часа мама на тренировке?', 'What time does boxing practice finish?'],
         [
-          'Do dziewiątej – до девяти. Значит, дома она будет ещё позже, а обед ждёт в холодильнике.',
-          'Do dziewiątej means “until nine”. She’ll be home after that, and lunch is waiting in the fridge.',
+          'Na boksie do dziewiątej значит «на тренировке по боксу до девяти». Домой мама вернётся позже, а точное время она не называет.',
+          'Na boksie do dziewiątej means “at boxing practice until nine”. She’ll get home later, though she doesn’t say exactly when.',
         ]
       )
     ),
@@ -602,9 +609,9 @@ export const variants: Draft[][] = [
             'Nie kupiłam ci biletu, bo kiosk jest zamknięty. Na szybie wisi kartka „Zaraz wracam”. Sądząc po kurzu, wisi tam od wakacji.',
         },
         [
-          'Sprzedawca wyszedł na chwilę.',
-          'Zabrakło w nim biletów.',
-          'Od dawna nikt tam nie pracuje.',
+          'Sprzedawca wyszedł tylko na chwilę.',
+          'Dzisiaj zabrakło już biletów.',
+          'Kiosk jest od dawna zamknięty.',
         ],
         2,
         ['О чём говорит пыль на записке?', 'What does the dust on the note tell you?'],
@@ -775,6 +782,7 @@ export const words: Words = {
   'będę patrzeć': ['буду смотреть', 'I’ll watch'],
   biletu: ['билет', 'a ticket'],
   bliźniaki: ['близнецы', 'twins'],
+  boksu: ['тренировки по боксу', 'boxing practice'],
   'chyba że': ['разве что, если только не', 'unless'],
   'czasem spada': ['иногда падает', 'sometimes falls'],
   czternastą: ['14 часов', '2 p.m.'],

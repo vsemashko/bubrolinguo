@@ -9,9 +9,11 @@ whose exercises change every time they are opened, video calls with the
 characters, a practice hub and a dictionary with a living picture for every word. The [runbook](apps/learner/RUNBOOK.md#the-course)
 says how it works and how to add to it.
 
-Two of the ten questions in each ordinary lesson start with audio. Choose
-**Can’t listen now** to read the same scenes for 15 minutes. Your place, answers
-and score stay the same.
+Two of the ten exercises in each ordinary lesson start with audio. Answer one
+question about the conversation and type a missing word or a short Polish line
+in the other. Replay just the line you need, or slow down the whole scene.
+**Can’t listen now** switches to reading questions for 15 minutes. You keep
+your place and can still earn full credit.
 
 In **Dictionary → Themes → In Poland**, practise everyday situations at a public
 office, a clinic or pharmacy, the post office, on public transport, at a checkout,

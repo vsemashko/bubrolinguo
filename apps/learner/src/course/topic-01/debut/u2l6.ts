@@ -35,7 +35,7 @@ export const debut: Debut = {
       ]
     ),
     scene(
-      'Jak skończyła się ta próba?',
+      'Kiedy pan Rudek otworzył oczy?',
       {
         lines: [
           ['karolina', 'Panie Rudku, niech pan poczeka z nami do północy! To tylko raz w roku.'],
@@ -45,19 +45,12 @@ export const debut: Debut = {
           ],
         ],
       },
-      [
-        'Pan Rudek przespał Nowy Rok.',
-        'Pan Rudek spał tylko minutę.',
-        'Pan Rudek doczekał północy.',
-      ],
+      ['2 stycznia.', '31 grudnia.', '1 stycznia.'],
       0,
+      ['Послушай, какая дата звучит после był już.', 'Listen for the date that follows był już.'],
       [
-        'Какого числа он закрыл глаза, а какого открыл?',
-        'On what day did he close his eyes, and on what day did he open them?',
-      ],
-      [
-        'Przespać Nowy Rok – проспать Новый год целиком. Проспать на работу – другое слово: zaspać do pracy.',
-        'Przespać is to sleep right through something. To oversleep in the morning is zaspać.',
+        'Był już drugi stycznia – «было уже второе января». Рудек проспал весь первый день года.',
+        'Był już drugi stycznia means “it was already 2 January”. Rudek slept through the whole first day of the year.',
       ]
     ),
     tiles(
@@ -211,9 +204,16 @@ export const debut: Debut = {
         ],
       },
       'dopiero',
-      ['Pora już iść spać.', 'Może jeszcze zostać.', 'Tęskni za Nowym Jorkiem.'],
+      [
+        'Powinien już spać od godziny.',
+        'Do snu ma jeszcze godzinę.',
+        'Właśnie pora, żeby poszedł spać.',
+      ],
       1,
-      ['Для него шесть – это рано или поздно?', 'Does six sound early to him, or late?'],
+      [
+        'Сравни обычное время сна Рудека с часами в Нью-Йорке.',
+        'Compare Rudek’s usual bedtime with the time in New York.',
+      ],
       [
         'Dopiero szósta – «только шесть», а ложится он в семь. Главное – правильно выбрать город.',
         'Dopiero szósta: only six, and his bedtime is seven. You just have to pick the right city.',
@@ -274,7 +274,6 @@ export const words: Words = {
   sylwester: ['встреча Нового года', 'New Year’s Eve'],
   szampana: ['шампанское', 'the champagne'],
   szampanem: ['шампанским', 'champagne'],
-  'ta próba': ['эта попытка', 'this attempt'],
   tańczy: ['танцует', 'is dancing'],
   toast: ['тост', 'a toast'],
   'toast za tokio': ['тост за Токио', 'the toast to Tokyo'],

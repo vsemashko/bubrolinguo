@@ -46,15 +46,19 @@ export const debut: Debut = {
         ],
       },
       'wcisnę',
-      ['Krótką rozmowę w czwartek.', 'Bilet na czwartkowy koncert.', 'Wspólny występ w czwartek.'],
+      [
+        'W czwartek znajdzie dla niego chwilę.',
+        'W czwartek ustalą termin na przyszły tydzień.',
+        'Porozmawiają jutro po jej występie.',
+      ],
       0,
       [
-        'Представь её календарь: в нём нет ни одного пустого места.',
-        'Picture her diary: there isn’t an empty line in it.',
+        'На какой день Бочана предлагает назначить разговор?',
+        'Which day has Bociana made room for Teodor in her diary?',
       ],
       [
-        'Wcisnę cię – «втисну тебя», то есть найду минуту между делами. В четверг Теодор будет уже сосулькой.',
-        'Wcisnę cię: I’ll squeeze you in, I’ll find you a moment. By Thursday Teodor will be an icicle.',
+        'Wcisnę cię w czwartek – «найду для тебя минутку в четверг». Бочана уже назначила день разговора.',
+        'Wcisnę cię w czwartek means “I’ll squeeze you in on Thursday”. Bociana has already picked the day for their talk.',
       ]
     ),
     tiles(
@@ -135,7 +139,7 @@ export const debut: Debut = {
       ]
     ),
     scene(
-      'Co powinien zrobić Teodor, żeby pan Rudek mu otworzył?',
+      'Teodor przestaje krzyczeć. Co teraz zrobi pan Rudek?',
       {
         lines: [
           [
@@ -146,9 +150,16 @@ export const debut: Debut = {
           ['rudek', 'Dam radę. Po obiedzie. Obiad jem, kiedy jest cisza. A pan krzyczy.'],
         ],
       },
-      ['Zaprosić go na obiad.', 'Rzucić mu z góry klucz.', 'Przestać krzyczeć.'],
+      [
+        'Najpierw otworzy drzwi, potem zje obiad.',
+        'Poczeka, aż Teodor skończy jeść obiad.',
+        'Najpierw zje obiad, potem otworzy drzwi.',
+      ],
       2,
-      ['Что мешает Рудеку сесть за стол?', 'What’s keeping Rudek from his dinner?'],
+      [
+        'Тишина нужна Рудеку для обеда или для того, чтобы открыть дверь?',
+        'Does Rudek need silence to eat his dinner or to open the door?',
+      ],
       [
         'Сначала тишина, потом обед, потом ключ. Dam radę значит «смогу», но не значит «сейчас».',
         'First silence, then dinner, then the key. Dam radę means “I can manage that”, not “I’m on my way”.',
@@ -235,6 +246,7 @@ export const words: Words = {
   'jest czwarta': ['сейчас четыре', 'it’s four o’clock'],
   klucz: ['ключ', 'key'],
   kobietą: ['женщиной', 'a woman'],
+  krzyczeć: ['кричать', 'to shout'],
   krzyczy: ['кричит', 'are shouting'],
   'która dziś śpiewa': ['которая сегодня поёт', 'who’s singing today'],
   lampki: ['гирлянды', 'the fairy lights'],

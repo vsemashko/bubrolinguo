@@ -195,8 +195,13 @@ export const variants: Draft[][] = [
       scene(
         'Kim jest pan Marek?',
         {
-          context:
-            'Lekarz mówi: „Proszę się rozebrać”, a pan Marek na to: „Ale ja przyszedłem naprawić okno!”',
+          lines: [
+            ['karolina', 'Podobno dziś w gabinecie to lekarz się pomylił. Jak to było?'],
+            [
+              'rudek',
+              'Lekarz mówi: „Proszę się rozebrać”, a pan Marek na to: „Ale ja przyszedłem naprawić okno!”',
+            ],
+          ],
         },
         ['Pacjentem.', 'Fachowcem.', 'Lekarzem.'],
         1,
@@ -210,8 +215,13 @@ export const variants: Draft[][] = [
     scene(
       'Czego brakuje na torcie?',
       {
-        context:
-          'Dzień dobry! Zamawiałam przez telefon tort: napis „Sto lat, Basiu”, a pod spodem serce. Na moim torcie jest tylko napis: „Sto lat, Basiu, a pod spodem serce”.',
+        lines: [
+          [
+            'szarlotka',
+            'Dzień dobry! Zamawiałam przez telefon tort: napis „Sto lat, Basiu”, a pod spodem serce. Na moim torcie jest tylko napis: „Sto lat, Basiu, a pod spodem serce”.',
+          ],
+          ['dzejson', 'Ale przecież słowo „serce” jest na końcu!'],
+        ],
       },
       ['Imienia.', 'Życzeń.', 'Rysunku.'],
       2,
@@ -228,8 +238,13 @@ export const variants: Draft[][] = [
       scene(
         'Dlaczego redakcja proponuje wodę?',
         {
-          context:
-            'Sprostowanie: we wczorajszym przepisie na rosół napisaliśmy „szklanka soli”, a mieliśmy na myśli szczyptę. Czytelników, którzy już spróbowali, zapraszamy na szklankę wody.',
+          lines: [
+            ['bociana', 'Czytam ten przepis trzeci raz. Naprawdę cała szklanka?'],
+            [
+              'teodor',
+              'Sprostowanie: we wczorajszym przepisie na rosół napisaliśmy „szklanka soli”, a mieliśmy na myśli szczyptę. Czytelników, którzy już spróbowali, zapraszamy na szklankę wody.',
+            ],
+          ],
         },
         [
           'Bo rosół wyszedł za słony.',
@@ -498,9 +513,9 @@ export const variants: Draft[][] = [
           actor: 'karolina',
         },
         [
-          'Burmistrz przeprasza za opóźnienie.',
+          'Burmistrz przeprasza za opóźnienie otwarcia.',
           'Burmistrz zaprasza na otwarcie mostu.',
-          'Most otworzą dopiero za trzy lata.',
+          'Otwarcie mostu przesuną o kolejne trzy lata.',
         ],
         1,
         [
@@ -727,6 +742,7 @@ export const variants: Draft[][] = [
 
 /** Translations of words that are not in words.ts yet. */
 export const words: Words = {
+  anulować: ['отменить, аннулировать', 'to cancel, to void'],
   autor: ['автор', 'the author'],
   balony: ['шарики', 'balloons'],
   basiu: ['Бася', 'Basia'],
@@ -783,6 +799,7 @@ export const words: Words = {
   poprawić: ['исправить', 'fix'],
   próbie: ['репетиции', 'the rehearsal'],
   'przejęzyczyłam się': ['я оговорилась', 'I misspoke'],
+  przepis: ['рецепт', 'a recipe'],
   przepisie: ['рецепте', 'the recipe'],
   przeprasza: ['просит прощения', 'apologises'],
   'przez telefon': ['по телефону', 'by phone'],
@@ -794,6 +811,7 @@ export const words: Words = {
   sąsiedzi: ['соседи', 'neighbours'],
   serce: ['сердце', 'a heart'],
   serdecznie: ['сердечно', 'warmly'],
+  'się pomylił': ['ошибся', 'made a mistake'],
   'się rozebrać': ['раздеться', 'to undress'],
   słodkiego: ['сладкого', 'sweet'],
   soli: ['соли', 'of salt'],
@@ -810,8 +828,10 @@ export const words: Words = {
   'to pomyłka': ['ошиблась номером', 'wrong number'],
   torcie: ['торте', 'the cake'],
   trener: ['тренер', 'the coach'],
+  trzeci: ['третий', 'third'],
   'ty na to': ['ты в ответ', 'you replied'],
   tyran: ['тиран', 'tyrant'],
+  'w gabinecie': ['в кабинете', 'in the doctor’s office'],
   wczorajszym: ['вчерашнем', 'yesterday’s'],
   we: ['в', 'in'],
   wodę: ['воду', 'water'],

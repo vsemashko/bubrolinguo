@@ -18,7 +18,7 @@ export const debut: Debut = {
   listening: { first: [1, 9], again: [4, 7] },
   tasks: [
     meaning(
-      'Co musi zrobić Dzejson, żeby Karolina przyszła?',
+      'Co wynika ze słów Karoliny?',
       {
         lines: [
           ['dzejson', 'W sobotę pan Rudek ma urodziny. Zrobimy mu niespodziankę! O siódmej rano!'],
@@ -29,12 +29,15 @@ export const debut: Debut = {
         ],
       },
       'chętnie bym przyszła',
-      ['Obudzić ją przed siódmą.', 'Przesunąć przyjęcie.', 'Znaleźć ładniejszy prezent.'],
+      ['Przyjdzie na siódmą.', 'O siódmej nie da rady.', 'Przyjdzie tuż po siódmej.'],
       1,
-      ['Прийти она хочет. Что ей мешает?', 'She does want to come. What’s in the way?'],
       [
-        'Chętnie bym przyszła, ale… – пока «нет». Но причина в часе: в семь она только возвращается, dopiero wracam.',
-        'Chętnie bym przyszła, ale… is a no, but only because of the hour: at seven she’s only just getting home, dopiero wracam.',
+        'С чем Каролина связывает семь утра – с приходом на праздник или с возвращением домой?',
+        'Does Karolina mention seven as the time she’ll arrive at the party or get home?',
+      ],
+      [
+        'Chętnie bym przyszła, ale… – «я бы с радостью пришла, но…». В семь Каролина только возвращается домой и прийти позже не обещает.',
+        'Chętnie bym przyszła, ale… means “I’d love to come, but…”. At seven Karolina is only just getting home, and she makes no promise to come later.',
       ]
     ),
     scene(
@@ -204,11 +207,15 @@ export const debut: Debut = {
         ],
       },
       'ominęły mnie',
-      ['Za piosenkę na dzień dobry.', 'Za zaproszenie na przyjęcie.', 'Za spokój w dniu urodzin.'],
+      [
+        'Za tort, który dostał mimo nieobecności.',
+        'Za to, że na przyjęciu było cicho.',
+        'Za to, że świętowali bez niego.',
+      ],
       2,
       [
-        'Где был Рудек, пока праздновали его день рождения?',
-        'Where was he while everybody was celebrating his birthday?',
+        'Что сам Рудек говорит прямо перед словом dziękuję?',
+        'What does Rudek himself say just before dziękuję?',
       ],
       [
         'Ominęły mnie urodziny – праздник прошёл без меня. Обычно так жалуются, а Рудек благодарит.',

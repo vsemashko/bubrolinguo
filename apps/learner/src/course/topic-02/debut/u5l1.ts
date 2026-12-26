@@ -53,7 +53,7 @@ export const debut: Debut = {
       ]
     ),
     scene(
-      'Co robi kajak?',
+      'Jak według profesora wiosłują obaj panowie?',
       {
         lines: [
           ['rudek', 'Dzień dobry. Mijają panowie to drzewo już trzeci raz.'],
@@ -61,15 +61,15 @@ export const debut: Debut = {
           ['professor', 'Ja również, panie Dzejsonie. Obawiam się jednak, że obaj po prawej.'],
         ],
       },
-      ['Kręci się w kółko.', 'Płynie prosto do domu.', 'Stoi przy brzegu.'],
+      ['Obaj po prawej stronie.', 'Obaj po lewej stronie.', 'Każdy po innej stronie.'],
       0,
       [
-        'Двое гребут с одной стороны. Куда поворачивает лодка?',
-        'Two men, two paddles, one side. Which way does a boat go then?',
+        'Послушай, что профессор добавляет после ja również.',
+        'What does the professor add after ja również?',
       ],
       [
-        'Оба гребут po prawej, вот и третья встреча с тем же деревом. Również – это также «тоже», только посолиднее.',
-        'They’re both paddling po prawej, so here comes the same tree again. Również is a more formal też.',
+        'Ja również значит «я тоже», а obaj po prawej – «оба справа». Вот почему они уже в третий раз проплывают мимо того же дерева.',
+        'Ja również means “me too”, and obaj po prawej means “both on the right”. That explains why they’re passing the same tree for the third time.',
       ]
     ),
     tiles(
@@ -101,15 +101,12 @@ export const debut: Debut = {
         ],
       },
       'kaucji',
-      ['Nic.', 'Sto osiemdziesiąt złotych.', 'Sto złotych.'],
+      ['80 zł', '180 zł', '100 zł'],
       2,
+      ['Какая сумма относится к слову kaucji?', 'Which amount goes with the word kaucji?'],
       [
-        'Одни деньги – плата, другие – гарантия, что лодка вернётся.',
-        'Part of the money is a price, and part of it is a promise to bring the kayak back.',
-      ],
-      [
-        'Kaucja – залог: отдаёшь вещь и получаешь деньги назад. Плата за прогулку, восемьдесят злотых, остаётся в прокате.',
-        'A kaucja is a deposit: you return the thing and get your money back. The eighty zlotys were the price, and they’re gone.',
+        'Sto złotych kaucji – это сто злотых залога. Когда Джейсон сдаст лодку, он получит залог обратно, а восемьдесят злотых за прокат останутся у владельца.',
+        'Sto złotych kaucji is a deposit of 100 zł, which Dzejson gets back when he returns the kayak. The 80 zł rental fee stays with the owner.',
       ]
     ),
     match(
@@ -276,6 +273,7 @@ export const words: Words = {
   'nie w tę stronę': ['не в ту сторону', 'the wrong way'],
   'nikomu się nie spieszy': ['никто не спешит', 'nobody’s in a hurry'],
   obaj: ['оба', 'both of us'],
+  'obaj panowie': ['оба мужчины', 'both men'],
   'obawiam się': ['боюсь', 'I’m afraid'],
   oddajmy: ['давайте вернём', 'let’s return'],
   oddamy: ['вернём', 'we’ll return'],
@@ -290,6 +288,7 @@ export const words: Words = {
   płyńmy: ['давайте плыть', 'let’s go on'],
   również: ['тоже', 'as well'],
   wiosłuję: ['гребу', 'I’m paddling'],
+  wiosłują: ['гребут', 'are paddling'],
   wypożyczalnię: ['прокат', 'the hire place'],
   'z całej siły': ['изо всех сил', 'with all my strength'],
   'z drugiej strony': ['с другой стороны', 'on the other hand'],

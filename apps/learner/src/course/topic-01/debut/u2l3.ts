@@ -89,11 +89,11 @@ export const debut: Debut = {
           ['teodor', 'Jeszcze za wysoka… Jeszcze za wysoka… Już za niska!'],
         ],
       },
-      ['Dzejson uciął za dużo.', 'Dzejson przestał za wcześnie.', 'Teodor pomylił choinki.'],
+      ['Dzejson uciął za dużo.', 'Dzejson uciął w sam raz.', 'Dzejson uciął za mało.'],
       0,
       [
-        'Между jeszcze и już был один идеальный момент.',
-        'Between jeszcze and już there was one perfect moment.',
+        'Обрати внимание на то, как Теодор меняет оценку после już.',
+        'Listen for how Teodor describes the tree after już.',
       ],
       [
         'Jeszcze za wysoka, już za niska: нужную высоту проскочили. Кто бывал у парикмахера, тот поймёт.',
@@ -127,7 +127,7 @@ export const debut: Debut = {
       ]
     ),
     meaning(
-      'Co Teodor myśli o choince?',
+      'Kiedy Teodorowi podobała się choinka?',
       {
         lines: [
           ['karolina', 'Podobno Dzejson ostrzygł ci choinkę. Ładna jest?'],
@@ -135,9 +135,12 @@ export const debut: Debut = {
         ],
       },
       'już nie',
-      ['Kiedyś będzie ładna.', 'Przedtem była ładna.', 'Nigdy mu się nie podobała.'],
+      ['Tylko po strzyżeniu.', 'Tylko przed strzyżeniem.', 'Przed strzyżeniem i po nim.'],
       1,
-      ['Красота ещё впереди или уже в прошлом?', 'Is the beauty still to come, or is it over?'],
+      [
+        'Сравни короткие ответы już nie и jeszcze nie.',
+        'Compare the short replies już nie and jeszcze nie.',
+      ],
       [
         'Już nie – «больше нет»: до стрижки ёлка была красивая. Jeszcze nie хотя бы оставило надежду.',
         'Już nie: not any more. Jeszcze nie would at least have left some hope.',
@@ -262,6 +265,7 @@ export const words: Words = {
   niewiele: ['немного', 'not much'],
   osiem: ['восемь', 'eight'],
   ostrzygł: ['подстриг', 'has given a haircut to'],
+  'podobała się': ['нравилась', 'appealed to'],
   'poszedł po nożyczki': ['пошёл за ножницами', 'has gone for the scissors'],
   przestać: ['перестать', 'stop'],
   przyniosłam: ['я принесла', 'I’ve brought'],

@@ -34,7 +34,7 @@ export const debut: Debut = {
       ]
     ),
     meaning(
-      'Czego nie zrozumiała Szarlotka?',
+      'Co Teodor daje do zrozumienia Szarlotce?',
       {
         lines: [
           ['szarlotka', 'Teodorze, idziemy na spacer?'],
@@ -44,19 +44,15 @@ export const debut: Debut = {
         ],
       },
       'innym razem',
-      [
-        'Że Teodor grzecznie odmówił.',
-        'Że Teodor czeka na nią na dole.',
-        'Że Teodor już był na spacerze.',
-      ],
+      ['Teraz raczej nie.', 'Za pięć minut chętnie.', 'Jutro na pewno.'],
       0,
       [
-        'Сколько обычно ждут этого «раза»?',
-        'How long do people usually wait for that “time” to come?',
+        'Кто в разговоре решил, что пяти минут достаточно?',
+        'Who decides that five minutes is long enough to wait?',
       ],
       [
-        'Może innym razem – вежливое «нет», а не обещание. Шарлотка поняла дословно: прошло пять минут, вот и другой раз.',
-        'Może innym razem is a polite no, not a promise. Szarlotka took it literally: five minutes later, it’s another time.',
+        'Może innym razem – «может, в другой раз». Теодор вежливо отказывается от прогулки сейчас и не назначает нового времени.',
+        'Może innym razem means “maybe another time”. Teodor politely declines the walk for now and leaves the timing open.',
       ]
     ),
     tiles(
@@ -247,6 +243,7 @@ export const debut: Debut = {
 };
 
 export const words: Words = {
+  'daje do zrozumienia': ['даёт понять', 'implies'],
   'inny raz': ['другой раз', 'another time'],
   kolacja: ['ужин', 'dinner'],
   'lepienie pięciuset pierogów': ['лепка пятисот вареников', 'making five hundred pierogi'],
@@ -270,6 +267,7 @@ export const words: Words = {
   'siedzisz już przy stole': ['ты уже сидишь за столом', 'you’re already at the table'],
   'się uśmiecha': ['улыбается', 'is smiling'],
   'się uśmiecham': ['улыбаюсь', 'I’ve been smiling'],
+  szarlotce: ['Шарлотке', 'to Szarlotka'],
   'słucham, jak śpiewa bociana': ['слушаю, как поёт Бочана', 'I’m listening to Bociana sing'],
   uczy: ['учит', 'is teaching'],
 };

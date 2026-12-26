@@ -181,8 +181,13 @@ export const variants: Draft[][] = [
     easier(
       scene(
         'Co robi Karolina o czwartej?',
-        { listen: 'Nagrywam od drugiej do piątej, zadzwoń później.', actor: 'karolina' },
-        ['Odpoczywa po pracy.', 'Nagrywa audycję.', 'Rozmawia przez telefon.'],
+        {
+          lines: [
+            ['dzejson', 'O czwartej będę miał przerwę. Mogę wtedy zadzwonić?'],
+            ['karolina', 'Nagrywam od drugiej do piątej, zadzwoń później.'],
+          ],
+        },
+        ['Odpoczywa po pracy.', 'Jest w trakcie nagrania.', 'Rozmawia przez telefon.'],
         1,
         [
           'Сравни время в записи и время в вопросе.',
@@ -197,10 +202,15 @@ export const variants: Draft[][] = [
     scene(
       'Jak długo Teodor będzie na budowie?',
       {
-        listen: 'Będę na budowie za kwadrans ósma, a o ósmej jadę dalej. Proszę się nie spóźnić.',
-        actor: 'teodor',
+        lines: [
+          ['rudek', 'O ósmej będę na budowie. Zaczeka pan na mnie?'],
+          [
+            'teodor',
+            'Będę na budowie za kwadrans ósma, a o ósmej jadę dalej. Proszę się nie spóźnić.',
+          ],
+        ],
       },
-      ['Piętnaście minut.', 'Czterdzieści pięć minut.', 'Osiem godzin.'],
+      ['Piętnaście minut.', 'Czterdzieści pięć minut.', 'Trzydzieści minut.'],
       0,
       [
         'Za kwadrans ósma: это до восьми или уже после?',
@@ -215,9 +225,13 @@ export const variants: Draft[][] = [
       scene(
         'O której najwcześniej można przyjść do profesora?',
         {
-          listen:
-            'Od dziewiątej mam dwa egzaminy, każdy po półtorej godziny, bo nikomu nie przerywam. Potem jestem do dyspozycji.',
-          actor: 'professor',
+          lines: [
+            ['szarlotka', 'Panie profesorze, mogę przyjść na konsultacje o jedenastej?'],
+            [
+              'professor',
+              'Od dziewiątej mam dwa egzaminy, każdy po półtorej godziny, bo nikomu nie przerywam. Potem jestem do dyspozycji.',
+            ],
+          ],
         },
         ['O dziesiątej.', 'O jedenastej.', 'O dwunastej.'],
         2,
@@ -470,11 +484,14 @@ export const variants: Draft[][] = [
   [
     easier(
       scene(
-        'Kiedy będzie spotkanie z panem Rudkiem?',
+        'Kiedy można się spotkać z panem Rudkiem?',
         { listen: 'Dziś nie. Jutro też nie. Może kiedyś.', actor: 'rudek' },
-        ['Jutro.', 'Nie wiadomo.', 'Już było.'],
+        ['Dziś po południu.', 'Nie wiadomo kiedy.', 'Jutro po południu.'],
         1,
-        ['Kiedyś здесь о прошлом или о будущем?', 'Is kiedyś about the past or the future here?'],
+        [
+          'Указывают ли może и kiedyś на точную дату?',
+          'Do może and kiedyś give you an exact date?',
+        ],
         [
           'Kiedyś – это и «когда-то», и «когда-нибудь». Może kiedyś – «может, когда-нибудь»: дня он не называет.',
           'Kiedyś can mean “once” or “some day”. Może kiedyś is “maybe some day”, so there’s no date yet.',
@@ -503,7 +520,7 @@ export const variants: Draft[][] = [
             'W piątek mam premierę, w sobotę odsypiam, w niedzielę odbieram gratulacje. Człowiekiem będę najwcześniej w poniedziałek.',
           actor: 'bociana',
         },
-        ['W sobotę po premierze.', 'W niedzielę po gratulacjach.', 'W poniedziałek albo później.'],
+        ['W sobotę po premierze.', 'W niedzielę po gratulacjach.', 'W poniedziałek lub później.'],
         2,
         ['Когда она снова почувствует себя человеком?', 'When will she feel human again?'],
         [
@@ -675,6 +692,7 @@ export const words: Words = {
   kierowniczka: ['начальница', 'the manager'],
   'klatkę schodową': ['лестничную клетку', 'the stairwell'],
   koncertową: ['концертный', 'concert'],
+  konsultacje: ['консультацию', 'office hours'],
   lekcje: ['уроки', 'homework'],
   luty: ['февраль', 'February'],
   malują: ['красят', 'they’re painting'],
@@ -706,6 +724,8 @@ export const words: Words = {
   wniesiemy: ['занесём', 'we’ll carry in'],
   'z nich': ['из них', 'of them'],
   'za kwadrans': ['без четверти', 'a quarter to'],
+  zaczeka: ['подождёт', 'will wait'],
+  zadzwonić: ['позвонить', 'make a phone call'],
   zadzwoń: ['позвони', 'call'],
   zakupy: ['покупки', 'shopping'],
   zapisać: ['записать', 'to book in'],

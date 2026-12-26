@@ -42,15 +42,19 @@ export const debut: Debut = {
         ],
       },
       'ściszyć',
-      ['O całkowite wyłączenie blendera.', 'O naprawę radia.', 'O trochę mniejszy hałas.'],
+      [
+        'Żeby Dzejson wyłączył blender.',
+        'Żeby radio grało trochę ciszej.',
+        'Żeby blender pracował ciszej.',
+      ],
       2,
       [
-        'Ściszyć – родня cisza и ciszej. Это совсем без звука?',
-        'Ściszyć is related to ciszej, “more quietly”. Does that mean no sound at all?',
+        'К какому прибору относится просьба? Вспомни разницу между ściszyć и wyłączyć.',
+        'Which appliance is the request about? Think about the difference between ściszyć and wyłączyć.',
       ],
       [
-        'Ściszyć – убавить звук, wyłączyć – выключить совсем. Рудек вежлив и просит о малом, но у блендера малого не бывает.',
-        'Ściszyć is to turn down, wyłączyć is to turn off. Rudek politely asks for less, but a blender doesn’t do less.',
+        'Ściszyć значит «сделать тише», wyłączyć – «выключить». Радио Джейсон приводит для сравнения, а блендер у него либо работает, либо нет.',
+        'Ściszyć means to turn down, and wyłączyć means to switch off. Dzejson mentions the radio for comparison because his blender only has an on/off switch.',
       ]
     ),
     tiles(
@@ -137,20 +141,22 @@ export const debut: Debut = {
       ]
     ),
     meaning(
-      'Kto jest teraz za głośny?',
+      'Do kogo zwraca się pan Rudek?',
       {
         lines: [
           ['narrator', 'Jest szósta rano. Dzejson i Karolina stoją na schodach.'],
+          ['karolina', 'Ciszej, bo jeszcze kogoś…'],
+          ['dzejson', 'Ja przecież nic nie…'],
           ['rudek', 'Przepraszam, że przeszkadzam. Czy mogłaby pani prosić o ciszę trochę ciszej?'],
         ],
       },
       'mogłaby pani',
-      ['Dzejson.', 'Karolina.', 'Oboje tak samo.'],
+      ['Do Dzejsona.', 'Do Karoliny.', 'Do obojga.'],
       1,
-      ['К кому из двоих он обращается?', 'Which of the two is he talking to?'],
+      ['Какое слово идёт сразу после mogłaby?', 'Which word comes right after mogłaby?'],
       [
-        'Mogłaby pani говорят только женщине, мужчине – mógłby pan. Каролина требует тишины так громко, что шумит уже она.',
-        'Mogłaby pani can only be said to a woman; to a man it’s mógłby pan. Karolina is so loud about the quiet that she has become the noise.',
+        'Mogłaby pani – вежливая просьба к женщине. К Джейсону Рудек обратился бы mógłby pan, а к обоим – mogliby państwo.',
+        'Mogłaby pani is a polite request to a woman. Rudek would say mógłby pan to Dzejson and mogliby państwo to both of them.',
       ]
     ),
     reply(
@@ -245,9 +251,9 @@ export const words: Words = {
     'got a smoothie to say sorry',
   ],
   'do piwnicy': ['в подвал', 'to the cellar'],
+  'do kogo zwraca się': ['к кому обращается', 'who is … speaking to'],
   'jaki smak dla ciebie': ['какой вкус тебе', 'which flavour would you like'],
   'jest za głośny': ['слишком громкий', 'is too loud'],
-  'kto jest teraz za głośny': ['кто теперь слишком шумит', 'who is too loud now'],
   'co będzie jutro': ['что будет завтра', 'what will happen tomorrow'],
   'dla całego domu': ['для всего дома', 'for the whole house'],
   'nie ma jak': ['никак не получится', 'there’s no way to do it'],

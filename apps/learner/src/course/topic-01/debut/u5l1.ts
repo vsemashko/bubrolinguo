@@ -38,11 +38,13 @@ export const debut: Debut = {
       ]
     ),
     meaning(
-      'Kto przyjdzie do Teodora w sobotę?',
+      'Kto wyraźnie zapowiedział, że wpadnie na pięć minut?',
       {
         lines: [
           ['teodor', 'Dla tych, którzy w piątek pracują, powtarzam pokaz w sobotę.'],
           ['karolina', 'Chętnie bym wpadła, ale mam tylko pięć minut.'],
+          ['teodor', 'Czyli mogę cię wpisać…'],
+          ['karolina', 'Nie, nie! Mnie nie licz.'],
           ['dzejson', 'A ja chętnie wpadnę, ale tylko na pięć minut!'],
         ],
       },
@@ -50,12 +52,12 @@ export const debut: Debut = {
       ['Karolina', 'Dzejson', 'Oboje'],
       1,
       [
-        'Пять минут есть у обоих. А кто обещает заскочить?',
-        'They’ve both got five minutes. Which of them promises to drop in?',
+        'У обоих есть пять минут. У кого в ответе звучит bym?',
+        'They’ve both got five minutes. Which of them uses bym?',
       ],
       [
-        'Chętnie wpadnę – «с радостью заскочу», это обещание. Chętnie bym wpadła – «заскочила бы», то есть не жди.',
-        'Chętnie wpadnę is “I’ll gladly drop in”, a promise. Chętnie bym wpadła is “I’d love to”, so don’t wait up.',
+        'Джейсон говорит chętnie wpadnę – «с радостью заскочу». Каролина говорит chętnie bym wpadła – «заскочила бы», но ничего не обещает.',
+        'Dzejson says chętnie wpadnę, “I’ll gladly drop in”. Karolina says chętnie bym wpadła, “I’d love to drop in”, without making a promise.',
       ]
     ),
     tiles(
@@ -119,7 +121,7 @@ export const debut: Debut = {
       ]
     ),
     scene(
-      'Po co Karolina idzie do Teodora?',
+      'Co tak zaskoczyło Karolinę?',
       {
         lines: [
           [
@@ -129,15 +131,19 @@ export const debut: Debut = {
           ['karolina', 'Co?! To ja chętnie przyjdę. Z nożyczkami!'],
         ],
       },
-      ['Żeby zniszczyć jedno zdjęcie.', 'Żeby obejrzeć mosty z Bocianą.', 'Żeby ostrzyc Teodora.'],
+      [
+        'Bociana ma zobaczyć zdjęcie Karoliny.',
+        'Teodor ma sfotografować śpiącą Karolinę.',
+        'Dzejson ma pokazać zdjęcie Karoliny Teodorowi.',
+      ],
       0,
       [
-        'На этот раз bym пропало. Но зачем ей ножницы?',
-        'This time there’s no bym. But why the scissors?',
+        'Кто уже видел фотографию, а кому её только собираются показать?',
+        'Who has already seen the photo, and who is about to see it?',
       ],
       [
-        'Chętnie przyjdę, без bym – настоящее «да». Мосты Каролину по-прежнему не волнуют, а вот один портрет – очень.',
-        'Chętnie przyjdę, with no bym, is a real yes. She still doesn’t care about the bridges, only about one portrait.',
+        'Pokaże je Bocianie – «покажет снимок Бочане». Услышав это, Каролина уже без всякого bym говорит chętnie przyjdę и берёт ножницы.',
+        'Pokaże je Bocianie means “he’ll show it to Bociana”. That gets a definite chętnie przyjdę from Karolina, with no bym. She’s bringing scissors.',
       ]
     ),
     tiles(
@@ -254,6 +260,7 @@ export const debut: Debut = {
 };
 
 export const words: Words = {
+  'mnie nie licz': ['на меня не рассчитывай', 'count me out'],
   bocianie: ['Бочане', 'to Bociana'],
   'będzie wisiało': ['будет висеть', 'it’ll be hanging'],
   'chętnie bym oddał': ['я бы с радостью отдал', 'I’d gladly give it back'],
@@ -261,9 +268,9 @@ export const words: Words = {
   'chętnie bym wpadła': ['я бы с радостью заскочила', 'I’d love to drop in'],
   'dla tych': ['для тех', 'for those'],
   dziewięćset: ['девятьсот', 'nine hundred'],
-  'idzie do teodora': ['идёт к Теодору', 'is going to Teodor’s'],
   jeździć: ['ездить', 'to travel'],
   'jeżdżę rowerem': ['езжу на велосипеде', 'I go by bike'],
+  karolinę: ['Каролину', 'Karolina'],
   mosty: ['мосты', 'the bridges'],
   'na każdym jest most': ['на каждой мост', 'there’s a bridge in each one'],
   'na którym śpisz': ['на которой ты спишь', 'in which you’re asleep'],
@@ -280,10 +287,13 @@ export const words: Words = {
   'w piątek pracują': ['в пятницу работают', 'work on Friday'],
   'w takim razie': ['в таком случае', 'in that case'],
   widziałem: ['я видел', 'I saw'],
+  wpadnie: ['заглянет, заскочит', 'drops by'],
   wpadnę: ['заскочу', 'I’ll drop in'],
   'wygrało konkurs': ['она выиграла конкурс', 'it won a competition'],
   'idziesz z nami': ['пойдёшь с нами', 'are you coming with us'],
   'z otwartą buzią': ['с открытым ртом', 'with your mouth open'],
+  zapowiedział: ['объявил', 'announced'],
+  zaskoczyło: ['удивило', 'surprised'],
   'zdjęcia z wakacji': ['фотографии с отдыха', 'my holiday photos'],
   zdjęcie: ['фотография', 'a photo'],
   zdjęć: ['фотографий', 'photos'],

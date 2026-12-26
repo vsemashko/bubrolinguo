@@ -182,7 +182,12 @@ export const variants: Draft[][] = [
     easier(
       meaning(
         'Co ma zrobić Tomek?',
-        { context: 'Auto nie chce jechać. Ania woła: „Tomek, ja już pchałam, twoja kolej!”' },
+        {
+          lines: [
+            ['karolina', 'Auto nie chce jechać. Ania woła: „Tomek, ja już pchałam, twoja kolej!”'],
+            ['dzejson', 'A Tomek na to: „Przecież ja trzymam kierownicę!”'],
+          ],
+        },
         'twoja kolej',
         ['Popchać samochód.', 'Pojechać pociągiem.', 'Zadzwonić po pomoc.'],
         0,
@@ -194,41 +199,50 @@ export const variants: Draft[][] = [
       )
     ),
     meaning(
-      'Kto teraz bawi się kolejką?',
+      'Jak tata może spełnić prośbę syna?',
       {
-        context:
-          'Syn dostał na urodziny kolejkę elektryczną. Od godziny powtarza: „Tato, teraz moja kolej!”',
+        lines: [
+          [
+            'karolina',
+            'Syn dostał na urodziny kolejkę elektryczną. Od godziny powtarza: „Tato, teraz moja kolej!”',
+          ],
+          ['teodor', 'To kto w końcu dostał ten prezent, syn czy tata?'],
+        ],
       },
       'moja kolej',
-      ['Syn.', 'Obaj na zmianę.', 'Tata.'],
+      ['Kupić mu drugą kolejkę.', 'Złożyć mu tory.', 'Dać mu się pobawić.'],
       2,
       [
-        'Почему сын повторяет это уже целый час?',
-        'Why has the boy been saying it for a whole hour?',
+        'Сын уже получил подарок. Почему он всё ещё ждёт своей очереди?',
+        'The boy already has his present. Why is he still waiting for his turn?',
       ],
       [
-        'Moja kolej – моя очередь. А kolejka – не только очередь из людей, но и игрушечная железная дорога. Папа ждал такую тридцать лет.',
-        'Moja kolej is “my turn”. A kolejka is a queue, and also a toy train set. Dad has been waiting for one for thirty years.',
+        'Kolejka elektryczna — игрушечная железная дорога. Сын повторяет teraz moja kolej, «теперь моя очередь», чтобы папа дал ему поиграть.',
+        'Kolejka elektryczna is a model railway. The boy keeps saying teraz moja kolej, “it’s my turn now”, because he wants his dad to let him play.',
       ]
     ),
     harder(
       meaning(
         'Kto naprawdę stoi w tej kolejce?',
         {
-          listen:
-            'Kochani, jaka długa kolejka! Proszę się nie pchać, dla każdego będzie autograf! Jak to, teraz kolej na mnie? Jak to, poczta?',
-          actor: 'bociana',
+          lines: [
+            [
+              'bociana',
+              'Kochani, jaka długa kolejka! Proszę się nie pchać, dla każdego będzie autograf! Jak to, teraz kolej na mnie? Jak to, poczta?',
+            ],
+            ['teodor', 'Ile czasu stałaś w tej kolejce?'],
+          ],
         },
         'kolej na mnie',
         ['Fani Bociany.', 'Klienci poczty.', 'Pasażerowie pociągu.'],
         1,
         [
-          'Бочана видит поклонников. А что ей отвечают?',
-          'Bociana sees fans. But what is she being told?',
+          'Сначала Бочана принимает людей за поклонников. В какой момент она понимает ошибку?',
+          'At first Bociana thinks the people are fans. When does she realise her mistake?',
         ],
         [
-          'Kolej na mnie – то же, что moja kolej: Бочану зовут к окошку на почте. Kolejka – очередь из людей, и пришли они за марками, а не за автографом.',
-          'Kolej na mnie is the same as moja kolej: she’s being called to the counter at the post office. A kolejka is a queue of people, and these ones came for stamps.',
+          'Kolej na mnie значит «моя очередь». В конце Бочана переспрашивает «Jak to, poczta?» и понимает, что люди стоят в очереди на почте.',
+          'Kolej na mnie means “it’s my turn”. When Bociana asks “Jak to, poczta?” she’s realised that these people are queuing at the post office.',
         ]
       )
     ),
@@ -793,7 +807,6 @@ export const words: Words = {
   asystent: ['ассистент', 'the assistant'],
   auto: ['машина', 'the car'],
   autograf: ['автограф', 'an autograph'],
-  'bawi się kolejką': ['играет с железной дорогой', 'is playing with the train set'],
   bierzemy: ['мы берём', 'we’re getting'],
   'boli mnie ząb': ['у меня болит зуб', 'my tooth hurts'],
   bramkarze: ['вратари', 'the goalkeepers'],
@@ -817,6 +830,7 @@ export const words: Words = {
   'kolej na mnie': ['моя очередь', 'my turn'],
   'kolejkę elektryczną': ['игрушечную железную дорогу', 'an electric train set'],
   koszulkami: ['футболками', 'shirts'],
+  stałaś: ['ты стояла', 'you stood'],
   'łapię jej bukiet': ['ловлю её букет', 'I’m catching her bouquet'],
   'małego psa': ['маленькую собаку', 'a small dog'],
   'minął rok': ['прошёл год', 'a year has gone by'],
@@ -858,10 +872,12 @@ export const words: Words = {
   'się nie znamy': ['мы не знакомы', 'we don’t know each other'],
   'się rozwodzi': ['разводится', 'is getting divorced'],
   'się zamienimy': ['поменяемся', 'we’ll swap'],
+  'spełnić prośbę': ['выполнить просьбу', 'grant a request'],
   sprawiedliwy: ['справедливый', 'fair'],
   szefowej: ['начальнице', 'the boss'],
   ściany: ['стены', 'walls'],
   tato: ['папа (обращение)', 'Dad'],
+  'trzymam kierownicę': ['держу руль', 'I’m holding the steering wheel'],
   'twoja kolej': ['твоя очередь', 'your turn'],
   'umówmy się tak': ['давайте так', 'here’s the deal'],
   'w domu autora': ['у автора дома', 'in the author’s home'],

@@ -119,19 +119,23 @@ const words = lesson(
       ]
     ),
     meaning(
-      'Co się stało Teodorowi?',
+      'Jaką godzinę zapisał Teodor przez pomyłkę?',
       {
         lines: [
+          ['karolina', 'Teodorze, dlaczego byłeś tu już dwie godziny temu?'],
           ['teodor', 'Przepraszam, przesłyszałem się. Zapisałem trzynastą zamiast trzeciej.'],
         ],
       },
       'przesłyszałem się',
-      ['Zapomniał zapisać godzinę.', 'Źle usłyszał godzinę.', 'Nie znalazł adresu.'],
+      ['Piętnastą.', 'Trzynastą.', 'Jedenastą.'],
       1,
-      ['Trzynasta и trzecia звучат похоже.', 'Trzynasta and trzecia sound alike.'],
       [
-        'Przesłyszeć się – ослышаться. По той же модели przejęzyczyć się – оговориться.',
-        'Przesłyszeć się is “to mishear”. Przejęzyczyć się, “to misspeak”, is built the same way.',
+        'Что стоит перед zamiast, а что после?',
+        'What comes before zamiast and what comes after it?',
+      ],
+      [
+        'Zapisałem trzynastą zamiast trzeciej значит «я записал час дня вместо трёх». Przesłyszałem się объясняет, почему он пришёл на два часа раньше.',
+        'Zapisałem trzynastą zamiast trzeciej means “I wrote down one instead of three”. Przesłyszałem się explains why he arrived two hours early.',
       ]
     ),
     tiles(
@@ -151,18 +155,14 @@ const words = lesson(
       ]
     ),
     scene(
-      'Karolina nie jest pewna miejsca. Co odpowie?',
+      'Którą informację Szarlotka podaje wprost?',
       { lines: [['szarlotka', 'Widzimy się o siódmej tam, gdzie zawsze!']] },
-      [
-        'Czyli o siódmej, dobrze rozumiem?',
-        'Czyli przed kinem, dobrze rozumiem?',
-        'Czyli nie idziemy, dobrze rozumiem?',
-      ],
+      ['Adres spotkania.', 'Godzinę spotkania.', 'Dokładną datę spotkania.'],
       1,
-      ['Что уже ясно, а что нет?', 'What’s clear already, and what isn’t?'],
+      ['Что скрывается за словами tam, gdzie zawsze?', 'What does tam, gdzie zawsze leave unsaid?'],
       [
-        'Время Шарлотка назвала, а место нет. Поэтому уточняем место: czyli przed kinem?',
-        'Szarlotka gave the time but not the place, so check the place: czyli przed kinem?',
+        'O siódmej даёт точное время. Tam, gdzie zawsze значит «там, где всегда», а конкретное место Шарлотка не называет.',
+        'O siódmej gives the time. Tam, gdzie zawsze means “at the usual place”, which Szarlotka doesn’t name.',
       ]
     ),
   ]
@@ -212,14 +212,22 @@ const practice = lesson(
       ]
     ),
     scene(
-      'Która odpowiedź ma sens?',
-      { lines: [['karolina', 'Masz na myśli ósmą rano czy ósmą wieczorem?']] },
-      ['Tak, dokładnie.', 'Wieczorem, rano jeszcze śpię.', 'Nie, chodzi mi o ósmą.'],
+      'Którą godzinę Teodor ma na myśli?',
+      {
+        lines: [
+          ['karolina', 'Masz na myśli ósmą rano czy ósmą wieczorem?'],
+          ['teodor', 'Tę po pracy. Rano nawet nie słyszę budzika.'],
+        ],
+      },
+      ['Ósmą rano przed pracą.', 'Ósmą wieczorem.', 'Wpół do ósmej wieczorem.'],
       1,
-      ['Можно ли на такой вопрос ответить tak?', 'Can you answer this question with tak?'],
       [
-        'Вопрос с czy между двумя вариантами требует выбрать один. Tak ничего не проясняет.',
-        'A question with czy between two options asks you to pick one. Tak explains nothing.',
+        'Сравни два варианта Каролины с тем, что Теодор говорит об утре.',
+        'Compare Karolina’s two times with what Teodor says about the morning.',
+      ],
+      [
+        'Tę po pracy значит «ту, которая после работы». В восемь утра он ещё не слышит даже будильника.',
+        'Tę po pracy means “the one after work”. At eight in the morning he can’t even hear his alarm.',
       ]
     ),
     tiles(
@@ -272,15 +280,15 @@ const practice = lesson(
       ]
     ),
     scene(
-      'Czego nie rozumie Teodor?',
+      'Czego Teodor nie rozumie w wiadomości Bociany?',
       {
         listen:
           'Dzień dobry, pani Bociano. Dziękuję za wiadomość, ale jedna rzecz nie jest dla mnie jasna. Pisze pani: jutro o wpół do. Czyli o wpół do której?',
         actor: 'teodor',
       },
-      ['O której jest spotkanie.', 'Gdzie jest spotkanie.', 'Którego dnia jest spotkanie.'],
+      ['O której mają się spotkać.', 'Gdzie mają się spotkać.', 'Którego dnia mają się spotkać.'],
       0,
-      ['Чего не хватает после wpół do?', 'What’s missing after wpół do?'],
+      ['Что уже ясно из слов jutro o wpół do?', 'What does jutro o wpół do already tell us?'],
       [
         'Wpół do… требует часа: wpół do ósmej – половина восьмого. Час Бочана и забыла.',
         'Wpół do… needs an hour: wpół do ósmej is half past seven. Bociana left it out.',
@@ -537,14 +545,18 @@ const final = lesson(
     scene(
       'Czego potrzebuje Karolina?',
       {
-        actor: 'karolina',
-        listen:
-          'Dzień dobry! Prosiłam o dwa bilety na szóstego maja, a dostałam sześć biletów na drugiego. Ktoś mnie chyba źle zrozumiał. Czy można to zmienić?',
+        lines: [
+          [
+            'karolina',
+            'Dzień dobry! Prosiłam o dwa bilety na szóstego maja, a dostałam sześć biletów na drugiego. Ktoś mnie chyba źle zrozumiał. Czy można to zmienić?',
+          ],
+          ['rudek', 'A te na drugiego mam anulować?'],
+        ],
       },
       [
         'Sześciu biletów na drugiego maja.',
         'Dwóch biletów na szóstego maja.',
-        'Zwrotu wszystkich pieniędzy.',
+        'Dwóch biletów na drugiego maja.',
       ],
       1,
       ['Что она просила, а что получила?', 'What did she ask for, and what did she get?'],
@@ -593,7 +605,7 @@ const final = lesson(
           'Kochany, nie pod operą, tylko w operze! Pod operą wieje, a ja jutro śpiewam. Stoję w środku, obok kasy.',
         actor: 'bociana',
       },
-      ['Przed wejściem.', 'Na przystanku.', 'W budynku opery.'],
+      ['Przed wejściem do opery.', 'Na przystanku pod operą.', 'W środku, przy kasie.'],
       2,
       ['Pod или w?', 'Pod or w?'],
       [

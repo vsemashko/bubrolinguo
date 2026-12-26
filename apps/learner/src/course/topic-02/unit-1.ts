@@ -31,14 +31,19 @@ const before = lesson(
   ],
   [
     meaning(
-      'Co trzeba zrobić najpierw?',
-      { lines: [['teodor', 'Zanim włączysz blender, załóż pokrywkę.']] },
+      'Co Szarlotka ma teraz zrobić?',
+      {
+        lines: [
+          ['szarlotka', 'Owoce już są w środku. Mogę nacisnąć guzik?'],
+          ['teodor', 'Zanim włączysz blender, załóż pokrywkę.'],
+        ],
+      },
       'zanim',
-      ['Włączyć blender.', 'Założyć pokrywkę.', 'Umyć ściany.'],
+      ['Nacisnąć guzik.', 'Założyć pokrywkę.', 'Włożyć owoce do środka.'],
       1,
       [
-        'Что будет, если сразу нажать на кнопку?',
-        'What happens if you go straight for the button?',
+        'Одно дело Шарлотка уже сделала. Что Теодор просит её сделать до нажатия кнопки?',
+        'Szarlotka has already done one thing. What does Teodor want her to do before pressing the button?',
       ],
       [
         'Zanim – «прежде чем». В предложении первым стоит блендер, а в жизни первой идёт крышка. Иначе придётся мыть стены.',
@@ -115,12 +120,15 @@ const before = lesson(
       'Jaki problem ma ta rodzina?',
       { context: 'Cieknie z sufitu, a nad nami nikt nie mieszka.' },
       'cieknie',
-      ['Nikt nie chce z nimi mieszkać.', 'Sąsiedzi za głośno tańczą.', 'Z góry leci do nich woda.'],
+      ['Ktoś głośno tupie.', 'Z góry sypie się tynk.', 'Z góry kapie woda.'],
       2,
-      ['Пора искать ведро. Или зонтик.', 'Time to find a bucket. Or an umbrella.'],
       [
-        'Cieknie – течёт там, где не должно: из крана, из трубы, с потолка. А кто забыл закрыть воду, если наверху никого нет, – загадка.',
-        'Cieknie is “it’s leaking”: from a tap, a pipe or the ceiling. Who left the water on if nobody lives up there is a mystery.',
+        'Что происходит с потолком, хотя наверху никто не живёт?',
+        'What is happening to the ceiling even though nobody lives upstairs?',
+      ],
+      [
+        'Cieknie z sufitu значит «с потолка течёт». Кто устроил потоп, если наверху никто не живёт, пока загадка.',
+        'Cieknie z sufitu means “water is leaking through the ceiling”. With nobody living upstairs, the cause is still a mystery.',
       ]
     ),
     tiles(
@@ -250,20 +258,25 @@ const practice = lesson(
       ]
     ),
     scene(
-      'Gdzie są teraz nowe buty?',
+      'Gdzie kurier zostawił paczkę?',
       {
-        context:
-          'Kurier zostawił paczkę na trzecim piętrze, a ja mieszkam na drugim. Sąsiadka z góry mówi, że buty są bardzo wygodne.',
+        lines: [
+          ['karolina', 'I jak, paczka z butami dotarła do ciebie?'],
+          [
+            'teodor',
+            'Kurier zostawił paczkę na trzecim piętrze, a ja mieszkam na drugim. Sąsiadka z góry mówi, że buty są bardzo wygodne.',
+          ],
+        ],
       },
-      ['Na nogach sąsiadki.', 'W samochodzie kuriera.', 'Na drugim piętrze.'],
+      ['Piętro za wysoko.', 'Piętro za nisko.', 'Na właściwym piętrze.'],
       0,
       [
-        'Откуда соседка знает, что они удобные?',
-        'How does the neighbour know they’re comfortable?',
+        'Сравни этаж Теодора с тем, на котором курьер оставил посылку.',
+        'Compare Teodor’s floor with the one where the courier left the parcel.',
       ],
       [
-        'Соседка их уже носит. А trzecie piętro по-русски – четвёртый этаж: первый называется parter, и считать начинают со следующего.',
-        'She’s already wearing them. Polish floors work like British ones: trzecie piętro is the third floor, and the ground floor is parter.',
+        'Теодор живёт na drugim piętrze, а посылку оставили na trzecim, этажом выше. Теперь понятно, откуда соседка знает, что туфли удобные.',
+        'Teodor lives na drugim piętrze, on the second floor. The courier left the parcel na trzecim, one floor higher, which explains how the neighbour knows the shoes are comfortable.',
       ]
     ),
     tiles(
@@ -681,8 +694,13 @@ const final = lesson(
     scene(
       'Co Marek ma zrobić tuż przed wyjściem?',
       {
-        context:
-          'Cześć, Marku! Zanim weźmiesz prysznic, odkręć zawór pod zlewem. Zanim wyjdziesz, zakręć go, bo rura trochę cieknie. A jeśli zadzwoni telefon, to tylko papuga. Ola',
+        lines: [
+          ['teodor', 'Marek ma zakręcić wodę przed prysznicem? Przeczytaj jeszcze raz.'],
+          [
+            'karolina',
+            'Cześć, Marku! Zanim weźmiesz prysznic, odkręć zawór pod zlewem. Zanim wyjdziesz, zakręć go, bo rura trochę cieknie. A jeśli zadzwoni telefon, to tylko papuga. Ola',
+          ],
+        ],
       },
       ['Odkręcić zawór.', 'Odebrać telefon.', 'Zakręcić zawór.'],
       2,
@@ -744,21 +762,18 @@ const final = lesson(
       ]
     ),
     scene(
-      'Dlaczego sąsiedzi naprawdę piją melisę?',
+      'Co piją sąsiedzi, zanim Bociana zaśpiewa?',
       {
         listen:
           'Kochani, zanim zaśpiewam, piję herbatę z miodem. A sąsiedzi piją wtedy melisę. Też dbają o głos!',
         actor: 'bociana',
       },
-      ['Boli ich gardło.', 'Chcą się uspokoić.', 'Będą śpiewać z Bocianą.'],
+      ['Herbatę z miodem.', 'Herbatkę z melisy.', 'Herbatę z cytryną.'],
       1,
+      ['Кто говорит piję, а о ком звучит piją?', 'Who says piję and who is the subject of piją?'],
       [
-        'Певице полезен мёд. А что полезно слушателям?',
-        'Honey is good for the singer. What’s good for the audience?',
-      ],
-      [
-        'Мелиссу в Польше пьют, чтобы успокоить нервы: перед экзаменом, перед свадьбой и, как видно, перед концертом Бочаны.',
-        'Poles drink melisa, lemon balm tea, to calm their nerves: before an exam, before a wedding and, it seems, before Bociana sings.',
+        'Piję herbatę z miodem — это Бочана о себе. А соседи в это же время пьют чай из мелиссы, piją wtedy melisę.',
+        'Bociana says piję herbatę z miodem, “I drink tea with honey”. Piją wtedy melisę means her neighbours drink lemon balm tea at the same time.',
       ]
     ),
     tiles(
@@ -1318,10 +1333,10 @@ export const words: Words = {
   'dbają o głos': ['берегут голос', 'look after their voices'],
   'do pracy': ['на работу', 'to work'],
   dopiję: ['допью', 'I’ll finish'],
+  dotarła: ['дошла', 'arrived'],
   dywanikiem: ['ковриком', 'the bath mat'],
   fontanny: ['фонтаны', 'fountains'],
   gaz: ['газ', 'the gas'],
-  'gdzie są': ['где', 'where are'],
   historię: ['историю', 'a story'],
   instrukcję: ['инструкцию', 'instructions'],
   jedną: ['одну', 'one'],
@@ -1344,6 +1359,7 @@ export const words: Words = {
   leży: ['лежит', 'is lying'],
   łazience: ['ванной', 'the bathroom'],
   'ma dwadzieścia centymetrów': ['длиной двадцать сантиметров', 'is twenty centimetres long'],
+  'ma zakręcić': ['должен перекрыть', 'is supposed to turn off'],
   'ma zrobić': ['должен сделать', 'is supposed to do'],
   'małą powódź': ['небольшое наводнение', 'a small flood'],
   'mama woła': ['мама кричит', 'Mum calls out'],
@@ -1357,6 +1373,7 @@ export const words: Words = {
   'na górę': ['наверх', 'upstairs'],
   'na trzecim piętrze': ['на четвёртом этаже', 'on the third floor'],
   'na wszelki wypadek': ['на всякий случай', 'just in case'],
+  'nacisnąć guzik': ['нажать на кнопку', 'press the button'],
   'nad nami': ['над нами', 'above us'],
   'naprawdę dobrze trzyma': ['и правда хорошо держит', 'it really does hold well'],
   'naszej kamienicy': ['нашего старого городского дома', 'of our tenement house'],
@@ -1369,6 +1386,7 @@ export const words: Words = {
   odpowiem: ['отвечу', 'I answer'],
   otworzyłam: ['я открыла', 'I’ve opened it'],
   otworzysz: ['откроешь', 'you open'],
+  owoce: ['фрукты', 'fruit'],
   'pana rudka': ['пана Рудека', 'Mr Rudek’s'],
   'pani usiądzie': ['вы сядете', 'you sit down'],
   papuga: ['попугай', 'the parrot'],
@@ -1441,6 +1459,7 @@ export const words: Words = {
   wyłączyłam: ['я выключила', 'I’ve switched it off'],
   wyłączysz: ['выключишь', 'you switch off'],
   wyszłam: ['я вышла', 'I went out'],
+  'z butami': ['с ботинками', 'with the shoes'],
   'za pralką': ['за стиральной машиной', 'behind the washing machine'],
   'zadzwoni telefon': ['зазвонит телефон', 'the phone rings'],
   zakręciłam: ['я перекрыла', 'I’ve turned it off'],

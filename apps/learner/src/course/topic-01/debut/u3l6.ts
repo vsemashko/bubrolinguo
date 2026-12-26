@@ -189,7 +189,7 @@ export const debut: Debut = {
       ]
     ),
     scene(
-      'Co się naprawdę stało?',
+      'Co według pana Rudka oddali mu sąsiedzi?',
       {
         lines: [
           ['dzejson', 'Dlaczego pan nie napisał, że chodzi o gazetę?'],
@@ -200,18 +200,18 @@ export const debut: Debut = {
         ],
       },
       [
-        'Sąsiedzi oddali tylko gazetę.',
-        'Sąsiedzi oddali rzeczy, o których pan Rudek zapomniał.',
-        'Pan Rudek napisał drugie ogłoszenie o parasolach.',
+        'Dwie drabiny, patelnię i parasol.',
+        'Drabinę, patelnię i dwa parasole.',
+        'Drabinę, dwie patelnie i parasol.',
       ],
       1,
       [
-        'После gdybym идёт то, чего не было. А что было?',
-        'Gdybym introduces what didn’t happen. So what did?',
+        'Отдели то, что было бы, от того, что вернули на самом деле. Каких вещей было две?',
+        'Separate what might have happened from what was actually returned. Which item came back in a pair?',
       ],
       [
-        'Gdybym to napisał, oddaliby… – «если бы я это написал, вернули бы…». A tak… – «а так», то есть на самом деле.',
-        'Gdybym to napisał, oddaliby…: if I’d written it, they’d have returned… With a tak… he comes back to what really happened.',
+        'Gdybym to napisał, oddaliby… – «если бы я это написал, вернули бы…». После a tak Рудек перечисляет, что ему вернули на самом деле – лестницу, сковородку и два зонта.',
+        'Gdybym to napisał, oddaliby… means “if I’d written that, they’d have returned…”. After a tak Rudek lists what he actually got back – a ladder, a frying pan and two umbrellas.',
       ]
     ),
     write(
@@ -251,6 +251,7 @@ export const words: Words = {
   najpóźniej: ['не позже чем', 'at the latest'],
   napisał: ['написал', 'wrote'],
   'o co mi chodzi': ['что я имею в виду', 'what I mean'],
+  oddali: ['отдали, вернули', 'gave up, gave back'],
   oddaliby: ['вернули бы', 'would have returned'],
   odzyskałem: ['я получил обратно', 'I got back'],
   parasole: ['зонта', 'umbrellas'],
@@ -266,6 +267,7 @@ export const words: Words = {
   tytuł: ['заголовок', 'title'],
   usłyszał: ['услышал', 'has heard'],
   'w związku z tym, co': ['в связи с тем, что', 'in connection with what'],
+  według: ['по, по словам', 'according to'],
   wydarzyło: ['произошло', 'happened'],
   wzięła: ['взяла', 'took'],
   zakochał: ['влюбился', 'has fallen in love'],

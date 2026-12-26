@@ -233,26 +233,40 @@ export const variants: Draft[][] = [
   [
     easier(
       meaning(
-        'Dlaczego dzieci nie kłócą się o tort?',
-        { context: 'Dzieci się dogadały: syn kroi tort, a córka wybiera kawałek.' },
+        'Jak dzieci podzielą tort?',
+        {
+          lines: [
+            ['szarlotka', 'Panie profesorze, mam podzielić tort po równo?'],
+            ['professor', 'Dzieci się dogadały: syn kroi tort, a córka wybiera kawałek.'],
+          ],
+        },
         'się dogadały',
-        ['Znalazły dobre rozwiązanie.', 'Każde ma własny tort.', 'Zgadły, kto zje więcej.'],
+        [
+          'Syn kroi, córka wybiera.',
+          'Córka kroi, syn wybiera.',
+          'Szarlotka kroi, dzieci wybierają.',
+        ],
         0,
         [
-          'Один торт, двое детей и ни одной слезы. Как так?',
-          'One cake, two children and no tears. How come?',
+          'Шарлотка предлагает помощь, но дети уже договорились. Кто выберет кусок?',
+          'Szarlotka offers to help, but the children have already agreed. Who gets to choose a piece?',
         ],
         [
-          'Dogadać się – «договориться», а «догадаться» – domyślić się. Кто режет, тот не выбирает. Сын режет уже полчаса, с линейкой.',
-          'Dogadać się is to come to an agreement. Here it’s a fair one: whoever cuts doesn’t choose. The boy’s been cutting for half an hour, with a ruler.',
+          'Dzieci się dogadały значит «дети договорились». Сын режет, а первый выбор за дочкой, так что ему выгодно отрезать поровну.',
+          'Dzieci się dogadały means “the children reached an agreement”. The son cuts and the daughter chooses, so he has a good reason to make the slices equal.',
         ]
       )
     ),
     meaning(
       'Dlaczego w ich domu nie ma kuchni?',
       {
-        context:
-          'Natalia i Piotr się nie dogadali, więc ich nowy dom ma dwa wejścia i ani jednej kuchni.',
+        lines: [
+          ['dzejson', 'Panie profesorze, czemu oni gotują w garażu?'],
+          [
+            'professor',
+            'Natalia i Piotr się nie dogadali, więc ich nowy dom ma dwa wejścia i ani jednej kuchni.',
+          ],
+        ],
       },
       'się nie dogadali',
       ['Nikt o niej nie pomyślał.', 'Nie doszli do porozumienia.', 'Zabrakło na nią pieniędzy.'],
@@ -270,9 +284,13 @@ export const variants: Draft[][] = [
       meaning(
         'Co ustalili pan Rudek i jego lekarz?',
         {
-          listen:
-            'Z moim lekarzem dogadaliśmy się już dawno. On nie pyta, ile jem. A ja nie pytam, ile on pali. Wyniki badań mamy podobne.',
-          actor: 'rudek',
+          lines: [
+            ['karolina', 'A lekarz nic nie mówi o tych pięciu pączkach?'],
+            [
+              'rudek',
+              'Z moim lekarzem dogadaliśmy się już dawno. On nie pyta, ile jem. A ja nie pytam, ile on pali. Wyniki badań mamy podobne.',
+            ],
+          ],
         },
         'dogadaliśmy się',
         [
@@ -483,41 +501,40 @@ export const variants: Draft[][] = [
       )
     ),
     meaning(
-      'Kto nie dostanie z powrotem pieniędzy?',
+      'Co musi wrócić całe, żeby klient odzyskał pieniądze?',
       {
         context: 'W wypożyczalni nart: „Kaucję oddajemy, jeśli wrócą całe. Narty, nie narciarze”.',
       },
       'kaucję',
-      ['Ten, kto złamie nogę.', 'Ten, kto słabo jeździ.', 'Ten, kto złamie narty.'],
+      ['Buty do nart.', 'Oba kijki.', 'Obie narty.'],
       2,
-      ['Что именно должно вернуться целым?', 'What exactly has to come back in one piece?'],
       [
-        'Kaucja – залог: лыжи целы – деньги вернут. Całe – о лыжах, о лыжниках было бы cali. С ногой – в соседнее окошко.',
-        'A kaucja is a deposit. You get it back if the skis come back whole: całe. Skiers would be cali. For broken legs, it’s the next window.',
+        'После условия возврата залога сотрудница уточняет, о чём идёт речь.',
+        'After explaining the condition for returning the deposit, the assistant names the item.',
+      ],
+      [
+        'Kaucję oddajemy, jeśli wrócą całe значит «вернём залог, если их вернут целыми». Całe относится к лыжам, а о лыжниках сказали бы cali.',
+        'Kaucję oddajemy, jeśli wrócą całe means “we return the deposit if they come back in one piece”. Całe refers to the skis. For the skiers you’d hear cali.',
       ]
     ),
     harder(
       meaning(
-        'Czego boi się właściciel?',
+        'Za co właściciel chce podwójną kaucję?',
         {
           listen:
             'Kochani, wynajmuję domek w górach. Właściciel chce podwójną kaucję! Myślałam, że za fortepian. Ale nie! Za lustra i szyby!',
           actor: 'bociana',
         },
         'kaucję',
-        [
-          'Że od jej śpiewu popękają szyby.',
-          'Że Bociana nie zapłaci za domek.',
-          'Że fortepian zniszczy podłogę.',
-        ],
+        ['Za lustra i szyby.', 'Za fortepian i lustra.', 'Za meble i podłogę.'],
         0,
         [
-          'Если дело не в рояле, то в чём? Вспомни, кто такая Бочана.',
-          'If it isn’t the piano, what is it? Remember what Bociana does.',
+          'Сначала звучит догадка Бочаны. Дослушай, как она сама себя поправляет.',
+          'First you hear Bociana’s guess. Listen for her correction.',
         ],
         [
-          'Kaucja – деньги на случай ущерба, здесь – за зеркала и стёкла. Верхнее «до» хозяин уже слышал. Горные спасатели тоже.',
-          'A kaucja covers possible damage, here to mirrors and window panes. He’s already heard her top C. So has the mountain rescue team.',
+          'Myślałam, że za fortepian — «я думала, что за рояль». Хозяин просит двойной залог за зеркала и стёкла.',
+          'Myślałam, że za fortepian means “I thought it was for the piano”. The owner wants a double deposit for the mirrors and windowpanes.',
         ]
       )
     ),
@@ -802,6 +819,7 @@ export const words: Words = {
   'dwa wejścia': ['два входа', 'two entrances'],
   'dwie osoby mówią': ['два человека говорят', 'two people say'],
   farba: ['краска', 'paint'],
+  gotują: ['готовят еду', 'they cook'],
   'gramy w tenisa': ['играем в теннис', 'we’re playing tennis'],
   herbata: ['чай', 'tea'],
   'ich nowy dom': ['их новый дом', 'their new house'],
@@ -809,13 +827,13 @@ export const words: Words = {
   'ile on pali': ['сколько он курит', 'how much he smokes'],
   'jaki piękny dywan': ['какой красивый ковёр', 'what a beautiful carpet'],
   'już dawno': ['уже давно', 'long ago'],
-  'kłócą się': ['ссорятся', 'are arguing'],
   kroi: ['режет', 'cuts'],
   'krzywa jest podłoga': ['кривой именно пол', 'it’s the floor that’s crooked'],
   'krzywa musi być podłoga': ['кривым должен быть пол', 'it must be the floor that’s crooked'],
   krzywy: ['кривой', 'crooked'],
   'lustra i szyby': ['зеркала и оконные стёкла', 'mirrors and window panes'],
   'ma na imię': ['его зовут', 'his name is'],
+  'mam podzielić': ['мне разделить', 'should I divide'],
   minąć: ['пройти', 'to pass'],
   musisz: ['тебе надо', 'you have to'],
   'na jarmarku': ['на ярмарке', 'at the fair'],
@@ -825,11 +843,14 @@ export const words: Words = {
   'nie pyta': ['не спрашивает', 'doesn’t ask'],
   'nie pytam': ['не спрашиваю', 'don’t ask'],
   'o dywanie': ['о ковре', 'the carpet'],
-  'o tort': ['из-за торта', 'over the cake'],
   oddajemy: ['возвращаем', 'we give back'],
+  'odzyskał pieniądze': ['получил деньги обратно', 'gets the money back'],
+  'pięciu pączkach': ['пяти пончиках', 'five doughnuts'],
+  'po równo': ['поровну', 'into equal shares'],
   podaje: ['подаёт', 'hands'],
   podobne: ['похожие', 'similar'],
   podwójną: ['двойной, двойную', 'double'],
+  podzielą: ['поделят', 'will divide'],
   pogoda: ['погода', 'the weather'],
   policjant: ['полицейский', 'the policeman'],
   'poproszę jego prawo jazdy': ['попрошу его права', 'let me see his licence'],
@@ -844,7 +865,9 @@ export const words: Words = {
   teściowa: ['тёща, свекровь', 'my mother-in-law'],
   'to pies prowadził samochód': ['это пёс вёл машину', 'it was the dog driving the car'],
   'trzecia godzina zebrania': ['третий час собрания', 'the third hour of the meeting'],
+  tych: ['этих, эти', 'these'],
   uważa: ['считает', 'thinks'],
+  'w garażu': ['в гараже', 'in the garage'],
   'w ich domu': ['в их доме', 'in their house'],
   'w puszce': ['в банке', 'in the tin'],
   'w wypożyczalni nart': ['в прокате лыж', 'at a ski hire shop'],

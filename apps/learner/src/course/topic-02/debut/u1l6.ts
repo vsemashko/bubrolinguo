@@ -34,7 +34,7 @@ export const debut: Debut = {
       ]
     ),
     meaning(
-      'Co się dzieje w mieszkaniu profesora?',
+      'Co Szarlotka zrobiła najpierw?',
       {
         lines: [
           ['bociana', 'Halo, Szarlotko! Cieknie mi z sufitu prosto na fortepian!'],
@@ -45,15 +45,15 @@ export const debut: Debut = {
         ],
       },
       'zanim zakręciłam',
-      ['Woda jest już zakręcona.', 'Ktoś naprawia tam sufit.', 'Woda ciągle leci z kranu.'],
+      ['Zakręciła kran.', 'Zadzwoniła do Bociany.', 'Poszła po herbatniki.'],
       2,
       [
-        'Она ушла за печеньем. А до крана руки дошли?',
-        'She went off to look for biscuits. Had she dealt with the tap by then?',
+        'Вспомни, какое действие Шарлотка называет после zanim.',
+        'Which action does Szarlotka mention after zanim?',
       ],
       [
-        'Poszłam, zanim zakręciłam: сначала печенье, а кран так и остался открытым. Cieknie z sufitu – «течёт с потолка».',
-        'Poszłam, zanim zakręciłam: she went before she’d turned it off, so it’s still running. Cieknie z sufitu: the ceiling is leaking.',
+        'Zanim zakręciłam wodę значит «прежде чем я перекрыла воду». Сначала Шарлотка пошла искать печенье.',
+        'Zanim zakręciłam wodę means “before I turned off the water”. Szarlotka went looking for biscuits first.',
       ]
     ),
     tiles(
@@ -203,7 +203,7 @@ export const debut: Debut = {
       ]
     ),
     meaning(
-      'Dlaczego profesor puka do własnego mieszkania?',
+      'Dlaczego profesor zapukał?',
       {
         lines: [
           ['narrator', 'Wieczorem ktoś puka do drzwi. Szarlotka otwiera.'],
@@ -214,15 +214,15 @@ export const debut: Debut = {
         ],
       },
       'na wszelki wypadek',
-      ['Miał po drodze wypadek.', 'Nie chciał nikomu przeszkodzić.', 'Zostawił klucze w pociągu.'],
+      ['Przez przypadek.', 'Dla pewności.', 'Z przyzwyczajenia.'],
       1,
       [
-        'Профессор и в чужой, и в своей квартире очень вежлив.',
-        'He’s a very polite man, even at his own front door.',
+        'Послушай всё выражение со словом wypadek. Что профессор говорит перед zapukałem?',
+        'Listen for the whole phrase with wypadek. What comes just before zapukałem?',
       ],
       [
-        'Na wszelki wypadek – «на всякий случай»: вдруг внутри кто-то занят. Ничего не стряслось, ключи при нём.',
-        'Na wszelki wypadek: just in case somebody was busy inside. There’s been no accident, and the keys are in his pocket.',
+        'Na wszelki wypadek значит «на всякий случай». Профессор постучал для верности, а «случайно» было бы przez przypadek.',
+        'The professor knocked na wszelki wypadek, “just in case”. Przez przypadek would mean “by accident”.',
       ]
     ),
     write(
@@ -281,10 +281,10 @@ export const words: Words = {
   wyjechałem: ['я уехал', 'I left'],
   wyjedzie: ['уедет', 'leaves'],
   'wystarczy pozdrowić': ['достаточно поприветствовать', 'just need a hello'],
-  'własnego mieszkania': ['своей квартиры', 'his own flat'],
   'za szekspirem': ['за Шекспиром', 'behind Shakespeare'],
   'zajmie się pani': ['вы присмотрите', 'you’ll look after'],
   zakręcić: ['закрыть, перекрыть', 'to turn off'],
+  zapukał: ['постучал', 'knocked'],
   zapukałem: ['я постучал', 'I knocked'],
   złe: ['плохое', 'a bad'],
 };

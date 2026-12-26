@@ -157,8 +157,13 @@ export const variants: Draft[][] = [
       scene(
         'Dlaczego serwis radzi kupić nowy zegarek?',
         {
-          context:
-            'Szanowny Panie! Naprawa zegarka kosztuje dwieście złotych, a nowy – sto pięćdziesiąt. Skoro tak, to powinien Pan kupić nowy. My też tak zrobiliśmy. Serwis',
+          lines: [
+            [
+              'dzejson',
+              'Szanowny Panie! Naprawa zegarka kosztuje dwieście złotych, a nowy – sto pięćdziesiąt. Skoro tak, to powinien Pan kupić nowy. My też tak zrobiliśmy. Serwis',
+            ],
+            ['teodor', 'Myślałem, że za sto pięćdziesiąt mi go naprawią.'],
+          ],
         },
         ['Starego nie można naprawić.', 'Nowy będzie na gwarancji.', 'Naprawa kosztuje więcej.'],
         2,
@@ -170,29 +175,38 @@ export const variants: Draft[][] = [
       )
     ),
     scene(
-      'Czego chce Natalia?',
+      'Ile według Natalii powinien kosztować sweter po praniu?',
       {
-        actor: 'szarlotka',
-        listen:
-          'Dzień dobry! Po pierwszym praniu mój nowy sweter jest o połowę mniejszy. Skoro tak, to chyba powinien też być o połowę tańszy. Natalia',
+        lines: [
+          ['karolina', 'Sweter kosztował sto złotych. Co napisała Natalia?'],
+          [
+            'szarlotka',
+            'Dzień dobry! Po pierwszym praniu mój nowy sweter jest o połowę mniejszy. Skoro tak, to chyba powinien też być o połowę tańszy. Natalia',
+          ],
+        ],
       },
-      ['Zwrotu połowy pieniędzy.', 'Nowego, większego swetra.', 'Rady, jak prać sweter.'],
+      ['50 zł.', '75 zł.', '100 zł.'],
       0,
       [
-        'Свитер стал вдвое меньше. А что ещё, по её мнению, должно уменьшиться?',
-        'The jumper’s half the size now. What else should be halved, in her view?',
+        'Каролина называет начальную цену. Наталия говорит, на сколько её нужно снизить.',
+        'Karolina gives the original price. Natalia says how much lower it should be.',
       ],
       [
-        'O połowę mniejszy – «вдвое меньше», o połowę tańszy – «вдвое дешевле». Логика железная. А свитер теперь носит соседский той-терьер.',
-        'O połowę mniejszy is half the size, o połowę tańszy half the price. The logic is perfect. So is the fit, on the neighbour’s chihuahua.',
+        'O połowę tańszy значит «вдвое дешевле». Свитер стоил сто злотых, поэтому Наталия предлагает цену в пятьдесят.',
+        'O połowę tańszy means “half the price”. The jumper cost a hundred złoty, so Natalia thinks it should cost fifty.',
       ]
     ),
     harder(
       scene(
         'Na co czeka właściciel?',
         {
-          context:
-            'Szanowni Państwo! Skoro już się Państwo wyprowadzili, to kaucję chętnie oddam. Powinniśmy jednak zacząć od kluczy. Od tygodnia stoję pod drzwiami własnego mieszkania i dzwonię. Właściciel',
+          lines: [
+            ['karolina', 'Właściciel obiecał oddać kaucję. Co tym razem napisał?'],
+            [
+              'dzejson',
+              'Szanowni Państwo! Skoro już się Państwo wyprowadzili, to kaucję chętnie oddam. Powinniśmy jednak zacząć od kluczy. Od tygodnia stoję pod drzwiami własnego mieszkania i dzwonię. Właściciel',
+            ],
+          ],
         },
         ['Na kaucję od lokatorów.', 'Na klucze do mieszkania.', 'Na wyprowadzkę lokatorów.'],
         1,
@@ -844,6 +858,8 @@ export const words: Words = {
   'już w pierwszym akcie': ['уже в первом акте', 'as early as the first act'],
   kopertach: ['конвертах', 'envelopes'],
   'koszt nowego płotu': ['стоимость нового забора', 'the cost of the new fence'],
+  kosztować: ['стоить', 'to cost'],
+  kosztował: ['стоил', 'cost'],
   'kosztuje dwieście złotych': ['стоит двести злотых', 'costs two hundred zlotys'],
   kupić: ['купить', 'to buy'],
   ładowarka: ['зарядка', 'charger'],
@@ -852,6 +868,7 @@ export const words: Words = {
   'na co czeka': ['чего ждёт', 'what is … waiting for'],
   'na razie dużo oszczędzają': ['пока они много экономят', 'so far they’re saving a lot'],
   naprawa: ['ремонт', 'the repair'],
+  naprawią: ['починят', 'they’ll repair'],
   'o deszczu': ['о дожде', 'about the rain'],
   'o połowę mniejszy': ['вдвое меньше', 'half the size'],
   'o połowę tańszy': ['вдвое дешевле', 'half the price'],
@@ -861,10 +878,12 @@ export const words: Words = {
   'pierwszą połowę': ['первую половину', 'the first half'],
   płacimy: ['платим', 'we’re paying'],
   'po pierwszym praniu': ['после первой стирки', 'after the first wash'],
+  'po praniu': ['после стирки', 'after washing'],
   podzieliliśmy: ['мы поделили', 'we split'],
   'potem drugą': ['потом вторую', 'then the second one'],
   przelewem: ['переводом', 'by bank transfer'],
   przyjdź: ['приходи', 'come'],
+  radzi: ['советует', 'advises'],
   'robię grilla': ['устраиваю барбекю', 'I’m having a barbecue'],
   serwis: ['сервис, мастера', 'the service team'],
   'się lubimy': ['мы в хороших отношениях', 'we get on well'],
@@ -874,6 +893,7 @@ export const words: Words = {
   teściowa: ['тёща, свекровь', 'my mother-in-law'],
   umrę: ['умру', 'I’ll die'],
   umrze: ['умрёт', 'will die'],
+  'według natalii': ['по мнению Натальи', 'according to Natalia'],
   'własnego mieszkania i dzwonię': [
     'собственной квартиры и звоню',
     'my own flat, ringing the bell',

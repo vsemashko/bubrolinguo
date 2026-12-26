@@ -46,11 +46,11 @@ import { sameWords } from './grade';
 import { focus, release, useKeys } from './keys';
 import { localServer, log as note } from './log';
 import { marks } from './marks';
-import { hasClips, isHeard, needs, readInstead, type Skill } from './pause';
+import { hasClips, isHeard, needs, type Skill } from './pause';
 import { pictures } from './pictures';
 import { pronunciationFor, rateTake, type Rating } from './pronunciation';
 import { PronunciationNote } from './PronunciationNote';
-import { OnAir, Recording } from './Recording';
+import { ListeningLine, OnAir, Recording } from './Recording';
 import { Alone, Frame, Scene, Sheet, Talkers, useBody } from './Scene';
 import { Scroller } from './Scroller';
 import { actors, local, type Lang, type Line } from './schema';
@@ -193,8 +193,11 @@ export function Player({
   );
   // A pause can arrive from another tab. A playback failure affects this question alone.
   const reading =
-    task.byEar && lesson.kind !== 'listen' && (quiet || !voice.canSpeak || voice.error === 'audio');
-  const t = reading ? readInstead(task) : task;
+    task.byEar &&
+    lesson.kind !== 'listen' &&
+    !(task.transcribe && result) &&
+    (quiet || !voice.canSpeak || voice.error === 'audio');
+  const t = reading ? currentTask(session, true) : task;
   const { setBusy } = sounds;
   React.useLayoutEffect(() => {
     setBusy(voice.speaking || voice.listening);
@@ -203,8 +206,8 @@ export function Player({
   const { prepare } = voice;
   const isText = !('options' in t) && t.kind !== 'pairs';
   useEffect(() => {
-    if (isText && !noSpeaking) prepare();
-  }, [isText, noSpeaking, prepare]);
+    if (isText && !noSpeaking && !t.transcribe) prepare();
+  }, [isText, noSpeaking, prepare, t.transcribe]);
   function speak(lines: Line[], slow = false) {
     sounds.setBusy(true);
     voice.speak(lines, slow);
@@ -304,7 +307,7 @@ export function Player({
     setSoon(false);
     hide();
     if (deadline && Date.now() >= deadline) return expire();
-    if (t.kind !== 'pairs' && r.verdict !== 'compare') {
+    if (t.kind !== 'pairs' && r.verdict !== 'compare' && !(sound && voice.speaking)) {
       if (r.verdict === 'correct') sounds.cue('right', before + 1);
       else sounds.cue('wrong');
     }
@@ -328,7 +331,8 @@ export function Player({
   function pick(picks: number[]) {
     // Nobody has read it yet: this tap was meant for the exercise before.
     if (instant(t) && Date.now() - born < STRAY) return;
-    const next = { ...input, picks };
+    const next =
+      reading && task.transcribe ? { text: '', helped: input.helped, picks } : { ...input, picks };
     if (oneTap && ready(t, next)) return answer(evaluate(t, next), next);
     setInput({ picks });
   }
@@ -378,7 +382,7 @@ export function Player({
     isText && mode === 'bank' && 'answers' in t
       ? tileRows(words, t.answers, wide ? 744 : width - 32, room !== 'full' && !wide)
       : undefined;
-  const unread = !!sound && !transcript && !(t.listen && result);
+  const unread = !!sound && !transcript && !(t.listen && !t.transcribe && result);
   const right = result?.verdict === 'correct';
   const run = result ? (right ? before + 1 : 0) : before;
   const party = right && run > 0 && run % 5 === 0;
@@ -414,7 +418,7 @@ export function Player({
   const talk = !isAudio && told.length > (compactReading ? 0 : 1) ? told : undefined;
   const spoken = t.lines && !talk && !isAudio ? t.lines[0] : undefined;
   const letter = isLetter(t, compactReading);
-  const readBelow = compactReading && talk && talk.length > 2;
+  const readBelow = compactReading && talk && (talk.length > 2 || !framed(talk));
   const cast = pair ?? (readBelow ? onAir(talk) : undefined);
   /** Two lines of a headline would push the answers off a phone. */
   const headline = local(t.prompt, lang).length;
@@ -483,7 +487,7 @@ export function Player({
           <Said length={200}>{local(lesson.title, lang)}</Said>
         </Bubble>
       );
-    if (sound && t.listen && withText)
+    if (sound && t.listen && withText && !t.transcribe)
       return <SpokenLine {...shared} line={sound[0]} onSlow={() => speak(sound, true)} />;
     if (sound) return <Recording {...heardIn(sound)} />;
     if (spoken) return <SpokenLine {...shared} line={spoken} />;
@@ -527,7 +531,7 @@ export function Player({
     }
     voice.listen();
   }
-  const oral = speechFirst(t) && !noSpeaking;
+  const oral = speechFirst(t) && !noSpeaking && !t.transcribe;
   const hasTake = !!heard && heard === input.text;
   // The browser can finish a word before the local recorder receives microphone permission.
   // If no final audio chunk arrives, explain why this transcript has no acoustic result.
@@ -695,7 +699,7 @@ export function Player({
     (!!bank && (bank.small || bank.rows > 2) && !airy);
   const inline = tall && !wide && !!action && !result && !tutor.slow;
   /** While the learner is typing on a phone, there is no room for anything but the button. */
-  const typed = room === 'tight' && !wide && !!action && !bank;
+  const typed = room === 'tight' && !wide && !!action && !bank && !t.transcribe;
   /** Tiles say themselves what to do with them. */
   const cramped = !wide && room !== 'full' && !!bank?.small;
   // The more there is to read, the more of the stage belongs to it.
@@ -790,7 +794,11 @@ export function Player({
               {tr('Игрок ', 'Player ') + (session.firstScore === undefined ? '1' : '2')}
             </Text>
           ) : null}
-          {readBelow ? list(talk) : isAudio && transcript ? list(t.lines!) : null}
+          {readBelow
+            ? list(talk)
+            : sound && (isAudio || t.transcribe) && transcript
+              ? list(sound)
+              : null}
           {compact && tip && !result ? (
             <Pill
               icon={showTask ? 'chevron-up' : 'chevron-down'}
@@ -802,7 +810,7 @@ export function Player({
             />
           ) : null}
           {brief && spoken && !collapsed ? list([spoken]) : null}
-          {inBubble || cramped || collapsed ? null : (
+          {inBubble || cramped || collapsed || (result && t.transcribe && compact) ? null : (
             <Text
               style={[
                 s.title,
@@ -814,6 +822,9 @@ export function Player({
               {title}
             </Text>
           )}
+          {t.transcribe && sound && t.kind === 'type' ? (
+            <ListeningLine task={t} {...{ sound, lang, speak }} answered={!!result} />
+          ) : null}
           {t.picture ? (
             <Image
               source={pictures[t.picture]}
@@ -822,7 +833,7 @@ export function Player({
               accessibilityLabel={tr('Иллюстрация к заданию', 'Exercise illustration')}
             />
           ) : null}
-          {voice.error ? (
+          {voice.error && !(result && voice.error === 'audio') ? (
             <Text accessibilityRole="alert" style={s.error}>
               {
                 {
@@ -929,7 +940,7 @@ export function Player({
               onListen={listen}
               onSubmit={submit}
             />
-          ) : forgot ? null : aloud ? (
+          ) : forgot || (right && t.transcribe && t.context) ? null : aloud ? (
             <Microphone
               {...{ lang, listening: voice.listening, hearing: voice.hearing }}
               onPress={listen}
@@ -945,7 +956,7 @@ export function Player({
                     ? dictate(t, draft(), voice.hearing).text
                     : input.text
               }
-              long={isOpen || words.length > 0}
+              long={isOpen || words.length > 0 || !!(t.transcribe && !t.context)}
               mark={mood}
               heard={hasTake && !assessment && !isOpen && !voice.listening}
               listening={voice.listening}
@@ -955,7 +966,7 @@ export function Player({
                 setInput({ text, mode: 'keys' });
               }}
               onSubmit={submit}
-              onListen={listen}
+              onListen={t.transcribe ? undefined : listen}
               loud={oral}
             />
           )}
@@ -1048,7 +1059,12 @@ export function Player({
             play={voice.canSpeak ? play : undefined}
             speaking={voice.speaking}
             onProtest={
-              retry && isText && canCheck && (mode !== 'bank' || arguable(t, input)) && !preview
+              retry &&
+              isText &&
+              !t.transcribe &&
+              canCheck &&
+              (mode !== 'bank' || arguable(t, input)) &&
+              !preview
                 ? () => advance({ verdict: 'correct', learn: true })
                 : undefined
             }

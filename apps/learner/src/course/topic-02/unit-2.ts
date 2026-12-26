@@ -71,8 +71,13 @@ const broken = lesson(
     meaning(
       'Co się zmieniło, kiedy wyszła na ulicę?',
       {
-        context:
-          'Wyszłam od znajomych i dopiero na ulicy przestałam kichać. Chyba mam alergię na ich kota.',
+        lines: [
+          ['teodor', 'Pewnie to przez te kwiaty przed domem.'],
+          [
+            'karolina',
+            'Wyszłam od znajomych i dopiero na ulicy przestałam kichać. Chyba mam alergię na ich kota.',
+          ],
+        ],
       },
       'przestałam',
       ['Zaczęła kichać.', 'Już nie kichała.', 'Kot też zaczął kichać.'],
@@ -176,17 +181,20 @@ const broken = lesson(
       ]
     ),
     scene(
-      'Co mają teraz zrobić pracownicy?',
+      'Co pracownicy już zrobili?',
       {
         context:
           'Drukarka przestała drukować i zaczęła świecić na czerwono. Proszę jej nie kopać. Usterkę już zgłosiliśmy.',
       },
-      ['Zgłosić usterkę.', 'Poczekać na serwis.', 'Kupić nową drukarkę.'],
+      ['Kupili drukarkę.', 'Zgłosili usterkę.', 'Naprawili drukarkę.'],
       1,
-      ['Одно из этих дел уже сделано. Какое?', 'One of these has already been done. Which one?'],
       [
-        'Usterkę już zgłosiliśmy: о поломке уже сообщили. Остаётся ждать мастера и не пинать принтер.',
-        'Usterkę już zgłosiliśmy: the fault has been reported. All that’s left is to wait and not kick the printer.',
+        'За словом już стоит действие, которое уже выполнено.',
+        'The verb after już tells you what has already been done.',
+      ],
+      [
+        'Usterkę już zgłosiliśmy значит «мы уже сообщили о поломке». А просьба не пинать принтер всё ещё в силе.',
+        'Usterkę już zgłosiliśmy means “we’ve already reported the fault”. The request to leave the printer in peace still stands.',
       ]
     ),
   ],
@@ -261,9 +269,13 @@ const practice = lesson(
     scene(
       'Jaki problem zgłasza profesor?',
       {
-        listen:
-          'Dzień dobry, chciałbym zgłosić awarię. Na naszej ulicy w ogóle nie świecą latarnie. Wczoraj powiedziałem „dobry wieczór” drzewu.',
-        actor: 'professor',
+        lines: [
+          ['karolina', 'Dział awarii, słucham. Znowu winda?'],
+          [
+            'professor',
+            'Dzień dobry, chciałbym zgłosić awarię. Na naszej ulicy w ogóle nie świecą latarnie. Wczoraj powiedziałem „dobry wieczór” drzewu.',
+          ],
+        ],
       },
       [
         'Na ulicy jest zupełnie ciemno.',
@@ -683,8 +695,13 @@ const final = lesson(
     scene(
       'Za co Szarlotka dostała kwiaty?',
       {
-        context:
-          'Bociana śpiewała cały dzień. Wieczorem Szarlotka zaczęła klaskać, jak zawsze za wcześnie. Bociana ukłoniła się i przestała śpiewać. Rano Szarlotka dostała kwiaty od wszystkich sąsiadów.',
+        lines: [
+          ['karolina', 'Kwiaty dla Szarlotki? Przecież to Bociana śpiewała!'],
+          [
+            'rudek',
+            'Bociana śpiewała cały dzień. Wieczorem Szarlotka zaczęła klaskać, jak zawsze za wcześnie. Bociana ukłoniła się i przestała śpiewać. Rano Szarlotka dostała kwiaty od wszystkich sąsiadów.',
+          ],
+        ],
       },
       ['Za ciszę w domu.', 'Za piękny śpiew.', 'Za punktualność.'],
       0,
@@ -1554,7 +1571,6 @@ export const words: Words = {
   chciałbym: ['я бы хотел', 'I’d like'],
   'cieknie kran': ['течёт кран', 'a tap is leaking'],
   ciepło: ['тепло', 'warm'],
-  'co mają teraz zrobić': ['что теперь должны сделать', 'what are they supposed to do now'],
   'co pan ma': ['что это у вас', 'what have you got'],
   'co pan tu robi': ['что вы здесь делаете', 'what are you doing here'],
   'co się dzieje': ['что происходит', 'what’s going on'],
@@ -1567,6 +1583,7 @@ export const words: Words = {
   'druga nagroda': ['второй приз', 'second prize'],
   drukarka: ['принтер', 'the printer'],
   drzewu: ['дереву', 'to a tree'],
+  'dział awarii': ['аварийная служба', 'fault reporting service'],
   'dzwonię po fachowca': ['вызываю мастера', 'I’m calling a repairman'],
   fachowiec: ['мастер, специалист', 'repairman, skilled worker'],
   fryzjerem: ['парикмахер', 'a hairdresser'],

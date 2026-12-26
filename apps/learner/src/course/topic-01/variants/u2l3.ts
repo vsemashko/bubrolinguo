@@ -200,42 +200,64 @@ export const variants: Draft[][] = [
   [
     easier(
       scene(
-        'Która odpowiedź ma sens?',
-        { context: 'Ciocia dzwoni o szóstej rano: „Obudziłam was?”' },
-        ['Nie, już nie śpimy.', 'Nie, jeszcze śpimy.', 'Tak, jeszcze nie śpimy.'],
+        'Co robili o szóstej, kiedy zadzwoniła ciocia?',
+        {
+          lines: [
+            ['szarlotka', 'Ciocia dzwoni o szóstej rano: „Obudziłam was?”'],
+            ['teodor', 'A my już od piątej lepimy pierogi!'],
+          ],
+        },
+        ['Lepili już pierogi.', 'Jeszcze spali.', 'Dopiero wstawali z łóżka.'],
         0,
-        ['Если они спали, звонок их разбудил.', 'If they were asleep, the call woke them.'],
         [
-          'Już nie śpimy – больше не спим, значит, тётя никого не разбудила. Из вежливости так отвечают и с закрытыми глазами.',
-          'Już nie śpimy: we’re up, so she didn’t wake anyone. Polite people say it with their eyes still shut.',
+          'Сравни час звонка со временем после od.',
+          'Compare the call time with the time after od.',
+        ],
+        [
+          'Już od piątej lepimy pierogi значит «мы с пяти уже лепим вареники». Звонок в шесть их не разбудил.',
+          'Już od piątej lepimy pierogi means “we’ve been making dumplings since five”. The call at six didn’t wake them.',
         ]
       )
     ),
     scene(
-      'Która odpowiedź ma sens?',
-      { lines: [['dzejson', 'Spójrz w lustro. Skracamy jeszcze trochę?']] },
-      ['Tak, są już za krótkie.', 'Nie, są jeszcze za długie.', 'Nie, już widać mi uszy.'],
+      'O co Karolina prosi fryzjera?',
+      {
+        lines: [
+          ['dzejson', 'Spójrz w lustro. Skracamy jeszcze trochę?'],
+          ['karolina', 'Ani milimetra! Już mi zimno w uszy.'],
+        ],
+      },
+      [
+        'Żeby skrócił włosy przy uszach.',
+        'Żeby ściął jeszcze centymetr.',
+        'Żeby już nie skracał włosów.',
+      ],
       2,
       [
-        'Длинные волосы – повод стричь дальше. А что – повод остановиться?',
-        'Long hair is a reason to keep cutting. What’s a reason to stop?',
+        'Обрати внимание, с какого слова начинается ответ Каролины.',
+        'Listen to the first word of Karolina’s reply.',
       ],
       [
-        'Już widać mi uszy – уже видно уши, дальше стричь некуда. Są jeszcze za długie – повод сказать tak.',
-        'Już widać mi uszy: you can see my ears already, so that’s enough. Są jeszcze za długie would be a reason to say tak.',
+        'Ani milimetra значит «ни миллиметра». Ушам и так уже холодно, так что стричь дальше не надо.',
+        'Ani milimetra means “not even a millimetre”. Her ears are cold already, so she wants him to stop cutting.',
       ]
     ),
     harder(
       scene(
         'Co odpowiesz sąsiadowi?',
         {
-          context:
-            'Sąsiad pisze: „Wyjeżdżam w piątek po południu i wracam dopiero we wtorek. Podlejesz mi kwiaty? W piątek rano zrobię to jeszcze sam”.',
+          lines: [
+            ['karolina', 'W piątek rano mam czas. Co napisał sąsiad?'],
+            [
+              'szarlotka',
+              'Sąsiad pisze: „Wyjeżdżam w piątek po południu i wracam dopiero we wtorek. Podlejesz mi kwiaty? W piątek rano zrobię to jeszcze sam”.',
+            ],
+          ],
         },
         [
-          'Jasne, wpadnę w piątek przed pracą.',
-          'Jasne, wpadnę w niedzielę po obiedzie.',
-          'Jasne, wpadnę w środę wieczorem.',
+          'Wpadnę w piątek przed południem.',
+          'Wpadnę w niedzielę po obiedzie.',
+          'Wpadnę w środę po południu.',
         ],
         1,
         ['В какие дни цветы останутся одни?', 'On which days will the plants be on their own?'],
@@ -603,7 +625,11 @@ export const variants: Draft[][] = [
             'Stoję już przed teatrem. Drzwi są jeszcze zamknięte, bo spektakl jest dopiero jutro!',
           actor: 'szarlotka',
         },
-        ['Spektakl już się skończył.', 'Dziś nie ma spektaklu.', 'Szarlotka się spóźniła.'],
+        [
+          'Spektakl już się skończył.',
+          'Szarlotka przyszła dzień za wcześnie.',
+          'Szarlotka przyszła godzinę przed spektaklem.',
+        ],
         1,
         ['Когда играют спектакль?', 'When is the play?'],
         [
@@ -629,18 +655,21 @@ export const variants: Draft[][] = [
     ),
     harder(
       scene(
-        'Kiedy najwcześniej Bociana może odebrać suknię?',
+        'Co robi Bociana, kiedy krawcowa kończy suknię?',
         {
           listen:
             'Premiera jest w sobotę, a ja jeszcze nie mam sukni! Krawcowa skończy ją dopiero w piątek wieczorem, a ja mam wtedy próbę.',
           actor: 'bociana',
         },
-        ['W piątek rano.', 'W piątek wieczorem.', 'W dniu premiery.'],
+        ['Śpiewa na premierze.', 'Jest u krawcowej.', 'Jest na próbie.'],
         2,
-        ['Сверь планы портнихи и Бочаны.', 'Compare the dressmaker’s plans with Bociana’s.'],
         [
-          'Платье будет готово dopiero w piątek wieczorem, а вечером у Бочаны репетиция. Остаётся суббота, день премьеры.',
-          'The dress won’t be ready until Friday evening, and that’s when Bociana has a rehearsal. That leaves Saturday, the day of the premiere.',
+          'Что в двух частях предложения происходит в один и тот же вечер?',
+          'What happens on the same evening in the two parts of the sentence?',
+        ],
+        [
+          'Dopiero w piątek wieczorem значит «только в пятницу вечером». Mam wtedy próbę относит репетицию к этому же времени, а премьера будет в субботу.',
+          'Dopiero w piątek wieczorem means “not until Friday evening”. Mam wtedy próbę puts rehearsal at the same time. The première is on Saturday.',
         ]
       )
     ),
@@ -650,12 +679,18 @@ export const variants: Draft[][] = [
 /** Translations of words that are not in words.ts yet. */
 export const words: Words = {
   drzewo: ['дерево', 'the tree'],
+  fryzjera: ['парикмахера', 'hairdresser’s'],
+  kończy: ['кончается, заканчивает', 'ends, finishes'],
+  krawcowa: ['портниха', 'the dressmaker'],
+  milimetra: ['миллиметра', 'a millimetre'],
+  robili: ['делали', 'were doing'],
   wybaczy: ['простит', 'will forgive'],
   prowadzisz: ['ты за рулём', 'you’re driving'],
   'drugi raz': ['второй раз', 'for the second time'],
   'w życiu': ['в жизни', 'in your life'],
   klucze: ['ключи', 'the keys'],
   'jak zawsze': ['как всегда', 'as always'],
+  zadzwoniła: ['позвонила', 'called'],
   'znalazły się': ['нашлись', 'turned up'],
   'ostatniej kieszeni': ['последнем кармане', 'the last pocket'],
   syn: ['сын', 'son'],

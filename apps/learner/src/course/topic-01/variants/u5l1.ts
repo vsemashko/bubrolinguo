@@ -11,7 +11,7 @@ export const variants: Draft[][] = [
   [
     easier(
       meaning(
-        'Co Karolina mówi Dzejsonowi?',
+        'Co Karolinie nie pasuje?',
         {
           lines: [
             ['dzejson', 'Zatańczymy?'],
@@ -19,20 +19,20 @@ export const variants: Draft[][] = [
           ],
         },
         'chętnie bym',
-        ['Chodź, zatańczymy razem.', 'Nie zatańczę z tobą.', 'Nie umiem tańczyć.'],
+        ['Muzyka do tańca.', 'Partner do tańca.', 'Pora rozpoczęcia tańców.'],
         1,
         [
-          'Джейсон услышал только начало фразы и уже протягивает копыто.',
-          'Dzejson only heard the first half and is already holding out a hoof.',
+          'На какой части приглашения она останавливается после ale?',
+          'Which part of the invitation does she question after ale?',
         ],
         [
-          'Chętnie bym zatańczyła – «я бы с радостью потанцевала», но ale всё меняет: только не с тобой. В прошлый раз Джейсон оттоптал ей обе лапы.',
-          'Chętnie bym zatańczyła is “I’d love to dance”. Then comes ale, “but”, and changes everything: just not with you. Last time, Dzejson trod on both her paws.',
+          'Chętnie bym zatańczyła значит «я бы с радостью потанцевала». Вопрос ale z tobą? выражает сомнение именно в выборе партнёра.',
+          'Chętnie bym zatańczyła means “I’d love to dance”. Ale z tobą? questions the choice of partner.',
         ]
       )
     ),
     meaning(
-      'Co zrobi pan Rudek?',
+      'Jak pan Rudek tłumaczy swoją odmowę?',
       {
         lines: [
           ['szarlotka', 'Panie Rudku, proszę otworzyć! Wiem, że pan tam jest!'],
@@ -40,25 +40,25 @@ export const variants: Draft[][] = [
         ],
       },
       'chętnie bym',
-      [
-        'Poczeka, aż Szarlotka odejdzie.',
-        'Zaraz otworzy Szarlotce drzwi.',
-        'Niedługo wróci do domu.',
-      ],
+      ['Nie ma go w domu.', 'Nie ma klucza.', 'Nie zna hasła.'],
       0,
-      ['Интересно, откуда он это говорит?', 'And where is he saying this from, do you think?'],
+      ['Какую причину Рудек называет после ale?', 'What reason does Rudek give after ale?'],
       [
-        'Chętnie bym otworzył, ale… – «я бы с радостью открыл, но…», то есть не откроет. Рудек стоит прямо за дверью и старается не мурлыкать.',
-        'Chętnie bym otworzył, ale… is “I’d love to open the door, but…”, so he won’t. Rudek’s right behind it, trying not to purr.',
+        'Chętnie bym otworzył, ale… звучит как вежливый отказ. Рудек отвечает из квартиры, в которой его, по его же словам, нет.',
+        'Chętnie bym otworzył, ale… sounds like a polite refusal. Rudek answers from inside the very flat he claims to be away from.',
       ]
     ),
     harder(
       meaning(
         'Co zrobił student?',
         {
-          listen:
-            'Chętnie bym panu postawił piątkę, ale tę pracę napisałem ja. Trzydzieści lat temu.',
-          actor: 'professor',
+          lines: [
+            ['dzejson', 'Panie profesorze, co pan sądzi o mojej pracy?'],
+            [
+              'professor',
+              'Chętnie bym panu postawił piątkę, ale tę pracę napisałem ja. Trzydzieści lat temu.',
+            ],
+          ],
         },
         'chętnie bym',
         ['Dostał najlepszą ocenę.', 'Oddał pracę za późno.', 'Skopiował cudzą pracę.'],
@@ -392,11 +392,15 @@ export const variants: Draft[][] = [
         'Co mówi Szarlotka?',
         { lines: [['szarlotka', 'Śpisz? Ominie cię wschód słońca!']] },
         'ominie cię',
-        ['Słońce wstanie bez ciebie.', 'Słońce już dawno wstało.', 'Dziś nie będzie słońca.'],
+        [
+          'Prześpisz wschód słońca.',
+          'Wschód słońca już przegapiliśmy.',
+          'Obudzę cię przed wschodem słońca.',
+        ],
         0,
         [
-          'За окном ещё темно, а Шарлотка уже в кроссовках. Что вот-вот случится?',
-          'It’s still dark out, and Szarlotka’s already in her trainers. What’s about to happen?',
+          'Послушай, о чём предупреждает форма ominie.',
+          'Listen for the warning conveyed by ominie.',
         ],
         [
           'Ominie cię wschód słońca – «рассвет пройдёт мимо тебя»: он состоится, но без тебя. Из-под одеяла это звучит вполне терпимо.',
@@ -415,7 +419,11 @@ export const variants: Draft[][] = [
         ],
       },
       'ominęły mnie',
-      ['Że była na zebraniach.', 'Że nie usłyszała plotki.', 'Że powtórzyła plotkę.'],
+      [
+        'Że była na dwóch zebraniach.',
+        'Że nie usłyszała plotki.',
+        'Że opowiedziała plotkę na zebraniu.',
+      ],
       1,
       [
         'О собраниях она не горюет. Что остаётся?',
@@ -735,6 +743,7 @@ export const words: Words = {
   lusterko: ['зеркальце', 'the hand mirror'],
   mama: ['мама', 'Mum'],
   'ma pani może': ['у вас случайно нет', 'do you happen to have'],
+  mojej: ['моей', 'my'],
   najlepiej: ['лучше всего', 'ideally'],
   napisach: ['титрах', 'the credits'],
   'napisałem ja': ['написал я сам', 'I wrote myself'],
@@ -756,16 +765,21 @@ export const words: Words = {
   postanowił: ['решил', 'decided'],
   poszli: ['ушли', 'leave'],
   pracownik: ['сотрудник', 'the employee'],
+  pracy: ['работе', 'work'],
   przeprosił: ['извинился', 'apologise'],
   pytasz: ['спрашиваешь', 'you’re asking'],
   reklamach: ['рекламе', 'the adverts'],
   ruszyła: ['тронулись', 'has set off'],
+  'swoją odmowę': ['свой отказ', 'his refusal'],
+  sądzi: ['думает, считает', 'thinks'],
   schudł: ['похудел', 'lose weight'],
+  seans: ['сеанс', 'showing'],
   student: ['студент', 'the student'],
   synkowi: ['сыночку', 'to his little boy'],
   synku: ['сынок', 'son'],
   szef: ['начальник', 'the boss'],
   sztangę: ['штангу', 'the barbell'],
+  tłumaczy: ['объясняет', 'explains'],
   śpisz: ['спишь', 'you’re asleep'],
   tata: ['папа', 'Dad'],
   temu: ['назад', 'ago'],

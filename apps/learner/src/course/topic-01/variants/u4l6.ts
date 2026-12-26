@@ -246,10 +246,15 @@ export const variants: Draft[][] = [
       scene(
         'Dokąd pójdą jutro dzieci?',
         {
-          context:
-            'Drodzy rodzice! Jutrzejsza wycieczka do zoo jest odwołana, bo małpy mają wolne. Zamiast tego idziemy do muzeum.',
+          lines: [
+            [
+              'teodor',
+              'Drodzy rodzice! Jutrzejsza wycieczka do zoo jest odwołana, bo małpy mają wolne. Zamiast tego idziemy do muzeum.',
+            ],
+            ['szarlotka', 'A ja już kupiłam małpom dwa kilo bananów!'],
+          ],
         },
-        ['Do zoo.', 'Nigdzie.', 'Do muzeum.'],
+        ['Do ogrodu zoologicznego.', 'Do parku.', 'Do muzeum.'],
         2,
         ['Что значит zamiast tego?', 'What does zamiast tego mean?'],
         [
@@ -261,9 +266,13 @@ export const variants: Draft[][] = [
     scene(
       'Co planuje babcia?',
       {
-        actor: 'bociana',
-        listen:
-          'Kochani! W niedzielę skaczę ze spadochronem, ale obiadu nie odwołuję. Rosół wezmę w termosie, na lotnisku są ławki. Babcia',
+        lines: [
+          ['karolina', 'Babcia podobno odwołała niedzielny obiad. Przeczytasz mi jej wiadomość?'],
+          [
+            'bociana',
+            'Kochani! W niedzielę skaczę ze spadochronem, ale obiadu nie odwołuję. Rosół wezmę w termosie, na lotnisku są ławki. Babcia',
+          ],
+        ],
       },
       ['Obiad na lotnisku.', 'Obiad dzień wcześniej.', 'Niedzielę bez obiadu.'],
       0,
@@ -275,15 +284,20 @@ export const variants: Draft[][] = [
     ),
     harder(
       scene(
-        'Co wynika z ogłoszenia?',
+        'Co wynika z ogłoszenia biblioteki?',
         {
-          context:
-            'Drodzy Czytelnicy! Z powodu remontu termin zwrotu książek przesuwamy z piątku na poniedziałek. Nie dotyczy to pana, który od dwudziestu lat czyta „Pana Tadeusza”. Pozdrawiamy! Biblioteka',
+          lines: [
+            ['dzejson', 'Mam trzy książki do piątku. Co napisała biblioteka?'],
+            [
+              'teodor',
+              'Drodzy Czytelnicy! Z powodu remontu termin zwrotu książek przesuwamy z piątku na poniedziałek. Nie dotyczy to pana, który od dwudziestu lat czyta „Pana Tadeusza”. Pozdrawiamy! Biblioteka',
+            ],
+          ],
         },
         [
-          'Wszyscy mają czas do poniedziałku.',
-          'Jedna osoba nie dostała więcej czasu.',
-          'Książki trzeba oddać już w piątek.',
+          'Wszyscy dostali czas do poniedziałku.',
+          'Jeden czytelnik nie dostał więcej czasu.',
+          'W piątek trzeba oddać wszystkie książki.',
         ],
         1,
         ['Что значит nie dotyczy?', 'What does nie dotyczy mean?'],
@@ -600,18 +614,25 @@ export const variants: Draft[][] = [
       )
     ),
     scene(
-      'Po co profesorowi dodatkowa godzina?',
+      'Dlaczego profesorowi potrzebna jest dodatkowa godzina?',
       {
         listen:
           'Dzień dobry, tu Żubrowski. Przesuńmy dzisiejszego brydża o godzinę. Wnuk schował mi okulary i sam już nie pamięta gdzie. A bez nich nie odróżniam króla od damy.',
         actor: 'professor',
       },
-      ['Żeby pobawić się z wnukiem.', 'Żeby poszukać okularów.', 'Żeby powtórzyć zasady gry.'],
-      1,
-      ['Что натворил внук?', 'What has the grandson been up to?'],
       [
-        'Внук спрятал очки и забыл куда, а без них что король, что дама – всё едино. Przesunąć o godzinę – сдвинуть на час: как раз хватит на поиски.',
-        'The grandson hid the glasses and forgot where, and without them kings and queens look the same. Przesunąć o godzinę is to move something by an hour, which should be enough for a search.',
+        'Musi powtórzyć zasady brydża.',
+        'Bez okularów myli karty.',
+        'Ma się zająć wnukiem przez godzinę.',
+      ],
+      1,
+      [
+        'Кого профессор не может отличить от короля?',
+        'Which card can’t the professor tell apart from the king?',
+      ],
+      [
+        'Bez nich относится к пропавшим очкам. Без них профессор не отличит короля от дамы, поэтому и просит сдвинуть игру на час.',
+        'Bez nich refers to the missing glasses. He can’t tell a king from a queen without them, so he asks to move the game by an hour.',
       ]
     ),
     harder(
@@ -902,8 +923,10 @@ export const variants: Draft[][] = [
 export const words: Words = {
   adresów: ['адресов', 'addresses'],
   babcia: ['бабушка', 'Grandma'],
+  bananów: ['бананов', 'bananas'],
   'bez nich': ['без них', 'without them'],
   biblioteka: ['библиотека', 'the library'],
+  biblioteki: ['библиотеку, библиотеки', 'library'],
   czytelnicy: ['читатели', 'readers'],
   'dla niej': ['для неё', 'for her'],
   'do lekarza': ['к врачу', 'to see a doctor'],
@@ -923,10 +946,12 @@ export const words: Words = {
   kolejkach: ['очередях', 'queues'],
   króla: ['короля', 'a king'],
   książek: ['книг', 'of books'],
+  książki: ['книги', 'the books'],
   lista: ['список', 'list'],
   lotnisku: ['аэродроме', 'the airfield'],
   ławki: ['скамейки', 'benches'],
   'mają wolne': ['отдыхают, у них выходной', 'have the day off'],
+  małpom: ['обезьянам', 'for the monkeys'],
   małpy: ['обезьяны', 'the monkeys'],
   mikołaju: ['Санта (обращение)', 'Santa (addressing him)'],
   'mój jedyny głos': [
@@ -940,6 +965,7 @@ export const words: Words = {
   ],
   'nie odróżniam': ['не отличаю', 'I can’t tell'],
   'nie podoba jej się': ['ей не нравится', 'she doesn’t like'],
+  niedzielny: ['воскресный', 'Sunday'],
   niespodziankę: ['сюрприз', 'a surprise'],
   'notesie babci': ['записной книжке бабушки', 'Grandma’s address book'],
   'nowa godzina': ['новое время', 'the new time'],
@@ -948,6 +974,7 @@ export const words: Words = {
   'od damy': ['от дамы', 'from a queen'],
   'od dwudziestu lat czyta': ['уже двадцать лет читает', 'has been reading for twenty years'],
   'od lat opowiada': ['уже много лет рассказывает', 'has been telling for years'],
+  odwołała: ['отменила', 'cancelled'],
   odwołana: ['отменена', 'cancelled'],
   odwołuję: ['отменяю', 'I’m cancelling'],
   ogłoszenia: ['объявления', 'the notice'],
@@ -958,10 +985,12 @@ export const words: Words = {
   'po co': ['зачем', 'what for'],
   podobno: ['говорят', 'apparently'],
   pokaże: ['покажет', 'will show'],
+  potrzebna: ['нужна', 'needed'],
   pozdrawiamy: ['всего доброго', 'best wishes'],
   pójdą: ['пойдут', 'will go'],
   prądu: ['электричества', 'electricity'],
   profesorowi: ['профессору', 'the professor'],
+  przeczytasz: ['прочтёшь', 'will you read'],
   przesuńmy: ['давай сдвинем', 'let’s move'],
   'przyjdź do mnie': ['приходи ко мне', 'come to my place'],
   'przyszły rok': ['следующий год', 'next year'],

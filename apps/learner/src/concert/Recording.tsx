@@ -5,10 +5,11 @@ import { Bubble } from '../ui/Bubble';
 import { Key, Pill } from '../ui/Key';
 import { after, motion } from '../ui/motion';
 import { c } from '../ui/paint';
+import { withBlanks } from './Blank';
 import { s } from './design';
-import type { Lang, Line } from './schema';
+import type { Lang, Line, Task } from './schema';
 import { nameOf } from './speaker';
-import { Text } from '../ui/Text';
+import { Span, Text } from '../ui/Text';
 import { useRoom, useWide } from '../ui/Theme';
 import type { useVoice } from './voice';
 import { slowLabel } from './voice-profiles';
@@ -25,6 +26,49 @@ type Props = {
   onText?: () => void;
   note?: string;
 };
+
+/** Reuse the exact speaker's recording without opening the whole transcript. */
+export function ListeningLine({
+  task,
+  sound,
+  lang,
+  speak,
+  answered,
+}: Pick<Props, 'sound' | 'lang' | 'speak'> & {
+  task: Task & { answers: string[] };
+  answered: boolean;
+}) {
+  const line = task.transcribe && sound[task.transcribe.line];
+  const gap = typeof task.context === 'string' ? task.context : undefined;
+  const [before, after] = gap?.split('___') ?? [];
+  if (!line || (!gap && sound.length === 1)) return null;
+  return (
+    <View style={ui.focus}>
+      {gap ? (
+        <Text style={s.name} loose>
+          {answered ? (
+            <>
+              {before}
+              <Span style={ui.missing}>{task.answers[0]}</Span>
+              {after}
+            </>
+          ) : (
+            withBlanks(gap, (part) => part)
+          )}
+        </Text>
+      ) : null}
+      {sound.length > 1 ? (
+        <Pill
+          label={(lang === 'ru' ? 'Повторить реплику' : 'Replay line') + ' · ' + nameOf(line[0])}
+          icon="repeat"
+          color={c.soundText}
+          onPress={() => speak([line])}
+          style={ui.text}
+        />
+      ) : null}
+    </View>
+  );
+}
 
 /** The key that starts and stops it. */
 function Play({ lang, sound, voice, speak, low }: Props & { low?: boolean }) {
@@ -142,6 +186,8 @@ export function OnAir(props: Props) {
 }
 
 const ui = StyleSheet.create({
+  focus: { gap: 5 },
+  missing: { color: c.rightInk, fontWeight: '800' },
   keys: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   play: { width: 74, height: 68, alignItems: 'center', justifyContent: 'center' },
   lowPlay: { width: 62, height: 52, alignItems: 'center', justifyContent: 'center' },

@@ -18,14 +18,17 @@ export const isHeard = (t: Task, kind: LessonKind) =>
 
 /** A recording becomes a written message, a dialogue keeps its speakers and lines. */
 export function readInstead(t: Task): Task {
-  const { byEar: _, listen, ...written } = t;
+  const { byEar: _, transcribe: _target, listen, ...written } = t;
   return listen ? { ...written, context: listen } : written;
 }
 
 /** In dedicated listening practice the point is to hear even a familiar scene. */
-export function withReading(l: Lesson): Lesson {
+export function withReading(l: Lesson, graded?: string): Lesson {
   if (l.kind === 'listen' || l.kind === 'radio' || !l.tasks.some((t) => t.byEar)) return l;
-  return { ...l, tasks: l.tasks.map((t) => (t.byEar ? readInstead(t) : t)) };
+  return {
+    ...l,
+    tasks: l.tasks.map((t) => (t.byEar && !(t.transcribe && t.id === graded) ? readInstead(t) : t)),
+  };
 }
 
 export function needs(t: Task, kind: LessonKind, skill: Skill) {

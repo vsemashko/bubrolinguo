@@ -36,7 +36,7 @@ export const debut: Debut = {
       ]
     ),
     meaning(
-      'Czy Dzejson zdąży dziś do dentystki?',
+      'Jest za pięć ósma. Kto jeszcze pracuje?',
       {
         lines: [
           ['karolina', 'Dentystka przyjmuje dziś do ósmej. Dasz radę?'],
@@ -44,15 +44,15 @@ export const debut: Debut = {
         ],
       },
       'najwcześniej',
-      ['Tak, skończy przed ósmą.', 'Tak, jeśli się pospieszy.', 'Nie, będzie za późno.'],
+      ['Tylko dentystka.', 'Tylko Dzejson.', 'Oboje.'],
       2,
       [
-        'Может ли он освободиться хотя бы на минуту раньше восьми?',
-        'Could he be free even a minute before eight?',
+        'Za pięć ósma значит «без пяти восемь». Сравни, когда заканчивается приём и когда освободится Джейсон.',
+        'Za pięć ósma means “five to eight”. Compare when the dentist finishes with when Dzejson can leave.',
       ],
       [
-        'Najwcześniej o ósmej – «самое раннее в восемь»: в восемь или позже, а кабинет уже закрыт. С najpóźniej он мог бы и успеть.',
-        'Najwcześniej o ósmej: at eight at the earliest, and by then the dentist has gone home. With najpóźniej he might have made it.',
+        'В 7:55 оба ещё работают. Стоматолог принимает до восьми (do ósmej), а Джейсон закончит самое раннее в восемь (najwcześniej o ósmej).',
+        'At 7:55 both are still working. The dentist sees patients until eight (do ósmej), and Dzejson finishes at eight at the earliest (najwcześniej o ósmej).',
       ]
     ),
     tiles(

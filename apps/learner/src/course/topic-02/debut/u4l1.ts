@@ -108,7 +108,7 @@ export const debut: Debut = {
       ]
     ),
     scene(
-      'Co Karolina wie na pewno?',
+      'Na co czeka pan, który stoi za Karoliną?',
       {
         lines: [
           ['teodor', 'Na co my właściwie czekamy?'],
@@ -118,15 +118,15 @@ export const debut: Debut = {
           ],
         ],
       },
-      ['Że będą tanie rowery.', 'Że inni też czekają.', 'Że będą bilety do opery.'],
+      ['Na rowery za pół ceny.', 'Na bilety do opery.', 'Na bilety do kina.'],
       1,
       [
-        'Słyszała – ещё не значит «знает». А что Каролина видит своими глазами?',
-        'Two of these are only rumours. What can she see for herself?',
+        'Не перепутай, кто стоит przed nami, а кто za nami.',
+        'Keep track of who is przed nami and who is za nami.',
       ],
       [
-        'Велосипеды и билеты – только слухи, а очередь настоящая. Natomiast – «а вот»: книжный родственник слова a.',
-        'The bikes and the tickets are rumours, but the queue is real. Natomiast is “on the other hand”, a more formal a.',
+        'О велосипедах слышала женщина впереди (przed nami). А вот мужчина сзади (pan za nami) ждёт билетов в оперу.',
+        'The woman in front (przed nami) heard about the bikes. The man behind them (pan za nami) is waiting for opera tickets.',
       ]
     ),
     tiles(

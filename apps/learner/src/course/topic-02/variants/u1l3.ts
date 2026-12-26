@@ -228,7 +228,12 @@ export const variants: Draft[][] = [
     easier(
       scene(
         'Czego pan Rudek nie lubi na parterze?',
-        { lines: [['rudek', 'Pierwsze piętro jest idealne. Wyżej są schody, a niżej ludzie.']] },
+        {
+          lines: [
+            ['szarlotka', 'Może pan woli parter? Tam nie ma schodów.'],
+            ['rudek', 'Pierwsze piętro jest idealne. Wyżej są schody, a niżej ludzie.'],
+          ],
+        },
         ['Schodów.', 'Ludzi.', 'Ciszy.'],
         1,
         ['Parter выше его квартиры или ниже?', 'Is the parter above his flat or below it?'],
@@ -241,23 +246,33 @@ export const variants: Draft[][] = [
     scene(
       'Jak wychodzą na spacer?',
       {
-        context:
-          'Nasz pies boi się windy, a mieszkamy na siódmym piętrze. Po roku spacerów on jest w świetnej formie, a ja mam wizytę u ortopedy.',
+        lines: [
+          ['teodor', 'Bociano, jak ci się mieszka z psem na siódmym piętrze?'],
+          [
+            'bociana',
+            'Nasz pies boi się windy, a mieszkamy na siódmym piętrze. Po roku spacerów on jest w świetnej formie, a ja mam wizytę u ortopedy.',
+          ],
+        ],
       },
       ['Zjeżdżają windą.', 'Pies wychodzi sam.', 'Schodzą po schodach.'],
       2,
       ['Почему одному из них нужен ортопед?', 'Why does one of them need an orthopaedist?'],
       [
-        'Siódme piętro – по-русски восьмой этаж. Лифта пёс боится, остаются ступеньки, и так три раза в день. Доволен пёс, доволен и ортопед.',
-        'The dog won’t set foot in the lift, so it’s seven floors down and seven floors up, three times a day. He’s delighted, and so is the orthopaedist.',
+        'Siódme piętro – по-русски восьмой этаж. Пёс боится лифта, поэтому на каждую прогулку приходится спускаться по лестнице. Пёс в отличной форме, а Бочана записалась к ортопеду.',
+        'The dog is afraid of the lift, so they take the stairs for every walk. The dog is in great shape and Bociana has an appointment with an orthopaedist.',
       ]
     ),
     harder(
       scene(
         'Gdzie czekał kolega?',
         {
-          context:
-            'Umówiłam się z kolegą z Ameryki na drugim piętrze. Czekaliśmy na siebie pół godziny, bo dla niego parter to już pierwsze piętro.',
+          lines: [
+            ['szarlotka', 'Tyle czekania! Które z was się spóźniło?'],
+            [
+              'bociana',
+              'Umówiłam się z kolegą z Ameryki na drugim piętrze. Czekaliśmy na siebie pół godziny, bo dla niego parter to już pierwsze piętro.',
+            ],
+          ],
         },
         ['Piętro niżej niż ona.', 'Piętro wyżej niż ona.', 'Na parterze, przy wejściu.'],
         0,
@@ -640,12 +655,19 @@ export const variants: Draft[][] = [
       scene(
         'Dlaczego profesor zatrzymuje gościa?',
         { listen: 'Przepraszam, zanim pan wyjdzie… To chyba mój parasol.', actor: 'professor' },
-        ['Gość zabiera jego parasol.', 'Gość zapomniał parasola.', 'Na dworze pada deszcz.'],
-        0,
-        ['Чей это зонт?', 'Whose umbrella is it?'],
         [
-          'Mój parasol: гость уходит с чужим зонтом. А chyba, «кажется», здесь только из вежливости. Зонт точно профессорский.',
-          'Mój parasol: the man is walking off with the wrong umbrella. The chyba, “I think”, is pure politeness. It’s definitely the professor’s.',
+          'Chyba poznaje swój parasol.',
+          'Chce pożyczyć gościowi parasol.',
+          'Prosi o pożyczenie parasola.',
+        ],
+        0,
+        [
+          'Какое слово показывает, насколько профессор уверен в своих словах?',
+          'Which word tells you how certain the professor is?',
+        ],
+        [
+          'To chyba mój parasol значит «кажется, это мой зонт». Профессор хочет разобраться до того, как гость уйдёт.',
+          'To chyba mój parasol means “I think that’s my umbrella”. The professor wants to check before his guest leaves.',
         ]
       )
     ),
@@ -699,6 +721,7 @@ export const words: Words = {
   chodźmy: ['пойдём', 'let’s go'],
   'czekaliśmy na siebie': ['мы ждали друг друга', 'we waited for each other'],
   czekał: ['ждал', 'was waiting'],
+  czekania: ['ожидания', 'of waiting'],
   'cztery strony': ['четыре страницы', 'four pages'],
   'dla niego': ['для него', 'for him'],
   'do lodówki': ['в холодильник', 'into the fridge'],
@@ -716,10 +739,12 @@ export const words: Words = {
   kolega: ['приятель', 'the friend'],
   krew: ['кровь', 'blood'],
   kroił: ['резал', 'was chopping'],
+  'które z was': ['кто из вас', 'which of you'],
   łap: ['лови', 'catch'],
   meblami: ['мебель', 'furniture'],
   mieszkamy: ['мы живём', 'we live'],
   'minęło pół godziny': ['прошло полчаса', 'half an hour went by'],
+  'może pan woli': ['может, вы предпочитаете', 'perhaps you prefer'],
   'muzyka na wodzie': ['«Музыка на воде» Генделя', 'Handel’s Water Music'],
   'na siódmym piętrze': ['на восьмом этаже', 'on the seventh floor'],
   'na spacer': ['на прогулку', 'for a walk'],
@@ -729,6 +754,7 @@ export const words: Words = {
   'obok lustra': ['рядом с зеркалом', 'next to the mirror'],
   ogródek: ['сад, огород', 'the garden'],
   'pan wyjdzie': ['вы уйдёте', 'you leave'],
+  parter: ['первый этаж', 'a ground floor'],
   'parter to już pierwsze piętro': [
     'нижний этаж – это уже первый',
     'the ground floor is already the first floor',
@@ -743,6 +769,7 @@ export const words: Words = {
   przedpokoju: ['прихожей', 'the hall'],
   'są schody': ['лестница', 'there are stairs'],
   'się pali': ['горит', 'is on fire'],
+  'się spóźniło': ['опоздал, опоздала', 'was late'],
   'świeżo umytą podłogę': ['только что вымытый пол', 'a freshly washed floor'],
   trawa: ['трава', 'the grass'],
   'u ortopedy': ['у ортопеда', 'with the orthopaedist'],

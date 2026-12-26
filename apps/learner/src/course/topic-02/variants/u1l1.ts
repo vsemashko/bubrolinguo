@@ -33,24 +33,36 @@ export const variants: Draft[][] = [
       )
     ),
     meaning(
-      'Jakie było pierwsze słowo syna?',
-      { context: 'Nasz syn powiedział „nie”, zanim powiedział „mama”. Zostało mu to do dziś.' },
+      'Co syn pana Rudka powiedział wcześniej niż „mama”?',
+      {
+        lines: [
+          ['karolina', 'U nas pierwszym słowem było „tata”. A u pana?'],
+          ['rudek', 'Nasz syn powiedział „nie”, zanim powiedział „mama”. Zostało mu to do dziś.'],
+        ],
+      },
       'zanim',
-      ['„Nie”.', '„Mama”.', '„Tata”.'],
+      ['„Nie”.', '„Tak”.', '„Tata”.'],
       0,
-      ['Сказал он и то и другое. Но что раньше?', 'He did say both in the end. Which came first?'],
       [
-        'Zanim powiedział „mama” – раньше, чем сказал «мама». Первым было «нет», и zostało mu to do dziś: таким он и остался.',
-        'Zanim powiedział „mama”: before he said “mama”, so “no” came first. And zostało mu to do dziś: he hasn’t changed a bit.',
+        'Каролина и Рудек говорят о разных детях. Вслушайся в слова Рудека перед zanim.',
+        'Karolina and Rudek are talking about different children. Listen to what Rudek says before zanim.',
+      ],
+      [
+        'Сын Рудека сказал «нет», zanim powiedział „mama”, то есть раньше, чем сказал «мама». А «папа» прозвучало в истории Каролины.',
+        'Rudek’s son said “no” zanim powiedział „mama”, before he said “mama”. It was Karolina who mentioned “daddy”.',
       ]
     ),
     harder(
       meaning(
         'Gdzie trzeba skręcić?',
         {
-          listen:
-            'Proszę jechać prosto. Zanim dojedzie pan do ronda, proszę skręcić w lewo. Rondo jest ładne, ale ja tam nie mieszkam.',
-          actor: 'rudek',
+          lines: [
+            ['dzejson', 'Panie Rudku, mam skręcić dopiero za rondem?'],
+            [
+              'rudek',
+              'Proszę jechać prosto. Zanim dojedzie pan do ronda, proszę skręcić w lewo. Rondo jest ładne, ale ja tam nie mieszkam.',
+            ],
+          ],
         },
         'zanim',
         ['Na rondzie.', 'Przed rondem.', 'Za rondem.'],
@@ -646,7 +658,6 @@ export const words: Words = {
   dyrektor: ['директор', 'the director'],
   emotki: ['смайлики, эмодзи', 'emojis'],
   imprezy: ['вечеринки', 'the party'],
-  'jakie było': ['какое было', 'what was'],
   jechać: ['ехать', 'to go, to drive'],
   'jeszcze godzinę': ['ещё час', 'another hour'],
   kamerę: ['камеру', 'the camera'],
@@ -654,6 +665,7 @@ export const words: Words = {
   komary: ['комары', 'mosquitoes'],
   ładne: ['красивое, красивые', 'nice, pretty'],
   łyżeczkę: ['ложечку', 'the teaspoon'],
+  'mam skręcić': ['мне повернуть', 'should I turn'],
   'mówić to psu': ['говорить это собаке', 'tell the dog that'],
   'mówię psu': ['говорю собаке', 'I tell the dog'],
   'nasz syn': ['наш сын', 'our son'],
@@ -662,6 +674,7 @@ export const words: Words = {
   odkryła: ['открыла для себя', 'discovered'],
   oszczędności: ['сбережения', 'savings'],
   piecze: ['печёт', 'is baking'],
+  'pierwszym słowem': ['первым словом', 'the first word'],
   'pisała do nas': ['писала нам', 'used to write to us'],
   'po co jej': ['зачем ей', 'what does she need … for'],
   'po jeden podpis': ['за одной подписью', 'for one signature'],
@@ -693,6 +706,7 @@ export const words: Words = {
   'wyprałem żonie kurtkę': ['я постирал жене куртку', 'I washed my wife’s jacket'],
   wyszliśmy: ['мы ушли', 'we left'],
   'z niej': ['из неё', 'out of it'],
+  'za rondem': ['за кольцом', 'past the roundabout'],
   zamknij: ['закрой', 'close'],
   zapytaj: ['спроси', 'ask'],
   zdanie: ['мнение', 'opinion, mind'],

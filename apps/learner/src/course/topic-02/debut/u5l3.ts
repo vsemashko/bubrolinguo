@@ -23,18 +23,18 @@ export const debut: Debut = {
       },
       'skoro',
       [
-        'Dzejson niedługo będzie prowadził.',
-        'Dzejson prowadził, więc płaci.',
-        'Karolina nie wie, kto prowadził.',
+        'Płacą po połowie, bo jechali razem.',
+        'Dzejson płaci, bo prowadził.',
+        'Karolina płaci, bo prowadziła.',
       ],
       1,
       [
-        'Skoro – не «скоро». Каролина говорит о том, что известно обоим.',
-        'Skoro introduces something they both know already.',
+        'Какой довод Каролина приводит после skoro? Вспомни, к кому она обращается.',
+        'What reason does Karolina give after skoro? Think about who she’s talking to.',
       ],
       [
-        'Skoro…, to… – «раз…, то…»: факт уже известен, из него делают вывод. «Скоро» – это wkrótce или niedługo.',
-        'Skoro…, to… is “since…, then…”: the fact is known, and here comes the conclusion. With jeśli it would only be a guess.',
+        'Skoro вводит довод, а to – вывод. По словам Каролины, раз за рулём был Джейсон, ему и платить.',
+        'Skoro prowadziłeś, to płacisz means “since you were driving, you pay”. Skoro gives the reason and to introduces Karolina’s conclusion.',
       ]
     ),
     next(
@@ -123,20 +123,28 @@ export const debut: Debut = {
       ]
     ),
     meaning(
-      'Czy Dzejson jechał wolno?',
+      'Co Dzejson myśli o tym, jak jechał?',
       {
         lines: [
+          ['dzejson', 'I co, zdążyłaś? Jechałem tak szybko, że…'],
           ['bociana', 'A mój samolot i tak miał dwie godziny opóźnienia…'],
           ['dzejson', 'Co?! To powinienem był jechać wolniej!'],
         ],
       },
       'powinienem był',
-      ['Tak, jechał tak, jak należy.', 'Jeszcze nie jechał.', 'Nie, i teraz tego żałuje.'],
-      2,
-      ['Обрати внимание на маленькое слово był.', 'Mind the little word był.'],
       [
-        'Powinienem był + инфинитив – «надо было, но я этого не сделал». Без był это просто «мне следует».',
-        'Powinienem był + infinitive: I should have, but I didn’t. Without był it’s only “I should”.',
+        'Powinien był wyjechać wcześniej.',
+        'Powinien był wybrać inną trasę.',
+        'Powinien był zwolnić.',
+      ],
+      2,
+      [
+        'О чём Джейсон жалеет, когда узнаёт о задержке самолёта? Слушай, что идёт после powinienem był.',
+        'What does Dzejson regret when he hears about the flight delay? Listen for the words after powinienem był.',
+      ],
+      [
+        'Powinienem był jechać wolniej значит «мне надо было ехать медленнее». Узнав о задержке самолёта, Джейсон жалеет, что спешил.',
+        'Powinienem był jechać wolniej means “I should have driven more slowly”. Now that he knows about the flight delay, Dzejson regrets rushing.',
       ]
     ),
     tiles(
@@ -233,11 +241,13 @@ export const debut: Debut = {
 };
 
 export const words: Words = {
+  jechał: ['ехал', 'was driving'],
+  jechałem: ['ехал', 'travelled'],
+  zdążyłaś: ['ты успела', 'you made it in time'],
   czterysta: ['четыреста', 'four hundred'],
   dostali: ['получили', 'got'],
   dwieście: ['двести', 'two hundred'],
   jechali: ['ехали', 'were driving'],
-  jechał: ['ехал', 'was driving'],
   klientom: ['клиентам', 'for my customers'],
   krzyczałaś: ['ты кричала', 'you were shouting'],
   kłócę: ['ссорюсь', 'I’m arguing'],
@@ -252,7 +262,6 @@ export const words: Words = {
   suszę: ['сушу', 'I dry'],
   słów: ['слов', 'words'],
   wolniej: ['медленнее', 'more slowly'],
-  wolno: ['медленно', 'slowly'],
   wynika: ['следует', 'follows'],
   zapłać: ['заплати', 'pay'],
 };

@@ -228,8 +228,13 @@ export const variants: Draft[][] = [
       scene(
         'Co się zmieniło po szkole?',
         {
-          context:
-            'Nasz pies skończył szkołę dla psów. Przestał gryźć buty i dostał dyplom. Dyplom zjadł w drodze do domu.',
+          lines: [
+            ['dzejson', 'Mogę już zostawić buty w przedpokoju?'],
+            [
+              'karolina',
+              'Nasz pies skończył szkołę dla psów. Przestał gryźć buty i dostał dyplom. Dyplom zjadł w drodze do domu.',
+            ],
+          ],
         },
         ['Zaczął gryźć buty.', 'Nie gryzie już butów.', 'Przestał jeść papier.'],
         1,
@@ -244,28 +249,38 @@ export const variants: Draft[][] = [
       )
     ),
     scene(
-      'Jaki problem ma ten pan?',
+      'Co się stało z bieżnią numer trzy?',
       {
-        context:
-          'Kartka na siłowni: „Uwaga! Bieżnia numer trzy przestała się wyłączać. Pana, który na niej biegnie, prosimy o cierpliwość. Serwis będzie za godzinę”.',
+        lines: [
+          ['dzejson', 'Ten pan już trzeci raz prosi o pomoc. Co tu piszą?'],
+          [
+            'karolina',
+            'Kartka na siłowni: „Uwaga! Bieżnia numer trzy przestała się wyłączać. Pana, który na niej biegnie, prosimy o cierpliwość. Serwis będzie za godzinę”.',
+          ],
+        ],
       },
-      ['Nie może przestać biec.', 'Nie może zacząć biec.', 'Czeka na wolną bieżnię.'],
+      ['Nie da się jej wyłączyć.', 'Nie da się jej włączyć.', 'Wyłącza się co pół godziny.'],
       0,
       [
-        'Сначала реши, что сейчас делает дорожка: стоит или крутится?',
-        'First work out what the treadmill is doing now: is it still, or is it moving?',
+        'Вслушайся в глагол после przestała się. Что перестало работать?',
+        'Listen to the verb after przestała się. Which function stopped working?',
       ],
       [
-        'Przestała się wyłączać – перестала выключаться, то есть крутится без остановки. До приезда мастера бежать ещё час.',
-        'Przestała się wyłączać: it has stopped switching off, so it just keeps going. The repairman is an hour away, and so is the finish.',
+        'Przestała się wyłączać значит «перестала выключаться». Дорожка всё ещё движется, а мастера ждать целый час.',
+        'Przestała się wyłączać means “it stopped switching off”. The treadmill is still running and help is an hour away.',
       ]
     ),
     harder(
       scene(
         'Dlaczego druga część zacznie się wcześniej?',
         {
-          context:
-            'Szanowni Państwo! Z powodu awarii ogrzewania prosimy nie zostawiać płaszczy w szatni. Drugą część koncertu zaczniemy wcześniej, zanim orkiestra przestanie czuć palce. Dyrekcja filharmonii',
+          lines: [
+            [
+              'karolina',
+              'Szanowni Państwo! Z powodu awarii ogrzewania prosimy nie zostawiać płaszczy w szatni. Drugą część koncertu zaczniemy wcześniej, zanim orkiestra przestanie czuć palce. Dyrekcja filharmonii',
+            ],
+            ['teodor', 'To ja pójdę po płaszcze, a ty zajmij nam miejsca.'],
+          ],
         },
         ['Orkiestra miała wypadek.', 'W szatni zabrakło miejsca.', 'Muzykom marzną ręce.'],
         2,
@@ -825,6 +840,7 @@ export const variants: Draft[][] = [
 export const words: Words = {
   biegnie: ['бежит', 'is running'],
   bieżnia: ['беговая дорожка', 'the treadmill'],
+  bieżnią: ['беговой дорожкой', 'the treadmill'],
   'całą godzinę': ['целый час', 'a whole hour'],
   'ciebie nie ma': ['тебя нет', 'you’re not here'],
   'do magdy': ['Магде', 'to Magda'],
@@ -845,8 +861,10 @@ export const words: Words = {
   nowi: ['новые', 'new'],
   'pana, który': ['мужчину, который', 'the man who'],
   peronie: ['платформе', 'the platform'],
+  piszą: ['пишут', 'write, say'],
   pizza: ['пицца', 'the pizza'],
   płaszczy: ['пальто', 'coats'],
+  'po płaszcze': ['за пальто', 'to get the coats'],
   'po szkole': ['после школы', 'after school'],
   'po trzech godzinach': ['через три часа', 'after three hours'],
   'podziękował za wykład': ['поблагодарил за лекцию', 'he thanked me for the lecture'],
@@ -872,6 +890,7 @@ export const words: Words = {
   'zacząłem mu opowiadać': ['я начал ему рассказывать', 'I started telling him'],
   'zaczęłam czkać': ['я начала икать', 'I’ve got the hiccups'],
   'zadzwoniłem po hydraulika': ['я вызвал сантехника', 'I called a plumber'],
+  'zajmij nam miejsca': ['займи нам места', 'save us some seats'],
   zegar: ['часы', 'the clock'],
   zepsuła: ['сломалась', 'broke'],
   'zepsuły mi się wszystkie suszarki': [

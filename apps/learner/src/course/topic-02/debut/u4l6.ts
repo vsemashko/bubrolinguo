@@ -47,6 +47,7 @@ export const debut: Debut = {
             'Panie Rudku, pan patrzy o dziewiątej wieczorem, a ja o trzeciej w nocy. Zamieni się pan ze mną?',
           ],
           ['rudek', 'Dobrze. O dziewiątej i tak już śpię.'],
+          ['karolina', 'Czyli ja o trzeciej… Nie, chwila, odwrotnie!'],
         ],
       },
       'zamieni się',
@@ -148,26 +149,22 @@ export const debut: Debut = {
       ]
     ),
     scene(
-      'Co się naprawdę stało tej nocy?',
+      'Co według pana Rudka stałoby się tej nocy, gdyby zapukał?',
       {
         lines: [
           ['professor', 'Gdyby pan zapukał, wszyscy zobaczylibyśmy kometę!'],
           ['rudek', 'Gdybym zapukał, nikt by się nie wyspał.'],
         ],
       },
-      [
-        'Rudek zapukał, ale nikt nie wstał.',
-        'Wszyscy się wyspali, ale przegapili kometę.',
-        'Wszyscy widzieli kometę i są niewyspani.',
-      ],
+      ['Wszyscy zobaczyliby kometę.', 'Wszyscy byliby niewyspani.', 'Wszyscy spaliby dalej.'],
       1,
       [
-        'Оба говорят о том, чего не было. Переверни каждую фразу.',
-        'Both of them talk about what didn’t happen. Turn each sentence round.',
+        'Оба представляют, что было бы после стука. Какую часть этой истории рассказывает Рудек?',
+        'Both men imagine what would have happened after a knock. Which part does Rudek describe?',
       ],
       [
-        'Gdyby pan zapukał, zobaczylibyśmy – «если бы вы постучали, мы бы увидели». Значит, не постучал и не увидели, зато выспались.',
-        'Gdyby pan zapukał, zobaczylibyśmy: if you’d knocked, we’d have seen it. He didn’t and they didn’t, but everybody slept well.',
+        'Рудек говорит nikt by się nie wyspał – «никто бы не выспался». А про то, что все увидели бы комету, говорит профессор.',
+        'Rudek says nikt by się nie wyspał, “no one would have had enough sleep”. It’s the professor who says everyone would have seen the comet.',
       ]
     ),
     tiles(
@@ -270,6 +267,7 @@ export const debut: Debut = {
 };
 
 export const words: Words = {
+  chwila: ['минутка, момент', 'a moment, a while'],
   budzimy: ['будим', 'we wake'],
   była: ['была', 'was'],
   'będzie patrzeć': ['будет смотреть', 'will be watching'],
@@ -298,6 +296,7 @@ export const words: Words = {
   ps: ['P. S.', 'P.S.'],
   robiłem: ['я делал', 'I took'],
   'spokojnie spali': ['спокойно спали', 'were sleeping peacefully'],
+  'stałoby się': ['случилось бы', 'would have happened'],
   'tej nocy': ['этой ночью', 'that night'],
   teleskopie: ['телескопе', 'the telescope'],
   teleskopu: ['телескопа', 'the telescope'],

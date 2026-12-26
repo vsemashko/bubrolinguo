@@ -135,14 +135,19 @@ export const variants: Draft[][] = [
   [
     easier(
       scene(
-        'Co kupi klientka?',
+        'Co klientka chce zrobić w cukierni?',
         {
-          context:
-            'Klientka w cukierni: „Dziękuję, ja tylko popatrzę. Od wczoraj jestem na diecie”.',
+          lines: [
+            ['szarlotka', 'Komu mam zapakować ten sernik? Co powiedziała klientka?'],
+            [
+              'karolina',
+              'Klientka w cukierni: „Dziękuję, ja tylko popatrzę. Od wczoraj jestem na diecie”.',
+            ],
+          ],
         },
-        ['Zupełnie nic.', 'Coś bez cukru.', 'Mały kawałek tortu.'],
+        ['Tylko się rozejrzeć.', 'Kupić sernik bez cukru.', 'Zamówić mały kawałek tortu.'],
         0,
-        ['Сколько калорий в слове popatrzę?', 'How many calories are there in popatrzę?'],
+        ['Что клиентка говорит после dziękuję?', 'What does the customer say after dziękuję?'],
         [
           'Dziękuję в ответ на предложение – обычно «нет, спасибо». Tylko popatrzę – я только посмотрю.',
           'When you’re offered something, dziękuję usually means “no, thank you”. Tylko popatrzę: I’ll just have a look.',
@@ -150,7 +155,7 @@ export const variants: Draft[][] = [
       )
     ),
     scene(
-      'Kto przyjdzie na kolację?',
+      'Kto zgadza się przyjść na kolację?',
       {
         lines: [
           ['szarlotka', 'W sobotę robię kolację! Kto przyjdzie?'],
@@ -159,7 +164,7 @@ export const variants: Draft[][] = [
           ['bociana', 'Marzę o kolacji u ciebie, kochana! Może innym razem?'],
         ],
       },
-      ['Nikt.', 'Tylko Teodor.', 'Teodor i Bociana.'],
+      ['Tylko Bociana.', 'Tylko Teodor.', 'Teodor i Bociana.'],
       1,
       [
         'Вежливо ответили все трое. А кто согласился?',
@@ -174,8 +179,13 @@ export const variants: Draft[][] = [
       scene(
         'Co wydawnictwo zrobi z powieścią?',
         {
-          context:
-            'Szanowny Panie, dziękujemy za przesłanie powieści. Przeczytała ją cała redakcja, niektórzy nawet do końca. Niestety nie znajdujemy dla niej miejsca w naszych planach. Życzymy powodzenia w innych wydawnictwach.',
+          lines: [
+            ['teodor', 'Wydawnictwo odpisało! Przeczytasz mi, kiedy ukaże się moja książka?'],
+            [
+              'bociana',
+              'Szanowny Panie, dziękujemy za przesłanie powieści. Przeczytała ją cała redakcja, niektórzy nawet do końca. Niestety nie znajdujemy dla niej miejsca w naszych planach. Życzymy powodzenia w innych wydawnictwach.',
+            ],
+          ],
         },
         ['Wyda ją trochę później.', 'Wyda tylko początek.', 'Nie wyda jej wcale.'],
         2,
@@ -592,18 +602,22 @@ export const variants: Draft[][] = [
     ),
     harder(
       scene(
-        'Co Teodor myśli o domku?',
+        'Co Teodor jest gotów zrobić?',
         {
           listen:
             'Dzięki, że mnie zapraszasz na noc do domku na drzewie. Chętnie bym przyszedł, ale jako architekt dokładnie go obejrzałem. Za to mogę poczekać na dole z herbatą i apteczką.',
           actor: 'teodor',
         },
-        ['Że jest świetnie zbudowany.', 'Że może się zawalić.', 'Że jest w nim za zimno.'],
-        1,
-        ['Зачем ему внизу аптечка?', 'Why would he need a first-aid kit down there?'],
         [
-          'Вслух он этого не скажет, но осмотр архитектора и аптечка внизу говорят сами за себя. Za to mogę… – зато могу…',
-          'He never says it outright, but an architect’s inspection and a first-aid kit speak for themselves. Za to mogę… is “what I can do is…”.',
+          'Przenocować na drzewie z apteczką.',
+          'Zostać na dole z herbatą.',
+          'Wejść do domku tylko na herbatę.',
+        ],
+        1,
+        ['Обрати внимание на слова после za to mogę.', 'Listen for what comes after za to mogę.'],
+        [
+          'Chętnie bym przyszedł, ale… вводит вежливый отказ. Za to mogę poczekać na dole значит «зато я могу подождать внизу».',
+          'Chętnie bym przyszedł, ale… introduces a polite refusal. Za to mogę poczekać na dole means “I can wait down below instead”.',
         ]
       )
     ),
@@ -694,6 +708,7 @@ export const variants: Draft[][] = [
 export const words: Words = {
   apteczką: ['аптечкой', 'a first-aid kit'],
   architekt: ['архитектор', 'an architect'],
+  brata: ['брата', 'a brother'],
   buty: ['ботинки', 'shoes'],
   'cała redakcja': ['вся редакция', 'all our editors'],
   'chętnie by': ['с радостью бы', 'would gladly'],
@@ -701,6 +716,7 @@ export const words: Words = {
   'do końca': ['до конца', 'to the end'],
   'dokładnie go obejrzałem': ['тщательно его осмотрел', 'I’ve had a thorough look at it'],
   dziękujemy: ['благодарим', 'thank you'],
+  gotów: ['готов', 'willing'],
   grilla: ['барбекю', 'a barbecue'],
   herbatą: ['чаем', 'tea'],
   innych: ['других', 'other'],
@@ -711,7 +727,6 @@ export const words: Words = {
   klientka: ['покупательница', 'the customer'],
   'marzę o kolacji': ['мечтаю об ужине', 'I dream of dinner'],
   kucharzem: ['поваром', 'a cook'],
-  kupi: ['купит', 'will buy'],
   'mogę poczekać': ['могу подождать', 'I can wait'],
   'na bis': ['на бис', 'an encore'],
   'na dole': ['внизу', 'down below'],
@@ -720,16 +735,18 @@ export const words: Words = {
   'niech pada': ['пусть идёт дождь', 'let it rain'],
   niektórzy: ['некоторые', 'some of them'],
   noc: ['ночь', 'the night'],
-  'o domku': ['о домике', 'about the treehouse'],
   'od wczoraj': ['со вчерашнего дня', 'since yesterday'],
+  odpisało: ['ответило', 'wrote back'],
   okna: ['окна', 'the window'],
   orkiestra: ['оркестр', 'the orchestra'],
   'pani miejsca': ['вам место', 'you my seat'],
+  pasowałyby: ['подошли бы', 'would work'],
   planach: ['планах', 'plans'],
   pomacham: ['помашу', 'I’ll wave'],
   popatrzę: ['посмотрю', 'I’ll have a look'],
   powieścią: ['романом', 'the novel'],
   powodzenia: ['удачи', 'good luck'],
+  propozycję: ['предложение', 'offer'],
   'proszę się nie martwić': ['не беспокойтесь', 'please don’t worry'],
   'przeczytała ją': ['прочитала его', 'has read it'],
   publiczność: ['публика', 'the audience'],
@@ -745,6 +762,7 @@ export const words: Words = {
   tramwaj: ['трамвай', 'tram'],
   'u ciebie': ['у тебя', 'at your place'],
   uciekła: ['сбежала', 'has run away'],
+  'ukaże się': ['выйдет в свет', 'will be published'],
   wam: ['вам', 'to you'],
   widział: ['видел', 'saw'],
   wpadnij: ['заходи', 'drop by'],
@@ -754,7 +772,10 @@ export const words: Words = {
   wygodne: ['удобные', 'comfortable'],
   wyjdę: ['выйду', 'I’ll set off'],
   'za przesłanie powieści': ['за присланный роман', 'for sending us your novel'],
+  zapakować: ['упаковать', 'to wrap up'],
   zapraszasz: ['приглашаешь', 'you’re inviting'],
+  'zgadza się przyjść': ['соглашается прийти', 'agrees to come'],
+  zjadłam: ['я съела', 'I ate'],
   zrobi: ['сделает', 'will do'],
   życzymy: ['желаем', 'we wish you'],
 };

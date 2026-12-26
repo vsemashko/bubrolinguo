@@ -472,10 +472,15 @@ export const variants: Draft[][] = [
   [
     easier(
       meaning(
-        'O co pracownik pyta szefa?',
-        { context: 'Przesłyszałem się? Naprawdę dostaję podwyżkę?' },
+        'Co Teodor chce sprawdzić?',
+        {
+          lines: [
+            ['rudek', 'Od maja będzie pan zarabiał o sto złotych więcej.'],
+            ['teodor', 'Przesłyszałem się? Naprawdę dostaję podwyżkę?'],
+          ],
+        },
         'przesłyszałem się',
-        ['Czy szef go słyszy.', 'Kiedy dostanie pieniądze.', 'Czy dobrze usłyszał.'],
+        ['Czy podwyżka będzie w maju.', 'Czy dostał już wypłatę.', 'Czy dobrze usłyszał.'],
         2,
         ['Новость слишком хороша, чтобы сразу поверить.', 'The news sounds too good to be true.'],
         [
@@ -485,36 +490,45 @@ export const variants: Draft[][] = [
       )
     ),
     meaning(
-      'Dlaczego tata wrócił bez bułek?',
-      { context: 'Miałem kupić bułki, ale się przesłyszałem. Za to mamy dwie nowe półki!' },
+      'Dlaczego Teodor wrócił bez bułek?',
+      {
+        lines: [
+          ['szarlotka', 'Mamy ser, mamy masło. A gdzie pieczywo na śniadanie?'],
+          ['teodor', 'Miałem kupić bułki, ale się przesłyszałem. Za to mamy dwie nowe półki!'],
+        ],
+      },
       'się przesłyszałem',
-      ['Źle usłyszał jedno słowo.', 'Zapomniał listy zakupów.', 'Sklep był już zamknięty.'],
+      ['Pomylił dwa słowa.', 'Zgubił listę zakupów.', 'Nie znalazł piekarni.'],
       0,
-      ['Прочитай вслух: bułki, półki.', 'Read them aloud: bułki, półki.'],
+      ['Сравни первые звуки в bułki и półki.', 'Compare the first sounds in bułki and półki.'],
       [
-        'Przesłyszałem się – я ослышался. В трубке bułki и półki почти не отличить, ведь ó читается как u.',
-        'Przesłyszałem się: I misheard. On the phone, bułki (rolls) and półki (shelves) are easy to mix up, as ó sounds just like u.',
+        'Przesłyszałem się значит «я ослышался». Вместо bułki, булочек, Теодор услышал półki, полки.',
+        'Przesłyszałem się means “I misheard”. Teodor heard półki, shelves, instead of bułki, bread rolls.',
       ]
     ),
     harder(
       meaning(
-        'Czego dowiaduje się słuchacz?',
+        'Czego dowiaduje się słuchacz o nagrodzie?',
         {
-          listen:
-            'Nie przesłyszał się pan! Główna nagroda w naszym konkursie to krowa. Niestety tylko odbiór osobisty.',
-          actor: 'karolina',
+          lines: [
+            ['professor', 'Czy dobrze usłyszałem? Można wygrać krowę?'],
+            [
+              'karolina',
+              'Nie przesłyszał się pan! Główna nagroda w naszym konkursie to krowa. Niestety tylko odbiór osobisty.',
+            ],
+          ],
         },
         'nie przesłyszał się pan',
         [
-          'Że źle usłyszał nazwę nagrody.',
-          'Że naprawdę można wygrać krowę.',
-          'Że krowę przywiozą mu do domu.',
+          'Że krowę dostarczą mu do domu.',
+          'Że po krowę musi przyjechać.',
+          'Że dostanie pieniądze zamiast krowy.',
         ],
         1,
-        ['Поймай самое первое слово.', 'Catch the very first word.'],
+        ['Уточни, кто должен ехать за призом.', 'Who has to travel to collect the prize?'],
         [
-          'Nie przesłyszał się pan – вы не ослышались. Odbiór osobisty – самовывоз, так что за коровой придётся приехать.',
-          'Nie przesłyszał się pan: you heard right. Odbiór osobisty means he has to pick the cow up himself. In a big car.',
+          'Nie przesłyszał się pan значит «вы не ослышались». Приз и правда корова, а odbiór osobisty значит, что за ней придётся приехать лично.',
+          'Nie przesłyszał się pan means “you heard correctly”. The prize really is a cow, and odbiór osobisty means the winner has to collect it in person.',
         ]
       )
     ),
@@ -609,7 +623,7 @@ export const variants: Draft[][] = [
       scene(
         'O co trzeba zapytać szefa?',
         { context: 'Szef napisał do ciebie: „Proszę to zrobić na jutro!”' },
-        ['Na kiedy to zrobić?', 'Co dokładnie zrobić?', 'Kto ma to zrobić?'],
+        ['Na kiedy trzeba to zrobić?', 'Co trzeba zrobić?', 'Kto ma się tym zająć?'],
         1,
         [
           'Больше в сообщении ни слова. Можно ли сразу браться за дело?',
@@ -665,10 +679,12 @@ export const words: Words = {
   babcia: ['бабушка', 'Grandma'],
   'bez zarzutu': ['безупречно', 'perfectly'],
   będą: ['будут', 'will be'],
+  'będzie pan zarabiał': ['вы будете зарабатывать', 'you’ll earn'],
   biletu: ['билет', 'a ticket'],
   brat: ['брат', 'brother'],
   bułek: ['булочек', 'the rolls'],
   bułki: ['булочки', 'rolls'],
+  byłeś: ['ты был', 'were you there'],
   centymetry: ['сантиметра', 'centimetres'],
   'chodzi jej o': ['она имеет в виду', 'she means'],
   'chodzi o': ['речь о, дело в', 'it’s about'],
@@ -684,12 +700,16 @@ export const words: Words = {
   'ile osób': ['сколько человек', 'how many people'],
   impreza: ['вечеринка', 'the party'],
   imprezie: ['вечеринки', 'the party'],
+  informację: ['информацию', 'piece of information'],
   konkursie: ['конкурсе', 'competition'],
   krowa: ['корова', 'a cow'],
+  krowę: ['корову', 'a cow'],
   lekarz: ['врач', 'the doctor'],
   lewa: ['левая', 'left'],
   lewą: ['левую', 'left'],
+  maja: ['мая', 'May'],
   mama: ['мама', 'Mum'],
+  masło: ['масло', 'butter'],
   'miał na myśli': ['имел в виду', 'meant'],
   'miałem kupić': ['должен был купить', 'I was supposed to buy'],
   mąż: ['муж', 'the husband'],
@@ -697,6 +717,7 @@ export const words: Words = {
   'na jutro': ['к завтрашнему дню', 'by tomorrow'],
   'na razie tylko': ['пока только', 'for now only'],
   nagroda: ['приз', 'prize'],
+  nagrodzie: ['призе', 'the prize'],
   'napisał do ciebie': ['написал тебе', 'wrote to you'],
   narzekać: ['жаловаться', 'complaining'],
   'naszą przyszłość': ['наше будущее', 'our future'],
@@ -710,8 +731,10 @@ export const words: Words = {
   osiemnastą: ['шесть вечера', 'six in the evening'],
   osiemnastego: ['восемнадцатое число', 'the eighteenth'],
   parterze: ['первом этаже', 'the ground floor'],
+  pieczywo: ['хлеб, выпечка', 'bread and rolls'],
   pies: ['собака', 'the dog'],
   pizzę: ['пиццу', 'a pizza'],
+  'podaje wprost': ['называет прямо', 'states explicitly'],
   podniósł: ['поднял', 'raised'],
   podwyżkę: ['прибавку к зарплате', 'a pay rise'],
   pomyliła: ['перепутала', 'mixed up'],
@@ -722,6 +745,7 @@ export const words: Words = {
   przedstawia: ['представляет', 'is introducing'],
   przestali: ['перестали', 'have stopped'],
   'przesłyszał się pan': ['вы ослышались', 'you misheard'],
+  'przez pomyłkę': ['по ошибке', 'by mistake'],
   przygotuje: ['приготовит', 'will make'],
   przyjadą: ['приедут', 'are arriving'],
   przyszła: ['пришла', 'came'],
@@ -733,6 +757,7 @@ export const words: Words = {
   sąsiedzi: ['соседи', 'neighbours'],
   'się przesłyszałem': ['ослышался', 'I misheard'],
   słuchacz: ['слушатель', 'the listener'],
+  sprawdzić: ['проверить', 'check'],
   'stoję w korku': ['стою в пробке', 'I’m stuck in traffic'],
   szef: ['начальник', 'the boss'],
   szefa: ['начальника', 'the boss'],
@@ -741,6 +766,7 @@ export const words: Words = {
   'tę drugą': ['ту, другую', 'the other'],
   twój: ['твой', 'your'],
   tygodnie: ['недели', 'weeks'],
+  usłyszałem: ['услышал', 'heard'],
   'w górę': ['вверх', 'up'],
   wiem: ['знаю', 'I know'],
   więcej: ['больше', 'more'],
@@ -750,6 +776,7 @@ export const words: Words = {
   wynieść: ['вынести', 'take out'],
   zalecił: ['порекомендовал', 'recommended'],
   zamawiamy: ['заказываем', 'we’re ordering'],
+  zapisał: ['записал, завещал', 'wrote down'],
   zapytać: ['спросить', 'to ask'],
   zostanie: ['останется', 'will be left over'],
   zostawiłem: ['я оставил', 'I’ve left'],

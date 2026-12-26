@@ -30,16 +30,20 @@ const already = lesson(
   ],
   [
     meaning(
-      'Co mówi Teodor?',
-      { lines: [['teodor', 'Wracam dopiero o siódmej.']] },
+      'O której Teodor wraca do domu?',
+      {
+        lines: [
+          ['szarlotka', 'O szóstej będę pod twoimi drzwiami. Otworzysz?'],
+          ['teodor', 'Wracam dopiero o siódmej.'],
+        ],
+      },
       'dopiero',
-      [
-        'Wcześniej mnie nie będzie.',
-        'O siódmej już mnie nie będzie.',
-        'Wracam wcześniej niż zwykle.',
-      ],
+      ['O siódmej.', 'Jeszcze przed szóstą.', 'O ósmej wieczorem.'],
       0,
-      ['Семь для него – это рано или поздно?', 'Does he see seven as early or late?'],
+      [
+        'В ответе Теодора dopiero стоит перед временем возвращения.',
+        'Listen for the time that follows dopiero in Teodor’s reply.',
+      ],
       [
         'Dopiero o siódmej – не раньше семи. До этого времени его дома нет.',
         'Dopiero o siódmej means not until seven. He won’t be back before that.',
@@ -128,9 +132,9 @@ const already = lesson(
       { lines: [['bociana', 'Po dziewiątej już nie śpiewam.']] },
       'już nie',
       [
-        'Zaczynam śpiewać o dziewiątej.',
-        'Kończę śpiewać najpóźniej o dziewiątej.',
-        'Śpiewam tylko w nocy.',
+        'Zaczyna śpiewać dopiero o dziewiątej.',
+        'Kończy najpóźniej o dziewiątej.',
+        'Kończy dopiero po dziewiątej.',
       ],
       1,
       ['Już nie: было и прекратилось.', 'Już nie: it was going on, and it stopped.'],
@@ -195,18 +199,22 @@ const yet = lesson(
       ]
     ),
     scene(
-      'Która odpowiedź ma sens?',
-      { lines: [['karolina', 'Teodorze, spotkamy się u ciebie o piątej?']] },
-      [
-        'Tak, dopiero o szóstej będę w domu.',
-        'Nie, o piątej jeszcze pracuję.',
-        'Nie, o piątej już jestem wolny.',
-      ],
+      'Kiedy Teodor może być w domu najwcześniej?',
+      {
+        lines: [
+          ['karolina', 'Teodorze, spotkamy się u ciebie o piątej?'],
+          ['teodor', 'Mam dziś pracę do szóstej, a potem jeszcze godzinę drogi.'],
+        ],
+      },
+      ['O piątej po południu.', 'O siódmej wieczorem.', 'Już o szóstej wieczorem.'],
       1,
-      ['Проверь, подходит ли причина к tak или nie.', 'Check that the reason fits tak or nie.'],
       [
-        'Jeszcze pracuję – работа в пять продолжается, поэтому nie. Już jestem wolny – повод согласиться.',
-        'Jeszcze pracuję: work is still going on at five, hence nie. Już jestem wolny would be a reason to agree.',
+        'К часу окончания работы прибавь время в пути.',
+        'Add the journey home to the time work finishes.',
+      ],
+      [
+        'Do szóstej значит «до шести», а jeszcze godzinę drogi добавляет ещё час в пути. Раньше семи дома его не будет.',
+        'Do szóstej means “until six”. Jeszcze godzinę drogi adds an hour of travel, so he can’t be home before seven.',
       ]
     ),
     tiles(
@@ -546,11 +554,15 @@ const final = lesson(
     scene(
       'Co powinni zrobić przyjaciele Karoliny?',
       {
-        actor: 'karolina',
-        listen:
-          'Cześć, tu Karolina. Pociąg ma godzinę opóźnienia, jestem dopiero w Radomiu. Zacznijcie obiad beze mnie, już coś jem w pociągu.',
+        lines: [
+          [
+            'karolina',
+            'Cześć, tu Karolina. Pociąg ma godzinę opóźnienia, jestem dopiero w Radomiu. Zacznijcie obiad beze mnie, już coś jem w pociągu.',
+          ],
+          ['szarlotka', 'To schowam ci kawałek ciasta. O ile coś zostanie!'],
+        ],
       },
-      ['Czekać z obiadem.', 'Zacząć jeść bez niej.', 'Pojechać do Radomia.'],
+      ['Poczekać z obiadem godzinę.', 'Zacząć jeść bez niej.', 'Odebrać ją w Radomiu.'],
       1,
       ['О чём Каролина просит?', 'What is Karolina asking for?'],
       [

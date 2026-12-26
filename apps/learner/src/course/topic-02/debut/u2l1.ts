@@ -128,7 +128,7 @@ export const debut: Debut = {
       ]
     ),
     scene(
-      'Kiedy robot jeździ za Szarlotką?',
+      'Co zrobiła Szarlotka, kiedy robot znowu zaczął za nią jeździć?',
       {
         lines: [
           [
@@ -141,15 +141,15 @@ export const debut: Debut = {
           ],
         ],
       },
-      ['Kiedy Szarlotka odpoczywa.', 'Kiedy brakuje ciastek.', 'Kiedy Szarlotka je.'],
+      ['Zjadła ostatnie ciastko.', 'Schowała ciastka.', 'Otworzyła nową paczkę.'],
       2,
       [
-        'Сложи обе истории: что случилось в девять и что в десять?',
-        'Put the two stories together. What happened at nine, and what at ten?',
+        'Сначала определи, к которому часу относится znowu zaczął. Что в этот момент делала Шарлотка?',
+        'Which time goes with znowu zaczął? Match it to what Szarlotka was doing then.',
       ],
       [
-        'Кончилось печенье – robot przestał, открылась новая пачка – robot znowu zaczął. Он не сломан, он подбирает крошки.',
-        'No biscuits, and the robot przestał. A new packet, and it znowu zaczął. It isn’t broken, it’s after the crumbs.',
+        'В девять печенье кончилось, и робот перестал ездить за Шарлоткой (przestał). В десять она открыла новую пачку, и он снова начал (znowu zaczął).',
+        'At nine the biscuits ran out and the robot stopped following Szarlotka (przestał). At ten she opened a new packet and it started again (znowu zaczął).',
       ]
     ),
     reply(
@@ -236,7 +236,6 @@ export const debut: Debut = {
 export const words: Words = {
   'akurat je ciastka': ['как раз ест печенье', 'is eating biscuits right now'],
   formularz: ['бланк', 'a form'],
-  'jeździ za szarlotką': ['ездит за Шарлоткой', 'follows Szarlotka'],
   'jeździ za tym': ['ездит за тем', 'follows the one'],
   'już wiadomo': ['теперь ясно', 'now we know'],
   'który miał odkurzać salon': [
@@ -249,6 +248,7 @@ export const words: Words = {
     'с утра ездит за Шарлоткой',
     'has been following Szarlotka since morning',
   ],
+  'za nią jeździć': ['ездить за ней', 'to follow her around'],
   'otworzyłam nową paczkę': ['я открыла новую пачку', 'I opened a new packet'],
   'po fachowca': ['за мастером', 'for a repairman'],
   'przestał jeździć za mną': ['перестал ездить за мной', 'it’s stopped following me'],

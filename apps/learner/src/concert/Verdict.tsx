@@ -73,7 +73,7 @@ export function Verdict({
   const few = marked && marked.key.filter(({ missed }) => missed).length * 2 <= marked.key.length;
   const model =
     open && why ? t.sample : retry ? (wordToSpell(t) ? words : solved(t, words)) : undefined;
-  const explained = why || (!open && retry && !r.feedback);
+  const explained = !!t.transcribe || why || (!open && retry && !r.feedback);
   const picks = !('options' in t) && t.kind !== 'pairs';
   const notes = {
     marks: tr('С польскими буквами:', 'With Polish letters:'),

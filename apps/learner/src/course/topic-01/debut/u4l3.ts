@@ -38,7 +38,7 @@ export const debut: Debut = {
       ]
     ),
     meaning(
-      'Jak tłumaczy się Karolina?',
+      'Jak Karolina tłumaczy się na początku rozmowy?',
       {
         lines: [
           [
@@ -52,15 +52,15 @@ export const debut: Debut = {
         ],
       },
       'coś mi wypadło',
-      ['Książka jest za długa.', 'Ma inne pilne sprawy.', 'Zgubiła książkę.'],
+      ['Nie zdążyła skończyć książki.', 'Musi coś załatwić.', 'Pomyliła datę spotkania.'],
       1,
       [
-        'Есть причина для профессора, а есть настоящая.',
-        'There’s a reason for the professor, and there’s the real one.',
+        'Вслушайся в первую фразу Каролины, ещё до просьбы перенести встречу.',
+        'Listen to Karolina’s first sentence, before she asks to move the meeting.',
       ],
       [
-        'Coś mi wypadło – вежливая причина без подробностей. Настоящую Каролина тут же выдаёт сама: осталось восемьсот страниц.',
-        'Coś mi wypadło is polite and gives no details. Then Karolina lets the real reason slip: eight hundred pages to go.',
+        'Coś mi wypadło – «у меня возникло дело». На непрочитанные страницы Каролина намекает только в конце.',
+        'Coś mi wypadło means “something’s come up”. Karolina only hints at the unread pages at the end.',
       ]
     ),
     tiles(
@@ -212,7 +212,7 @@ export const debut: Debut = {
       ]
     ),
     scene(
-      'Czego dowiedzieli się Karolina i Dzejson?',
+      'Co profesor mówi o swojej książce?',
       {
         lines: [
           ['dzejson', 'Po co czekać miesiąc? Przecież ta książka jest nudna!'],
@@ -223,18 +223,18 @@ export const debut: Debut = {
         ],
       },
       [
-        'Profesor jest jej autorem.',
-        'Profesor czytał ją jedenaście lat.',
-        'Profesor też się przy niej nudził.',
+        'Pisał ją przez jedenaście lat.',
+        'Wydał ją jedenaście lat temu.',
+        'Zaczął ją pisać jedenaście lat temu.',
       ],
       0,
       [
-        'Чем профессор занимался одиннадцать лет?',
-        'What was the professor busy with for eleven years?',
+        'Одиннадцать лет – срок работы или время, прошедшее с какого-то события?',
+        'Do the eleven years describe how long the work took or how long ago something happened?',
       ],
       [
-        'Pisałem ją – «я её писал». Имя стояло на обложке, но так далеко Джейсон не заглядывал.',
-        'Pisałem ją: I was writing it. His name was on the cover, but Dzejson hadn’t got that far.',
+        'Pisałem ją jedenaście lat – «я писал её одиннадцать лет». В значении «одиннадцать лет назад» в конце стояло бы temu.',
+        'Pisałem ją jedenaście lat means “I spent eleven years writing it”. For “eleven years ago” you’d hear temu at the end.',
       ]
     ),
     write(
@@ -261,7 +261,6 @@ export const words: Words = {
   chciał: ['хотел', 'wanted'],
   czytanie: ['чтение', 'reading'],
   doskonale: ['прекрасно', 'perfectly well'],
-  dowiedzieli: ['узнали', 'found out'],
   dziewięćset: ['девятьсот', 'nine hundred'],
   'dzień później': ['на день позже', 'a day later'],
   jedenaście: ['одиннадцать', 'eleven'],
@@ -270,6 +269,7 @@ export const words: Words = {
   miesiąc: ['месяц', 'a month'],
   'jeśli ktoś nie będzie mógł': ['если кто-то не сможет', 'if somebody can’t'],
   męczyć: ['мучить', 'bother'],
+  'na początku rozmowy': ['в начале разговора', 'at the start of the conversation'],
   'na stronie czwartej': ['на четвёртой странице', 'on page four'],
   najkrótsza: ['самая короткая', 'the shortest'],
   'nie jest może': ['возможно, не', 'may not be'],
@@ -283,6 +283,7 @@ export const words: Words = {
   przełożył: ['перенёс', 'has moved'],
   stron: ['страниц', 'pages'],
   'szkoda, że': ['жаль, что', 'it’s a pity that'],
+  'swojej książce': ['своей книге', 'his book'],
   'tłumaczy się': ['оправдывается', 'explains herself'],
   uważa: ['считает', 'thinks'],
   wybrałem: ['я выбрал', 'I chose'],

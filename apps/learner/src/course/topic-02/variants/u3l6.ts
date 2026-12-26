@@ -157,28 +157,38 @@ export const variants: Draft[][] = [
   [
     easier(
       scene(
-        'Co zrobi Zosia następnym razem?',
+        'O co Zosia prosi Kubę?',
         {
-          context:
-            'Kuba! Przepraszam, że zjadłam Twoją sałatkę. Następnym razem dodaj trochę więcej sera. Zosia',
+          lines: [
+            [
+              'bociana',
+              'Kuba! Przepraszam, że zjadłam Twoją sałatkę. Następnym razem dodaj trochę więcej sera. Zosia',
+            ],
+            ['karolina', 'A Kuba na to: „Następnym razem zamknę lodówkę na klucz”.'],
+          ],
         },
-        ['Znowu zje sałatkę Kuby.', 'Kupi Kubie nową sałatkę.', 'Doda do sałatki więcej sera.'],
+        ['Żeby dodał więcej sera.', 'Żeby zamknął lodówkę.', 'Żeby zostawił jej sałatkę.'],
         0,
         [
-          'Кому она советует добавить сыра? И зачем?',
-          'Who’s supposed to add more cheese? And what for?',
+          'Отдели предложение Зоси от ответа Кубы.',
+          'Separate Zosia’s suggestion from Kuba’s reply.',
         ],
         [
-          'Następnym razem – в следующий раз. То есть он точно будет. Извинения приняты, а салат всё ещё в опасности.',
-          'Następnym razem is “next time”, so there’s going to be one. Apology accepted, but the salad’s still in danger.',
+          'Dodaj trochę więcej sera значит «добавь ещё немного сыра». А вот запереть холодильник решил сам Куба.',
+          'Dodaj trochę więcej sera means “add a little more cheese”. Locking the fridge is Kuba’s idea.',
         ]
       )
     ),
     scene(
       'Co się stanie z kogutem?',
       {
-        context:
-          'Drodzy Sąsiedzi! Przepraszam, że mój kogut budzi cały blok. Od niedzieli nie będzie go słychać. Zapraszam wszystkich na rosół! Kuba',
+        lines: [
+          [
+            'teodor',
+            'Drodzy Sąsiedzi! Przepraszam, że mój kogut budzi cały blok. Od niedzieli nie będzie go słychać. Zapraszam wszystkich na rosół! Kuba',
+          ],
+          ['szarlotka', 'Chyba jednak nie przyjdę. Polubiłam tego koguta.'],
+        ],
       },
       ['Znajdzie nowy dom.', 'Będzie dłużej spać.', 'Skończy w zupie.'],
       2,
@@ -192,8 +202,13 @@ export const variants: Draft[][] = [
       scene(
         'Co autor opinii myśli o jedzeniu?',
         {
-          context:
-            'Elegancka restauracja, świece, cicha muzyka. Może trochę za cicha: po każdym zamówieniu było słychać, jak w kuchni piszczy mikrofalówka. Świeży był tylko rachunek.',
+          lines: [
+            ['karolina', 'Rezerwujemy tam stolik? Przeczytaj ostatnią opinię.'],
+            [
+              'teodor',
+              'Elegancka restauracja, świece, cicha muzyka. Może trochę za cicha: po każdym zamówieniu było słychać, jak w kuchni piszczy mikrofalówka. Świeży był tylko rachunek.',
+            ],
+          ],
         },
         [
           'Że jest drogie, ale świeże.',
@@ -1013,28 +1028,35 @@ export const words: Words = {
   'jestem przy trzeciej księdze': ['я на третьей книге', 'I’m on book three'],
   'kogo słychać': ['кого слышно', 'who can you hear'],
   kogut: ['петух', 'cockerel'],
+  koguta: ['петуха', 'the rooster'],
   kogutem: ['петухом', 'the cockerel'],
   komarów: ['комаров', 'mosquitoes'],
   kroić: ['резать', 'slice'],
   'kroisz chleb': ['ты режешь хлеб', 'you’re slicing bread'],
+  kubę: ['Кубу', 'Kuba'],
   lecimy: ['летим', 'we’re flying'],
   mikrofalówka: ['микроволновка', 'the microwave'],
   'mi nie przeszkadza': ['мне не мешает', 'doesn’t bother me'],
+  'na klucz': ['на ключ', 'with a key'],
   'następnym razem': ['в следующий раз', 'next time'],
   'nie będzie go słychać': ['его не будет слышно', 'you won’t hear him'],
   normalne: ['нормально', 'normal'],
   'o jedzeniu': ['о еде', 'about the food'],
   'od niedzieli': ['с воскресенья', 'from Sunday on'],
+  'ostatnią opinię': ['последний отзыв', 'the latest review'],
   piszczy: ['пищит', 'beeps'],
   'po każdym zamówieniu': ['после каждого заказа', 'after every order'],
+  polubiłam: ['полюбила', 'took a liking to'],
   przychodnia: ['поликлиника', 'the clinic'],
   rachunek: ['счёт', 'the bill'],
+  rezerwujemy: ['бронируем', 'shall we book'],
   równiej: ['ровнее', 'more evenly'],
   sera: ['сыра', 'cheese'],
   'się stanie z': ['случится с', 'will happen to'],
   'się ucieszą': ['обрадуются', 'will be pleased'],
   skończą: ['закончат', 'they finish'],
   'słychać ptaki': ['слышно птиц', 'hear the birds'],
+  stolik: ['столик', 'table'],
   świece: ['свечи', 'candles'],
   świeży: ['свежий', 'fresh'],
   'twoją sałatkę': ['твой салат', 'your salad'],
@@ -1043,5 +1065,6 @@ export const words: Words = {
   wnuki: ['внуки', 'grandchildren'],
   'z biblioteki': ['из библиотеки', 'from the library'],
   'za cicha': ['слишком тихая', 'too quiet'],
+  zamknę: ['я закрою', 'I’ll close'],
   'zapraszam wszystkich': ['приглашаю всех', 'everybody’s invited'],
 };

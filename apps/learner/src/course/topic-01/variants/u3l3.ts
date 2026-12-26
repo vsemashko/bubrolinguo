@@ -186,14 +186,22 @@ export const variants: Draft[][] = [
   [
     easier(
       scene(
-        'Która odpowiedź ma sens?',
-        { lines: [['professor', 'Dobrze rozumiem, że pies zjadł pani pracę domową?']] },
-        ['Nie, to pies ją zjadł.', 'Tak, i bardzo mu smakowała.', 'Tak, mam ją w plecaku.'],
+        'Co Szarlotka może pokazać profesorowi?',
+        {
+          lines: [
+            ['professor', 'Dobrze rozumiem, że pies zjadł pani pracę domową?'],
+            ['szarlotka', 'Została tylko okładka. Mogę ją panu pokazać.'],
+          ],
+        },
+        ['Całą pracę domową.', 'Samą okładkę.', 'Ostatnią stronę pracy.'],
         1,
-        ['Где теперь домашняя работа?', 'So where’s the homework now?'],
         [
-          'Tak – да, собака съела, и ей даже понравилось. В двух других ответах начало спорит с концом.',
-          'Tak: yes, the dog ate it, and even enjoyed it. In the other two, the beginning and the end contradict each other.',
+          'Обрати внимание на то, что осталось после визита собаки.',
+          'Listen for what was left after the dog got to the homework.',
+        ],
+        [
+          'Została tylko okładka значит «осталась только обложка». Именно её Шарлотка предлагает показать.',
+          'Została tylko okładka means “only the cover is left”. That’s what Szarlotka offers to show him.',
         ]
       )
     ),
@@ -208,7 +216,11 @@ export const variants: Draft[][] = [
           ['dzejson', 'Kupiłem dziesięć kartonów. Przecież były jajka!'],
         ],
       },
-      ['Karton mleka i dziesięć jajek.', 'Dziesięć kartonów mleka.', 'Jajka, jeśli nie ma mleka.'],
+      [
+        'Karton mleka i dziesięć jajek.',
+        'Dziesięć kartonów mleka, jeśli są jajka.',
+        'Dziesięć jajek zamiast mleka.',
+      ],
       0,
       ['Представь её список покупок.', 'Imagine her shopping list.'],
       [
@@ -570,7 +582,7 @@ export const variants: Draft[][] = [
           'Prosiłam o golf, bo w garderobie jest zimno jak w lodówce. A ty mi kupujesz kij i piłeczki! Chodziło mi o sweter, kochany.',
         actor: 'bociana',
       },
-      ['Nowy samochód.', 'Sprzęt do gry.', 'Ciepłe ubranie.'],
+      ['Samochód marki Golf.', 'Zestaw do gry w golfa.', 'Ciepły sweter.'],
       2,
       [
         'У слова golf три значения. Какое спасёт от холода?',
@@ -590,9 +602,9 @@ export const variants: Draft[][] = [
           actor: 'rudek',
         },
         [
-          'Bo mała czarna to nie tylko kawa.',
-          'Bo na sukienkę wylała się kawa.',
-          'Bo pani prosiła go o radę.',
+          'Bo mała czarna ma dwa znaczenia.',
+          'Bo rozlał kawę na czarną sukienkę.',
+          'Bo ma kupić sukienkę na spotkanie.',
         ],
         0,
         [
@@ -712,6 +724,7 @@ export const words: Words = {
   'ale tu śmierdzi': ['как же тут воняет', 'it really stinks in here'],
   bank: ['банк', 'the bank'],
   'będzie bolało': ['будет больно', 'it will hurt'],
+  budzika: ['будильника', 'alarm clock'],
   były: ['были', 'there were'],
   chciała: ['хотела', 'wanted'],
   'chodzi mi': ['я имею в виду', 'I mean'],
@@ -751,6 +764,7 @@ export const words: Words = {
   'nam chodzi': ['нам нужно', 'we’re after'],
   nasi: ['наши', 'our team'],
   'o co pytała': ['о чём спрашивала', 'what did she ask about'],
+  okładka: ['обложка', 'the cover'],
   panną: ['незамужняя; Дева', 'single; a Virgo'],
   patrzy: ['смотрит', 'is looking'],
   perfumy: ['духи', 'perfume'],
@@ -776,6 +790,7 @@ export const words: Words = {
   tutaj: ['здесь', 'here'],
   uprzedziła: ['предупредила', 'warned'],
   'w weekendy': ['по выходным', 'at weekends'],
+  'w wiadomości': ['в сообщении', 'in the message'],
   wcześnie: ['рано', 'early'],
   wodzie: ['воде', 'the water'],
   wolę: ['предпочитаю, лучше', 'I’d rather'],
@@ -785,4 +800,5 @@ export const words: Words = {
   zimno: ['холодно', 'cold'],
   zjadł: ['съел', 'ate'],
   zostać: ['остаться', 'stay'],
+  została: ['осталась', 'was left'],
 };

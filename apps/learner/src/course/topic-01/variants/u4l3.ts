@@ -245,26 +245,35 @@ export const variants: Draft[][] = [
   [
     easier(
       scene(
-        'Która odpowiedź ma sens?',
-        { context: 'Dzień dobry, czy ogłoszenie o szczeniakach jest aktualne?' },
-        [
-          'Tak, wszystkie mają już nowy dom.',
-          'Nie, proszę przyjechać i wybrać.',
-          'Tak, został jeden, ten najgłośniejszy.',
-        ],
+        'Ile szczeniaków czeka jeszcze na nowy dom?',
+        {
+          lines: [
+            ['rudek', 'Dzień dobry, czy ogłoszenie o szczeniakach jest aktualne?'],
+            ['karolina', 'Z pięciu cztery mają już nowy dom. Kiedy może pan przyjechać?'],
+          ],
+        },
+        ['Cała piątka.', 'Cztery z pięciu.', 'Tylko jeden.'],
         2,
-        ['Остался ли хоть один щенок?', 'Is there a puppy left?'],
         [
-          'Ogłoszenie jest aktualne, пока хоть один щенок ждёт хозяина. Если дом есть у всех, оно уже nieaktualne.',
-          'The ad is aktualne as long as there’s a puppy left. Once they all have homes, it’s nieaktualne.',
+          'Сколько всего щенков и у скольких уже есть новый дом?',
+          'How many puppies were there, and how many have homes?',
+        ],
+        [
+          'Z pięciu cztery значит «из пяти четверо». Один щенок ещё ищет дом, поэтому объявление в силе, ogłoszenie jest aktualne.',
+          'Z pięciu cztery means “four out of five”. One puppy still needs a home, so the advert is still current, ogłoszenie jest aktualne.',
         ]
       )
     ),
     scene(
       'Kto powinien odpisać?',
       {
-        context:
-          'SMS od okulisty: „Przypominamy o jutrzejszej wizycie. Jeśli termin jest nieaktualny, prosimy odpisać. Dużymi literami”.',
+        lines: [
+          ['teodor', 'Mam jutro wolne. Czy muszę potwierdzić wizytę?'],
+          [
+            'rudek',
+            'SMS od okulisty: „Przypominamy o jutrzejszej wizycie. Jeśli termin jest nieaktualny, prosimy odpisać. Dużymi literami”.',
+          ],
+        ],
       },
       [
         'Ten, kto przyjdzie na wizytę.',
@@ -282,8 +291,13 @@ export const variants: Draft[][] = [
       scene(
         'Kiedy jest spotkanie?',
         {
-          context:
-            'Wiadomość na grupie: „Jeśli do środy nikt się nie odezwie, piątek jest aktualny. Jeśli komuś nie pasuje, przekładamy na sobotę, chyba że będzie padać. Wtedy widzimy się za tydzień. Schemat w załączniku”. Jest czwartek. Nikt się nie odezwał.',
+          lines: [
+            ['teodor', 'Na sobotę zapowiadają deszcz. Mam zmienić plany?'],
+            [
+              'rudek',
+              'Wiadomość na grupie: „Jeśli do środy nikt się nie odezwie, piątek jest aktualny. Jeśli komuś nie pasuje, przekładamy na sobotę, chyba że będzie padać. Wtedy widzimy się za tydzień. Schemat w załączniku”. Jest czwartek. Nikt się nie odezwał.',
+            ],
+          ],
         },
         ['W piątek.', 'W sobotę.', 'Za tydzień.'],
         0,
@@ -713,6 +727,7 @@ export const words: Words = {
   'co zrobił': ['что сделал', 'what did … do'],
   'coś wypadło': ['появились срочные дела', 'something’s come up'],
   czosnek: ['чеснок', 'garlic'],
+  dom: ['дом', 'house'],
   'drodzy państwo': ['уважаемые дамы и господа', 'ladies and gentlemen'],
   'druga połowa': ['вторая половина', 'the other half'],
   'dużymi literami': ['крупными буквами', 'in big letters'],
@@ -720,6 +735,7 @@ export const words: Words = {
   głodny: ['голоден', 'hungry'],
   'ile wykładów': ['сколько лекций', 'how many lectures'],
   jadłem: ['я ел', 'I’ve eaten'],
+  'jak najbardziej': ['ещё как, конечно', 'absolutely'],
   jeśli: ['если', 'if'],
   jogę: ['йогу', 'yoga'],
   jutrzejszej: ['завтрашнем', 'tomorrow’s'],
@@ -727,6 +743,7 @@ export const words: Words = {
   komuś: ['кому-то', 'somebody'],
   'konkurs jedzenia pierogów': ['конкурс по поеданию вареников', 'the pierogi-eating contest'],
   'kończę pączka': ['доедаю пончик', 'I’m finishing my doughnut'],
+  mają: ['есть (у них)', 'have'],
   mama: ['мама', 'Mum'],
   'miał się odbyć': ['должна была состояться', 'was due to take place'],
   mistrz: ['чемпион', 'the champion'],
@@ -746,17 +763,21 @@ export const words: Words = {
   ogłoszenie: ['объявление', 'the ad'],
   okulisty: ['окулиста', 'the eye doctor'],
   piątku: ['пятницы', 'Friday'],
+  pięciu: ['пять', 'five'],
   pływa: ['плавает', 'is swimming'],
   poduszką: ['подушкой', 'my pillow'],
   połowie: ['половине', 'half'],
   poniedziałku: ['понедельника', 'Monday'],
   poniedziałkowy: ['лекцию в понедельник', 'Monday’s'],
+  potwierdzić: ['подтвердить', 'to confirm'],
   powinien: ['должен', 'should'],
   przekładam: ['переношу', 'I’m moving'],
   przełożonym: ['начальником', 'my boss'],
   'przesuńmy o': ['давай сдвинем на', 'let’s move by'],
   przesuwa: ['сдвигает', 'is moving'],
   przesuwam: ['сдвигаю', 'I’m moving'],
+  przyjdź: ['приходи', 'come'],
+  przyjechać: ['приехать', 'to come'],
   przypominamy: ['напоминаем', 'this is a reminder'],
   randkę: ['свидание', 'a date'],
   rozmowę: ['разговор', 'my talk'],
@@ -767,6 +788,7 @@ export const words: Words = {
   'się nie odezwie': ['не отзовётся', 'gets in touch'],
   sms: ['СМС', 'a text'],
   szczeniakach: ['щенках', 'the puppies'],
+  szczeniaków: ['щенков', 'puppies'],
   szybciej: ['быстрее', 'faster'],
   środy: ['среды', 'Wednesday'],
   udaje: ['делает вид', 'is pretending'],
@@ -777,6 +799,7 @@ export const words: Words = {
   wigilię: ['ужин в сочельник', 'Christmas Eve supper'],
   wizycie: ['приёме', 'the appointment'],
   'wszystkim jedenastu': ['у всех одиннадцати', 'for all eleven of you'],
+  zapowiadają: ['обещают (о погоде)', 'they’re forecasting'],
   zaś: ['же, а', 'however'],
   żebyśmy: ['чтобы мы', 'us to'],
 };

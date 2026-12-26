@@ -36,7 +36,7 @@ export const debut: Debut = {
       ]
     ),
     meaning(
-      'Co wynika ze słów Bociany?',
+      'Kto uważa, że trzeba otworzyć drzwi?',
       {
         lines: [
           ['bociana', 'Zgubiłam klucz, a za godzinę śpiewam!'],
@@ -45,11 +45,11 @@ export const debut: Debut = {
         ],
       },
       'nie chodzi mi o',
-      ['Bociana nigdzie nie idzie.', 'Drzwi się nie otwierają.', 'Dzejson źle ją zrozumiał.'],
+      ['Tylko Bociana.', 'Oboje.', 'Tylko Dzejson.'],
       2,
       [
-        'Кто-нибудь здесь собирается ходить? Посмотри на слова после chodzi.',
-        'Is anybody going anywhere? Look at what follows chodzi.',
+        'Что Бочана говорит о двери в последней реплике?',
+        'What does Bociana say about the door in her last line?',
       ],
       [
         'Nie chodzi mi o… – «я не о том». Дверь ни при чём, но Джейсон уже разбегается.',

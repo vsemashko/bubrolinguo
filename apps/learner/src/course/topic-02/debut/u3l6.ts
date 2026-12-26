@@ -14,7 +14,7 @@ export const debut: Debut = {
   listening: { first: [1, 5], again: [2, 7] },
   tasks: [
     meaning(
-      'Co planuje Teodor?',
+      'Kiedy po raz pierwszy ma być cicho według regulaminu?',
       {
         lines: [
           [
@@ -25,12 +25,15 @@ export const debut: Debut = {
         ],
       },
       'słychać',
-      ['W nocy wszyscy będą cicho.', 'W nocy wszyscy wyjdą.', 'Nikt nie będzie go słuchać.'],
+      ['Dziś po 22.00.', 'Jutro po 22.00.', 'Dziś po 23.00.'],
       0,
-      ['Посмотри на гласную: słychać или słuchać?', 'Look at the vowel: słychać or słuchać?'],
       [
-        'Nie będzie słychać – «не будет слышно»: меняется только być. Кого не слышно, стоит в родительном: nikogo.',
-        'Nie będzie słychać: there’ll be nothing to hear. Słychać itself never changes, only być does.',
+        'Обрати внимание на день после od и время после po.',
+        'Listen for the day after od and the time after po.',
+      ],
+      [
+        'Nikogo nie będzie słychać значит «никого не будет слышно». Тишина после десяти начинается уже сегодня (od dziś).',
+        'Nikogo nie będzie słychać means “no one will be heard”. The rule about keeping quiet after ten starts today (od dziś).',
       ]
     ),
     scene(

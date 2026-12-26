@@ -13,6 +13,7 @@ import {
 } from '../concert/schema.ts';
 import type { Unit } from './course.ts';
 import { aims } from './continuations.ts';
+import { targets } from './listening.ts';
 import { FACT, UNKNOWN } from './story-check.ts';
 
 /** Russian and English. */
@@ -382,9 +383,10 @@ export type Debut = {
 /** A listening question needs a complete scene the learner can also read. */
 function byEar(t: Task): Task {
   if (t.kind !== 'choice' || t.fill) return t;
-  if (t.lines || t.listen) return { ...t, byEar: true };
+  const hearing = { byEar: true, transcribe: targets[t.id] } as const;
+  if (t.lines || t.listen) return { ...t, ...hearing };
   if (typeof t.context !== 'string') return t;
-  return { ...t, byEar: true, listen: t.context, actor: companion(t), context: undefined };
+  return { ...t, ...hearing, listen: t.context, actor: companion(t), context: undefined };
 }
 
 /** All variants at the same place have the same listening or reading mode. */

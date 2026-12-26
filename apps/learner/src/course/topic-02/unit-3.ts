@@ -97,8 +97,13 @@ const polite = lesson(
     meaning(
       'Co zrobiliśmy z muzyką?',
       {
-        context:
-          'Od dwudziestej drugiej jest cisza nocna, więc ściszyliśmy muzykę i tańczymy w skarpetkach.',
+        lines: [
+          ['teodor', 'Już po dziesiątej. Skończyliście tańczyć?'],
+          [
+            'bociana',
+            'Od dwudziestej drugiej jest cisza nocna, więc ściszyliśmy muzykę i tańczymy w skarpetkach.',
+          ],
+        ],
       },
       'ściszyliśmy',
       ['Wyłączyliśmy ją.', 'Zrobiliśmy ciszej.', 'Zmieniliśmy ją na inną.'],
@@ -293,17 +298,25 @@ const practice = lesson(
       ]
     ),
     scene(
-      'Co zrobili inni pasażerowie?',
+      'Kto poprosił pasażera o ciszę?',
       {
-        context:
-          'W autobusie ktoś całą drogę głośno rozmawiał przez telefon i nikt nie zwrócił mu uwagi. Kierowca nawet ściszył radio.',
+        lines: [
+          ['karolina', 'I co, kierowca go uciszył?'],
+          [
+            'teodor',
+            'W autobusie ktoś całą drogę głośno rozmawiał przez telefon i nikt nie zwrócił mu uwagi. Kierowca nawet ściszył radio.',
+          ],
+        ],
       },
-      ['Nie zauważyli go.', 'Poprosili go o ciszę.', 'Słuchali i milczeli.'],
+      ['Kierowca autobusu.', 'Kilku pasażerów.', 'Nikt w autobusie.'],
       2,
-      ['Uwaga здесь – не внимание, а замечание.', 'Uwaga is a remark here, not attention.'],
       [
-        'Zwrócić komuś uwagę – сделать замечание. Обратить внимание – zwrócić uwagę na kogoś. А водителю, похоже, было интересно.',
-        'Zwrócić komuś uwagę is to ask someone to stop. To notice someone is zwrócić uwagę na kogoś. The driver clearly wanted to hear the rest.',
+        'Кто сделал замечание, а кто просто убавил громкость радио?',
+        'Who spoke up and who just turned down the radio?',
+      ],
+      [
+        'Nikt nie zwrócił mu uwagi значит «никто не сделал ему замечания». Водитель сделал тише только радио.',
+        'Nikt nie zwrócił mu uwagi means “nobody told him off”. The driver turned down the radio and let the conversation go on.',
       ]
     ),
     tiles(
@@ -637,17 +650,25 @@ const final = lesson(
       ]
     ),
     scene(
-      'Co robi sąsiad, kiedy dzwoni budzik?',
+      'Kto wstaje od razu, kiedy dzwoni budzik?',
       {
-        context:
-          'Dzień dobry! Przepraszam, że piszę, ale codziennie o piątej rano słychać u mnie Pana budzik. Dzwoni pół godziny. Ja wstaję od razu. Czy Pan też by mógł? Sąsiadka z dołu',
+        lines: [
+          [
+            'szarlotka',
+            'Dzień dobry! Przepraszam, że piszę, ale codziennie o piątej rano słychać u mnie Pana budzik. Dzwoni pół godziny. Ja wstaję od razu. Czy Pan też by mógł? Sąsiadka z dołu',
+          ],
+          ['dzejson', 'A ja go nawet nie słyszę! Może ona mnie obudzi?'],
+        ],
       },
-      ['Od razu wstaje.', 'Dzwoni do sąsiadki.', 'Śpi dalej.'],
+      ['Oboje sąsiedzi.', 'Tylko sąsiad.', 'Tylko sąsiadka.'],
       2,
-      ['Почему будильник звонит целых полчаса?', 'Why does the alarm ring for a whole half hour?'],
       [
-        'Всё на месте: извинение, факт, просьба. Только просит соседка не о тишине, а о том, чтобы и он наконец вставал.',
-        'It’s all there: sorry, fact, request. Only she isn’t asking for quiet, she’s asking him to get up as well.',
+        'Кто подписал записку со словами ja wstaję od razu?',
+        'Who signed the note that says ja wstaję od razu?',
+      ],
+      [
+        'Соседка снизу сразу встаёт и просит соседа делать то же самое. А он отвечает, что даже не слышит будильника.',
+        'The downstairs neighbour gets up immediately and asks the man upstairs to do the same. He says he can’t even hear the alarm.',
       ]
     ),
     gap(
@@ -798,12 +819,15 @@ const final = lesson(
           'Panie Dzejsonie, nożyczki rozumiem. Suszarkę też rozumiem. Ale czy mógłby pan oddychać trochę ciszej?',
         actor: 'rudek',
       },
-      ['Oddech Dzejsona.', 'Hałas suszarki.', 'Dźwięk nożyczek.'],
+      ['Oddech Dzejsona.', 'Kroki Dzejsona.', 'Gwizdanie Dzejsona.'],
       0,
-      ['Что он говорит после ale?', 'What does he say after ale?'],
       [
-        'Nożyczki rozumiem – ножницы я ещё понимаю. Просьба идёт после ale: oddychać ciszej, дышать тише.',
-        'Nożyczki rozumiem: the scissors, fair enough. The request comes after ale: oddychać ciszej, to breathe more quietly.',
+        'Сначала Рудек перечисляет звуки, с которыми готов мириться. Дослушай просьбу после ale.',
+        'Rudek first lists the sounds he can live with. Listen for his request after ale.',
+      ],
+      [
+        'Czy mógłby pan oddychać trochę ciszej? — «Не могли бы вы дышать чуть потише?» Ножницы и фен Рудек ещё готов терпеть.',
+        'Czy mógłby pan oddychać trochę ciszej? means “Could you breathe a little more quietly?” Rudek can live with the scissors and the hairdryer.',
       ]
     ),
     tiles(
@@ -1412,7 +1436,6 @@ export const words: Words = {
   gość: ['гость', 'guest'],
   'gram już trzecią godzinę': ['играю уже третий час', 'I’ve been playing for over two hours'],
   hałasować: ['шуметь', 'making noise'],
-  'inni pasażerowie': ['другие пассажиры', 'the other passengers'],
   klaskać: ['хлопать', 'clap'],
   kołysankę: ['колыбельную', 'a lullaby'],
   'koncert życzeń': ['концерт по заявкам', 'the request show'],
@@ -1468,6 +1491,7 @@ export const words: Words = {
   'pana budzik': ['ваш будильник', 'your alarm clock'],
   'pani bociano': ['пани Бочана', 'Ms Bociana'],
   'pani muzykę': ['вашу музыку', 'your music'],
+  pasażera: ['пассажира', 'passenger'],
   perkusję: ['барабанную установку', 'a drum kit'],
   pilota: ['пульт', 'the remote'],
   'po tygodniu': ['через неделю', 'after a week'],
@@ -1497,6 +1521,7 @@ export const words: Words = {
   'siedemdziesiąt dwa i pół': ['семьдесят два с половиной', 'seventy-two and a half'],
   'skarży się': ['жалуется', 'is complaining'],
   'skąd wiemy': ['откуда мы знаем', 'how do we know'],
+  skończyliście: ['вы закончили', 'have you finished'],
   'słabo cię słychać': ['тебя плохо слышно', 'I can barely hear you'],
   słuchawki: ['наушники', 'headphones'],
   słyszałam: ['я слышала', 'I heard'],
@@ -1509,6 +1534,7 @@ export const words: Words = {
   ściszyć: ['сделать тише', 'turn down'],
   uciszyć: ['заставить замолчать', 'to silence'],
   mocny: ['сильный', 'strong'],
+  uciszył: ['заставил замолчать', 'got him to be quiet'],
   'własni sąsiedzi': ['собственные соседи', 'my own neighbours'],
   'uważają mnie za': ['считают меня', 'consider me'],
   przyjęła: ['приняла', 'took, received'],

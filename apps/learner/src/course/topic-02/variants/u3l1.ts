@@ -309,7 +309,12 @@ export const variants: Draft[][] = [
     easier(
       meaning(
         'Czego chce żona?',
-        { context: 'Żona do męża: „Ścisz telewizor! Kot już śpi”.' },
+        {
+          lines: [
+            ['rudek', 'Żona do męża: „Ścisz telewizor! Kot już śpi”.'],
+            ['dzejson', 'A kto ściszy kota, jak zacznie chrapać?'],
+          ],
+        },
         'ścisz',
         [
           'Żeby telewizor grał ciszej.',
@@ -330,8 +335,13 @@ export const variants: Draft[][] = [
     meaning(
       'Dlaczego usłyszeli to wszyscy goście?',
       {
-        context:
-          'Na weselu DJ ściszył muzykę akurat wtedy, kiedy krzyczałam do siostry: „Daję im rok!”',
+        lines: [
+          ['szarlotka', 'A skąd młodzi wiedzą, co o nich myślisz?'],
+          [
+            'karolina',
+            'Na weselu DJ ściszył muzykę akurat wtedy, kiedy krzyczałam do siostry: „Daję im rok!”',
+          ],
+        ],
       },
       'ściszył',
       ['DJ podał jej mikrofon.', 'Nagle zrobiło się ciszej.', 'Siostra im to powtórzyła.'],
@@ -349,9 +359,13 @@ export const variants: Draft[][] = [
       meaning(
         'Po co na telefonie leżą książki?',
         {
-          listen:
-            'Przepraszam państwa, to tylko mój telefon. Nie umiem go ściszyć, więc położyłem na nim trzy encyklopedie.',
-          actor: 'professor',
+          lines: [
+            ['karolina', 'Panie profesorze, czy to alarm?'],
+            [
+              'professor',
+              'Przepraszam państwa, to tylko mój telefon. Nie umiem go ściszyć, więc położyłem na nim trzy encyklopedie.',
+            ],
+          ],
         },
         'ściszyć',
         ['Żeby nikt go nie zabrał.', 'Żeby nie spadł ze stołu.', 'Żeby nie dzwonił tak głośno.'],
@@ -748,22 +762,21 @@ export const variants: Draft[][] = [
     ),
     harder(
       scene(
-        'Skąd pan Rudek wie o urodzinach?',
+        'Jak długo pan Rudek słyszał imprezę?',
         {
           listen:
             'Dzień dobry, panie Dzejsonie. Słyszałem, że ma pan urodziny. Cały dom słyszał. Od północy do szóstej. Sto lat.',
           actor: 'rudek',
         },
-        [
-          'Dostał zaproszenie na tort.',
-          'Powiedział mu o nich sąsiad.',
-          'Słyszał imprezę całą noc.',
-        ],
+        ['Cztery godziny.', 'Osiem godzin.', 'Sześć godzin.'],
         2,
-        ['Слово słyszałem здесь стоит понять буквально.', 'Take słyszałem literally here.'],
         [
-          'Słyszałem, że… – обычно «мне сказали, что…». Но Рудек слышал сам, шесть часов подряд. Просьбы нет, зато есть сухое sto lat.',
-          'Słyszałem, że… is “I hear that…”, and for six hours he really did. There’s no request, just a very dry sto lat, “happy birthday”.',
+          'Рудек называет начало и конец праздника. От какого часа он считает?',
+          'Rudek gives the start and end of the party. What time does he count from?',
+        ],
+        [
+          'Od północy do szóstej значит «с полуночи до шести». Во всём доме было слышно, как Джейсон празднует день рождения, целых шесть часов.',
+          'Od północy do szóstej means “from midnight to six”. The whole building could hear the party for six hours.',
         ]
       )
     ),
@@ -773,9 +786,11 @@ export const variants: Draft[][] = [
 /** Translations of words that are not in words.ts yet. */
 export const words: Words = {
   'akurat wtedy, kiedy': ['как раз когда', 'just when'],
+  alarm: ['сигнализация', 'the alarm'],
   'bo ryby uciekną': ['а то рыбы уплывут', 'or the fish will get away'],
   but: ['ботинок', 'a shoe'],
   'chcesz spać': ['хочешь спать', 'you want to sleep'],
+  chrapać: ['храпеть', 'to snore'],
   'co wieczór': ['каждый вечер', 'every evening'],
   'czekamy na drugi': ['ждём второй', 'we wait for the other one'],
   'daję im rok': ['даю им год', 'I give them a year'],
@@ -790,6 +805,7 @@ export const words: Words = {
   'dzwoni z biura': ['звонит из офиса', 'is calling from the office'],
   encyklopedie: ['энциклопедии', 'encyclopaedias'],
   'gra na akordeonie': ['играет на аккордеоне', 'is playing the accordion'],
+  imprezę: ['вечеринку', 'the party'],
   'jak się czuje': ['как себя чувствует', 'how does … feel'],
   'jak się gotuje wodę': ['как кипятят воду', 'how do you boil water'],
   'jest północ': ['полночь', 'it’s midnight'],
@@ -803,6 +819,7 @@ export const words: Words = {
   'leżą książki': ['лежат книги', 'are the books lying'],
   'lubisz sąsiada': ['сосед тебе нравится', 'you like the neighbour'],
   'ma pan urodziny': ['у вас день рождения', 'it’s your birthday'],
+  'młodzi wiedzą': ['молодожёны знают', 'the newlyweds know'],
   'na nim': ['на нём', 'on it'],
   'na telefonie': ['на телефоне', 'on top of the phone'],
   'na weselu': ['на свадьбе', 'at a wedding'],
@@ -816,7 +833,6 @@ export const words: Words = {
   niczego: ['ничего', 'anything'],
   'o co chodziło': ['в чём было дело', 'what was it about'],
   'o mnie': ['обо мне', 'about me'],
-  'o urodzinach': ['о дне рождения', 'about the birthday'],
   'od północy': ['с полуночи', 'from midnight'],
   położyłem: ['я положил', 'I’ve put'],
   pomyśli: ['подумает', 'will think'],
@@ -829,6 +845,7 @@ export const words: Words = {
   'starszy pan': ['пожилой мужчина', 'an elderly man'],
   'swój numer telefonu': ['свой номер телефона', 'my phone number'],
   ścisz: ['сделай потише', 'turn down'],
+  ściszy: ['сделает потише', 'will turn down'],
   'tę kartkę': ['эту записку', 'this note'],
   'tę małpkę': ['эту обезьянку', 'this monkey'],
   'to znaczy': ['это значит', 'it means'],

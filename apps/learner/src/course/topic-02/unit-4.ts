@@ -81,18 +81,26 @@ const turns = lesson(
       ]
     ),
     meaning(
-      'Co mówi pacjent?',
+      'Co mówi pierwsza pacjentka?',
       {
-        context:
-          'W przychodni: „Przepraszam panią, teraz moja kolej. Stoję w tej kolejce od ósmej, a pani dopiero przyszła”.',
+        lines: [
+          [
+            'karolina',
+            'W przychodni: „Przepraszam panią, teraz moja kolej. Stoję w tej kolejce od ósmej, a pani dopiero przyszła”.',
+          ],
+          ['szarlotka', 'A ta druga pani na to: „Ja tylko po receptę!”'],
+        ],
       },
       'moja kolej',
-      ['Teraz ja wchodzę do lekarza.', 'Pani może wejść pierwsza.', 'Zaraz mam pociąg.'],
+      ['Teraz powinnam wejść ja.', 'Może pani wejść przede mną.', 'Proszę, wejdźmy razem.'],
       0,
-      ['Кто пришёл раньше: он или она?', 'Who got here first, him or her?'],
       [
-        'Moja kolej – моя очередь, мой черёд. Kolejka – очередь из людей, а ещё kolej – это железная дорога.',
-        'Moja kolej is “my turn”. A kolejka is a queue of people, and kolej is also the railway.',
+        'Одна женщина ждёт с восьми, вторая пришла за рецептом. Какая из них говорит moja kolej?',
+        'One woman has been waiting since eight. The other needs a prescription. Which one says moja kolej?',
+      ],
+      [
+        'Teraz moja kolej значит «сейчас моя очередь». Первая пациентка стоит в очереди с восьми и хочет войти раньше той, кто только что пришёл.',
+        'Teraz moja kolej means “it’s my turn now”. The first patient has been waiting since eight and wants to go in before the woman who just arrived.',
       ]
     ),
     tiles(
@@ -313,8 +321,13 @@ const practice = lesson(
     scene(
       'Co zrobił mąż?',
       {
-        context:
-          'Żona: „Obiecałeś, że się zmienisz i zaczniesz odkurzać!” Mąż: „Przecież się zamieniłem. Dziś odkurza syn”.',
+        lines: [
+          ['szarlotka', 'Znasz jakiś dowcip o sprzątaniu?'],
+          [
+            'teodor',
+            'Żona: „Obiecałeś, że się zmienisz i zaczniesz odkurzać!” Mąż: „Przecież się zamieniłem. Dziś odkurza syn”.',
+          ],
+        ],
       },
       ['Oddał synowi swoją kolej.', 'Stał się lepszym mężem.', 'Odkurzył dom razem z synem.'],
       0,
@@ -705,13 +718,17 @@ const final = lesson(
       ]
     ),
     scene(
-      'Co Teodor znajdzie w kuchni?',
+      'Ile tortu zostało dla Teodora?',
       {
-        actor: 'szarlotka',
-        listen:
-          'Teodorze, tu Szarlotka. Upiekłam dla ciebie tort! Długo nie wracałeś, więc zjadłam go za ciebie. Był pyszny!',
+        lines: [
+          [
+            'szarlotka',
+            'Teodorze, tu Szarlotka. Upiekłam dla ciebie tort! Długo nie wracałeś, więc zjadłam go za ciebie. Był pyszny!',
+          ],
+          ['teodor', 'To po co mi teraz te wszystkie świeczki?'],
+        ],
       },
-      ['Cały tort.', 'Połowę tortu.', 'Pusty talerz.'],
+      ['Cały tort.', 'Połowa tortu.', 'Ani kawałka.'],
       2,
       [
         'Dla ciebie и za ciebie – не одно и то же.',
@@ -1549,6 +1566,7 @@ export const words: Words = {
   domofonie: ['домофоне', 'the intercom'],
   'dopiero przyszła': ['только что пришли', 'have only just come'],
   dorzucam: ['добавлю', 'I’ll throw in'],
+  dowcip: ['шутка', 'joke'],
   duża: ['большая', 'big'],
   dyżur: ['дежурство', 'duty, a shift'],
   dzejsonem: ['Джейсоном', 'Dzejson'],
@@ -1595,6 +1613,7 @@ export const words: Words = {
   'nie można': ['нельзя', 'you can’t'],
   'nie oszukuj': ['не жульничай', 'don’t cheat'],
   numerek: ['талончик', 'a queue ticket'],
+  'o sprzątaniu': ['об уборке', 'about cleaning'],
   'o tym': ['об этом', 'about it'],
   obiecałeś: ['ты обещал', 'you promised'],
   'od miesiąca': ['уже месяц', 'for a month'],
@@ -1609,8 +1628,10 @@ export const words: Words = {
   państwo: ['вы (вежливо, к нескольким)', 'you (politely, to several people)'],
   parasol: ['зонт', 'umbrella'],
   pełny: ['полный', 'full'],
+  'pierwsza pacjentka': ['первая пациентка', 'the first patient'],
   pije: ['пьёт', 'is drinking'],
   pływają: ['плавают', 'are floating'],
+  'po receptę': ['за рецептом', 'to get a prescription'],
   podlałam: ['я полила', 'I’ve watered'],
   podłodze: ['полу', 'the floor'],
   porozmawiamy: ['поговорим', 'we’ll talk'],
@@ -1649,11 +1670,13 @@ export const words: Words = {
   'szukać dalej': ['искать дальше', 'keep looking'],
   'szukają państwo': ['вы ищете', 'are you looking for'],
   śpimy: ['мы спим', 'we’ve been sleeping'],
+  świeczki: ['свечки', 'candles'],
   'tablicę ogłoszeń': ['доску объявлений', 'the notice board'],
   tej: ['этой', 'this'],
   'to ja': ['это я', 'is me'],
   'to nie zupa': ['это не суп', 'isn’t soup'],
   tomek: ['Томек', 'Tomek'],
+  tortu: ['торт, торта', 'cake'],
   twoją: ['твоё', 'your'],
   'tylko dlaczego': ['только почему', 'but why'],
   ugotować: ['сварить', 'cook'],

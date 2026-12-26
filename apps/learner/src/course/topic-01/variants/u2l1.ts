@@ -7,14 +7,19 @@ export const variants: Draft[][] = [
   [
     easier(
       meaning(
-        'Co mówi mama?',
-        { context: 'Prezenty otwieramy dopiero wieczorem!' },
+        'Kiedy Szarlotka może otworzyć pierwszy prezent?',
+        {
+          lines: [
+            ['szarlotka', 'A jak otworzę tylko jeden, zanim zjemy obiad?'],
+            ['karolina', 'Prezenty otwieramy dopiero wieczorem!'],
+          ],
+        },
         'dopiero',
-        ['Wieczorem będzie za późno.', 'Można otworzyć tylko jeden.', 'Przed wieczorem nie wolno.'],
+        ['Zaraz, przed obiadem.', 'Zaraz po obiedzie.', 'Wieczorem.'],
         2,
         [
-          'Дети уже тянутся к коробкам. Мама не против?',
-          'The kids are reaching for the boxes. Is Mum all right with that?',
+          'Сначала предлагают открыть один подарок. Какое условие ставит Каролина?',
+          'The request is to open just one present. What condition does Karolina set?',
         ],
         [
           'Dopiero wieczorem – только вечером, не раньше. Tylko jeden – другое «только»: один и не больше.',
@@ -23,12 +28,21 @@ export const variants: Draft[][] = [
       )
     ),
     meaning(
-      'Co mówi kierowca autokaru?',
-      { context: 'Następna toaleta jest dopiero za pięćdziesiąt kilometrów.' },
+      'Co Karolina mówi o trasie autokaru?',
+      {
+        lines: [
+          ['dzejson', 'Teraz nie wysiadam. Skorzystam z toalety na następnej stacji.'],
+          ['karolina', 'Następna toaleta jest dopiero za pięćdziesiąt kilometrów.'],
+        ],
+      },
       'dopiero',
-      ['Wcześniej nie będzie żadnej.', 'To jedyna toaleta na trasie.', 'To bliżej, niż myślicie.'],
+      [
+        'Do następnej toalety jest aż pięćdziesiąt kilometrów.',
+        'Pięćdziesiąt kilometrów temu minęli ostatnią toaletę.',
+        'Do następnej toalety zostało jeszcze piętnaście kilometrów.',
+      ],
       0,
-      ['Пассажирам радоваться или терпеть?', 'Good news for the passengers, or bad?'],
+      ['Вслушайся в число после dopiero za.', 'Listen for the number after dopiero za.'],
       [
         'Dopiero говорит и о расстоянии: ближе пятидесяти километров туалета нет. Придётся потерпеть.',
         'Dopiero works for distance too: no toilet for another fifty kilometres. Cross your legs!',
@@ -38,12 +52,16 @@ export const variants: Draft[][] = [
       meaning(
         'Co mówi Bociana o egzaminie?',
         {
-          listen:
-            'Egzamin na prawo jazdy zdałam dopiero za piątym razem. Egzaminator płakał ze szczęścia.',
-          actor: 'bociana',
+          lines: [
+            ['dzejson', 'Ja zdałem za trzecim razem. A ty?'],
+            [
+              'bociana',
+              'Egzamin na prawo jazdy zdałam dopiero za piątym razem. Egzaminator płakał ze szczęścia.',
+            ],
+          ],
         },
         'dopiero',
-        ['Pięć razy nie zdała.', 'Cztery razy nie zdała.', 'Ani razu nie zdała.'],
+        ['Nie zdała pięć razy z rzędu.', 'Nie zdała cztery razy.', 'Nie zdała tylko trzy razy.'],
         1,
         ['Сколько попыток было до удачной?', 'How many attempts came before the lucky one?'],
         [
@@ -491,12 +509,19 @@ export const variants: Draft[][] = [
       )
     ),
     meaning(
-      'Co wiemy o bracie?',
+      'Co wiemy o bracie Bociany?',
       { context: 'Mój brat już nie jest wegetarianinem. Wytrzymał trzy dni.' },
       'już nie',
-      ['Od dziś nie je mięsa.', 'Znowu je mięso.', 'Nigdy nie jadł mięsa.'],
+      [
+        'Przestał jeść mięso trzy dni temu.',
+        'Po trzech dniach zrezygnował z diety.',
+        'Dopiero za trzy dni przejdzie na dietę.',
+      ],
       1,
-      ['Что закончилось через три дня?', 'What came to an end after three days?'],
+      [
+        'Сравни, что было в эти три дня и что изменилось после них.',
+        'Compare those three days with what came afterwards.',
+      ],
       [
         'Już nie jest: он был вегетарианцем и перестал. Продержался всего три дня – wytrzymał trzy dni.',
         'Już nie jest: he was one, and now he isn’t. Wytrzymał trzy dni means he lasted three days.',
@@ -640,11 +665,13 @@ export const words: Words = {
   mleko: ['молоко', 'the milk'],
   młotkiem: ['молотком', 'with a hammer'],
   'na niego': ['на него', 'it, that number'],
+  następnej: ['следующей', 'next'],
   'nie żyją': ['умерли, их нет в живых', 'are dead, not alive'],
   obejrzał: ['посмотрел', 'watched'],
   obiecał: ['пообещал', 'promised'],
   omawialiśmy: ['мы обсуждали', 'we were discussing'],
   otwieramy: ['открываем', 'we’re opening'],
+  otworzysz: ['откроешь', 'you open'],
   pacjent: ['пациент', 'the patient'],
   'po co': ['зачем', 'what for'],
   'po terminie': ['просрочено', 'past its best-before date'],
@@ -656,12 +683,16 @@ export const words: Words = {
   punkt: ['пункт', 'item'],
   'sam w niej utknął': ['сам в нём застрял', 'got stuck in it himself'],
   'się psuje': ['ломается', 'keeps breaking down'],
+  'skorzystam z': ['воспользуюсь', 'I’ll use'],
+  stacji: ['заправке, станции', 'station'],
   starego: ['старого', 'the old one'],
   szef: ['начальник', 'the boss'],
   śniadanie: ['завтрак', 'breakfast'],
   talerz: ['тарелку', 'the plate'],
   tata: ['папа', 'Dad'],
   toaleta: ['туалет', 'toilet'],
+  toalety: ['туалет', 'a toilet'],
+  trasie: ['маршруте', 'route'],
   uderzył: ['ударил', 'hit'],
   uwierzył: ['поверил', 'he believed it'],
   używam: ['использую', 'I use'],
@@ -673,15 +704,19 @@ export const words: Words = {
   wracać: ['возвращаться', 'to come home'],
   wujek: ['дядя', 'uncle'],
   wychodzimy: ['выходим', 'we’re leaving'],
+  wysiadam: ['выхожу', 'I get off'],
   wysyłają: ['отправляют', 'they send'],
   wytrzymał: ['он продержался', 'he lasted'],
   'za pięćdziesiąt kilometrów': ['через пятьдесят километров', 'in fifty kilometres'],
   'za piątym razem': ['с пятого раза', 'at the fifth attempt'],
   'za młody': ['слишком молод', 'too young'],
+  'za trzecim razem': ['с третьего раза', 'on the third try'],
   zapisz: ['запиши', 'save, write down'],
   zdałam: ['я сдала', 'I passed'],
+  zdałem: ['я сдал', 'I passed'],
   zdejmij: ['сними', 'take off'],
   zdjęciu: ['фотографии', 'photo'],
   'ze szczęścia': ['от счастья', 'with joy'],
+  zjemy: ['съедим', 'we’ll eat'],
   zostawić: ['оставить', 'to leave'],
 };

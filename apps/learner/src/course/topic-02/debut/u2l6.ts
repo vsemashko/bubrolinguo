@@ -37,10 +37,12 @@ export const debut: Debut = {
       ]
     ),
     meaning(
-      'Co się na razie zmieniło na schodach?',
+      'Co Teodor zrobił w sprawie światła na schodach?',
       {
         lines: [
           ['karolina', 'Zrobiłeś coś z tym światłem na schodach?'],
+          ['teodor', 'Zaraz po śniadaniu…'],
+          ['karolina', 'Poszedłeś do pana Rudka?'],
           [
             'teodor',
             'Oczywiście. Zgłosiłem usterkę panu Rudkowi. Na piśmie, w dwóch egzemplarzach.',
@@ -48,15 +50,15 @@ export const debut: Debut = {
         ],
       },
       'zgłosiłem usterkę',
-      ['Nic.', 'Jest jaśniej.', 'Jest ciemniej.'],
+      ['Opisał awarię w piśmie.', 'Zadzwonił do pana Rudka.', 'Potwierdził naprawę na piśmie.'],
       0,
       [
-        'Теодор что-то починил или что-то сообщил?',
-        'Has Teodor done something to the light, or only said something about it?',
+        'Что именно Теодор сообщил Рудеку и в каком виде?',
+        'What did Teodor tell Rudek, and how did he do it?',
       ],
       [
-        'Zgłosić usterkę – сообщить о неисправности. Починить – naprawić, а до этого ещё далеко.',
-        'Zgłosić usterkę is only to report the fault. To repair it is naprawić, and that’s still a long way off.',
+        'Zgłosić usterkę значит «сообщить о неисправности». Теодор сделал это письменно (na piśmie), даже в двух экземплярах.',
+        'Zgłosić usterkę means to report a fault. Teodor did it in writing (na piśmie) and even made two copies.',
       ]
     ),
     tiles(
@@ -249,6 +251,7 @@ export const debut: Debut = {
 };
 
 export const words: Words = {
+  poszedłeś: ['ты пошёл', 'you went'],
   'brakuje mi dwóch sekund': ['мне не хватает двух секунд', 'I’m two seconds short'],
   'dołączam do listu': ['прилагаю к письму', 'is attached'],
   elektryk: ['электрик', 'the electrician'],
@@ -270,6 +273,7 @@ export const words: Words = {
   'światło świeci trzecią noc': ['свет горит третью ночь', 'the light’s been on three nights'],
   'tabelę z wynikami pomiarów': ['таблицу с результатами измерений', 'a table of my measurements'],
   'w dwóch egzemplarzach': ['в двух экземплярах', 'in two copies'],
+  'w sprawie światła': ['по поводу света', 'about the light'],
   'w tym czasie dojść': ['за это время дойти', 'get there in that time'],
   'w związku z tym': ['в связи с этим', 'for this reason'],
   włączyłem: ['я включил', 'I switched on'],
@@ -287,6 +291,5 @@ export const words: Words = {
   'nie śpię trzecią noc': ['не сплю третью ночь', 'my third night without sleep'],
   'zgłosiłem usterkę': ['я сообщил о неисправности', 'I’ve reported the fault'],
   'z gorącą zupą': ['с горячим супом', 'with hot soup'],
-  'co się na razie zmieniło': ['что пока изменилось', 'what has changed so far'],
   'zrobiłeś coś': ['ты что-то сделал', 'have you done anything'],
 };

@@ -255,43 +255,61 @@ export const variants: Draft[][] = [
   [
     easier(
       scene(
-        'Dlaczego lodówka nie chłodzi?',
+        'Co Szarlotka zauważa pod koniec rozmowy?',
         {
-          listen:
-            'Halo? Chcę zgłosić awarię! Lodówka w ogóle nie chłodzi! Tak, jest włączona! Drzwi? Ojej, są otwarte!',
-          actor: 'szarlotka',
+          lines: [
+            [
+              'szarlotka',
+              'Halo? Chcę zgłosić awarię! Lodówka w ogóle nie chłodzi! Tak, jest włączona! Drzwi? Ojej, są otwarte!',
+            ],
+            ['teodor', 'To może je zamkniemy, zanim wezwiemy serwis?'],
+          ],
         },
-        ['Jest wyłączona.', 'Jest już bardzo stara.', 'Ma otwarte drzwi.'],
+        ['Lodówka jest wyłączona.', 'Nie ma prądu.', 'Drzwi są otwarte.'],
         2,
-        ['О чём её под конец спросил мастер?', 'What did the repairman ask her about at the end?'],
         [
-          'W ogóle nie chłodzi – совсем не холодит. Холодильник исправен, просто кто-то слишком долго выбирал десерт.',
-          'W ogóle nie chłodzi: it isn’t cooling at all. There’s nothing wrong with the fridge. Somebody just took too long choosing a pudding.',
+          'Сначала Шарлотка проверяет, включён ли холодильник. Что она проверяет потом?',
+          'First Szarlotka checks whether the fridge is on. What does she check next?',
+        ],
+        [
+          'Jest włączona относится к холодильнику, он включён. А są otwarte относится к дверце, которая по-польски всегда во множественном числе — drzwi.',
+          'Jest włączona refers to the fridge, which is on. Są otwarte means the door is open. The Polish word for a door, drzwi, always takes the plural.',
         ]
       )
     ),
     scene(
-      'Dlaczego publiczność siedziała spokojnie?',
+      'Co pomyślała publiczność, kiedy zgasło światło?',
       {
-        listen:
-          'Kochani, co za awaria! W połowie arii zgasło światło, a ja śpiewałam dalej! Publiczność myślała, że to nowoczesna reżyseria!',
-        actor: 'bociana',
+        lines: [
+          ['dzejson', 'Kto wpadł na pomysł, żeby śpiewać po ciemku?'],
+          [
+            'bociana',
+            'Kochani, co za awaria! W połowie arii zgasło światło, a ja śpiewałam dalej! Publiczność myślała, że to nowoczesna reżyseria!',
+          ],
+        ],
       },
-      ['Bociana przestała śpiewać.', 'Myślała, że tak ma być.', 'Światło szybko wróciło.'],
+      ['To był koniec całej opery.', 'Tak miała wyglądać scena.', 'To był sygnał do przerwy.'],
       1,
-      ['За что публика приняла темноту?', 'What did the audience take the darkness for?'],
       [
-        'Nowoczesna reżyseria – современная постановка. Публика решила, что tak ma być, «так и задумано». Критики хвалили освещение.',
-        'Nowoczesna reżyseria is modern staging, so people thought that tak ma być, “it’s meant to be like that”. The critics loved the lighting.',
+        'Сама Бочана называет это аварией. Какую версию она приписывает зрителям?',
+        'Bociana calls it a fault. What explanation does she attribute to the audience?',
+      ],
+      [
+        'Publiczność myślała, że to nowoczesna reżyseria — публика решила, что так задумал режиссёр. Певица ведь продолжала петь в темноте.',
+        'Publiczność myślała, że to nowoczesna reżyseria means the audience took it for modern staging. The singer did carry on singing in the dark.',
       ]
     ),
     harder(
       scene(
         'Co jest nie tak z odkurzaczem?',
         {
-          listen:
-            'Dzień dobry. Kupiłem u państwa odkurzacz i chciałbym zgłosić usterkę. Apetyt ma doskonały. Na razie zjadł dwie skarpetki, pilota i trochę mojego ogona.',
-          actor: 'rudek',
+          lines: [
+            [
+              'rudek',
+              'Dzień dobry. Kupiłem u państwa odkurzacz i chciałbym zgłosić usterkę. Apetyt ma doskonały. Na razie zjadł dwie skarpetki, pilota i trochę mojego ogona.',
+            ],
+            ['karolina', 'Ma pan jeszcze paragon czy jego też zjadł?'],
+          ],
         },
         ['Wciąga nie tylko kurz.', 'W ogóle nie sprząta.', 'Jest o wiele za głośny.'],
         0,
@@ -782,19 +800,15 @@ export const variants: Draft[][] = [
           ['teodor', 'Dziś działa. Za pół roku może przestać.'],
         ],
       },
-      [
-        'Piec może się kiedyś zepsuć.',
-        'Piec przestał grzać we wtorek.',
-        'Fachowiec sam do niego zadzwonił.',
-      ],
+      ['Piec może się zepsuć.', 'Piec już się zepsuł.', 'Piec nie grzeje od pół roku.'],
       0,
       [
-        'Теодор думает о сегодняшнем дне или о будущем?',
-        'Is Teodor thinking about today or about the future?',
+        'Сравни, что Теодор говорит о печи сегодня и через полгода.',
+        'Compare what Teodor says about the boiler now and in six months.',
       ],
       [
-        'Może przestać – может перестать, а działać понятно и так. К хорошему мастеру записываются заранее, пока всё цело.',
-        'Może przestać: it may stop, and działać goes without saying. Good repairmen are booked up for months, so Teodor books first and waits for the fault.',
+        'Dziś działa значит «сегодня работает», а za pół roku może przestać — «через полгода может перестать». Столько и ждать мастера.',
+        'Dziś działa means “it works today”. Za pół roku może przestać means “in six months it might stop working”, just when the repairman is due.',
       ]
     ),
     harder(
@@ -868,8 +882,8 @@ export const words: Words = {
   palić: ['курить', 'smoking'],
   'pod naszym łóżkiem': ['под нашей кроватью', 'under our bed'],
   'po kierownika': ['за управляющим', 'for the manager'],
+  pomyślała: ['подумала', 'thought'],
   'są otwarte': ['открыта', 'is open'],
-  'siedziała spokojnie': ['спокойно сидела', 'sat there calmly'],
   'się dopinać': ['застёгиваться', 'doing up'],
   'się zepsuły': ['сломались', 'have broken'],
   spodnie: ['брюки', 'trousers'],
@@ -879,9 +893,12 @@ export const words: Words = {
   'tysiąc złotych': ['тысячу злотых', 'a thousand zlotys'],
   'w hotelu': ['в гостинице', 'at the hotel'],
   'w połowie arii': ['посреди арии', 'halfway through the aria'],
+  wezwiemy: ['вызовем', 'we’ll call'],
+  'wpadł na pomysł': ['придумал', 'came up with the idea'],
   'zadzwoniłem po': ['я вызвал', 'I’ve called in'],
   'zadzwonił po': ['вызвал', 'called in'],
   'zadzwoń po': ['вызови', 'get … to come'],
+  zamkniemy: ['закроем', 'we’ll close'],
   'zaraz po świętach': ['сразу после праздников', 'right after Christmas'],
   'zepsuła się winda': ['сломался лифт', 'the lift broke down'],
   'zepsuł się': ['сломался', 'broke'],

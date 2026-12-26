@@ -173,9 +173,9 @@ function written(o: Option, lang: Lang) {
 
 /** The exercises that went wrong: what it was about, what would have been right, and why. */
 export function slipsOf(s: Session, lang: Lang): Slip[] {
-  const wrong = new Set(s.log.filter((a) => a.verdict === 'retry').map((a) => a.id));
-  return [...wrong].map((id) => {
-    const t = currentTask({ ...s, queue: [id] });
+  const wrong = firsts(s.log.filter((a) => a.verdict === 'retry'));
+  return wrong.map(({ id, dictation, picks }) => {
+    const t = dictation ?? currentTask({ ...s, queue: [id] }, picks.length > 0);
     const why = local(t.why, lang);
     const right =
       'options' in t

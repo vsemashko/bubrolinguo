@@ -90,7 +90,12 @@ const given = lesson(
     ),
     meaning(
       'Co w końcu zrobiliśmy?',
-      { context: 'Ja chciałam w góry, on nad morze. Dogadaliśmy się: jedziemy nad jezioro.' },
+      {
+        lines: [
+          ['karolina', 'Macie już bilety w góry czy jednak nad morze?'],
+          ['bociana', 'Ja chciałam w góry, on nad morze. Dogadaliśmy się: jedziemy nad jezioro.'],
+        ],
+      },
       'dogadaliśmy się',
       ['Znaleźliśmy dobry kompromis.', 'Zgadliśmy, dokąd jechać.', 'Pokłóciliśmy się o urlop.'],
       0,
@@ -278,15 +283,23 @@ const practice = lesson(
     scene(
       'Dlaczego Natalia nie chce płacić?',
       {
-        context:
-          'Dzień dobry! Okno w kuchni się nie zamyka i od wczoraj mieszka z nami gołąb. Na zdjęciach z pierwszego dnia widać, że już wtedy było zepsute. Skoro tak, to chyba nie powinniśmy płacić za naprawę. Natalia',
+        lines: [
+          ['teodor', 'Właściciel mówi, że to wina ptaka. Co mu odpisała Natalia?'],
+          [
+            'szarlotka',
+            'Dzień dobry! Okno w kuchni się nie zamyka i od wczoraj mieszka z nami gołąb. Na zdjęciach z pierwszego dnia widać, że już wtedy było zepsute. Skoro tak, to chyba nie powinniśmy płacić za naprawę. Natalia',
+          ],
+        ],
       },
-      ['Okno nie zamykało się od początku.', 'Okno zepsuł gołąb.', 'Okno jest już bardzo stare.'],
+      ['Okno już było zepsute.', 'Okno zepsuł właściciel.', 'Naprawa będzie za droga.'],
       0,
-      ['Что видно на фотографиях из первого дня?', 'What do the photos from the first day show?'],
       [
-        'Już wtedy – «уже тогда», в первый же день. Значит, платить должен хозяин. А голубь ни при чём: он просто увидел открытое окно и свой шанс.',
-        'Już wtedy: even back then, on day one. So the bill is for the landlord. The pigeon is innocent. It simply saw an opening.',
+        'Сравни две даты. Когда сделаны фотографии и когда поселился голубь?',
+        'Compare the dates. When were the photos taken and when did the pigeon arrive?',
+      ],
+      [
+        'Już wtedy значит «уже тогда». На снимках первого дня видно, что окно сломано, а голубь поселился только вчера.',
+        'Już wtedy means “even then”. The day-one photos show a broken window. The pigeon only moved in yesterday.',
       ]
     ),
     tiles(
@@ -739,8 +752,13 @@ const final = lesson(
     scene(
       'O co chodzi Piotrowi?',
       {
-        context:
-          'Sąsiedzi! Umawialiśmy się, że odśnieżamy na zmianę, i dziś moja kolej. Niestety śnieg leży przed domem, a ja w łóżku z gorączką. Kto się ze mną zamieni? Skoro i tak leżę, to mogę w zamian popilnować waszych kotów. One też głównie leżą. Piotr z parteru',
+        lines: [
+          ['szarlotka', 'Szukam kogoś do kotów na dziś. Co napisał Piotr?'],
+          [
+            'dzejson',
+            'Sąsiedzi! Umawialiśmy się, że odśnieżamy na zmianę, i dziś moja kolej. Niestety śnieg leży przed domem, a ja w łóżku z gorączką. Kto się ze mną zamieni? Skoro i tak leżę, to mogę w zamian popilnować waszych kotów. One też głównie leżą. Piotr z parteru',
+          ],
+        ],
       },
       [
         'Żeby ktoś odśnieżył za niego.',
@@ -1680,6 +1698,7 @@ export const words: Words = {
   kaucji: ['залог', 'the deposit'],
   kieszeni: ['кармане', 'my pocket'],
   klucz: ['ключ', 'key'],
+  'kogoś do kotów': ['кого-нибудь присмотреть за котами', 'someone to look after the cats'],
   kolacji: ['ужин', 'dinner'],
   kran: ['кран', 'the tap'],
   kuchnię: ['кухню', 'kitchen'],
@@ -1695,6 +1714,7 @@ export const words: Words = {
   lubią: ['любят', 'they like'],
   łazience: ['ванной', 'the bathroom'],
   'ma dwa metry': ['ростом два метра', 'is two metres tall'],
+  macie: ['у вас есть', 'do you have'],
   małe: ['маленькая', 'small'],
   'mieć telefonu': ['иметь телефон', 'to have a phone'],
   'mieszka z nami': ['с нами живёт', 'has been living with us'],
@@ -1723,6 +1743,7 @@ export const words: Words = {
   'o co chodzi piotrowi': ['чего хочет Пётр', 'what does Piotr want'],
   'o piątej': ['в пять', 'at five'],
   'o tej zgodzie': ['об этом согласии', 'about this agreement'],
+  odpisała: ['ответила', 'wrote back'],
   'oglądam mieszkanie': ['смотрю квартиру', 'I’m viewing a flat'],
   oddałam: ['я сдала', 'I took back'],
   'oddaje się': ['возвращают', 'you give back'],
@@ -1806,6 +1827,7 @@ export const words: Words = {
   'w zamian': ['взамен', 'in return'],
   'waszych kotów': ['вашими котами', 'your cats'],
   widać: ['видно', 'you can see'],
+  'wina ptaka': ['вина птицы', 'the bird’s fault'],
   właściciel: ['хозяин, владелец', 'the landlord, the owner'],
   włoskiego: ['итальянского', 'Italian'],
   włosów: ['голову, волосы', 'hair'],

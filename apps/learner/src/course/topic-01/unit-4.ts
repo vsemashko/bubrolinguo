@@ -84,13 +84,22 @@ const words = lesson(
     ),
     meaning(
       'Dlaczego Dzejson nie przyjdzie?',
-      { lines: [['dzejson', 'Nie przyjdę na kolację. Coś mi wypadło.']] },
+      {
+        lines: [
+          ['szarlotka', 'Nakryć też dla ciebie? Dziś twoje ulubione pierogi!'],
+          ['dzejson', 'Nie przyjdę na kolację. Coś mi wypadło.'],
+        ],
+      },
       'coś mi wypadło',
-      ['Zgubił coś po drodze.', 'Nie lubi takich kolacji.', 'Nagle ma coś innego do załatwienia.'],
+      [
+        'Zgubił coś w drodze na kolację.',
+        'Ma już inne plany od tygodnia.',
+        'Nagle ma pilną sprawę.',
+      ],
       2,
       [
-        'Буквально «что-то выпало», но не из рук.',
-        'Literally, “something fell out”, but nothing fell out of his hands.',
+        'Его планы изменились заранее или в последний момент?',
+        'Did his plans change in advance or at the last minute?',
       ],
       [
         'Coś mi wypadło – у меня кое-что случилось, возникло срочное дело. Подробностей никто не ждёт.',
@@ -208,21 +217,22 @@ const practice = lesson(
       ]
     ),
     scene(
-      'Która odpowiedź ma sens?',
-      { lines: [['teodor', 'Niedziela jest dalej aktualna?']] },
-      [
-        'Tak, przełóżmy ją na poniedziałek.',
-        'Nie, przyjdę punktualnie o drugiej.',
-        'Tak, widzimy się o drugiej.',
-      ],
+      'Na kiedy Karolina zaprasza Teodora?',
+      {
+        lines: [
+          ['teodor', 'Niedziela jest dalej aktualna?'],
+          ['karolina', 'Jak najbardziej! Tylko zamiast o drugiej przyjdź o trzeciej.'],
+        ],
+      },
+      ['Na poniedziałek o drugiej.', 'Na niedzielę o drugiej.', 'Na niedzielę o trzeciej.'],
       2,
       [
-        'Проверь, согласуется ли начало с продолжением.',
-        'Check that the two halves of the answer agree.',
+        'Что Каролина подтверждает, а что меняет после zamiast?',
+        'What does Karolina confirm, and what does she change after zamiast?',
       ],
       [
-        'Если всё в силе, переносить нечего. Tak, widzimy się o drugiej подтверждает план.',
-        'If it’s still on, there’s nothing to move. Tak, widzimy się o drugiej confirms the plan.',
+        'Jak najbardziej подтверждает воскресенье. Zamiast o drugiej przyjdź o trzeciej значит «вместо двух приходи к трём».',
+        'Jak najbardziej confirms Sunday. Zamiast o drugiej przyjdź o trzeciej means “come at three instead of two”.',
       ]
     ),
     tiles(
@@ -276,13 +286,17 @@ const practice = lesson(
       ]
     ),
     scene(
-      'Jaki jest nowy termin?',
+      'Jaki termin proponuje Dzejson?',
       {
         listen:
           'Dzień dobry, tu salon Dzejsona. Pani wizyta w piątek jest nieaktualna, bo mam turniej. Mogę panią przyjąć dzień wcześniej, o tej samej porze.',
         actor: 'dzejson',
       },
-      ['W sobotę.', 'W czwartek.', 'W piątek wieczorem.'],
+      [
+        'Sobotę o tej samej porze.',
+        'Czwartek o tej samej porze.',
+        'Piątek o późniejszej godzinie.',
+      ],
       1,
       ['Dzień wcześniej – это когда?', 'When is dzień wcześniej?'],
       [
@@ -557,9 +571,13 @@ const final = lesson(
     scene(
       'Gdzie i kiedy jest teraz spotkanie?',
       {
-        actor: 'karolina',
-        listen:
-          'Cześć! Przekładamy sobotę na niedzielę. Godzina się nie zmienia, dalej szesnasta. Ale nie u mnie, tylko u Teodora, bo u mnie jest remont.',
+        lines: [
+          ['szarlotka', 'Cześć, tu Szarlotka! W sobotę o czwartej u ciebie, tak?'],
+          [
+            'karolina',
+            'Cześć! Przekładamy sobotę na niedzielę. Godzina się nie zmienia, dalej szesnasta. Ale nie u mnie, tylko u Teodora, bo u mnie jest remont.',
+          ],
+        ],
       },
       [
         'W sobotę o szesnastej u Teodora.',

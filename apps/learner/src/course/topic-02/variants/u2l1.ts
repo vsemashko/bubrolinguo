@@ -229,23 +229,28 @@ export const variants: Draft[][] = [
           ],
         },
         'przestań',
-        ['Żeby liczył głośniej.', 'Żeby już nie liczył.', 'Żeby policzył pierogi.'],
+        ['Żeby liczył od nowa.', 'Żeby już nie liczył.', 'Żeby liczył po cichu.'],
         1,
         [
-          'В спортзале считают вслух. А за ужином?',
-          'At the gym you count out loud. And at dinner?',
+          'Сразу после «тридцать два» Каролина говорит, что делать со счётом.',
+          'Listen to what Karolina says about the counting just after “thirty-two”.',
         ],
         [
-          'Przestań – «перестань», дальше инфинитив: przestań liczyć. Но тридцать два pierogi за один подход – это всё-таки рекорд.',
-          'Przestań is “stop it”, and an infinitive follows: przestań liczyć. Still, thirty-two pierogi in one set is a personal best.',
+          'Przestań liczyć значит «перестань считать». Вместо «тридцать три» Каролина ждёт тарелку вареников.',
+          'Przestań liczyć means “stop counting”. Karolina would like a plate of dumplings before he gets to thirty-three.',
         ]
       )
     ),
     meaning(
       'Jak często autor chodzi teraz na zebrania?',
       {
-        context:
-          'W marcu przestałem chodzić na zebrania. Wczoraj szef podziękował mi za aktywny udział.',
+        lines: [
+          ['szarlotka', 'Byłeś na wczorajszym zebraniu?'],
+          [
+            'dzejson',
+            'W marcu przestałem chodzić na zebrania. Wczoraj szef podziękował mi za aktywny udział.',
+          ],
+        ],
       },
       'przestałem',
       ['W ogóle nie chodzi.', 'Chodzi na każde.', 'Chodzi raz w miesiącu.'],
@@ -261,19 +266,26 @@ export const variants: Draft[][] = [
     ),
     harder(
       meaning(
-        'Co planuje Bociana na ten tydzień?',
+        'Czego lekarz zabronił Bocianie na tydzień?',
         {
-          listen:
-            'Kochani, lekarz kazał mi przestać mówić. Na cały tydzień! O śpiewaniu nic nie wspomniał.',
-          actor: 'bociana',
+          lines: [
+            ['karolina', 'Bociano, odwołujemy sobotni koncert?'],
+            [
+              'bociana',
+              'Kochani, lekarz kazał mi przestać mówić. Na cały tydzień! O śpiewaniu nic nie wspomniał.',
+            ],
+          ],
         },
         'przestać',
-        ['Mówić, ale nie śpiewać.', 'Ani mówić, ani śpiewać.', 'Śpiewać, ale nie mówić.'],
+        ['Tylko śpiewania.', 'Śpiewania i mówienia.', 'Tylko mówienia.'],
         2,
-        ['Послушай, о чём врач промолчал.', 'Listen for what the doctor didn’t mention.'],
         [
-          'Kazał mi przestać mówić – велел перестать говорить, а про пение ни слова. Соседи уже ищут этого врача.',
-          'Kazał mi przestać mówić: he told her to stop talking. Singing never came up. The neighbours would like a word with him.',
+          'Какой глагол Бочана ставит после przestać, когда передаёт слова врача?',
+          'Which verb follows przestać when Bociana reports the doctor’s words?',
+        ],
+        [
+          'Kazał mi przestać mówić значит «велел мне перестать говорить». Бочана подчёркивает, что врач даже не упомянул пение.',
+          'Kazał mi przestać mówić means “he told me to stop talking”. Bociana points out that the doctor never mentioned singing.',
         ]
       )
     ),
@@ -793,6 +805,7 @@ export const words: Words = {
   'a oni jeszcze jedli': ['а они ещё ели', 'and they were still eating'],
   'aktywny udział': ['активное участие', 'active participation'],
   burzę: ['грозу', 'a storm'],
+  byłeś: ['ты был', 'were you there'],
   'chodzi teraz na zebrania': ['ходит теперь на собрания', 'goes to meetings now'],
   'chodzić na zebrania': ['ходить на собрания', 'going to meetings'],
   'co się naprawdę stało': ['что на самом деле случилось', 'what really happened'],
@@ -824,6 +837,7 @@ export const words: Words = {
   'na cały tydzień': ['на целую неделю', 'for a whole week'],
   'na nim': ['на нём', 'on it'],
   'o śpiewaniu': ['о пении', 'about singing'],
+  odwołujemy: ['отменяем', 'are we cancelling'],
   ogrzewanie: ['отопление', 'the heating'],
   pasażerowie: ['пассажиры', 'the passengers'],
   pasażerów: ['пассажиров', 'the passengers'],
@@ -853,6 +867,7 @@ export const words: Words = {
   'się spóźnię': ['опоздаю', 'I’ll be late'],
   'się zaręczyły': ['обручились', 'have got engaged'],
   'się żegnać': ['прощаться', 'to say goodbye'],
+  'sobotni koncert': ['субботний концерт', 'Saturday’s concert'],
   stanęła: ['остановилась, застряла', 'has stopped, is stuck'],
   stoją: ['стоят', 'are standing'],
   'straż pożarną': ['пожарных', 'the fire brigade'],

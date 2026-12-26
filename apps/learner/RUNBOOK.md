@@ -50,9 +50,20 @@ Tailscale names in the request with the one signed in here.
   [debut-check.ts](src/course/debut-check.ts).
 - Two of the ten exercises start with a recording. In each debut, `listening.first`
   gives their numbers in the story and `listening.again` their numbers on later
-  visits, counting from one. Pick two separate comprehension questions with
-  complete lines. Check every variant at those places. The learner needs enough
-  information to answer from the voices alone.
+  visits, counting from one. Both places need a self-contained scene and a
+  comprehension question for reading. On repeat visits the first is a conversation
+  between at least two characters. Check every variant at both places.
+- Give one of the two recordings a target in [listening.ts](src/course/listening.ts).
+  Use the task ID and the zero-based line index. Use `phrase` for two to seven
+  words, or `gap` for one word that occurs just once in its line. Translate the
+  sentence shown in the feedback into Russian and English. The Polish answer
+  comes from the recording script. [The tests](tests/course-transcription.test.ts)
+  check all variants, including the reading alternatives.
+- A tap on **Replay line** repeats the target speaker alone. Slow playback
+  repeats the whole scene at 0.72×. Dictation accepts missing Polish marks,
+  punctuation differences and changes in case. A different word, ending or
+  word order goes back into the queue. A written alternative asks about the
+  scene and has its own choices, hint and explanation.
 - After its debut a lesson is never the same twice. Each of its ten places has four
   exercises: the one in `unit-N.ts`, and an easier, a similar and a harder one in
   `variants/`. When the lesson opens, [variety.ts](src/course/variety.ts) takes one the

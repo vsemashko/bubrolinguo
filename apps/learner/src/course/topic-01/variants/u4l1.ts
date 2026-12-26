@@ -350,43 +350,67 @@ export const variants: Draft[][] = [
   [
     easier(
       meaning(
-        'Dlaczego sąsiadka prosi o pomoc?',
-        { context: 'Coś mi wypadło. Nakarmisz mojego kota?' },
+        'Dlaczego Karolina prosi o pomoc?',
+        {
+          lines: [
+            ['karolina', 'Coś mi wypadło. Nakarmisz mojego kota?'],
+            ['dzejson', 'Jasne, tylko o której zwykle dostaje kolację?'],
+          ],
+        },
         'coś mi wypadło',
-        ['Karma wypadła jej z rąk.', 'Nie wróci do domu na czas.', 'Kot uciekł jej z domu.'],
-        1,
-        ['Кот ждёт ужина. А где хозяйка?', 'It’s dinner time for the cat. So where’s his owner?'],
         [
-          'Coś mi wypadło – «у меня срочное дело», поэтому вовремя она не вернётся. На пол ничего не падало, корм цел.',
-          'Coś mi wypadło: something’s come up, so she won’t be home in time. Nothing has actually fallen, and the cat food is safe.',
+          'Zabrakło jej karmy dla kota.',
+          'Nagle ma coś do załatwienia.',
+          'Nie wie, o której kot zwykle je.',
+        ],
+        1,
+        [
+          'Отдели просьбу Каролины от вопроса Джейсона.',
+          'Separate Karolina’s request from Dzejson’s question.',
+        ],
+        [
+          'Coś mi wypadło значит «возникло срочное дело». А о времени ужина спрашивает Джейсон, который согласился покормить кота.',
+          'Coś mi wypadło means “something came up”. Dzejson asks about dinner time after agreeing to feed the cat.',
         ]
       )
     ),
     meaning(
       'Dlaczego dyrygenta nie ma na scenie?',
-      { context: 'Dyrygentowi coś wypadło, więc orkiestra gra dziś bez niego. Nikt nie zauważył.' },
+      {
+        lines: [
+          ['dzejson', 'Jak tam koncert? Wszystko idzie zgodnie z planem?'],
+          [
+            'karolina',
+            'Dyrygentowi coś wypadło, więc orkiestra gra dziś bez niego. Nikt nie zauważył.',
+          ],
+        ],
+      },
       'coś wypadło',
-      ['Musi coś pilnie załatwić.', 'Szuka swojej batuty.', 'Orkiestra go nie lubi.'],
+      ['Ma pilną sprawę.', 'Zgubił gdzieś batutę.', 'Gra z inną orkiestrą.'],
       0,
       [
         'Что-то случилось с вещами дирижёра или с его планами?',
         'Did something happen to the conductor’s things, or to his plans?',
       ],
       [
-        'Dyrygentowi coś wypadło – у дирижёра появились срочные дела, а палочка цела. У кого? – дательный падеж: dyrygentowi, mi, nam.',
-        'Something came up for the conductor, and his baton is fine. The person is in the dative: dyrygentowi, mi, nam.',
+        'Dyrygentowi coś wypadło значит «у дирижёра возникло срочное дело». Чьи планы изменились, показывает дательный падеж в словах dyrygentowi, mi, nam.',
+        'Dyrygentowi coś wypadło means “something came up for the conductor”. The dative shows whose plans changed, as in dyrygentowi, mi or nam.',
       ]
     ),
     harder(
       meaning(
         'Co się stało u Teodora?',
         {
-          listen:
-            'Nie przyjdę. Coś mi wypadło, i to dosłownie: szyba z okna. A mierzyłem trzy razy!',
-          actor: 'teodor',
+          lines: [
+            ['karolina', 'Teodorze, znowu masz jakieś pilne spotkanie?'],
+            [
+              'teodor',
+              'Nie przyjdę. Coś mi wypadło, i to dosłownie: szyba z okna. A mierzyłem trzy razy!',
+            ],
+          ],
         },
         'coś mi wypadło',
-        ['Ma pilne spotkanie.', 'Wypadł przez okno.', 'Ma dziurę zamiast szyby.'],
+        ['Wypadło mu pilne spotkanie.', 'Sam wypadł przez okno.', 'Wypadła mu szyba.'],
         2,
         [
           'Dosłownie – «буквально». Это меняет дело.',
@@ -715,14 +739,14 @@ export const variants: Draft[][] = [
   [
     easier(
       scene(
-        'Kiedy przyjdzie pan Rudek?',
+        'Kiedy pan Rudek nie chce przyjść?',
         { lines: [['rudek', 'We wtorek nie mogę, w środę nie chcę. Zostaje czwartek.']] },
-        ['We wtorek.', 'W środę.', 'W czwartek.'],
+        ['We wtorek.', 'W czwartek.', 'W środę.'],
         2,
-        ['Вычёркивай дни по одному.', 'Cross the days off one by one.'],
+        ['Различи nie mogę и nie chcę.', 'Distinguish nie mogę from nie chcę.'],
         [
-          'Zostaje czwartek – «остаётся четверг». Для Рудека nie mogę и nie chcę – одинаково уважительные причины.',
-          'Zostaje czwartek: that leaves Thursday. For Rudek, nie mogę and nie chcę are equally good reasons.',
+          'We wtorek nie mogę значит «во вторник не могу», а w środę nie chcę значит «в среду не хочу». Для встречи остаётся четверг.',
+          'We wtorek nie mogę means “I can’t on Tuesday”. W środę nie chcę means “I don’t want to on Wednesday”. That leaves Thursday for the meeting.',
         ]
       )
     ),
@@ -732,7 +756,11 @@ export const variants: Draft[][] = [
         context:
           'Ciepła woda miała wrócić w poniedziałek, potem w środę. Teraz administracja pisze krótko: „Wkrótce”.',
       },
-      ['Nie wiadomo, kiedy wróci.', 'Wróciła już w środę.', 'Wróci w poniedziałek.'],
+      [
+        'Nie podano nowej daty.',
+        'Wróciła zgodnie z planem w środę.',
+        'Wróci w najbliższy poniedziałek.',
+      ],
       0,
       [
         'Miała wrócić – «должна была вернуться». И как, вернулась?',
@@ -771,6 +799,7 @@ export const words: Words = {
   'ciepłą wodą': ['горячей водой', 'the hot water'],
   'co w tym zabawnego': ['что в этом смешного', 'what’s funny about it'],
   cukiernicy: ['кондитеры', 'the cake makers'],
+  dostaje: ['получает', 'get'],
   drzwiach: ['дверях', 'the door'],
   dyrygenta: ['дирижёра', 'the conductor'],
   dyrygentowi: ['дирижёру', 'for the conductor'],
@@ -783,6 +812,7 @@ export const words: Words = {
   'i to dosłownie': ['причём буквально', 'and quite literally'],
   'ile lat': ['сколько лет', 'how old'],
   'imprezę integracyjną': ['корпоратив', 'the team-building party'],
+  jakieś: ['примерно, какие-то', 'about, some'],
   jasnowidza: ['ясновидящего', 'clairvoyant’s'],
   jeśli: ['если', 'if'],
   'kartka jest nieaktualna': ['записка уже не действует', 'the note is no longer valid'],
@@ -798,6 +828,7 @@ export const words: Words = {
   'nad nią': ['над ней', 'about it'],
   nadal: ['по-прежнему', 'still'],
   nakarmisz: ['покормишь', 'will you feed'],
+  nakryć: ['накрыть на стол', 'to lay the table'],
   narty: ['лыжи', 'skiing'],
   narzeczeni: ['жених и невеста', 'the engaged couple'],
   'nie mamy serca': ['у нас рука не поднимается', 'we haven’t the heart'],
@@ -814,6 +845,7 @@ export const words: Words = {
   'owocowe czwartki': ['фруктовые четверги', 'free-fruit Thursdays'],
   piątku: ['пятницы', 'Friday'],
   piknik: ['пикник', 'the picnic'],
+  pilne: ['срочно, срочное', 'urgent'],
   'pisze krótko': ['пишет коротко', 'just writes'],
   poduszce: ['подушке', 'a cushion'],
   podwyżkach: ['повышении зарплаты', 'pay rises'],
@@ -838,6 +870,7 @@ export const words: Words = {
   trzydzieste: ['тридцатый', 'thirtieth'],
   twoja: ['твоё, твоя', 'your'],
   ucznia: ['ученика', 'the pupil'],
+  'ulubione pierogi': ['любимые вареники', 'favourite dumplings'],
   usłyszeli: ['услышали', 'heard'],
   wesele: ['свадьбу', 'the wedding'],
   wiosnę: ['весну', 'spring'],
@@ -846,6 +879,7 @@ export const words: Words = {
   wyrzuć: ['выбрось', 'throw away'],
   zapomnijcie: ['забудьте', 'forget'],
   zauważył: ['заметил', 'noticed'],
+  'zgodnie z planem': ['по плану', 'according to plan'],
   'zmieniłem zdanie': ['я передумал', 'I’ve changed my mind'],
   zostaje: ['остаётся', 'that leaves'],
 };

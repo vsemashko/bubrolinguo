@@ -7,6 +7,7 @@ import {
   blocked,
   needs,
   PAUSE,
+  readInstead,
   still,
   waits,
   withReading,
@@ -16,6 +17,7 @@ import {
 import { local, type Lang, type Lesson, type Task } from './schema.ts';
 import { filled, wordToSpell } from './spelling.ts';
 import { linesOf } from './tale.ts';
+import { transcription } from './transcription.ts';
 
 export const lessons = [...first, ...second, ...third];
 /** Dictionary cards share the same text across input methods. Sentence banks use picks alone. */
@@ -33,7 +35,12 @@ export type Verdict = {
   /** Accept the same words at once next time. */
   learn?: boolean;
 };
-export type Answer = Input & Verdict & { id: string };
+export type Answer = Input &
+  Verdict & {
+    id: string;
+    /** Keep the original mistake even if the retry becomes a reading question. */
+    dictation?: Task;
+  };
 export type Session = {
   lesson: Lesson;
   queue: string[];
@@ -167,7 +174,12 @@ export function start(
 export function resume(s: Session, lesson: Lesson): Session {
   const met = [...s.queue, ...s.log.map((a) => a.id)];
   const fits = met.every((id) => lesson.tasks.some((t) => t.id === id));
-  return fits ? { ...s, lesson } : s;
+  if (!fits) return s;
+  // An answer already on screen belongs to the options and recording the learner saw.
+  const graded = s.result && s.lesson.tasks.find((t) => t.id === s.queue[0]);
+  if (graded && lesson.tasks.some((t) => t.id === graded.id && t.byEar))
+    lesson = { ...lesson, tasks: lesson.tasks.map((t) => (t.id === graded.id ? graded : t)) };
+  return { ...s, lesson };
 }
 
 /**
@@ -197,12 +209,17 @@ export function open(
 /** A test and a timed game are the same for everyone. */
 const fixed = (s: Session) => s.lesson.id === 'jump' || !!s.deadline;
 function without(s: Session, p: Profile, paused: Paused): Session {
-  const lesson = paused.listen ? withReading(s.lesson) : s.lesson;
+  const graded = s.result ? s.queue[0] : undefined;
+  const lesson = paused.listen ? withReading(s.lesson, graded) : s.lesson;
   const queue = s.queue.filter((id) => {
     const task = lesson.tasks.find((t) => t.id === id);
-    return !task || !blocked(task, lesson.kind, paused);
+    return !task || (task.transcribe && id === graded) || !blocked(task, lesson.kind, paused);
   });
   const same = queue[0] === s.queue[0];
+  if (same && queue.length && lesson !== s.lesson && !s.result && currentTask(s).transcribe) {
+    // The written alternative is a choice. A half-typed dictation is not its answer.
+    return { ...s, lesson, queue, input: { ...blank(lesson, queue, p), helped: s.input.helped } };
+  }
   return same
     ? { ...s, lesson, queue }
     : { ...s, lesson, queue, input: blank(lesson, queue, p), result: undefined };
@@ -244,9 +261,14 @@ function finish(profile: Profile, session: Session, course: Lesson[]) {
   if (course.some((l) => l.id === lesson.id)) profile.completed = add(profile.completed, lesson.id);
 }
 
-export function currentTask(s: Session) {
+export function currentTask(s: Session, reading = false): Task {
   const task = s.lesson.tasks.find((t) => t.id === s.queue[0]);
   if (!task) throw Error('Task not found');
+  if (task.byEar) {
+    // A choice submitted during a playback failure stays a choice when audio returns.
+    const picked = task.transcribe && s.input.picks.length > 0;
+    return reading || picked ? readInstead(task) : transcription(task);
+  }
   if (task.follows && !task.previous) {
     const source = s.lesson.tasks.find((t) => t.id === task.follows);
     const answer = s.log.findLast((a) => a.id === task.follows)?.text;
@@ -268,6 +290,7 @@ const allWords = lessons
 
 /** Word tiles for the task, or none when it is too short to be worth building. */
 export function tiles(t: Task): string[] {
+  if (t.transcribe) return [];
   if (t.kind === 'order') return t.words;
   if ((t.kind === 'type' || t.kind === 'speak') && !hasGap(t) && wordCount(t.answers[0]) > 2)
     return bank(t.id, t.answers[0], allWords);
@@ -324,10 +347,15 @@ export function evaluate(t: Task, input: Input, accepted: string[] = []): Verdic
     const built = split(said(t, input)).join(' ');
     return closed([...t.answers, ...accepted].some((a) => split(a).join(' ') === built));
   }
-  const keys = [...('answers' in t ? t.answers : [t.sample]), ...accepted];
-  const graded = gradeAnswer(text, keys, aboutForm(t));
-  // A different tile is a deliberate choice. A typed prefix may still lack Polish marks.
-  if (mode === 'words' && (graded.note === 'form' || graded.note === 'typo')) return closed(false);
+  const keys = 'answers' in t ? t.answers : [t.sample];
+  const graded = gradeAnswer(
+    text,
+    t.transcribe ? keys : [...keys, ...accepted],
+    !!t.transcribe || aboutForm(t)
+  );
+  // A single letter can reverse what was said (włączony / wyłączony). Marks may be omitted.
+  if ((t.transcribe || mode === 'words') && (graded.note === 'form' || graded.note === 'typo'))
+    return closed(false);
   // A model answer can conflict with the day, place or plan suggested in the previous turn.
   if (graded.ok && t.kind !== 'talk' && !t.previous)
     return { verdict: 'correct', ...(graded.note && { note: graded.note, answer: graded.answer }) };
@@ -351,13 +379,14 @@ const reordered = (t: Task, input: Input) =>
 
 /** Whether another wording deserves a second opinion before it is called wrong. */
 export const arguable = (t: Task, input: Input) =>
-  'sample' in t ||
-  reordered(t, input) ||
-  ('answers' in t &&
-    modeOf(t, input) === 'keys' &&
-    !aboutForm(t) &&
-    !t.listen &&
-    wordCount(input.text) > 1);
+  !t.transcribe &&
+  ('sample' in t ||
+    reordered(t, input) ||
+    ('answers' in t &&
+      modeOf(t, input) === 'keys' &&
+      !aboutForm(t) &&
+      !t.listen &&
+      wordCount(input.text) > 1));
 
 export function question(t: Task, lang: Lang) {
   return [
@@ -412,7 +441,8 @@ export function advance(
   const t = currentTask(s);
   // Keep both drafts while switching methods, but log only the one actually submitted.
   const submitted = modeOf(t, s.input) === 'bank' ? { ...s.input, text: '' } : s.input;
-  const log = [...s.log, { ...submitted, ...result, id: t.id }];
+  const mistake = t.transcribe && result.verdict === 'retry' ? { dictation: t } : undefined;
+  const log = [...s.log, { ...submitted, ...result, id: t.id, ...mistake }];
   const queue = s.queue.slice(1);
   const profile = { ...p, drafts: { ...p.drafts }, draftTask: { ...p.draftTask } };
   const text = said(t, s.input);

@@ -43,6 +43,8 @@ export type Stage = {
 };
 /** `stage`: the line changes what is seen. Only stories have it. */
 export type Line = [speaker: Speaker, text: string, stage?: Stage];
+/** The recorded line to write, or the one word to restore in it. */
+export type Transcription = { line: number; word?: string; meaning: Label };
 /** The words to listen for, and what to say to them. call-replies.ts explains how to write them. */
 export type Reply = readonly [heard: string, say: string];
 export type Tile = Label | { image: Picture } | { audio: string };
@@ -67,6 +69,7 @@ export type Task = {
   listen?: string;
   /** Hear the scene first. The same question can be read during a listening pause. */
   byEar?: true;
+  transcribe?: Transcription;
   /** Offer speech first in an ordinary lesson. Typing remains a full answer. */
   byVoice?: true;
   /** The learner's own words that a follow-up asks them to adapt. */

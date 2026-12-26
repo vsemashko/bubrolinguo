@@ -34,24 +34,25 @@ export const debut: Debut = {
       ]
     ),
     meaning(
-      'Dlaczego w czwartek się nie uda?',
+      'Kto może pomóc Karolinie w czwartek o wpół do czwartej?',
       {
         lines: [
           ['karolina', 'Kanapa jest ciężka, więc musimy nieść ją razem.'],
           ['teodor', 'W czwartek mam okienko od trzeciej do czwartej.'],
+          ['karolina', 'Świetnie, czyli o trzeciej oboje…'],
           ['szarlotka', 'A ja jestem zajęta do czwartej! Ale potem lecę jak wiatr!'],
         ],
       },
       'okienko',
-      ['Teodor pracuje do czwartej.', 'Mają czas o różnych porach.', 'Szarlotka gdzieś odlatuje.'],
+      ['Tylko Szarlotka.', 'Tylko Teodor.', 'Oboje.'],
       1,
       [
-        'Когда время есть у Теодора, а когда у Шарлотки?',
-        'When has Teodor got time, and when has Szarlotka?',
+        'Wpół do czwartej – половина четвёртого. У кого в это время окно?',
+        'Wpół do czwartej means half past three. Who has a free slot then?',
       ],
       [
-        'Mam okienko – «у меня окно»: у Теодора оно в четыре закрывается, а у Шарлотки только открывается. Lecę значит и «лечу», и «бегу».',
-        'His okienko, his free slot, closes at four, just when hers opens. Lecę can mean “I’m flying”, but here she’s only in a hurry.',
+        'Mam okienko – «у меня окно». С трёх до четырёх Теодор свободен, а Шарлотка освободится только в четыре.',
+        'Mam okienko means “I’ve got a free slot”. Teodor is free from three to four, and Szarlotka is busy until four.',
       ]
     ),
     tiles(
@@ -191,7 +192,7 @@ export const debut: Debut = {
       ]
     ),
     meaning(
-      'Kiedy Karolina będzie mogła mówić głośno?',
+      'Kiedy najwcześniej Karolina będzie mogła mówić głośno?',
       {
         lines: [
           ['narrator', 'Kanapa stoi już w studiu. Codziennie śpi na niej pan Rudek.'],
@@ -202,11 +203,11 @@ export const debut: Debut = {
         ],
       },
       'zajęta do',
-      ['Po dwunastej.', 'Przed dwunastą.', 'Kiedy kupi drugą kanapę.'],
+      ['O dwunastej.', 'O jedenastej.', 'O trzynastej.'],
       0,
       [
-        'Двенадцать – это начало сна Рудека или конец?',
-        'Is twelve when Rudek’s nap begins, or when it ends?',
+        'Названный час – начало сна Рудека или конец?',
+        'Does the time you hear mark the start of Rudek’s nap or the end?',
       ],
       [
         'Zajęta do dwunastej – «занят до двенадцати», потом диван свободен. По-польски zajęte бывают и люди, и места.',
@@ -239,6 +240,7 @@ export const debut: Debut = {
 };
 
 export const words: Words = {
+  oboje: ['оба', 'both of them'],
   'będzie mogła mówić': ['сможет говорить', 'will be able to speak'],
   ciężka: ['тяжёлый', 'heavy'],
   codziennie: ['каждый день', 'every day'],
@@ -269,7 +271,6 @@ export const words: Words = {
   'przywiozą ją': ['его привезут', 'they’ll deliver it'],
   rozmowy: ['разговоры', 'conversations'],
   siedzieć: ['сидеть', 'sit'],
-  'się nie uda': ['не получится', 'won’t it work'],
   studiu: ['студии', 'the studio'],
   szeptem: ['шёпотом', 'in a whisper'],
   'są zabronione': ['запрещены', 'are forbidden'],

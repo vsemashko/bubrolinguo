@@ -269,8 +269,13 @@ export const variants: Draft[][] = [
     scene(
       'Co się nie zmieniło?',
       {
-        context:
-          'Spotkałem kolegę z podstawówki. Jest dziś dyrektorem banku, ale się nie zmienił: dalej chce się zamieniać kanapkami.',
+        lines: [
+          ['karolina', 'Co ci zaproponował dyrektor banku? Nowe konto?'],
+          [
+            'teodor',
+            'Spotkałem kolegę z podstawówki. Jest dziś dyrektorem banku, ale się nie zmienił: dalej chce się zamieniać kanapkami.',
+          ],
+        ],
       },
       [
         'Kolega woli cudze kanapki.',
@@ -291,18 +296,23 @@ export const variants: Draft[][] = [
       scene(
         'Jaki jest sekret tego małżeństwa?',
         {
-          context:
-            'Jesteśmy dziesięć lat po ślubie i ani razu się nie pokłóciliśmy. Mąż pracuje w nocy, ja w dzień, więc z łóżka korzystamy na zmianę.',
+          lines: [
+            ['karolina', 'Panie profesorze, przeczyta pan list od tej pary?'],
+            [
+              'professor',
+              'Jesteśmy dziesięć lat po ślubie i ani razu się nie pokłóciliśmy. Mąż pracuje w nocy, ja w dzień, więc z łóżka korzystamy na zmianę.',
+            ],
+          ],
         },
-        ['Śpią w osobnych łóżkach.', 'Prawie się nie widują.', 'Oboje pracują na nocną zmianę.'],
+        ['Śpią w osobnych łóżkach.', 'Śpią o różnych porach.', 'Razem pracują w nocy.'],
         1,
         [
-          'Представь их сутки по часам: кто когда спит?',
-          'Picture their day hour by hour: who’s asleep when?',
+          'Сопоставь график работы каждого со словами na zmianę.',
+          'Match each work schedule to the words na zmianę.',
         ],
         [
-          'Z łóżka korzystamy na zmianę – кроватью пользуемся по очереди. Ночью спит она, днём он, и ссориться просто некогда. А nocna zmiana – это ночная смена.',
-          'Z łóżka korzystamy na zmianę: we take turns with the bed. She sleeps at night and he sleeps in the daytime, so there’s no time for a row. A nocna zmiana is a night shift.',
+          'Z łóżka korzystamy na zmianę значит «пользуемся кроватью по очереди». Один из супругов работает днём, другой ночью.',
+          'Z łóżka korzystamy na zmianę means “we take turns using the bed”. One spouse works by day and the other by night.',
         ]
       )
     ),
@@ -607,21 +617,21 @@ export const variants: Draft[][] = [
   [
     easier(
       scene(
-        'Kto będzie miał dziś nową fryzurę?',
+        'Co teraz robi Dzejson?',
         {
           listen:
             'Siema, tu Dzejson! Zamieniłem się z klientem miejscami. Siedzę w jego fotelu, bardzo wygodny! Tylko po co on bierze nożyczki?',
           actor: 'dzejson',
         },
-        ['Klient.', 'Dzejson.', 'Nikt.'],
+        ['Podaje klientowi nożyczki.', 'Siedzi w fotelu klienta.', 'Wstaje z fotela klienta.'],
         1,
         [
-          'Кто теперь сидит в кресле, а кто держит ножницы?',
-          'Who’s in the chair now, and who’s holding the scissors?',
+          'Джейсон и клиент поменялись местами. Кто теперь хвалит кресло?',
+          'Dzejson and his customer have swapped places. Who is admiring the chair now?',
         ],
         [
-          'Zamieniłem się miejscami – поменялся местами: Джейсон сел в кресло, а клиент взялся за ножницы. Первый рабочий день всегда волнующий.',
-          'Zamieniłem się miejscami: he’s swapped places. Dzejson’s in the chair, and the customer’s got the scissors. Everyone has to start somewhere.',
+          'Zamieniłem się z klientem miejscami значит «я поменялся с клиентом местами». Джейсон уже сидит в кресле, а ножницы берёт клиент.',
+          'Zamieniłem się z klientem miejscami means “I swapped places with the customer”. Dzejson is in the chair and the customer is picking up the scissors.',
         ]
       )
     ),
@@ -771,7 +781,6 @@ export const words: Words = {
   'kolegę z podstawówki': ['приятеля из начальной школы', 'a friend from primary school'],
   'kolej na mnie': ['моя очередь', 'my turn'],
   kopciuszku: ['Золушка', 'Cinderella'],
-  'kto będzie miał': ['у кого будет', 'who’s going to have'],
   miejscami: ['местами', 'places'],
   'mieszka piętro wyżej': ['живёт этажом выше', 'lives one floor up'],
   'na urlopie': ['в отпуске', 'on holiday'],
@@ -781,7 +790,8 @@ export const words: Words = {
   'nie ma czym': ['нечем', 'has nothing to do it with'],
   'nie może': ['не может', 'can’t'],
   nieparzyste: ['нечётные', 'odd ones'],
-  'nową fryzurę': ['новая причёска', 'a new haircut'],
+  'nowe konto': ['новый счёт', 'a new account'],
+  'od tej pary': ['от этой пары', 'from this couple'],
   odbierze: ['заберёт', 'will take'],
   odbiorę: ['заберу', 'I’ll take'],
   'ona tylko patrzy': ['она только смотрит', 'it just looks on'],
@@ -814,6 +824,7 @@ export const words: Words = {
   'za panią karolinę': ['вместо пани Каролины', 'for Karolina, in her place'],
   'zamienimy się': ['поменяемся', 'shall we swap'],
   'zamieniliśmy się': ['мы поменялись', 'we’ve swapped'],
+  zaproponował: ['предложил', 'suggested, offered'],
   'zmywa w tym domu': ['моет посуду в этом доме', 'does the washing-up in this house'],
   zmywam: ['мою посуду', 'I’m washing up'],
   zmywasz: ['моешь посуду', 'you wash up'],

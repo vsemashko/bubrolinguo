@@ -107,20 +107,25 @@ export const debut: Debut = {
       ]
     ),
     scene(
-      'Dlaczego Teodor przeprasza?',
+      'Ile kosztowały pączki?',
       {
         lines: [
           ['teodor', 'Pączki kosztowały piętnaście złotych?'],
           ['szarlotka', 'Nie, pięćdziesiąt.'],
+          ['teodor', 'Za jeden?!'],
+          ['szarlotka', 'Za wszystkie!'],
           ['teodor', 'Przepraszam, przesłyszałem się.'],
         ],
       },
-      ['Źle usłyszał cenę.', 'Zjadł wszystkie pączki.', 'Nie ma tylu pieniędzy.'],
-      0,
-      ['Скажи вслух: piętnaście, pięćdziesiąt.', 'Say them aloud: piętnaście, pięćdziesiąt.'],
+      ['15 zł', '50 zł', '55 zł'],
+      1,
       [
-        'Przesłyszeć się – «ослышаться». Эти два числа путают и поляки, поэтому цену лучше повторить.',
-        'Przesłyszeć się is to mishear. Poles mix up these two numbers as well, so it’s worth repeating a price.',
+        'Вслушайся в конец числа, которым Шарлотка поправляет Теодора.',
+        'Listen to the end of the number Szarlotka uses to correct Teodor.',
+      ],
+      [
+        'Теодор спрашивает про piętnaście (15), а Шарлотка поправляет его – pięćdziesiąt (50). Przesłyszałem się – «я ослышался».',
+        'Teodor asks about piętnaście (15), and Szarlotka corrects him to pięćdziesiąt (50). Przesłyszałem się means “I misheard”.',
       ]
     ),
     reply(

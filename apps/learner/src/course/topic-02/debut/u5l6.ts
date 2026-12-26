@@ -29,7 +29,7 @@ export const debut: Debut = {
       ]
     ),
     meaning(
-      'Co pan Rudek chce powiedzieć Bocianie?',
+      'Czego według pana Rudka potrzebują filmowcy?',
       {
         lines: [
           [
@@ -40,19 +40,15 @@ export const debut: Debut = {
         ],
       },
       'skoro',
-      [
-        'Że film niedługo się zacznie.',
-        'Że w filmie nie ma dla niej roli.',
-        'Że powinna śpiewać w kuchni.',
-      ],
+      ['Kuchni i śpiewaczki.', 'Tylko kuchni.', 'Tylko śpiewaczki.'],
       1,
       [
-        'Рудек берёт известный факт и делает вывод. Кого киношники не искали?',
-        'Rudek takes a fact and draws a conclusion. Who isn’t the studio looking for?',
+        'Отдели планы Бочаны от вывода Рудека. Что идёт после to chyba wystarczy im?',
+        'Separate Bociana’s plans from Rudek’s conclusion. What comes after to chyba wystarczy im?',
       ],
       [
-        'Skoro…, to… – «раз…, то…»: раз ищут кухню, хватит и кухни. О «скоро» здесь ни слова, хотя Бочана уже распевается.',
-        'Skoro…, to…: since they want a kitchen, a kitchen will do. It’s the politest way to say that nobody asked for a singer.',
+        'Skoro szukają kuchni, to… значит «раз они ищут кухню, то…». Рудек думает, что кухни им хватит, а три арии пока только в планах Бочаны.',
+        'Skoro szukają kuchni, to… means “since they’re looking for a kitchen, then…”. Rudek thinks a kitchen will do, while the three arias are Bociana’s idea.',
       ]
     ),
     tiles(
@@ -196,7 +192,7 @@ export const debut: Debut = {
       ]
     ),
     meaning(
-      'Czy podczas zdjęć w domu było cicho?',
+      'Co wynika ze słów pana Rudka?',
       {
         lines: [
           ['teodor', 'Panie Rudku, umawialiśmy się, że połowa pieniędzy jest nasza. Za ciszę!'],
@@ -204,15 +200,19 @@ export const debut: Debut = {
         ],
       },
       'powinni byli',
-      ['Nie, było słychać sąsiadów.', 'Tak, wszyscy milczeli.', 'Nie wiadomo, pan Rudek spał.'],
+      [
+        'Sąsiedzi mieli milczeć, ale nie milczeli.',
+        'Sąsiedzi mieli milczeć i dotrzymali słowa.',
+        'Sąsiedzi milczeli, choć nie musieli.',
+      ],
       0,
       [
-        'Обрати внимание на byli: Рудек говорит о том, что было, или о том, чего не хватило?',
-        'Mind the word byli. Is he saying what they did, or what they failed to do?',
+        'Рудек сначала соглашается. Какая оговорка следует за tylko że?',
+        'Rudek agrees at first. What does he add after tylko że?',
       ],
       [
-        'Państwo powinni byli milczeć – «вам следовало молчать», а молчать никто не стал. Без byli это был бы просто совет на будущее.',
-        'Państwo powinni byli milczeć: you should have kept quiet, but you didn’t. Without byli it would only be advice.',
+        'Państwo powinni byli wtedy milczeć значит «вам следовало тогда молчать». Рудек упрекает соседей за то, что они нарушили тишину.',
+        'Państwo powinni byli wtedy milczeć means “you should have kept quiet then”. Rudek is looking back and reproaching the neighbours for breaking the silence.',
       ]
     ),
     write(
@@ -243,6 +243,7 @@ export const debut: Debut = {
 export const words: Words = {
   chcielibyśmy: ['мы хотели бы', 'we would like'],
   deszczu: ['дождя', 'rain'],
+  filmowcy: ['кинематографисты', 'the filmmakers'],
   filmu: ['фильма', 'the film'],
   'główną rolę': ['главную роль', 'the leading role'],
   idealna: ['идеальная', 'perfect'],

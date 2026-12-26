@@ -319,8 +319,13 @@ export const variants: Draft[][] = [
       scene(
         'Kto napisał tę kartkę?',
         {
-          context:
-            'Kartka na stole: „Skoro nie ma tu czego ukraść, to zostawiam dwadzieścia złotych. Trzymajcie się!”',
+          lines: [
+            ['karolina', 'Zginęło coś? Przecież drzwi były otwarte!'],
+            [
+              'dzejson',
+              'Kartka na stole: „Skoro nie ma tu czego ukraść, to zostawiam dwadzieścia złotych. Trzymajcie się!”',
+            ],
+          ],
         },
         ['Hydraulik.', 'Złodziej.', 'Listonosz.'],
         1,
@@ -335,28 +340,38 @@ export const variants: Draft[][] = [
       )
     ),
     scene(
-      'Kto zjadł ciasto?',
+      'Kogo autor kartki podejrzewa o zjedzenie ciasta?',
       {
-        context:
-          'Kartka w kuchni: „Zanim zapytasz: nie, ciasta już nie ma. Zanim zapytasz, kto je zjadł: lustro wisi w łazience”.',
+        lines: [
+          [
+            'dzejson',
+            'Kartka w kuchni: „Zanim zapytasz: nie, ciasta już nie ma. Zanim zapytasz, kto je zjadł: lustro wisi w łazience”.',
+          ],
+          ['szarlotka', 'A ja już chciałam zapytać, czy został choć kawałek!'],
+        ],
       },
-      ['Ten, kto teraz czyta kartkę.', 'Ten, kto napisał kartkę.', 'Ten, kto był w łazience.'],
+      ['Osobę, do której pisze.', 'Osobę, która piekła ciasto.', 'Osobę, która była w łazience.'],
       0,
       [
-        'Зачем зеркало тому, кто ищет виновного?',
-        'Why would you need a mirror to find the culprit?',
+        'Кого увидит в зеркале человек, которому адресована записка?',
+        'Who will the person the note is addressed to see in the mirror?',
       ],
       [
-        'В зеркале виден тот, кто пришёл спросить. Zanim zapytasz – «прежде чем спросишь». Улика номер два – крошки на пижаме.',
-        'The mirror shows whoever came to ask. Zanim zapytasz: before you ask. Exhibit two is the crumbs on the pyjamas.',
+        'Zanim zapytasz значит «прежде чем спросишь». Автор посылает за ответом к зеркалу самого адресата.',
+        'Zanim zapytasz means “before you ask”. The writer sends the recipient to the mirror for the answer.',
       ]
     ),
     harder(
       scene(
         'Kogo autor naprawdę podejrzewa?',
         {
-          context:
-            'Szanowna Pani! Umawialiśmy się, że po dziesiątej chodzi Pani w kapciach. W nocy znowu było słychać obcasy. Skoro to na pewno nie Pani, to chyba powinniśmy zadzwonić po policję.',
+          lines: [
+            ['rudek', 'I co pan w końcu napisał w tej sprawie?'],
+            [
+              'dzejson',
+              'Szanowna Pani! Umawialiśmy się, że po dziesiątej chodzi Pani w kapciach. W nocy znowu było słychać obcasy. Skoro to na pewno nie Pani, to chyba powinniśmy zadzwonić po policję.',
+            ],
+          ],
         },
         ['Złodzieja.', 'Policjanta.', 'Sąsiadkę.'],
         2,
@@ -749,40 +764,40 @@ export const variants: Draft[][] = [
       )
     ),
     scene(
-      'Jaki problem ma profesor?',
+      'Kiedy zamknięto bibliotekę?',
       {
         listen:
           'Dobry wieczór. Przepraszam, że szepczę, ale jestem w bibliotece. Nie, nikt tu nie czyta. Zamknęli ją godzinę temu.',
         actor: 'professor',
       },
-      ['Nie może znaleźć książki.', 'Boli go gardło.', 'Nie może wyjść z biblioteki.'],
+      ['Przed chwilą.', 'Dwie godziny temu.', 'Godzinę temu.'],
       2,
       [
-        'Он внутри. А библиотеку когда закрыли?',
-        'He’s inside. And when did they close the library?',
+        'В последней фразе профессор называет промежуток времени.',
+        'Listen for the length of time in the professor’s last sentence.',
       ],
       [
-        'Zamknęli ją godzinę temu – «её закрыли час назад», а профессор ещё внутри. Зато где-то там наверняка есть книга о дверных замках.',
-        'Zamknęli ją godzinę temu: they closed it an hour ago, and he’s still in there. On the bright side, there must be a book about locks somewhere.',
+        'Zamknęli ją godzinę temu значит «её закрыли час назад». Профессор до сих пор внутри и по привычке шепчет.',
+        'Zamknęli ją godzinę temu means “they closed it an hour ago”. The professor is still inside, whispering out of habit.',
       ]
     ),
     harder(
       scene(
-        'Co ma teraz zrobić Teodor?',
+        'Czy Teodor ma zakręcić wodę?',
         {
           listen:
             'Dzień dobry, panie Teodorze. Z sufitu kapie mi prosto do zupy. Była za słona, a teraz jest w sam raz. Proszę na razie nie zakręcać wody.',
           actor: 'rudek',
         },
-        ['Zakręcić wodę.', 'Na razie nic.', 'Ugotować zupę.'],
+        ['Tak, już.', 'Jeszcze nie.', 'Tak, na chwilę.'],
         1,
         [
-          'Прежде чем спасать кухню, послушай, что стало с супом.',
-          'Before you save the kitchen, listen to what’s happened to the soup.',
+          'Обрати внимание на na razie и на частицу перед zakręcać.',
+          'Listen for na razie and the small word before zakręcać.',
         ],
         [
-          'W sam raz – «в самый раз»: суп был пересолен, теперь он идеален. Поэтому nie zakręcać, «не перекрывать». Когда хватит, Рудек скажет.',
-          'W sam raz is “just right”: the soup was too salty, and now it’s perfect. So nie zakręcać, leave the water on. Rudek will say when.',
+          'Proszę na razie nie zakręcać wody значит «пока не перекрывайте воду». Суп был пересолен, а теперь он w sam raz, в самый раз.',
+          'Proszę na razie nie zakręcać wody means “please don’t turn off the water just yet”. The soup was too salty and now it’s w sam raz, just right.',
         ]
       )
     ),
@@ -1028,11 +1043,13 @@ export const variants: Draft[][] = [
 
 /** Translations of words that are not in words.ts yet. */
 export const words: Words = {
+  'autor kartki': ['автор записки', 'the writer of the note'],
   bibliotece: ['библиотеке', 'the library'],
+  bibliotekę: ['библиотеку', 'the library'],
   'była za słona': ['он был пересолен', 'it was too salty'],
   'chodzi pani w kapciach': ['вы ходите в тапочках', 'you wear slippers'],
+  'choć kawałek': ['хоть кусочек', 'even a small piece'],
   'ciasta już nie ma': ['пирога уже нет', 'there’s no cake left'],
-  'co ma teraz zrobić': ['что теперь должен сделать', 'what should … do now'],
   dostaliśmy: ['мы получили', 'we got'],
   kelner: ['официант', 'the waiter'],
   kogo: ['кого', 'who'],
@@ -1042,6 +1059,7 @@ export const words: Words = {
   'na razie nie zakręcać wody': ['пока не перекрывать воду', 'not to turn the water off yet'],
   napiwek: ['чаевые', 'the tip'],
   'nie ma tu czego ukraść': ['красть здесь нечего', 'there’s nothing here to steal'],
+  'o zjedzenie ciasta': ['в том, что съел пирог', 'of eating the cake'],
   obcasy: ['каблуки', 'high heels'],
   obiecałem: ['я обещал', 'I promised'],
   oddasz: ['вернёшь', 'will you give back'],
@@ -1058,6 +1076,7 @@ export const words: Words = {
   'trzymajcie się': ['держитесь', 'hang in there'],
   'w sam raz': ['в самый раз', 'just right'],
   zapytasz: ['спросишь', 'you ask'],
+  zginęło: ['пропало', 'went missing'],
   zobaczył: ['увидел', 'saw'],
   zostawiam: ['я оставляю', 'I’m leaving'],
 };

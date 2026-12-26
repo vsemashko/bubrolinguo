@@ -115,7 +115,7 @@ export const debut: Debut = {
       ]
     ),
     fact(
-      'Ania zamówiła u Teodora nowy dom.',
+      'Dzejson narysował więcej, niż zamówiła Ania.',
       [
         [
           'dzejson',
@@ -123,14 +123,14 @@ export const debut: Debut = {
         ],
         ['teodor', 'Dzejson… Ona chciała tylko balkon.'],
       ],
-      false,
+      true,
       [
-        'Джейсон знает, что он нарисовал. А кто знает, о чём просила Аня?',
-        'Dzejson knows what he drew. Who knows what Ania asked for?',
+        'Сравни список Джейсона с тем, что Теодор называет после tylko.',
+        'Compare Dzejson’s list with what Teodor mentions after tylko.',
       ],
       [
-        'Аня хотела только балкон. Dom, który narysowałem – «дом, который я нарисовал»: всё как в русском, вместе с запятой.',
-        'All Ania wanted was a balcony. English can say “the house I drew”, but Polish never drops który: dom, który narysowałem.',
+        'Chciała tylko balkon значит «она хотела только балкон». А Джейсон нарисовал целый дом с сауной, спортзалом и тремя ванными.',
+        'Chciała tylko balkon means “she only wanted a balcony”. Dzejson drew a whole house with a sauna, a gym and three bathrooms.',
       ]
     ),
     tiles(
@@ -257,6 +257,7 @@ export const words: Words = {
   moda: ['мода', 'fashion'],
   'na nią miejsca': ['на неё места', 'room for it'],
   najnowsza: ['последняя', 'the latest'],
+  narysował: ['нарисовал', 'drew'],
   narysowałem: ['я нарисовал', 'I’ve drawn'],
   ostrzyżesz: ['подстрижёшь', 'will you cut (somebody’s) hair'],
   otworzę: ['открою', 'I’ll open'],

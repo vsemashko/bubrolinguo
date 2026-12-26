@@ -254,7 +254,13 @@ export const variants: Draft[][] = [
       scene(
         'Co się nie podobało nauczycielce?',
         {
-          context: 'Nauczycielka zwróciła mi uwagę, że za dużo mówię. To była lekcja konwersacji.',
+          lines: [
+            ['dzejson', 'Dostał pan uwagę? Za błędy?'],
+            [
+              'professor',
+              'Nauczycielka zwróciła mi uwagę, że za dużo mówię. To była lekcja konwersacji.',
+            ],
+          ],
         },
         ['Że uczeń dużo mówi.', 'Że uczeń robi błędy.', 'Że uczeń milczy.'],
         0,
@@ -288,8 +294,13 @@ export const variants: Draft[][] = [
       scene(
         'Co się zmieniło na próbach?',
         {
-          context:
-            'Szanowni Sąsiedzi! Zwrócono nam uwagę, że nasze próby słychać na całej ulicy. Od dziś ćwiczymy tylko pantomimę. Teatr z drugiego piętra',
+          lines: [
+            ['dzejson', 'Panie profesorze, podobno przenoszą próby na ulicę. To prawda?'],
+            [
+              'professor',
+              'Szanowni Sąsiedzi! Zwrócono nam uwagę, że nasze próby słychać na całej ulicy. Od dziś ćwiczymy tylko pantomimę. Teatr z drugiego piętra',
+            ],
+          ],
         },
         [
           'Aktorzy ćwiczą teraz na ulicy.',
@@ -298,12 +309,12 @@ export const variants: Draft[][] = [
         ],
         2,
         [
-          'Сколько реплик у актёра в пантомиме?',
-          'Careful: a Polish pantomima is nothing like a British panto.',
+          'Что меняется od dziś? Слово «улица» звучит ещё до этой фразы.',
+          'What changes od dziś? The street comes up before that phrase.',
         ],
         [
-          'Zwrócono nam uwagę – «нам сделали замечание», а кто, не сказано. В пантомиме не говорят ни слова, так что жаловаться больше не на что.',
-          'Zwrócono nam uwagę: it’s been pointed out to us, never mind by whom. A pantomima is mime, without a single word, so there’s nothing left to complain about.',
+          'Zwrócono nam uwagę значит «нам сделали замечание». Теперь актёры репетируют только пантомиму и обходятся без слов.',
+          'Zwrócono nam uwagę means “someone complained to us”. The actors now rehearse only mime, which needs no spoken lines.',
         ]
       )
     ),
@@ -717,6 +728,7 @@ export const variants: Draft[][] = [
 export const words: Words = {
   'bardzo stary': ['очень старый', 'very old'],
   'bawimy się w chowanego': ['мы играем в прятки', 'we’re playing hide-and-seek'],
+  błędy: ['ошибки', 'mistakes'],
   'cicho jak mysz': ['тихо как мышь', 'as quiet as a mouse'],
   chór: ['хор', 'a choir'],
   'cieszyć się': ['радоваться', 'to be happy'],
@@ -725,6 +737,7 @@ export const words: Words = {
     'what didn’t the teacher like',
   ],
   'do babci': ['к бабушке', 'to Grandma’s'],
+  'dostał pan uwagę': ['вам сделали замечание', 'did you get told off'],
   'doszedł do kwoty': ['дошёл до суммы', 'got to the amount'],
   'dwa razy': ['два раза', 'twice'],
   dyrektor: ['директор', 'the director'],
@@ -752,6 +765,7 @@ export const words: Words = {
   poważny: ['серьёзный', 'serious'],
   przegrała: ['проиграла', 'lost'],
   przegrałyśmy: ['мы проиграли', 'we lost'],
+  przenoszą: ['переносят', 'they’re moving'],
   'przestać mnie czesać': ['перестать меня причёсывать', 'stop combing my hair'],
   przystojny: ['красивый', 'handsome'],
   'siedzę w szafie': ['сижу в шкафу', 'I’m sitting in the wardrobe'],

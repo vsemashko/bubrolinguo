@@ -269,26 +269,35 @@ export const variants: Draft[][] = [
   [
     easier(
       scene(
-        'Kto jest teraz w sklepie?',
+        'Kto ma teraz dyżur w sklepie?',
         {
-          context:
-            'Kartka na drzwiach sklepu: „Zaraz wracam. Sklepu pilnuje za mnie żółw. Proszę się nie spieszyć”.',
+          lines: [
+            [
+              'karolina',
+              'Kartka na drzwiach sklepu: „Zaraz wracam. Sklepu pilnuje za mnie żółw. Proszę się nie spieszyć”.',
+            ],
+            ['teodor', 'Czekamy już kwadrans, a on dopiero idzie do drzwi!'],
+          ],
         },
-        ['Żółw i sprzedawca.', 'Tylko sprzedawca.', 'Tylko żółw.'],
+        ['Sprzedawca z żółwiem.', 'Sam sprzedawca.', 'Żółw bez sprzedawcy.'],
         2,
-        ['Кто написал эту записку и где он сейчас?', 'Who wrote the note, and where are they now?'],
+        ['Кто оставил записку, а кто его заменяет?', 'Who wrote the note and who is standing in?'],
         [
-          'Pilnuje za mnie – присматривает вместо меня, а «позади меня» было бы za mną. Черепаха обслужит всех, но не обязательно сегодня.',
-          'Pilnuje za mnie: minding it in my place. “Behind me” would be za mną. The tortoise will serve everyone, though not necessarily today.',
+          'Sklepu pilnuje za mnie żółw значит «вместо меня за магазином присматривает черепаха». Продавец обещает скоро вернуться.',
+          'Sklepu pilnuje za mnie żółw means “the tortoise is minding the shop for me”. The shopkeeper says he’ll be back soon.',
         ]
       )
     ),
     scene(
       'Dlaczego Ania się przestraszyła?',
       {
-        actor: 'teodor',
-        listen:
-          'Aniu, spokojnie! Telefon znowu pisał za mnie. Nie siedzę w więzieniu, tylko w Wiedniu. Wracam w czwartek. Tomek',
+        lines: [
+          ['karolina', 'Ania już szukała adwokata! Co jej odpisał Tomek?'],
+          [
+            'teodor',
+            'Aniu, spokojnie! Telefon znowu pisał za mnie. Nie siedzę w więzieniu, tylko w Wiedniu. Wracam w czwartek. Tomek',
+          ],
+        ],
       },
       [
         'Telefon zmienił jedno słowo.',
@@ -306,8 +315,13 @@ export const variants: Draft[][] = [
       scene(
         'Czego autor chyba nie zrobił przed urlopem?',
         {
-          context:
-            'Automatyczna odpowiedź: „Do piątku jestem na urlopie. Na pilne maile odpisuje za mnie Marek Nowak. Jeśli pan Marek jeszcze o tym nie wie, proszę mu powiedzieć”.',
+          lines: [
+            [
+              'szarlotka',
+              'Automatyczna odpowiedź: „Do piątku jestem na urlopie. Na pilne maile odpisuje za mnie Marek Nowak. Jeśli pan Marek jeszcze o tym nie wie, proszę mu powiedzieć”.',
+            ],
+            ['dzejson', 'A pan Marek przed chwilą pytał, czemu wszyscy do niego piszą!'],
+          ],
         },
         ['Nie napisał, do kiedy go nie ma.', 'Nie uprzedził Marka.', 'Nie podał nazwiska Marka.'],
         1,
@@ -917,28 +931,34 @@ export const variants: Draft[][] = [
 
 /** Translations of words that are not in words.ts yet. */
 export const words: Words = {
+  adwokata: ['адвоката', 'a lawyer'],
   aniu: ['Аня (обращение)', 'Ania (addressing her)'],
   'automatyczna odpowiedź': ['автоответ', 'automatic reply'],
   'będę śpiewać': ['буду петь', 'I’ll be singing'],
   chodzimy: ['ходим', 'we go'],
+  czemu: ['чему, почему', 'which, why'],
   dojechać: ['добраться', 'get there'],
   'dziś program': ['сегодня программа', 'the programme today'],
+  'idzie do drzwi': ['идёт к двери', 'walks to the door'],
   kaktusa: ['кактус', 'the cactus'],
   kolejarze: ['железнодорожники', 'railway workers'],
   'na pilne maile': ['на срочные письма', 'to urgent emails'],
   'na urlopie': ['в отпуске', 'on holiday'],
   nowak: ['Новак', 'Nowak'],
   'od jutra': ['с завтрашнего дня', 'from tomorrow'],
+  odpisał: ['ответил', 'wrote back'],
   odpisuje: ['отвечает', 'is replying'],
   podlewać: ['поливать', 'to water'],
   poprowadzi: ['проведёт', 'will present'],
   poprowadziła: ['провела', 'has presented'],
   'przed urlopem': ['перед отпуском', 'before going on holiday'],
+  pytał: ['спрашивал', 'asked'],
   'się przestraszyła': ['испугалась', 'got a fright'],
   'siedzę w więzieniu': ['сижу в тюрьме', 'I’m in prison'],
   sklepie: ['магазине', 'the shop'],
   'sklepu pilnuje': ['за магазином присматривает', 'is minding the shop'],
   strajkują: ['бастуют', 'go on strike'],
+  szukała: ['искала', 'was looking for'],
   śpiewają: ['поют', 'sing'],
   śpiewamy: ['поём', 'we sing'],
   'szach i mat': ['шах и мат', 'checkmate'],

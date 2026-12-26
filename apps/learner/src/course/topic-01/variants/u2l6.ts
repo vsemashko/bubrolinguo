@@ -226,8 +226,13 @@ export const variants: Draft[][] = [
       scene(
         'Co klient może dziś odebrać?',
         {
-          context:
-            'Dzień dobry! Pana prawy but już przyszedł. Lewy przyjdzie dopiero w piątek. Zapraszamy!',
+          lines: [
+            [
+              'rudek',
+              'Dzień dobry! Pana prawy but już przyszedł. Lewy przyjdzie dopiero w piątek. Zapraszamy!',
+            ],
+            ['teodor', 'A ja za godzinę mam ślub! W czym mam iść?'],
+          ],
         },
         ['Jeden but.', 'Całą parę.', 'Jeszcze nic.'],
         0,
@@ -244,11 +249,19 @@ export const variants: Draft[][] = [
     scene(
       'O co Ania prosi sąsiadów?',
       {
-        actor: 'szarlotka',
-        listen:
-          'Drodzy sąsiedzi! W sobotę urządzam parapetówkę. Do ósmej będzie cicho, później już nie. Zamiast dzwonić na policję, proszę wpaść na ciasto. Ania spod piątki',
+        lines: [
+          ['dzejson', 'Kto tak hałasuje? Przeczytaj tę kartkę na drzwiach.'],
+          [
+            'szarlotka',
+            'Drodzy sąsiedzi! W sobotę urządzam parapetówkę. Do ósmej będzie cicho, później już nie. Zamiast dzwonić na policję, proszę wpaść na ciasto. Ania spod piątki',
+          ],
+        ],
       },
-      ['Żeby zadzwonili na policję.', 'Żeby po ósmej byli cicho.', 'Żeby przyszli na imprezę.'],
+      [
+        'Żeby wezwali policję po ósmej.',
+        'Żeby po ósmej ściszyli muzykę.',
+        'Żeby wpadli na przyjęcie.',
+      ],
       2,
       ['Что Аня предлагает вместо звонка?', 'What does Ania suggest instead of a phone call?'],
       [
@@ -260,8 +273,13 @@ export const variants: Draft[][] = [
       scene(
         'Kiedy urząd wyda nowy paszport?',
         {
-          context:
-            'Uprzejmie informujemy, że Pani paszport jest już gotowy do odbioru. Nowy dokument wydajemy dopiero po anulowaniu poprzedniego, dlatego prosimy przynieść stary, nawet jeśli stracił już ważność.',
+          lines: [
+            ['karolina', 'Mój paszport stracił ważność. Mogę go zostawić w domu?'],
+            [
+              'rudek',
+              'Uprzejmie informujemy, że Pani paszport jest już gotowy do odbioru. Nowy dokument wydajemy dopiero po anulowaniu poprzedniego, dlatego prosimy przynieść stary, nawet jeśli stracił już ważność.',
+            ],
+          ],
         },
         ['Kiedy stary straci ważność.', 'Kiedy anuluje stary.', 'Kiedy dostanie nowy wniosek.'],
         1,
@@ -630,22 +648,25 @@ export const variants: Draft[][] = [
     ),
     harder(
       scene(
-        'Co pan Rudek radzi w pilnej sprawie?',
+        'Na co czeka pan Rudek?',
         {
           listen:
             'Tu Rudek. Siedzę obok telefonu i czekam, aż przestanie dzwonić. Jeśli sprawa może poczekać, proszę poczekać. Jeśli nie może, to i tak jest już za późno.',
           actor: 'rudek',
         },
         [
-          'Cierpliwie poczekać na odpowiedź.',
-          'Zadzwonić jeszcze raz później.',
-          'Od razu dać sobie spokój.',
+          'Aż ktoś odbierze telefon.',
+          'Aż ktoś do niego oddzwoni.',
+          'Aż telefon przestanie dzwonić.',
         ],
         2,
-        ['Срочное дело – то, которое не может ждать.', 'An urgent matter is one that can’t wait.'],
         [
-          'I tak jest już za późno – всё равно уже поздно, остаётся dać sobie spokój, махнуть рукой. Ждать он советует, только если дело терпит.',
-          'I tak jest już za późno: it’s too late anyway, so all you can do is dać sobie spokój, “let it go”. Waiting is for things that aren’t urgent.',
+          'Что должно произойти с телефоном? Слушай фразу после czekam, aż.',
+          'What does he want the phone to do? Listen for the words after czekam, aż.',
+        ],
+        [
+          'Czekam, aż przestanie dzwonić значит «жду, пока он перестанет звонить». Рудек сидит у телефона, но брать трубку не собирается.',
+          'Czekam, aż przestanie dzwonić means “I’m waiting for it to stop ringing”. Rudek is sitting by the phone with no intention of picking it up.',
         ]
       )
     ),
@@ -799,6 +820,7 @@ export const words: Words = {
   dziadek: ['дедушка', 'Grandad'],
   dzwoni: ['звонит', 'is calling'],
   dzwonić: ['звонить', 'calling; ringing'],
+  hałasuje: ['шумит', 'makes noise'],
   herbatę: ['чай', 'tea'],
   'ile herbat': ['сколько чашек чая', 'how many cups of tea'],
   jeśli: ['если', 'if'],
@@ -822,10 +844,10 @@ export const words: Words = {
   poprzedniego: ['предыдущего', 'the previous one'],
   prezenty: ['подарки', 'the presents'],
   projekt: ['проект', 'the project'],
+  przeczytaj: ['прочитай', 'read it'],
   przestanie: ['перестанет', 'it stops'],
   'przez te trzy dni': ['за эти три дня', 'over these three days'],
   przychodni: ['поликлинику', 'the clinic'],
-  radzi: ['советует', 'advises'],
   ratunku: ['помогите', 'help'],
   'robota sprzątającego': ['робота-пылесоса', 'the robot vacuum'],
   sąsiadów: ['соседей', 'the neighbours'],
@@ -839,6 +861,7 @@ export const words: Words = {
   sprawdzian: ['контрольная', 'the test at school'],
   'stracił już ważność': ['уже просрочен', 'has already expired'],
   stary: ['старый', 'the old one'],
+  'stracił ważność': ['утратил силу, просрочен', 'has expired'],
   śpisz: ['спишь', 'you’re asleep'],
   telefonu: ['телефоном', 'the phone'],
   tomka: ['Томека', 'Tomek'],
@@ -846,7 +869,6 @@ export const words: Words = {
   uciekał: ['убегал', 'he ran away'],
   urząd: ['госучреждение', 'the government office'],
   urządzam: ['устраиваю', 'I’m having'],
-  'w pilnej sprawie': ['в срочном деле', 'in an urgent matter'],
   wychodzę: ['выхожу', 'I go out'],
   wyda: ['выдаст', 'will issue'],
   wydajemy: ['выдаём', 'we issue'],

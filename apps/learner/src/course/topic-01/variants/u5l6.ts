@@ -245,15 +245,19 @@ export const variants: Draft[][] = [
   [
     easier(
       scene(
-        'Co zrobi Ola?',
+        'Jak Ola odpowiada na zaproszenie?',
         {
-          actor: 'karolina',
-          listen:
-            'Dzięki za zaproszenie! Niestety jestem już w piżamie. Tak, wiem, że jest dopiero siódma. Bawcie się dobrze! Ola',
+          lines: [
+            ['teodor', 'Czekamy z tańcami na Olę. Co odpisała?'],
+            [
+              'karolina',
+              'Dzięki za zaproszenie! Niestety jestem już w piżamie. Tak, wiem, że jest dopiero siódma. Bawcie się dobrze! Ola',
+            ],
+          ],
         },
-        ['Przyjdzie w piżamie.', 'Przyjdzie o siódmej.', 'Zostanie w domu.'],
+        ['Chce przyjść w piżamie.', 'Proponuje spotkanie o siódmej.', 'Grzecznie odmawia.'],
         2,
-        ['Что обычно делают в пижаме?', 'What do people usually do in their pyjamas?'],
+        ['Кому желают хорошо повеселиться?', 'Who is being told to have a good time?'],
         [
           'Слова nie здесь нет, но niestety jestem już w piżamie говорит само за себя: вечер окончен, хотя ещё только семь. Bawcie się dobrze желают тем, кто веселится без нас.',
           'She never says no, but niestety jestem już w piżamie says it for her: the evening’s over, even at seven. Bawcie się dobrze is what you tell people who are about to have fun without you.',
@@ -261,12 +265,17 @@ export const variants: Draft[][] = [
       )
     ),
     scene(
-      'Kiedy pojawi się Kuba?',
+      'Kiedy według wiadomości pojawi się Kuba?',
       {
-        context:
-          'Chętnie bym Ci pomógł w przeprowadzce, ale coś mi strzeliło w plecach, jak tylko przeczytałem Twoją wiadomość. Za to na parapetówkę dam radę przyjść! Kuba',
+        lines: [
+          ['szarlotka', 'Kuba obiecał, że wniesie fortepian. Co pisze?'],
+          [
+            'dzejson',
+            'Chętnie bym Ci pomógł w przeprowadzce, ale coś mi strzeliło w plecach, jak tylko przeczytałem Twoją wiadomość. Za to na parapetówkę dam radę przyjść! Kuba',
+          ],
+        ],
       },
-      ['Dopiero na imprezie.', 'Przy noszeniu mebli.', 'Po wizycie u lekarza.'],
+      ['Na parapetówce.', 'Przy wnoszeniu fortepianu.', 'Przy pakowaniu mebli.'],
       0,
       ['Что ему по силам, а что нет?', 'What can he manage, and what can’t he?'],
       [
@@ -276,24 +285,25 @@ export const variants: Draft[][] = [
     ),
     harder(
       scene(
-        'Co zapowiada ciocia Halina?',
+        'Ile urlopu ma tym razem ciocia Halina?',
         {
-          context:
-            'Kochani! Dziękuję za zaproszenie na sylwestra. Chętnie bym została dłużej niż ostatnio, ale tym razem mam tylko dwa tygodnie urlopu. Poproszę ten sam pokój co zawsze. Ciocia Halina',
+          lines: [
+            ['teodor', 'Ciocia ostatnio była u nas cały miesiąc. Co tym razem napisała?'],
+            [
+              'karolina',
+              'Kochani! Dziękuję za zaproszenie na sylwestra. Chętnie bym została dłużej niż ostatnio, ale tym razem mam tylko dwa tygodnie urlopu. Poproszę ten sam pokój co zawsze. Ciocia Halina',
+            ],
+          ],
         },
-        [
-          'Że tym razem nie przyjedzie.',
-          'Że przyjedzie na dwa tygodnie.',
-          'Że zostanie dłużej niż ostatnio.',
-        ],
+        ['Cały miesiąc.', 'Dwa tygodnie.', 'Trzy tygodnie.'],
         1,
         [
-          'Чего ей хочется, а что будет на самом деле?',
-          'What would she like to do, and what will she actually do?',
+          'Теодор вспоминает прошлый визит. Какой срок называет сама тётя?',
+          'Teodor recalls her last visit. What length of time does she give this time?',
         ],
         [
-          'Chętnie bym została dłużej, ale… – она отказывается не от праздника, а от третьей недели. Звали на один вечер, но у неё tylko dwa tygodnie urlopu.',
-          'Chętnie bym została dłużej, ale… isn’t a no to the party, only to a third week. You meant one evening, but she’s got tylko dwa tygodnie urlopu.',
+          'Tym razem mam tylko dwa tygodnie urlopu значит «в этот раз у меня всего две недели отпуска». Сколько дней из них тётя проведёт в гостях, она не говорит.',
+          'Tym razem mam tylko dwa tygodnie urlopu means “I’ve only got two weeks off this time”. She doesn’t say how much of that time she’ll spend visiting.',
         ]
       )
     ),
@@ -566,7 +576,7 @@ export const variants: Draft[][] = [
           'Dzień dobry, tu Rudek. Chodzi o sobotę. Chętnie bym nie przyszedł, ale podobno będzie sernik. Proszę mi zostawić miejsce w kącie.',
         actor: 'rudek',
       },
-      ['Zostanie w domu.', 'Przyjdzie na ciasto.', 'Upiecze sernik.'],
+      ['Zostanie jednak w domu.', 'Przyjdzie na sernik.', 'Przyniesie własny sernik.'],
       1,
       ['Послушай, куда он вставил nie.', 'Listen for where he puts nie.'],
       [
@@ -849,6 +859,7 @@ export const words: Words = {
   'chodzi o': ['речь о, дело в', 'it’s about'],
   'ci pomógł': ['тебе помог', 'help you'],
   'ciocia halina': ['тётя Халина', 'Aunt Halina'],
+  'co powiesz na': ['как насчёт', 'how about'],
   'co zawsze': ['что и всегда', 'as always'],
   'co zielone': ['что зелёное', 'that’s green'],
   dietetyk: ['диетолог', 'the dietitian'],
@@ -870,7 +881,9 @@ export const words: Words = {
   'na sylwestra': ['на новогоднюю ночь', 'for New Year’s Eve'],
   niż: ['чем', 'than'],
   'odmówił posłuszeństwa': ['отказался работать', 'has stopped working'],
+  odpisała: ['ответила', 'wrote back'],
   ola: ['Оля', 'Ola'],
+  olę: ['Олю', 'Ola'],
   ostrzega: ['предупреждает', 'warns'],
   'pierwszy rząd': ['первый ряд', 'the front row'],
   piżamie: ['пижаме', 'pyjamas'],
@@ -886,15 +899,17 @@ export const words: Words = {
   siedzi: ['сидит', 'is sitting'],
   'strzeliło w plecach': ['хрустнуло в спине', 'went in my back'],
   szef: ['начальник', 'the boss'],
+  tańcami: ['танцами', 'dancing'],
   'twoją wiadomość': ['твоё сообщение', 'your message'],
   'tygodnie urlopu': ['недели отпуска', 'weeks off'],
   'tym razem': ['в этот раз', 'this time'],
   'w pierwszym rzędzie': ['в первом ряду', 'in the front row'],
   'w przeprowadzce': ['с переездом', 'with the move'],
+  'według wiadomości': ['судя по сообщению', 'according to the message'],
   wiem: ['знаю', 'I know'],
+  wniesie: ['занесёт', 'will carry in'],
   'wszystkie okna': ['все окна', 'all the windows'],
   zaprasza: ['приглашает', 'invites'],
-  zapowiada: ['объявляет, предупреждает', 'announces'],
   'zjeść pizzę dam radę': ['съесть пиццу смогу', 'I can manage a pizza'],
   'została dłużej': ['осталась дольше', 'stay longer'],
   'zostawić miejsce': ['оставить место', 'save a seat'],

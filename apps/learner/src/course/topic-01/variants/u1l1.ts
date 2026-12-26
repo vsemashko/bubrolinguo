@@ -338,9 +338,14 @@ export const variants: Draft[][] = [
   [
     easier(
       scene(
-        'Co zrobi Szarlotka?',
-        { lines: [['szarlotka', 'Piąta mi pasuje! Będę już o trzeciej!']] },
-        ['Przyjdzie punktualnie.', 'Przyjdzie dużo za wcześnie.', 'Spóźni się o dwie godziny.'],
+        'O ile wcześniej Szarlotka chce przyjść?',
+        {
+          lines: [
+            ['karolina', 'O piątej zaczynamy, ale pomożesz mi wcześniej?'],
+            ['szarlotka', 'Piąta mi pasuje! Będę już o trzeciej!'],
+          ],
+        },
+        ['O godzinę.', 'O dwie godziny.', 'O trzy godziny.'],
         1,
         ['Сравни два времени.', 'Compare the two times.'],
         [
@@ -350,26 +355,38 @@ export const variants: Draft[][] = [
       )
     ),
     scene(
-      'O której można odebrać paczkę?',
+      'Która godzina odbioru paczki wchodzi w grę?',
       {
-        context:
-          'Paczka jest u mnie. Wracam najwcześniej o szóstej, a o dziewiątej już śpię. Sąsiad',
+        lines: [
+          ['karolina', 'Chcę wpaść po paczkę o piątej. Co napisał sąsiad?'],
+          [
+            'teodor',
+            'Paczka jest u mnie. Wracam najwcześniej o szóstej, a o dziewiątej już śpię. Sąsiad',
+          ],
+        ],
       },
-      ['O siódmej wieczorem.', 'O piątej po południu.', 'O dziesiątej wieczorem.'],
+      ['Siódma wieczorem.', 'Piąta po południu.', 'Dziesiąta wieczorem.'],
       0,
-      ['Когда сосед уже дома, но ещё не спит?', 'When is he home but not yet asleep?'],
       [
-        'Раньше шести соседа нет дома, а в девять он уже спит. Остаётся семь.',
-        'He isn’t home before six, and by nine he’s asleep. That leaves seven.',
+        'Исключи и слишком раннее, и слишком позднее время.',
+        'Rule out both the early and the late visit.',
+      ],
+      [
+        'Najwcześniej o szóstej исключает пять, а o dziewiątej już śpię исключает десять. Из предложенных вариантов остаётся попробовать в семь.',
+        'Najwcześniej o szóstej rules out five. O dziewiątej już śpię rules out ten, leaving seven as the only time worth trying.',
       ]
     ),
     harder(
       scene(
         'Czy pan Rudek przyjdzie we wtorek?',
         {
-          listen:
-            'Wtorek pasowałby mi idealnie, gdyby nie to, że we wtorki odpoczywam po poniedziałku.',
-          actor: 'rudek',
+          lines: [
+            ['teodor', 'Panie Rudku, a może we wtorek zamiast w poniedziałek?'],
+            [
+              'rudek',
+              'Wtorek pasowałby mi idealnie, gdyby nie to, że we wtorki odpoczywam po poniedziałku.',
+            ],
+          ],
         },
         ['Tak, ma wtedy mnóstwo czasu.', 'Nie, woli poniedziałek.', 'Nie, chce wtedy odpocząć.'],
         2,
@@ -636,6 +653,7 @@ export const words: Words = {
   katedrę: ['собор', 'a cathedral'],
   kierowca: ['водитель', 'the driver'],
   kierowcy: ['водители', 'drivers'],
+  klienta: ['клиента', 'a customer'],
   które: ['какие, которые', 'which'],
   kuchni: ['кухню', 'the kitchen'],
   marchewki: ['морковки', 'the carrots'],
@@ -651,10 +669,12 @@ export const words: Words = {
   narzeka: ['жалуется', 'is complaining'],
   'nowym mostem': ['по новому мосту', 'over the new bridge'],
   obiecali: ['обещали', 'they promised'],
+  odbioru: ['получения', 'collection'],
   odebrać: ['забрать', 'to collect'],
   odpoczywam: ['отдыхаю', 'I rest'],
   odwołał: ['отменил', 'cancelled'],
   okienka: ['окошки, свободное время', 'free slots'],
+  ostatniego: ['последнего', 'last'],
   pacjenta: ['пациента', 'the patient'],
   paczka: ['посылка', 'the parcel'],
   paczkę: ['посылку', 'the parcel'],
@@ -692,6 +712,7 @@ export const words: Words = {
   trzydzieści: ['тридцать', 'thirty'],
   'u mnie': ['у меня', 'at my place'],
   wakacje: ['каникулы, отпуск', 'holidays'],
+  'wchodzi w grę': ['подходит, возможно', 'is an option'],
   'we wtorki': ['по вторникам', 'on Tuesdays'],
   wiadomościami: ['новостями', 'the news'],
   wierzę: ['верю', 'I believe'],

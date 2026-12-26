@@ -36,7 +36,7 @@ export const debut: Debut = {
     ),
     {
       ...meaning(
-        'Kiedy Dzejson idzie do dentysty?',
+        'Co z wizytą Dzejsona u dentysty?',
         {
           lines: [
             ['dzejson', 'Chciałem tylko przełożyć wizytę na przyszły tydzień!'],
@@ -44,7 +44,7 @@ export const debut: Debut = {
           ],
         },
         'przełożyć',
-        ['Jutro.', 'W przyszłym tygodniu.', 'Na razie nie idzie.'],
+        ['Został stary termin.', 'Jest już nowy termin.', 'Nie ma już terminu.'],
         2,
         [
           'Джейсон просил об одном, а Шарлотка сделала другое.',
@@ -92,14 +92,14 @@ export const debut: Debut = {
       },
       'odwołać',
       [
-        'Żeby dostać termin Teodora.',
-        'Żeby zrezygnować z marca.',
-        'Żeby przypomnieć o wizycie Teodora.',
+        'Żeby umówić się na piątek.',
+        'Żeby odwołać wizytę Teodora.',
+        'Żeby przełożyć wizytę na marzec.',
       ],
       0,
       [
-        'Что через пять минут станет с пятницей Теодора?',
-        'What will have happened to Teodor’s Friday in five minutes?',
+        'Кто собирается отменить визит и когда освободится место?',
+        'Who plans to cancel an appointment, and which day will that free up?',
       ],
       [
         'Muszę ją odwołać – «мне придётся её отменить», и пятница освободится. Теодор всё рассчитал: пяти минут хватит.',
@@ -283,6 +283,7 @@ export const words: Words = {
   tydzień: ['неделю', 'week'],
   uciekł: ['сбежал', 'has run away'],
   'w sprawie': ['насчёт', 'about'],
+  wizytą: ['визитом', 'visit'],
   'wolny fotel': ['свободное кресло', 'a free chair'],
   zadzwoni: ['позвонит', 'will call'],
 };

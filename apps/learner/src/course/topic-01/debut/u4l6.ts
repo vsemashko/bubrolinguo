@@ -191,7 +191,7 @@ export const debut: Debut = {
       ]
     ),
     scene(
-      'Dlaczego internet nadal nie działa?',
+      'O co zapytał pan z kablem?',
       {
         lines: [
           ['karolina', 'Panie Rudku, był technik?'],
@@ -201,19 +201,15 @@ export const debut: Debut = {
           ],
         ],
       },
-      [
-        'Technik w ogóle nie przyszedł.',
-        'Technik zapomniał zabrać kabel z samochodu.',
-        'Technik źle zrozumiał pana Rudka.',
-      ],
+      ['Czy internet już działa.', 'Czy czekają na technika.', 'Czy mają tu internet.'],
       2,
       [
-        'Рудек сказал чистую правду. Как её понял мастер?',
-        'Rudek told the plain truth. What did the technician make of it?',
+        'Вспомни, что прозвучало сразу после zapytał, czy.',
+        'Listen for what comes right after zapytał, czy.',
       ],
       [
-        'Рудек говорил о поломке, а мастер решил, что интернета здесь никогда и не было. Zgodnie z prawdą – «честно, как есть».',
-        'Rudek meant that it was broken, and the technician thought that they’d never had any. Zgodnie z prawdą is “truthfully”.',
+        'Czy mamy tu internet – «есть ли у нас здесь интернет». Если спросить, работает ли он, получится czy internet działa.',
+        'Czy mamy tu internet means “whether we have internet here”. To ask whether it works, you’d say czy internet działa.',
       ]
     ),
     write(
