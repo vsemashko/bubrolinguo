@@ -13,6 +13,11 @@ Two of the ten questions in each ordinary lesson start with audio. Choose
 **Can’t listen now** to read the same scenes for 15 minutes. Your place, answers
 and score stay the same.
 
+In **Dictionary → Themes → In Poland**, practise everyday situations at a public
+office, a clinic or pharmacy, the post office, on public transport, at a checkout,
+when renting a flat and when using a bank. Each theme has 20 new entries and ten
+related words from the rest of the course.
+
 In **Dictionary**, open a word and choose **A lesson with this word**. After
 seeing the word and matching pairs, you can type it, dictate it or build it
 letter by letter. Switch methods before checking the answer to edit the same draft.

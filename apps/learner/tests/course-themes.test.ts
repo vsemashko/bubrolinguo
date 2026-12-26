@@ -98,6 +98,45 @@ test('things of every day are where one looks for them', () => {
     assert(themeById(id)!.words.includes(pl), pl + ' in ' + id);
 });
 
+test('In Poland combines new phrases and illustrated words with the vocabulary already learned', () => {
+  const daily = themesIn('poland');
+  const topics = new Map(daily.map((t) => [t.id, t.words]));
+  for (const [id, pl] of [
+    ['daily-office', 'urząd skarbowy'],
+    ['daily-clinic', 'umówić się na wizytę'],
+    ['daily-post', 'potwierdzenie odbioru'],
+    ['daily-transit', 'bilet miesięczny'],
+    ['daily-checkout', 'płatność zbliżeniowa'],
+    ['daily-rent', 'umowa najmu'],
+    ['daily-bank', 'wylogować się'],
+  ]) {
+    const list = topics.get(id)!;
+    assert(list.includes(pl), id);
+    const entries = more.units.find((u) => u.id === id)!.vocabulary!;
+    assert(entries.length >= 20 && entries.length < list.length, id);
+    assert(entries.filter((w) => w.pl.includes(' ')).length >= 15, id);
+    for (const w of entries)
+      assert(w.pl.includes(' ') ? scenes[w.pl] : Object.hasOwn(signs, w.pl), w.pl);
+    assert(
+      themes.some((t) => t.id !== id && t.words.includes(pl)),
+      pl
+    );
+  }
+});
+
+test('tapping an inflected phrase can take you back to the full dictionary entry', () => {
+  for (const [head, form] of [
+    ['urząd skarbowy', 'urzędzie skarbowym'],
+    ['potwierdzenie odbioru', 'potwierdzeniem odbioru'],
+    ['lekarz rodzinny', 'lekarza rodzinnego'],
+    ['lekarz rodzinny', 'lekarze rodzinni'],
+    ['umówić się na wizytę', 'umówiłam się na wizytę'],
+    ['bilet miesięczny', 'biletu miesięcznego'],
+    ['oryginał', 'oryginału'],
+  ])
+    assert(formsIn(more.forms![head]).includes(form), form);
+});
+
 test('the cover of a theme is a living picture, of one of its words where it has one, and no two are alike', () => {
   for (const t of themes) {
     assert(Object.hasOwn(pictures, t.cover), t.id);
@@ -146,7 +185,9 @@ test('every sign stands for one word only, so that nobody takes one for another'
   // Nearly all words of the themes have one. The most used ones have it when it says the word, and
   // nobody can draw a phrase. Whatever has none is seen in its sentence.
   const drawn = more.units
-    .filter((u) => !u.id.startsWith('often') && themeById(u.id)!.section !== 'phrases')
+    .filter(
+      (u) => !u.id.startsWith('often') && !['phrases', 'poland'].includes(themeById(u.id)!.section!)
+    )
     .flatMap((u) => u.vocabulary!);
   const bare = drawn.filter((w) => !Object.hasOwn(signs, w.pl)).map((w) => w.pl);
   assert(bare.length < drawn.length / 20, bare.join(', '));

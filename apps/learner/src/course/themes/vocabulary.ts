@@ -53,6 +53,13 @@ import * as proverbs from './parts/proverbs.ts';
 import * as issues from './parts/issues.ts';
 import * as prefixes from './parts/prefixes.ts';
 import * as falseFriends from './parts/false-friends.ts';
+import * as dailyOffice from './parts/daily-office.ts';
+import * as dailyClinic from './parts/daily-clinic.ts';
+import * as dailyPost from './parts/daily-post.ts';
+import * as dailyTransit from './parts/daily-transit.ts';
+import * as dailyCheckout from './parts/daily-checkout.ts';
+import * as dailyRent from './parts/daily-rent.ts';
+import * as dailyBank from './parts/daily-bank.ts';
 import * as often01 from './parts/often-01.ts';
 import * as often02 from './parts/often-02.ts';
 import * as often03 from './parts/often-03.ts';
@@ -140,6 +147,13 @@ export const parts = {
   issues,
   prefixes,
   'false-friends': falseFriends,
+  'daily-office': dailyOffice,
+  'daily-clinic': dailyClinic,
+  'daily-post': dailyPost,
+  'daily-transit': dailyTransit,
+  'daily-checkout': dailyCheckout,
+  'daily-rent': dailyRent,
+  'daily-bank': dailyBank,
   'often-01': often01,
   'often-02': often02,
   'often-03': often03,

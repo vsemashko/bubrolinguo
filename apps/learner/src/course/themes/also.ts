@@ -3,6 +3,31 @@
  * most used words. The most used come first.
  */
 export const also: Record<string, string> = {
+  'daily-office': `
+    kolejka; urząd; wniosek; formularz; złożyć wniosek; załącznik; zaświadczenie;
+    urzędnik; dowód osobisty; karta pobytu
+  `,
+  'daily-clinic': `
+    wizyta; przychodnia; apteka; lekarz; rejestracja; skierowanie; lek; recepta; gabinet; badanie
+  `,
+  'daily-post': `
+    domofon; paczkomat; przesyłka; awizo; poczta; kurier; koperta; list polecony; nadawca;
+    odbiorca
+  `,
+  'daily-transit': `
+    zdążyć; przesiąść się; kasownik; biletomat; ulgowy; peron; rozkład jazdy;
+    skasować; wsiąść; wysiąść
+  `,
+  'daily-checkout': `
+    oddać; paragon; reklamacja; zwrot; kasa; koszyk; zniżka; reszta; gotówka; torba
+  `,
+  'daily-rent': `
+    kaucja; właściciel; umowa; czynsz; licznik; pośrednik; wynajmować; wprowadzić się; klucz;
+    mieszkanie
+  `,
+  'daily-bank': `
+    umowa; konto; przelew; bank; karta; bankomat; aplikacja; zalogować się; hasło; transakcja
+  `,
   food: `
     woda; jeść; pić; jedzenie; dodać; wino; przygotować; kawa; kawałek; ilość; słodki; piwo;
     domowy; ryba; obiad; zdrowy; kuchnia; naturalny; gorący; jajo; stół; kolacja; nóż; herbata;
@@ -29,7 +54,11 @@ export const also: Record<string, string> = {
     zapas; próbka; zamówienie; żywność; grosz; ważyć; skarga; zamknięcie; atrakcyjny; obsługiwać;
     ciuch; dział; puszka; zakupy; kaucja; pamiątka; wypożyczyć; mebel; stać mnie na; jednorazowy;
     wpaść w oko; nabić w butelkę; kupić kota w worku; nie wszystko złoto, co się świeci;
-    konsumpcjonizm; dostępność; przecenić; lada; apteka; przesyłka; kurier; paczkomat; płatność
+    konsumpcjonizm; dostępność; przecenić; lada; apteka; przesyłka; kurier; paczkomat; płatność;
+    kasa samoobsługowa; płatność zbliżeniowa; przyłożyć kartę; kasjer; skaner; banknot;
+    reklamówka; zeskanować kod kreskowy; anulować; karta stałego klienta; dowód zakupu;
+    złożyć reklamację; zwrócić towar; zwrot na kartę; za pobraniem; kod odbioru;
+    numer przesyłki; punkt odbioru; doręczyć
   `,
   looks: `
     wyglądać; wysoki; piękny; twarz; nosić; czerwony; styl; włosy; ładny; but; materiał; związać;
@@ -66,13 +95,17 @@ export const also: Record<string, string> = {
     zbudować; ściana; wezwać; klucz; gaz; silnik; dach; ekipa; dziura; wymiana; elektryczny;
     serwis; uszkodzić; generalny; napięcie; uszkodzenie; łańcuch; dopasować; deska; szyba;
     mechanizm; sufit; zlew; gniazdko; klamka; ogrzewanie; licznik; odnowić; wtyczka; ocieplenie;
-    majsterkować; malarz; nawalić; wkręcić; mieć dwie lewe ręce; mieć złote ręce; zepsuty
+    majsterkować; malarz; nawalić; wkręcić; mieć dwie lewe ręce; mieć złote ręce; zepsuty;
+    zgłosić usterkę; wyciek; wodomierz; cieknie kran; nie ma ciepłej wody
   `,
   renting: `
     pokój; mieszkać; mieszkanie; agent; klucz; naprawić; powierzchnia; media; agencja; własność;
     prąd; medium; prysznic; piec; administracja; wspólnota; nieruchomość; lokalizacja; grunt;
     lokal; tymczasowy; zamieszkać; rura; zalać; naprawa; ciec; kran; sufit; usterka; awaria;
-    kaloryfer; mebel; remont; zawrzeć umowę
+    kaloryfer; mebel; remont; zawrzeć umowę;
+    wynajem; metraż; bez pośredników; wolne od zaraz; umowa najmu; czynsz administracyjny;
+    opłaty za media; zaliczka; wodomierz; spisać stan licznika; zgłosić usterkę; wyciek;
+    przedłużyć umowę; zwrot kaucji
   `,
   neighbours: `
     mieszkać; wpaść; impreza; mieszkaniec; okolica; właściciel; cicho; sąsiad; dźwięk; walić;
@@ -93,7 +126,10 @@ export const also: Record<string, string> = {
     szkodliwy; poślizgnąć się; siłownia; kondycja; kontuzja; zakwasy; przewrócić się;
     pogorszyć się; słuch; głuchy; padać z nóg; zdrowy jak ryba; uzależnienie; niepełnosprawność;
     niedobór; narażony; nadużywać; przepisać; wypisać; odstawić; wyspać się; przytomny;
-    chusteczka; wątroba; nerka; połykać; rejestracja
+    chusteczka; wątroba; nerka; połykać; rejestracja;
+    umówić się na wizytę; lekarz rodzinny; teleporada; przełożyć wizytę; odwołać wizytę;
+    zrealizować receptę; zamiennik; poradnia; rejestracja telefoniczna; poczekalnia;
+    odebrać wyniki badań; farmaceuta; kod e-recepty; bez recepty; apteka dyżurna
   `,
   body: `
     oko; ręka; głowa; serce; ciało; siła; twarz; krew; język; noga; silny; włosy; sen; ludzki;
@@ -256,7 +292,11 @@ export const also: Record<string, string> = {
     doradca; nieruchomość; ekonomiczny; grosz; cięcie; mandat; zainwestować; przekaz; finanse;
     pokryć; moneta; pożyczka; wypłata; kredytowy; transakcja; pensja; napiwek; licznik; faktura;
     zbankrutować; stówa; dycha; piątka; mieć węża w kieszeni; na czarną godzinę; dobroczynność;
-    ubóstwo; korzystny; dorobić; dołożyć; przelać
+    ubóstwo; korzystny; dorobić; dołożyć; przelać;
+    otworzyć konto; numer konta; zrobić przelew; tytuł przelewu; saldo; konto osobiste;
+    wpłatomat; prowizja; potwierdzenie przelewu; wyciąg z konta; przelew na telefon;
+    zlecenie stałe; limit; zastrzec kartę; banknot; płatność zbliżeniowa; zaliczka;
+    zwrot na kartę; opłata skarbowa
   `,
   office: `
     sprawa; stan; prawo; ważny; imię; informacja; wysłać; system; dowód; nazwisko; otrzymać;
@@ -271,7 +311,10 @@ export const also: Record<string, string> = {
     drukarka; nadawca; odbiorca; tłumacz; ankieta; złożyć wniosek; wyrazić zgodę; wejść w życie;
     w związku z tym; na podstawie; w odpowiedzi na; z poważaniem; zwracać się z prośbą o;
     z góry dziękuję; uprzejmie informuję, że; w załączniku; zgodnie z; od ręki; wyrobić; donieść;
-    listonosz; zameldować się; wymeldować się; długopis
+    listonosz; zameldować się; wymeldować się; długopis;
+    urząd skarbowy; urząd stanu cywilnego; wypełnić wniosek; rubryka; odpis; oryginał;
+    pełnomocnik; wnioskodawca; opłata skarbowa; numer sprawy; drukowanymi literami;
+    kod pocztowy; znaczek; nadać paczkę; potwierdzenie odbioru; potwierdzenie nadania
   `,
   study: `
     rozumieć; znać; pisać; szkoła; słowo; pytanie; znaczyć; historia; czytać; grupa; temat;
@@ -308,7 +351,9 @@ export const also: Record<string, string> = {
     serwis; status; utworzyć; bateria; zabezpieczenie; operacyjny; komputerowy; blog; online;
     przysłać; małpa; lokalizacja; skrzynka; dysk; wpis; telefoniczny; tryb; filmik; testować;
     link; licencja; laptop; prywatność; awaria; gniazdko; kabel; głośnik; zdalny;
-    sztuczna inteligencja; załącznik; w załączniku; bajer; nawalić; mysz; abonament
+    sztuczna inteligencja; załącznik; w załączniku; bajer; nawalić; mysz; abonament;
+    wylogować się; nie mogę się zalogować; infolinia; skaner; zeskanować kod kreskowy;
+    przelew na telefon
   `,
   goals: `
     problem; sposób; plan; wygrać; potrafić; stworzyć; walczyć; zdobyć; zamierzać; nagroda;
@@ -328,7 +373,10 @@ export const also: Record<string, string> = {
     galeria; ominąć; ograniczenie; rejon; tunel; samochodowy; skrót; siedzenie; autostrada;
     parking; cmentarz; taksówka; tkwić; pomnik; karetka; zawrócić; nieczynny; kamienica;
     zgubić się; prom; zabytek; osiedle; bankomat; gołąb; zanieczyszczenie; spaliny; zderzyć się;
-    przesiąść się; podjechać; dworzec; rejestracja
+    przesiąść się; podjechać; dworzec; rejestracja;
+    tramwaj; pętla; bilet miesięczny; bilet jednorazowy; przystanek na żądanie;
+    komunikacja zastępcza; jechać z przesiadką; jechać na gapę; punkt odbioru; wpłatomat;
+    urząd skarbowy
   `,
   travel: `
     świat; wrócić; droga; jechać; kraj; zabrać; góra; pokój; państwo; powrót; lecieć; przyjechać;
@@ -345,7 +393,10 @@ export const also: Record<string, string> = {
     karta pobytu; dowód osobisty; cudzoziemiec; korek; zaparkować; rozkład jazdy; skasować;
     bagażnik; ładowarka; utonąć; ognisko; leżak; narty; wszędzie dobrze, ale w domu najlepiej;
     co kraj, to obyczaj; dosiąść się; przesiąść się; zjechać; dworzec; mielizna; biletomat;
-    ulgowy; zameldowanie
+    ulgowy; zameldowanie;
+    bilet miesięczny; bilet jednorazowy; tramwaj; przystanek na żądanie; jechać z przesiadką;
+    komunikacja zastępcza; pociąg bezpośredni; wagon; konduktor; miejscówka;
+    miejsce przy oknie; zdążyć na przesiadkę; poczekalnia
   `,
   safety: `
     zabić; pomoc; uwaga; policja; broń; sąd; dowód; zginąć; ochrona; więzienie; atak; spaść;

@@ -23,6 +23,7 @@ MARKED = {
 }
 # The gender people use when the dictionary allows two.
 GENDER = {
+    'oryginał': 'm3',  # An original document. The eccentric person takes oryginała.
     **{word: 'm3' for word in ('pączek', 'kwadrans', 'kaloryfer', 'grafik', 'kapeć', 'lek', 'katar')},
     **{word: 'm3' for word in ('plaster', 'parasol', 'kosz', 'młotek', 'gwóźdź', 'kabel', 'paznokieć')},
     **{word: 'm3' for word in ('powód', 'strach', 'lód')},
@@ -183,12 +184,34 @@ PAIRS = {
     'list polecony': ('polecony', 'list', False),
     'gra planszowa': ('planszowy', 'gra', False),
     'sztuczna inteligencja': ('sztuczny', 'inteligencja', True),
+    'urząd skarbowy': ('skarbowy', 'urząd', False),
+    'opłata skarbowa': ('skarbowy', 'opłata', False),
+    'lekarz rodzinny': ('rodzinny', 'lekarz', False),
+    'rejestracja telefoniczna': ('telefoniczny', 'rejestracja', False),
+    'apteka dyżurna': ('dyżurny', 'apteka', False),
+    'kod pocztowy': ('pocztowy', 'kod', False),
+    'bilet miesięczny': ('miesięczny', 'bilet', False),
+    'bilet jednorazowy': ('jednorazowy', 'bilet', False),
+    'komunikacja zastępcza': ('zastępczy', 'komunikacja', False),
+    'pociąg bezpośredni': ('bezpośredni', 'pociąg', False),
+    'kasa samoobsługowa': ('samoobsługowy', 'kasa', False),
+    'płatność zbliżeniowa': ('zbliżeniowy', 'płatność', False),
+    'czynsz administracyjny': ('administracyjny', 'czynsz', False),
+    'konto osobiste': ('osobisty', 'konto', False),
+    'zlecenie stałe': ('stały', 'zlecenie', False),
     'wesołe miasteczko': ('wesoły', 'miasteczko', True),
 }
 # Only the first noun changes: karta pobytu, bez karty pobytu.
 TAILS = {
     *('karta pobytu', 'prawo jazdy', 'rozkład jazdy', 'akt urodzenia', 'pora roku'),
     'pewność siebie',
+    *('urząd stanu cywilnego', 'numer sprawy', 'kod e-recepty'),
+    *('kod odbioru', 'potwierdzenie nadania', 'potwierdzenie odbioru'),
+    *('numer przesyłki', 'punkt odbioru', 'zwrot do nadawcy'),
+    *('przystanek na żądanie', 'miejsce przy oknie', 'karta stałego klienta'),
+    *('dowód zakupu', 'zwrot na kartę', 'umowa najmu'),
+    *('zwrot kaucji', 'numer konta', 'tytuł przelewu'),
+    *('potwierdzenie przelewu', 'wyciąg z konta', 'przelew na telefon'),
 }
 # An adjective that the dictionary keeps as a form of its verb.
 MADE_OF = {
@@ -313,8 +336,9 @@ def pair(word):
     )
 
     def beside(number, forms):
-        # All men among these pairs are things.
-        gender = 'm3' if own['gender'] == 'm' else own['gender']
+        # A family doctor takes the masculine personal forms in both the singular and plural.
+        masculine = 'm1' if noun_ == 'lekarz' else 'm3'
+        gender = masculine if own['gender'] == 'm' else own['gender']
         out = []
         for case, form in zip(CASES, forms):
             mine = usual(

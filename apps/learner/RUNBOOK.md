@@ -129,8 +129,8 @@ Tailscale names in the request with the one signed in here.
   two wrong ones in the same form. Exactly one may fit, and a joke counts as fitting.
   So give new sentences to somebody without the key. `npm test` checks that all of
   them are there and that their words have a translation, but not the meaning.
-- The 54 **themes** (health, food, money, family and so on) are lists of words in
-  [themes/index.ts](src/course/themes/index.ts), and each stands in one of seven sections. A word is
+- The 61 **themes** (health, food, money, family and so on) are lists of words in
+  [themes/index.ts](src/course/themes/index.ts), and each stands in one of eight sections. A word is
   in every theme that it fits: those written for another place come from `themes/also.ts`. The page
   of a word names all its themes, and a tap opens one. What a theme brings itself, because no lesson has it, is in `themes/parts/<theme>.ts`: the words, a
   sentence with a gap for each, and a sign until somebody draws a picture. Without a good sign the
@@ -140,6 +140,12 @@ Tailscale names in the request with the one signed in here.
   these words, take it out of the part and leave its name in the theme. The themes have no
   place on the path: `books(topics)` adds them for everything about words, and the road gets the
   plain topics.
+- **In Poland** groups everyday vocabulary into seven situations. Each `daily-*` part
+  adds 15 expressions and five individual words. The first 20 entries come from that
+  part and the remaining ten from related themes. Search also recognises inflected
+  phrases such as *wypełniłam wniosek* and *urzędu skarbowego*. For noun phrases,
+  `PAIRS` in the forms generator inflects the adjective too. Use `TAILS` when only the
+  first noun changes.
 - The section **Phrases** holds what words do together: collocations, phrases for essays and
   letters, everyday speech, idioms and proverbs. An expression is a word like any other. Its forms
   are made from its first verb („podjęła decyzję”), its exercises offer other expressions of the

@@ -10,6 +10,7 @@ import { words } from './words.ts';
 
 /** The shelves on which the themes stand. */
 export const sections = [
+  { id: 'poland', title: bi('В Польше', 'In Poland') },
   { id: 'phrases', title: bi('Фразы', 'Phrases') },
   { id: 'everyday', title: bi('Быт', 'Everyday') },
   { id: 'people', title: bi('Люди', 'People') },
@@ -38,6 +39,55 @@ export type Theme = {
 const own = (id: keyof typeof parts) => parts[id].vocabulary.map((w) => w.pl);
 
 const written: Theme[] = [
+  {
+    id: 'daily-office',
+    section: 'poland',
+    title: bi('Документы и справки', 'Public offices'),
+    cover: 'kolejka',
+    words: own('daily-office'),
+  },
+  {
+    id: 'daily-clinic',
+    section: 'poland',
+    title: bi('К врачу и в аптеку', 'Clinics and pharmacies'),
+    cover: 'wizyta',
+    words: own('daily-clinic'),
+  },
+  {
+    id: 'daily-post',
+    section: 'poland',
+    title: bi('Почта и посылки', 'Post and parcels'),
+    cover: 'domofon',
+    words: own('daily-post'),
+  },
+  {
+    id: 'daily-transit',
+    section: 'poland',
+    title: bi('Билеты и проезд', 'Public transport'),
+    cover: 'zdążyć',
+    words: own('daily-transit'),
+  },
+  {
+    id: 'daily-checkout',
+    section: 'poland',
+    title: bi('Касса и возвраты', 'Checkout and returns'),
+    cover: 'oddać',
+    words: own('daily-checkout'),
+  },
+  {
+    id: 'daily-rent',
+    section: 'poland',
+    title: bi('Аренда и счета', 'Rent and bills'),
+    cover: 'kaucja',
+    words: own('daily-rent'),
+  },
+  {
+    id: 'daily-bank',
+    section: 'poland',
+    title: bi('Банк и приложение', 'Everyday banking'),
+    cover: 'umowa',
+    words: own('daily-bank'),
+  },
   {
     id: 'decisions',
     section: 'phrases',
