@@ -17,6 +17,12 @@ In **Dictionary**, open a word and choose **A lesson with this word**. After
 seeing the word and matching pairs, you can type it, dictate it or build it
 letter by letter. Switch methods before checking the answer to edit the same draft.
 
+In lessons, choose **Speak** beside the word bank or tap the microphone in a text
+field. You can listen to your take, edit the transcript and press **Check** when
+ready. On the result screen a second button opens a related message, conversation
+or retelling. All 50 optional continuations are also available after their lessons
+in **Practice hub → In your own words**. See [speech and writing](apps/learner/RUNBOOK.md#speech-and-writing).
+
 ## Try Cichy koncert
 
 Open [the Polish lesson prototype](http://127.0.0.1:8086/?concert=1) in the

@@ -67,6 +67,12 @@ export type Task = {
   listen?: string;
   /** Hear the scene first. The same question can be read during a listening pause. */
   byEar?: true;
+  /** Offer speech first in an ordinary lesson. Typing remains a full answer. */
+  byVoice?: true;
+  /** The learner's own words that a follow-up asks them to adapt. */
+  previous?: { question: string; answer: string };
+  /** Source turn when the learner plays both parts together in Practice. */
+  follows?: string;
   picture?: Picture;
   /** The word whose living picture stands beside the question. */
   shows?: string;

@@ -82,10 +82,13 @@ export function compose(
   const { variants, debut, ...rest } = l;
   if (debut && !isTold(l, p)) return { ...rest, tasks: debut.map((t) => shuffled(t, random)) };
   if (!variants) return l;
-  return {
-    ...rest,
-    tasks: l.tasks.map((t, i) => shuffled(pick([t, ...(variants[i] ?? [])], p, random), random)),
-  };
+  const tasks = l.tasks.map((t, i) =>
+    shuffled(pick([t, ...(variants[i] ?? [])], p, random), random)
+  );
+  // Later rounds have no fixed dialogue. Offer one of their translations aloud instead.
+  const oral = tasks.findLastIndex((t) => t.kind === 'order' && t.part === 'tiles' && !!t.context);
+  if (debut && oral >= 0) tasks[oral] = { ...tasks[oral], byVoice: true };
+  return { ...rest, tasks };
 }
 
 const text = (o: Option) => JSON.stringify(o);
@@ -100,6 +103,7 @@ export function renew(saved: Lesson, l: Lesson): Lesson {
     tasks: saved.tasks.map((old) => {
       const t = now.get(old.id);
       if (!t) return old;
+      if (t.kind === 'order' && old.byVoice) return { ...t, byVoice: true };
       if (t.kind !== 'choice' || old.kind !== 'choice') return t;
       const order = old.options.map((o) => t.options.findIndex((x) => text(x) === text(o)));
       if (order.includes(-1) || order.length !== t.options.length) return t;

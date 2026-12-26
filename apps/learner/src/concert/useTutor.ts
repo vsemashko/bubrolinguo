@@ -50,6 +50,9 @@ export function useTutor(open: boolean) {
         r = {
           verdict: data.verdict,
           feedback: data.feedback,
+          focus: ['meaning', 'grammar', 'naturalness', 'register'].includes(data.focus)
+            ? data.focus
+            : undefined,
           reply: typeof data.reply === 'string' ? data.reply : undefined,
         };
     } catch {

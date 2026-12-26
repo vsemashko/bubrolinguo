@@ -1,13 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { PAUSE, THINKING, type Ear } from './ear.ts';
-import { findEar, localEar, wakeEar } from './ear.web.ts';
+import { findEar, localEar, localTake, wakeEar } from './ear.web.ts';
 import { sameWords } from './grade.ts';
 import { hush, read } from './reader.ts';
 import type { Failure, Listening } from './voice.ts';
 import { clipKey, profiles, slowRate, voiceOf } from './voice-profiles.ts';
 import type { Line, Speaker } from './schema.ts';
 
-type Mode = 'speaking' | 'listening' | Failure | null;
+type Mode = 'speaking' | 'listening' | 'replaying' | Failure | null;
 type Recognition = {
   lang: string;
   continuous: boolean;
@@ -39,7 +39,8 @@ export function browserVoice(
   /** What has been understood while the learner is still speaking. */
   hear: (text: string) => void = () => undefined,
   /** The second listener, where there is one. */
-  ear: () => Ear | undefined = () => undefined
+  ear: () => Ear | undefined = () => undefined,
+  available: (canReplay: boolean) => void = () => undefined
 ) {
   const { Audio, speechSynthesis: synth, SpeechSynthesisUtterance: Utterance } = browser;
   const Recognizer = browser.SpeechRecognition ?? browser.webkitSpeechRecognition;
@@ -47,6 +48,9 @@ export function browserVoice(
   /** How many letters of the current line have been said, as far as the voice can tell. */
   let said: () => number | undefined = () => undefined;
   let enough: (() => void) | undefined;
+  let attempt = 0;
+  let take: Blob | undefined;
+  let replaying = false;
 
   function stop() {
     cancel?.();
@@ -54,7 +58,7 @@ export function browserVoice(
   }
 
   function start(
-    mode: 'speaking' | 'listening',
+    mode: 'speaking' | 'listening' | 'replaying',
     cleanup: () => void,
     { line, limit = LIMIT, late }: { line?: Line; limit?: number; late?: () => void } = {}
   ) {
@@ -77,6 +81,41 @@ export function browserVoice(
     // Permission prompts and some WebViews can leave an operation without an end event.
     const timer = setTimeout(late ?? (() => finish('audio')), limit);
     return { current, finish };
+  }
+
+  /** A delayed 'stop' event from a discarded attempt must not restore its recording. */
+  function forgetTake() {
+    attempt++;
+    if (replaying) stop();
+    if (take) {
+      take = undefined;
+      available(false);
+    }
+  }
+
+  /** The blob stays in this exercise. Only an active player needs an object URL. */
+  function replay() {
+    if (!take || !Audio) return;
+    let url: string | undefined;
+    let audio: HTMLAudioElement | undefined;
+    const playback = start('replaying', () => {
+      replaying = false;
+      audio?.pause();
+      if (url) URL.revokeObjectURL(url);
+    });
+    replaying = true;
+    function failed() {
+      playback.finish('audio');
+    }
+    try {
+      audio = new Audio();
+      audio.onended = () => playback.finish();
+      audio.onerror = failed;
+      audio.src = url = URL.createObjectURL(take);
+      void audio.play().catch(failed);
+    } catch {
+      failed();
+    }
   }
 
   function speak(lines: Line[], slow = false, clips: Record<string, string> = {}) {
@@ -159,7 +198,12 @@ export function browserVoice(
    * words again and again in a long recording, so there the browser itself stops at the first pause.
    * With a second listener on this computer the browser only shows the words while they are said.
    */
-  function listen(onText: (text: string) => void, { complete, stays, compare }: Listening = {}) {
+  function listen(
+    onText: (text: string) => void,
+    { complete, stays, compare, keepTake, pause = PAUSE }: Listening = {}
+  ) {
+    forgetTake();
+    const id = attempt;
     const second = ear();
     if (!Recognizer && !second) {
       cancel?.();
@@ -167,8 +211,14 @@ export function browserVoice(
       return;
     }
     const patient = !/Android/.test(browser.navigator?.userAgent ?? '');
+    const save =
+      keepTake &&
+      Audio &&
+      typeof globalThis.URL?.createObjectURL === 'function' &&
+      typeof URL.revokeObjectURL === 'function';
     let recognition: Recognition | undefined;
     let recording: ReturnType<Ear['open']> | undefined;
+    let solo: ReturnType<typeof localTake>;
     let silence: ReturnType<typeof setTimeout> | undefined;
     let text = '';
     let told = '';
@@ -183,14 +233,24 @@ export function browserVoice(
       onText(words);
     }
     function finish(words: string, refused = false) {
+      if (save && words && !refused) {
+        void (recording ?? solo)?.take?.().then(
+          (blob) => {
+            if (id !== attempt || !blob?.size) return;
+            take = blob;
+            available(true);
+          },
+          () => undefined
+        );
+      }
       capture.finish(words ? null : refused ? 'mic' : 'silent');
       if (words) tell(words);
     }
     /** The opinion of the second listener, or nothing when it takes too long. */
-    async function taken({ text: takeDown }: NonNullable<typeof recording>) {
+    async function taken({ text: takeDown }: NonNullable<typeof recording>, last: boolean) {
       let timer: ReturnType<typeof setTimeout> | undefined;
       const late = new Promise<string>((done) => (timer = setTimeout(done, SECOND, '')));
-      const words = await Promise.race([takeDown().catch(() => ''), late]);
+      const words = await Promise.race([takeDown(last).catch(() => ''), late]);
       clearTimeout(timer);
       return words;
     }
@@ -202,7 +262,7 @@ export function browserVoice(
       clearTimeout(silence);
       const of = text;
       if (!of) hear(THINKING);
-      const own = await taken(recording);
+      const own = await taken(recording, over);
       if (!capture.current()) return;
       working = false;
       if (own) {
@@ -217,7 +277,7 @@ export function browserVoice(
     }
     function wait() {
       clearTimeout(silence);
-      silence = setTimeout(settle, PAUSE, !stays);
+      silence = setTimeout(settle, pause, !stays);
     }
     function close(event?: { error?: string }) {
       if (!capture.current()) return;
@@ -234,15 +294,17 @@ export function browserVoice(
       clearTimeout(silence);
       recognition?.abort();
       recording?.drop();
+      solo?.drop();
     };
     const capture = start('listening', release, { late: () => void settle(true) });
     enough = () => (text || recording ? void settle(true) : stop());
     recording = second?.open((notice) => {
       if (!capture.current()) return;
-      if (notice === 'refused') return Recognizer ? (recording = undefined) : finish('', true);
+      if (notice === 'refused') return recognition ? (recording = undefined) : finish('', true);
       // The browser has noticed the same pause, unless it has heard nothing.
       if (!text) void settle(notice === 'silence' || !stays);
-    });
+    }, pause);
+    if (save && !second) solo = localTake();
     if (!Recognizer) return;
     try {
       recognition = new Recognizer();
@@ -257,11 +319,9 @@ export function browserVoice(
           .trim();
         if (complete?.(text)) {
           const done = recording;
-          recording = undefined;
           const words = text;
+          if (done && compare) void taken(done, true).then((own) => own && compare(words, own));
           finish(words);
-          if (done && compare) void taken(done).then((own) => own && compare(words, own));
-          done?.drop();
           return;
         }
         hear(shown());
@@ -283,10 +343,19 @@ export function browserVoice(
     speak,
     listen,
     stop,
+    replay,
+    forgetTake,
+    get canReplay() {
+      return !!take;
+    },
     /** The learner has finished speaking and does not want to wait. */
     enough: () => enough?.(),
     reached: () => said(),
-    dispose: () => cancel?.(),
+    dispose() {
+      cancel?.();
+      attempt++;
+      take = undefined;
+    },
     get canListen() {
       return !!Recognizer || !!ear();
     },
@@ -301,6 +370,7 @@ export function useVoice(
 ) {
   const [mode, setMode] = useState<Mode>(null);
   const [hearing, setHearing] = useState('');
+  const [canReplay, setCanReplay] = useState(false);
   const [activeLine, setActiveLine] = useState<Line>();
   // The learner can ask for a hint while speaking, and the end of the recording must know of it.
   const latest = useRef({ onText, how });
@@ -317,7 +387,8 @@ export function useVoice(
           setHearing('');
         },
         setHearing,
-        localEar
+        localEar,
+        setCanReplay
       ),
     []
   );
@@ -325,7 +396,10 @@ export function useVoice(
   useEffect(() => void findEar().then(setFound), []);
   useEffect(() => {
     const pause = () => {
-      if (document.hidden) voice.stop();
+      if (document.hidden) {
+        voice.stop();
+        voice.forgetTake();
+      }
     };
     document.addEventListener('visibilitychange', pause);
     return () => {
@@ -344,6 +418,8 @@ export function useVoice(
       voice.listen((text) => latest.current.onText(text), {
         complete: (text) => !!latest.current.how?.complete?.(text),
         stays: how?.stays,
+        keepTake: how?.keepTake,
+        pause: how?.pause,
         compare: (browser, own) => latest.current.how?.compare?.(browser, own),
       }),
     enough: voice.enough,
@@ -351,10 +427,14 @@ export function useVoice(
     prepare: wakeEar,
     /** What has been understood so far. It can still change. */
     hearing,
-    speaking: mode === 'speaking',
+    canReplay,
+    replay: voice.replay,
+    replaying: mode === 'replaying',
+    forgetTake: voice.forgetTake,
+    speaking: mode === 'speaking' || mode === 'replaying',
     listening: mode === 'listening',
     canListen: voice.canListen,
     canSpeak: voice.canSynthesize || Object.keys(clips).length > 0,
-    error: mode === 'speaking' || mode === 'listening' ? null : mode,
+    error: mode === 'speaking' || mode === 'listening' || mode === 'replaying' ? null : mode,
   };
 }

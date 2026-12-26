@@ -12,6 +12,7 @@ import {
   type Task,
 } from '../concert/schema.ts';
 import type { Unit } from './course.ts';
+import { aims } from './continuations.ts';
 import { FACT, UNKNOWN } from './story-check.ts';
 
 /** Russian and English. */
@@ -344,8 +345,8 @@ export function about(expressions: Unit['expressions']) {
   const names = Object.keys(expressions).map(
     (name) => [name, expressions[name].map(plain)] as const
   );
-  return (t: Task) => {
-    const words = plain(needed(t));
+  return (t: Task | string) => {
+    const words = plain(typeof t === 'string' ? t : needed(t));
     return names.flatMap(([name, forms]) => (forms.some((f) => words.includes(f)) ? name : []));
   };
 }
@@ -353,7 +354,7 @@ export function about(expressions: Unit['expressions']) {
 /** Mark every exercise with the expressions it needs. */
 export function unit(u: Unit): Unit {
   const find = about(u.expressions);
-  const mark = (t: Task): Task => ({ ...t, about: find(t) });
+  const mark = (t: Task): Task => ({ ...t, about: t.about ?? find(t) });
   return {
     ...u,
     lessons: u.lessons.map((l) => ({
@@ -414,7 +415,15 @@ export const vary = (
         ...(title && { title: both(title) }),
         ...(goal && { goal: both(goal) }),
         ...(tasks && {
-          debut: group(l.id + '.s', tasks).map((t, i) => present(t, i, listening?.first)),
+          debut: group(l.id + '.s', tasks).map((t, i) => {
+            if (t.kind === 'write' && aims[l.id])
+              return {
+                ...t,
+                about: [aims[l.id]],
+                ...(!l.id.endsWith('l6') && { byVoice: true as const }),
+              };
+            return present(t, i, listening?.first);
+          }),
         }),
         tasks: l.tasks.map(again),
         ...(glossary && { glossary }),

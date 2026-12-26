@@ -3,9 +3,14 @@ export type Notice = 'pause' | 'silence' | 'refused';
 /** A second listener, on the computer of the learner. It understands more than a browser does. */
 export type Ear = {
   /** Starts to record. */
-  open: (tell: (notice: Notice) => void) => {
-    /** Everything said so far, taken down. */
-    text: () => Promise<string>;
+  open: (
+    tell: (notice: Notice) => void,
+    pause?: number
+  ) => {
+    /** A last pass closes the microphone before waiting for a transcript. */
+    text: (final?: boolean) => Promise<string>;
+    /** The same recording can be heard once the last piece has arrived. */
+    take?: () => Promise<Blob | undefined>;
     /** Closes the microphone and forgets the recording. */
     drop: () => void;
   };
@@ -20,7 +25,7 @@ export const THINKING = '…';
 const [OVER, LEAST] = [2.5, 0.006];
 
 /** Follows the loudness of a room, from 0 to 1, and notices pauses. */
-export function pauses() {
+export function pauses(pause = PAUSE) {
   let room: number | undefined;
   let started: number | undefined;
   let last: number | undefined;
@@ -36,7 +41,7 @@ export function pauses() {
     }
     if (told) return undefined;
     const since = at - (last ?? started);
-    if (since < (last === undefined ? SILENCE : PAUSE)) return undefined;
+    if (since < (last === undefined ? SILENCE : pause)) return undefined;
     told = true;
     return last === undefined ? 'silence' : 'pause';
   };

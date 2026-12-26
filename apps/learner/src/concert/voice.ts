@@ -5,6 +5,10 @@ import { clipKey, slowRate } from './voice-profiles';
 import type { Line } from './schema';
 
 export type Listening = {
+  /** Keep just the latest take in memory for replay during this exercise. */
+  keepTake?: boolean;
+  /** Silence between sentences before the microphone finishes a longer answer, in ms. */
+  pause?: number;
   /** Tells whether what has been heard is a whole answer. Then nobody has to wait for silence. */
   complete?: (text: string) => boolean;
   /** The microphone stays open after a pause, and the learner can go on. */
@@ -107,6 +111,10 @@ export function useVoice(
     enough: stop,
     prepare: () => undefined,
     canListen: false,
+    canReplay: false,
+    replaying: false,
+    replay: () => undefined,
+    forgetTake: () => undefined,
     canSpeak: Object.keys(clips).length > 0,
     error,
   };

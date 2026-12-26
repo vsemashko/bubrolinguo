@@ -1,8 +1,17 @@
 import React, { useEffect, useRef, useState, type ComponentProps } from 'react';
-import { Image, Keyboard, StyleSheet, useWindowDimensions, View } from 'react-native';
+import {
+  Image,
+  Keyboard,
+  Pressable,
+  StyleSheet,
+  useWindowDimensions,
+  View,
+  type TextInput,
+} from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { doingFor } from '../mascots/doing';
 import { Performer } from '../mascots/Mascot';
+import { Bubble, Said } from '../ui/Bubble';
 import type { Cue } from '../mascots/show';
 import { MainKey, Pill } from '../ui/Key';
 import { motion } from '../ui/motion';
@@ -13,6 +22,8 @@ import { acted, arriving, echoOf, isLetter } from './aloud';
 import { keyText } from './answer-text';
 import { Choices } from './Choices';
 import { LessonHead, s } from './design';
+import { dictate, speechFirst } from './dictation';
+import { PAUSE, THINKING } from './ear';
 import {
   arguable,
   currentTask,
@@ -90,6 +101,8 @@ type Props = {
   accepted?: string[];
   /** The learner cannot listen now, so nothing starts by itself. */
   quiet?: boolean;
+  /** Answer spoken turns in writing during a speaking pause. */
+  noSpeaking?: boolean;
   cannot: (skill: Skill) => void;
   expire: () => void;
 };
@@ -101,6 +114,7 @@ export function Player({
   reduced,
   accepted,
   quiet,
+  noSpeaking,
   onExit,
   update,
   advance,
@@ -116,6 +130,13 @@ export function Player({
   const body = useBody();
   const room = useRoom();
   const [heard, setHeard] = useState('');
+  const [keyboardMic, setKeyboardMic] = useState(false);
+  const [model, setModel] = useState(false);
+  const [editing, setEditing] = useState<Result>();
+  const [unfold, setUnfold] = useState(false);
+  const [showTask, setShowTask] = useState(false);
+  const field = useRef<TextInput>(null);
+  const beforeTake = useRef('');
   /** The tools that few need are open too. */
   const [more, setMore] = useState(false);
   const [why, setWhy] = useState(false),
@@ -126,20 +147,17 @@ export function Player({
   const setInput = (patch: Partial<typeof input>) =>
     update({ ...session, input: { ...input, ...patch } });
   const isOpen = 'sample' in task;
-  /** An answer of several sentences grows with every recording. */
-  const together = (text: string) =>
-    isOpen && input.text.trim() ? input.text.trim() + ' ' + text : text;
   const voice = useVoice(
     (text) => {
-      const next: Input = { ...input, text: together(text), mode: 'keys' };
-      const r = evaluate(task, next, accepted);
-      // A misheard word is not a mistake, so only a match is graded without asking.
-      if (task.kind === 'speak' && r.verdict === 'correct') return answer(r, next);
+      const next = dictate(task, input, text);
+      beforeTake.current = input.text;
       setHeard(next.text);
       setInput(next);
     },
     clips,
     {
+      keepTake: !spelling && !deadline && lesson.id !== 'jump',
+      pause: isOpen ? 2 * PAUSE : PAUSE,
       complete(text) {
         if (spelling) return sameWords(spelling, text);
         if (task.kind !== 'speak') return false;
@@ -149,7 +167,7 @@ export function Player({
       },
       compare(browser, own) {
         const expected = task.kind === 'speak' ? task.answers[0] : (spelling ?? '');
-        void note({ kind: 'speech', task: task.id, expected, browser, own });
+        if (expected) void note({ kind: 'speech', task: task.id, expected, browser, own });
       },
     }
   );
@@ -163,10 +181,10 @@ export function Player({
   }, [setBusy, voice.speaking, voice.listening, voice.error]);
   useEffect(() => () => setBusy(false), [setBusy]);
   const { prepare } = voice;
-  const speaks = !('options' in t) && !['pairs', 'order'].includes(t.kind);
+  const isText = !('options' in t) && t.kind !== 'pairs';
   useEffect(() => {
-    if (speaks) prepare();
-  }, [speaks, prepare]);
+    if (isText && !noSpeaking) prepare();
+  }, [isText, noSpeaking, prepare]);
   function speak(lines: Line[], slow = false) {
     sounds.setBusy(true);
     voice.speak(lines, slow);
@@ -240,11 +258,10 @@ export function Player({
   const hasAudioChoice = hasClips(t);
   const tutor = useTutor(isOpen);
   const { waiting } = tutor;
-  const dialogue = t.kind === 'talk';
+  const dialogue = t.kind === 'talk' || t.byVoice || !!t.previous;
   const disabled = waiting || !!result;
   const words = tiles(t);
   const mode = modeOf(t, input);
-  const isText = !('options' in t) && t.kind !== 'pairs';
   const paired = t.kind === 'pairs';
   const gallery = 'options' in t && t.options.some((o) => typeof o === 'object' && 'shows' in o);
   const oneTap = instant(t) || paired;
@@ -277,8 +294,10 @@ export function Player({
     const recorded = (text: string) => !!clips[clipKey(actor, text)];
     const whole = echoOf(t, r.answer ?? said(t, next), recorded);
     // The character says the line that the learner has chosen for him.
-    const line: Line | undefined = completed(t) ?? (whole ? [actor, whole] : undefined);
-    if (line && r.verdict === 'correct' && sounds.enabled && !quiet)
+    const line: Line | undefined = r.reply
+      ? [actor, r.reply]
+      : (completed(t) ?? (whole ? [actor, whole] : undefined));
+    if (line && (r.verdict === 'correct' || r.reply) && sounds.enabled && !quiet && voice.canSpeak)
       echo.current = setTimeout(() => speak([line]), ECHO);
     // Otherwise the chosen word is heard, after the verdict.
     else if (instant(t) && 'options' in t) {
@@ -292,6 +311,13 @@ export function Player({
     const next = { ...input, picks };
     if (oneTap && ready(t, next)) return answer(evaluate(t, next), next);
     setInput({ picks });
+  }
+  function revise() {
+    voice.stop();
+    setEditing(result);
+    setWhy(false);
+    update({ ...session, input: { ...input, helped: input.helped || why }, result: undefined });
+    requestAnimationFrame(() => field.current?.focus());
   }
   function submit() {
     if (result) return advance(result);
@@ -310,8 +336,8 @@ export function Player({
         preview
           ? ''
           : tr(
-              'Ответ сохранён и ждёт проверки в центре занятий.',
-              'Your answer is saved. You can have it checked later in Practice.'
+              'Проверить ответ позже можно в Центре занятий.',
+              'You can have your answer checked later in Practice.'
             ),
       ];
       answer({ verdict: 'compare', feedback: feedback.join(' ').trim() || undefined });
@@ -323,7 +349,7 @@ export function Player({
       return true;
     }
     if (key !== 'Enter' || focus() === 'control') return;
-    if ((aloud || (spelling && voice.listening)) && !result) listen();
+    if ((aloud || voice.listening) && !result) listen();
     else submit();
     return true;
   });
@@ -353,7 +379,7 @@ export function Player({
       key={onStage}
       presenter={{ id: onStage, reduced }}
       size="fill"
-      talking={voice.speaking}
+      talking={voice.speaking && !voice.replaying}
       {...shared}
       onPoke={release}
     />
@@ -401,8 +427,26 @@ export function Player({
         {(upTo) => withBlanks(line[1], (part) => gloss(part, upTo))}
       </Spoken>
     ));
-  const title = typeof t.prompt === 'string' ? gloss(t.prompt) : quoted(local(t.prompt, lang));
-  const again = log.some((a) => a.id === t.id);
+  const title =
+    t.kind === 'order' && mode === 'keys' && t.part === 'tiles'
+      ? t.listen
+        ? tr('Повтори услышанное.', 'Repeat what you hear.')
+        : tr('Как это по-польски?', 'How do you say it in Polish?')
+      : typeof t.prompt === 'string'
+        ? gloss(t.prompt)
+        : quoted(local(t.prompt, lang));
+  const again = log.findLast((a) => a.id === t.id);
+  const tip = editing ?? (isOpen && again?.verdict === 'retry' ? again : undefined);
+  // A long note in a narrow bubble can push even the Check button off a phone.
+  const compact = isText && !wide && (room !== 'full' || width < 375);
+  const brief =
+    isOpen &&
+    !sound &&
+    !talk &&
+    !t.context &&
+    ((!spoken && (compact || headline > 120)) ||
+      (compact && (result || tip || (spoken?.[1].length ?? 0) > 85)));
+  const collapsed = compact && isOpen && (result || (tip && !showTask));
 
   const heardIn = (sound: Line[]) => ({
     ...{ lang, sound, voice, speak },
@@ -413,6 +457,12 @@ export function Player({
   /** What the character says. */
   function speech() {
     const shared = { lang, voice, speak, gloss, soon };
+    if (brief)
+      return (
+        <Bubble>
+          <Said length={200}>{local(lesson.title, lang)}</Said>
+        </Bubble>
+      );
     if (sound && t.listen && withText)
       return <SpokenLine {...shared} line={sound[0]} onSlow={() => speak(sound, true)} />;
     if (sound) return <Recording {...heardIn(sound)} />;
@@ -429,20 +479,51 @@ export function Player({
     );
   }
   // Without anything else to say, the character reads out the task itself.
-  const inBubble = !sound && !spoken && !talk && !t.context && !paired;
+  const inBubble = !brief && !sound && !spoken && !talk && !t.context && !paired;
 
+  function write(withMic = false) {
+    voice.stop();
+    setKeyboardMic(withMic);
+    setTyping(true);
+    setInput({ mode: 'keys' });
+    requestAnimationFrame(() => field.current?.focus());
+  }
   function listen() {
     if (voice.listening) return voice.enough();
+    clearTimeout(echo.current);
+    setSoon(false);
+    if (!voice.canListen) return write(true);
+    Keyboard.dismiss();
     sounds.clear();
+    setKeyboardMic(false);
+    if (mode === 'bank') {
+      setTyping(true);
+      setInput({ mode: 'keys' });
+    }
     voice.listen();
+  }
+  const oral = speechFirst(t) && !noSpeaking;
+  const hasTake = !!heard && heard === input.text;
+  const example = 'answers' in t ? t.answers[0] : 'sample' in t ? t.sample : undefined;
+  /** Asking for a model before submitting counts as a hint. Listening to yourself does not. */
+  function hearExample() {
+    if (!example) return;
+    clearTimeout(echo.current);
+    if (!result) {
+      setInput({ helped: true });
+      setModel(true);
+    }
+    if (voice.activeLine?.[1] === example) voice.stop();
+    else play(example);
   }
   /** An exercise for speaking begins with the microphone. The text field opens when it is needed. */
   const aloud =
-    needs(t, lesson.kind, 'speak') &&
+    oral &&
     mode === 'keys' &&
     voice.canListen &&
     !typing &&
     !input.text &&
+    !result &&
     voice.error !== 'mic';
   const hint = (
     <View style={[ui.hint, motion.appear]}>
@@ -472,23 +553,29 @@ export function Player({
         },
         disabled: waiting,
       });
+    if (mode === 'bank' && isText && !waiting)
+      all.push({
+        icon: 'mic',
+        label: tr('Сказать', 'Speak'),
+        color: c.soundText,
+        onPress: listen,
+      });
     if (aloud)
       all.push({
         icon: 'pencil',
         label: tr('Написать', 'Type it'),
-        onPress: () => setTyping(true),
-        disabled: voice.listening,
-        spare: true,
+        onPress: () => write(),
       });
     if (isText && words.length > 0 && !waiting)
       all.push({
         icon: mode === 'bank' ? 'pencil' : 'apps',
         label: mode === 'bank' ? tr('Написать', 'Type it') : tr('Из слов', 'Word bank'),
         onPress: () => {
-          if (voice.listening) voice.stop();
-          // From the tiles it goes on in the field, and not back to the microphone.
-          setTyping(mode === 'bank');
-          setInput({ mode: mode === 'bank' ? 'keys' : 'bank', picks: [] });
+          if (mode === 'bank') return write();
+          voice.stop();
+          Keyboard.dismiss();
+          setKeyboardMic(false);
+          setInput({ mode: 'bank' });
         },
         spare: true,
       });
@@ -509,11 +596,15 @@ export function Player({
         },
         disabled: waiting,
       });
-    if (needs(t, lesson.kind, 'speak'))
+    if (aloud || needs(t, lesson.kind, 'speak'))
       all.push({
         icon: 'mic-off-outline',
         label: tr('Не могу говорить', 'Can’t speak now'),
-        onPress: () => cannot('speak'),
+        spare: !!words.length,
+        onPress: () => {
+          voice.stop();
+          cannot('speak');
+        },
         disabled: waiting,
       });
     // Four of them are a crowd on a phone.
@@ -544,7 +635,9 @@ export function Player({
         onPress={submit}
       >
         {result
-          ? tr('Дальше', 'Continue')
+          ? retry && isOpen
+            ? tr('Исправить', 'Revise')
+            : tr('Дальше', 'Continue')
           : waiting
             ? tr('Проверяю…', 'Checking…')
             : tr('Проверить', 'Check')}
@@ -560,11 +653,12 @@ export function Player({
     (!!bank && (bank.small || bank.rows > 2) && !airy);
   const inline = tall && !wide && !!action && !result && !tutor.slow;
   /** While the learner is typing on a phone, there is no room for anything but the button. */
-  const typed = room === 'tight' && !wide && !!action;
+  const typed = room === 'tight' && !wide && !!action && !bank;
   /** Tiles say themselves what to do with them. */
   const cramped = !wide && room !== 'full' && !!bank?.small;
   // The more there is to read, the more of the stage belongs to it.
   const narrow =
+    compact ||
     bank?.small ||
     (!!spelling && width < 370) ||
     (!sound && local(t.context ?? '', lang).length > 110);
@@ -640,7 +734,7 @@ export function Player({
           onScroll={open ? hide : undefined}
           keyboardShouldPersistTaps="handled"
         >
-          {again && !result ? (
+          {again && !isOpen && !result ? (
             <View style={s.row}>
               <Ionicons accessible={false} name="refresh-circle" size={22} color={c.goldText} />
               <Text style={[s.tag, { color: c.goldText }]}>
@@ -655,12 +749,24 @@ export function Player({
             </Text>
           ) : null}
           {readBelow ? list(talk) : isAudio && transcript ? list(t.lines!) : null}
-          {inBubble || cramped ? null : (
+          {compact && tip && !result ? (
+            <Pill
+              icon={showTask ? 'chevron-up' : 'chevron-down'}
+              label={
+                showTask ? tr('Скрыть задание', 'Hide task') : tr('Показать задание', 'Show task')
+              }
+              onPress={() => setShowTask(!showTask)}
+              style={{ alignSelf: 'flex-start' }}
+            />
+          ) : null}
+          {brief && spoken && !collapsed ? list([spoken]) : null}
+          {inBubble || cramped || collapsed ? null : (
             <Text
               style={[
                 s.title,
                 wide && room !== 'tight' ? ui.wideTitle : low && ui.lowTitle,
                 headline > 60 && ui.longTitle,
+                compact && headline > 60 && ui.shortTitle,
               ]}
             >
               {title}
@@ -704,6 +810,54 @@ export function Player({
               }
             </Text>
           ) : null}
+          {t.kind === 'order' &&
+          mode === 'keys' &&
+          !t.context &&
+          !t.listen &&
+          !t.lines &&
+          !result ? (
+            <Text selectable loose style={s.text}>
+              {t.words.join(' · ')}
+            </Text>
+          ) : null}
+          {t.previous && !collapsed && !result ? (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityState={{ expanded: unfold }}
+              style={[ui.previous, compact && ui.smallPrevious]}
+              onPress={() => setUnfold(!unfold)}
+            >
+              <View style={s.row}>
+                <Text style={[s.tag, { flex: 1 }]}>{tr('Твой ответ', 'Your reply')}</Text>
+                <Ionicons
+                  accessible={false}
+                  color={c.muted}
+                  name={unfold ? 'chevron-up' : 'chevron-down'}
+                  size={18}
+                />
+              </View>
+              <Text loose numberOfLines={unfold ? undefined : compact ? 1 : 3} style={s.text}>
+                {t.previous.answer}
+              </Text>
+            </Pressable>
+          ) : null}
+          {tip && !result ? (
+            <View
+              style={[ui.previous, compact && ui.smallPrevious, { backgroundColor: c.soundSoft }]}
+            >
+              {tip.reply ? <Text style={s.name}>{tip.reply}</Text> : null}
+              <Mixed style={s.text}>
+                {tip.verdict === 'compare'
+                  ? local(t.hint, lang)
+                  : (tip.feedback ?? local(t.hint, lang))}
+              </Mixed>
+            </View>
+          ) : null}
+          {model && !result && example ? (
+            <Text selectable style={s.name}>
+              {example}
+            </Text>
+          ) : null}
           {!isText || mode === 'bank' ? (
             <Choices
               task={t}
@@ -726,7 +880,7 @@ export function Player({
               {...{ lang, input, voice }}
               answer={spelling}
               ready={canCheck}
-              heard={!!heard && heard === input.text}
+              heard={hasTake}
               onInput={setInput}
               onListen={listen}
               onSubmit={submit}
@@ -739,18 +893,91 @@ export function Player({
           ) : (
             <Field
               lang={lang}
-              text={voice.hearing ? together(voice.hearing) : input.text}
+              inputRef={field}
+              text={
+                voice.hearing === THINKING
+                  ? tr('Разбираю…', 'One moment…')
+                  : voice.hearing
+                    ? dictate(t, input, voice.hearing).text
+                    : input.text
+              }
               long={isOpen || words.length > 0}
               mark={mood}
-              heard={!!heard && heard === input.text}
+              heard={hasTake && !isOpen && !voice.listening}
               listening={voice.listening}
               disabled={waiting}
-              onText={(text) => setInput({ text, mode: 'keys' })}
+              onText={(text) => {
+                setKeyboardMic(false);
+                setInput({ text, mode: 'keys' });
+              }}
               onSubmit={submit}
-              onListen={voice.canListen ? listen : undefined}
-              loud={needs(t, lesson.kind, 'speak')}
+              onListen={listen}
+              loud={oral}
             />
           )}
+          {hasTake && isOpen && !voice.listening && !result ? (
+            <Text style={s.small} accessibilityLiveRegion="polite">
+              {tr(
+                'Поправь текст или добавь фразу голосом.',
+                'Edit the text or dictate another sentence.'
+              )}
+            </Text>
+          ) : null}
+          {keyboardMic && mode === 'keys' && !result ? (
+            <Text style={s.small} accessibilityLiveRegion="polite">
+              {tr(
+                'Используй диктовку на польской клавиатуре.',
+                'Use dictation on your Polish keyboard.'
+              )}
+            </Text>
+          ) : null}
+          {isText &&
+          !spelling &&
+          mode === 'keys' &&
+          !voice.listening &&
+          !waiting &&
+          !timed &&
+          !check &&
+          (voice.canReplay || (hasTake && !result) || (oral && !isOpen)) ? (
+            <View style={ui.takes}>
+              {voice.canReplay ? (
+                <Pill
+                  icon={voice.replaying ? 'stop' : 'play'}
+                  label={voice.replaying ? tr('Стоп', 'Stop') : tr('Моя запись', 'My recording')}
+                  color={c.soundText}
+                  onPress={() => {
+                    clearTimeout(echo.current);
+                    if (voice.replaying) voice.stop();
+                    else voice.replay();
+                  }}
+                />
+              ) : null}
+              {example && voice.canSpeak && (!isOpen || (!result && voice.canReplay)) ? (
+                <Pill
+                  icon="volume-medium"
+                  label={
+                    aloud
+                      ? tr('Повторить за героем', 'Repeat after me')
+                      : tr('Образец', 'Model answer')
+                  }
+                  color={c.soundText}
+                  onPress={hearExample}
+                />
+              ) : null}
+              {hasTake && !result ? (
+                <Pill
+                  icon="arrow-undo"
+                  label={tr('Отменить диктовку', 'Undo dictation')}
+                  bare={!wide && voice.canReplay}
+                  onPress={() => {
+                    voice.forgetTake();
+                    setHeard('');
+                    setInput({ text: beforeTake.current });
+                  }}
+                />
+              ) : null}
+            </View>
+          ) : null}
         </Scroller>
       </Sheet>
       {party ? <Friends of={onStage} reduced={reduced} /> : null}
@@ -770,6 +997,7 @@ export function Player({
             place={log.length}
             why={why || master}
             onWhy={() => setWhy(true)}
+            onEdit={isOpen && !retry && !master ? revise : undefined}
             play={voice.canSpeak ? play : undefined}
             speaking={voice.speaking}
             onProtest={
@@ -804,6 +1032,10 @@ const ui = StyleSheet.create({
   wideAnswers: { gap: 16, paddingHorizontal: 8 },
   // Air between the last answer and the verdict.
   done: { paddingBottom: 16 },
+  takes: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center' },
+  previous: { gap: 4, padding: 14, borderRadius: 16, backgroundColor: c.soft },
+  smallPrevious: { paddingVertical: 8, paddingHorizontal: 10 },
+  shortTitle: { fontSize: 17, lineHeight: 23 },
   wideTitle: { fontSize: 28, lineHeight: 37 },
   lowTitle: { fontSize: 22, lineHeight: 29 },
   // A whole instruction, and not a headline: it is read like a sentence.

@@ -2,6 +2,7 @@ import type { Profile } from '../concert/engine.ts';
 import { blocked } from '../concert/pause.ts';
 import { bi, type Lesson, type LessonKind, type Task } from '../concert/schema.ts';
 import { finished, isWhole, tasksOf, type Topic } from './course.ts';
+import { practiceAfter } from './production.ts';
 import { START } from './variety.ts';
 import { courseWords, wordCounts, type Clear } from './vocabulary.ts';
 import { wordLesson } from './word-lesson.ts';
@@ -77,14 +78,20 @@ export function practiceSets(topics: Topic[], p: Profile, now: number, clear?: C
     return [...lead, ...sorted.filter((t) => !lead.includes(t))];
   }
 
+  const extra = practiceAfter(
+    units.flatMap((u) => u.lessons),
+    p
+  );
   const every = new Map(
     units
       .flatMap((u) => [...u.lessons.flatMap(tasksOf), ...u.reserve, ...(u.extra?.tasks ?? [])])
       .flatMap((t) => [t, ...dictation(t)])
+      .concat(extra.flatMap((l) => l.tasks.filter((t) => t.id.startsWith('after-'))))
       .concat(courseWords(topics, clear).flatMap((w) => Object.values(w.tasks)))
       .map((t) => [t.id, t])
   );
-  const missed = p.mistakes.flatMap((id) => every.get(id) ?? []);
+  const saved = (id: string) => (every.has(id) ? (p.draftTask?.[id] ?? every.get(id)!) : []);
+  const missed = p.mistakes.flatMap(saved);
   const possible = missed.filter((t) => !blocked(t, 'review', p.paused));
   const wrong = (possible.length ? possible : missed).slice(0, SIZE);
   const similar: Task[] = [];
@@ -103,7 +110,7 @@ export function practiceSets(topics: Topic[], p: Profile, now: number, clear?: C
 
   // The AI was slow or away. The answers come back with the words the learner has written.
   const unchecked = Object.keys(p.drafts)
-    .flatMap((id) => every.get(id) ?? [])
+    .flatMap(saved)
     .filter((t) => t.kind !== 'talk');
 
   const scenes = oldest(

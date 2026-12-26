@@ -202,3 +202,21 @@ test('a second tap sends what has been said, also when the browser has heard not
   assert.equal(s.dropped(), 2);
   assert.deepEqual(s.answers, ['Nie dam rady.']);
 });
+
+test('dictating a longer answer allows a pause between sentences and can still be stopped at once', async (t) => {
+  const report = pauses(2800);
+  report(0.001, 0);
+  report(0.05, 100);
+  assert.equal(report(0.001, 1900), undefined);
+  assert.equal(report(0.001, 2900), 'pause');
+  const s = studio(t);
+  s.open({ pause: 2800 });
+  Recognition.latest.hear('nie dam rady');
+  s.wait(1900);
+  assert.equal(s.asked(), 0);
+  Recognition.latest.hear('nie dam rady', 'może w piątek');
+  s.voice.enough();
+  assert.equal(s.asked(), 1);
+  await s.reply('Nie dam rady. Może w piątek?');
+  assert.deepEqual(s.answers, ['Nie dam rady. Może w piątek?']);
+});

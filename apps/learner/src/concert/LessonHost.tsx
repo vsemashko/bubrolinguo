@@ -35,6 +35,7 @@ export function LessonHost({
   learned,
   onNext,
   nextLabel,
+  followUp,
   children,
 }: {
   course: Sessions;
@@ -46,6 +47,7 @@ export function LessonHost({
   learned?: Learned[];
   onNext?: () => void;
   nextLabel?: string;
+  followUp?: React.ComponentProps<typeof Finish>['followUp'];
   children: ReactNode;
 }) {
   const { profile, sounds, active, done, failed, notice, open, update, answer, leave } = course;
@@ -80,6 +82,7 @@ export function LessonHost({
         {...player}
         update={update}
         accepted={profile.accepted?.[currentTask(session).id]}
+        noSpeaking={!!paused.speak}
         cannot={course.cannot}
         expire={() => update({ ...session, expired: true })}
       />
@@ -136,6 +139,7 @@ export function LessonHost({
               onClose={leave}
               onNext={onNext}
               nextLabel={nextLabel}
+              followUp={followUp}
               onSecond={() => open(done.lesson, { firstScore: score(done) })}
             />
           ) : (

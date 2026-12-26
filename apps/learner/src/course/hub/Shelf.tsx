@@ -57,8 +57,10 @@ function LessonCover({
   const [live, setLive] = useState(false);
   const title = local(l.title, lang);
   const cast = castOf(l, 2).map((actor) => actors[actor]);
+  if (!cast.length) cast.push(actors[l.actor]);
   // Until it is drawn, one sees the room and those who talk there.
-  const picture = hasPicture(covers[l.id]) ? covers[l.id] : undefined;
+  const cover = covers[l.id.replace(/^after-/, '')];
+  const picture = hasPicture(cover) ? cover : undefined;
   return (
     <PhotoKey
       accessibilityLabel={title + ' · ' + note}

@@ -101,7 +101,7 @@ export function merge(base: Profile | undefined, mine: Profile, theirs: Profile)
     stats: grown(mine.stats, theirs.stats, (a, b) => (a.at < b.at ? a : b)),
     memory: grown(mine.memory, theirs.memory, (a, b) => {
       const later = answered(a) - answered(b) || b.step - a.step;
-      return later > 0 ? a : b;
+      return later > 0 || (!later && a.from && !b.from) ? a : b;
     }),
     sessions,
     last: last && sessions[last] ? last : Object.keys(sessions).at(-1),

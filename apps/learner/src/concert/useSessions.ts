@@ -35,7 +35,13 @@ export function useSessions(
   /** What the course learns about the learner from an answer. */
   rate: (p: Profile, s: Session, verdict: Verdict['verdict']) => Profile = (p) => p,
   /** The same progress on all devices of the learner that open the local server. */
-  everywhere = false
+  everywhere = false,
+  schedule: (p: Profile, s: Session, result: Verdict, now: number) => Profile = (
+    p,
+    s,
+    result,
+    now
+  ) => remember(p, currentTask(s), result.verdict, now)
 ) {
   const [loaded] = useState(() => {
     try {
@@ -172,11 +178,7 @@ export function useSessions(
       setNotice(undefined);
       const out = advance(profile, current, result, path);
       if (!active.preview)
-        out.profile = rate(
-          remember(out.profile, currentTask(active), result.verdict, now),
-          current,
-          result.verdict
-        );
+        out.profile = rate(schedule(out.profile, current, result, now), current, result.verdict);
       settle(out, now);
     },
     /** "I can't listen now" or "I can't speak now". */

@@ -35,6 +35,8 @@ const grounds: Record<Advice['about'], string> = {
 /** Practice at any time. It never moves the path. */
 export function PracticeView({
   sets: made,
+  extras,
+  recallTurns,
   counts,
   replays,
   calls,
@@ -47,6 +49,8 @@ export function PracticeView({
   reduced,
 }: {
   sets: Practice[];
+  extras: Lesson[];
+  recallTurns?: Lesson;
   counts: Counts;
   /** Stories and broadcasts the learner has finished. */
   replays: Lesson[];
@@ -120,6 +124,14 @@ export function PracticeView({
             onPress={() => onOpen(recall)}
           />
         ) : null}
+        {recallTurns ? (
+          <Waiting
+            icon="chatbubbles"
+            title={local(recallTurns.title, lang)}
+            note={local(recallTurns.goal, lang)}
+            onPress={() => onOpen(recallTurns)}
+          />
+        ) : null}
         {waiting ? (
           <Waiting
             icon="create"
@@ -157,6 +169,17 @@ export function PracticeView({
             ))}
           </View>
         </View>
+        {extras.length ? (
+          <Shelf
+            title={tr('Своими словами', 'In your own words')}
+            lessons={extras}
+            note={(l) =>
+              started(l.id) ? tr('Продолжить', 'Continue') : kinds[l.kind][lang === 'ru' ? 0 : 1]
+            }
+            lang={lang}
+            onOpen={onOpen}
+          />
+        ) : null}
         {replays.length ? (
           <Shelf
             title={tr('Истории и радио', 'Stories and radio')}

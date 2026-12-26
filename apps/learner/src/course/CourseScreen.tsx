@@ -22,6 +22,7 @@ import { topic01 } from './topic-01';
 import { topic02 } from './topic-02';
 import { PracticeView } from './hub/PracticeView';
 import { practiceSets } from './practice';
+import { followUp, practiceAfter, rememberAnswer, transfer, withTransfer } from './production';
 import { RoadView } from './road/RoadView';
 import { WordMark } from './Signs';
 import { Rail, Settings, Tabs, type Tab } from './Tabs';
@@ -51,9 +52,12 @@ function fill(l: Lesson, p: Profile): Lesson {
   const unit = unitOf(topics, l.id);
   const saved = begunIn(p, l, !canOpen(p, l));
   if (l.variants || l.debut) return saved ? renew(saved.lesson, l) : compose(l, p);
-  if (l.tasks.length || !unit) return l;
+  if (!unit || l.id !== unit.lessons[4]?.id) return l;
+  if (saved) return saved.lesson;
+  const now = Date.now();
   const fits = (t: Task) => !blocked(t, l.kind, p.paused);
-  return { ...l, tasks: reviewTasks(topics, unit.id, p, Date.now(), fits) };
+  const tasks = l.tasks.length ? l.tasks : reviewTasks(topics, unit.id, p, now, fits);
+  return { ...l, tasks: withTransfer(tasks, transfer(topics, p, now), p) };
 }
 
 export function CourseScreen({
@@ -67,7 +71,11 @@ export function CourseScreen({
   onConcert: () => void;
   reduced?: boolean;
 }) {
-  const course = moving(useSessions(COURSE + owner, language, lessons, canOpen, rate, true));
+  const course = moving(
+    useSessions(COURSE + owner, language, lessons, canOpen, rate, true, (p, s, r, now) =>
+      rememberAnswer(topics, p, s, r, now)
+    )
+  );
   const clips = useClips(packs);
   const wide = useWide();
   const { profile, done, active } = course;
@@ -85,17 +93,22 @@ export function CourseScreen({
     setTab(to);
     renewed();
   };
-  const { sets, counts } = useMemo(
+  const { sets, counts, extras, recallTurns } = useMemo(
     () => ({
       sets: practiceSets(withThemes, made.profile, made.now, doubles),
       counts: wordCounts(withThemes, made.profile, made.now),
+      extras: practiceAfter(lessons, made.profile),
+      recallTurns: transfer(topics, made.profile, made.now),
     }),
     [made]
   );
   const wordSet = sets.find(({ lesson }) => lesson.id === WORDS)!.lesson;
   const open = (l: Lesson) => course.open(fill(l, profile));
   const next = nextLesson(topics, profile.completed, later(profile));
-  const goNext = !!done && !!next && !done.preview && !!unitOf(topics, done.lesson.id);
+  const original = done && lessons.find((l) => l.id === done.lesson.id);
+  const further = original && followUp(original, profile, done);
+  const goNext =
+    !!done && !!next && !done.preview && !!unitOf(topics, done.lesson.id.replace(/^after-/, ''));
   const moreWords = done && moreAfter(withThemes, profile, made.now, done.lesson.id, doubles);
   // More of the same: the mistakes that are left, or ten more words.
   const more = moreWords
@@ -131,6 +144,8 @@ export function CourseScreen({
     ),
     practice: () => (
       <PracticeView
+        extras={extras}
+        recallTurns={recallTurns}
         sets={sets}
         counts={counts}
         replays={lessons.filter((l) => l.once && completed.includes(l.id))}
@@ -169,6 +184,7 @@ export function CourseScreen({
         }
         onNext={goNext ? () => open(next) : more && (() => open(more.lesson))}
         nextLabel={goNext ? nextName(next, lang) : more?.label}
+        followUp={further && { lesson: further, open: () => open(further) }}
       >
         <View style={[s.body, motion.screen, wide && ui.wide]}>
           {wide ? (

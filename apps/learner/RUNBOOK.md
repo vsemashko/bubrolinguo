@@ -190,6 +190,41 @@ Tailscale names in the request with the one signed in here.
   `apps/learner/course-log.jsonl`, which git ignores. Print a summary with
   `node apps/learner/scripts/course-log.mjs`.
 
+### Speech and writing
+
+- **Speak** starts Polish dictation directly from a word bank. The microphone
+  inside a field does the same. A short answer is replaced on a new take. A free
+  answer grows by one sentence at a time. **Undo dictation** restores the text
+  before the latest take. The word bank keeps its own selection. Only the submitted
+  wording goes into the lesson history.
+- During the first round, answer a character aloud in each of the 30 ordinary
+  lessons. Lessons 1 and 3 of a unit also invite a free spoken response at the
+  end. Lesson 6 opens a written response. On later rounds one of the translations
+  opens with a microphone. **Type it** and **Can’t speak now** let the learner
+  give a written answer to a spoken turn without losing the question.
+- **Repeat after me** plays a model. Hearing or revealing the model before
+  submitting counts as a hint. Listening to **My recording** does not. The
+  latest recording lives only in memory on supported browsers until the next take,
+  a hidden tab or the end of the exercise. Neither transcripts nor recordings
+  receive a pronunciation score. Native devices use keyboard dictation.
+- For a free answer, the tutor checks the meaning and gives one suggestion
+  about content, grammar, natural phrasing or tone. **Revise** returns the learner
+  to the draft with that suggestion. **Show example** reveals one possible answer.
+  If the tutor is unavailable, compare or edit the answer and continue. The draft
+  can be checked later in Practice.
+- The result screen offers an optional [continuation](src/course/continuations.ts)
+  after each ordinary lesson. A request to a friend can become an email, and a
+  change of plans can call for a spoken reply. The learner’s previous wording goes
+  with the new task. [After a story or broadcast](src/course/after-scenes.ts),
+  retell the story in character or write a message about what happened. Revisit any
+  of these 50 activities in **Practice hub → In your own words**. The original
+  lessons and their scores stay independent.
+- [Production practice](src/course/production.ts) tracks the expressions in
+  checked answers. A mistake brings the target back the next day. **A different
+  situation** in Practice and one open slot in a unit review revisit due expressions
+  in other contexts, at intervals of 1, 3, 7, 16 and 35 days. Completing a choice
+  or a word bank does not clear a pending spoken or written recall.
+
 ### Speech
 
 - What the learner says is taken down by Whisper on this Mac. Install it once with
@@ -198,13 +233,14 @@ Tailscale names in the request with the one signed in here.
   ignores. The local server finds it by itself. A sentence takes about 1.5 seconds. The
   model loads when an exercise that can be spoken opens, and leaves the memory after
   fifteen idle minutes.
-- The browser's own recognition runs beside it, where there is one. It shows the words
-  while they are said. In speaking exercises a right answer is accepted at once.
-  On a dictionary card it fills the draft and waits for **Check**. Otherwise Whisper
-  has the last word. Without it the browser decides alone, as before.
-- The recording goes to the local server only and is not kept. What both listeners have
-  understood is written to `course-log.jsonl` as text, and the summary counts who was
-  right. The recognition of Chrome sends the sound to Google.
+- The browser's recognition can show words as they are said. A matching phrase
+  on a speaking exercise or card can finish recording early. Other phrases wait for
+  Whisper when available. Lesson answers stay editable until **Check**. Video calls
+  have their own hands-free turn taking.
+- The local Whisper service discards audio after transcription. In fixed speaking
+  drills and word cards, the local comparison log keeps the two transcripts when
+  both listeners respond. Free dictation is excluded from that log. The browser's
+  own recognition may send audio to its provider, including Google in Chrome.
 - Chrome's recognition ignores a fake microphone and takes the real one. Automated tests
   have to replace `webkitSpeechRecognition` before the page loads.
 

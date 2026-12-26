@@ -213,6 +213,54 @@ test('allows a retry verdict without dialogue for written exercises', async () =
   reviewer.close();
 });
 
+test('coaching chooses one point for the same draft while preserving semantic grading', async (t) => {
+  const focuses = ['meaning', 'grammar', 'naturalness', 'register'];
+  for (const focus of focuses) {
+    const conversation = focus === 'meaning';
+    const result = conversation
+      ? { verdict: 'retry', feedback: 'Добавь день встречи.', reply: 'A w jaki dzień?', focus }
+      : { verdict: 'correct', feedback: 'A polite way to confirm a day.', focus };
+    const { launch, calls } = fakeServer({ output: result });
+    const reviewer = createReviewer(launch);
+    t.after(() => reviewer.close());
+    const data = {
+      ...request,
+      conversation,
+      lang: conversation ? 'ru' : 'en',
+      coaching: true,
+    };
+    assert.deepEqual(await reviewer.review(data, soon()), result);
+    const { developerInstructions: prompt } = calls.find((x) => x.method === 'thread/start').params;
+    assert.match(prompt, conversation ? /Russian/ : /English/);
+    assert.match(prompt, /verdict is about meaning/);
+    assert.match(prompt, /Do not infer pronunciation/);
+    assert.match(prompt, /same draft/);
+    assert.match(prompt, /one most useful/);
+    if (conversation) assert.match(prompt, /missing, ask/);
+    const { outputSchema, input } = calls.find((x) => x.method === 'turn/start').params;
+    assert.deepEqual(JSON.parse(input[0].text), data);
+    assert.deepEqual(outputSchema.properties.focus, { type: 'string', enum: focuses });
+    assert.deepEqual(outputSchema.required.toSorted(), Object.keys(result).toSorted());
+    assert.equal(outputSchema.additionalProperties, false);
+  }
+});
+
+test('a coaching answer needs exactly one known focus and the expected dialogue fields', async () => {
+  for (const result of [
+    output,
+    { ...output, focus: 'pronunciation' },
+    { ...output, focus: ['grammar', 'register'] },
+    { ...output, focus: null },
+    { ...output, focus: 'grammar', reply: '' },
+    { ...output, focus: 'grammar', replacement: 'Środa mi pasuje.' },
+  ]) {
+    const { launch } = fakeServer({ output: result });
+    await assert.rejects(createReviewer(launch).review({ ...request, coaching: true }, soon()));
+  }
+  const { launch } = fakeServer({ output: { ...output, focus: 'grammar' } });
+  await assert.rejects(createReviewer(launch).review(request, soon()));
+});
+
 test('refuses other billing, exhausted quota or missing isolation before sending exercise data', async () => {
   for (const options of [{ auth: 'apiKey' }, { exhausted: true }, { withTools: true }]) {
     const { launch, calls, children } = fakeServer(options);
@@ -330,10 +378,31 @@ test('local HTTP boundary validates both origin and body before dispatch', async
     { next: null },
     { next: ['Pa!'] },
     { next: 'a'.repeat(2001) },
+    { coaching: false },
+    { coaching: 'true' },
+    { coaching: null },
+    { coaching: true, next: 'Pa!' },
   ]) {
     assert.equal((await post(handler, { ...request, ...data })).status, 400);
   }
   assert.equal((await post(handler, { ...request, next: 'Pa!' })).status, 200);
+});
+
+test('the local endpoint passes through opted-in response coaching for text and dialogue', async () => {
+  for (const conversation of [false, true]) {
+    const data = { ...request, conversation, coaching: true };
+    const result = { ...output, focus: 'naturalness' };
+    if (!conversation) delete result.reply;
+    const handler = createTutor({
+      review: async (received) => {
+        assert.deepEqual(received, data);
+        return result;
+      },
+    });
+    const res = await post(handler, data);
+    assert.equal(res.status, 200);
+    assert.deepEqual(res.body, result);
+  }
 });
 
 test('rate limits across tabs, releases after completion and exposes no raw provider errors', async () => {

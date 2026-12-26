@@ -19,7 +19,7 @@ import { Fold, listsOf, NewWords } from './finish-parts';
 import { Foot } from '../Foot';
 import { focus, release, useKeys } from '../keys';
 import { hostOf, troupeOf } from './opening-facts';
-import { local, type Lang } from '../schema';
+import { local, type Lang, type Lesson } from '../schema';
 import { load, save } from '../store';
 import { isWide } from './stage-frame';
 import { apron, Theatre } from './Theatre';
@@ -139,6 +139,7 @@ export function Finish({
   onClose,
   onNext,
   nextLabel,
+  followUp,
   onSecond,
 }: {
   session: Session;
@@ -155,6 +156,7 @@ export function Finish({
   onClose: () => void;
   onNext?: () => void;
   nextLabel?: string;
+  followUp?: { lesson: Lesson; open: () => void };
   onSecond: () => void;
 }) {
   const tr = (ru: string, en: string) => (lang === 'ru' ? ru : en);
@@ -235,7 +237,20 @@ export function Finish({
     learned.length && !duel ? (
       <NewWords words={learned} wait={wait(3)} {...{ low, still, say }} />
     ) : null;
-  const key = <MainKey onPress={go}>{label}</MainKey>;
+  const key = (
+    <>
+      {followUp ? (
+        <Pill
+          icon={followUp.lesson.kind === 'speaking' ? 'mic' : 'create'}
+          label={local(followUp.lesson.title, lang)}
+          color={c.soundText}
+          onPress={followUp.open}
+          style={ui.follow}
+        />
+      ) : null}
+      <MainKey onPress={go}>{label}</MainKey>
+    </>
+  );
   const show = (
     <View
       style={
@@ -372,4 +387,5 @@ const ui = StyleSheet.create({
   review: { width: '100%', maxWidth: 672, alignSelf: 'center' },
   key: { width: '100%', maxWidth: 520, alignSelf: 'center' },
   away: { alignSelf: 'flex-start', paddingHorizontal: 10 },
+  follow: { backgroundColor: c.soundSoft, marginBottom: 8 },
 });

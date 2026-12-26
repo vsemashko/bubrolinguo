@@ -29,7 +29,7 @@ export function withReading(l: Lesson): Lesson {
 }
 
 export function needs(t: Task, kind: LessonKind, skill: Skill) {
-  if (skill === 'speak') return ['speak', 'respond', 'talk'].includes(t.kind);
+  if (skill === 'speak') return !t.byVoice && ['speak', 'respond', 'talk'].includes(t.kind);
   // The words to listen for belong to the broadcast after them, so they wait with it.
   const before = kind === 'radio' && t.kind === 'pairs';
   return !!t.listen || before || isHeard(t, kind) || hasClips(t);

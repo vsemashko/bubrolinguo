@@ -1,5 +1,5 @@
 import React, { Fragment } from 'react';
-import { Platform, Pressable, StyleSheet } from 'react-native';
+import { Platform, Pressable, StyleSheet, View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Pill } from '../ui/Key';
 import { c } from '../ui/paint';
@@ -31,6 +31,7 @@ export function Verdict({
   play,
   speaking,
   onProtest,
+  onEdit,
 }: {
   task: Task;
   lang: Lang;
@@ -52,15 +53,27 @@ export function Verdict({
   speaking: boolean;
   /** "My answer is right too." Nothing where there is nothing to argue about. */
   onProtest?: () => void;
+  /** Reopen the learner's own wording before moving on. */
+  onEdit?: () => void;
 }) {
   const tr = (ru: string, en: string) => (lang === 'ru' ? ru : en);
   const right = mood === 'right';
   const retry = mood === 'wrong';
+  const open = 'sample' in t;
+  const point =
+    r.focus &&
+    {
+      meaning: tr('Смысл', 'Meaning'),
+      grammar: tr('Грамматика', 'Grammar'),
+      naturalness: tr('Как звучит фраза', 'Natural phrasing'),
+      register: tr('Тон обращения', 'Tone'),
+    }[r.focus];
   const words = marked?.key.map(({ text }) => text).join(' ') ?? '';
   // When most of it is missing, marks would only make the sentence hard to read.
   const few = marked && marked.key.filter(({ missed }) => missed).length * 2 <= marked.key.length;
-  const model = retry ? (wordToSpell(t) ? words : solved(t, words)) : undefined;
-  const explained = why || (retry && !r.feedback);
+  const model =
+    open && why ? t.sample : retry ? (wordToSpell(t) ? words : solved(t, words)) : undefined;
+  const explained = why || (!open && retry && !r.feedback);
   const picks = !('options' in t) && t.kind !== 'pairs';
   const notes = {
     marks: tr('С польскими буквами:', 'With Polish letters:'),
@@ -69,18 +82,25 @@ export function Verdict({
   };
   return (
     <Outcome
+      key={open && why ? 'example' : 'feedback'}
       mood={mood}
       title={
-        retry
-          ? tr('Правильный ответ:', 'Correct answer:')
-          : right
-            ? praise(actor, place, run)
-            : tr('Например, так:', 'For example:')
+        open
+          ? retry
+            ? tr('Уточни ответ', 'One more detail')
+            : right
+              ? praise(actor, place, run)
+              : tr('Самопроверка', 'Self-check')
+          : retry
+            ? tr('Правильный ответ:', 'Correct answer:')
+            : right
+              ? praise(actor, place, run)
+              : tr('Например, так:', 'For example:')
       }
-      paper={right ? (run % 5 === 0 ? 34 : 9) : 0}
+      paper={right && !why ? (run % 5 === 0 ? 34 : 9) : 0}
       aside={
         <>
-          {explained ? null : <Why label={tr('Почему?', 'Why?')} onPress={onWhy} />}
+          {explained || open ? null : <Why label={tr('Почему?', 'Why?')} onPress={onWhy} />}
           <Flaw
             task={t.id}
             answer={picks ? said(t, input) : input.picks.map((i) => i + 1).join(' ')}
@@ -91,7 +111,8 @@ export function Verdict({
       }
     >
       {right && r.note ? <Text style={s.small}>{notes[r.note]}</Text> : null}
-      {!right || r.answer ? (
+      {open && why ? <Text style={s.tag}>{tr('Один из вариантов', 'One possibility')}</Text> : null}
+      {(!open && !right) || r.answer || (open && why) ? (
         <Text selectable style={ui.key}>
           {model && play ? (
             <>
@@ -116,15 +137,48 @@ export function Verdict({
         </Text>
       ) : null}
       {r.reply ? (
-        <Pressable accessibilityRole="button" onPress={() => play?.(r.reply!)} style={s.row}>
-          <Ionicons name="volume-medium" size={21} color={c.soundText} />
+        <Pressable
+          accessibilityRole="button"
+          disabled={!play}
+          onPress={() => play?.(r.reply!)}
+          style={s.row}
+        >
+          {play ? <Ionicons name="volume-medium" size={21} color={c.soundText} /> : null}
           <Text style={[s.name, { flex: 1 }]}>{r.reply}</Text>
         </Pressable>
       ) : null}
+      {point ? <Text style={s.tag}>{point}</Text> : null}
       {r.feedback ? (
         <Mixed selectable style={ui.why}>
           {r.feedback}
         </Mixed>
+      ) : null}
+      {open && !right && !r.focus && !why ? (
+        <Mixed selectable style={ui.why}>
+          {local(t.hint, lang)}
+        </Mixed>
+      ) : null}
+      {open && (!why || onEdit) ? (
+        <View style={ui.actions}>
+          {onEdit ? (
+            <Pill
+              icon="pencil"
+              label={tr('Доработать', 'Edit draft')}
+              onPress={onEdit}
+              color={c.ink}
+              style={ui.action}
+            />
+          ) : null}
+          {!why ? (
+            <Pill
+              icon="book-outline"
+              label={tr('Показать пример', 'Show example')}
+              onPress={onWhy}
+              color={c.ink}
+              style={ui.action}
+            />
+          ) : null}
+        </View>
       ) : null}
       {explained ? (
         <Mixed selectable style={ui.why}>
@@ -145,6 +199,8 @@ export function Verdict({
 }
 
 const ui = StyleSheet.create({
+  actions: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 18 },
+  action: { paddingHorizontal: 0 },
   key: { fontSize: 19, lineHeight: 26, fontWeight: '800', marginBottom: 2 },
   // Quieter than the answer above it.
   why: { fontSize: 16, lineHeight: 23, fontWeight: '500', marginTop: 3 },

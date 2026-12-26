@@ -18,16 +18,29 @@ export const isDue = (p: Pick<Profile, 'memory'>, name: string, now: number) =>
   dueDay(p, name, now) !== undefined;
 
 /** Plan the next meeting with the expressions of an answered exercise. */
-export function remember(p: Profile, t: Task, verdict: Verdict['verdict'], now: number): Profile {
+export function remember(
+  p: Profile,
+  t: Task,
+  verdict: Verdict['verdict'],
+  now: number,
+  from?: string
+): Profile {
   const memory = { ...p.memory };
   let changed = false;
   for (const name of verdict === 'compare' ? [] : (t.about ?? [])) {
     const known = memory[name];
     const right = verdict === 'correct';
-    // More practice on the same day proves little, so the plan stays.
-    if (right && known && !isDue(p, name, now)) continue;
+    // Keep an oral or written recall pending even if a choice or tile exercise came first.
+    if (right && known && (!isDue(p, name, now) || (known.from && !from))) {
+      if (from && from !== known.from) {
+        memory[name] = { ...known, from };
+        changed = true;
+      }
+      continue;
+    }
     const step = right && known ? Math.min(known.step + 1, STEPS.length - 1) : 0;
-    memory[name] = { step, due: dayOf(now) + STEPS[step] };
+    const source = from ?? known?.from;
+    memory[name] = { step, due: dayOf(now) + STEPS[step], ...(source && { from: source }) };
     changed = true;
   }
   return changed ? { ...p, memory } : p;
