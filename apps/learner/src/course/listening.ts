@@ -71,7 +71,7 @@ export const targets: Record<string, Transcription> = {
   ),
   't01u1l6.08b': gap(
     0,
-    'dopiero',
+    'szóstej',
     'Мой поезд уходит в шесть утра, а первый автобус у меня только в семь.',
     'My train leaves at six in the morning, but my first bus isn’t until seven.'
   ),
@@ -103,7 +103,7 @@ export const targets: Record<string, Transcription> = {
   't01u2l3.s06': phrase(1, 'Уже нет.', 'Not any more.'),
   't01u2l3.10': gap(
     0,
-    'popołudnie',
+    'wykład',
     'В понедельник у меня до двенадцати лекция, а потом вся вторая половина дня свободна.',
     'I have a lecture until twelve on Monday, then the whole afternoon is free.'
   ),
@@ -146,9 +146,9 @@ export const targets: Record<string, Transcription> = {
   ),
   't01u2l6.08c': gap(
     0,
-    'późno',
-    'Если дело не терпит, то всё равно уже слишком поздно.',
-    'If it can’t wait, it’s already too late anyway.'
+    'Siedzę',
+    'Сижу рядом с телефоном и жду, пока он перестанет звонить.',
+    'I’m sitting by the phone, waiting for it to stop ringing.'
   ),
   't01u3l1.s01': gap(
     1,
@@ -208,7 +208,7 @@ export const targets: Record<string, Transcription> = {
   ),
   't01u3l6.07b': gap(
     0,
-    'wieżą',
+    'Sąsiedzi',
     'Соседи фотографируются с ней, как с Пизанской башней.',
     'The neighbours take photos with it as if it were the Leaning Tower of Pisa.'
   ),
@@ -276,7 +276,7 @@ export const targets: Record<string, Transcription> = {
   ),
   't01u4l6.07': gap(
     0,
-    'boli',
+    'ząb',
     'Просто зуб уже не болит.',
     'It’s just that my tooth doesn’t hurt any more.'
   ),
@@ -288,7 +288,7 @@ export const targets: Record<string, Transcription> = {
   ),
   't01u4l6.07b': gap(
     0,
-    'schował',
+    'okulary',
     'Внук спрятал мои очки и сам уже не помнит куда.',
     'My grandson hid my glasses and now even he can’t remember where.'
   ),
@@ -330,13 +330,13 @@ export const targets: Record<string, Transcription> = {
   ),
   't01u5l3.09a': gap(
     0,
-    'pomacham',
+    'chętnie',
     'Зато с удовольствием помашу вам из окна.',
     'I’ll gladly wave to you from the window, though.'
   ),
   't01u5l3.09b': gap(
     0,
-    'buty',
+    'Roweru',
     'Велосипеда у меня, к сожалению, нет, зато есть удобная обувь.',
     'I’m afraid I don’t have a bike, but I do have comfortable shoes.'
   ),
@@ -358,7 +358,7 @@ export const targets: Record<string, Transcription> = {
     'Зайти смогу, но максимум на час.',
     'I can drop by, but only for an hour at most.'
   ),
-  't01u5l6.07a': gap(0, 'radę', 'А вот съесть пиццу я смогу!', 'But I can manage a pizza!'),
+  't01u5l6.07a': gap(0, 'pizzę', 'А вот съесть пиццу я смогу!', 'But I can manage a pizza!'),
   't01u5l6.07b': gap(
     0,
     'sernik',
@@ -413,7 +413,7 @@ export const targets: Record<string, Transcription> = {
   ),
   't02u1l6.s09': gap(
     1,
-    'wypadek',
+    'zapukałem',
     'Я знаю, что это моя квартира, но на всякий случай постучал.',
     'I know it’s my flat, but I knocked just in case.'
   ),
@@ -534,7 +534,7 @@ export const targets: Record<string, Transcription> = {
   't02u3l1.10c': gap(0, 'północy', 'С полуночи до шести.', 'From midnight until six.'),
   't02u3l3.s09': gap(
     1,
-    'początku',
+    'marchewki',
     'Я выключила его в самом начале, чтобы не было слышно, как я грызу морковку!',
     'I switched it off right at the start so no one would hear me crunching my carrot!'
   ),
@@ -574,7 +574,7 @@ export const targets: Record<string, Transcription> = {
   ),
   't02u4l1.s02': gap(
     1,
-    'kolej',
+    'przerwę',
     'Теперь твоя очередь сделать перерыв.',
     'Now it’s your turn to take a break.'
   ),
@@ -590,7 +590,7 @@ export const targets: Record<string, Transcription> = {
   ),
   't02u4l1.07b': gap(
     0,
-    'zabronił',
+    'szefowej',
     'Врач запретил начальнице нервничать.',
     'The doctor told the boss she mustn’t get stressed.'
   ),
@@ -621,7 +621,7 @@ export const targets: Record<string, Transcription> = {
   ),
   't02u4l3.09c': gap(
     0,
-    'nieparzyste',
+    'Zmywamy',
     'Мы с Каролиной моем посуду по очереди. Она по чётным дням, я по нечётным.',
     'Karolina and I take turns doing the dishes. She does even days, I do odd days.'
   ),
@@ -661,7 +661,7 @@ export const targets: Record<string, Transcription> = {
   ),
   't02u5l1.07': gap(
     0,
-    'kaucji',
+    'maju',
     'Мы съехали в мае, а хозяин до сих пор не вернул нам залог.',
     'We moved out in May and the landlord still hasn’t returned our deposit.'
   ),
