@@ -8,7 +8,6 @@ for (const folder of [
   'assets/mascots/places',
   'assets/scenery',
   'assets/words',
-  'content/dictionary/media/illustrations',
 ])
   config.watchFolders.push(join(__dirname, '../..', folder));
 module.exports = config;

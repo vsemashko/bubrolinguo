@@ -2,16 +2,17 @@ import type { ImageSourcePropType } from 'react-native';
 import type { Picture } from './schema';
 
 /* eslint-disable @typescript-eslint/no-require-imports */
-// Static paths allow Metro to bundle the same illustrations for native and web.
+// Static paths allow Metro to bundle the same illustrations for native and web. They are small copies
+// of those in content/dictionary/media/illustrations: a card shows them less than 200 points wide.
 export const pictures: Record<Picture, ImageSourcePropType> = {
-  train: require('../../../../content/dictionary/media/illustrations/batch-gh/pociag-266.png'),
-  bus: require('../../../../content/dictionary/media/illustrations/batch-gh/autobus-264.png'),
-  bike: require('../../../../content/dictionary/media/illustrations/batch-d/rower-v1.png'),
-  bag: require('../../../../content/dictionary/media/illustrations/batch-gh/plecak-282.png'),
-  chair: require('../../../../content/dictionary/media/illustrations/batch-d/krzeslo-v1.png'),
-  window: require('../../../../content/dictionary/media/illustrations/batch-d/okno-v1.png'),
-  door: require('../../../../content/dictionary/media/illustrations/batch-d/drzwi-v1.png'),
-  book: require('../../../../content/dictionary/media/illustrations/batch-c/ksiazka.png'),
-  phone: require('../../../../content/dictionary/media/illustrations/batch-c/telefon.png'),
-  table: require('../../../../content/dictionary/media/illustrations/batch-c/stol.png'),
+  train: require('./photos/train.jpg'),
+  bus: require('./photos/bus.jpg'),
+  bike: require('./photos/bike.jpg'),
+  bag: require('./photos/bag.jpg'),
+  chair: require('./photos/chair.jpg'),
+  window: require('./photos/window.jpg'),
+  door: require('./photos/door.jpg'),
+  book: require('./photos/book.jpg'),
+  phone: require('./photos/phone.jpg'),
+  table: require('./photos/table.jpg'),
 };
