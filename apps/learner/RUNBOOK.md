@@ -16,8 +16,27 @@ explains the levels and lesson types.
 internet. It outlives a restart; `tailscale serve --https=8086 off` ends it. The server itself
 still listens on this Mac only. The AI check, speech recognition and the log answer the owner
 of the Mac alone: [local-request.mjs](scripts/local-request.mjs) compares the user whom
-Tailscale names in the request with the one signed in here. Every browser keeps progress of
-its own, so a phone starts from the beginning.
+Tailscale names in the request with the one signed in here.
+
+### The same progress on every device
+
+- Each browser keeps the whole progress and works without a connection. When the learner comes
+  back to a page, or has answered, it meets the copy on the server: `course-progress/now.json`,
+  which git ignores. [course-progress.mjs](scripts/course-progress.mjs) only takes a new copy from
+  a device that knows the present one, so nobody writes over what they have not seen.
+- When two devices have both gone on, the browser puts it together
+  ([merge.ts](src/concert/merge.ts)). It remembers the copy both had when they last met, so
+  it knows what is new and what has been removed. Finished lessons, first results and
+  known words only ever grow. An open lesson goes on where it has got furthest, and closes
+  where it was finished elsewhere.
+- A page that is left open keeps still until somebody touches it: otherwise it would read aloud what
+  is being answered on the phone.
+- The first change of a day leaves the progress of the day before as `2026-12-27.json`, for 14 days.
+  With such a file in place of `now.json`, finished lessons, results and words that have been lost
+  come back to the devices.
+- **This is the learner's real progress.** An automated browser (`navigator.webdriver`) does not take
+  part, but any other browser on this server does. To try something out, run a server of your
+  own: `PORT=8099 COURSE_DATA=$(mktemp -d) node apps/learner/scripts/serve.mjs`.
 
 ### Lessons
 

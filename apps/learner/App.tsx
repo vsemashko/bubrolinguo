@@ -30,7 +30,7 @@ function chosenLanguage() {
   }
 }
 
-/** The course opens straight away. Progress stays on the device, so there is nothing to sign in to. */
+/** The course opens straight away. Progress stays with the learner's own server, so there is nothing to sign in to. */
 export default function App() {
   const [screen, setScreen] = useState(requested);
   const reduced = useReducedMotion();

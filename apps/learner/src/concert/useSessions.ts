@@ -16,7 +16,9 @@ import {
 import type { Lang, Lesson } from './schema';
 import { log } from './log';
 import { remember } from './memory';
+import { merge } from './merge';
 import { still, type Skill } from './pause';
+import { share } from './share';
 import { answerTime, record } from './stats';
 import { load, onSaved, save } from './store';
 import { useSounds } from './useSounds';
@@ -24,14 +26,16 @@ import { useSounds } from './useSounds';
 export type Options = NonNullable<Parameters<typeof open>[3]>;
 export type Sessions = ReturnType<typeof useSessions>;
 
-/** Progress of one course on this device: paused lessons, the open one and the last result. */
+/** Progress of one course: paused lessons, the open one and the last result. */
 export function useSessions(
   key: string,
   language: Lang,
   path: Lesson[],
   canOpen: (p: Profile, l: Lesson) => boolean,
   /** What the course learns about the learner from an answer. */
-  rate: (p: Profile, s: Session, verdict: Verdict['verdict']) => Profile = (p) => p
+  rate: (p: Profile, s: Session, verdict: Verdict['verdict']) => Profile = (p) => p,
+  /** The same progress on all devices of the learner that open the local server. */
+  everywhere = false
 ) {
   const [loaded] = useState(() => {
     try {
@@ -45,6 +49,7 @@ export function useSessions(
   });
   /** What lies in the store, as far as this tab knows. */
   const known = useRef(loaded.raw);
+  const shared = useRef<ReturnType<typeof share>>(undefined);
   const sounds = useSounds();
   const [profile, setProfile] = useState<Profile>(loaded.profile);
   const [failed, setFailed] = useState(loaded.failed);
@@ -77,6 +82,7 @@ export function useSessions(
     try {
       save(key, raw);
       known.current = raw;
+      shared.current?.changed();
       setFailed(false);
     } catch {
       setFailed(true);
@@ -95,6 +101,20 @@ export function useSessions(
       }
     });
   }, [key, language, loaded.failed]);
+  // Another device has gone on. What has been answered here in this very moment goes on top of it.
+  useEffect(() => {
+    if (loaded.failed || !everywhere) return;
+    const own = share(key, (from, to) => {
+      known.current = to;
+      const [before, after] = [restore(from, language), restore(to, language)];
+      setProfile((p) => (JSON.stringify(p) === from ? after : merge(before, p, after)));
+    });
+    shared.current = own;
+    return () => {
+      shared.current = undefined;
+      own.stop();
+    };
+  }, [key, language, loaded.failed, everywhere]);
   function update(session: Session, p = profile) {
     const lessonId = session.lesson.id;
     const sessions = { ...p.sessions };

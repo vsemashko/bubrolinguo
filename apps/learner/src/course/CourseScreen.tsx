@@ -67,7 +67,7 @@ export function CourseScreen({
   onConcert: () => void;
   reduced?: boolean;
 }) {
-  const course = moving(useSessions(COURSE + owner, language, lessons, canOpen, rate));
+  const course = moving(useSessions(COURSE + owner, language, lessons, canOpen, rate, true));
   const clips = useClips(packs);
   const wide = useWide();
   const { profile, done, active } = course;

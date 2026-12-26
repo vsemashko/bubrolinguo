@@ -74,3 +74,5 @@ __pycache__/
 
 # Lesson times and reports of the local course
 apps/learner/course-log.jsonl
+# The progress of the learner, shared by their devices, see scripts/course-progress.mjs
+apps/learner/course-progress/
