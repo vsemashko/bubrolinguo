@@ -271,10 +271,15 @@ export function ready(t: Task, input: Input, accepted: string[] = []) {
   const mode = modeOf(t, input);
   if ('options' in t || mode === 'bank') return picks.length > 0;
   // An unfinished spelling is not a typo. A shorter synonym typed before switching still counts.
-  if (mode === 'letters' && 'answers' in t)
+  if (mode === 'letters' && 'answers' in t) {
+    const [main, ...others] = t.answers;
     return (
-      filled(t.answers[0], text) || [...t.answers, ...accepted].some((a) => sameWords(a, text))
+      filled(main, text) ||
+      [...others, ...accepted].some(
+        (a) => sameWords(a, text) || gradeAnswer(text, [a], true).note === 'marks'
+      )
     );
+  }
   return text.trim().length > 0;
 }
 

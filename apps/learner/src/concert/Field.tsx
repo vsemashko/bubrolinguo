@@ -96,6 +96,13 @@ export function Field({
   const t = tr(lang);
   const room = useRoom();
   const lines = { right: c.rightLine, wrong: c.wrongLine, calm: c.outline };
+  // A checked proverb must be readable in full, even on a phone without a cursor.
+  if (mark && !long && text.length > 20)
+    return (
+      <Text selectable loose style={[ui.input, { borderColor: lines[mark] }]}>
+        {text}
+      </Text>
+    );
   return (
     <View style={{ gap: 9 }}>
       <View>
@@ -115,7 +122,7 @@ export function Field({
             ui.input,
             long && ui.area,
             long && room !== 'full' && ui.lowArea,
-            !!onListen && { paddingRight: 76 },
+            !!onListen && !mark && { paddingRight: 76 },
             mark && { borderColor: lines[mark] },
           ]}
           multiline={long}

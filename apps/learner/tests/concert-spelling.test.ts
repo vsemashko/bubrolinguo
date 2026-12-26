@@ -85,6 +85,7 @@ test('a letter at the end of one word opens the next, even when typing came firs
   assert.equal(next, 'Umówić się, ');
   assert.equal(undoLetter(next), 'Umówić si');
   assert.equal(letterBoard(phrase, 'Umówić się').add('ż'), next + 'ż');
+  assert.equal(letterBoard(phrase, 'Umówić się').prefix, 'Umówić się');
   assert.equal(letterBoard(phrase, next).rest, '__');
   assert.equal(undoLetter(''), '');
 });
@@ -109,6 +110,10 @@ test('an unfinished spelling cannot pass as a typo, but a shorter synonym can st
   const board = letterBoard('dać radę', draft.text, ready(short, draft));
   assert.equal(board.prefix, draft.text);
   assert.equal(board.rest, '');
+  const plain = input('zdolac');
+  assert(ready(short, plain));
+  assert.deepEqual(evaluate(short, plain), evaluate(short, input('zdolac', 'keys')));
+  assert.equal(ready(short, input('zdlać')), false, 'a typo is not a complete synonym');
   assert.equal(letterBoard('tutaj', 'tu', true).add('t'), 'tut');
   assert.equal(ready(t, input('pąk'), ['pąk']), true);
 });

@@ -52,7 +52,7 @@ export function WordAnswer({
   const mode = listening || keyboardMic ? 'voice' : letters ? 'letters' : 'keys';
   const compact = useRoom() !== 'full';
   const flat = useFlat();
-  const narrow = useWindowDimensions().width * (flat ? 0.57 : 1) < 370;
+  const width = useWindowDimensions().width * (flat ? 0.57 : 1);
 
   function write(withMic = false) {
     voice.stop();
@@ -84,7 +84,7 @@ export function WordAnswer({
         onPress={onPress}
         style={({ pressed }) => [ui.mode, motion.key, active && ui.active, pressed && ui.pressed]}
       >
-        {narrow ? null : <Ionicons accessible={false} name={icon} size={19} color={color} />}
+        {width < 370 ? null : <Ionicons accessible={false} name={icon} size={19} color={color} />}
         <Text style={[ui.name, { color }]}>{label}</Text>
       </Pressable>
     );
@@ -120,7 +120,7 @@ export function WordAnswer({
                 : hearing
               : input.text
           }
-          long={false}
+          long={width < 560 && answer.length > 20}
           heard={heard && !listening}
           listening={listening}
           disabled={false}

@@ -27,6 +27,8 @@ export function letterBoard(answer: string, text: string, ready = false) {
   const complete = next === -1 || (ready && !begins(target, text.trim()));
   const prefix = complete ? text : shape.slice(0, next);
   const rest = complete ? '' : shape.slice(next);
+  // A separator after a typed word belongs to the guide until the next tap.
+  const pending = prefix.startsWith(text) ? prefix.slice(text.length) : '';
 
   const words = [...target.matchAll(/[\p{L}\p{N}]+/gu)];
   const current = words.find((w) => !complete && w.index + w[0].length > next) ?? words.at(-1);
@@ -45,8 +47,8 @@ export function letterBoard(answer: string, text: string, ready = false) {
   if (word.length > 1 && order.join('').startsWith(word)) order.reverse();
 
   return {
-    prefix,
-    rest,
+    prefix: text,
+    rest: pending + rest,
     keys: order.map((letter) => ({ letter, left: complete ? 0 : counts.get(letter)! })),
     add(letter: string) {
       if (complete || !counts.get(letter)) return text;
