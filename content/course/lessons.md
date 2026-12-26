@@ -46,10 +46,10 @@ Take one or two of them for a lesson, inside the joke. Recognising comes first, 
 The learner about the lesson with the hairdresser: every fragment was tied to the others only by the hairdresser, and one connected story would be better. So all ten broadcasts were written again. `src/course/radio-check.ts` checks what a machine can check.
 
 1. **One show, one plot.** Somebody wants something, something gets in the way, it gets worse, it turns. The last piece pays off a line from the first or second: Dzejson never cuts before he has talked for a quarter of an hour, and at the end they have been talking on the air for just that long.
-2. **The same two or three people** from beginning to end. A fourth may ring in once. Each piece begins where the last one stopped. If two pieces can change places, it is no story, and „a teraz następny słuchacz” is the sign of it.
+2. **The same two or three regulars** carry the story. A fourth familiar character may ring in once. One new guest joins for a short conversation about the unfolding events. Each piece begins where the last one stopped.
 3. **It is heard, not read.** Whoever comes in gives a name or is called by it. There is no narrator and nothing that works only on paper.
-4. **Seven tasks:** first the pairs, four expressions exactly as they will be heard, then six pieces with a question each. No pair gives the plot away.
-5. **Length:** a piece has 3 to 7 lines and 45 to 100 words, a broadcast 330 to 520. At least two people develop a thought.
+4. **Eight tasks.** Match four expressions exactly as they will be heard. Six parts of the story and one guest conversation each have a question. Keep the guest before the final twist. The listener should need the guest’s words to answer. Test this by hiding those lines and listening to the regulars alone.
+5. **Length.** Each part has 3 to 7 lines and 45 to 100 words. The six main parts total 330 to 520 words. At least two people develop a thought.
 6. **The expressions of the unit carry the plot.** At least four are heard, or all if the unit has fewer, and at least three questions need one.
 7. **A question is answered from its own piece,** because it comes back in reviews without the others. Read it alone and try to defend a second option.
 8. **Ask what follows,** why, or what has changed. Once or twice in a broadcast the question is true or false. The right option is never the longest one, and it says in other words what the talk has said, while the wrong ones repeat its words.

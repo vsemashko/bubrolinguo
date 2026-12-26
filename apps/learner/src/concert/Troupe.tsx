@@ -77,6 +77,7 @@ export function Troupe({
   cue,
   busy,
   apart,
+  guest,
 }: {
   stage: Stage;
   speaker: Speaker;
@@ -86,6 +87,8 @@ export function Troupe({
   busy?: Mood;
   /** At the edges of the stage. */
   apart?: boolean;
+  /** The other end of a live radio exchange. */
+  guest?: ReactNode;
 }) {
   const everybody = everybodyOn(stage);
   const many = everybody.length > 2;
@@ -125,7 +128,8 @@ export function Troupe({
   return (
     <View style={ui.halves}>
       <View style={[ui.row, apart && ui.apart, part(on)]}>
-        {row(on, faces(on, speaker, far && 'right'))}
+        {row(on, faces(on, speaker, far || guest ? 'right' : undefined))}
+        {guest}
       </View>
       {far ? (
         <View style={[ui.row, ui.other, part(far.on), motion.enter]}>

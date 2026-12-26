@@ -15,6 +15,11 @@ in the other. Replay just the line you need, or slow down the whole scene.
 **Can’t listen now** switches to reading questions for 15 minutes. You keep
 your place and can still earn full credit.
 
+Every radio episode brings a new Polish voice into the story. Listen for the
+detail the guest supplies. In a street, station or phone scene, **Voices only**
+replays the clear recording at normal speed. **0.72×** also removes the effects.
+You can use either replay without spending a hint.
+
 In **Dictionary → Themes → In Poland**, practise everyday situations at a public
 office, a clinic or pharmacy, the post office, on public transport, at a checkout,
 when renting a flat and when using a bank. Each theme has 20 new entries and ten

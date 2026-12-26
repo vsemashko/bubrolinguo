@@ -16,6 +16,21 @@ export const actors = {
   dzejson: 'dzejson-kabanos',
 } as const satisfies Record<string, MascotId>;
 export type Actor = keyof typeof actors;
+/** People on the radio have a voice and a name, without joining the regular cast. */
+export const guestNames = {
+  iwona: 'Iwona',
+  marek: 'Marek',
+  elzbieta: 'Elżbieta',
+  tomek: 'Tomek',
+  zofia: 'Zofia',
+  piotr: 'Piotr',
+  kamil: 'Kamil',
+  agnieszka: 'Agnieszka',
+  roman: 'Roman',
+  anka: 'Anka',
+} as const;
+export type Guest = keyof typeof guestNames;
+export const isGuest = (who?: Speaker): who is Guest => !!who && Object.hasOwn(guestNames, who);
 export type Picture =
   | 'train'
   | 'bus'
@@ -28,7 +43,7 @@ export type Picture =
   | 'phone'
   | 'table';
 /** Between the lines of the characters somebody tells what happens. */
-export type Speaker = Actor | 'narrator';
+export type Speaker = Actor | Guest | 'narrator';
 /** Where a story goes on: at the home of a character, or in a set of its own. */
 export type Where = Actor | SetId;
 /** What is seen of a story. It stays like this until a line brings another stage. */

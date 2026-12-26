@@ -1,4 +1,4 @@
-import type { Lesson, Task } from '../concert/schema.ts';
+import { isGuest, type Lesson, type Task } from '../concert/schema.ts';
 import { isActor, linesOf } from '../concert/tale.ts';
 import type { Unit } from './course.ts';
 import { isFact } from './story-check.ts';
@@ -57,7 +57,7 @@ function pieceProblems(t: Task, first: Task): string[] {
   if (outside(lines.length, LINES))
     found.push(`has ${lines.length} lines, ${LINES.join('-')} expected`);
   if (outside(words, WORDS)) found.push(`has ${words} words, ${WORDS.join('-')} expected`);
-  if (lines.some(([who]) => !isActor(who))) found.push('a broadcast has no narrator');
+  if (lines.some(([who]) => who === 'narrator')) found.push('a broadcast has no narrator');
   if (!people(t).some((who) => people(first).includes(who)))
     found.push('nobody from the first piece speaks');
   if (longest(t)) found.push('the longest option is the right one');
@@ -68,18 +68,30 @@ function pieceProblems(t: Task, first: Task): string[] {
 export function radioProblems(l: Lesson, expressions: Unit['expressions']): string[] {
   const pieces = l.tasks.filter((t) => t.kind !== 'pairs');
   const found: string[] = [];
-  if (l.tasks.length !== PIECES + 1 || !pieces.every((t) => t.part === 'context'))
+  // The six original pieces carry the plot. A live call gets its own question.
+  const calls = pieces.filter((t) => linesOf(t).some(([who]) => isGuest(who)));
+  const story = pieces.filter((t) => !calls.includes(t));
+  if (l.tasks.length !== PIECES + 1 + calls.length || !pieces.every((t) => t.part === 'context'))
     found.push('needs seven tasks, the pairs and six questions');
   else if (l.tasks[0].kind !== 'pairs') found.push('needs the pairs first');
+  if (calls.length > 1) found.push('only one call from a new listener per show');
+  for (const call of calls) {
+    const voices = linesOf(call).map(([who]) => who);
+    const callers = voices.filter(isGuest);
+    if (new Set(callers).size !== 1 || callers.length < 2 || people(call).length !== 1)
+      found.push('a caller must have a conversation with a member of the cast');
+    if (call === pieces[0] || call === pieces.at(-1))
+      found.push('keep the opening and the ending with the cast');
+  }
 
-  const every = pieces.flatMap(people);
+  const every = story.flatMap(people);
   const cast = [...new Set(every)];
   const times = (who: string) => every.filter((x) => x === who).length;
   const guests = cast.filter((who) => times(who) === 1).length;
   if (outside(cast.length - guests, [2, 3]) || guests > 1)
     found.push('needs the same two or three people, and one more may ring in once');
 
-  const lines = pieces.flatMap(linesOf);
+  const lines = story.flatMap(linesOf);
   const thinkers = new Set(lines.filter(([, x]) => count(x) >= THOUGHT).map(([who]) => who));
   if (thinkers.size < 2) found.push('needs two people who develop a thought');
 
@@ -90,7 +102,7 @@ export function radioProblems(l: Lesson, expressions: Unit['expressions']): stri
     if (n > PIECES / 2) found.push('the key is in place ' + (place + 1) + ' in ' + n + ' pieces');
   }
 
-  const talk = plain(pieces.map(said).join(' '));
+  const talk = plain(story.map(said).join(' '));
   const names = Object.keys(expressions);
   const silent = names.filter((name) => !expressions[name].some((x) => talk.includes(plain(x))));
   if (names.length - silent.length < Math.min(HEARD, names.length))

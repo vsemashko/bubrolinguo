@@ -50,10 +50,10 @@ import { hasClips, isHeard, needs, type Skill } from './pause';
 import { pictures } from './pictures';
 import { pronunciationFor, rateTake, type Rating } from './pronunciation';
 import { PronunciationNote } from './PronunciationNote';
-import { ListeningLine, OnAir, Recording } from './Recording';
+import { GuestSignal, ListeningLine, OnAir, Recording } from './Recording';
 import { Alone, Frame, Scene, Sheet, Talkers, useBody } from './Scene';
 import { Scroller } from './Scroller';
-import { actors, local, type Lang, type Line } from './schema';
+import { actors, isGuest, local, type Lang, type Line } from './schema';
 import { Letter, Sentence, SpokenLine } from './Speech';
 import { wordToSpell } from './spelling';
 import { Spoken } from './Spoken';
@@ -66,6 +66,7 @@ import { useTutor } from './useTutor';
 import { Verdict } from './Verdict';
 import { useVoice } from './voice';
 import { clipKey, companion, taskActor } from './voice-profiles';
+import { tracks } from './radio-tracks';
 import { WordAnswer } from './WordAnswer';
 import { tileWord } from './words';
 
@@ -197,6 +198,7 @@ export function Player({
   const reading =
     task.byEar &&
     lesson.kind !== 'listen' &&
+    lesson.kind !== 'radio' &&
     !(task.transcribe && result) &&
     (quiet || !voice.canSpeak || voice.error === 'audio');
   const t = reading ? currentTask(session, true) : task;
@@ -210,9 +212,10 @@ export function Player({
   useEffect(() => {
     if (isText && !noSpeaking && !t.transcribe) prepare();
   }, [isText, noSpeaking, prepare, t.transcribe]);
-  function speak(lines: Line[], slow = false) {
+  function speak(lines: Line[], slow = false, clean = false) {
     sounds.setBusy(true);
-    voice.speak(lines, slow);
+    // Isolated turns, hints and slow replays always use the clear studio takes.
+    voice.speak(lines, slow, !clean && lines === sound ? track : undefined);
   }
   /** Whoever taps a word wants to hear it now, and not the rest of the sentence. */
   function tapped(word: string) {
@@ -243,6 +246,8 @@ export function Player({
   const alone = !t.listen && !t.lines && !hasClips(t);
   const actor = alone ? companion(t) : taskActor(t, lesson);
   const sound: Line[] | undefined = t.listen ? [[actor, t.listen]] : isAudio ? t.lines : undefined;
+  const track = sound && tracks[t.id];
+  const guest = sound?.find(([who]) => isGuest(who))?.[0];
   /** A broadcast comes from one studio, whoever is talking. */
   const host = lesson.kind === 'radio' ? hostOf(lesson) : undefined;
   const pair = sound && onAir(sound, host);
@@ -450,7 +455,7 @@ export function Player({
         beside={beside}
         onPlay={() => speak([line])}
       >
-        {(upTo) => withBlanks(line[1], (part) => gloss(part, upTo))}
+        {(upTo) => withBlanks(line[1], (part) => gloss(part, upTo, !!sound && width < 450))}
       </Spoken>
     ));
   const title =
@@ -476,6 +481,7 @@ export function Player({
 
   const heardIn = (sound: Line[]) => ({
     ...{ lang, sound, voice, speak },
+    onClean: track?.effects ? () => speak(sound, false, true) : undefined,
     // On a phone it is one of the tools under the answers, until the verdict takes their place.
     onText: unread && (wide || check || timed || result) ? reveal : undefined,
     note: check ? tr('без балла', 'no point') : undefined,
@@ -765,6 +771,15 @@ export function Player({
               stage={cast}
               speaker={voice.activeActor ?? 'narrator'}
               talking={voice.speaking}
+              guest={
+                isGuest(guest) ? (
+                  <GuestSignal
+                    name={guest}
+                    on={voice.activeActor === guest}
+                    {...{ lang, reduced }}
+                  />
+                ) : null
+              }
               {...{ reduced, cue }}
               busy={feels || undefined}
             />

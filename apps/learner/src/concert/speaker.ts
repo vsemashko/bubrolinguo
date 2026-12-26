@@ -1,6 +1,7 @@
 import { cast } from '../mascots/cast';
-import { actors, type Speaker } from './schema';
+import { actors, guestNames, isGuest, type Speaker } from './schema';
 import { isActor } from './tale';
 
 /** The same in both languages. */
-export const nameOf = (who: Speaker) => (isActor(who) ? cast[actors[who]].short : 'Narrator');
+export const nameOf = (who: Speaker) =>
+  isGuest(who) ? guestNames[who] : isActor(who) ? cast[actors[who]].short : 'Narrator';

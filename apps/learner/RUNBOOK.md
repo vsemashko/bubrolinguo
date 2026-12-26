@@ -64,6 +64,16 @@ Tailscale names in the request with the one signed in here.
   punctuation differences and changes in case. A different word, ending or
   word order goes back into the queue. A written alternative asks about the
   scene and has its own choices, hint and explanation.
+- Each radio lesson opens with four expressions to match. The six pieces of
+  the story now include a seventh conversation in which a new guest speaks
+  with a familiar character. [Radio guests](src/course/radio-guests.ts) inserts
+  this question before the ending. Its ID ends in `.08` so old sessions keep
+  the same queue and earlier mistakes still point to the original questions.
+- In the radio and selected listening scenes, full-speed playback follows one
+  continuous performance. Tap **Voices only** to remove the location and phone
+  effects. Slow playback and a tap on a transcript line also use clean takes.
+  A stalled mix falls back to the current turn. Opening the transcript before
+  answering still counts as a hint.
 - After its debut a lesson is never the same twice. Each of its ten places has four
   exercises: the one in `unit-N.ts`, and an easier, a similar and a harder one in
   `variants/`. When the lesson opens, [variety.ts](src/course/variety.ts) takes one the
@@ -358,6 +368,32 @@ for signal and abstention tests.
   own recognition may send audio to its provider, including Google in Chrome.
 - Chrome's recognition ignores a fake microphone and takes the real one. Automated tests
   have to replace `webkitSpeechRecognition` before the page loads.
+
+### Radio performances
+
+The [radio audio pack](public/radio-audio/) contains the clean turns of ten
+guest conversations and the continuous mixes for radio and selected ordinary
+scenes. Original guest voices and location recordings were created with Sound.
+Keep private voice references and continuation files outside the repository.
+The regular course recordings remain in `public/course-audio`.
+
+Run these from `apps/learner`. The first checks script fingerprints, turn timings
+and media checksums. The remaining commands rebuild the mixes in a temporary
+directory with ffmpeg and the existing Python voice environment. Start with
+the clean turns in the pack and a complete set of source lines for the scenes.
+
+```sh
+node --experimental-strip-types scripts/radio-audio.mjs
+staging=$(mktemp -d)
+cp -R public/radio-audio "$staging/"
+node --experimental-strip-types scripts/radio-audio.mjs --score |
+  .speech/voice-venv/bin/python scripts/radio-mix.py "$staging/radio-audio"
+```
+
+Audition the new files, especially interruptions and short final consonants.
+Check the decoded AAC for peak overshoot. Keep only the files referenced by
+`index.json` and `tracks.json`, along with those two manifests. Validate the
+installed pack again and export the learner so offline copies receive both.
 
 ### Voices
 

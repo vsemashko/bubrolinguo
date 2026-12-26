@@ -1,0 +1,1180 @@
+{
+  "t01u1l3.s07": {
+    "url": "/radio-audio/t01u1l3.s07-73f937a06ec88e771440.m4a",
+    "starts": [
+      0,
+      6012,
+      8894
+    ],
+    "ms": 15474,
+    "script": "4a0b3c1935378783b5de",
+    "effects": true
+  },
+  "t01u1l4.02": {
+    "url": "/radio-audio/t01u1l4.02-e5f1a97ace838605ff4c.m4a",
+    "starts": [
+      0,
+      10362,
+      15144,
+      18666
+    ],
+    "ms": 29754,
+    "script": "29085087c8d499111bdb",
+    "effects": false
+  },
+  "t01u1l4.03": {
+    "url": "/radio-audio/t01u1l4.03-0166e8067512c10e89bf.m4a",
+    "starts": [
+      0,
+      4129,
+      14820,
+      20412,
+      25734
+    ],
+    "ms": 28604,
+    "script": "1fb7648df1042d51b83e",
+    "effects": false
+  },
+  "t01u1l4.08": {
+    "url": "/radio-audio/t01u1l4.08-9cf8c992513c179690f6.m4a",
+    "starts": [
+      0,
+      7202,
+      9606,
+      18608,
+      20912
+    ],
+    "ms": 22872,
+    "script": "8486c5a4e847276b1f13",
+    "effects": true
+  },
+  "t01u1l4.04": {
+    "url": "/radio-audio/t01u1l4.04-5abaa88b3e8a64d7020b.m4a",
+    "starts": [
+      0,
+      6902,
+      11264,
+      22040
+    ],
+    "ms": 26130,
+    "script": "2f60ac7cfff3a257d84b",
+    "effects": true
+  },
+  "t01u1l4.05": {
+    "url": "/radio-audio/t01u1l4.05-80d1947879cb9993f99c.m4a",
+    "starts": [
+      0,
+      9352,
+      11765,
+      25317,
+      31789
+    ],
+    "ms": 36769,
+    "script": "2cfec1c4e99b938f64b9",
+    "effects": true
+  },
+  "t01u1l4.06": {
+    "url": "/radio-audio/t01u1l4.06-60414f7aae897b1f6fb8.m4a",
+    "starts": [
+      0,
+      7372,
+      14094,
+      22353
+    ],
+    "ms": 30483,
+    "script": "7b58b8359b4b528afa99",
+    "effects": false
+  },
+  "t01u1l4.07": {
+    "url": "/radio-audio/t01u1l4.07-29f89a8ba76fd54829a5.m4a",
+    "starts": [
+      0,
+      5741,
+      10833,
+      15389,
+      20441,
+      22685
+    ],
+    "ms": 25895,
+    "script": "c1491517ec9f2be7d34e",
+    "effects": false
+  },
+  "t01u1l6.s02": {
+    "url": "/radio-audio/t01u1l6.s02-a8c21032e2c7302a4b28.m4a",
+    "starts": [
+      0,
+      2772,
+      5564,
+      7655
+    ],
+    "ms": 11745,
+    "script": "364e62e7579f89b89d8f",
+    "effects": false
+  },
+  "t01u2l3.10a": {
+    "url": "/radio-audio/t01u2l3.10a-c8f1bffe073eb279a729.m4a",
+    "starts": [
+      0
+    ],
+    "ms": 5590,
+    "script": "1fda677c011b24d3cefd",
+    "effects": true
+  },
+  "t01u2l4.02": {
+    "url": "/radio-audio/t01u2l4.02-a46e9094be760fe6b8e0.m4a",
+    "starts": [
+      0,
+      10743,
+      17644,
+      20305
+    ],
+    "ms": 30805,
+    "script": "a0b998c85a4bc5eb7fe4",
+    "effects": true
+  },
+  "t01u2l4.03": {
+    "url": "/radio-audio/t01u2l4.03-fd7d5696c8ebf0fee2e9.m4a",
+    "starts": [
+      0,
+      3493,
+      12244,
+      16817,
+      32828
+    ],
+    "ms": 36668,
+    "script": "8035e2a772ed633199cb",
+    "effects": false
+  },
+  "t01u2l4.08": {
+    "url": "/radio-audio/t01u2l4.08-c9a3e6dd7c8e3c0b16d5.m4a",
+    "starts": [
+      0,
+      4991,
+      8532,
+      15655,
+      17468
+    ],
+    "ms": 19708,
+    "script": "c54c9adf6fde1241bd67",
+    "effects": true
+  },
+  "t01u2l4.04": {
+    "url": "/radio-audio/t01u2l4.04-a7e11bfd05c8438d21cd.m4a",
+    "starts": [
+      0,
+      4511,
+      18422,
+      22033,
+      25774,
+      28837
+    ],
+    "ms": 36117,
+    "script": "ad1c6e06b2de92b6730b",
+    "effects": true
+  },
+  "t01u2l4.05": {
+    "url": "/radio-audio/t01u2l4.05-09334c8b3dbad4a4e72a.m4a",
+    "starts": [
+      0,
+      3401,
+      7982,
+      10505,
+      14016,
+      16137,
+      28798
+    ],
+    "ms": 31088,
+    "script": "4386213082fa544c1288",
+    "effects": false
+  },
+  "t01u2l4.06": {
+    "url": "/radio-audio/t01u2l4.06-68615b114b8e3ad947da.m4a",
+    "starts": [
+      0,
+      6073,
+      16164,
+      19125
+    ],
+    "ms": 32585,
+    "script": "616c594b9692b25bf549",
+    "effects": false
+  },
+  "t01u2l4.07": {
+    "url": "/radio-audio/t01u2l4.07-e6c6379c0cb39b45b71a.m4a",
+    "starts": [
+      0,
+      3071,
+      5814,
+      20015,
+      28446,
+      30637
+    ],
+    "ms": 35667,
+    "script": "952d272a36cd8badf40e",
+    "effects": false
+  },
+  "t01u2l6.04": {
+    "url": "/radio-audio/t01u2l6.04-4f6d32ab56c0fa6ac257.m4a",
+    "starts": [
+      0,
+      7191
+    ],
+    "ms": 11471,
+    "script": "e82d419b548301cbb8a6",
+    "effects": true
+  },
+  "t01u2l6.04b": {
+    "url": "/radio-audio/t01u2l6.04b-a95b4b4921b6f11c4979.m4a",
+    "starts": [
+      0,
+      2631
+    ],
+    "ms": 13651,
+    "script": "e52768a2fdeb4881dbe6",
+    "effects": true
+  },
+  "t01u2l6.08a": {
+    "url": "/radio-audio/t01u2l6.08a-591452a7f83ba01de6bf.m4a",
+    "starts": [
+      0
+    ],
+    "ms": 4150,
+    "script": "7ae3f7acfc83fca581d3",
+    "effects": true
+  },
+  "t01u2l6.08c": {
+    "url": "/radio-audio/t01u2l6.08c-7a9f67e437e3f300aba6.m4a",
+    "starts": [
+      0
+    ],
+    "ms": 13810,
+    "script": "ff39f0633e1ed4a51b87",
+    "effects": true
+  },
+  "t01u3l4.02": {
+    "url": "/radio-audio/t01u3l4.02-b41ba4fa086b0a57ae47.m4a",
+    "starts": [
+      0,
+      8150,
+      20040,
+      24992,
+      29402
+    ],
+    "ms": 30732,
+    "script": "f86f5435bef625572b7e",
+    "effects": true
+  },
+  "t01u3l4.03": {
+    "url": "/radio-audio/t01u3l4.03-a33d7c87f449f1d6f121.m4a",
+    "starts": [
+      0,
+      1812,
+      5702,
+      9112,
+      22962
+    ],
+    "ms": 25742,
+    "script": "0d7a1ba250b1fc9fde40",
+    "effects": false
+  },
+  "t01u3l4.04": {
+    "url": "/radio-audio/t01u3l4.04-daa71f91fac5bfdad3d8.m4a",
+    "starts": [
+      0,
+      3990,
+      6132,
+      18202,
+      20554
+    ],
+    "ms": 26244,
+    "script": "7e0229812d9e003f9469",
+    "effects": true
+  },
+  "t01u3l4.05": {
+    "url": "/radio-audio/t01u3l4.05-dffc679b3da857728038.m4a",
+    "starts": [
+      0,
+      6870,
+      9072,
+      22554,
+      27134
+    ],
+    "ms": 30844,
+    "script": "0bf86d9530d59f8e37fc",
+    "effects": true
+  },
+  "t01u3l4.08": {
+    "url": "/radio-audio/t01u3l4.08-00b4b9dff61c3868bf20.m4a",
+    "starts": [
+      0,
+      6690,
+      9012,
+      15482,
+      17494
+    ],
+    "ms": 23434,
+    "script": "07a523885836997a3257",
+    "effects": true
+  },
+  "t01u3l4.06": {
+    "url": "/radio-audio/t01u3l4.06-7cb6af31d301bbf919cc.m4a",
+    "starts": [
+      0,
+      2152,
+      6992,
+      12422,
+      19232,
+      24384,
+      27274
+    ],
+    "ms": 31334,
+    "script": "d9ddfa706f08448138a7",
+    "effects": false
+  },
+  "t01u3l4.07": {
+    "url": "/radio-audio/t01u3l4.07-96653478fba6e7685517.m4a",
+    "starts": [
+      0,
+      5660,
+      18180,
+      19492,
+      24102,
+      25662
+    ],
+    "ms": 26662,
+    "script": "5832956de68857f40bdb",
+    "effects": false
+  },
+  "t01u3l6.s04": {
+    "url": "/radio-audio/t01u3l6.s04-9374de0f8e638396d3c5.m4a",
+    "starts": [
+      0,
+      3330,
+      4932
+    ],
+    "ms": 6072,
+    "script": "0092799bfe553c516237",
+    "effects": true
+  },
+  "t01u3l6.07a": {
+    "url": "/radio-audio/t01u3l6.07a-f5782ec667c11185337c.m4a",
+    "starts": [
+      0
+    ],
+    "ms": 6990,
+    "script": "61d1bc563231b8566cf1",
+    "effects": true
+  },
+  "t01u4l1.s04": {
+    "url": "/radio-audio/t01u4l1.s04-5c01bdc6b1381efd22c4.m4a",
+    "starts": [
+      0,
+      2959,
+      5578
+    ],
+    "ms": 12368,
+    "script": "477ac949ee48697e8004",
+    "effects": true
+  },
+  "t01u4l4.02": {
+    "url": "/radio-audio/t01u4l4.02-b1bfb3f6202be05b1f84.m4a",
+    "starts": [
+      0,
+      16109,
+      22978
+    ],
+    "ms": 24558,
+    "script": "7e4d28c74ef2a55be4d8",
+    "effects": true
+  },
+  "t01u4l4.03": {
+    "url": "/radio-audio/t01u4l4.03-251d98499e03f3c01978.m4a",
+    "starts": [
+      0,
+      2521,
+      20112
+    ],
+    "ms": 27292,
+    "script": "36bd9b818110e5152c45",
+    "effects": true
+  },
+  "t01u4l4.04": {
+    "url": "/radio-audio/t01u4l4.04-21ada3a7b1c812e12677.m4a",
+    "starts": [
+      0,
+      7589,
+      12238,
+      14789,
+      17758
+    ],
+    "ms": 25978,
+    "script": "31d42bc8e3d7e5ffa580",
+    "effects": false
+  },
+  "t01u4l4.08": {
+    "url": "/radio-audio/t01u4l4.08-b23eedeaaf4a21f4ee7f.m4a",
+    "starts": [
+      0,
+      5589,
+      7680,
+      13339,
+      14330
+    ],
+    "ms": 18230,
+    "script": "6b068227df0b6a993b81",
+    "effects": true
+  },
+  "t01u4l4.05": {
+    "url": "/radio-audio/t01u4l4.05-d30fdcfaed357c36abf7.m4a",
+    "starts": [
+      0,
+      17301,
+      26890,
+      29651
+    ],
+    "ms": 30811,
+    "script": "f34cddb0dbf9b6aea983",
+    "effects": true
+  },
+  "t01u4l4.06": {
+    "url": "/radio-audio/t01u4l4.06-5d7c62a91c63ae488aff.m4a",
+    "starts": [
+      0,
+      7199,
+      11618,
+      22347
+    ],
+    "ms": 25497,
+    "script": "c5d3bd0ee59df0a8e439",
+    "effects": false
+  },
+  "t01u4l4.07": {
+    "url": "/radio-audio/t01u4l4.07-38254604741355e774b5.m4a",
+    "starts": [
+      0,
+      7731,
+      10100,
+      15989,
+      20078,
+      21861,
+      28720
+    ],
+    "ms": 34540,
+    "script": "7652387ecf3cbbaf499c",
+    "effects": false
+  },
+  "t01u5l1.s02": {
+    "url": "/radio-audio/t01u5l1.s02-05eebb789b57663ef5a4.m4a",
+    "starts": [
+      0,
+      3668,
+      5976,
+      7465,
+      8773
+    ],
+    "ms": 11533,
+    "script": "56d0d5f9d4f3704fdddb",
+    "effects": false
+  },
+  "t01u5l4.02": {
+    "url": "/radio-audio/t01u5l4.02-d1766bd735dda8d2e789.m4a",
+    "starts": [
+      0,
+      11110,
+      19808,
+      21676
+    ],
+    "ms": 24716,
+    "script": "924cab9e67cbec31386f",
+    "effects": false
+  },
+  "t01u5l4.03": {
+    "url": "/radio-audio/t01u5l4.03-c36edb6a2e3f40808e6b.m4a",
+    "starts": [
+      0,
+      2860,
+      12158,
+      12958,
+      21286,
+      22586
+    ],
+    "ms": 24586,
+    "script": "a16d4eddbbb736a7a6d7",
+    "effects": false
+  },
+  "t01u5l4.08": {
+    "url": "/radio-audio/t01u5l4.08-5542861a588e27d2006f.m4a",
+    "starts": [
+      0,
+      6308,
+      8358,
+      12076,
+      14156,
+      16864,
+      18284
+    ],
+    "ms": 20804,
+    "script": "a941d6a3ad968c4e64e9",
+    "effects": true
+  },
+  "t01u5l4.04": {
+    "url": "/radio-audio/t01u5l4.04-7651bce4790eaa9ccb15.m4a",
+    "starts": [
+      0,
+      4878,
+      8956,
+      19654,
+      21222,
+      22302
+    ],
+    "ms": 24402,
+    "script": "c2f220a523bfb1db6baa",
+    "effects": true
+  },
+  "t01u5l4.05": {
+    "url": "/radio-audio/t01u5l4.05-4a94c1e3e1220d6fd92e.m4a",
+    "starts": [
+      0,
+      2700,
+      14218,
+      16698,
+      22846
+    ],
+    "ms": 24676,
+    "script": "7ee443a4720479651a32",
+    "effects": false
+  },
+  "t01u5l4.06": {
+    "url": "/radio-audio/t01u5l4.06-db5c443c8dc7635d5cd1.m4a",
+    "starts": [
+      0,
+      4128,
+      9166,
+      15586,
+      21684,
+      24204
+    ],
+    "ms": 25984,
+    "script": "85f79676c676215ec001",
+    "effects": false
+  },
+  "t01u5l4.07": {
+    "url": "/radio-audio/t01u5l4.07-fa947c511b1b51738e62.m4a",
+    "starts": [
+      0,
+      5748,
+      8448,
+      12148,
+      16116,
+      20594
+    ],
+    "ms": 24224,
+    "script": "f4d0b05f9d534b8c3c31",
+    "effects": false
+  },
+  "t02u1l4.02": {
+    "url": "/radio-audio/t02u1l4.02-63bcb489126ad7e8e5a1.m4a",
+    "starts": [
+      0,
+      10399,
+      19886,
+      23053
+    ],
+    "ms": 31603,
+    "script": "72f41bc05cc26a7a45ff",
+    "effects": true
+  },
+  "t02u1l4.03": {
+    "url": "/radio-audio/t02u1l4.03-d949a318bacf8c5c0573.m4a",
+    "starts": [
+      0,
+      4107,
+      10234,
+      13271,
+      25848
+    ],
+    "ms": 30948,
+    "script": "bf17893a87172f0fc1fe",
+    "effects": false
+  },
+  "t02u1l4.04": {
+    "url": "/radio-audio/t02u1l4.04-7b4d34a74931ecbfcd08.m4a",
+    "starts": [
+      0,
+      6077,
+      19564,
+      24071,
+      26678
+    ],
+    "ms": 31238,
+    "script": "e0fc356d1e4e9d8e8240",
+    "effects": false
+  },
+  "t02u1l4.05": {
+    "url": "/radio-audio/t02u1l4.05-97e983832f7120fb2401.m4a",
+    "starts": [
+      0,
+      4259,
+      9766,
+      11035,
+      12966,
+      16163
+    ],
+    "ms": 28783,
+    "script": "f83c0b9ce836cc7c4a60",
+    "effects": true
+  },
+  "t02u1l4.08": {
+    "url": "/radio-audio/t02u1l4.08-c4d7df4e46774482dbfb.m4a",
+    "starts": [
+      0,
+      6859,
+      9364,
+      13071,
+      16310
+    ],
+    "ms": 21910,
+    "script": "6f741cfb10494fc1d339",
+    "effects": true
+  },
+  "t02u1l4.06": {
+    "url": "/radio-audio/t02u1l4.06-9943736e34ebc5426f04.m4a",
+    "starts": [
+      0,
+      5497,
+      10874,
+      14761,
+      18038
+    ],
+    "ms": 27268,
+    "script": "5308ae8bae42a43c4d90",
+    "effects": false
+  },
+  "t02u1l4.07": {
+    "url": "/radio-audio/t02u1l4.07-8f4750cd17a9e1afcafe.m4a",
+    "starts": [
+      0,
+      5079,
+      8976,
+      12583,
+      18450,
+      21109,
+      25626
+    ],
+    "ms": 30176,
+    "script": "5eb499273816d7fa5d87",
+    "effects": false
+  },
+  "t02u1l6.s02": {
+    "url": "/radio-audio/t02u1l6.s02-cbbc799df495fabf2a16.m4a",
+    "starts": [
+      0,
+      3507
+    ],
+    "ms": 8437,
+    "script": "d1f4a31be6e85fda8fc3",
+    "effects": true
+  },
+  "t02u1l6.s09": {
+    "url": "/radio-audio/t02u1l6.s09-9e1639d3d871feb69395.m4a",
+    "starts": [
+      0,
+      3467
+    ],
+    "ms": 8527,
+    "script": "f09b9d5b57ad0f73f906",
+    "effects": true
+  },
+  "t02u1l6.07a": {
+    "url": "/radio-audio/t02u1l6.07a-b5a4c867a3d6fe726a33.m4a",
+    "starts": [
+      0
+    ],
+    "ms": 7360,
+    "script": "3a703cea025f53ec6a99",
+    "effects": true
+  },
+  "t02u1l6.07c": {
+    "url": "/radio-audio/t02u1l6.07c-9b4cc4b394def66d0f59.m4a",
+    "starts": [
+      0
+    ],
+    "ms": 10130,
+    "script": "2092a2cd7226595a0940",
+    "effects": true
+  },
+  "t02u2l1.03a": {
+    "url": "/radio-audio/t02u2l1.03a-54374456be46ff96c99f.m4a",
+    "starts": [
+      0,
+      1951
+    ],
+    "ms": 3961,
+    "script": "583eae7b654ba7f020f0",
+    "effects": false
+  },
+  "t02u2l3.04": {
+    "url": "/radio-audio/t02u2l3.04-353ada4b9eb95ff97eae.m4a",
+    "starts": [
+      0,
+      2328
+    ],
+    "ms": 9748,
+    "script": "9231ebbb8b56fe090cef",
+    "effects": true
+  },
+  "t02u2l3.10a": {
+    "url": "/radio-audio/t02u2l3.10a-88f6dff73ab497cdd635.m4a",
+    "starts": [
+      0
+    ],
+    "ms": 6640,
+    "script": "363d95b81a55f47fb415",
+    "effects": true
+  },
+  "t02u2l4.02": {
+    "url": "/radio-audio/t02u2l4.02-b7cab2d93cda1bf8e8d7.m4a",
+    "starts": [
+      0,
+      10216,
+      13082,
+      13870
+    ],
+    "ms": 23010,
+    "script": "02c5683d6ed54a208839",
+    "effects": false
+  },
+  "t02u2l4.03": {
+    "url": "/radio-audio/t02u2l4.03-d77dc61e28aed77d23cf.m4a",
+    "starts": [
+      0,
+      6056,
+      7964,
+      20190,
+      27438
+    ],
+    "ms": 30388,
+    "script": "15ce8de8af7d5d4c877e",
+    "effects": true
+  },
+  "t02u2l4.04": {
+    "url": "/radio-audio/t02u2l4.04-569088fcdf3ef2d8a3f2.m4a",
+    "starts": [
+      0,
+      4556,
+      10142,
+      17058,
+      23284
+    ],
+    "ms": 27814,
+    "script": "07a3b7f05c88d65f881d",
+    "effects": false
+  },
+  "t02u2l4.05": {
+    "url": "/radio-audio/t02u2l4.05-83fb0f9fffac9bef82b7.m4a",
+    "starts": [
+      0,
+      8716,
+      11392,
+      15848,
+      28624
+    ],
+    "ms": 33374,
+    "script": "9346f18be3eee3de5955",
+    "effects": false
+  },
+  "t02u2l4.08": {
+    "url": "/radio-audio/t02u2l4.08-8c9b949eb2dd01bf6587.m4a",
+    "starts": [
+      0,
+      7566,
+      9254,
+      13300,
+      15575,
+      23031,
+      25127
+    ],
+    "ms": 26117,
+    "script": "ff07b9764da3fe72db96",
+    "effects": true
+  },
+  "t02u2l4.06": {
+    "url": "/radio-audio/t02u2l4.06-88150bd2560588de89a9.m4a",
+    "starts": [
+      0,
+      6016,
+      7912,
+      15458,
+      18036,
+      21612
+    ],
+    "ms": 24522,
+    "script": "d159fe514513a4194272",
+    "effects": false
+  },
+  "t02u2l4.07": {
+    "url": "/radio-audio/t02u2l4.07-1fb6ac5287ef87790642.m4a",
+    "starts": [
+      0,
+      3776,
+      15872,
+      18388,
+      28394,
+      30470
+    ],
+    "ms": 33350,
+    "script": "13b06a8124763a9557fe",
+    "effects": true
+  },
+  "t02u2l6.s02": {
+    "url": "/radio-audio/t02u2l6.s02-393e46f5bc4a88b661dd.m4a",
+    "starts": [
+      0,
+      2028,
+      3199,
+      4607
+    ],
+    "ms": 9547,
+    "script": "044ec5fe1c26c1489967",
+    "effects": false
+  },
+  "t02u2l6.07b": {
+    "url": "/radio-audio/t02u2l6.07b-dd1cf9783e1da787244f.m4a",
+    "starts": [
+      0
+    ],
+    "ms": 9300,
+    "script": "f904931964e304f3e718",
+    "effects": true
+  },
+  "t02u3l1.s07": {
+    "url": "/radio-audio/t02u3l1.s07-c01afaebbc62cc6607d3.m4a",
+    "starts": [
+      0,
+      4213,
+      5220,
+      6087
+    ],
+    "ms": 11927,
+    "script": "77812634e2b41256e5d6",
+    "effects": true
+  },
+  "t02u3l3.09": {
+    "url": "/radio-audio/t02u3l3.09-534ce7db8b4372f15b99.m4a",
+    "starts": [
+      0
+    ],
+    "ms": 7450,
+    "script": "97925d1a0fe85fc8d223",
+    "effects": true
+  },
+  "t02u3l4.02": {
+    "url": "/radio-audio/t02u3l4.02-4f87091a8ae068dbbe28.m4a",
+    "starts": [
+      0,
+      15785,
+      18310,
+      21335
+    ],
+    "ms": 25755,
+    "script": "6ca25f252a4144d0bdc6",
+    "effects": false
+  },
+  "t02u3l4.03": {
+    "url": "/radio-audio/t02u3l4.03-529a8f6fd3fec7fd0031.m4a",
+    "starts": [
+      0,
+      2685,
+      11460,
+      13725,
+      15802
+    ],
+    "ms": 23962,
+    "script": "844eb7d742ff2a13b285",
+    "effects": false
+  },
+  "t02u3l4.04": {
+    "url": "/radio-audio/t02u3l4.04-d1bfdc022c1b2a522a66.m4a",
+    "starts": [
+      0,
+      7057,
+      13172,
+      16409,
+      22824
+    ],
+    "ms": 23724,
+    "script": "e23f5b0e8ddabe77402d",
+    "effects": true
+  },
+  "t02u3l4.05": {
+    "url": "/radio-audio/t02u3l4.05-eef0a28716480956dcca.m4a",
+    "starts": [
+      0,
+      7495,
+      10520,
+      15545,
+      21030
+    ],
+    "ms": 24310,
+    "script": "404d4c3ef4fc778a3768",
+    "effects": false
+  },
+  "t02u3l4.08": {
+    "url": "/radio-audio/t02u3l4.08-ff0d32076fc23580c5f8.m4a",
+    "starts": [
+      0,
+      7107,
+      10094,
+      17829,
+      19726
+    ],
+    "ms": 23716,
+    "script": "5014f4a514a2d52d91fb",
+    "effects": true
+  },
+  "t02u3l4.06": {
+    "url": "/radio-audio/t02u3l4.06-924567e24a1973c3734a.m4a",
+    "starts": [
+      0,
+      6275,
+      11450,
+      21185
+    ],
+    "ms": 24525,
+    "script": "a1eba6f7ec6bb3635d21",
+    "effects": false
+  },
+  "t02u3l4.07": {
+    "url": "/radio-audio/t02u3l4.07-a8fc67c5c171d11702fe.m4a",
+    "starts": [
+      0,
+      3795,
+      9910,
+      15027,
+      19164
+    ],
+    "ms": 23284,
+    "script": "04eb18ec1666465575a6",
+    "effects": false
+  },
+  "t02u3l6.s05": {
+    "url": "/radio-audio/t02u3l6.s05-fdbdcff70c887506c660.m4a",
+    "starts": [
+      0,
+      4763
+    ],
+    "ms": 8403,
+    "script": "f5e51fbe7794e2f75348",
+    "effects": true
+  },
+  "t02u3l6.07b": {
+    "url": "/radio-audio/t02u3l6.07b-2da4d3dcaaae80de01bb.m4a",
+    "starts": [
+      0
+    ],
+    "ms": 9190,
+    "script": "73f83aeb416ca10b598c",
+    "effects": true
+  },
+  "t02u4l4.02": {
+    "url": "/radio-audio/t02u4l4.02-824b05e1546c9cb698fd.m4a",
+    "starts": [
+      0,
+      12196,
+      19500,
+      23784
+    ],
+    "ms": 26404,
+    "script": "865440eec117e32d26ad",
+    "effects": true
+  },
+  "t02u4l4.03": {
+    "url": "/radio-audio/t02u4l4.03-fae427419fd2a4d1606a.m4a",
+    "starts": [
+      0,
+      2406,
+      8690,
+      14394,
+      16898
+    ],
+    "ms": 26888,
+    "script": "68fd449db4293740cbea",
+    "effects": false
+  },
+  "t02u4l4.08": {
+    "url": "/radio-audio/t02u4l4.08-aacab96415da9b607e5d.m4a",
+    "starts": [
+      0,
+      6354,
+      9828,
+      16272,
+      17837
+    ],
+    "ms": 20377,
+    "script": "5ce89bfb316f2171a1ec",
+    "effects": true
+  },
+  "t02u4l4.04": {
+    "url": "/radio-audio/t02u4l4.04-d2414b2957b35bf8fd31.m4a",
+    "starts": [
+      0,
+      4526,
+      6542,
+      15168,
+      21472,
+      24306
+    ],
+    "ms": 28086,
+    "script": "af3c67b464fb543ae56d",
+    "effects": true
+  },
+  "t02u4l4.05": {
+    "url": "/radio-audio/t02u4l4.05-8fad33c402197a2c1760.m4a",
+    "starts": [
+      0,
+      4774,
+      7668,
+      11872,
+      16816,
+      20062
+    ],
+    "ms": 26582,
+    "script": "95d1722d8da5440734d8",
+    "effects": false
+  },
+  "t02u4l4.06": {
+    "url": "/radio-audio/t02u4l4.06-41e0223de3321315cfdb.m4a",
+    "starts": [
+      0,
+      4456,
+      21010,
+      22524,
+      28318,
+      31632
+    ],
+    "ms": 33248,
+    "script": "d8fbbbd91dbccc88729b",
+    "effects": false
+  },
+  "t02u4l4.07": {
+    "url": "/radio-audio/t02u4l4.07-50ce02a2f14174a351f7.m4a",
+    "starts": [
+      0,
+      3034,
+      8558,
+      12014,
+      12718,
+      16104,
+      19048
+    ],
+    "ms": 23218,
+    "script": "ca4756c0529bc444784d",
+    "effects": false
+  },
+  "t02u5l3.s06": {
+    "url": "/radio-audio/t02u5l3.s06-46624f0583c4eceb7650.m4a",
+    "starts": [
+      0,
+      2389,
+      4998
+    ],
+    "ms": 7348,
+    "script": "8ae5d1f378dd40e9639e",
+    "effects": false
+  },
+  "t02u5l4.02": {
+    "url": "/radio-audio/t02u5l4.02-64e17e20f13e54340423.m4a",
+    "starts": [
+      0,
+      9043,
+      12826
+    ],
+    "ms": 24516,
+    "script": "b85c5b74720a44d6b927",
+    "effects": false
+  },
+  "t02u5l4.03": {
+    "url": "/radio-audio/t02u5l4.03-1947f1f632e90c6b294b.m4a",
+    "starts": [
+      0,
+      4183,
+      11298,
+      13313,
+      15846,
+      19089
+    ],
+    "ms": 23269,
+    "script": "0bfe5ee517e31b310135",
+    "effects": false
+  },
+  "t02u5l4.04": {
+    "url": "/radio-audio/t02u5l4.04-5bf5f675102affdd05d0.m4a",
+    "starts": [
+      0,
+      3193,
+      6966,
+      9809,
+      13312,
+      19835
+    ],
+    "ms": 24195,
+    "script": "1544695069ed66195239",
+    "effects": false
+  },
+  "t02u5l4.08": {
+    "url": "/radio-audio/t02u5l4.08-9de30c193ecf291367bb.m4a",
+    "starts": [
+      0,
+      8123,
+      11968,
+      17271,
+      18566,
+      25179
+    ],
+    "ms": 27749,
+    "script": "b8523044fe413f741fe4",
+    "effects": true
+  },
+  "t02u5l4.05": {
+    "url": "/radio-audio/t02u5l4.05-c9a41f1e26fcc1de90db.m4a",
+    "starts": [
+      0,
+      7483,
+      10356,
+      14869,
+      23182
+    ],
+    "ms": 24822,
+    "script": "b74c3228f10e5b53aebf",
+    "effects": true
+  },
+  "t02u5l4.06": {
+    "url": "/radio-audio/t02u5l4.06-430f0c6c32ebcf57ec02.m4a",
+    "starts": [
+      0,
+      6013,
+      15766,
+      16800,
+      19263,
+      24036
+    ],
+    "ms": 26236,
+    "script": "3c9fe504e859dbf54742",
+    "effects": false
+  },
+  "t02u5l4.07": {
+    "url": "/radio-audio/t02u5l4.07-c865928b536e6610d28a.m4a",
+    "starts": [
+      0,
+      3763,
+      12766,
+      15031,
+      16994,
+      20657,
+      22422
+    ],
+    "ms": 30202,
+    "script": "16d02c8030e32bff0cbd",
+    "effects": false
+  }
+}

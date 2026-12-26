@@ -5,6 +5,7 @@ import { sameWords } from './grade.ts';
 import { hush, read } from './reader.ts';
 import type { Failure, Listening } from './voice.ts';
 import { clipKey, profiles, slowRate, voiceOf } from './voice-profiles.ts';
+import { cueInterval, followTrack, trackTimeout, type VoiceTrack } from './voice-track.ts';
 import type { Line, Speaker } from './schema.ts';
 
 type Mode = 'speaking' | 'listening' | 'replaying' | Failure | null;
@@ -81,8 +82,14 @@ export function browserVoice(
       update(error);
     }
     // Permission prompts and some WebViews can leave an operation without an end event.
-    const timer = setTimeout(late ?? (() => finish('audio')), limit);
-    return { current, finish };
+    const timeout = late ?? (() => finish('audio'));
+    let timer = setTimeout(timeout, limit);
+    function renew() {
+      if (!current()) return;
+      clearTimeout(timer);
+      timer = setTimeout(timeout, limit);
+    }
+    return { current, finish, renew };
   }
 
   /** A delayed 'stop' event from a discarded attempt must not restore its recording. */
@@ -153,7 +160,12 @@ export function browserVoice(
     });
   }
 
-  function speak(lines: Line[], slow = false, clips: Record<string, string> = {}) {
+  function speak(
+    lines: Line[],
+    slow = false,
+    clips: Record<string, string> = {},
+    track?: VoiceTrack
+  ) {
     if (!lines.length) return stop();
     const rate = slow ? slowRate : 1;
     // Reuse the element unlocked by the first tap across the entire radio dialogue.
@@ -225,7 +237,38 @@ export function browserVoice(
         else turn.finish();
       }
     }
-    play(0);
+    const mix = followTrack(lines, slow, track, (line) => update('speaking', line[0], line));
+    if (!mix || !Audio) return play(0);
+
+    // Keep the failed source's events separate from any dry clips that take its place.
+    let player: HTMLAudioElement | undefined;
+    let timer: ReturnType<typeof setInterval> | undefined;
+    const retry = () => {
+      if (playback.current()) play(mix.index);
+    };
+    const playback = start(
+      'speaking',
+      () => {
+        clearInterval(timer);
+        player?.pause();
+      },
+      { line: lines[0], limit: trackTimeout, late: retry }
+    );
+    const sync = () => {
+      if (playback.current() && player && mix.sync(player.currentTime)) playback.renew();
+    };
+    try {
+      player = new Audio();
+      said = () => player && mix.reached(player);
+      player.onended = () => playback.finish();
+      player.onerror = retry;
+      player.ontimeupdate = sync;
+      timer = setInterval(sync, cueInterval);
+      player.src = mix.url;
+      void player.play().catch(retry);
+    } catch {
+      retry();
+    }
   }
 
   /**
@@ -459,7 +502,8 @@ export function useVoice(
   }, [voice]);
 
   return {
-    speak: (lines: Line[], slow?: boolean) => voice.speak(lines, slow, clips),
+    speak: (lines: Line[], slow?: boolean, track?: VoiceTrack) =>
+      voice.speak(lines, slow, clips, track),
     activeActor: activeLine?.[0],
     activeLine,
     stop: voice.stop,

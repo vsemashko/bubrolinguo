@@ -31,7 +31,7 @@ export const SIX: { kind: LessonKind; tasks: number }[] = [
   { kind: 'words', tasks: 10 },
   { kind: 'story', tasks: 6 },
   { kind: 'mixed', tasks: 10 },
-  { kind: 'radio', tasks: 7 },
+  { kind: 'radio', tasks: 8 },
   { kind: 'review', tasks: 10 },
   { kind: 'review', tasks: 10 },
 ];

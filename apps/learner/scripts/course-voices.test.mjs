@@ -5,6 +5,7 @@ import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { collectVoices, validateVoices } from './course-voices.mjs';
+import { isGuest } from '../src/concert/schema.ts';
 import { clipKey, companion } from '../src/concert/voice-profiles.ts';
 import { linesOf } from '../src/concert/tale.ts';
 import { tasksOf } from '../src/course/course.ts';
@@ -24,7 +25,7 @@ test('the listening pack contains exactly the selected scenes and their variants
   const wanted = new Set();
   for (const u of topics.flatMap((t) => t.units)) {
     for (const t of [...u.lessons.flatMap(tasksOf), ...u.reserve]) {
-      if (!t.byEar) continue;
+      if (!t.byEar || t.lines?.some(([who]) => isGuest(who))) continue;
       if (t.listen) wanted.add(clipKey(t.actor, t.listen));
       for (const line of t.lines ?? []) wanted.add(clipKey(...line));
     }
@@ -37,11 +38,24 @@ test('the listening pack contains exactly the selected scenes and their variants
   assert.deepEqual(first, collectVoices([{ units: [topic01.units[0]] }], /./, true));
 });
 
-test('every line of the stories, the radio, the debuts and the calls has a voice', () => {
+test('radio guest conversations stay in the radio pack, including the host turns', () => {
+  const radio = topic01.units[0].lessons.find((l) => l.kind === 'radio');
+  const guest = radio.tasks.find((t) => t.lines?.some(([who]) => isGuest(who)));
+  assert(guest.lines.some(([who]) => !isGuest(who)));
+  const scene = [
+    { units: [{ id: 'guest', lessons: [{ ...radio, tasks: [guest] }], reserve: [] }] },
+  ];
+  assert.deepEqual(collectVoices(scene), []);
+  assert.deepEqual(collectVoices(scene, /./, true), []);
+});
+
+test('every local line of the stories, the radio, the debuts and the calls has a voice', () => {
   for (const u of topics.flatMap((t) => t.units)) {
     for (const l of u.lessons)
-      for (const t of [...(l.debut ?? []), ...l.tasks])
+      for (const t of [...(l.debut ?? []), ...l.tasks]) {
+        if (t.lines?.some(([who]) => isGuest(who))) continue;
         for (const [who, text] of linesOf(t)) assert(keys.has(clipKey(who, text)), t.id);
+      }
     for (const t of u.call?.tasks ?? [])
       for (const [who, text] of t.lines) assert(keys.has(clipKey(who, text)), t.id);
     if (u.call) assert(keys.has(clipKey(u.call.actor, u.call.bye)), u.call.id);

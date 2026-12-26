@@ -72,9 +72,9 @@ export function useGloss(lesson: Lesson, task: Task, lang: Lang, say: (word: str
     return false;
   }
   /** `upTo`: how many letters the voice has read. The rest of the text waits for it. */
-  function gloss(text: string, upTo = Infinity) {
+  function gloss(text: string, upTo = Infinity, loose = false) {
     let end = 0;
-    const parts = joined(glossParts(tied(text), lesson, task, words));
+    const parts = joined(glossParts(loose ? text : tied(text), lesson, task, words));
     const set = parts.map(({ before = '', text: part, key, after = '', asked }, i) => {
       const waits = end >= upTo && ui.waits;
       end += before.length + part.length + after.length;

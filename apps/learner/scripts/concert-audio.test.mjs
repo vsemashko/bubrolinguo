@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { actors } from '../src/concert/schema.ts';
+import { actors, guestNames } from '../src/concert/schema.ts';
 import { initial, lessons, placement, practice } from '../src/concert/engine.ts';
 import {
   clipKey,
@@ -17,7 +17,7 @@ test('every actor has a fallback profile and an actual sample from a lesson', ()
     Object.keys(profiles)
       .filter((who) => who !== 'narrator')
       .sort(),
-    keys
+    [...keys, ...Object.keys(guestNames)].sort()
   );
   assert.deepEqual(examples.map(([a]) => a).sort(), keys);
   const lines = collectLines(lessons);

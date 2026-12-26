@@ -23,7 +23,7 @@ import {
   type Profile,
   type Session,
 } from '../src/concert/engine.ts';
-import { actors, local, type Label, type Task } from '../src/concert/schema.ts';
+import { actors, isGuest, local, type Label, type Task } from '../src/concert/schema.ts';
 
 const tasks = lessons.flatMap((l) => l.tasks);
 const day = '2026-12-24';
@@ -88,7 +88,7 @@ test('the concert has nine three-lesson units with all 101 authored prompts and 
       if (t.context !== undefined) checkLabel(t.context);
       if (t.listen !== undefined) assert(t.listen.trim());
       for (const [actor, line] of t.lines ?? [])
-        assert((actor === 'narrator' || actors[actor]) && line.trim());
+        assert((actor === 'narrator' || isGuest(actor) || actors[actor]) && line.trim());
       if ('goal' in t) assert(t.sample.trim() && t.goal.trim());
       if ('options' in t) {
         assert(t.correct.length && t.correct.every((i) => t.options[i]));

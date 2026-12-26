@@ -45,7 +45,7 @@ const topics = [topic01, topic02];
 const withThemes = books(topics);
 const lessons = path(topics);
 const calls = topics.flatMap((t) => t.units).flatMap(({ call }) => call ?? []);
-const packs = ['concert-audio', 'course-audio'];
+const packs = ['concert-audio', 'course-audio', 'radio-audio'];
 const words = Object.assign(lemmas(withThemes), ...withThemes.map((t) => t.words));
 const find = wordFinder(withThemes);
 /** Radio does not hold up the path while the learner cannot listen. */

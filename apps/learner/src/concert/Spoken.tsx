@@ -7,7 +7,8 @@ import { Bubble, Said } from '../ui/Bubble';
 import { motion } from '../ui/motion';
 import { c } from '../ui/paint';
 import { Following } from './Following';
-import { actors, type Line } from './schema';
+import { actors, isGuest, type Line } from './schema';
+import { Text } from '../ui/Text';
 import { nameOf } from './speaker';
 import { isActor } from './tale';
 
@@ -85,6 +86,16 @@ export function Spoken({
           </View>
           <Bubble style={[ui.bubble, small && ui.smallBubble]}>{words}</Bubble>
         </>
+      ) : isGuest(who) ? (
+        <>
+          <View style={[ui.face, small && ui.smallFace, ui.caller]}>
+            <Ionicons accessible={false} name="mic" size={23} color={c.soundText} />
+          </View>
+          <Bubble style={[ui.bubble, small && ui.smallBubble]}>
+            <Text style={ui.guestName}>{nameOf(who)}</Text>
+            {words}
+          </Bubble>
+        </>
       ) : (
         <View style={[ui.told, beside && ui.broad]}>{words}</View>
       )}
@@ -97,6 +108,8 @@ const ui = StyleSheet.create({
   // The head and the shoulders of the figure.
   face: { width: 54, height: 54, borderRadius: 27, alignItems: 'center', overflow: 'hidden' },
   smallFace: { width: 42, height: 42 },
+  caller: { justifyContent: 'center', backgroundColor: c.soundSoft },
+  guestName: { color: c.soundText, fontSize: 14, fontWeight: '800', marginBottom: 2 },
   bubble: { flexShrink: 1, paddingVertical: 10 },
   smallBubble: { paddingVertical: 6 },
   // A caption, for the picture behind it is colourful.

@@ -26,6 +26,16 @@ export const profiles = {
   bociana: { pitch: 0.98, rate: 0.94 },
   dzejson: { pitch: 0.765, rate: 1.07 },
   narrator: { pitch: 1, rate: 0.95 },
+  iwona: { pitch: 1.02, rate: 0.98 },
+  marek: { pitch: 0.92, rate: 0.98 },
+  elzbieta: { pitch: 0.91, rate: 0.95 },
+  tomek: { pitch: 1.07, rate: 1.05 },
+  zofia: { pitch: 1.06, rate: 1.02 },
+  piotr: { pitch: 0.82, rate: 1 },
+  kamil: { pitch: 1, rate: 1.06 },
+  agnieszka: { pitch: 1.09, rate: 1.02 },
+  roman: { pitch: 0.96, rate: 1.09 },
+  anka: { pitch: 0.94, rate: 1.08 },
 } satisfies Record<Speaker, { pitch: number; rate: number }>;
 
 /** The Polish men among the voices of Apple, Microsoft and others. All the rest are women. */

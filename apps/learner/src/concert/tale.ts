@@ -2,6 +2,7 @@ import { gap } from './aloud.ts';
 import type { PlaceId } from '../mascots/sets.ts';
 import {
   actors,
+  isGuest,
   type Actor,
   type Line,
   type Speaker,
@@ -10,7 +11,7 @@ import {
   type Where,
 } from './schema.ts';
 
-export const isActor = (who?: Speaker): who is Actor => !!who && who !== 'narrator';
+export const isActor = (who?: Speaker): who is Actor => !!who && Object.hasOwn(actors, who);
 
 /** How a character is called when somebody speaks about them, in any case. */
 export const names: Record<Actor, RegExp> = {
@@ -22,7 +23,17 @@ export const names: Record<Actor, RegExp> = {
   bociana: /bocian|бочан/i,
   dzejson: /dzejson|джейсон/i,
 };
-export const men: Speaker[] = ['teodor', 'rudek', 'professor', 'dzejson'];
+export const men: Speaker[] = [
+  'teodor',
+  'rudek',
+  'professor',
+  'dzejson',
+  'marek',
+  'tomek',
+  'piotr',
+  'kamil',
+  'roman',
+];
 /** "Utknąłem", "jestem zajęty", "bym poszedł". The other pattern is for a woman. */
 const his = /\p{L}(?:łem|łbym)(?!\p{L})|jestem \*?\p{L}+[yi](?!\p{L})|bym \p{L}+ł(?!\p{L})/iu;
 const hers = /\p{L}(?:łam|łabym)(?!\p{L})|jestem \*?\p{L}+a(?!\p{L})|bym \p{L}+ła(?!\p{L})/iu;
@@ -85,7 +96,8 @@ export function faces(on: Actor[], speaker: Speaker, beyond?: Side): Side[] {
  */
 export function onAir(lines: Line[], host?: Actor): (Stage & { at: Actor }) | undefined {
   const voices = [...new Set(lines.map(([who]) => who).filter(isActor))];
-  if (voices.length < 2) return undefined;
+  if (!voices.length || (voices.length < 2 && !lines.some(([who]) => isGuest(who))))
+    return undefined;
   const first = host && voices.includes(host) ? host : voices[0];
   const at = host ?? first;
   return { at, on: [first, ...voices.filter((who) => who !== first)] };

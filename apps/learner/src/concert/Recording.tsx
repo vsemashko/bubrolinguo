@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Bubble } from '../ui/Bubble';
 import { Key, Pill } from '../ui/Key';
@@ -7,7 +7,7 @@ import { after, motion } from '../ui/motion';
 import { c } from '../ui/paint';
 import { withBlanks } from './Blank';
 import { s } from './design';
-import type { Lang, Line, Task } from './schema';
+import type { Guest, Lang, Line, Task } from './schema';
 import { nameOf } from './speaker';
 import { Span, Text } from '../ui/Text';
 import { useRoom, useWide } from '../ui/Theme';
@@ -22,6 +22,8 @@ type Props = {
   sound: Line[];
   voice: ReturnType<typeof useVoice>;
   speak: (lines: Line[], slow?: boolean) => void;
+  /** Replay at normal speed without the location or telephone effect. */
+  onClean?: () => void;
   /** Opens the words. */
   onText?: () => void;
   note?: string;
@@ -148,6 +150,55 @@ function Wave({ on, times = 1, low }: { on: boolean; times?: number; low?: boole
   );
 }
 
+/** A visitor has their own voice. Show the live microphone beside the regular presenter. */
+export function GuestSignal({
+  name,
+  lang,
+  on,
+  reduced,
+}: {
+  name: Guest;
+  lang: Lang;
+  on: boolean;
+  reduced?: boolean;
+}) {
+  const wide = useWide();
+  const short = useRoom() !== 'full' && !wide;
+  return (
+    <View style={ui.guest}>
+      <View style={[ui.badge, wide && ui.roomyBadge, short && ui.shortBadge, on && ui.live]}>
+        <View style={[ui.mic, short && ui.shortMic, on && ui.openMic]}>
+          <Ionicons
+            accessible={false}
+            name={name === 'marek' ? 'mic' : 'call'}
+            size={short ? 17 : 24}
+            color={on ? c.soundInk : c.soundText}
+          />
+        </View>
+        <View style={ui.identity}>
+          <Text style={ui.label}>{lang === 'ru' ? 'Гость эфира' : 'Guest'}</Text>
+          <Text numberOfLines={1} style={[ui.name, short && ui.shortName]}>
+            {nameOf(name)}
+          </Text>
+        </View>
+        {!short ? <Wave on={on && !reduced} times={2} low /> : null}
+      </View>
+    </View>
+  );
+}
+
+const Clean = ({ lang, onClean, bare }: Pick<Props, 'lang' | 'onClean'> & { bare?: boolean }) =>
+  onClean ? (
+    <Pill
+      label={lang === 'ru' ? 'Без фона' : 'Voices only'}
+      icon="headset-outline"
+      color={c.soundText}
+      onPress={onClean}
+      bare={bare}
+      style={ui.clean}
+    />
+  ) : null;
+
 /** A voice instead of a text: a big key to hear it, a smaller one to hear it slowly. */
 export function Recording(props: Props) {
   const { sound, voice } = props;
@@ -160,7 +211,14 @@ export function Recording(props: Props) {
         <Wave on={voice.speaking} />
         <Slow {...props} />
       </View>
-      <Words {...props} />
+      {props.onClean ? (
+        <View style={ui.replays}>
+          <Clean {...props} bare={!!props.onText} />
+          <Words {...props} short />
+        </View>
+      ) : (
+        <Words {...props} />
+      )}
     </Bubble>
   );
 }
@@ -169,9 +227,10 @@ export function Recording(props: Props) {
 export function OnAir(props: Props) {
   const { lang, voice } = props;
   const wide = useWide();
+  const narrow = useWindowDimensions().width < 380;
   const now = voice.activeActor;
   return (
-    <View style={[ui.air, wide && ui.wideAir, motion.appear]}>
+    <View style={[ui.air, wide ? ui.wideAir : props.onClean && ui.compactAir, motion.appear]}>
       <Play {...props} low />
       <View style={ui.who}>
         <Text numberOfLines={1} style={s.tag}>
@@ -179,6 +238,9 @@ export function OnAir(props: Props) {
         </Text>
         <Wave on={voice.speaking} times={wide ? 4 : 3} low />
       </View>
+      {narrow && props.onText ? null : (
+        <Clean {...props} bare={narrow || (!wide && !!props.onText)} />
+      )}
       <Words {...props} middle short={!wide} />
       <Slow {...props} />
     </View>
@@ -186,6 +248,47 @@ export function OnAir(props: Props) {
 }
 
 const ui = StyleSheet.create({
+  guest: {
+    flex: 1,
+    maxWidth: 216,
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingHorizontal: 6,
+  },
+  badge: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 12,
+    paddingVertical: 11,
+    gap: 5,
+    maxWidth: '100%',
+    maxHeight: '96%',
+    backgroundColor: c.card,
+    borderRadius: 22,
+    borderWidth: 2,
+    borderColor: c.edge,
+    borderBottomWidth: 5,
+  },
+  roomyBadge: { paddingHorizontal: 24, paddingVertical: 20, gap: 10 },
+  shortBadge: { flexDirection: 'row', paddingHorizontal: 8, paddingVertical: 8, borderRadius: 16 },
+  live: { borderColor: c.sound },
+  mic: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: c.soundSoft,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  shortMic: { width: 30, height: 30, borderRadius: 15 },
+  openMic: { backgroundColor: c.sound },
+  identity: { alignItems: 'center', flexShrink: 1 },
+  label: { fontSize: 12, lineHeight: 16, fontWeight: '700', color: c.muted },
+  name: { fontSize: 19, lineHeight: 24, fontWeight: '800', color: c.ink },
+  shortName: { fontSize: 16, lineHeight: 20 },
+  clean: { paddingHorizontal: 5, backgroundColor: c.soundSoft, minHeight: 40 },
+  replays: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  compactAir: { gap: 7 },
   focus: { gap: 5 },
   missing: { color: c.rightInk, fontWeight: '800' },
   keys: { flexDirection: 'row', alignItems: 'center', gap: 10 },

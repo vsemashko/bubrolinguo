@@ -1,6 +1,7 @@
 import type { MascotId } from '../../mascots/assignment.ts';
 import { friendsOf } from '../../mascots/show.ts';
 import type { Session } from '../engine.ts';
+import { tracks } from '../radio-tracks.ts';
 import { isActor, linesOf } from '../tale.ts';
 import { actors, type Actor, type Lang, type Lesson, type LessonKind } from '../schema.ts';
 
@@ -61,8 +62,14 @@ export const audience = (l: Lesson) => {
   return (Object.keys(actors) as Actor[]).filter((actor) => !cast.includes(actor));
 };
 
-/** The voices say about two words a second, and every question takes a moment. */
+/** Use recorded duration when available, otherwise allow two words per second. */
 export function minutesOf(l: Lesson) {
-  const words = lines(l).reduce((sum, [, text]) => sum + text.split(/\s+/).length, 0);
-  return Math.max(1, Math.round((words / 2 + l.tasks.length * 13) / 60));
+  const seconds = l.tasks.reduce((sum, task) => {
+    const track = tracks[task.id];
+    const duration = track
+      ? track.ms / 1000
+      : linesOf(task).reduce((n, [, text]) => n + text.split(/\s+/).length / 2, 0);
+    return sum + duration + 13;
+  }, 0);
+  return Math.max(1, Math.round(seconds / 60));
 }

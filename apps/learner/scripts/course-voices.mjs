@@ -10,6 +10,7 @@ import { basename, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { arriving, solved } from '../src/concert/aloud.ts';
 import { everyReply } from '../src/concert/call/call-replies.ts';
+import { isGuest } from '../src/concert/schema.ts';
 import { linesOf } from '../src/concert/tale.ts';
 import { clipKey, companion, profiles, taskActor } from '../src/concert/voice-profiles.ts';
 import { tasksOf } from '../src/course/course.ts';
@@ -26,7 +27,10 @@ export function collectVoices(topics, only = /./, listeningOnly = false) {
   }
   function collect(t, lesson) {
     if (listeningOnly && !t.byEar) return;
-    for (const [who, text] of linesOf(t)) add(who, text);
+    const turns = linesOf(t);
+    // Radio guests and their hosts are recorded together in the separate radio-audio pack.
+    if (turns.some(([who]) => isGuest(who))) return;
+    for (const [who, text] of turns) add(who, text);
     if (t.listen) add(taskActor(t, lesson), t.listen);
     // The one the learner sees is the one who reads.
     const alone = !t.listen && !t.lines;

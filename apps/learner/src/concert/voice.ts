@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState } from 'react-native';
 import { createAudioPlayer } from 'expo-audio';
 import { clipKey, slowRate } from './voice-profiles';
+import { cueInterval, followTrack, trackTimeout, type VoiceTrack } from './voice-track';
 import type { Line } from './schema';
 
 export type Listening = {
@@ -22,9 +23,6 @@ export type Listening = {
 /** No voice, no microphone, or a microphone that has heard nothing. */
 export type Failure = 'audio' | 'mic' | 'silent';
 
-/** Recordings on a phone do not say how far they are. */
-const reached = (): number | undefined => undefined;
-
 /** Native uses the exported Polish clips. Keyboard dictation stays in the editable input. */
 export function useVoice(
   _onText: (text: string) => void,
@@ -34,6 +32,8 @@ export function useVoice(
   const [error, setError] = useState<Failure | null>(null);
   const [activeLine, setActiveLine] = useState<Line>();
   const active = useRef<(() => void) | null>(null);
+  const progress = useRef<number | undefined>(undefined);
+  const reached = useCallback(() => progress.current, []);
   const stop = useCallback(() => {
     active.current?.();
     setActiveLine(undefined);
@@ -50,23 +50,27 @@ export function useVoice(
     };
   }, [stop]);
 
-  function speak(lines: Line[], slow = false) {
+  function speak(lines: Line[], slow = false, track?: VoiceTrack) {
     stop();
-    function play(index: number) {
+    function play(index: number, mix?: ReturnType<typeof followTrack>) {
       if (index === lines.length) return setActiveLine(undefined);
       const line = lines[index];
-      const clip = clips[clipKey(...line)];
+      const clip = mix?.url ?? clips[clipKey(...line)];
       if (!clip) {
         setActiveLine(undefined);
         return setError('audio');
       }
       try {
         const uri = new URL(clip, process.env.EXPO_PUBLIC_MEDIA_BASE_URL).href;
-        const player = createAudioPlayer({ uri });
-        const timer = setTimeout(() => finish(true), 60000);
+        const player = createAudioPlayer(
+          { uri },
+          mix ? { updateInterval: cueInterval } : undefined
+        );
+        let timer = setTimeout(() => finish(true), mix ? trackTimeout : 60000);
         let subscription: ReturnType<typeof player.addListener> | undefined;
         function release() {
           active.current = null;
+          progress.current = undefined;
           clearTimeout(timer);
           subscription?.remove();
           player.release();
@@ -74,15 +78,24 @@ export function useVoice(
         function finish(failed: boolean) {
           if (active.current !== release) return;
           release();
-          if (!failed) return play(index + 1);
+          if (!failed) return mix ? setActiveLine(undefined) : play(index + 1);
+          if (mix) return play(mix.index);
           setActiveLine(undefined);
           setError('audio');
         }
         active.current = release;
         setActiveLine(line);
         subscription = player.addListener('playbackStatusUpdate', (status) => {
+          if (active.current !== release) return;
           if (status.didJustFinish) finish(false);
           else if (status.playbackState === 'failed') finish(true);
+          else if (mix) {
+            if (mix.sync(status.currentTime)) {
+              clearTimeout(timer);
+              timer = setTimeout(() => finish(true), trackTimeout);
+            }
+            progress.current = mix.reached(status);
+          }
         });
         if (slow) {
           player.shouldCorrectPitch = true;
@@ -91,10 +104,11 @@ export function useVoice(
         player.play();
       } catch {
         stop();
+        if (mix) return play(mix.index);
         setError('audio');
       }
     }
-    play(0);
+    play(0, followTrack(lines, slow, track, setActiveLine));
   }
 
   return {

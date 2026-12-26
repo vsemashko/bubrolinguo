@@ -155,7 +155,7 @@ export const scene = (
 });
 
 type Said = [who: Speaker, text: string];
-const nextOf: Record<Speaker, string> = {
+const nextOf: Record<Actor | 'narrator', string> = {
   narrator: 'Co będzie dalej?',
   karolina: 'Co odpowie Karolina?',
   teodor: 'Co odpowie Teodor?',
@@ -168,7 +168,7 @@ const nextOf: Record<Speaker, string> = {
 /** In a story: the right option is the next line, and `who` says it. */
 export const next = (
   lines: Line[],
-  who: Speaker,
+  who: keyof typeof nextOf,
   options: string[],
   correct: number,
   hint: Pair,
