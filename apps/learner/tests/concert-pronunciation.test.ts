@@ -181,3 +181,34 @@ test('a cold model may take longer than twelve seconds, but a stalled comparison
   await request;
   assert.equal(result.at(-1)?.band, 'unavailable');
 });
+
+test('one transient local 503 retries the same take, but a busy or cancelled request never retries', async () => {
+  for (const [status, cancel, expected] of [
+    [503, false, 2],
+    [429, false, 1],
+    [503, true, 1],
+  ] as const) {
+    const controller = new AbortController();
+    const results: (Rating | undefined)[] = [];
+    let requests = 0;
+    await rateTake(
+      blob,
+      reference,
+      controller.signal,
+      (r) => results.push(r),
+      async (_, options) => {
+        requests++;
+        assert.equal(options.body, blob);
+        if (cancel) controller.abort();
+        return requests === 1
+          ? new Response(null, { status })
+          : Response.json({ pronunciation: { band: 'close' } });
+      }
+    );
+    assert.equal(requests, expected);
+    assert.equal(
+      results.at(-1)?.band,
+      cancel ? undefined : status === 503 ? 'close' : 'unavailable'
+    );
+  }
+});

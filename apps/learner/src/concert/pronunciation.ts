@@ -61,14 +61,18 @@ export async function rateTake(
   show({ band: 'pending' });
   let result: Rating | undefined;
   try {
-    const response = await post('/speech/pronunciation', {
-      method: 'POST',
-      redirect: 'error',
-      cache: 'no-store',
-      headers: { 'Content-Type': blob.type, 'x-polish-reference': encodeURIComponent(reference) },
-      body: blob,
-      signal: request.signal,
-    });
+    const compare = () =>
+      post('/speech/pronunciation', {
+        method: 'POST',
+        redirect: 'error',
+        cache: 'no-store',
+        headers: { 'Content-Type': blob.type, 'x-polish-reference': encodeURIComponent(reference) },
+        body: blob,
+        signal: request.signal,
+      });
+    let response = await compare();
+    // The local voice can fail once on a cold start. Keep one deadline across both attempts.
+    if (response.status === 503 && !request.signal.aborted) response = await compare();
     if (response.ok) result = assessment((await response.json())?.pronunciation, reference);
   } catch {
     // A missing model, interruption or timeout leaves the transcript editable.
