@@ -58,8 +58,6 @@ test('each dictionary expression takes one tap per word, including repeats, acce
     const first = board(task, blank);
     assert.deepEqual(board(task, blank).words, first.words);
     assert.notDeepEqual(first.words.slice(0, tokens.length), tokens, pl);
-    assert(first.words.length >= tokens.length && first.words.length <= tokens.length + 2, pl);
-    if (tokens.length === 2) assert(first.words.length > 2, pl);
     let input = blank;
     for (const word of tokens) input = choose(task, input, word);
     assert.equal(new Set(input.picks).size, tokens.length, pl);

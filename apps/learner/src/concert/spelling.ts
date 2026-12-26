@@ -6,10 +6,10 @@ import type { Task } from './schema.ts';
 export const wordToSpell = (task: Task) =>
   task.kind === 'flash' && task.shows ? task.answers[0] : undefined;
 
-/** One tile per word. For short phrases take a spare or two from nearby dictionary entries. */
+/** One tile per word and some false ones, see `decoysFor`. An older saved card has whole phrases. */
 function phraseTiles(answer: string, spares: string[]) {
   const parts = answer.split(' ');
-  const count = parts.length === 2 ? 2 : parts.length < 5 ? 1 : 0;
+  const count = parts.length < 5 ? 4 : 3;
   const extras: string[] = [];
   for (const phrase of [...spares, 'do', 'na', 'się', 'z']) {
     if (extras.length >= count) break;
@@ -18,7 +18,7 @@ function phraseTiles(answer: string, spares: string[]) {
       .find((w) => !w.includes(',') && !extras.includes(w) && !parts.some((p) => sameWords(p, w)));
     if (spare) extras.push(spare);
   }
-  const tiles = bank(answer, answer, extras);
+  const tiles = bank(answer, answer, extras, count);
   // A shuffle sometimes leaves a short answer in plain sight.
   if (sameWords(tiles.slice(0, parts.length).join(' '), answer)) tiles.push(tiles.shift()!);
   return tiles;

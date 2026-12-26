@@ -18,13 +18,16 @@ import { s } from './design';
 import { THINKING } from './ear';
 import type { Input, Mode } from './engine';
 import { Field } from './Field';
-import { focus, useKeys } from './keys';
+import { focus, hasKeys, useKeys } from './keys';
 import type { Lang } from './schema';
 import { letterBoard, phraseBoard, undoLetter } from './spelling';
 import { tileRows } from './tile-rows';
 import type { useVoice } from './voice';
 
-/** A word has one draft and one Check button. Dictation never submits it on the learner's behalf. */
+/**
+ * A word has one draft and one Check button. Typing and speaking share a field, because what was heard
+ * can be edited. Dictation never submits it on the learner's behalf.
+ */
 export function WordAnswer({
   lang,
   answer,
@@ -57,21 +60,29 @@ export function WordAnswer({
   const [keyboardMic, setKeyboardMic] = useState(false);
   const { listening, hearing, canListen } = voice;
   const phrase = answer.includes(' ');
-  const mode = listening || keyboardMic ? 'voice' : methodOfAnswer;
+  const mode = listening || keyboardMic ? 'keys' : methodOfAnswer;
   const board = mode === 'words' ? phraseBoard(answer, input, spares) : undefined;
   const compact = useRoom() !== 'full';
   const flat = useFlat();
   const width = useWindowDimensions().width * (flat ? 0.57 : 1);
 
-  function write(withMic = false, text = input.text) {
+  function write(text = input.text) {
     voice.stop();
-    setKeyboardMic(withMic);
     onInput({ mode: 'keys', text });
     if (mode !== 'keys') requestAnimationFrame(() => field.current?.focus());
     else field.current?.focus();
   }
+  function open() {
+    if (listening) return;
+    // The keyboard of a phone would cover the microphone before the learner has chosen.
+    if (hasKeys) return write();
+    if (mode !== 'keys') onInput({ mode: 'keys' });
+  }
   function speak() {
-    if (!canListen) return write(true);
+    if (!canListen) {
+      setKeyboardMic(true);
+      return write();
+    }
     Keyboard.dismiss();
     setKeyboardMic(false);
     onListen();
@@ -82,7 +93,7 @@ export function WordAnswer({
     setKeyboardMic(false);
     onInput({ mode });
   }
-  function method(id: typeof mode, icon: Glyph, label: string, onPress: () => void) {
+  function method(id: typeof mode, icons: Glyph[], label: string, onPress: () => void) {
     const active = mode === id;
     const color = active ? c.soundText : c.muted;
     return (
@@ -93,9 +104,11 @@ export function WordAnswer({
         onPress={onPress}
         style={({ pressed }) => [ui.mode, motion.key, active && ui.active, pressed && ui.pressed]}
       >
-        {width < (phrase ? 490 : 370) ? null : (
-          <Ionicons accessible={false} name={icon} size={19} color={color} />
-        )}
+        {width < (phrase ? 560 : 420)
+          ? null
+          : icons.map((name) => (
+              <Ionicons key={name} accessible={false} name={name} size={19} color={color} />
+            ))}
         <Text style={[ui.name, { color }]}>
           {phrase && width < 400 && id === 'letters' ? tr('Буквы', 'Letters') : label}
         </Text>
@@ -105,15 +118,9 @@ export function WordAnswer({
   return (
     <View style={compact ? ui.tight : ui.panel}>
       <View style={ui.methods}>
-        {phrase ? method('words', 'layers', tr('Из слов', 'Words'), () => build('words')) : null}
-        {method('keys', 'pencil', tr('Вписать', 'Type'), () => write())}
-        {method(
-          'voice',
-          listening ? 'stop' : 'mic',
-          listening ? tr('Стоп', 'Stop') : tr('Сказать', 'Speak'),
-          speak
-        )}
-        {method('letters', 'apps', tr('По буквам', 'Letters'), () => build('letters'))}
+        {phrase ? method('words', ['layers'], tr('Из слов', 'Words'), () => build('words')) : null}
+        {method('keys', ['pencil', 'mic'], tr('Вписать или сказать', 'Type or speak'), open)}
+        {method('letters', ['apps'], tr('По буквам', 'Letters'), () => build('letters'))}
       </View>
       {board ? (
         <WordBank
@@ -121,7 +128,7 @@ export function WordAnswer({
           offered={board.offered}
           picks={board.picks}
           onPicks={(picks) => onInput(board.change(picks))}
-          onType={(key) => write(false, board.type(key))}
+          onType={(key) => write(board.type(key))}
           lang={lang}
           say={say}
           bank={tileRows(board.offered, [answer], Math.min(width - 32, 744), compact, 1)}
@@ -156,7 +163,8 @@ export function WordAnswer({
             onInput({ text, mode: 'keys' });
           }}
           onSubmit={onSubmit}
-          loud={false}
+          onListen={speak}
+          loud
         />
       )}
       {keyboardMic ? (
@@ -250,7 +258,10 @@ const ui = StyleSheet.create({
   tight: { gap: 8 },
   methods: { flexDirection: 'row', gap: 3, padding: 4, borderRadius: 16, backgroundColor: c.soft },
   mode: {
-    flex: 1,
+    // The longest name gets the most room.
+    flexGrow: 1,
+    flexShrink: 1,
+    paddingHorizontal: 4,
     minHeight: 44,
     flexDirection: 'row',
     alignItems: 'center',

@@ -116,7 +116,11 @@ export function Field({
           maxLength={2000}
           accessibilityLabel={t('Ответ на польском', 'Answer in Polish')}
           placeholder={
-            listening ? t('Слушаю…', 'Listening…') : t('Напиши по-польски', 'Type in Polish')
+            listening
+              ? t('Слушаю…', 'Listening…')
+              : onListen
+                ? t('Напиши или скажи', 'Type or say it')
+                : t('Напиши по-польски', 'Type in Polish')
           }
           style={[
             ui.input,

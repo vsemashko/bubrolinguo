@@ -26,9 +26,10 @@ idiom themes add 140 expressions. Open a card to see a short exchange and a note
 on tone or usage. Turn on **Translation** to see how each line sounds in context.
 
 In **Dictionary**, open an entry and choose **A lesson with this word**.
-Expressions open in **Words** mode. Tap the suggested words in order, drag
-to reorder them or tap a selected word to remove it. You can also type,
-dictate or build the answer letter by letter. Switching methods keeps the draft.
+Expressions open in **Words** mode, with three or four false words among the
+tiles. Tap the right ones in order, drag to reorder them or tap a selected word
+to remove it. **Type or speak** takes the answer from the keyboard or the
+microphone, and **Letters** builds it letter by letter. Switching keeps the draft.
 
 In lessons, choose **Speak** beside the word bank or tap the microphone in a text
 field. You can listen to your take, edit the transcript and press **Check** when

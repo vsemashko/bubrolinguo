@@ -106,6 +106,8 @@ export function gradeAnswer(input: string, accepted: string[], strict = false): 
 }
 
 const letters = (text: string) => plain(text.toLocaleLowerCase('pl'));
+/** Whether two words differ in their Polish marks at most, as „zadania” and „żądania” do. */
+export const sameLetters = (a: string, b: string) => letters(a) === letters(b);
 /** Whether the typed word can still become this tile. */
 export const begins = (word: string, typed: string) => letters(word).startsWith(letters(typed));
 
@@ -126,7 +128,7 @@ export function matchWord(typed: string, words: string[], used: number[], done =
 }
 
 /** Tiles for an answer that is normally typed. The same exercise always gets the same bank. */
-export function bank(id: string, answer: string, others: string[]) {
+export function bank(id: string, answer: string, others: string[], most = 3) {
   const words = answer
     .split(/\s+/)
     .map((word) => word.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, ''))
@@ -139,7 +141,7 @@ export function bank(id: string, answer: string, others: string[]) {
   };
   const pool = [...new Set(others)].filter((w) => !known.has(w.toLocaleLowerCase('pl')));
   const extra: string[] = [];
-  while (pool.length && extra.length < 3) extra.push(pool.splice(next(pool.length), 1)[0]);
+  while (pool.length && extra.length < most) extra.push(pool.splice(next(pool.length), 1)[0]);
   const all = [...words, ...extra];
   for (let i = all.length - 1; i > 0; i--) {
     const j = next(i + 1);

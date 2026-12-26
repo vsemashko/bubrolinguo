@@ -4,6 +4,7 @@ import { actors, bi, type Actor, type Label, type Task } from '../concert/schema
 import { canSay } from '../concert/tale.ts';
 import type { Words } from '../concert/words.ts';
 import type { Topic, Unit } from './course.ts';
+import { decoysFor, slipsIn } from './decoys.ts';
 import type { Forms } from './dictionary.ts';
 import { metIn } from './met.ts';
 import { isStudied, level } from './study.ts';
@@ -141,7 +142,8 @@ function exercises(
   unit: Unit,
   all: Word[],
   forms: Topic['forms'],
-  clear: Clear
+  clear: Clear,
+  decoys: Decoys
 ): KnownWord['tasks'] {
   const { pl, ru, en, also = [], example } = word;
   const id = unit.id + 'w.' + pl + '.';
@@ -216,7 +218,7 @@ function exercises(
       ),
       shows: pl,
       answers: [pl, ...also],
-      ...(pl.includes(' ') && { spares: three.slice(1).map((w) => w.pl) }),
+      ...(pl.includes(' ') && { spares: decoys(word, i, unit.vocabulary!) }),
       hint: begins(pl, 2),
       why: seen,
     },
@@ -234,12 +236,33 @@ function rivals(all: Word[]): (word: Word) => Word[] {
   ];
 }
 
+/** So many neighbours are enough to borrow a word or two from. */
+const NEAR = 12;
+/** The false tiles for a phrase that stands in this place of its unit. */
+type Decoys = (phrase: Word, i: number, own: Word[]) => string[];
+function decoysAmong(all: Word[], forms: Record<string, Forms>, like: (w: Word) => Word[]): Decoys {
+  const asked = new Set(all.flatMap(({ pl }) => (pl.includes(' ') ? pl.split(/[ ,!?.…]+/) : [])));
+  const slips = slipsIn(forms, asked);
+  return (phrase, i, own) => {
+    const near = like(phrase);
+    const others = [...own.slice(i + 1), ...own.slice(0, i)]
+      .slice(0, NEAR)
+      .filter((w) => !near.includes(w));
+    return decoysFor(
+      [phrase.pl, ...(phrase.also ?? [])],
+      others.map((w) => w.pl),
+      slips
+    );
+  };
+}
+
 function describe(
   unit: Unit,
   all: Word[],
   forms: Topic['forms'],
   clear: Clear,
-  like: (word: Word) => Word[]
+  like: (word: Word) => Word[],
+  decoys: Decoys
 ): KnownWord[] {
   const met = metIn(unit, forms);
   return (unit.vocabulary ?? []).map((word, i) => ({
@@ -248,7 +271,7 @@ function describe(
     lesson: met[word.pl],
     name: word.about ?? word.pl,
     like: like(word).flatMap((a) => [a.pl, a.ru]),
-    tasks: exercises(word, i, unit, all, forms, clear),
+    tasks: exercises(word, i, unit, all, forms, clear, decoys),
   }));
 }
 
@@ -260,7 +283,10 @@ export function courseWords(topics: Topic[], clear = none): KnownWord[] {
   const all = topics.flatMap((t) => t.units).flatMap((u) => u.vocabulary ?? []);
   const forms = Object.assign({}, ...topics.map((t) => t.forms));
   const like = rivals(all);
-  const words = topics.flatMap((t) => t.units.flatMap((u) => describe(u, all, forms, clear, like)));
+  const decoys = decoysAmong(all, forms, like);
+  const words = topics.flatMap((t) =>
+    t.units.flatMap((u) => describe(u, all, forms, clear, like, decoys))
+  );
   made.set(topics, (made.get(topics) ?? new Map<Clear, KnownWord[]>()).set(clear, words));
   return words;
 }

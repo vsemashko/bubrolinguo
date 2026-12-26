@@ -131,14 +131,19 @@ Tailscale names in the request with the one signed in here.
   from a dictionary page opens with that word and asks for it on the first recall card.
   [word-lesson.ts](src/course/word-lesson.ts) keeps the order of lessons already in progress.
 - Each group of up to five words has one recall card. A new word appears in writing
-  before its card. **Type**, **Speak**, **Letters** and, for expressions, **Words**
-  share a draft, a **Check** button and a memory entry. Dictation starts on request
-  and the transcript stays editable. Without a speech service, use keyboard dictation.
+  before its card. **Type or speak**, **Letters** and, for expressions, **Words**
+  share a draft, a **Check** button and a memory entry. Dictation starts with the
+  microphone in the field and the transcript stays editable. Without a speech
+  service, use keyboard dictation.
 - [WordAnswer](src/concert/WordAnswer.tsx) opens an expression with the word tiles
-  from the lesson player. Short phrases have one or two spare tiles. Five words or
-  more need only their own tiles. A tap can finish a partially typed word. Typing
-  directly on a physical keyboard opens the field. [The draft](src/concert/spelling.ts)
-  keeps repeated words separate and puts commas back as the phrase takes shape.
+  from the lesson player. Up to four words lie among four false tiles, longer ones
+  among three. [decoys.ts](src/course/decoys.ts) takes them from other forms of the
+  same words, other prepositions and neighbours in the theme. Tests check that none
+  is accepted, but not that none makes good Polish. So read the tiles of new phrases
+  and put a word that is also right into `alsoRight`. A tap can finish a partially
+  typed word. Typing directly on a physical keyboard opens the field.
+  [The draft](src/concert/spelling.ts) keeps repeated words separate and puts commas
+  back as the phrase takes shape.
   **Letters** offers one word at a time. The separate one-week review stays unaided.
 - Every word has a sentence with a gap, for the units in `gaps.ts`: the word that fits first, then
   two wrong ones in the same form. Exactly one may fit, and a joke counts as fitting.
