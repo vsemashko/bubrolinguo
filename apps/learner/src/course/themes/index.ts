@@ -1,7 +1,10 @@
 import { bi, type Label } from '../../concert/schema.ts';
 import type { Topic } from '../course.ts';
 import type { Word } from '../vocabulary.ts';
+import { also } from './also.ts';
+import { pages } from './dictionary/index.ts';
 import { forms } from './forms.ts';
+import { often } from './often.ts';
 import { parts } from './vocabulary.ts';
 import { words } from './words.ts';
 
@@ -17,22 +20,23 @@ export const sections = [
 export type Section = (typeof sections)[number]['id'];
 
 /**
- * Words for one part of life. Most of them come from the units, also from those that lie ahead. A
- * word may be in several themes.
+ * Words for one part of life, or a hundred of the most used ones. A word stands in every theme that
+ * it fits, wherever it comes from: a unit, also one that lies ahead, another theme, or the hundreds.
  */
 export type Theme = {
   id: string;
-  section: Section;
+  /** The hundreds stand on no shelf. */
+  section?: Section;
   title: Label;
   /** The word whose living picture stands for the theme. */
   cover: string;
   words: string[];
 };
 
-/** The words that a theme brings itself. */
+/** The words that a part brings itself. */
 const own = (id: keyof typeof parts) => parts[id].vocabulary.map((w) => w.pl);
 
-export const themes: Theme[] = [
+const written: Theme[] = [
   {
     id: 'food',
     section: 'everyday',
@@ -670,19 +674,56 @@ export const themes: Theme[] = [
   },
 ];
 
+/** Words in a file stand like this: 'jeden; dwa; trzy'. */
+const listed = (text = '') => text.split(';').flatMap((word) => word.trim() || []);
+
+/** First come the words a theme was written with, then the others that fit it, the most used first. */
+export const themes: Theme[] = written.map((t) => ({
+  ...t,
+  words: [...t.words, ...listed(also[t.id])],
+}));
+
+/** One word of each hundred has a picture that tells it from the others. */
+const covers = listed(`
+  powinien; zaczynać; rozmawiać; otwierać; oddać; niestety; pasować; powtórzyć; właściciel;
+  przeszkadzać; wyrzucić; naprawić; budowa; oferta; kolejka; cisza; zdążyć; odpocząć; owoc; zasnąć;
+  wstydzić się; piec; zamienić się; piwnica; zamknięty; pranie; ładować; hałas; walizka; zalać
+`);
+const SIZE = 100;
+/** The most used words, a hundred at a time. */
+export const hundreds: Theme[] = covers.map((cover, i) => {
+  const place = i * SIZE + 1 + '–' + (i + 1) * SIZE;
+  return {
+    id: 'often-' + String(i + 1).padStart(2, '0'),
+    title: bi('Слова ' + place, 'Words ' + place),
+    cover,
+    words: often.slice(i * SIZE, (i + 1) * SIZE),
+  };
+});
+
+const byId = new Map([...themes, ...hundreds].map((t) => [t.id, t]));
+/** A theme or a hundred. */
+export const themeById = (id?: string) => byId.get(id ?? '');
+
+const around = new Map<string, Theme[]>();
+for (const theme of byId.values())
+  for (const pl of theme.words) around.set(pl, [...(around.get(pl) ?? []), theme]);
+/** Every theme in which a word stands, and its hundred at the end. */
+export const themesWith = (pl: string): Theme[] => around.get(pl) ?? [];
+
 /** The themes on one shelf, or all of them. */
 export const themesIn = (section?: Section) =>
   section ? themes.filter((t) => t.section === section) : themes;
 
 /**
- * The words that only the themes have, theme by theme, in the shape of a topic. It has no lessons,
- * so it is no part of the path.
+ * The words that no unit teaches, part by part, in the shape of a topic. It has no lessons, so it is
+ * no part of the path.
  */
 export const more: Topic = {
   id: 'themes',
   title: bi('Слова из тем', 'Words of the themes'),
   units: Object.entries(parts).map(([id, { vocabulary, gaps }]) => {
-    const { title } = themes.find((t) => t.id === id)!;
+    const { title } = themeById(id)!;
     return {
       ...{ id, title, goal: title, lessons: [], expressions: {}, reserve: [] },
       vocabulary: vocabulary.map((w) => ({ ...w, gap: gaps[w.pl] })),
@@ -690,13 +731,17 @@ export const more: Topic = {
   }),
   words,
   forms,
-  // They are longer than all lessons together.
-  later: async () => (await import('./dictionary/index.ts')).pages,
+  later: async (part) => (await pages[part]()).entries,
 };
 
 /** Everything that has words: the topics of the path, and the themes. */
 export const books = (topics: Topic[]): Topic[] => [...topics, more];
 
+const named = new WeakMap<object, Map<string, unknown>>();
 /** The words of a theme, in its order. */
-export const wordsOf = <W extends Pick<Word, 'pl'>>({ words }: Pick<Theme, 'words'>, all: W[]) =>
-  words.flatMap((pl) => all.find((w) => w.pl === pl) ?? []);
+export function wordsOf<W extends Pick<Word, 'pl'>>({ words }: Pick<Theme, 'words'>, all: W[]) {
+  // There are many themes and thousands of words, so nobody goes through all of them each time.
+  const names = (named.get(all) as Map<string, W>) ?? new Map(all.map((w) => [w.pl, w]));
+  named.set(all, names);
+  return words.flatMap((pl) => names.get(pl) ?? []);
+}

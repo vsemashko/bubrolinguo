@@ -5,7 +5,8 @@ import { canSay, isActor, linesOf } from '../../concert/tale.ts';
 import type { Topic, Unit } from '../course.ts';
 import { formsIn, lookup, type Forms } from '../dictionary.ts';
 import { isStudied, level } from '../study.ts';
-import { wordsOf, type Theme } from '../themes/index.ts';
+import { hundreds, wordsOf, type Theme } from '../themes/index.ts';
+import { often } from '../themes/often.ts';
 import { courseWords, type Clear, type KnownWord } from '../vocabulary.ts';
 import { wordsIn } from '../word-lesson.ts';
 
@@ -61,15 +62,39 @@ export const shelves = (units: AlbumUnit[], filter: Filter) =>
     }))
     .filter((u) => u.words.length);
 
+/**
+ * What a shelf shows at first. Somebody who has added a thousand words wants to see the units too,
+ * so a part shows a few of its words. `whole`: the parts that the learner has opened.
+ */
+export const firstOf = ({ unit, n, words }: AlbumUnit, few: number, whole: string[]) =>
+  n !== undefined || whole.includes(unit.id) || words.length <= few + 2
+    ? words
+    : words.slice(0, few);
+
+const flat = new WeakMap<AlbumUnit[], AlbumWord[]>();
+/** All words of the album. It is one and the same list, as long as nothing in them changes. */
+export function allWords(units: AlbumUnit[]): AlbumWord[] {
+  const words = flat.get(units) ?? units.flatMap((u) => u.words);
+  flat.set(units, words);
+  return words;
+}
+
 /** The words of a theme, how many of them are learned, and how many are in the memory already. */
 export function themeOf(theme: Theme, units: AlbumUnit[]) {
-  const words = wordsOf(
-    theme,
-    units.flatMap((u) => u.words)
-  );
+  const words = wordsOf(theme, allWords(units));
   const studied = words.filter((w) => w.stage !== 'asleep');
   return { words, studied: studied.length, known: studied.filter((w) => w.level).length };
 }
+
+/** The first of the hundreds that still has words to add. When there is none, the last one. */
+export function hundredAt(units: AlbumUnit[]) {
+  const at = hundreds.findIndex((t) => themeOf(t, units).words.some((w) => w.stage === 'asleep'));
+  return at < 0 ? hundreds.length - 1 : at;
+}
+
+const places = new Map(often.map((pl, i) => [pl, i]));
+/** Its place among the most used words. All those that are not there stand behind them. */
+const placeOf = ({ pl }: { pl: string }) => places.get(pl) ?? often.length;
 
 /** How people type when they are in a hurry: no capitals, no marks above and below the letters. */
 const bare = (text: string) =>
@@ -85,19 +110,26 @@ const starts = (text: string, query: string) => (' ' + text).includes(' ' + quer
 /** A word that was found. `form` is the form the learner has typed, if it is not the basic one. */
 export type Found = AlbumWord & { form?: string };
 
+/** What a word can be found by. */
+type Entry = { name: string; meanings: string[]; forms: { form: string; bare: string }[] };
+const entries = new WeakMap<Record<string, Forms>, Map<string, Entry>>();
+/** There are thousands of words with dozens of forms, so each of them is read only once. */
+function entryOf(word: AlbumWord, forms: Record<string, Forms>): Entry {
+  const known = entries.get(forms) ?? new Map<string, Entry>();
+  entries.set(forms, known);
+  const entry = known.get(word.pl) ?? {
+    name: bare(word.pl),
+    meanings: [word.ru, word.en].map(bare),
+    forms: [word.pl, word.pair]
+      .flatMap((name) => (name ? [name, ...(forms[name] ? formsIn(forms[name]) : [])] : []))
+      .map((form) => ({ form, bare: bare(form) })),
+  };
+  known.set(word.pl, entry);
+  return entry;
+}
+
 /** Finds a word by the word itself, by any form of it or of its partner, and by a translation. */
 export function search(units: AlbumUnit[], forms: Record<string, Forms>) {
-  const index = units
-    .flatMap((u) => u.words)
-    .map((word) => ({
-      word,
-      name: bare(word.pl),
-      meanings: [word.ru, word.en].map(bare),
-      forms: [word.pl, word.pair]
-        .flatMap((name) => (name ? [name, ...(forms[name] ? formsIn(forms[name]) : [])] : []))
-        .map((form) => ({ form, bare: bare(form) })),
-    }));
-  type Entry = (typeof index)[number];
   function match({ name, meanings, forms }: Entry, query: string) {
     if (name === query) return { rank: 0 };
     const whole = forms.find((f) => f.bare === query);
@@ -112,12 +144,12 @@ export function search(units: AlbumUnit[], forms: Record<string, Forms>) {
   return (text: string): Found[] => {
     const query = bare(text);
     if (!query) return [];
-    return index
-      .flatMap((entry) => {
-        const found = match(entry, query);
-        return found ? [{ word: entry.word, ...found }] : [];
+    return allWords(units)
+      .flatMap((word) => {
+        const found = match(entryOf(word, forms), query);
+        return found ? [{ word, ...found }] : [];
       })
-      .sort((a, b) => a.rank - b.rank)
+      .sort((a, b) => a.rank - b.rank || placeOf(a.word) - placeOf(b.word))
       .map(({ word, form }) => ({ ...word, form }));
   };
 }
@@ -284,9 +316,19 @@ export function origin({ unit, example }: KnownWord) {
         return { lesson, ...(isActor(who) && { actor: who }) };
 }
 
-/** Leads from any form in a lesson to the word that has a page. */
+/**
+ * Leads from any form in a lesson to the word that has a page. When a form belongs to two words, the
+ * one that a unit teaches comes first, and then the one that is used more.
+ */
 export function wordFinder(topics: Topic[]) {
-  const words = topics.flatMap((t) => t.units).flatMap((u) => u.vocabulary ?? []);
+  const wordsIn = (t: Topic) => t.units.flatMap((u) => u.vocabulary ?? []);
+  const words = [
+    ...topics.filter((t) => !t.later).flatMap(wordsIn),
+    ...topics
+      .filter((t) => t.later)
+      .flatMap(wordsIn)
+      .sort((a, b) => placeOf(a) - placeOf(b)),
+  ];
   const find = lookup(words, Object.assign({}, ...topics.map((t) => t.forms)));
   const withPage = new Set(
     topics.flatMap((t) =>

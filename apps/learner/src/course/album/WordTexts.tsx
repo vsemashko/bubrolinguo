@@ -146,7 +146,7 @@ function usesTitle(
   forms: Forms | undefined,
   tr: (ru: string, en: string) => string
 ) {
-  if (forms && (kind !== 'other' || forms.kind === 'adjective'))
+  if (forms && (kind !== 'other' || forms.kind !== 'verb'))
     return tr('Как меняется', 'How it changes');
   return tr('Как говорят', 'How people say it');
 }

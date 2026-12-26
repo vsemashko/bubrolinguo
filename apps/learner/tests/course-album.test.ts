@@ -6,6 +6,7 @@ import {
   comesBack,
   counted,
   doubles,
+  firstOf,
   neighbours,
   nextUp,
   origin,
@@ -210,24 +211,29 @@ test('the pages of the themes come later, and until then a tap knows already tha
   assert.equal(wordFinder(all)('gipsem'), 'gips');
   assert(pageOf(all, 'okienko'));
   assert.equal(pageOf(all, 'gips'), undefined);
-  await bringPages(all);
+  await bringPages(all, 'gips');
   assert.match(pageOf(all, 'gips')!.plain.pl, /\p{L}/u);
   assert.equal(pageOf(all, 'toString'), undefined);
+  assert.equal(pageOf(all, 'być'), undefined, 'the other parts are not needed yet');
+  await bringPages(all, 'no such word');
 });
 
 test('pages that did not come are asked for again', async () => {
-  let times = 0;
+  const asked: string[] = [];
   const topic = {
     ...more,
-    later: async () => {
-      if (!times++) throw Error('offline');
+    units: more.units.map((u) => ({ ...u })),
+    later: async (part: string) => {
+      asked.push(part);
+      if (asked.length === 1) throw Error('offline');
       return { gips: more.units[0] } as never;
     },
   };
-  await assert.rejects(bringPages([topic]));
-  await bringPages([topic]);
-  await bringPages([topic]);
-  assert.equal(times, 2);
+  await assert.rejects(bringPages([topic], 'gips'));
+  await bringPages([topic], 'gips');
+  await bringPages([topic], 'gips');
+  const part = more.units.find((u) => u.vocabulary!.some((w) => w.pl === 'gips'))!.id;
+  assert.deepEqual(asked, [part, part]);
   assert(pageOf([topic], 'gips'));
 });
 
@@ -275,11 +281,26 @@ test('words that only a theme has are at the end of the album, once somebody has
   const last = shelves(shelf(p), 'all').at(-1)!;
   assert.deepEqual([last.n, last.words.map((w) => w.pl)], [undefined, ['recepta']]);
   assert.equal(shelves(shelf(p), 'fresh').length, 1);
-  assert.equal(
-    search(shelf(after(0)), more.forms!)('рецепт')[0].pl,
-    'recepta',
-    'a search finds all'
+  const found = search(shelf(after(0)), more.forms!)('рецепт').map((w) => w.pl);
+  assert(found.includes('recepta'), 'a search finds all');
+});
+
+test('hundreds of added words do not bury the album: a part shows only a few until asked', () => {
+  const words = shelf(after(0)).flatMap((u) => u.words);
+  const p = study(
+    after(0),
+    words.filter((w) => !w.lesson),
+    true
   );
+  const list = shelves(shelf(p), 'all');
+  const part = list.at(-1)!;
+  assert(part.words.length > 50);
+  assert.deepEqual(firstOf(part, 4, []), part.words.slice(0, 4));
+  assert.equal(firstOf(part, 4, [part.unit.id]), part.words);
+  // The units of the path are never cut, and nobody is asked to open one last word.
+  assert.equal(firstOf(list[0], 4, []), list[0].words);
+  const small = { ...part, words: part.words.slice(0, 6) };
+  assert.equal(firstOf(small, 4, []), small.words);
 });
 
 test('a theme says how many of its words are learned', () => {
@@ -287,7 +308,7 @@ test('a theme says how many of its words are learned', () => {
   const none = themeOf(health, shelf(after(0)));
   assert.deepEqual([none.words.length, none.studied, none.known], [health.words.length, 0, 0]);
   const p = study(
-    after(5, { memory: { gorączka: { step: 0, due: today + 1 } } }),
+    after(0, { memory: { gorączka: { step: 0, due: today + 1 } } }),
     none.words.slice(0, 4),
     true
   );

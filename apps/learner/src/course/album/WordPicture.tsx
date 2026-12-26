@@ -5,10 +5,10 @@ import { motion, web } from '../../ui/motion';
 import { c } from '../../ui/paint';
 import { hasPicture, Picture } from '../../ui/Picture';
 import { isOwn, Signs } from '../../ui/signs/Signs';
-import { Text } from '../../ui/Text';
+import { Span, Text } from '../../ui/Text';
 import { useTheme } from '../../ui/Theme';
 import { useStory } from '../onstage';
-import { signs } from '../themes/signs';
+import { scenes, signs } from '../themes/signs';
 
 const stages = [
   { ground: c.goldSoft, ink: c.goldText },
@@ -18,17 +18,24 @@ const stages = [
   { ground: c.right, ink: c.rightInk },
 ];
 
+/** As large as the height allows, but the longest part of the word still fits into one line. */
+const sizeOf = (word: string) => {
+  const longest = Math.max(...word.split(' ').map((part) => part.length));
+  return web({ fontSize: `min(19cqh, ${Math.round(1350 / longest) / 10}cqw)` }) as TextStyle;
+};
+
 /** React puts a drawing in anew each time it renders one, and a story would jump to its beginning. */
 const Drawing = memo(Picture);
 
 /**
- * A word that nobody has drawn yet: its sign in the light of a lamp, or its first letter. It is as
- * large as the stage allows, on a card as well as on a page.
+ * A word that nobody has drawn yet: its sign in the light of a lamp, or the word itself on the
+ * stage, among its neighbours. It is as large as the stage allows, on a card as well as on a page.
  */
 function Sign({ name, live }: { name: string; live: boolean }) {
   const { ground, ink } =
     stages[[...name].reduce((n, l) => n + l.charCodeAt(0), 0) % stages.length];
   const sign = Object.hasOwn(signs, name) ? signs[name] : undefined;
+  const [before, word, after] = (Object.hasOwn(scenes, name) && scenes[name]) || ['', name, ''];
   return (
     <View aria-hidden style={[StyleSheet.absoluteFill, ui.middle, { backgroundColor: ground }]}>
       <View style={[ui.floor, { backgroundColor: ink }]} />
@@ -39,7 +46,11 @@ function Sign({ name, live }: { name: string; live: boolean }) {
         ) : sign ? (
           <Ionicons accessible={false} name={sign} size={64} color={ink} style={ui.sign} />
         ) : (
-          <Text style={[ui.letter, { color: ink }]}>{name[0]}</Text>
+          <Text style={[ui.scene, { color: ink }]}>
+            {before}
+            <Span style={[ui.word, sizeOf(word)]}>{word}</Span>
+            {after}
+          </Text>
         )}
       </View>
     </View>
@@ -98,12 +109,20 @@ const ui = StyleSheet.create({
     ...web({ filter: 'saturate(0.5)' }),
   },
   dim: { opacity: 0.32 },
-  letter: {
-    fontSize: 72,
-    lineHeight: 88,
-    fontWeight: '800',
-    opacity: 0.6,
-    ...web({ fontSize: '46cqh', lineHeight: '52cqh' }),
+  scene: {
+    paddingHorizontal: 14,
+    fontSize: 18,
+    lineHeight: 26,
+    fontWeight: '700',
+    textAlign: 'center',
+    ...web({
+      paddingLeft: '8cqw',
+      paddingRight: '8cqw',
+      fontSize: '12.5cqh',
+      lineHeight: '18cqh',
+      textWrap: 'balance',
+    }),
   },
+  word: { fontWeight: '800', ...web({ lineHeight: '23cqh' }) },
 });
 const sleeps = { light: ui.sleeps, dark: [ui.sleeps, ui.dim] };

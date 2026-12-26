@@ -1,93 +1,82 @@
 import type { Entry } from '../../dictionary.ts';
-import { entries as health } from './health.ts';
-import { entries as body } from './body.ts';
-import { entries as looks } from './looks.ts';
-import { entries as travel } from './travel.ts';
-import { entries as food } from './food.ts';
-import { entries as cafe } from './cafe.ts';
-import { entries as shopping } from './shopping.ts';
-import { entries as home } from './home.ts';
-import { entries as chores } from './chores.ts';
-import { entries as repairs } from './repairs.ts';
-import { entries as renting } from './renting.ts';
-import { entries as neighbours } from './neighbours.ts';
-import { entries as money } from './money.ts';
-import { entries as work } from './work.ts';
-import { entries as business } from './business.ts';
-import { entries as study } from './study.ts';
-import { entries as science } from './science.ts';
-import { entries as office } from './office.ts';
-import { entries as city } from './city.ts';
-import { entries as tech } from './tech.ts';
-import { entries as goals } from './goals.ts';
-import { entries as family } from './family.ts';
-import { entries as feelings } from './feelings.ts';
-import { entries as behaviour } from './behaviour.ts';
-import { entries as talk } from './talk.ts';
-import { entries as holidays } from './holidays.ts';
-import { entries as weather } from './weather.ts';
-import { entries as animals } from './animals.ts';
-import { entries as ecology } from './ecology.ts';
-import { entries as safety } from './safety.ts';
-import { entries as leisure } from './leisure.ts';
-import { entries as sport } from './sport.ts';
-import { entries as culture } from './culture.ts';
-import { entries as media } from './media.ts';
-import { entries as society } from './society.ts';
-import { entries as time } from './time.ts';
-import { entries as links } from './links.ts';
-import { entries as mind } from './mind.ts';
-import { entries as motion } from './motion.ts';
-import { entries as hands } from './hands.ts';
-import { entries as change } from './change.ts';
-import { entries as places } from './places.ts';
-import { entries as senses } from './senses.ts';
-import { entries as qualities } from './qualities.ts';
 
-/** The pages of the words that only the themes have. */
-export const pages: Record<string, Entry> = {
-  ...health,
-  ...body,
-  ...looks,
-  ...travel,
-  ...food,
-  ...cafe,
-  ...shopping,
-  ...home,
-  ...chores,
-  ...repairs,
-  ...renting,
-  ...neighbours,
-  ...money,
-  ...work,
-  ...business,
-  ...study,
-  ...science,
-  ...office,
-  ...city,
-  ...tech,
-  ...goals,
-  ...family,
-  ...feelings,
-  ...behaviour,
-  ...talk,
-  ...holidays,
-  ...weather,
-  ...animals,
-  ...ecology,
-  ...safety,
-  ...leisure,
-  ...sport,
-  ...culture,
-  ...media,
-  ...society,
-  ...time,
-  ...links,
-  ...mind,
-  ...motion,
-  ...hands,
-  ...change,
-  ...places,
-  ...senses,
-  ...qualities,
+/**
+ * The pages of the words that only the themes have, part by part. They are longer than all lessons
+ * together, so the app brings a part when somebody opens one of its words.
+ */
+export const pages: Record<string, () => Promise<{ entries: Record<string, Entry> }>> = {
+  health: () => import('./health.ts'),
+  body: () => import('./body.ts'),
+  looks: () => import('./looks.ts'),
+  travel: () => import('./travel.ts'),
+  food: () => import('./food.ts'),
+  cafe: () => import('./cafe.ts'),
+  shopping: () => import('./shopping.ts'),
+  home: () => import('./home.ts'),
+  chores: () => import('./chores.ts'),
+  repairs: () => import('./repairs.ts'),
+  renting: () => import('./renting.ts'),
+  neighbours: () => import('./neighbours.ts'),
+  money: () => import('./money.ts'),
+  work: () => import('./work.ts'),
+  business: () => import('./business.ts'),
+  study: () => import('./study.ts'),
+  science: () => import('./science.ts'),
+  office: () => import('./office.ts'),
+  city: () => import('./city.ts'),
+  tech: () => import('./tech.ts'),
+  goals: () => import('./goals.ts'),
+  family: () => import('./family.ts'),
+  feelings: () => import('./feelings.ts'),
+  behaviour: () => import('./behaviour.ts'),
+  talk: () => import('./talk.ts'),
+  holidays: () => import('./holidays.ts'),
+  weather: () => import('./weather.ts'),
+  animals: () => import('./animals.ts'),
+  ecology: () => import('./ecology.ts'),
+  safety: () => import('./safety.ts'),
+  leisure: () => import('./leisure.ts'),
+  sport: () => import('./sport.ts'),
+  culture: () => import('./culture.ts'),
+  media: () => import('./media.ts'),
+  society: () => import('./society.ts'),
+  time: () => import('./time.ts'),
+  links: () => import('./links.ts'),
+  mind: () => import('./mind.ts'),
+  motion: () => import('./motion.ts'),
+  hands: () => import('./hands.ts'),
+  change: () => import('./change.ts'),
+  places: () => import('./places.ts'),
+  senses: () => import('./senses.ts'),
+  qualities: () => import('./qualities.ts'),
+  'often-01': () => import('./often-01.ts'),
+  'often-02': () => import('./often-02.ts'),
+  'often-03': () => import('./often-03.ts'),
+  'often-04': () => import('./often-04.ts'),
+  'often-05': () => import('./often-05.ts'),
+  'often-06': () => import('./often-06.ts'),
+  'often-07': () => import('./often-07.ts'),
+  'often-08': () => import('./often-08.ts'),
+  'often-09': () => import('./often-09.ts'),
+  'often-10': () => import('./often-10.ts'),
+  'often-11': () => import('./often-11.ts'),
+  'often-12': () => import('./often-12.ts'),
+  'often-13': () => import('./often-13.ts'),
+  'often-14': () => import('./often-14.ts'),
+  'often-15': () => import('./often-15.ts'),
+  'often-16': () => import('./often-16.ts'),
+  'often-17': () => import('./often-17.ts'),
+  'often-18': () => import('./often-18.ts'),
+  'often-19': () => import('./often-19.ts'),
+  'often-20': () => import('./often-20.ts'),
+  'often-21': () => import('./often-21.ts'),
+  'often-22': () => import('./often-22.ts'),
+  'often-23': () => import('./often-23.ts'),
+  'often-24': () => import('./often-24.ts'),
+  'often-25': () => import('./often-25.ts'),
+  'often-26': () => import('./often-26.ts'),
+  'often-27': () => import('./often-27.ts'),
+  'often-28': () => import('./often-28.ts'),
+  'often-29': () => import('./often-29.ts'),
+  'often-30': () => import('./often-30.ts'),
 };

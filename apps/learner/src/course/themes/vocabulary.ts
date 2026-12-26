@@ -43,8 +43,38 @@ import * as change from './parts/change.ts';
 import * as places from './parts/places.ts';
 import * as senses from './parts/senses.ts';
 import * as qualities from './parts/qualities.ts';
+import * as often01 from './parts/often-01.ts';
+import * as often02 from './parts/often-02.ts';
+import * as often03 from './parts/often-03.ts';
+import * as often04 from './parts/often-04.ts';
+import * as often05 from './parts/often-05.ts';
+import * as often06 from './parts/often-06.ts';
+import * as often07 from './parts/often-07.ts';
+import * as often08 from './parts/often-08.ts';
+import * as often09 from './parts/often-09.ts';
+import * as often10 from './parts/often-10.ts';
+import * as often11 from './parts/often-11.ts';
+import * as often12 from './parts/often-12.ts';
+import * as often13 from './parts/often-13.ts';
+import * as often14 from './parts/often-14.ts';
+import * as often15 from './parts/often-15.ts';
+import * as often16 from './parts/often-16.ts';
+import * as often17 from './parts/often-17.ts';
+import * as often18 from './parts/often-18.ts';
+import * as often19 from './parts/often-19.ts';
+import * as often20 from './parts/often-20.ts';
+import * as often21 from './parts/often-21.ts';
+import * as often22 from './parts/often-22.ts';
+import * as often23 from './parts/often-23.ts';
+import * as often24 from './parts/often-24.ts';
+import * as often25 from './parts/often-25.ts';
+import * as often26 from './parts/often-26.ts';
+import * as often27 from './parts/often-27.ts';
+import * as often28 from './parts/often-28.ts';
+import * as often29 from './parts/often-29.ts';
+import * as often30 from './parts/often-30.ts';
 
-/** What the themes bring themselves, theme by theme. */
+/** What the themes bring themselves, and the most used words, a hundred at a time. */
 export const parts = {
   health,
   body,
@@ -90,6 +120,36 @@ export const parts = {
   places,
   senses,
   qualities,
+  'often-01': often01,
+  'often-02': often02,
+  'often-03': often03,
+  'often-04': often04,
+  'often-05': often05,
+  'often-06': often06,
+  'often-07': often07,
+  'often-08': often08,
+  'often-09': often09,
+  'often-10': often10,
+  'often-11': often11,
+  'often-12': often12,
+  'often-13': often13,
+  'often-14': often14,
+  'often-15': often15,
+  'often-16': often16,
+  'often-17': often17,
+  'often-18': often18,
+  'often-19': often19,
+  'often-20': often20,
+  'often-21': often21,
+  'often-22': often22,
+  'often-23': often23,
+  'often-24': often24,
+  'often-25': often25,
+  'often-26': often26,
+  'often-27': often27,
+  'often-28': often28,
+  'often-29': often29,
+  'often-30': often30,
 };
 /** Words that no unit teaches yet. The script with the forms reads them here. */
 export const vocabulary: Word[][] = Object.values(parts).map((part) => part.vocabulary);

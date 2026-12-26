@@ -4,7 +4,7 @@ import { blocked } from '../concert/pause.ts';
 import { bi, type Label, type Lesson, type Task } from '../concert/schema.ts';
 import type { Topic } from './course.ts';
 import { added, isStudied, level } from './study.ts';
-import { themes, type Theme } from './themes/index.ts';
+import { themeById, wordsOf, type Theme } from './themes/index.ts';
 import { courseWords, type Clear, type KnownWord } from './vocabulary.ts';
 
 export const WORDS = 'words';
@@ -212,13 +212,11 @@ export function lessonOf(
   topics: Topic[],
   p: Profile,
   now: number,
-  { id, title, words }: Pick<Theme, 'id' | 'title' | 'words'>,
+  theme: Pick<Theme, 'id' | 'title' | 'words'>,
   clear?: Clear
 ): Lesson {
-  const own = courseWords(topics, clear).filter(
-    (w) => words.includes(w.pl) && p.study?.[w.pl] !== false
-  );
-  return compose(WORDS + '.' + id, title, byNeed(own, p, now), p, now);
+  const own = wordsOf(theme, courseWords(topics, clear)).filter((w) => p.study?.[w.pl] !== false);
+  return compose(WORDS + '.' + theme.id, theme.title, byNeed(own, p, now), p, now);
 }
 
 /**
@@ -254,11 +252,12 @@ export function moreAfter(
   id: string,
   clear?: Clear
 ): Lesson | undefined {
-  const theme = themes.find((t) => id === WORDS + '.' + t.id);
+  const theme = id.startsWith(WORDS + '.') ? themeById(id.slice(WORDS.length + 1)) : undefined;
   if (!theme && id !== WORDS && !id.startsWith('word.')) return;
-  const waits = courseWords(topics, clear).some(
+  const all = courseWords(topics, clear);
+  const waits = (theme ? wordsOf(theme, all) : all).some(
     (w) =>
-      (theme ? theme.words.includes(w.pl) && p.study?.[w.pl] !== false : isStudied(w, p)) &&
+      (theme ? p.study?.[w.pl] !== false : isStudied(w, p)) &&
       (!level(p, w.name) || dueDay(p, w.name, now) !== undefined)
   );
   if (!waits) return;

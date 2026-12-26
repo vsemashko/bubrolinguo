@@ -16,7 +16,8 @@ import { c, display } from '../../ui/paint';
 import { Text } from '../../ui/Text';
 import { useWide } from '../../ui/Theme';
 
-const GAP = 12;
+/** Between two covers. */
+export const GAP = 12;
 
 /** Covers side by side. The row goes on beyond the edge of the screen. */
 export function Row({

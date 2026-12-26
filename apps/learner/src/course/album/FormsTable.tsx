@@ -36,10 +36,10 @@ export function FormsTable({
         onPress={() => say([before, usual[0], after].filter(Boolean).join(' '))}
         style={({ pressed }) => [ui.cell, bare && ui.bare, motion.key, pressed && ui.pressed]}
       >
-        {apart && !bare ? <Text style={ui.before}>{before}</Text> : null}
+        {apart && !bare && before ? <Text style={ui.before}>{before}</Text> : null}
         {usual.map((form, i) => (
           <Text key={form} style={ui.phrase}>
-            {apart || bare ? null : before + ' '}
+            {apart || bare || !before ? null : before + ' '}
             <Changing parts={split(form)} />
             {after ? ' ' + after : ''}
             {i ? <Span style={ui.also}>{lang === 'ru' ? '  тоже' : '  also'}</Span> : null}

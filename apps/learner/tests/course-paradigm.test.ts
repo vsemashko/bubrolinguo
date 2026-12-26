@@ -8,7 +8,7 @@ import { topic02 } from '../src/course/topic-02/index.ts';
 import { local, type Label } from '../src/concert/schema.ts';
 
 const forms = topic01.forms!;
-const say = (cell?: Cell) => cell && cell.before + ' ' + cell.forms.join('/');
+const say = (cell?: Cell) => cell && [cell.before, cell.forms.join('/')].filter(Boolean).join(' ');
 const cells = (f: Forms) =>
   tables(f).map((t) => t.rows.map((r) => r.cells.map((cell) => say(cell))));
 const latin =
@@ -209,4 +209,83 @@ test('the course has no empty place in any table', () => {
         assert(cells.some(Boolean), name);
         for (const cell of cells) assert(!cell || cell.forms.every(Boolean), name);
       }
+});
+
+const byCase = (cases: string[][], rest = {}): Forms => ({ kind: 'cases', cases, ...rest });
+const ja = byCase([['ja', 'mnie', 'mnie', 'mnie', 'mną', 'mnie']], { short: ['mi'] });
+const dwa = byCase([
+  ['dwa', 'dwóch', 'dwóm', 'dwa', 'dwoma', 'dwóch'],
+  ['dwie', 'dwóch', 'dwóm', 'dwie', 'dwiema', 'dwóch'],
+]);
+
+test('a pronoun stands after the words that call for each form', () => {
+  assert.deepEqual(cells(ja), [
+    [['ja'], ['bez mnie'], ['dzięki mnie'], ['na mnie'], ['ze mną'], ['o mnie']],
+  ]);
+  const [table] = tables(ja);
+  assert.equal(table.columns, undefined);
+  assert.match(local(table.note!, 'ru'), /mi/);
+  assert(formsIn(ja).includes('mi'));
+  const siebie = byCase([['', 'siebie', 'sobie', 'siebie', 'sobą', 'sobie']]);
+  assert.deepEqual(cells(siebie)[0][0], ['bez siebie'], '„siebie” has no basic form');
+  assert.deepEqual(cells(siebie)[0][3], ['ze sobą']);
+});
+
+test('a number shows both of its genders, and a pronoun all of its people', () => {
+  const [table] = tables(dwa);
+  assert.deepEqual(
+    table.columns?.map((l) => local(l, 'ru')),
+    ['dwa domy', 'dwie kawy']
+  );
+  assert.deepEqual(cells(dwa)[0][4], ['z dwoma', 'z dwiema']);
+  const on = byCase([
+    ['on', 'niego', 'niemu', 'niego', 'nim', 'nim'],
+    ['ona', 'niej', 'niej', 'nią', 'nią', 'niej'],
+    ['oni/one', 'nich', 'nim', 'nich/nie', 'nimi', 'nich'],
+  ]);
+  assert.equal(tables(on)[0].columns?.length, 3);
+  assert.deepEqual(cells(on)[0][1], ['bez niego', 'bez niej', 'bez nich']);
+});
+
+test('a word that points at things stands before them', () => {
+  const ten: Forms = {
+    kind: 'adjective',
+    forms: ['ten', 'ta', 'to', 'ci', 'te'],
+    pointing: true,
+  };
+  const texts = tables(ten).flatMap((t) =>
+    t.rows.flatMap((r) => r.cells.map((cell) => cell && [cell.before, cell.forms[0], cell.after]))
+  );
+  assert.deepEqual(texts, [
+    ['', 'ten', 'dom'],
+    ['', 'ci', 'ludzie'],
+    ['', 'ta', 'kawa'],
+    ['', 'te', 'domy'],
+    ['', 'to', 'miejsce'],
+    undefined,
+  ]);
+});
+
+test('„być” is the only verb with a future of its own', () => {
+  const być: Forms = {
+    kind: 'verb',
+    aspect: 'imperf',
+    now: ['jestem', 'jesteś', 'jest', 'jesteśmy', 'jesteście', 'są'],
+    future: ['będę', 'będziesz', 'będzie', 'będziemy', 'będziecie', 'będą'],
+    past: ['był', 'była', 'było', 'byli', 'były'],
+    order: ['bądź', 'bądźmy', 'bądźcie'],
+  };
+  assert.deepEqual(cells(być)[1], [
+    ['ja będę', 'my będziemy'],
+    ['ty będziesz', 'wy będziecie'],
+    ['on, ona będzie', 'oni, one będą'],
+  ]);
+  assert.equal(local(tables(być)[1].title, 'ru'), 'В будущем');
+  assert(formsIn(być).includes('będą'));
+});
+
+test('a little word that changes says so, and shows how', () => {
+  const kind = kindOf({ pl: 'dwa', kind: 'other' }, { dwa });
+  assert.equal(local(kind.label, 'ru'), 'меняется');
+  assert.equal(kind.sample, 'dwa, dwóch, dwóm');
 });

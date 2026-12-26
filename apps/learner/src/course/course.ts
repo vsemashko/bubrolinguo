@@ -33,8 +33,8 @@ export type Topic = {
   /** The pages of the dictionary and all endings, by the basic form of a word. */
   pages?: Record<string, Entry>;
   forms?: Record<string, Forms>;
-  /** Pages that are too many for the start. They come when somebody opens the dictionary. */
-  later?: () => Promise<Record<string, Entry>>;
+  /** Pages that are too many for the start. Those of one unit come when somebody needs them. */
+  later?: (unit: string) => Promise<Record<string, Entry>>;
 };
 
 export const path = (topics: Topic[]) =>

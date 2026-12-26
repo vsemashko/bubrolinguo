@@ -9,6 +9,7 @@ import { useReducedMotion } from '../../mascots/motion';
 import { web } from '../../ui/motion';
 import { go } from '../../ui/go';
 import { doubles as lookalikes } from '../../ui/Picture';
+import { Key } from '../../ui/Key';
 import { Text } from '../../ui/Text';
 import { useWide } from '../../ui/Theme';
 import { Companion, Filters, Search, UnitHead } from './AlbumParts';
@@ -16,6 +17,7 @@ import {
   album,
   batchOf,
   doubles,
+  firstOf,
   search,
   shelves,
   themeOf,
@@ -26,11 +28,10 @@ import {
 } from './collection';
 import type { Topic } from '../course';
 import { NextWords } from './NextWords';
-import { bringPages } from './pages';
 import { returnTo, usePlaying } from '../onstage';
 import { added } from '../study';
-import { themes, type Section } from '../themes/index';
-import { ThemePage, ThemeRow } from './Themes';
+import { themeById, type Section } from '../themes/index';
+import { HundredRow, ThemePage, ThemeRow } from './Themes';
 import { lessonOf, lessonWith } from '../word-lesson';
 import { WordPage } from './WordPage';
 import { WordTile } from './WordTile';
@@ -42,6 +43,8 @@ const place = {
   word: undefined as string | undefined,
   y: 0,
   section: undefined as Section | undefined,
+  /** The parts whose words are all on the shelf. */
+  whole: [] as string[],
   /** The page of a theme lies over the album, and the learner is somewhere on it. */
   theme: undefined as string | undefined,
   themeY: 0,
@@ -84,12 +87,16 @@ export function Album({
   const [word, setWord] = useState(place.word);
   const [themeId, setTheme] = useState(place.theme);
   const [section, setSection] = useState(place.section);
-  const theme = themes.find((t) => t.id === themeId);
+  const [whole, setWhole] = useState(place.whole);
+  const theme = themeById(themeId);
   /** The picture that has grown into a page. On the way back it finds its place again. */
-  const [grown, setGrown] = useState({ name: place.word, dealt: false });
+  const [grown, setGrown] = useState<{ name?: string; dealt: boolean }>({
+    name: place.word,
+    dealt: false,
+  });
   useEffect(() => {
-    Object.assign(place, { filter, text, word, section, theme: themeId });
-  }, [filter, text, word, section, themeId]);
+    Object.assign(place, { filter, text, word, section, whole, theme: themeId });
+  }, [filter, text, word, section, whole, themeId]);
   useEffect(() => {
     if (place.y) scroller.current?.scrollTo({ y: place.y, animated: false });
   }, []);
@@ -98,9 +105,6 @@ export function Album({
     if (last.current && !word && !grown.dealt) returnTo(last.current);
     last.current = word;
   }, [word, grown]);
-
-  // The pages of the themes are on their way before anybody opens one. A page asks once more itself.
-  useEffect(() => void bringPages(topics).catch(() => undefined), [topics]);
 
   const units = useMemo(() => album(topics, profile, now, lookalikes), [topics, profile, now]);
   const forms = useMemo(() => Object.assign({}, ...topics.map((t) => t.forms)), [topics]);
@@ -128,6 +132,15 @@ export function Album({
     go(order.indexOf(name) < order.indexOf(word!) ? 'back' : 'forward', () => {
       setGrown({ name, dealt: false });
       setWord(name);
+    });
+  }
+  /** From the page of a word to one of its themes, which begins at its top. */
+  function openTheme(id: string) {
+    go('down', () => {
+      if (id !== themeId) place.themeY = 0;
+      setGrown({ name: undefined, dealt: false });
+      setTheme(id);
+      setWord(undefined);
     });
   }
   const awake = units.some((u) => u.words.some((w) => w.stage !== 'asleep'));
@@ -217,11 +230,14 @@ export function Album({
             />
           )}
           {searching ? null : (
-            <ThemeRow
-              {...{ units, lang, section }}
-              onSection={setSection}
-              onOpen={(t) => setTheme(t.id)}
-            />
+            <>
+              <HundredRow {...{ units, lang }} onOpen={(t) => setTheme(t.id)} />
+              <ThemeRow
+                {...{ units, lang, section }}
+                onSection={setSection}
+                onOpen={(t) => setTheme(t.id)}
+              />
+            </>
           )}
           {searching || !awake ? null : (
             <Filters value={filter} onValue={setFilter} {...{ units, lang }} />
@@ -240,12 +256,23 @@ export function Album({
             ) : null}
           </View>
         ) : shown.length ? (
-          drawn.map((u, i) => (
-            <View key={u.unit.id} style={ui.unit}>
-              <UnitHead unit={u.n ? units.find(({ unit }) => unit === u.unit)! : u} lang={lang} />
-              {grid(u.words, i === 0)}
-            </View>
-          ))
+          drawn.map((u, i) => {
+            const words = firstOf(u, 2 * columns, whole);
+            const more = u.words.length - words.length;
+            return (
+              <View key={u.unit.id} style={ui.unit}>
+                <UnitHead unit={u.n ? units.find(({ unit }) => unit === u.unit)! : u} lang={lang} />
+                {grid(words, i === 0)}
+                {more ? (
+                  <Key round={14} onPress={() => setWhole([...whole, u.unit.id])} style={ui.more}>
+                    <Text style={ui.moreLabel}>
+                      {tr('Показать ещё ', 'Show ') + more + tr('', ' more')}
+                    </Text>
+                  </Key>
+                ) : null}
+              </View>
+            );
+          })
         ) : (
           <Companion id={actors.rudek} doing="read" reduced={reduced} said={nothing(filter, tr)} />
         )}
@@ -258,6 +285,7 @@ export function Album({
             lessonFor={(name) => lessonWith(topics, profile, now, name, lookalikes)}
             {...{ units, forms, topics, profile, clips, now, reduced, onStudy }}
             onWord={turn}
+            onTheme={openTheme}
             onClose={(moved) => {
               const close = () => setWord(undefined);
               if (moved) close();
@@ -314,4 +342,6 @@ const ui = StyleSheet.create({
   heading: { fontSize: 28, lineHeight: 36 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', marginHorizontal: -6 },
   seat: { paddingHorizontal: 6, paddingBottom: 16 },
+  more: { minHeight: 48, alignItems: 'center', justifyContent: 'center', marginBottom: 8 },
+  moreLabel: { fontSize: 16, lineHeight: 21, fontWeight: '700' },
 });

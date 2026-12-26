@@ -13,7 +13,7 @@ export type Table = { title: Label; note?: Label; columns?: Label[]; rows: Row[]
 
 /** "Z" gets a vowel where nobody could say it: "ze ślubem", but "z szachami". */
 const withZ = (form: string) =>
-  /^(?:[śźż]|sz|rz|[sz](?!z))[bcćdfghjklłmnńprstwz]/.test(form) ? 'ze' : 'z';
+  /^(?:(?:[śźż]|sz|rz|[sz](?!z))[bcćdfghjklłmnńprstwz]|wszyst|mną|sobą)/.test(form) ? 'ze' : 'z';
 /** When a noun stands in each form. The words before it say it better than the name of a case. */
 const cases: { ask: string; before: (form: string, many: boolean) => string }[] = [
   { ask: 'kto? co?', before: (_, many) => (many ? 'to są' : 'to jest') },
@@ -23,6 +23,23 @@ const cases: { ask: string; before: (form: string, many: boolean) => string }[] 
   { ask: 'z kim? z czym?', before: (form) => 'kłopot ' + withZ(form) },
   { ask: 'o kim? o czym?', before: () => 'mówię o' },
 ];
+
+/** The same for a pronoun or a number: nobody says „to są dwa” to show what it is. */
+const after = [
+  () => '',
+  () => 'bez',
+  () => 'dzięki',
+  () => 'na',
+  (form: string) => withZ(form),
+  () => 'o',
+];
+/** What stands under each head of a column. */
+function heads(columns: string[][]): Label[] | undefined {
+  const same = (l: string) => bi(l, l);
+  if (columns.length === 3) return [bi('он', 'he'), bi('она', 'she'), bi('они', 'they')];
+  if (columns.length === 2) return [same(columns[0][0] + ' domy'), same(columns[1][0] + ' kawy')];
+  return undefined;
+}
 
 /** "Zacząłem" and "zaczęłam" are not in the table, but this is what one says most often. */
 function aboutMe({ also = [] }: Forms, whole: (form: string) => string): Label | undefined {
@@ -61,6 +78,42 @@ export function tables(f: Forms, name = ''): Table[] {
         })),
       },
     ];
+  if (f.kind === 'cases') {
+    const columns = heads(f.cases);
+    const short = f.short?.join(', ');
+    return [
+      {
+        title: bi('Все формы', 'All forms'),
+        ...(columns && { columns }),
+        ...(short && {
+          note: bi('Коротко, без предлога: ' + short + '.', 'Short, with no preposition: ' + short),
+        }),
+        rows: after
+          .map((before, i) => ({
+            cells: f.cases.map((all) => (all[i] ? cell(before(all[i]), all[i]) : undefined)),
+          }))
+          .filter(({ cells }) => cells.some(Boolean)),
+      },
+    ];
+  }
+  if (f.kind === 'adjective' && f.pointing) {
+    const beside = (form: string, noun: string): Cell => ({ ...cell('', form), after: noun });
+    const [ten, ta, to, ci, te] = f.forms;
+    return [
+      {
+        title: bi('С кем и с чем', 'What it stands with'),
+        note: bi(
+          'Ci ludzie – если среди них есть хоть один мужчина.',
+          'Ci ludzie is for a group with a man in it.'
+        ),
+        rows: [
+          { cells: [beside(ten, 'dom'), beside(ci, 'ludzie')] },
+          { cells: [beside(ta, 'kawa'), beside(te, 'domy')] },
+          { cells: [beside(to, 'miejsce'), undefined] },
+        ],
+      },
+    ];
+  }
   if (f.kind === 'adjective') {
     const [ten, ta, to, ci, te] = f.forms;
     return [
@@ -106,6 +159,7 @@ export function tables(f: Forms, name = ''): Table[] {
   const once = f.aspect === 'perf';
   // „Zabraknie” is said of things only: nobody can say it about himself.
   const some = (who: string, form: string) => (form ? cell(who, form) : undefined);
+  const { future } = f;
   const all: Table[] = [
     {
       title: once ? bi('В будущем', 'In the future') : bi('Сейчас или обычно', 'Now or usually'),
@@ -121,6 +175,18 @@ export function tables(f: Forms, name = ''): Table[] {
         { cells: [some(ja ? 'on, ona' : 'ono', on), some('oni, one', oni)] },
       ],
     },
+    ...(future
+      ? [
+          {
+            title: bi('В будущем', 'In the future'),
+            rows: [
+              { cells: [cell('ja', future[0]), cell('my', future[3])] },
+              { cells: [cell('ty', future[1]), cell('wy', future[4])] },
+              { cells: [cell('on, ona', future[2]), cell('oni, one', future[5])] },
+            ],
+          },
+        ]
+      : []),
     {
       title: bi('Уже было', 'In the past'),
       note: aboutMe(f, (form) => [not, form, tail].filter(Boolean).join(' ')),
@@ -195,6 +261,10 @@ export function kindOf(
     };
   }
   if (f?.kind === 'verb') return { label: bi('меняется как глагол', 'changes like a verb') };
+  if (f?.kind === 'cases') {
+    const some = [...new Set(formsIn({ ...f, short: [], also: [] }))].slice(0, 3);
+    return { label: bi('меняется', 'it changes'), sample: some.join(', ') };
+  }
   if (f?.kind === 'adjective')
     return { label: bi('какой?', 'what kind?'), sample: f.forms.slice(0, 3).join(', ') };
   return pl.includes(' ')

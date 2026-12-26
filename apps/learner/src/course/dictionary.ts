@@ -19,13 +19,23 @@ export type Forms = {
       aspect: 'perf' | 'imperf';
       /** Ja, ty, on, my, wy, oni: the present, or the future of a finished action. */
       now: string[];
+      /** Only „być” has one beside the present: będę. */
+      future?: string[];
       /** On, ona, ono, oni, one. */
       past: string[];
       /** Ty, my, wy. */
       order: string[];
     }
-  /** Ten, ta, to, ci, te, and the comparative if there is one. */
-  | { kind: 'adjective'; forms: string[]; more?: string }
+  /**
+   * Ten, ta, to, ci, te, and the comparative if there is one. `pointing`: it stands before a noun as
+   * „ten” does, and not after „ten”.
+   */
+  | { kind: 'adjective'; forms: string[]; more?: string; pointing?: true }
+  /**
+   * A pronoun or a number: the six forms of a noun, as they are after a preposition. Several columns
+   * when he, she and they differ. `short`: those that stand without a preposition, as „mi”.
+   */
+  | { kind: 'cases'; cases: string[][]; short?: string[] }
 );
 
 export type Phrase = { pl: string; ru: string; en: string };
@@ -50,15 +60,20 @@ export function formsIn(f: Forms): string[] {
     f.kind === 'noun'
       ? [...(f.sg ?? []), ...f.pl]
       : f.kind === 'verb'
-        ? [...f.now, ...f.past, ...f.order]
-        : [...f.forms, ...(f.more ? [f.more] : [])];
+        ? [...f.now, ...(f.future ?? []), ...f.past, ...f.order]
+        : f.kind === 'cases'
+          ? [...f.cases.flat(), ...(f.short ?? [])]
+          : [...f.forms, ...(f.more ? [f.more] : [])];
   return [...all, ...(f.also ?? [])].filter(Boolean).flatMap((form) => form.split('/'));
 }
 
 /** The text before the marked form, the form, and the text after it. */
 export const marked = (pl: string) => pl.split('*') as [string, string, string];
 
-/** Finds the page for any form the learner taps. A word's own page comes before its partner's. */
+/**
+ * Finds the page for any form the learner taps. A basic form leads to its own word, and a word's own
+ * page comes before its partner's.
+ */
 export function lookup(words: Word[], forms: Record<string, Forms>) {
   const pages = new Map<string, string>();
   const every = (name?: string) =>
@@ -66,6 +81,7 @@ export function lookup(words: Word[], forms: Record<string, Forms>) {
   const add = (all: string[], page: string) => {
     for (const form of all) if (!pages.has(form)) pages.set(form, page);
   };
+  for (const { pl } of words) add([pl], pl);
   for (const { pl } of words) add(every(pl), pl);
   for (const { pl, pair } of words) add(every(pair), pl);
   // „Się” often stands somewhere else in the sentence.
@@ -94,7 +110,16 @@ export function problemsOf(
 
 /** How many forms a page shows. The plural of patience would be there for the number only. */
 const enough = (f: Forms) =>
-  f.kind === 'adjective' ? 3 : Math.min(4, f.kind === 'noun' && f.sg ? new Set(f.sg).size : 4);
+  f.kind === 'adjective'
+    ? 3
+    : Math.min(
+        4,
+        f.kind === 'noun' && f.sg
+          ? new Set(f.sg).size
+          : f.kind === 'cases'
+            ? new Set(f.cases[0].filter(Boolean)).size
+            : 4
+      );
 
 function pageProblems(w: Word, e: Entry, forms: Record<string, Forms>): string[] {
   const found: string[] = [];

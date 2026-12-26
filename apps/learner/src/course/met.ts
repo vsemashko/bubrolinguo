@@ -36,6 +36,8 @@ const done = new WeakMap<Unit, Record<string, string>>();
  * the last lesson, so a finished unit has brought all of its words.
  */
 export function metIn(unit: Unit, forms: Topic['forms'] = {}): Record<string, string> {
+  // A list of words without lessons has nothing to bring them.
+  if (!unit.lessons.length) return {};
   const known = done.get(unit);
   if (known) return known;
   const texts = unit.lessons.map((l) => firstTasks(l).map(polishOf).join('|'));
@@ -48,17 +50,13 @@ export function metIn(unit: Unit, forms: Topic['forms'] = {}): Record<string, st
   const at = (list: string[]) =>
     texts.findIndex((text) => list.some((form) => text.includes(form)));
   const met = Object.fromEntries(
-    (unit.vocabulary ?? []).map((word): [string, string | undefined] => {
+    (unit.vocabulary ?? []).map((word) => {
       // The word itself, then the expression it belongs to, then the other verb of the pair.
       const phrases = (unit.expressions[word.about ?? word.pl] ?? []).map(plain);
       const found = [every(word.pl), phrases, every(word.pair)].map(at).find((i) => i >= 0);
-      return [word.pl, (unit.lessons[found ?? -1] ?? unit.lessons.at(-1))?.id];
+      return [word.pl, (unit.lessons[found ?? -1] ?? unit.lessons.at(-1)!).id];
     })
   );
-  // A list of words without lessons has nothing to bring them.
-  const result = Object.fromEntries(
-    Object.entries(met).filter((entry): entry is [string, string] => !!entry[1])
-  );
-  done.set(unit, result);
-  return result;
+  done.set(unit, met);
+  return met;
 }

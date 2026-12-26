@@ -52,44 +52,57 @@ test('the options are three different Polish forms, and the right one is a form 
   );
 });
 
-/** The places of a form in the tables: „sg 1” is kogo? czego? of one thing. */
-function placesOf(form: string): Set<string> {
-  const found = new Set<string>();
+/** The places of every form in the tables: „sg 1” is kogo? czego? of one thing. */
+const places = new Map<string, Set<string>>();
+for (const f of Object.values(forms)) {
   const add = (list: string[] | undefined, name: string) =>
     list?.forEach((cell, i) => {
-      if (cell.split('/').some((x) => low(x).replace(/ się$/, '') === form)) found.add(name + i);
+      for (const x of cell.split('/')) {
+        const form = low(x).replace(/ się$/, '');
+        places.set(form, (places.get(form) ?? new Set()).add(name + i));
+      }
     });
-  for (const f of Object.values(forms)) {
-    if (f.kind === 'noun') {
-      add(f.sg, 'sg');
-      add(f.pl, 'pl');
-    } else if (f.kind === 'verb') {
-      add(f.now, 'now');
-      add(f.past, 'past');
-      add(f.order, 'order');
-    } else add(f.forms, 'adjective');
-  }
-  return found;
+  if (f.kind === 'noun') {
+    add(f.sg, 'sg');
+    add(f.pl, 'pl');
+  } else if (f.kind === 'verb') {
+    add(f.now, 'now');
+    add(f.past, 'past');
+    add(f.order, 'order');
+  } else if (f.kind === 'cases') f.cases.forEach((column) => add(column, 'case'));
+  else add(f.forms, 'adjective');
 }
+const placesOf = (form: string) => places.get(form) ?? new Set<string>();
 
-/** Forms of words from outside the course that look like another form inside it: „soli” of „sól”. */
-const strangers = ['soli', 'ciepła', 'długi'];
+/**
+ * Forms that look like another form in the tables: „soli” of „sól”, „premiera” of „premier”. And
+ * numbers: „sto” stands where „pięć” does, but has other cases.
+ */
+const strangers = (
+  'soli ciepła długi żyła złom ton Sprzeciw znajomy premiera tysięcy minut tysiąc sto zero ' +
+  'paczkę przelew ja ty Czego Co'
+).split(' ');
+/** Of a pronoun the form itself may be the question: „czym” or „czego”. */
+const isPronoun = ({ pl }: { pl: string }) => {
+  const own = forms[pl];
+  return own?.kind === 'cases' || (own?.kind === 'adjective' && !!own.pointing);
+};
 
 test('the ending gives nothing away: all options stand in the same form', () => {
-  for (const w of words) {
+  const odd: string[] = [];
+  for (const w of words.filter((w) => !isPronoun(w))) {
     const t = gapOf(w.pl);
     const right = placesOf(low(t.options[t.correct[0]] as string));
     if (!right.size) continue;
     for (const option of t.options) {
-      const places = placesOf(low(option as string));
+      const own = placesOf(low(option as string));
       // Words from outside the course are not in the tables.
-      if (!places.size || strangers.includes(option as string)) continue;
-      assert(
-        [...places].some((p) => right.has(p)),
-        t.id + ': ' + String(option)
-      );
+      if (!own.size || strangers.includes(option as string)) continue;
+      if (![...own].some((p) => right.has(p)))
+        odd.push(`${t.id}: ${option} (${t.options[t.correct[0]]}) ${t.context}`);
     }
   }
+  assert.deepEqual(odd, []);
 });
 
 test('somebody can say the whole sentence, and it is somebody whom the words fit', () => {
@@ -101,8 +114,8 @@ test('somebody can say the whole sentence, and it is somebody whom the words fit
 });
 
 test('the right word has no usual place', () => {
-  const places = words.map((w) => gapOf(w.pl).correct[0]);
-  for (const i of [0, 1, 2]) assert(places.filter((n) => n === i).length > places.length / 5);
+  const usual = words.map((w) => gapOf(w.pl).correct[0]);
+  for (const i of [0, 1, 2]) assert(usual.filter((n) => n === i).length > usual.length / 5);
 });
 
 test('the hint says what the word means, and the answer brings both together', () => {

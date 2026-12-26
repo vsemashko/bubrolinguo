@@ -13,6 +13,7 @@ import { motion, web } from '../../ui/motion';
 import { c, display, displaySmall } from '../../ui/paint';
 import { Span, Text, TextInput } from '../../ui/Text';
 import { useWide } from '../../ui/Theme';
+import { hundreds } from '../themes/index';
 import { filters, shelves, type AlbumUnit, type Filter } from './collection';
 
 const kinds: Record<Filter, { name: Label; ground: string; ink: string }> = {
@@ -128,7 +129,11 @@ export function UnitHead({ unit: { unit, n, words }, lang }: { unit: AlbumUnit; 
       </View>
       <View style={{ flex: 1 }}>
         <Text style={s.tag}>
-          {n ? tr('Раздел ', 'Unit ') + n : tr('Из темы', 'From the theme')}
+          {n
+            ? tr('Раздел ', 'Unit ') + n
+            : hundreds.some((t) => t.id === unit.id)
+              ? tr('Самые нужные', 'Most used')
+              : tr('Из темы', 'From the theme')}
         </Text>
         <Text
           accessibilityRole="header"

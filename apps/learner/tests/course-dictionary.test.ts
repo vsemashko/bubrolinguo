@@ -151,6 +151,16 @@ test('a word finds its own page before the page of its partner, with and without
   assert.equal(find('przydałby'), 'przydać się');
 });
 
+test('a tap on a basic form leads to its own word, though it is also a form of another one', () => {
+  const temu = { ...word, pl: 'temu' };
+  const ten = { ...word, pl: 'ten' };
+  const find = lookup([ten, temu], {
+    ten: { kind: 'adjective', forms: ['ten', 'ta', 'to', 'ci', 'te'], also: ['temu', 'tego'] },
+  });
+  assert.equal(find('temu'), 'temu');
+  assert.equal(find('tego'), 'ten');
+});
+
 test('the forms of the first topic are the usual ones, and every one of them leads to its page', () => {
   const find = lookup(vocabulary.flat(), topicForms);
   for (const [form, page] of [

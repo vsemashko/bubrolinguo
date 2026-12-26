@@ -1,6 +1,6 @@
 import type { Profile } from '../concert/engine.ts';
 import { dueDay } from '../concert/memory.ts';
-import { actors, bi, type Actor, type Task } from '../concert/schema.ts';
+import { actors, bi, type Actor, type Label, type Task } from '../concert/schema.ts';
 import { canSay } from '../concert/tale.ts';
 import type { Words } from '../concert/words.ts';
 import type { Topic, Unit } from './course.ts';
@@ -95,6 +95,18 @@ const wanted = (word: Word, forms?: Forms) =>
     ? ' (' + (forms.aspect === 'perf' ? 'done once' : 'in progress or often') + ')'
     : '';
 
+/** How a word begins, but never so much of a short one that it would be the answer. */
+function begins(pl: string, letters: number): Label {
+  const [word] = pl.split(' ');
+  if (word.length <= 3)
+    return bi(
+      'В нём ' + ['одна буква', 'две буквы', 'три буквы'][word.length - 1] + '.',
+      'It has ' + ['one letter', 'two letters', 'three letters'][word.length - 1] + '.'
+    );
+  const start = '„' + pl.slice(0, letters) + '…”';
+  return bi('Начинается на ' + start, 'It starts with ' + start);
+}
+
 const everyone = Object.keys(actors) as Actor[];
 /** The word has to be found in a sentence, by its meaning. */
 function missing({ pl, ru, en, gap }: Word, about: string[], id: string, place: number) {
@@ -187,7 +199,7 @@ function exercises(
       shows: pl,
       options: turned(2).map((n) => three[n].pl),
       correct: [turned(2).indexOf(0)],
-      hint: bi('Начинается на „' + pl[0] + '”.', 'It starts with „' + pl[0] + '”.'),
+      hint: begins(pl, 1),
       why: seen,
     },
     card: {
@@ -200,32 +212,39 @@ function exercises(
       ),
       shows: pl,
       answers: [pl, ...also],
-      hint: bi(
-        'Начинается на „' + pl.slice(0, 2) + '…”',
-        'It starts with „' + pl.slice(0, 2) + '…”'
-      ),
+      hint: begins(pl, 2),
       why: seen,
     },
   };
 }
 
-function describe(unit: Unit, all: Word[], forms: Topic['forms'], clear: Clear): KnownWord[] {
+/** The words that a word must not be confused with, whichever of the two has said so. */
+function rivals(all: Word[]): (word: Word) => Word[] {
+  const [byName, saidBy] = [new Map<string, Word>(), new Map<string, Word[]>()];
+  for (const word of all) byName.set(word.pl, word);
+  for (const word of all)
+    for (const pl of word.like ?? []) saidBy.set(pl, [...(saidBy.get(pl) ?? []), word]);
+  return ({ pl, like = [] }) => [
+    ...new Set([...like.flatMap((x) => byName.get(x) ?? []), ...(saidBy.get(pl) ?? [])]),
+  ];
+}
+
+function describe(
+  unit: Unit,
+  all: Word[],
+  forms: Topic['forms'],
+  clear: Clear,
+  like: (word: Word) => Word[]
+): KnownWord[] {
   const met = metIn(unit, forms);
-  // Few words have a twin, and all the others need not be asked about each word.
-  const twins = all.filter((a) => a.like);
-  return (unit.vocabulary ?? []).map((word, i) => {
-    const like = (word.like ? all : twins).filter(
-      (a) => a.like?.includes(word.pl) || word.like?.includes(a.pl)
-    );
-    return {
-      ...word,
-      unit,
-      lesson: met[word.pl],
-      name: word.about ?? word.pl,
-      like: like.flatMap((a) => [a.pl, a.ru]),
-      tasks: exercises(word, i, unit, all, forms, clear),
-    };
-  });
+  return (unit.vocabulary ?? []).map((word, i) => ({
+    ...word,
+    unit,
+    lesson: met[word.pl],
+    name: word.about ?? word.pl,
+    like: like(word).flatMap((a) => [a.pl, a.ru]),
+    tasks: exercises(word, i, unit, all, forms, clear),
+  }));
 }
 
 const made = new WeakMap<Topic[], Map<Clear, KnownWord[]>>();
@@ -235,7 +254,8 @@ export function courseWords(topics: Topic[], clear = none): KnownWord[] {
   if (known) return known;
   const all = topics.flatMap((t) => t.units).flatMap((u) => u.vocabulary ?? []);
   const forms = Object.assign({}, ...topics.map((t) => t.forms));
-  const words = topics.flatMap((t) => t.units.flatMap((u) => describe(u, all, forms, clear)));
+  const like = rivals(all);
+  const words = topics.flatMap((t) => t.units.flatMap((u) => describe(u, all, forms, clear, like)));
   made.set(topics, (made.get(topics) ?? new Map<Clear, KnownWord[]>()).set(clear, words));
   return words;
 }

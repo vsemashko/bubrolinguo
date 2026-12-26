@@ -4,7 +4,15 @@ import { problemsOf } from '../src/course/dictionary.ts';
 import { path } from '../src/course/course.ts';
 import { signs } from '../src/course/themes/signs.ts';
 import { glyphs } from '../src/ui/signs/glyphs.ts';
-import { books, more, sections, themes, themesIn, wordsOf } from '../src/course/themes/index.ts';
+import {
+  books,
+  hundreds,
+  more,
+  sections,
+  themes,
+  themesIn,
+  wordsOf,
+} from '../src/course/themes/index.ts';
 import { topic01 } from '../src/course/topic-01/index.ts';
 import { topic02 } from '../src/course/topic-02/index.ts';
 import { courseWords, knownWords } from '../src/course/vocabulary.ts';
@@ -51,23 +59,29 @@ test('the cover of a theme is the living picture of one of its words, and no two
   assert.equal(new Set(themes.map((t) => t.cover)).size, themes.length);
 });
 
-const fixed = new Set(['żeby', 'gdyby', 'dopóki', 'pomiędzy', 'tędy']);
+/** Little words end in the same letters as an adjective, but nothing changes in them. */
+const fixed = new Set(
+  (
+    'żeby gdyby dopóki pomiędzy tędy i czy jeśli by kiedy gdy nigdy przy dzięki aby wtedy ani ' +
+    'jeżeli między jakby niby póki powoli okay oby choćby czyżby ni'
+  ).split(' ')
+);
 
-test('a word that no unit teaches is in a theme, has a page, a sign and no picture yet', async () => {
+test('a word that no unit teaches is in a theme or among the most used, and has a page', async () => {
   const extra = more.units.flatMap((u) => u.vocabulary!);
-  assert(extra.length >= 1200);
+  assert(extra.length >= 3400);
   assert.equal(new Set(extra.map((w) => w.pl)).size, extra.length, 'a word is in two parts');
   const course = [topic01, topic02].flatMap((t) => t.units).flatMap((u) => u.vocabulary!);
   for (const { pl } of extra) {
     assert(!course.some((w) => w.pl === pl), pl + ' is taught in a unit');
     assert(
-      themes.some((t) => t.words.includes(pl)),
+      [...themes, ...hundreds].some((t) => t.words.includes(pl)),
       pl + ' is in no theme'
     );
-    assert(Object.hasOwn(signs, pl), pl + ' has no sign');
     assert(!Object.hasOwn(pictures, pl), pl);
   }
-  assert.deepEqual(problemsOf(extra, await more.later!(), more.forms!), []);
+  const pages = await Promise.all(more.units.map((u) => more.later!(u.id)));
+  assert.deepEqual(problemsOf(extra, Object.assign({}, ...pages), more.forms!), []);
   for (const w of extra) {
     // An adjective ends in -y or -i. Nothing changes in the other little words.
     const changes = w.kind !== 'other' || (/[yi]$/.test(w.pl) && !fixed.has(w.pl));
@@ -79,7 +93,14 @@ test('a word that no unit teaches is in a theme, has a page, a sign and no pictu
 
 test('every sign stands for one word only, so that nobody takes one for another', () => {
   const extra = more.units.flatMap((u) => u.vocabulary!).map((w) => w.pl);
-  assert.deepEqual(Object.keys(signs).sort(), [...extra].sort());
+  const strange = Object.keys(signs).filter((pl) => !extra.includes(pl));
+  assert.deepEqual(strange, []);
+  // The words of the themes all have one. The most used ones have it when it says the word.
+  const bare = more.units
+    .filter((u) => !u.id.startsWith('often'))
+    .flatMap((u) => u.vocabulary!)
+    .filter((w) => !Object.hasOwn(signs, w.pl));
+  assert.deepEqual(bare, []);
   const all = Object.values(signs);
   assert.deepEqual(
     all.filter((sign, i) => all.indexOf(sign) !== i),
@@ -95,7 +116,7 @@ test('our own font has the signs of the themes and nothing else', () => {
 
 test('every list of new words belongs to the theme it is named after', () => {
   for (const { id, title, vocabulary } of more.units) {
-    const theme = themes.find((t) => t.id === id)!;
+    const theme = [...themes, ...hundreds].find((t) => t.id === id)!;
     assert(theme && title === theme.title, id);
     for (const { pl } of vocabulary!) assert(theme.words.includes(pl), pl + ' is not in ' + id);
   }

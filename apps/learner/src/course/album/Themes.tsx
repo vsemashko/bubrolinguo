@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View, type ScrollView as Scroller } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Close, s } from '../../concert/design';
@@ -11,16 +11,28 @@ import { Text } from '../../ui/Text';
 import { useWide } from '../../ui/Theme';
 import { useWayBack } from '../../ui/useWayBack';
 import { Badge, Name, Note, PhotoKey } from '../hub/PhotoKey';
-import { Row } from '../hub/Row';
+import { GAP, Row } from '../hub/Row';
 import { useNear, usePlaying } from '../onstage';
-import { sections, themesIn, type Section, type Theme } from '../themes/index';
-import { batchOf, counted, doubles, themeOf, type AlbumUnit, type AlbumWord } from './collection';
+import { hundreds, sections, themesIn, type Section, type Theme } from '../themes/index';
+import {
+  batchOf,
+  counted,
+  doubles,
+  hundredAt,
+  themeOf,
+  type AlbumUnit,
+  type AlbumWord,
+} from './collection';
 import { NextWords } from './NextWords';
 import { StudyMark } from './Study';
 import { WordPicture } from './WordPicture';
 import { WordTile } from './WordTile';
 
 const WIDTH = 168;
+/** So many words of a theme are drawn before the others. */
+const FIRST = 12;
+/** So much of the cover before is seen. */
+const PEEP = 24;
 
 /** How far the learner is with a theme. */
 function progressOf({ words, studied, known }: ReturnType<typeof themeOf>, lang: Lang) {
@@ -65,6 +77,38 @@ export function ThemeRow({
       above={<Sections value={section} lang={lang} onValue={choose} />}
     >
       {shown.map((theme) => (
+        <ThemeCover key={theme.id} {...{ theme, units, lang, row }} onOpen={() => onOpen(theme)} />
+      ))}
+    </Row>
+  );
+}
+
+/** The most used words, a hundred at a time. The row opens where the learner is. */
+export function HundredRow({
+  units,
+  lang,
+  onOpen,
+}: {
+  units: AlbumUnit[];
+  lang: Lang;
+  onOpen: (theme: Theme) => void;
+}) {
+  const row = useRef<Scroller>(null);
+  const at = useRef(hundredAt(units));
+  useEffect(() => {
+    // The one before it looks in from the left, so that the way back is seen.
+    const x = at.current * (WIDTH + GAP) - 16 - PEEP;
+    if (at.current) row.current?.scrollTo({ x, animated: false });
+  }, []);
+  return (
+    <Row
+      title={lang === 'ru' ? '3000 самых нужных слов' : 'The 3000 most used words'}
+      count={hundreds.length}
+      width={WIDTH}
+      lang={lang}
+      row={row}
+    >
+      {hundreds.map((theme) => (
         <ThemeCover key={theme.id} {...{ theme, units, lang, row }} onOpen={() => onOpen(theme)} />
       ))}
     </Row>
@@ -229,6 +273,8 @@ export function ThemePage({
     [lesson, units]
   );
   const two = doubles(words.length, columns);
+  // Some themes have two hundred words. Those on the first screen are there at once.
+  const drawn = useDeferredValue(words.length, from ? words.length : FIRST);
   const choice = missing.length ? (
     <Key round={14} onPress={() => onStudy(missing, true)} style={ui.all}>
       <Ionicons accessible={false} name="add" size={21} color={c.ink} />
@@ -283,7 +329,7 @@ export function ThemePage({
           ) : null}
           {choice ? <View style={wide && ui.wideChoice}>{choice}</View> : null}
           <View style={ui.grid}>
-            {words.map((w, i) => (
+            {words.slice(0, drawn).map((w, i) => (
               <View key={w.pl} style={[ui.seat, { width: `${(two[i] ? 200 : 100) / columns}%` }]}>
                 <WordTile
                   word={w}

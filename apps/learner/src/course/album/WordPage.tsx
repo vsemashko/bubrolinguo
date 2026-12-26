@@ -27,7 +27,7 @@ import { comesBack, neighbours, strengths, type AlbumUnit, type AlbumWord } from
 import type { Topic } from '../course';
 import type { Forms } from '../dictionary';
 import { isIdle, useCover } from '../onstage';
-import { noRing, READER, Strength, WordHead, type Say } from './WordParts';
+import { InThemes, noRing, READER, Strength, WordHead, type Say } from './WordParts';
 import { StudyKey } from './Study';
 import { usePage } from './usePage';
 import { WordPicture } from './WordPicture';
@@ -56,6 +56,7 @@ export function WordPage({
   theme,
   lessonFor,
   onWord,
+  onTheme,
   onClose,
   onOpen,
   onStudy,
@@ -73,6 +74,8 @@ export function WordPage({
   now: number;
   reduced?: boolean;
   onWord: (name: string) => void;
+  /** To the other words of a theme. */
+  onTheme: (id: string) => void;
   /** `moved` when the browser has already shown the way back. */
   onClose: (moved?: boolean) => void;
   onOpen: (l: Lesson) => void;
@@ -87,8 +90,8 @@ export function WordPage({
   useCover();
   useWayBack(onClose);
   const word = units.flatMap((u) => u.words).find((w) => w.pl === name)!;
-  const { page, lost } = usePage(topics, name);
   const { n, of, before, next } = neighbours(units, name, theme);
+  const { page, lost } = usePage(topics, name, [before, next]);
   /** The word whose picture and name are out of sight, because the learner reads further down. */
   const [passed, setPassed] = useState<string>();
   const below = passed === name;
@@ -182,6 +185,7 @@ export function WordPage({
           onChange={(on) => onStudy([word], on)}
         />
       </View>
+      <InThemes name={name} lang={lang} onTheme={onTheme} />
     </>
   );
   const texts = page ? (

@@ -85,21 +85,30 @@ explains the levels and lesson types.
   So give new sentences to somebody without the key. `npm test` checks that all of
   them are there and that their words have a translation, but not the meaning.
 - The 44 **themes** (health, food, money, family and so on) are lists of words in
-  [themes/index.ts](src/course/themes/index.ts), and each stands in one of six sections. What a
-  theme brings itself, because no lesson has it, is in `themes/parts/<theme>.ts`: the words, a
+  [themes/index.ts](src/course/themes/index.ts), and each stands in one of six sections. A word is
+  in every theme that it fits: those written for another place come from `themes/also.ts`. The page
+  of a word names all its themes, and a tap opens one. What a theme brings itself, because no lesson has it, is in `themes/parts/<theme>.ts`: the words, a
   sentence with a gap for each, and a sign until somebody draws a picture. The pages are in
   `themes/dictionary/<theme>.ts` and the translations of all sentences in `themes/words.ts`.
   After new words run `word-forms.py themes` and `word-twins.py`. Once a unit teaches one of
   these words, take it out of the part and leave its name in the theme. The themes have no
   place on the path: `books(topics)` adds them for everything about words, and the road gets the
   plain topics.
-- The pages of the themes are a file of their own, because they are longer than all lessons
-  together. The dictionary fetches it when it opens ([pages.ts](src/course/album/pages.ts)), and the
-  offline copy of the app has it too.
+- The **3000 most used words** stand in [often.ts](src/course/themes/often.ts), the most used one
+  first, and the dictionary shows them a hundred at a time. The ranking comes from two lists of
+  frequencies, wordfreq for writing and FrequencyWords (OpenSubtitles) for speech, both CC BY-SA
+  4.0. The forms were put together by Morfeusz 2, and the Universal Dependencies treebanks of Polish
+  said how often a form such as `mam` belongs to which word. The 2217 words that neither a unit nor
+  a theme had are in `themes/parts/often-NN.ts` and `themes/dictionary/often-NN.ts`, in the same shape
+  as those of a theme.
+- The pages of these words are longer than all lessons together, so every part is a file of its own.
+  It comes when somebody opens one of its words ([pages.ts](src/course/album/pages.ts)), and the
+  offline copy of the app has all of them.
 - A sign is a name from Ionicons, or one with a colon from our own small font: `mdi:…` from Material
   Design Icons and `fa:…` from Font Awesome Free. After a change run `sign-font.py`, which takes
   only the glyphs in use. No two words have the same sign. The licences are in
-  [LICENSE.md](src/ui/signs/LICENSE.md).
+  [LICENSE.md](src/ui/signs/LICENSE.md). A word that no sign can show (`w`, `że`, `właśnie`) stands
+  on the stage itself, with its neighbours in a sentence.
 
 ### Look
 

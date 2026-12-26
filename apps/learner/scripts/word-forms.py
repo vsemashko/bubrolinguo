@@ -27,16 +27,22 @@ GENDER = {
     **{word: 'm3' for word in ('plaster', 'parasol', 'kosz', 'młotek', 'gwóźdź', 'kabel', 'paznokieć')},
     **{word: 'm3' for word in ('powód', 'strach', 'lód')},
     **{'przodek': 'm1', 'bałwan': 'm2', 'pilot': 'm2'},
+    **{word: 'm2' for word in ('anioł', 'wampir', 'pies', 'kot', 'orzeł', 'sms', 'dzieciak', 'wąż')},
+    **{word: 'm3' for word in ('model', 'aparat', 'but', 'palec', 'ząb', 'plus', 'dół', 'stop', 'metal')},
+    **{word: 'm3' for word in ('marsz', 'typ', 'link', 'post', 'tysiąc', 'czerwiec', 'łeb', 'funt')},
+    **{word: 'm3' for word in ('sport', 'autobus', 'talent', 'rock', 'mail')},
 }
 # A person and a thing at once. The table shows the person, and a tap finds the thing too.
 BOTH = {'przewodnik'}
 # Two words in one: przestanę, to stop, and not przestoję, to stand through; rządu, of the
 # government, and not rzędu, of the row.
 TWINS = {
-    **{'przestać': '~anę', 'stać': 'Vp', 'spaść': '~dnę', 'wpaść': '~dnę', 'wysłać': '~ślę'},
+    **{'przestać': '~anę', 'stać się': 'Vp', 'stać': 'Vi', 'spaść': '~dnę', 'wpaść': '~dnę', 'wysłać': '~ślę'},
     **{'rząd': '~ądu', 'pas': '~a', 'kantor': 'Sm3', 'sędzia': 'Sm1', 'zamek': '~u'},
     **{'powód': 'Sm3', 'strach': 'Sm3', 'lód': 'Sm3', 'bałwan': 'Sm2', 'pilot': 'Sm2'},
-    **{'młotek': 'Sm3', 'kabel': 'Sm3'},
+    **{'młotek': 'Sm3', 'kabel': 'Sm3', 'marsz': 'Sm3', 'kupić': 'Vp', 'paść': 'Vp'},
+    **{'wypaść': '~dnę', 'upaść': '~dnę', 'przejrzeć': '~zę', 'boleć': '~lę'},
+    **{'przesłać': '~ślę', 'przysłać': '~ślę'},
 }
 # Correct, but hardly anybody says them.
 RARE = {
@@ -47,7 +53,10 @@ RARE = {
     *('uródź', 'uródźmy', 'uródźcie', 'ródź', 'ródźmy', 'ródźcie', 'pogodź', 'pogodźmy', 'pogodźcie'),
     *('maście', 'czele', 'proga', 'proszka', 'kurzów', 'koszów', 'gwoźdźmi', 'gałęźmi', 'koszta'),
     *('współlokatorowie', 'reżyserowie', 'bohaterzy', 'awizów', 'ratuszów', 'tłoka', 'niepokoi'),
-    *('zająców', 'motylów', 'jeżów', 'złodziejów', 'południowi', 'sędzię', 'sędzim'),
+    *('zająców', 'motylów', 'jeżów', 'złodziejów', 'sędzię', 'sędzim'),
+    *('zrozumiej', 'zrozumiejmy', 'zrozumiejcie', 'jeździj', 'jeździjmy', 'jeździjcie'),
+    *('dowodź', 'dowodźmy', 'dowodźcie', 'któren', 'każden', 'niektóren', 'niewinien', 'rówien'),
+    *('mędrszy', 'milejszy', 'czyściejszy', 'puściejszy', 'zieleni'),
     *('tłumaczów', 'słuchaczów', 'wolontariuszów', 'podgrzeli', 'naleli'),
     *('zamróź', 'zamróźmy', 'zamróźcie', 'spojrzyj', 'spojrzyjmy', 'spojrzyjcie'),
     *('zadomowij', 'zadomowijmy', 'zadomowijcie'),
@@ -62,9 +71,43 @@ RARE_OF = {
     'przyjaźnić': {'przyjaźń', 'przyjaźńmy', 'przyjaźńcie'},
     'zaprzyjaźnić': {'zaprzyjaźń', 'zaprzyjaźńmy', 'zaprzyjaźńcie'},
     'śmiać': {'śmieli'},
+    'dziać': {'dzieli', 'dzieliby'},
     'akt': {'akta'},
     'przekonywać': {'przekonyw' + end for end in ('am', 'asz', 'a', 'amy', 'acie', 'ają', 'aj', 'ajmy', 'ajcie')},
     'pogłaskać': {'pogłask' + end for end in ('am', 'asz', 'a', 'amy', 'acie', 'ają', 'aj', 'ajmy', 'ajcie')},
+    # Two forms in the dictionary, and people say the other one.
+    'południe': {'południowi'},
+    'mój': {'ma', 'me', 'mą', 'mego', 'mej', 'memu', 'mych', 'mym', 'mymi'},
+    'twój': {'twa', 'twe', 'twą', 'twego', 'twej', 'twemu', 'twych', 'twym', 'twymi'},
+    'swój': {'swa', 'swe', 'swą', 'swego', 'swej', 'swemu', 'swych', 'swym', 'swymi'},
+    'dostawać': {'dostawa' + end for end in ('m', 'sz', '', 'my', 'cie', 'ją')},
+    'wykonywać': {'wykonyw' + end for end in ('am', 'asz', 'a', 'amy', 'acie', 'ają', 'aj', 'ajmy', 'ajcie')},
+    'dzień': {'dnie'},
+    'bóg': {'bogowi'},
+    'pokój': {'pokojów'},
+    'uczeń': {'uczni'},
+    'cud': {'cudy'},
+    'przód': {'przedzie'},
+    'bitwa': {'bitw'},
+    'torba': {'torb'},
+    'kontrakt': {'kontrakta'},
+    'interes': {'interesa'},
+    'organ': {'organa'},
+    'romans': {'romansy'},
+    'grunt': {'grunta'},
+    'gust': {'gusta'},
+    'dystans': {'dystansy'},
+    'orzeł': {'orłu'},
+    'olej': {'olei'},
+    'piękno': {'piękn'},
+    'oblicze': {'obliczy'},
+    'wszechświat': {'wszechświatu'},
+    'organizm': {'organiźmie'},
+    'mechanizm': {'mechaniźmie'},
+    'lew': {'lew' + end for end in ('a', 'owi', 'em', 'ie', 'y', 'ów', 'om', 'ami', 'ach')},
+    'protokół': {'protokół' + end for end in ('u', 'owi', 'em', 'y', 'ów', 'om', 'ami', 'ach')} | {'protokóle'},
+    'sms': {'sms' + end for end in ('a', 'owi', 'em', 'ie', 'y', 'ów', 'om', 'ami', 'ach')},
+    'dwa': {'dwu', 'dwom'},
     # As if it were an adjective.
     'odprawa': {'odprawej', 'odprawe', 'odprawych', 'odprawym', 'odprawymi'},
 }
@@ -75,8 +118,36 @@ USUAL = {
     **{('sędzia', 'sg', 'dat'): 'sędziemu', ('sędzia', 'sg', 'acc'): 'sędziego'},
     **{('śmieć', 'pl', 'nom'): 'śmieci', ('śmieć', 'pl', 'acc'): 'śmieci'},
 }
+# The same for whole groups. One says „hoteli” and „graczy”, „hotelów” is the second choice.
+SHORT_GENITIVE = {
+    *('hotel', 'koleś', 'serial', 'model', 'nóż', 'alkohol', 'kumpel', 'profil', 'symbol', 'gracz'),
+    *('fundusz', 'scenariusz', 'portal', 'festiwal', 'krzyż', 'mail', 'geniusz', 'towarzysz', 'tunel'),
+    *('funkcjonariusz', 'wąż', 'cykl', 'tatuaż', 'sojusz', 'lokal', 'wrzesień', 'kwiecień', 'grudzień'),
+    *('sierpień', 'styczeń', 'handel'),
+}
+OFFICIALS = {
+    **{word: 'owie' for word in ('profesor', 'oficer', 'burmistrz', 'senator', 'inżynier', 'ambasador')},
+    **{word: 'owie' for word in ('opiekun',)},
+    **{word: 'rzy' for word in ('dyrektor', 'autor', 'prokurator', 'gubernator', 'inspektor')},
+    **{'prezes': 'esi', 'kuzyn': 'yni'},
+}
+for word in ('przypadek', 'program', 'wieczór', 'samolot', 'lot', 'bar', 'bal', 'kawał'):
+    stem = {'przypadek': 'przypadk', 'wieczór': 'wieczor'}.get(word, word)
+    USUAL[word, 'sg', 'gen'] = stem + 'u'
+USUAL['metr', 'sg', 'gen'] = 'metra'
+USUAL['poranek', 'sg', 'gen'] = 'poranka'
+USUAL['bal', 'pl', 'gen'] = 'balów'
+for word in ('fala', 'koszula', 'sala', 'skala', 'kula', 'mila', 'cela'):
+    USUAL[word, 'pl', 'gen'] = word[:-1]
+for word, stem in (('oko', 'ocz'), ('ucho', 'usz')):
+    for case, end in zip(CASES, ('y', 'u', 'om', 'y', 'ami', 'ach')):
+        USUAL[word, 'pl', case] = stem + end
+for word in ('postać',):
+    USUAL[word, 'pl', 'nom'] = USUAL[word, 'pl', 'acc'] = 'postacie'
 # Forms that the dictionary keeps apart, though everybody uses them.
 MORE = {'wnuk': ['wnuki']}
+# People say „patrzeć” and „patrzył”: the dictionary has them as two verbs.
+PAST_OF = {'patrzeć': 'patrzyć', 'popatrzeć': 'popatrzyć'}
 # Words that are inflected through one of their parts.
 HEADS = {
     'plany': 'plan',
@@ -87,11 +158,11 @@ HEADS = {
     'słuchawki': 'słuchawka',
     'nadgodziny': 'nadgodzina',
     **{'śmieci': 'śmieć', 'narty': 'narta', 'łyżwy': 'łyżwa', 'zakwasy': 'zakwas', 'wąsy': 'wąs'},
-    **{'fajerwerki': 'fajerwerk', 'życzenia': 'życzenie'},
+    **{'fajerwerki': 'fajerwerk', 'życzenia': 'życzenie', 'pieniądze': 'pieniądz', 'włosy': 'włos'},
 }
 ONLY_PLURAL = {
     *('plany', 'kapcie', 'słuchawki', 'nadgodziny', 'śmieci', 'narty', 'łyżwy', 'zakwasy', 'wąsy'),
-    *('fajerwerki', 'życzenia'),
+    *('fajerwerki', 'życzenia', 'pieniądze', 'włosy'),
 }
 # A noun with its adjective: both change. The adjective, the noun, and which of them comes first.
 PAIRS = {
@@ -119,24 +190,68 @@ MADE_OF = {
 SUPERLATIVES = {'najbliższy': 'bliski'}
 # The dictionary compares what nobody compares: a shop is not more closed than another.
 NO_MORE = {
+    *('cały', 'ostatni', 'różny', 'możliwy', 'czerwony', 'święty', 'idealny', 'prywatny', 'niezły'),
+    *('osobisty', 'ulubiony', 'prawy', 'niemożliwy', 'właściwy', 'wewnętrzny', 'stały', 'ranny'),
+    *('niewinny', 'tajny', 'konieczny', 'niewielki', 'winny', 'przeciwny', 'religijny', 'nielegalny'),
+    *('szczególny', 'równy', 'ostateczny', 'żółty', 'bezpośredni', 'godny', 'klasyczny', 'ogólny'),
+    *('kompletny', 'współczesny', 'ukochany', 'starożytny', 'różowy', 'zielony', 'powszechny'),
+    *('górny', 'ekonomiczny', 'karny', 'niewłaściwy', 'śmiertelny', 'legalny', 'moralny', 'zgodny'),
+    *('dowolny', 'szalony', 'znaczny', 'genialny', 'świetny', 'wspaniały', 'niesamowity', 'śliczny'),
+    *('fantastyczny', 'słuszny', 'mroczny', 'marny', 'realny', 'porządny', 'widoczny', 'potężny'),
     *('nieczynny', 'nieaktualny', 'zamknięty', 'jedyny', 'dorosły', 'niezbędny', 'nieważny'),
     *('doświadczony', 'główny', 'zbędny', 'odpowiedni', 'nagły', 'doskonały', 'niezwykły'),
     *('zwykły', 'fałszywy', 'głuchy', 'ogromny', 'wściekły', 'przezroczysty', 'sztuczny', 'okropny'),
+}
+
+# Pronouns by hand: the dictionary does not say which form follows a preposition. The columns are the
+# people, the rows are the cases, and „short” are the forms that stand without a preposition.
+PRONOUNS = {
+    'ja': ([['ja', 'mnie', 'mnie', 'mnie', 'mną', 'mnie']], ['mi']),
+    'ty': ([['ty', 'ciebie', 'tobie', 'ciebie', 'tobą', 'tobie']], ['cię', 'ci']),
+    'my': ([['my', 'nas', 'nam', 'nas', 'nami', 'nas']], []),
+    'wy': ([['wy', 'was', 'wam', 'was', 'wami', 'was']], []),
+    'siebie': ([['', 'siebie', 'sobie', 'siebie', 'sobą', 'sobie']], []),
+    'on': (
+        [
+            ['on', 'niego', 'niemu', 'niego', 'nim', 'nim'],
+            ['ona', 'niej', 'niej', 'nią', 'nią', 'niej'],
+            ['oni/one', 'nich', 'nim', 'nich/nie', 'nimi', 'nich'],
+        ],
+        ['go', 'jego', 'mu', 'jemu', 'jej', 'ją', 'ich', 'im', 'je', 'ono'],
+    ),
+}
+# Little words that change by case and have no plural of their own.
+BY_CASE = {
+    *('to', 'kto', 'co', 'nikt', 'nic', 'ktoś', 'coś', 'ktokolwiek', 'cokolwiek', 'wszystko', 'wszyscy'),
+    *('dwa', 'trzy', 'cztery', 'pięć', 'sześć', 'siedem', 'osiem', 'dziewięć', 'dziesięć'),
+    *('dwanaście', 'dwadzieścia', 'sto', 'oba', 'kilka', 'kilkanaście', 'kilkadziesiąt', 'parę'),
+    *('wiele', 'niewiele', 'ile', 'tyle'),
+}
+# They show what one means, and stand before the noun: ten dom, ci ludzie. There is no „ten ten”.
+POINTING = {
+    *('ten', 'tamten', 'mój', 'twój', 'swój', 'nasz', 'wasz', 'sam', 'jaki', 'jakiś', 'taki'),
+    *('który', 'któryś', 'każdy', 'żaden', 'pewien', 'jeden', 'inny', 'niektóry', 'wszelki', 'ów'),
+    *('czyj', 'czyjś', 'jakikolwiek', 'cały'),
+}
+# What happens to things only: nobody says „I happened”.
+THINGS_ONLY = {
+    *('boleć', 'dziać się', 'wydarzyć się', 'zdarzyć się', 'zdarzać się', 'odbyć się', 'odbywać się'),
+    *('wynikać', 'obowiązywać', 'kosztować', 'nadejść', 'nadchodzić', 'zajść', 'zachodzić'),
 }
 
 # Whole past forms, założyłam, and not the stem and the ending apart.
 morf = morfeusz2.Morfeusz(generate=True, praet='composite')
 
 
-def tagged(lemma):
-    """(form, tag parts, labels) for everything the dictionary knows about a lemma."""
+def tagged(lemma, word=''):
+    """(form, tag parts, labels) for everything the dictionary knows about a lemma. „Stać” stands, „stać się” becomes."""
     if ' ' in lemma or ',' in lemma:
         return []
     return [
         (form, [set(p.split('.')) for p in tag.split(':')], {x for l in labels for x in l.split(',')})
         for form, base, tag, _, labels in morf.generate(lemma)
         if base.split(':')[0] == lemma
-        and TWINS.get(lemma, '') in base
+        and TWINS.get(word, TWINS.get(lemma, '')) in base
         and form not in RARE
         and form not in RARE_OF.get(lemma, ())
         and not form.startswith(RARE_STEMS)
@@ -157,8 +272,10 @@ def rest_of(found, shown):
     """The forms that the tables do not show."""
     seen = {f for form in shown for f in form.split('/')}
     out = []
+    # Przegapić is colloquial as a whole, and then the label says nothing about a single form.
+    all_marked = all(labels & MARKED for _, _, labels in found)
     for form, _, labels in found:
-        if form not in seen and form not in out and not labels & MARKED:
+        if form not in seen and form not in out and (all_marked or not labels & MARKED):
             out.append(form)
     return {'also': out} if out else {}
 
@@ -213,11 +330,17 @@ def noun(word):
     mine = [x for x in all_ if gender in x[1][3]]
 
     def row(number):
-        return [
-            USUAL.get((lemma, number, case))
-            or usual([(f, labels) for f, tag, labels in mine if number in tag[1] and case in tag[2]])
-            for case in CASES
-        ]
+        def one_of(case):
+            forms = usual([(f, labels) for f, tag, labels in mine if number in tag[1] and case in tag[2]])
+            if (lemma, number, case) in USUAL:
+                return USUAL[lemma, number, case]
+            if number == 'pl' and '/' in forms:
+                end = 'i y'.split() if lemma in SHORT_GENITIVE and case in ('gen', 'acc') else []
+                end = [OFFICIALS[lemma]] if lemma in OFFICIALS and case == 'nom' else end
+                return next((f for f in forms.split('/') if end and f.endswith(tuple(end))), forms)
+            return forms
+
+        return [one_of(case) for case in CASES]
 
     one, many = row('sg'), row('pl')
     if not any(one) or word in ONLY_PLURAL:
@@ -232,7 +355,10 @@ def verb(word):
     parts = word.split()
     lemma = HEADS.get(word, parts[0])
     rest = '' if word in HEADS else ''.join(' ' + p for p in parts[1:])
-    all_ = [x for x in tagged(lemma) if x[1][0] & {'fin', 'praet', 'cond', 'impt', 'inf', 'bedzie'}]
+    all_ = [x for x in tagged(lemma, word) if x[1][0] & {'fin', 'praet', 'cond', 'impt', 'inf', 'bedzie'}]
+    if lemma in PAST_OF:
+        past = [x for x in tagged(PAST_OF[lemma]) if x[1][0] & {'praet', 'cond'}]
+        all_ = [x for x in all_ if not x[1][0] & {'praet', 'cond'}] + past
     # Pasować also has a rare perfective twin, to dub a knight. The everyday verb wins.
     aspect = 'imperf' if any('imperf' in part for _, tag, _ in all_ for part in tag) else 'perf'
 
@@ -255,7 +381,16 @@ def verb(word):
         ],
         'order': [full(form('impt', *w)) for w in (('sg', 'sec'), ('pl', 'pri'), ('pl', 'sec'))],
     }
-    shown = [f for key in ('now', 'past', 'order') for f in out[key]]
+    if word in THINGS_ONLY:
+        out['now'] = ['', '', out['now'][2], '', '', out['now'][5]]
+        out['order'] = ['', '', '']
+        all_ = [x for x in all_ if not any(part & {'pri', 'sec'} for part in x[1][1:])]
+    if word == 'być':
+        # The only verb with a future of its own.
+        out['future'] = [
+            next(f for f, tag, _ in all_ if 'bedzie' in tag[0] and n in tag[1] and p in tag[2]) for n, p in people
+        ]
+    shown = [f for key in ('now', 'future', 'past', 'order') for f in out.get(key, [])]
     # I and you in the past, and would. A neuter „I” exists on paper only.
     whole = [
         (f + rest, tag, labels)
@@ -288,7 +423,7 @@ def adjective(word):
     if word in MADE_OF:
         all_ = participle(word)
     else:
-        all_ = [x for x in tagged(top or word) if 'adj' in x[1][0]]
+        all_ = [x for x in tagged(top or word) if x[1][0] & {'adj', 'adjp', 'adjc'}]
     if not all_:
         return None
 
@@ -304,8 +439,53 @@ def adjective(word):
     places = [('sg', 'm3'), ('sg', 'f'), ('sg', 'n'), ('pl', 'm1'), ('pl', 'f')]
     out = {'kind': 'adjective', 'forms': [form(n, g, 'sup' if top else 'pos') for n, g in places]}
     more = '' if top or word in NO_MORE else form('sg', 'm3', 'com')
-    own = [x for x in all_ if len(x[1]) > 4 and ('sup' if top else 'pos') in x[1][4]]
-    return {**out, **({'more': more} if more else {}), **rest_of(own, out['forms'])}
+    # „Po polsku”, „jestem winien”, and every form of „lepszy”.
+    own = [
+        x
+        for x in all_
+        if (len(x[1]) > 4 and ('sup' if top else 'pos') in x[1][4])
+        or (len(x[1]) > 4 and more and 'com' in x[1][4])
+        or x[1][0] & {'adjc'}
+        or (x[1][0] & {'adjp'} and 'dat' in x[1][1])
+    ]
+    # „Super” and „online” stand beside a noun and never change.
+    if len(set(out['forms'])) == 1:
+        return None
+    return {
+        **out,
+        **({'pointing': True} if word in POINTING else {}),
+        **({'more': more} if more else {}),
+        **rest_of(own, out['forms']),
+    }
+
+
+def by_case(word):
+    """One column, or two when „dwa domy” and „dwie kawy” are different."""
+    if word in PRONOUNS:
+        columns, short = PRONOUNS[word]
+        return {'kind': 'cases', 'cases': columns, **({'short': short} if short else {})}
+    all_ = [x for x in tagged(word) if x[1][0] & {'num', 'subst'} and len(x[1]) > 3]
+    if any('num' in tag[0] for _, tag, _ in all_):
+        all_ = [x for x in all_ if 'num' in x[1][0]]
+    every = [g for g in ('m3', 'f') if any(g in tag[3] for _, tag, _ in all_)] or [None]
+
+    def said(forms):
+        # „Z pięcioma”: the longer one of two is what people say after „with”.
+        return next((f for f in forms.split('/') if '/' in forms and f.endswith('ma')), forms)
+
+    def column(gender):
+        return [
+            said(usual([(f, labels) for f, tag, labels in all_ if case in tag[2] and (not gender or gender in tag[3])]))
+            for case in CASES
+        ]
+
+    columns = []
+    for gender in every:
+        one = column(gender)
+        if one not in columns:
+            columns.append(one)
+    shown = [f for one in columns for f in one]
+    return {'kind': 'cases', 'cases': columns, **rest_of([x for x in all_ if 'voc' not in x[1][2]], shown)}
 
 
 def main(topic):
@@ -319,7 +499,9 @@ def main(topic):
     for w in words:
         word, kind = w['pl'], w['kind']
         found = (
-            noun(word)
+            by_case(word)
+            if word in PRONOUNS or word in BY_CASE
+            else noun(word)
             if kind == 'noun'
             else verb(word)
             if kind == 'verb' or word in HEADS
@@ -343,4 +525,5 @@ def main(topic):
     print(len(out), 'words')
 
 
-main(sys.argv[1])
+if __name__ == '__main__':
+    main(sys.argv[1])

@@ -1,15 +1,16 @@
 import React from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { local, type Actor, type Lang } from '../../concert/schema';
 import { s } from '../../concert/design';
 import { Key, Pill, type Glyph } from '../../ui/Key';
-import { web } from '../../ui/motion';
+import { motion, web } from '../../ui/motion';
 import { c, display } from '../../ui/paint';
 import { Span, Text } from '../../ui/Text';
 import { LEVELS, strengths, type AlbumWord, type Stage } from './collection';
 import type { Forms } from '../dictionary';
 import { Drawn } from '../road/Drawn';
+import { themesWith } from '../themes/index';
 import { kindOf } from './paradigm';
 import type { Word } from '../vocabulary';
 
@@ -37,6 +38,36 @@ export const Marked = ({ text }: { text: string }) => (
     )}
   </>
 );
+
+/** All themes in which a word stands. Each of them opens. */
+export function InThemes({
+  name,
+  lang,
+  onTheme,
+}: {
+  name: string;
+  lang: Lang;
+  onTheme: (id: string) => void;
+}) {
+  const themes = themesWith(name);
+  if (!themes.length) return null;
+  return (
+    <View style={ui.themes}>
+      {themes.map(({ id, title }) => (
+        <Pressable
+          key={id}
+          testID={'in-' + id}
+          accessibilityRole="link"
+          accessibilityLabel={(lang === 'ru' ? 'Тема: ' : 'Theme: ') + local(title, lang)}
+          onPress={() => onTheme(id)}
+          style={({ pressed }) => [ui.theme, motion.key, pressed && ui.pressed]}
+        >
+          <Text style={ui.themeName}>{local(title, lang)}</Text>
+        </Pressable>
+      ))}
+    </View>
+  );
+}
 
 const TURN = 2 * Math.PI * 20;
 /** Between two pieces with round ends. */
@@ -143,6 +174,18 @@ export function WordHead({
 }
 
 const ui = StyleSheet.create({
+  themes: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: -12 },
+  theme: {
+    minHeight: 40,
+    justifyContent: 'center',
+    paddingHorizontal: 13,
+    borderRadius: 20,
+    borderWidth: 2,
+    borderColor: c.outline,
+    backgroundColor: c.card,
+  },
+  pressed: { transform: [{ scale: 0.95 }] },
+  themeName: { fontSize: 15, lineHeight: 20, fontWeight: '700', color: c.soundText },
   form: { color: c.fresh, fontWeight: '800' },
   inside: {
     position: 'absolute',
