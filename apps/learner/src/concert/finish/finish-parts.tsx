@@ -246,7 +246,7 @@ export function NewWords({
   still: boolean;
   say: Say;
 }) {
-  const shown = chosen(words, hasPicture);
+  const shown = chosen(words, hasPicture, low);
   const drawn = shown.some(({ pl }) => hasPicture(pl));
   const [playing, setPlaying] = useState(-1);
   const { length } = shown;

@@ -252,6 +252,29 @@ test('the album takes three words that were new, those with a picture first', ()
   assert.deepEqual(learnedIn(words, session, after, after, 'en'), []);
 });
 
+test('a short phone shows long expressions on two wider cards without dropping short words', () => {
+  const words = ['lepiej późno niż wcale', 'bez pracy nie ma kołaczy', 'kto pyta, nie błądzi'].map(
+    (pl) => ({ name: pl, pl, note: 'translation' })
+  );
+  assert.deepEqual(
+    chosen(words, () => false, true),
+    words.slice(0, 2)
+  );
+  assert.deepEqual(
+    chosen(words, () => false, false),
+    words
+  );
+  assert.deepEqual(
+    chosen(words, () => true, true),
+    words
+  );
+  const short = words.map((w) => ({ ...w, pl: w.pl.split(' ')[0] }));
+  assert.deepEqual(
+    chosen(short, () => false, true),
+    short
+  );
+});
+
 test('words of another lesson that was done meanwhile do not count', () => {
   const { session, before, after } = play(lesson([gap('a', ['okienko'])]), ['yes']);
   const more = { ...after, memory: { ...after.memory, zajęty: { step: 0, due: 1 } } };

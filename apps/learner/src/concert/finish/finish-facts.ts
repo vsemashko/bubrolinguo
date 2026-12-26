@@ -232,10 +232,18 @@ export function learnedIn(
     .filter((w) => names.includes(w.name))
     .map((w) => ({ name: w.name, pl: w.pl, note: w[lang] }));
 }
-/** Three of them for the end of the lesson. A word with a picture goes before one without. */
-export const chosen = (words: Learned[], drawn: (pl: string) => boolean): Learned[] => {
+/** Up to three new words. Text-only proverbs and their translations need wider cards on a phone. */
+export const chosen = (
+  words: Learned[],
+  drawn: (pl: string) => boolean,
+  low = false
+): Learned[] => {
   const shown = words.filter(({ pl }) => drawn(pl));
-  return (shown.length ? shown : words).slice(0, 3);
+  if (shown.length) return shown.slice(0, 3);
+  const cards = words.slice(0, 3);
+  return low && cards.some(({ pl, note }) => pl.length > 16 || note.length > 24)
+    ? cards.slice(0, 2)
+    : cards;
 };
 
 /** 1 минута, 2 минуты, 5 минут. */
