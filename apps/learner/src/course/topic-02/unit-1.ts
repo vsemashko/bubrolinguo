@@ -1136,8 +1136,8 @@ export const unit1: Unit = unit({
       'cię kupuję kupić',
       ['Кому дам знать? И кто купит билеты?', 'You’ll buy them once. Which “I” form is that?'],
       [
-        'Dać znać – «дать знать», из темы о встречах. Zanim kupię: до этой минуты ещё можно передумать.',
-        'You know dać znać from the meetings topic: to let somebody know. Zanim kupię: until that moment you can still change your mind.',
+        'Dam ci znać – «дам тебе знать». Сначала сообщу тебе, потом куплю билеты. Пока ещё можно передумать.',
+        'Dam ci znać means “I’ll let you know”. I’ll tell you first and buy the tickets afterwards. There’s still time to change your mind.',
       ]
     ),
     scene(

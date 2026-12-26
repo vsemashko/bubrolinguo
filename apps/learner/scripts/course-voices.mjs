@@ -9,10 +9,12 @@ import { existsSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { arriving, solved } from '../src/concert/aloud.ts';
+import { greeting, tickled, unheard } from '../src/concert/call/call-phrases.ts';
 import { everyReply } from '../src/concert/call/call-replies.ts';
 import { isGuest } from '../src/concert/schema.ts';
 import { linesOf } from '../src/concert/tale.ts';
 import { clipKey, companion, profiles, taskActor } from '../src/concert/voice-profiles.ts';
+import { continuation } from '../src/course/continuations.ts';
 import { tasksOf } from '../src/course/course.ts';
 
 const dir = fileURLToPath(new URL('../public/course-audio/', import.meta.url));
@@ -47,10 +49,16 @@ export function collectVoices(topics, only = /./, listeningOnly = false) {
       for (const text of everyReply(t)) add(call.actor, text);
     }
     add(call.actor, call.bye);
+    add(call.actor, greeting(call.actor));
+    add(call.actor, tickled(call.actor));
+    add(call.actor, unheard);
   }
   for (const u of units) {
     for (const l of u.lessons) for (const t of tasksOf(l)) collect(t, l);
     for (const t of u.reserve) collect(t, u.lessons[0]);
+    if (listeningOnly) continue;
+    for (const l of [u.extra, ...u.lessons.map(continuation)])
+      if (l) for (const t of tasksOf(l)) collect(t, l);
   }
   return [...lines.values()];
 }

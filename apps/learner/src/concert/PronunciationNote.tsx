@@ -63,7 +63,7 @@ export function PronunciationNote({
           long: tr('Раздели ответ на части', 'Try shorter takes'),
           different: scripted
             ? tr('Повтори всю фразу', 'Repeat the whole phrase')
-            : tr('Сверь распознанные слова', 'Check the transcript'),
+            : tr('Речь распознана иначе', 'The transcript differs'),
           uncertain: tr('Не удалось сравнить', 'Unable to compare'),
         }[rating.reason]
       : points === 3
@@ -125,15 +125,20 @@ export function PronunciationNote({
                     'Сравни запись с образцом на слух. Можно повторить или пропустить фразу.',
                     'Compare your recording with the model by ear. Try again or skip this line.'
                   )
-                : band === 'unavailable'
+                : band === 'unclear' && rating.reason === 'different'
                   ? tr(
-                      'Можно проверить ответ без оценки произношения.',
-                      'You can check your answer without a pronunciation rating.'
+                      'Произношение не оценено. Если запись оборвалась, повтори фразу или поправь текст.',
+                      'Pronunciation wasn’t scored. If the recording ended early, repeat the phrase or edit the text.'
                     )
-                  : tr(
-                      'Для надёжного сравнения нужна чёткая запись той же фразы. Баллы за ответ сохраняются.',
-                      'We need a clear recording of the same phrase. Your exercise score is unaffected.'
-                    )}
+                  : band === 'unavailable'
+                    ? tr(
+                        'Можно проверить ответ без оценки произношения.',
+                        'You can check your answer without a pronunciation rating.'
+                      )
+                    : tr(
+                        'Для надёжного сравнения нужна чёткая запись той же фразы. Баллы за ответ сохраняются.',
+                        'We need a clear recording of the same phrase. Your exercise score is unaffected.'
+                      )}
           </Text>
           <View style={ui.actions}>
             {word && hear ? (

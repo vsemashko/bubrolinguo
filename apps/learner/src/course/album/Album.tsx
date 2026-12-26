@@ -8,7 +8,6 @@ import { actors, type Lesson } from '../../concert/schema';
 import { useReducedMotion } from '../../mascots/motion';
 import { web } from '../../ui/motion';
 import { go } from '../../ui/go';
-import { doubles as lookalikes } from '../../ui/Picture';
 import { Key } from '../../ui/Key';
 import { Text } from '../../ui/Text';
 import { useWide } from '../../ui/Theme';
@@ -106,7 +105,7 @@ export function Album({
     last.current = word;
   }, [word, grown]);
 
-  const units = useMemo(() => album(topics, profile, now, lookalikes), [topics, profile, now]);
+  const units = useMemo(() => album(topics, profile, now), [topics, profile, now]);
   const forms = useMemo(() => Object.assign({}, ...topics.map((t) => t.forms)), [topics]);
   const find = useMemo(() => search(units, forms), [units, forms]);
   const found = useMemo(() => find(text), [find, text]);
@@ -173,7 +172,7 @@ export function Album({
     <Search {...{ text, lang }} onText={setText} onSubmit={() => found[0] && open(found[0].pl)} />
   );
   const themed = useMemo(
-    () => theme && lessonOf(topics, profile, now, theme, lookalikes),
+    () => theme && lessonOf(topics, profile, now, theme),
     [theme, topics, profile, now]
   );
   return (
@@ -282,7 +281,7 @@ export function Album({
           <WordPage
             name={word}
             theme={theme?.words}
-            lessonFor={(name) => lessonWith(topics, profile, now, name, lookalikes)}
+            lessonFor={(name) => lessonWith(topics, profile, now, name)}
             {...{ units, forms, topics, profile, clips, now, reduced, onStudy }}
             onWord={turn}
             onTheme={openTheme}

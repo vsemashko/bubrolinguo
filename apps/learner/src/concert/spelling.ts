@@ -6,6 +6,22 @@ import type { Task } from './schema.ts';
 export const wordToSpell = (task: Task) =>
   task.kind === 'flash' && task.shows ? task.answers[0] : undefined;
 
+/** A saved draft wins. A single word can skip the word bank without changing the preference. */
+export function cardInput(
+  input: Input,
+  answer: string | undefined,
+  preferred: string | null
+): Input {
+  if (!answer || input.mode || input.text) return input;
+  if (
+    preferred === 'keys' ||
+    preferred === 'letters' ||
+    (preferred === 'words' && answer.includes(' '))
+  )
+    return { ...input, mode: preferred };
+  return input;
+}
+
 /** One tile per word and some false ones, see `decoysFor`. An older saved card has whole phrases. */
 function phraseTiles(answer: string, spares: string[]) {
   const parts = answer.split(' ');

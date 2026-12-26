@@ -1,7 +1,7 @@
 import type { Sign } from './parts/signs.ts';
 import { parts, vocabulary } from './vocabulary.ts';
 
-/** Until a word has a living picture of its own, this sign stands on its stage. */
+/** A sign for a word on platforms that do not draw SVG. */
 export const signs: Record<string, Sign> = Object.assign(
   {},
   ...Object.values(parts).map((part) => part.signs)
@@ -42,7 +42,7 @@ export function glimpse(example: string): Glimpse {
 /** A phrase of this length says enough itself. */
 const ALONE = 11;
 
-/** What nobody can draw is shown at work: „w”, „że”, „właśnie”. */
+/** A word with no suitable sign keeps its neighbours in the example. */
 export const scenes: Record<string, Glimpse> = Object.fromEntries(
   vocabulary
     .flat()

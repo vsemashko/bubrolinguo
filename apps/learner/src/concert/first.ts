@@ -350,9 +350,10 @@ export const first: Lesson[] = [
       {
         id: '02.01',
         kind: 'choice',
-        prompt: bi('Выбери картинку к слову.', 'Choose the picture that matches the word.'),
+        prompt: bi('Что значит это слово?', 'What does this word mean?'),
         context: 'Autobus',
-        options: [{ image: 'train' }, { image: 'bus' }, { image: 'bike' }],
+        noGloss: ['autobus'],
+        options: [bi('Поезд', 'Train'), bi('Автобус', 'Bus'), bi('Велосипед', 'Bicycle')],
         correct: [1],
         hint: bi(
           'Этот транспорт ходит по дорогам и возит много пассажиров.',
@@ -557,7 +558,7 @@ export const first: Lesson[] = [
         kind: 'choice',
         prompt: bi('На чём Шарлотка поедет домой?', 'How will Szarlotka get home?'),
         listen: 'Wrócę na dwóch kółkach. Rower czeka w klubie.',
-        options: [{ image: 'bike' }, { image: 'bus' }],
+        options: [bi('На велосипеде', 'By bike'), bi('На автобусе', 'By bus')],
         correct: [0],
         hint: bi(
           'Вопрос про обратную дорогу. О скольких колёсах говорит Шарлотка?',

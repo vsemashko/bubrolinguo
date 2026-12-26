@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { PAUSE, THINKING, type Ear } from './ear.ts';
+import { PAUSE, SILENCE, THINKING, type Ear } from './ear.ts';
 import { findEar, localEar, localRecorder, localTake, wakeEar } from './ear.web.ts';
 import { sameWords } from './grade.ts';
 import { hush, read } from './reader.ts';
@@ -18,6 +18,8 @@ type Recognition = {
   onresult: (event: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void;
   onerror: (event?: { error?: string }) => void;
   onend: () => void;
+  onspeechstart?: () => void;
+  onspeechend?: () => void;
 };
 type Browser = Partial<
   Pick<typeof window, 'Audio' | 'speechSynthesis' | 'SpeechSynthesisUtterance'>
@@ -30,6 +32,9 @@ type Browser = Partial<
 const SECOND = 12000;
 /** Nobody has to wait for an operation that never ends. */
 const LIMIT = 60000;
+/** A brief hesitation should not flash a timer. */
+const SHOW_AFTER = 2000;
+const PREVIEW_AFTER = 900;
 /** So long the slowest voice may take for a line. */
 const enoughFor = (text: string, rate: number) => 8000 + (text.length * 250) / rate;
 
@@ -278,7 +283,7 @@ export function browserVoice(
    */
   function listen(
     onText: (text: string) => void,
-    { complete, stays, compare, keepTake, onTake, pause = PAUSE }: Listening = {}
+    { complete, stays, compare, keepTake, onTake, phrase, countdown, pause = PAUSE }: Listening = {}
   ) {
     forgetTake();
     const second = ear();
@@ -299,6 +304,23 @@ export function browserVoice(
     let recording: ReturnType<Ear['open']> | undefined;
     let solo: ReturnType<typeof localTake>;
     let silence: ReturnType<typeof setTimeout> | undefined;
+    let warning: ReturnType<typeof setTimeout> | undefined;
+    let counting = 0;
+    let duration = phrase?.('') ?? pause;
+    const metered = () => recording && recording.metered !== false;
+    let preview: Promise<string> | undefined;
+    let previewText = '';
+    function clearPause() {
+      clearTimeout(silence);
+      clearTimeout(warning);
+      if (counting) countdown?.(0);
+      counting = 0;
+    }
+    function showPause(elapsed: number) {
+      if (elapsed < SHOW_AFTER || elapsed >= duration || counting === duration) return;
+      counting = duration;
+      countdown?.(duration - elapsed);
+    }
     let text = '';
     let told = '';
     /** The second listener is at work on what has been said up to here. */
@@ -339,11 +361,16 @@ export function browserVoice(
     /** Somebody has come to an end, or only takes a breath. */
     async function settle(over: boolean) {
       if (!capture.current() || working) return;
+      clearPause();
       if (!recording) return over ? finish(text) : tell();
       working = true;
-      clearTimeout(silence);
+      if (over) {
+        const last = recognition;
+        recognition = undefined;
+        last?.abort();
+      }
       const of = text;
-      if (!of) hear(THINKING);
+      if (!of || phrase) hear(THINKING);
       const own = await taken(recording, over);
       if (!capture.current()) return;
       working = false;
@@ -353,13 +380,47 @@ export function browserVoice(
       }
       // Somebody has gone on speaking meanwhile, and the next pause brings all of it.
       if (!over && !sameWords(of, text)) return wait();
-      if (over) return finish(own || of);
+      if (over) return finish(own || previewText || of);
       hear(own || of);
       if (own || of) tell(own || of);
     }
+    // A browser without a microphone meter can only report speech events and transcript changes.
     function wait() {
-      clearTimeout(silence);
-      silence = setTimeout(settle, pause, !stays);
+      clearPause();
+      if (phrase) warning = setTimeout(showPause, SHOW_AFTER, SHOW_AFTER);
+      silence = setTimeout(settle, duration, !stays);
+    }
+    // Without live browser text, ask the local recognizer at the first breath, keeping
+    // the recording open. A late reply must not finish a phrase the learner has resumed.
+    function quiet(elapsed: number) {
+      if (!phrase || !capture.current() || working) return duration;
+      if (!elapsed) {
+        if (counting) clearPause();
+        preview = undefined;
+        previewText = '';
+        return duration;
+      }
+      if (
+        elapsed >= PREVIEW_AFTER &&
+        elapsed < duration &&
+        !preview &&
+        recording &&
+        (!recognition || !text)
+      ) {
+        const request = taken(recording, false);
+        preview = request;
+        const before = text;
+        void request.then((words) => {
+          if (!capture.current() || working || preview !== request || before !== text || !words)
+            return;
+          if (complete?.(words)) return finish(words);
+          previewText = words;
+          duration = phrase(words);
+          hear(words);
+        });
+      }
+      showPause(elapsed);
+      return duration;
     }
     function close(event?: { error?: string }) {
       if (!capture.current()) return;
@@ -367,58 +428,93 @@ export function browserVoice(
       if (recording && event?.error !== 'not-allowed') {
         // The second listener goes on alone. It notices the end by itself.
         recognition = undefined;
-        if (text) void settle(true);
+        if (text && !phrase) void settle(true);
         return;
       }
       finish(text, refused);
     }
     const release = () => {
-      clearTimeout(silence);
+      clearPause();
       recognition?.abort();
       recording?.drop();
       solo?.drop();
     };
     const capture = start('listening', release, { late: () => void settle(true) });
     enough = () => (text || recording ? void settle(true) : stop());
-    recording = second?.open((notice) => {
-      if (!capture.current()) return;
-      if (notice === 'refused') return recognition ? (recording = undefined) : finish('', true);
-      // The browser has noticed the same pause, unless it has heard nothing.
-      if (!text) void settle(notice === 'silence' || !stays);
-    }, pause);
-    if (save && !second) solo = localTake();
-    if (!Recognizer) return;
-    try {
-      recognition = new Recognizer();
-      recognition.lang = 'pl-PL';
-      recognition.continuous = recognition.interimResults = patient;
-      recognition.onresult = ({ results }) => {
+    recording = second?.open(
+      (notice) => {
         if (!capture.current()) return;
-        const before = text;
-        text = Array.from(results, (piece) => piece[0]?.transcript ?? '')
-          .join(' ')
-          .replace(/\s+/g, ' ')
-          .trim();
-        if (complete?.(text)) {
-          const done = recording;
-          const words = text;
-          if (done && compare) void taken(done, true).then((own) => own && compare(words, own));
-          finish(words);
+        if (notice === 'refused') {
+          recording = undefined;
+          if (!recognition) return finish(previewText || text, true);
+          if (phrase) {
+            if (text) wait();
+            else silence = setTimeout(settle, SILENCE, true);
+          }
           return;
         }
-        hear(shown());
-        // The browser goes over the last words once more. That is not speech.
-        if (sameWords(text, before)) return;
-        // Even words that were told already are new after a stray one that the browser took back.
-        told = '';
-        wait();
-      };
-      recognition.onerror = close;
-      recognition.onend = () => close();
-      recognition.start();
-    } catch {
-      close({ error: 'not-allowed' });
+        if (phrase && notice === 'silence' && !text) return finish('');
+        // A stalled browser transcript is not silence. For a phrase, trust the microphone.
+        if (phrase || !text) void settle(notice === 'silence' || !stays);
+      },
+      phrase ? quiet : pause
+    );
+    if (phrase && !metered()) silence = setTimeout(settle, SILENCE, true);
+    if (save && !second) solo = localTake();
+    function recognize(prefix: string) {
+      if (!Recognizer) return;
+      try {
+        const current = new Recognizer();
+        recognition = current;
+        current.lang = 'pl-PL';
+        current.continuous = current.interimResults = patient;
+        if (phrase) {
+          current.onspeechstart = () => {
+            if (capture.current() && recognition === current && !metered()) clearPause();
+          };
+          current.onspeechend = () => {
+            if (capture.current() && recognition === current && !metered()) wait();
+          };
+        }
+        current.onresult = ({ results }) => {
+          if (!capture.current() || recognition !== current) return;
+          const before = text;
+          text = [prefix, ...Array.from(results, (piece) => piece[0]?.transcript ?? '')]
+            .join(' ')
+            .replace(/\s+/g, ' ')
+            .trim();
+          if (complete?.(text)) {
+            const done = recording;
+            const words = text;
+            if (done && compare) void taken(done, true).then((own) => own && compare(words, own));
+            finish(words);
+            return;
+          }
+          hear(shown());
+          // The browser goes over the last words once more. That is not speech.
+          if (sameWords(text, before)) return;
+          // Even words that were told already are new after a stray one that the browser took back.
+          told = '';
+          previewText = '';
+          duration = phrase?.(text) ?? pause;
+          if (!phrase || !metered()) wait();
+        };
+        current.onerror = (event) => {
+          if (recognition === current) close(event);
+        };
+        current.onend = () => {
+          if (!capture.current() || recognition !== current) return;
+          // Some mobile browsers end a recognition session at the first breath. Keep the
+          // original silence deadline and only continue if this session added words.
+          if (phrase && !recording && text && text !== prefix) return recognize(text);
+          close();
+        };
+        current.start();
+      } catch {
+        close({ error: 'not-allowed' });
+      }
     }
+    recognize('');
   }
 
   return {
@@ -454,6 +550,7 @@ export function useVoice(
 ) {
   const [mode, setMode] = useState<Mode>(null);
   const [hearing, setHearing] = useState('');
+  const [countdown, setCountdown] = useState(0);
   const [canReplay, setCanReplay] = useState(false);
   const [activeLine, setActiveLine] = useState<Line>();
   // The learner can ask for a hint while speaking, and the end of the recording must know of it.
@@ -508,14 +605,18 @@ export function useVoice(
     activeLine,
     stop: voice.stop,
     reached: voice.reached,
-    listen: () =>
+    listen: (continuing = false) =>
       voice.listen((text) => latest.current.onText(text), {
         complete: (text) => !!latest.current.how?.complete?.(text),
         stays: how?.stays,
-        keepTake: how?.keepTake,
-        onTake: how?.onTake,
+        phrase: how?.phrase,
+        countdown: setCountdown,
+        keepTake: !continuing && how?.keepTake,
+        onTake: continuing ? undefined : how?.onTake,
         pause: how?.pause,
-        compare: (browser, own) => latest.current.how?.compare?.(browser, own),
+        compare: continuing
+          ? undefined
+          : (browser, own) => latest.current.how?.compare?.(browser, own),
       }),
     enough: voice.enough,
     record: voice.record,
@@ -523,6 +624,7 @@ export function useVoice(
     prepare: wakeEar,
     /** What has been understood so far. It can still change. */
     hearing,
+    countdown,
     canReplay,
     replay: voice.replay,
     replaying: mode === 'replaying',

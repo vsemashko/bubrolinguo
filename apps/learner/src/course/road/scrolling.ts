@@ -17,17 +17,12 @@ export type Where = (at: Measure, height: number, opens: boolean) => number;
  * first picture.
  */
 export const useOpening = (_scroller: Scroller, _where: Where, _mark: unknown) => ({
-  /** It opens where it was, and not at the next step. */
-  again: false,
   show: (_smooth: boolean) => undefined as void,
   keep: () => undefined as void,
 });
 
 /** Whether something is out of sight, so that it can keep still. */
 export const useAway = (_target: Target) => false;
-
-/** Whether something has left the page over its upper edge, or no more than `rest` of it is left. */
-export const useGone = (_target: Target, _scroller: Scroller, _rest: number) => false;
 
 /**
  * Which way something lies that is further away than most of a page. `shown` changes when it is

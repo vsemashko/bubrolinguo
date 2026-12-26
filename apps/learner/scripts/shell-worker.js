@@ -22,7 +22,9 @@ async function bring({ url, sha256 }, saved) {
     const response = await cache.match(url);
     if (await valid(response, sha256)) return response;
   }
-  const response = await fetch(url, { cache: 'reload' });
+  // The live audio list can grow while this version is being installed.
+  const source = url.startsWith('/course-audio/') ? url + '?export' : url;
+  const response = await fetch(source, { cache: 'reload' });
   if (!(await valid(response, sha256))) throw Error('Incomplete shell download');
   return response;
 }
@@ -64,9 +66,18 @@ self.addEventListener('activate', (event) =>
   )
 );
 
+/** Browsers may revoke storage access after installation. Treat that as a cache miss. */
+async function cached(key, name = SHELL) {
+  try {
+    return await (await caches.open(name)).match(key);
+  } catch {
+    return undefined;
+  }
+}
+
 /** Online, a page is always the current one. Offline, or when the server is slow, it is the saved copy. */
 async function open(request) {
-  const saved = await (await caches.open(SHELL)).match('/index.html');
+  const saved = await cached('/index.html');
   const fresh = fetch(request).then((r) => {
     if (!r.ok) throw Error('No page');
     return r;
@@ -99,9 +110,7 @@ self.addEventListener('fetch', (event) => {
     return;
   if (url.pathname.startsWith('/media/')) {
     event.respondWith(
-      (async () =>
-        (await (await caches.open('bubrolinguo-active-media-v1')).match(request)) ||
-        fetch(request))()
+      (async () => (await cached(request, 'bubrolinguo-active-media-v1')) || fetch(request))()
     );
     return;
   }
@@ -113,7 +122,7 @@ self.addEventListener('fetch', (event) => {
   if (url.pathname.endsWith('/index.json')) {
     event.respondWith(
       (async () => {
-        const saved = await (await caches.open(SHELL)).match(url.pathname);
+        const saved = await cached(url.pathname);
         const fresh = fetch(request).then((r) => {
           if (!r.ok) throw Error('No list');
           return r;
@@ -124,7 +133,5 @@ self.addEventListener('fetch', (event) => {
     return;
   }
   if (FILES.some((f) => f.url === url.pathname))
-    event.respondWith(
-      (async () => (await (await caches.open(SHELL)).match(url.pathname)) || fetch(request))()
-    );
+    event.respondWith((async () => (await cached(url.pathname)) || fetch(request))());
 });

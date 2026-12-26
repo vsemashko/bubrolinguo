@@ -1,16 +1,13 @@
 import React, { useEffect, useId, useMemo, useRef } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { clear } from '../../../../assets/words/clear.mjs';
-import { pictures } from '../../../../assets/words/index.mjs';
 import { kit } from '../../../../assets/words/kit.mjs';
 import type { PictureProps } from './Picture';
+import { pictures } from './illustrations.web';
 import { c } from './paint';
 import { redraw } from './redraw';
 
 const GAP = 1000 / 30;
 export const hasPicture = (name: string) => Object.hasOwn(pictures, name);
-/** Pictures one could take for this one. Nothing when it does not say by itself which word it is. */
-export const doubles = (name: string) => (hasPicture(name) ? clear[name] : undefined);
 
 /** The picture of a word, drawn by hand in code. It fills the width it gets, 4 to 3. */
 export function Picture({ name, live, style }: PictureProps) {
@@ -20,23 +17,43 @@ export function Picture({ name, live, style }: PictureProps) {
   const found = hasPicture(name) ? pictures[name] : undefined;
   const still = useMemo(() => found?.draw(found.still, helpers) ?? '', [found, helpers]);
   useEffect(() => {
-    const quiet = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!found || !live || quiet) return;
-    // The story goes on from the moment that is already on the screen.
-    const since = performance.now() - found.still * found.ms;
-    let drawn = 0;
-    let request = requestAnimationFrame(function tick(now) {
-      if (stage.current && now - drawn >= GAP) {
-        redraw(stage.current, found.draw(((now - since) % found.ms) / found.ms, helpers));
-        drawn = now;
-      }
-      request = requestAnimationFrame(tick);
-    });
-    return () => cancelAnimationFrame(request);
-  }, [found, helpers, live]);
+    const svg = stage.current;
+    if (!found || !live || !svg) return;
+    const quiet = matchMedia('(prefers-reduced-motion: reduce)');
+    let request: number | undefined;
+    // A word in repose needs its chosen frame, even when stopped in the middle of a gesture.
+    const stop = () => {
+      if (request === undefined) return;
+      cancelAnimationFrame(request);
+      request = undefined;
+      if (stage.current === svg) svg.innerHTML = still;
+    };
+    const follow = () => {
+      if (quiet.matches || document.hidden) return stop();
+      if (request !== undefined) return;
+      const since = performance.now() - found.still * found.ms;
+      let drawn = -Infinity;
+      request = requestAnimationFrame(function tick(now) {
+        if (now - drawn >= GAP) {
+          redraw(svg, found.draw(((now - since) % found.ms) / found.ms, helpers));
+          drawn = now;
+        }
+        request = requestAnimationFrame(tick);
+      });
+    };
+    quiet.addEventListener('change', follow);
+    document.addEventListener('visibilitychange', follow);
+    follow();
+    return () => {
+      quiet.removeEventListener('change', follow);
+      document.removeEventListener('visibilitychange', follow);
+      stop();
+    };
+  }, [found, helpers, live, still]);
   return (
     <View style={[picture.stage, style]} aria-hidden>
       <svg
+        key={name}
         ref={stage}
         viewBox="0 0 480 360"
         preserveAspectRatio="xMidYMid slice"

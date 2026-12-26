@@ -9,6 +9,13 @@ whose exercises change every time they are opened, video calls with the
 characters, a practice hub and a dictionary with a living picture for every word. The [runbook](apps/learner/RUNBOOK.md#the-course)
 says how it works and how to add to it.
 
+Each topic starts with two units together, then returns one unit at a time.
+You’ll arrange a meeting, call a repairman and return to the meeting to clarify
+the details. Tap the blue sign for the outline grouped by topic. The numbers
+match the order on the path. The book opens a guide to the unit in view.
+Each ready unit has six lessons, a video call and an optional exercise.
+You can preview later lessons without changing your progress.
+
 Two of the ten exercises in each ordinary lesson start with audio. Answer one
 question about the conversation and type a missing word or a short Polish line
 in the other. Replay just the line you need, or slow down the whole scene.
@@ -28,8 +35,8 @@ related words from the rest of the course.
 In **Dictionary → Themes → Slang and chats**, choose from seven groups of 20
 cards. Try **Chat abbreviations** to decode *nwm* (*nie wiem*) or **Local listings**
 to practise messages such as *Ile za całość?* Shortcuts can be found by their
-letters or their full Polish wording. On a shortcut card, dictating the full
-Polish expression puts the short spelling in the editable answer.
+letters or their full Polish wording. On a shortcut card, saying the full
+Polish expression counts as giving the short spelling.
 
 In **Dictionary → Themes → Phrases**, try **Quick replies** for short answers like
 *No raczej!* or **Calls and meetups** for making plans. Seven conversation and
@@ -37,14 +44,26 @@ idiom themes add 140 expressions. Open a card to see a short exchange and a note
 on tone or usage. Turn on **Translation** to see how each line sounds in context.
 
 In **Dictionary**, open an entry and choose **A lesson with this word**.
-Expressions open in **Words** mode, with three or four false words among the
+Expressions start in **Words** mode, with three or four false words among the
 tiles. Tap the right ones in order, drag to reorder them or tap a selected word
 to remove it. **Type or speak** takes the answer from the keyboard or the
 microphone, and **Letters** builds it letter by letter. Switching keeps the draft.
+The next card remembers your choice on this device. If you chose **Words**,
+single words use **Type or speak** and the next expression returns to **Words**.
+Pictures illustrate the words. Recognition exercises use text and audio.
+
+In **Practice hub → Speaking**, listen and repeat five short phrases, then say
+them again from their translations. **Show text** reveals the Polish line.
+Words that match your speech light up as you go.
+After a pause, a blue bar shows how long the microphone will keep listening.
+Speak again to reset it. If the recording ends mid-phrase, choose **Continue
+speaking**, **Start over** or type the rest. The unfinished answer stays ungraded.
 
 In lessons, choose **Speak** beside the word bank or tap the microphone in a text
-field. You can listen to your take, edit the transcript and press **Check** when
-ready. On the result screen a second button opens a related message, conversation
+field. When the app hears a complete, correct answer, it stops recording and
+checks it automatically. For a free reply or an uncertain match, you can replay
+the recording, edit the text and press **Check** when ready.
+On the result screen a second button opens a related message, conversation
 or retelling. All 50 optional continuations are also available after their lessons
 in **Practice hub → In your own words**. See [speech and writing](apps/learner/RUNBOOK.md#speech-and-writing).
 

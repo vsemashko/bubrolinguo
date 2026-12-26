@@ -6,7 +6,7 @@ import type { Lang } from '../../concert/schema';
 import { Key } from '../../ui/Key';
 import { c } from '../../ui/paint';
 import { Text } from '../../ui/Text';
-import { counted } from '../album/collection.ts';
+import { counted } from '../labels.ts';
 import { Sign } from '../Signs';
 
 /**
@@ -36,7 +36,7 @@ export function Today({
   small: boolean;
   figure?: ReactNode;
   onRoad: () => void;
-  /** The whole course on one sheet. */
+  /** Choose a unit or look at a later part of the course. */
   onAtlas: () => void;
   onWords: () => void;
   onMistakes: () => void;
@@ -90,9 +90,7 @@ export function Today({
         </Pressable>
         <Pressable accessibilityRole="button" onPress={onAtlas} style={ui.atlas}>
           <Ionicons accessible={false} name="map-outline" size={19} color={c.main} />
-          <Text style={s.link}>
-            {small ? tr('Весь курс', 'Whole course') : tr('Весь курс: 80 тем', 'All 80 topics')}
-          </Text>
+          <Text style={s.link}>{tr('Модули курса', 'Course modules')}</Text>
         </Pressable>
         {due
           ? link(

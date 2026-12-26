@@ -22,7 +22,7 @@ import { acted, arriving, echoOf, isLetter } from './aloud';
 import { keyText } from './answer-text';
 import { Choices } from './Choices';
 import { LessonHead, s } from './design';
-import { dictate, speechFirst } from './dictation';
+import { dictate, phrasePause, spokenAnswer, speechFirst } from './dictation';
 import { PAUSE, THINKING } from './ear';
 import {
   arguable,
@@ -45,7 +45,7 @@ import { useGloss } from './Gloss';
 import { sameWords } from './grade';
 import { focus, release, useKeys } from './keys';
 import { localServer, log as note } from './log';
-import { marks } from './marks';
+import { marks, spokenWords } from './marks';
 import { hasClips, isHeard, needs, type Skill } from './pause';
 import { pictures } from './pictures';
 import { pronunciationFor, rateTake, type Rating } from './pronunciation';
@@ -55,7 +55,7 @@ import { Alone, Frame, Scene, Sheet, Talkers, useBody } from './Scene';
 import { Scroller } from './Scroller';
 import { actors, isGuest, local, type Lang, type Line } from './schema';
 import { Letter, Sentence, SpokenLine } from './Speech';
-import { wordToSpell } from './spelling';
+import { cardInput, wordToSpell } from './spelling';
 import { Spoken } from './Spoken';
 import { completed, framed, isActor, onAir } from './tale';
 import { Troupe } from './Troupe';
@@ -67,7 +67,7 @@ import { Verdict } from './Verdict';
 import { useVoice } from './voice';
 import { clipKey, companion, taskActor } from './voice-profiles';
 import { tracks } from './radio-tracks';
-import { WordAnswer } from './WordAnswer';
+import { savedWordMode, WordAnswer } from './WordAnswer';
 import { tileWord } from './words';
 
 /** An exercise has slid in, and then there is a breath. */
@@ -124,15 +124,17 @@ export function Player({
   cannot,
   expire,
 }: Props) {
-  const { lesson, input, result, log, deadline, preview } = session;
+  const { lesson, result, log, deadline, preview } = session;
   const task = currentTask(session);
   const spelling = wordToSpell(task);
+  const [preferred] = useState(() => (spelling ? savedWordMode() : null));
+  const input = cardInput(session.input, spelling, preferred);
   const tr = (ru: string, en: string) => (lang === 'ru' ? ru : en);
   const { width, height } = useWindowDimensions();
   const wide = useWide();
   const body = useBody();
   const room = useRoom();
-  const [heard, setHeard] = useState('');
+  const [heard, setHeard] = useState<{ text: string; continued?: boolean }>();
   const [rating, setRating] = useState<Rating>();
   const assess = !deadline && lesson.id !== 'jump' && !task.expansion;
   const [keyboardMic, setKeyboardMic] = useState(false);
@@ -151,23 +153,29 @@ export function Player({
     [typing, setTyping] = useState(false);
   const echo = useRef<ReturnType<typeof setTimeout>>(undefined);
   const setInput = (patch: Partial<typeof input>) => {
+    const next = { ...input, ...patch };
     // Typing the same words back must never bring a discarded assessment back.
     if (patch.text !== undefined || patch.mode !== undefined) {
+      delete next.partial;
       voice.forgetTake();
-      setHeard('');
+      setHeard(undefined);
       setRating(undefined);
     }
-    update({ ...session, input: { ...input, ...patch } });
+    update({ ...session, input: next });
   };
   const isOpen = 'sample' in task;
-  const draft = () => (replaceTake.current ? { ...input, text: beforeTake.current } : input);
+  const draft = (): Input =>
+    replaceTake.current ? { ...input, text: beforeTake.current, partial: undefined } : input;
   const voice = useVoice(
     (text) => {
+      if (result || waiting) return;
       const base = draft();
-      const next = dictate(task, base, text);
-      beforeTake.current = base.text;
+      const { input: next, result: match } = spokenAnswer(task, base, text, accepted);
+      if (!base.partial) beforeTake.current = base.text;
       replaceTake.current = false;
-      setHeard(next.text);
+      // The audio of a continuation covers only the last part, not the combined sentence.
+      setHeard({ text: next.text, continued: base.partial });
+      if (match) return answer(match, next);
       update({ ...session, input: next });
     },
     clips,
@@ -178,15 +186,12 @@ export function Player({
           ? (blob, words, signal) =>
               void rateTake(blob, pronunciationFor(task, words, accepted), signal, setRating)
           : undefined,
-      pause: isOpen ? 2 * PAUSE : PAUSE,
-      complete(text) {
-        if (spelling)
-          return sameWords(spelling, text) || (!!task.expansion && sameWords(task.expansion, text));
-        if (task.kind !== 'speak') return false;
-        const { verdict, note } = evaluate(task, { ...input, text, mode: 'keys' }, accepted);
-        // The browser often finds the right ending of the last word a moment later.
-        return verdict === 'correct' && !note;
-      },
+      phrase:
+        'answers' in task && !task.transcribe
+          ? (text) => phrasePause(task, dictate(task, draft(), text).text)
+          : undefined,
+      pause: isOpen ? 2 * PAUSE : undefined,
+      complete: (text) => !!spokenAnswer(task, draft(), text, accepted).result,
       compare(browser, own) {
         const expected =
           task.kind === 'speak' ? task.answers[0] : (task.expansion ?? spelling ?? '');
@@ -293,9 +298,10 @@ export function Player({
   const words = tiles(t);
   const mode = modeOf(t, input);
   const paired = t.kind === 'pairs';
-  const gallery = 'options' in t && t.options.some((o) => typeof o === 'object' && 'shows' in o);
   const oneTap = instant(t) || paired;
   const canCheck = ready(t, input, accepted);
+  const unfinished = input.partial && !result && !voice.listening;
+  const resume = unfinished && voice.canListen;
   const retry = result?.verdict === 'retry';
   const forgot = spelling && retry && !input.text.trim();
   const compare = result?.verdict === 'compare';
@@ -384,7 +390,9 @@ export function Player({
     else submit();
     return true;
   });
-  const withText = !!result || transcript;
+  const repeating = t.kind === 'speak' && !!t.listen;
+  const withText =
+    !!result || transcript || (repeating && (!voice.canSpeak || voice.error === 'audio'));
   const bank =
     isText && mode === 'bank' && 'answers' in t
       ? tileRows(words, t.answers, wide ? 744 : width - 32, room !== 'full' && !wide)
@@ -483,7 +491,7 @@ export function Player({
     ...{ lang, sound, voice, speak },
     onClean: track?.effects ? () => speak(sound, false, true) : undefined,
     // On a phone it is one of the tools under the answers, until the verdict takes their place.
-    onText: unread && (wide || check || timed || result) ? reveal : undefined,
+    onText: unread && (wide || check || timed || result || repeating) ? reveal : undefined,
     note: check ? tr('без балла', 'no point') : undefined,
   });
   /** What the character says. */
@@ -495,7 +503,7 @@ export function Player({
           <Said length={200}>{local(lesson.title, lang)}</Said>
         </Bubble>
       );
-    if (sound && t.listen && withText && !t.transcribe)
+    if (sound && t.listen && withText && !t.transcribe && (!repeating || result))
       return <SpokenLine {...shared} line={sound[0]} onSlow={() => speak(sound, true)} />;
     if (sound) return <Recording {...heardIn(sound)} />;
     if (spoken) return <SpokenLine {...shared} line={spoken} />;
@@ -506,7 +514,7 @@ export function Player({
         word={
           right && 'answers' in t ? (result.answer ?? said(t, input)) : result && keyText(t, lang)
         }
-        small={bank?.small || (!!spelling && !wide && height < 620)}
+        small={bank?.small || (!!spelling && !wide && height < (result ? AIRY : 620))}
       />
     );
   }
@@ -537,19 +545,22 @@ export function Player({
       setTyping(true);
       setInput({ mode: 'keys' });
     }
-    voice.listen();
+    voice.listen(!!input.partial && !replace);
   }
   const oral = speechFirst(t) && !noSpeaking && !t.transcribe;
-  const hasTake = !!heard && heard === input.text;
+  const hasTake = heard?.text === input.text;
+  const review = hasTake && !isOpen && !result && !unfinished && !voice.listening;
+  const showRating =
+    assess && hasTake && !heard?.continued && !unfinished && !review && !voice.listening;
   // The browser can finish a word before the local recorder receives microphone permission.
   // If no final audio chunk arrives, explain why this transcript has no acoustic result.
   useEffect(() => {
-    if (!assess || !hasTake || voice.listening || rating || !voice.canAssess) return;
+    if (!showRating || rating || !voice.canAssess) return;
     const timer = setTimeout(() => setRating({ band: 'unavailable' }), 1500);
     return () => clearTimeout(timer);
-  }, [assess, hasTake, rating, voice.listening, voice.canAssess]);
+  }, [showRating, rating, voice.canAssess]);
   const assessment =
-    hasTake && !voice.listening && assess && mode === 'keys'
+    showRating && mode === 'keys'
       ? (rating ??
         (!localServer || !voice.canAssess ? { band: 'unavailable' as const } : undefined))
       : undefined;
@@ -559,6 +570,23 @@ export function Player({
     else voice.replay();
   }
   const example = 'answers' in t ? t.answers[0] : 'sample' in t ? t.sample : undefined;
+  const showModel = model || (repeating && withText);
+  const hearing = voice.listening
+    ? voice.hearing && voice.hearing !== THINKING
+      ? dictate(t, draft(), voice.hearing).text
+      : voice.hearing
+    : hasTake || unfinished
+      ? input.text
+      : '';
+  const matches =
+    !result && oral && 'answers' in t && hearing && hearing !== THINKING
+      ? spokenWords(hearing, t.answers, showModel)
+      : undefined;
+  // Show the raw transcript under the microphone only if it adds something to the highlighted line.
+  const matched = matches
+    ?.filter((word) => !word.missed)
+    .map((word) => word.text)
+    .join(' ');
   /** Asking for a model before submitting counts as a hint. Listening to yourself does not. */
   function hearExample() {
     if (!example) return;
@@ -633,7 +661,7 @@ export function Player({
         },
         spare: true,
       });
-    if ((hasAudioChoice && !withText) || (unread && !wide))
+    if ((hasAudioChoice && !withText) || (unread && !wide && !repeating))
       all.push({
         icon: 'document-text-outline',
         label: wide ? tr('Показать текст', 'Show text') : tr('Текст', 'Text'),
@@ -644,6 +672,7 @@ export function Player({
       all.push({
         icon: 'volume-mute-outline',
         label: tr('Не могу слушать', 'Can’t listen now'),
+        spare: repeating,
         onPress: () => {
           voice.stop();
           cannot('listen');
@@ -654,7 +683,7 @@ export function Player({
       all.push({
         icon: 'mic-off-outline',
         label: tr('Не могу говорить', 'Can’t speak now'),
-        spare: !!words.length,
+        spare: repeating || !!words.length,
         onPress: () => {
           voice.stop();
           cannot('speak');
@@ -681,22 +710,25 @@ export function Player({
     retry && isText && 'answers' in t
       ? marks(mode === 'bank' ? input.picks.map((i) => words[i]) : [input.text], t.answers)
       : undefined;
-  const action =
-    (oneTap || (aloud && !waiting)) && !result ? undefined : (
-      <MainKey
-        tone={retry ? 'warm' : 'main'}
-        disabled={!result && (!canCheck || waiting || voice.listening)}
-        onPress={submit}
-      >
-        {result
-          ? retry && isOpen
-            ? tr('Исправить', 'Revise')
-            : tr('Дальше', 'Continue')
-          : waiting
-            ? tr('Проверяю…', 'Checking…')
-            : tr('Проверить', 'Check')}
-      </MainKey>
-    );
+  const action = resume ? (
+    <MainKey tone="sound" onPress={listen}>
+      {tr('Договорить', 'Continue speaking')}
+    </MainKey>
+  ) : (oneTap || (aloud && !waiting)) && !result ? undefined : (
+    <MainKey
+      tone={retry ? 'warm' : 'main'}
+      disabled={!result && (!canCheck || waiting || voice.listening)}
+      onPress={submit}
+    >
+      {result
+        ? retry && isOpen
+          ? tr('Исправить', 'Revise')
+          : tr('Дальше', 'Continue')
+        : waiting
+          ? tr('Проверяю…', 'Checking…')
+          : tr('Проверить', 'Check')}
+    </MainKey>
+  );
   /** Most phones have room for three rows of an answer and for the big key too. */
   const airy = height >= AIRY && (bank?.rows ?? 0) < 4;
   const tall =
@@ -705,7 +737,7 @@ export function Player({
     story ||
     (paired && !wide) ||
     (!!bank && (bank.small || bank.rows > 2) && !airy);
-  const inline = tall && !wide && !!action && !result && !tutor.slow;
+  const inline = tall && !wide && !!action && !result && !tutor.slow && !more;
   /** While the learner is typing on a phone, there is no room for anything but the button. */
   const typed = room === 'tight' && !wide && !!action && !bank && !t.transcribe;
   /** Tiles say themselves what to do with them. */
@@ -726,8 +758,8 @@ export function Player({
         id={home ? actors[home] : onStage}
         reduced={reduced}
         lit={!!mood && mood !== 'wrong'}
-        held={!!result && !forgot}
-        size={paired || gallery ? 'low' : tallest ? 'high' : 'usual'}
+        held={!!result && !spelling}
+        size={paired ? 'low' : tallest ? 'high' : 'usual'}
         narrow={narrow}
         figure={talk || paired || pair || letter ? undefined : figure}
         head={
@@ -923,9 +955,16 @@ export function Player({
               </Mixed>
             </View>
           ) : null}
-          {model && !result && example ? (
-            <Text selectable style={s.name}>
-              {example}
+          {matches || (showModel && !result && example) ? (
+            <Text selectable style={s.name} accessibilityLiveRegion="polite">
+              {matches
+                ? matches.map(({ text, missed }, i) => (
+                    <React.Fragment key={i}>
+                      {i ? ' ' : ''}
+                      <Span style={missed ? ui.missing : ui.recognized}>{text}</Span>
+                    </React.Fragment>
+                  ))
+                : example}
             </Text>
           ) : null}
           {!isText || mode === 'bank' ? (
@@ -947,47 +986,57 @@ export function Player({
             />
           ) : spelling && !disabled ? (
             <WordAnswer
-              {...{ lang, input, voice, mode }}
+              {...{ lang, input, voice, mode, hearing }}
               answer={spelling}
               spares={t.kind === 'flash' ? t.spares : undefined}
               say={sounds.word}
               ready={canCheck}
-              heard={hasTake}
+              heard={review}
               onInput={setInput}
               onListen={listen}
               onSubmit={submit}
             />
           ) : forgot || (right && t.transcribe && t.context) ? null : aloud ? (
             <Microphone
-              {...{ lang, listening: voice.listening, hearing: voice.hearing }}
+              lang={lang}
+              listening={voice.listening}
+              hearing={matched && sameWords(matched, hearing) ? '' : voice.hearing}
+              countdown={voice.countdown}
               onPress={listen}
             />
           ) : (
             <Field
               lang={lang}
               inputRef={field}
-              text={
-                voice.hearing === THINKING
-                  ? tr('Разбираю…', 'One moment…')
-                  : voice.hearing
-                    ? dictate(t, draft(), voice.hearing).text
-                    : input.text
-              }
+              text={hearing === THINKING ? tr('Разбираю…', 'One moment…') : hearing || input.text}
               long={isOpen || words.length > 0 || !!(t.transcribe && !t.context)}
               mark={mood}
-              heard={hasTake && !assessment && !isOpen && !voice.listening}
+              heard={review}
               listening={voice.listening}
+              countdown={voice.countdown}
               disabled={waiting}
               onText={(text) => {
                 setKeyboardMic(false);
                 setInput({ text, mode: 'keys' });
               }}
               onSubmit={submit}
-              onListen={t.transcribe ? undefined : listen}
+              onListen={t.transcribe || unfinished ? undefined : listen}
               loud={oral}
             />
           )}
-          {assessment ? (
+          {unfinished ? (
+            <Text style={s.small} accessibilityLiveRegion="polite">
+              {resume
+                ? tr(
+                    'Записана часть фразы. Договори или допиши ответ.',
+                    'Only part of the phrase was recorded. Finish by voice or type the rest.'
+                  )
+                : tr(
+                    'Записана часть фразы. Допиши ответ.',
+                    'Only part of the phrase was recorded. Type the rest.'
+                  )}
+            </Text>
+          ) : assessment ? (
             <PronunciationNote
               rating={assessment}
               lang={lang}
@@ -1013,7 +1062,7 @@ export function Player({
             </Text>
           ) : null}
           {isText &&
-          !spelling &&
+          (!spelling || (voice.canReplay && (unfinished || review))) &&
           mode === 'keys' &&
           !voice.listening &&
           !waiting &&
@@ -1029,7 +1078,11 @@ export function Player({
                   onPress={replay}
                 />
               ) : null}
-              {example && voice.canSpeak && (!isOpen || (!result && voice.canReplay)) ? (
+              {example &&
+              !spelling &&
+              !repeating &&
+              voice.canSpeak &&
+              (!isOpen || (!result && voice.canReplay)) ? (
                 <Pill
                   icon="volume-medium"
                   label={
@@ -1045,7 +1098,7 @@ export function Player({
                 <Pill
                   icon="arrow-undo"
                   label={tr('Отменить диктовку', 'Undo dictation')}
-                  bare={!wide && voice.canReplay}
+                  bare={!wide && (voice.canReplay || width < 375)}
                   onPress={() => {
                     setInput({ text: beforeTake.current });
                   }}
@@ -1086,6 +1139,8 @@ export function Player({
                 : undefined
             }
           />
+        ) : resume ? (
+          <Pill icon="refresh" label={tr('Заново', 'Start over')} onPress={() => beginTake(true)} />
         ) : tutor.slow ? (
           <Pill
             icon="time-outline"
@@ -1097,7 +1152,7 @@ export function Player({
             onPress={tutor.skip}
           />
         ) : typed ? null : (
-          help(inline || (room === 'tight' && !wide))
+          help(inline || (!wide && (more || room === 'tight')))
         )}
       </Foot>
       {tooltip}
@@ -1112,6 +1167,8 @@ const ui = StyleSheet.create({
   wideAnswers: { gap: 16, paddingHorizontal: 8 },
   // Air between the last answer and the verdict.
   done: { paddingBottom: 16 },
+  recognized: { color: c.rightInk, fontWeight: '800', textDecorationLine: 'underline' },
+  missing: { color: c.muted },
   takes: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center' },
   previous: { gap: 4, padding: 14, borderRadius: 16, backgroundColor: c.soft },
   smallPrevious: { paddingVertical: 8, paddingHorizontal: 10 },

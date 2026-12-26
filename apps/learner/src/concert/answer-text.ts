@@ -16,7 +16,7 @@ const names = {
 function optionText(option: Option, lang: Lang) {
   if (typeof option === 'string' || 'ru' in option) return local(option, lang);
   if ('audio' in option) return option.audio;
-  return 'image' in option ? names[option.image] : option.shows;
+  return names[option.image];
 }
 
 /** The right answer in words, whatever the exercise is made of. */

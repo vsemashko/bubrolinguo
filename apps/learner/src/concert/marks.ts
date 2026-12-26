@@ -7,6 +7,12 @@ type Marks = {
   key: { text: string; missed: boolean }[];
 };
 
+/** Once the learner opens the model, keep that exact sentence in place as they speak. */
+export function spokenWords(heard: string, answers: string[], revealed: boolean) {
+  const { key } = marks([heard], revealed ? [answers[0]] : answers);
+  return revealed ? key : key.map((word) => (word.missed ? { text: '___', missed: true } : word));
+}
+
 /** The longest row of words that both have in the same order, as places in either of them. */
 function common(a: string[], b: string[]): [number, number][] {
   const best = Array.from({ length: a.length + 1 }, () => new Array<number>(b.length + 1).fill(0));

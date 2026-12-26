@@ -77,7 +77,7 @@ test('a right translation is read in the words of the learner', () => {
 test('nothing is read after one word, a picture or something the learner has said aloud', () => {
   assert.equal(solved(translation, 'Pasuje'), undefined);
   assert.equal(solved({ ...gap, context: 'Pasuje mi czwartek.' }, ''), undefined);
-  assert.equal(solved({ ...gap, options: [{ shows: 'okienko' }] }, ''), undefined);
+  assert.equal(solved({ ...gap, options: [{ image: 'window' }] }, ''), undefined);
   assert.equal(
     solved({ ...rest, kind: 'speak', prompt: '', answers: ['Pasuje mi.'] }, 'Pasuje mi.'),
     undefined

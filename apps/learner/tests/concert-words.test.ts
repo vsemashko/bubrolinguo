@@ -88,7 +88,6 @@ test('tile speech ignores translations, clock choices, pictures and character cl
     assert.equal(tileWord(option), undefined);
   assert.equal(tileWord('Zdążę.'), 'zdążę');
   assert.equal(tileWord('Pół godziny', true), 'pół godziny');
-  assert.equal(tileWord({ shows: 'mieć na myśli' }), 'mieć na myśli', 'a picture says its word');
 });
 
 /** Lesson sounds whose clips end when the test says so. */

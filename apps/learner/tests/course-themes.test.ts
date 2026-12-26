@@ -176,15 +176,10 @@ test('tapping an inflected phrase can take you back to the full dictionary entry
     assert(formsIn(more.forms![head]).includes(form), form);
 });
 
-test('the cover of a theme is a living picture, of one of its words where it has one, and no two are alike', () => {
+test('every theme has its own illustrated cover from the words it contains', () => {
   for (const t of themes) {
     assert(Object.hasOwn(pictures, t.cover), t.id);
-    // Like proverbs, chat topics borrow a cover when none of their own entries has a picture.
-    assert.equal(
-      t.words.includes(t.cover),
-      t.words.some((w) => Object.hasOwn(pictures, w)),
-      t.id
-    );
+    assert(t.words.includes(t.cover), t.id);
     assert(local(t.title, 'ru') && local(t.title, 'en'));
   }
   assert.equal(new Set(themes.map((t) => t.cover)).size, themes.length);
@@ -209,7 +204,8 @@ test('a word that no unit teaches is in a theme or among the most used, and has 
       [...themes, ...hundreds].some((t) => t.words.includes(pl)),
       pl + ' is in no theme'
     );
-    assert(!Object.hasOwn(pictures, pl), pl);
+    // The native album still needs a sign or a sentence, even for an illustrated word.
+    assert(Object.hasOwn(signs, pl) || Object.hasOwn(scenes, pl), pl);
   }
   const pages = await Promise.all(more.units.map((u) => more.later!(u.id)));
   assert.deepEqual(problemsOf(extra, Object.assign({}, ...pages), more.forms!), []);
@@ -222,12 +218,17 @@ test('a word that no unit teaches is in a theme or among the most used, and has 
   }
 });
 
+test('every dictionary headword has its own illustration with no orphan pictures', () => {
+  const illustrated = Object.keys(pictures).filter((name) => !name.startsWith('practice.'));
+  assert.deepEqual(illustrated.sort(), [...names].sort());
+  assert.equal(new Set(illustrated.map((name) => pictures[name])).size, names.length);
+});
+
 test('every sign stands for one word only, so that nobody takes one for another', () => {
   const extra = more.units.flatMap((u) => u.vocabulary!).map((w) => w.pl);
   const strange = Object.keys(signs).filter((pl) => !extra.includes(pl));
   assert.deepEqual(strange, []);
-  // Nearly all words of the themes have one. The most used ones have it when it says the word, and
-  // nobody can draw a phrase. Whatever has none is seen in its sentence.
+  // Nearly all words of the themes have one. For everything else the fallback is text.
   const drawn = more.units
     .filter(
       (u) =>

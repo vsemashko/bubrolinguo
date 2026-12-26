@@ -31,7 +31,7 @@ export type Theme = {
   /** The hundreds stand on no shelf. */
   section?: Section;
   title: Label;
-  /** The word whose living picture stands for the theme: one of its own, if any of them has one. */
+  /** One of the theme's own words, with the picture shown on its cover. */
   cover: string;
   words: string[];
 };
@@ -93,49 +93,49 @@ const written: Theme[] = [
     id: 'text-short',
     section: 'messages',
     title: bi('Сокращения', 'Chat abbreviations'),
-    cover: 'w ogóle',
+    cover: 'wgl',
     words: own('text-short'),
   },
   {
     id: 'text-slang',
     section: 'messages',
     title: bi('Сленг в компании', 'Slang with friends'),
-    cover: 'na żywo',
+    cover: 'siema',
     words: own('text-slang'),
   },
   {
     id: 'text-react',
     section: 'messages',
     title: bi('Реакции и мемы', 'Reactions and memes'),
-    cover: 'przesłyszeć się',
+    cover: 'to jest złoto',
     words: own('text-react'),
   },
   {
     id: 'text-direct',
     section: 'messages',
     title: bi('Личные сообщения', 'Direct messages'),
-    cover: 'słuchawki',
+    cover: 'wyślij mi głosówkę',
     words: own('text-direct'),
   },
   {
     id: 'text-plans',
     section: 'messages',
     title: bi('Планы и встречи', 'Making plans'),
-    cover: 'plany',
+    cover: 'wyślij pinezkę',
     words: own('text-plans'),
   },
   {
     id: 'text-group',
     section: 'messages',
     title: bi('Группы и соцсети', 'Groups and social media'),
-    cover: 'rozmawiać',
+    cover: 'zróbmy ankietę',
     words: own('text-group'),
   },
   {
     id: 'text-market',
     section: 'messages',
     title: bi('Покупки с рук', 'Local listings'),
-    cover: 'za darmo',
+    cover: 'odbiór osobisty',
     words: own('text-market'),
   },
   {
@@ -270,8 +270,7 @@ const written: Theme[] = [
     id: 'proverbs',
     section: 'phrases',
     title: bi('Пословицы', 'Proverbs'),
-    // No proverb has a living picture: the cover is lent, and the lessons keep to proverbs.
-    cover: 'zasada',
+    cover: 'kto pyta, nie błądzi',
     words: own('proverbs'),
   },
   {

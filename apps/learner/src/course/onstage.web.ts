@@ -1,8 +1,8 @@
 import { useEffect, useLayoutEffect, useState, type RefObject } from 'react';
 import type { ScrollView, View } from 'react-native';
-import { pictures } from '../../../../assets/words/index.mjs';
 import { hasKeys } from '../concert/keys';
-import { cardId } from './album/collection';
+import { pictures } from '../ui/illustrations.web';
+import { cardId } from './labels';
 
 // What is on top moves, and what is under it lies still, so two texts are never read through each
 // other. A page comes up over the album, and at the same speed its picture flies from the card to

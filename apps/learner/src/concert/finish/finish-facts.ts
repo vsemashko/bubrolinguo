@@ -168,7 +168,7 @@ export type Slip = {
 function written(o: Option, lang: Lang) {
   if (typeof o !== 'object') return o;
   if ('image' in o) return;
-  return 'audio' in o ? o.audio : 'shows' in o ? o.shows : local(o, lang);
+  return 'audio' in o ? o.audio : local(o, lang);
 }
 
 /** The exercises that went wrong: what it was about, what would have been right, and why. */
@@ -186,12 +186,10 @@ export function slipsOf(s: Session, lang: Lang): Slip[] {
             ? t.sample
             : undefined;
     const options = 'options' in t ? t.correct.map((i) => t.options[i]) : [];
-    const shows =
-      t.shows ?? options.flatMap((o) => (typeof o === 'object' && 'shows' in o ? o.shows : []))[0];
     const more = {
       // Only a translation is not in Polish.
       polish: !options.some((o) => typeof o === 'object' && 'ru' in o),
-      ...(shows && { shows }),
+      ...(t.shows && { shows: t.shows }),
       ...(t.lines?.length === 1 && !t.fill && { heard: t.lines[0][1] }),
       why,
     };

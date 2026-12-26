@@ -214,8 +214,6 @@ test('a mistake with a picture shows the picture again', () => {
       play(lesson([{ ...gap('a'), context: undefined, ...t } as Task]), ['no', 'yes']).session,
       'ru'
     )[0];
-  const picked = shown({ options: [{ shows: 'okienko' }, { shows: 'próba' }] } as Partial<Task>);
-  assert.deepEqual([picked.shows, picked.text?.[1], picked.polish], ['okienko', 'okienko', true]);
   assert.equal(shown({ shows: 'próba' }).shows, 'próba');
   assert.equal(shown({}).shows, undefined);
   assert.equal(shown({ options: [{ image: 'bus' }, 'x'] } as Partial<Task>).text, undefined);

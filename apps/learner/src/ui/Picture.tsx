@@ -11,7 +11,6 @@ export type PictureProps = {
 };
 
 export const hasPicture = (_name: string) => false;
-export const doubles = (_name: string): readonly string[] | undefined => undefined;
 
 /** Phones have no pictures yet. */
 export const Picture = ({ style }: PictureProps) => <View style={[picture.stage, style]} />;

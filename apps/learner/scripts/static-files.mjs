@@ -17,6 +17,8 @@ const types = {
 };
 /** Everything else is packed already. */
 const texts = new Set(['.html', '.js', '.json', '.css', '.ttf']);
+/** Only content-addressed bundles may come from the previous export. */
+const bundle = /^\/_expo\/static\/(?:[\w-]+\/)*[\w.-]+-[a-f0-9]{6,}\.(js|css)$/;
 
 /** The part of a file that a player asks for. Nothing when it wants all of it. */
 function part(range, size) {
@@ -30,20 +32,25 @@ function part(range, size) {
  * Gives away the files of the exported app. The code is large, so it travels packed. `live`: folders
  * that grow between two exports, by the beginning of their address.
  */
-export function createFiles(root, live = {}) {
+export function createFiles(root, live = {}, previous) {
   const packed = new Map();
   async function smaller(file, { mtimeMs, size }) {
     const known = packed.get(file);
     if (known?.mtimeMs === mtimeMs && known.size === size) return known.body;
-    const body = await pack(await readFile(file));
+    const prepared = /\/(?:index|library)-[a-f0-9]+\.js$/.test(file)
+      ? await readFile(file + '.gz').catch(() => undefined)
+      : undefined;
+    const body = prepared ?? (await pack(await readFile(file)));
     packed.set(file, { mtimeMs, size, body });
     return body;
   }
   return async (req, res) => {
     try {
-      const path = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
+      const url = new URL(req.url, 'http://localhost');
+      const path = decodeURIComponent(url.pathname);
       const lead = Object.keys(live).find((x) => path.startsWith(x)) ?? '/';
-      const base = live[lead] ?? root;
+      // The offline installer verifies the files that shipped with this build.
+      const base = url.search === '?export' ? resolve(root, '.' + lead) : (live[lead] ?? root);
       let file = resolve(base, './' + path.slice(lead.length));
       if (file !== base && !file.startsWith(base + '/')) {
         res.writeHead(403);
@@ -53,7 +60,11 @@ export function createFiles(root, live = {}) {
       if ((await stat(file).catch(() => null))?.isDirectory()) file = resolve(file, 'index.html');
       const kind = extname(file);
       const small = texts.has(kind) && /\bgzip\b/.test(req.headers['accept-encoding'] ?? '');
-      const body = small ? await smaller(file, await stat(file)) : await readFile(file);
+      const read = async (name) => (small ? smaller(name, await stat(name)) : readFile(name));
+      const body = await read(file).catch((error) => {
+        if (error.code !== 'ENOENT' || !previous || !bundle.test(path)) throw error;
+        return read(resolve(previous, '.' + path));
+      });
       const { length } = body;
       const asked = small ? undefined : part(req.headers.range, length);
       if (asked && asked.first > asked.last) {

@@ -6,10 +6,10 @@ import type { Forms } from '../src/course/dictionary.ts';
 import { books } from '../src/course/themes/index.ts';
 import { topic01 } from '../src/course/topic-01/index.ts';
 import { topic02 } from '../src/course/topic-02/index.ts';
-import { courseWords, knownWords } from '../src/course/vocabulary.ts';
+import { courseWords, knownWords, lemmas, wordCounts } from '../src/course/vocabulary.ts';
 import { wordLesson } from '../src/course/word-lesson.ts';
-import { advance, initial, start, type Profile } from '../src/concert/engine.ts';
-import { local, type Task } from '../src/concert/schema.ts';
+import { advance, initial, restore, start, type Profile } from '../src/concert/engine.ts';
+import { local } from '../src/concert/schema.ts';
 
 const topics = [topic01];
 const all = path(topics);
@@ -22,47 +22,73 @@ const after = (n: number, more: Partial<Profile> = {}): Profile => ({
 /** All words, also those that only the themes have. */
 const every = books([topic01, topic02]);
 
-const drawnIn = (tasks: Task[]) =>
-  tasks.filter(
-    (t) => t.kind === 'choice' && t.options.some((o) => typeof o === 'object' && 'shows' in o)
-  );
-
-test('a new word with a clear picture is found among four pictures', () => {
-  const p = after(6);
-  const looks = drawnIn(wordLesson(topics, p, now, () => []).tasks);
-  assert(looks.length >= 4 && looks.length <= 6, 'half of the new words, so the sentences stay');
-  for (const t of looks) {
-    assert(t.kind === 'choice' && typeof t.context === 'string' && t.noGloss?.length === 1);
-    const shown = t.options.map((o) => (typeof o === 'object' && 'shows' in o ? o.shows : ''));
-    assert.equal(new Set(shown).size, 4, t.id + ' ' + shown);
-    assert(!shown.includes(''));
-    const word = knownWords(topics, p).find((w) => w.pl === shown[t.correct[0]])!;
-    assert(local(t.prompt, 'ru').includes(word.pl));
-    assert.deepEqual(
-      word.like.filter((l) => shown.includes(l)),
-      [],
-      t.id + ' has a synonym'
-    );
+test('practice and the dictionary share exercises without picture answers', () => {
+  const p = after(2);
+  const words = courseWords(topics);
+  const sets = practiceSets(topics, p, now);
+  const practice = sets.find((s) => s.lesson.id === 'words')!;
+  assert.equal(practice.count, wordCounts(topics, p, now).due);
+  assert.deepEqual(lemmas(topics)['zajęty'], ['занят', 'busy']);
+  const tasks = words.flatMap((w) => Object.values(w.tasks));
+  assert(tasks.includes(practice.lesson.tasks[0]));
+  for (const { tasks } of courseWords(every)) {
+    assert(!('look' in tasks));
+    for (const t of Object.values(tasks))
+      if ('options' in t)
+        assert(!t.options.some((o) => typeof o === 'object' && 'shows' in o), t.id);
   }
 });
 
-test('an unclear picture is not asked about, and two that fit never stand side by side', () => {
+test('saved picture questions and retries disappear without losing other work', () => {
+  const id = 't01u1w.zajęty.look';
   const p = after(6);
-  assert.equal(drawnIn(wordLesson(topics, p, now).tasks).length, 0);
-  const own = topic01.units[0].vocabulary!.map((w) => w.pl);
-  const [asked, doubles] = [own.slice(0, 9), own.slice(5, -3)];
-  const lookUp = (word: string) => (asked.includes(word) ? doubles : undefined);
-  const looks = drawnIn(wordLesson(topics, p, now, lookUp).tasks);
-  assert(looks.length > 0);
-  for (const t of looks) {
-    assert(t.kind === 'choice');
-    const shown = t.options.map((o) => (typeof o === 'object' && 'shows' in o ? o.shows : ''));
-    const [word] = shown.splice(t.correct[0], 1);
-    assert(asked.includes(word), word);
-    assert(!shown.some((other) => doubles.includes(other)), t.id + ' ' + shown);
-  }
-  const alone = drawnIn(wordLesson(topics, p, now, () => own.slice(2)).tasks);
-  assert.equal(alone.length, 0, 'three pictures are not enough');
+  const lesson = wordLesson(topics, p, now);
+  const session = start(lesson, p);
+  const [kept] = session.queue;
+  const old = { id, kind: 'choice', options: [{ shows: 'zajęty' }], correct: [0] };
+  const saved = {
+    ...session,
+    lesson: { ...lesson, tasks: [old, ...lesson.tasks] },
+    queue: [id, ...session.queue, id],
+    input: { ...session.input, picks: [0] },
+    result: { verdict: 'retry' },
+    log: [{ id, verdict: 'retry' }],
+  };
+  const mistakes = { ...saved, lesson: { ...saved.lesson, id: 'mistakes' }, queue: [id] };
+  const raw = JSON.stringify({
+    ...p,
+    mistakes: [id, kept],
+    sessions: { words: saved, mistakes },
+    last: 'mistakes',
+  });
+  const clean = restore(raw, 'ru');
+  assert.deepEqual(clean.mistakes, [kept]);
+  assert.equal(clean.last, 'words');
+  assert.equal(clean.sessions.mistakes, undefined);
+  assert.deepEqual(clean.sessions.words, JSON.parse(JSON.stringify(session)));
+  assert.deepEqual(restore(JSON.stringify(clean), 'ru'), clean);
+  assert.equal(practiceSets(topics, clean, now)[0].lesson.tasks[0].id, kept);
+});
+
+test('removing a later picture question preserves the current answer and earlier results', () => {
+  const id = 't01u1w.zajęty.look';
+  const p = after(6, { mistakes: [id] });
+  const lesson = wordLesson(topics, p, now);
+  const { session } = advance(p, start(lesson, p), { verdict: 'correct' }, all);
+  const saved = {
+    ...session,
+    lesson: { ...lesson, tasks: [...lesson.tasks, { id }] },
+    queue: [...session.queue, id],
+    input: { ...session.input, picks: [1] },
+    result: { verdict: 'correct' },
+  };
+  const raw = JSON.stringify({ ...p, sessions: { words: saved } });
+  const restored = restore(raw, 'ru').sessions.words;
+  assert.deepEqual(restored.queue, session.queue);
+  assert.deepEqual(restored.input, saved.input);
+  assert.deepEqual(restored.result, saved.result);
+  assert.deepEqual(restored.log, session.log);
+  assert.deepEqual(restored.before?.mistakes, []);
 });
 
 test('an adjective stands among adjectives, so that its ending does not give it away', () => {
@@ -85,16 +111,6 @@ test('the word one has to say in Polish is shown in a picture', () => {
     assert.equal(tasks.meaning.shows, undefined, 'it would give the meaning away');
     assert.equal(tasks.ear.shows, undefined);
   }
-});
-
-test('a wrong picture is among the mistakes', () => {
-  const p = after(1);
-  const clear = () => [];
-  const words = practiceSets(topics, p, now, clear).find((s) => s.lesson.id === 'words')!.lesson;
-  const look = drawnIn(words.tasks)[0];
-  const session = { ...start(words, p), queue: [look.id, ...words.tasks.map((t) => t.id)] };
-  const wrong = advance(p, session, { verdict: 'retry' }, all).profile;
-  assert.equal(practiceSets(topics, wrong, now, clear)[0].lesson.tasks[0].id, look.id);
 });
 
 test('every word has fair exercises', () => {

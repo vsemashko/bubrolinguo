@@ -12,6 +12,10 @@ Speakers are named as in the code: karolina, teodor, rudek, dzejson, professor, 
 
 «На кухне возможны осадки» / “Showers possible in the kitchen”. These are also the last words of the last story.
 
+The path introduces this topic after the first two units of Meetings and plans.
+Keep the five episodes in their original order. When a character uses a phrase
+from a later episode of Meetings, give enough context to understand it here.
+
 ### In short
 
 On a Monday in February a pipe slips off a washing machine in an old house by the river. A month later the tenant and the landlord stand knee-deep in laundry in one small bathroom and argue about who pays. In between, every solution causes the next problem. The flood sends the landlord to the cellar. His warm fur switches off the heating. Back upstairs, he keeps the whole house awake. The night ends in friendship, the friendship in a deal, and the deal leads the landlord straight to the silent washing machine.
@@ -226,7 +230,7 @@ expressions: {
 
 _Zanim_ carries at least half of lessons 1, 3 and 6. The other four need at least three exercises each, better four.
 
-**Comes back from topic 1:** _zdążyć, dopiero, jeszcze, już, od razu, dać znać, dasz radę, pasuje mi._ „Zdążę wrócić, zanim przyjdą goście.”
+**Comes back from topic 1:** _zdążyć, dopiero, jeszcze, już, od razu, dasz radę, pasuje mi._ „Zdążę wrócić, zanim przyjdą goście.” Explain _dać znać_ here when it first appears.
 
 ### Situations
 
@@ -628,7 +632,7 @@ expressions: {
 }
 ```
 
-**Comes back:** _przestać, zacząć_ („Czy mogłabyś przestać śpiewać?”), _w ogóle, zanim, przeszkadzać, chętnie bym…, ale, jeszcze, dopiero, przesłyszeć się_.
+**Comes back:** _przestać, zacząć_ („Czy mogłabyś przestać śpiewać?”), _w ogóle, zanim, przeszkadzać, jeszcze, dopiero, przesłyszeć się_. Introduce _czy mógłby pan_ as a request in its own right. The lesson on _chętnie bym…, ale_ comes later.
 
 ### Situations
 
@@ -811,7 +815,7 @@ expressions: {
 }
 ```
 
-**Comes back:** _czy mogłaby pani, przepraszam, że; zanim; przestać; wcisnąć, dam radę, coś mi wypadło, dzięki, że_. _Kolejka_ from topic 1 meets _kolej_: „Teraz moja kolej. Stoję w tej kolejce od ósmej.”
+**Comes back:** _czy mogłaby pani, przepraszam, że; zanim; przestać; wcisnąć, dam radę, coś mi wypadło_. _Kolejka_ from topic 1 meets _kolej_: „Teraz moja kolej. Stoję w tej kolejce od ósmej.” Explain _dzięki, że_ if used here.
 
 ### Situations
 

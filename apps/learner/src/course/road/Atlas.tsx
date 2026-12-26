@@ -1,10 +1,10 @@
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { s } from '../../concert/design';
 import { local, type Lang } from '../../concert/schema';
 import { web } from '../../ui/motion';
-import { c, display } from '../../ui/paint';
+import { c } from '../../ui/paint';
 import { Text } from '../../ui/Text';
 import { useWide } from '../../ui/Theme';
 import {
@@ -30,67 +30,113 @@ const colors: Record<AtlasState, string> = {
 /** A unit a day, as the plan has it. */
 const DAYS_IN_MONTH = 30.4;
 
-/** The whole course on one sheet: what is done, what is ready, and what is still being built. */
+/** Show one part at a time, with the selected topic open at its units. */
 export function Atlas({
   parts,
   lang,
+  selected,
+  onSelect,
   onGuide,
   onClose,
 }: {
   parts: AtlasPart[];
   lang: Lang;
+  selected: string;
+  onSelect: (id: string) => void;
   onGuide: (unit: AtlasUnit) => void;
   onClose: () => void;
 }) {
   const tr = (ru: string, en: string) => (lang === 'ru' ? ru : en);
   const wide = useWide();
-  const [open, setOpen] = useState<string>();
+  const matches = (t: AtlasTopic) => t.units.some((u) => u.id === selected);
+  const [index, setIndex] = useState(() => parts.findIndex((p) => p.topics.some(matches)));
+  const part = parts[index];
+  const units = part.topics.flatMap((t) => t.units);
+  const available = units.filter((u) => u.unit).length;
+  const [open, setOpen] = useState(() => part.topics.find(matches)?.id);
   const { whole, ready, done } = sums(parts);
   const long = (n: number) => n.toLocaleString(lang === 'ru' ? 'ru' : 'en');
   const months = Math.round(whole.units / DAYS_IN_MONTH);
-  const numbers: [number, string][] = [
-    [whole.topics, tr('тем', 'topics')],
-    [whole.units, tr('разделов', 'units')],
-    [whole.lessons, tr('уроков', 'lessons')],
-    [Math.round(whole.tasks / 1000) * 1000, tr('заданий', 'exercises')],
-  ];
   const legend: [AtlasState, string][] = [
     ['done', tr('Пройдено: ', 'Done: ') + done],
     ['ahead', tr('Готово: ', 'Ready: ') + ready.lessons],
     ['planned', tr('Строится: ', 'To come: ') + long(whole.lessons - ready.lessons)],
   ];
-  const card = (topic: AtlasTopic) => (
-    <TopicCard
-      key={topic.id}
-      {...{ topic, lang }}
-      open={open === topic.id}
-      onPress={() => setOpen(open === topic.id ? undefined : topic.id)}
-      onGuide={onGuide}
-    />
-  );
   return (
-    <Paper lang={lang} width={1080} onClose={onClose}>
+    <Paper
+      lang={lang}
+      width={680}
+      onClose={onClose}
+      header={
+        <Text accessibilityRole="header" style={[s.title, ui.title, wide && ui.wideTitle]}>
+          {tr('Модули курса', 'Course modules')}
+        </Text>
+      }
+    >
       <View style={[ui.page, wide && ui.widePage]}>
-        <View style={{ gap: 4, paddingRight: 48 }}>
-          <Text accessibilityRole="header" style={s.title}>
-            {tr('Весь курс', 'The whole course')}
-          </Text>
-          <Text style={s.text}>
+        <View accessibilityRole="tablist" style={ui.parts}>
+          {parts.map(({ n }, i) => (
+            <Pressable
+              key={n}
+              accessibilityRole="tab"
+              aria-selected={index === i}
+              onPress={() => {
+                setIndex(i);
+                setOpen(parts[i].topics.find(matches)?.id);
+              }}
+              style={({ pressed }) => [
+                ui.part,
+                index === i && ui.chosen,
+                pressed && { opacity: 0.75 },
+              ]}
+            >
+              <Text style={[ui.partText, index === i && ui.onChosen]}>
+                {tr('Модуль ', 'Module ') + n}
+              </Text>
+            </Pressable>
+          ))}
+        </View>
+        <View style={{ gap: 3 }}>
+          <Text style={s.tag}>
+            {local(part.level, lang)} ·{' '}
             {tr(
-              `От уверенного B1 до верхнего B2. По разделу в день – примерно ${months} месяцев.`,
-              `From a solid B1 to upper B2. At a unit a day it takes about ${months} months.`
+              `Доступно ${available} из ${units.length} разделов`,
+              `${available} of ${units.length} units available`
             )}
           </Text>
+          <Text accessibilityRole="header" style={s.title}>
+            {local(part.title, lang)}
+          </Text>
+          <Text style={s.text}>{local(part.doing, lang)}</Text>
         </View>
-        <View style={ui.numbers}>
-          {numbers.map(([n, name]) => (
-            <View key={name} style={ui.number}>
-              <Text style={[ui.digits, wide && ui.wideDigits]}>{long(n)}</Text>
-              <Text style={s.small}>{name}</Text>
-            </View>
+        <View style={{ gap: 10 }}>
+          {part.topics.filter((topic) => topic.ready).length > 1 ? (
+            <Text style={s.small}>
+              {tr(
+                'Номера показывают порядок разделов на пути.',
+                'Unit numbers follow the learning path.'
+              )}
+            </Text>
+          ) : null}
+          {part.topics.map((topic) => (
+            <TopicCard
+              key={topic.id}
+              {...{ topic, lang, selected, onSelect, onGuide }}
+              open={open === topic.id}
+              onPress={() => setOpen(open === topic.id ? undefined : topic.id)}
+            />
           ))}
         </View>
         <View style={{ gap: 10 }}>
+          <Text accessibilityRole="header" style={s.name}>
+            {tr('Весь курс', 'The whole course')}
+          </Text>
+          <Text style={s.small}>
+            {tr(
+              `${whole.topics} тем, ${whole.units} разделов и ${long(whole.lessons)} уроков. По разделу в день – примерно ${months} месяцев.`,
+              `${whole.topics} topics, ${whole.units} units and ${long(whole.lessons)} lessons. About ${months} months at a unit a day.`
+            )}
+          </Text>
           <Mosaic parts={parts} />
           <View style={ui.legend}>
             {legend.map(([state, text]) => (
@@ -99,34 +145,8 @@ export function Atlas({
                 <Text style={s.small}>{text}</Text>
               </View>
             ))}
-            <Text style={s.small}>{tr('Квадратик – один урок.', 'One square is one lesson.')}</Text>
           </View>
         </View>
-        {parts.map((part) => (
-          <View key={part.n} style={{ gap: 14 }}>
-            <View style={{ gap: 3 }}>
-              <Text style={s.tag}>
-                {tr('Часть ', 'Part ')}
-                {part.n} · {local(part.level, lang)}
-              </Text>
-              <Text accessibilityRole="header" style={s.title}>
-                {local(part.title, lang)}
-              </Text>
-              <Text style={s.text}>{local(part.doing, lang)}</Text>
-            </View>
-            {wide ? (
-              <View style={ui.columns}>
-                {[0, 1].map((side) => (
-                  <View key={side} style={ui.column}>
-                    {part.topics.filter((_, i) => i % 2 === side).map(card)}
-                  </View>
-                ))}
-              </View>
-            ) : (
-              <View style={{ gap: 10 }}>{part.topics.map(card)}</View>
-            )}
-          </View>
-        ))}
       </View>
     </Paper>
   );
@@ -154,6 +174,7 @@ function Mosaic({ parts }: { parts: AtlasPart[] }) {
           .map(({ topics }, i) => {
             const built = topics
               .flatMap((t) => t.units)
+              .sort((a, b) => a.n - b.n)
               .flatMap(({ lessons }, x) =>
                 lessons.map(({ state }, y) =>
                   state === 'planned' ? '' : cell(colors[state], x * CELL, y * CELL)
@@ -186,23 +207,34 @@ function TopicCard({
   topic,
   lang,
   open,
+  selected,
+  onSelect,
   onPress,
   onGuide,
 }: {
   topic: AtlasTopic;
   lang: Lang;
   open: boolean;
+  selected: string;
+  onSelect: (id: string) => void;
   onPress: () => void;
   onGuide: (unit: AtlasUnit) => void;
 }) {
   const tr = (ru: string, en: string) => (lang === 'ru' ? ru : en);
   const { n, title, about, units, ready, exam, example } = topic;
+  const heading = useRef<View>(null);
+  useLayoutEffect(() => {
+    // Closing a topic above this one can move the tapped heading out of sight.
+    const node = heading.current as unknown as HTMLElement | null;
+    if (open) node?.scrollIntoView?.({ block: 'nearest' });
+  }, [open]);
   const known = units.some((u) => u.title);
   const lessons = units.flatMap((u) => u.lessons);
   const done = lessons.filter((l) => l.state === 'done').length;
   return (
     <View style={[ui.card, ready && { borderColor: c.rightLine }]}>
       <Pressable
+        ref={heading}
         accessibilityRole="button"
         aria-expanded={open}
         onPress={onPress}
@@ -215,13 +247,10 @@ function TopicCard({
           <Text style={s.name}>{local(title, lang)}</Text>
           <Text style={s.small}>
             {ready
-              ? tr(
-                  `Готово · пройдено ${done} из ${lessons.length}`,
-                  `Ready · ${done} of ${lessons.length} done`
-                )
+              ? tr(`Пройдено ${done} из ${lessons.length}`, `${done} of ${lessons.length} done`)
               : about
-                ? local(about, lang)
-                : tr('Строится', 'To come')}
+                ? tr('В планах · ', 'Planned · ') + local(about, lang)
+                : tr('В планах', 'Planned')}
           </Text>
           {exam ? <Text style={ui.exam}>{tr('тема экзамена B2', 'a B2 exam topic')}</Text> : null}
         </View>
@@ -236,30 +265,54 @@ function TopicCard({
         <View style={ui.units}>
           {example ? <Text style={[s.text, ui.example]}>{example}</Text> : null}
           {known ? (
-            units.map((unit) => (
-              <Pressable
-                key={unit.id}
-                accessibilityRole="button"
-                onPress={() => onGuide(unit)}
-                style={({ pressed }) => [ui.unit, pressed && { backgroundColor: c.soft }]}
-              >
-                <Text style={[ui.digit, ui.order]}>{unit.n}</Text>
-                <View style={ui.grow}>
-                  <Text style={s.text}>{local(unit.title!, lang)}</Text>
-                  {unit.grammar ? (
-                    <Text style={s.small}>
-                      <Polish text={local(unit.grammar, lang)} />
-                    </Text>
+            units.map((unit) => {
+              const selectedUnit = selected === unit.id;
+              const here = unit.lessons.some((l) => l.state === 'now');
+              const name = local(unit.title!, lang);
+              return (
+                <View key={unit.id} style={[ui.unit, selectedUnit && ui.selected]}>
+                  <Pressable
+                    accessibilityRole="button"
+                    accessibilityState={{ selected: selectedUnit }}
+                    accessibilityLabel={tr('Раздел ', 'Unit ') + unit.n + ' · ' + name}
+                    onPress={() => (unit.unit ? onSelect(unit.id) : onGuide(unit))}
+                    style={({ pressed }) => [ui.pick, pressed && { opacity: 0.65 }]}
+                  >
+                    <Text style={[ui.digit, ui.order]}>{unit.n}</Text>
+                    <View style={ui.grow}>
+                      {here ? <Text style={s.link}>{tr('Мой урок', 'My lesson')}</Text> : null}
+                      <Text style={s.text}>{name}</Text>
+                      {!ready && unit.grammar ? (
+                        <Text style={s.small}>
+                          <Polish text={local(unit.grammar, lang)} />
+                        </Text>
+                      ) : null}
+                      {ready ? <Signs unit={unit} /> : null}
+                    </View>
+                  </Pressable>
+                  {unit.unit ? (
+                    <Pressable
+                      accessibilityRole="button"
+                      accessibilityLabel={tr('О разделе · ', 'About this unit · ') + name}
+                      onPress={() => onGuide(unit)}
+                      style={({ pressed }) => [ui.info, pressed && { opacity: 0.65 }]}
+                    >
+                      <Ionicons
+                        accessible={false}
+                        name="information-circle-outline"
+                        size={23}
+                        color={c.main}
+                      />
+                    </Pressable>
                   ) : null}
-                  <Signs unit={unit} />
                 </View>
-              </Pressable>
-            ))
+              );
+            })
           ) : (
             <Text style={s.small}>
               {tr(
-                '5 разделов, 30 уроков. Подробности распишем перед началом части.',
-                '5 units, 30 lessons. The details are written before the part begins.'
+                '5 разделов, 30 уроков. Подробности распишем перед началом модуля.',
+                '5 units, 30 lessons. The details are written before the module begins.'
               )}
             </Text>
           )}
@@ -274,12 +327,11 @@ const Signs = ({ unit: { lessons } }: { unit: AtlasUnit }) => (
   <View style={ui.signs}>
     {lessons.map(({ kind, state }, i) => {
       const { sign, ink, ground } = look(kind, i === lessons.length - 1);
-      const planned = state === 'planned';
       const color = state === 'done' ? c.goldInk : state === 'now' ? c.mainInk : c[ink];
       const body = state === 'done' ? c.gold : state === 'now' ? c.main : c[ground];
       return (
-        <View key={i} style={[ui.sign, planned ? ui.chalk : { backgroundColor: body }]}>
-          <Sign name={sign} size={15} color={planned ? c.muted : color} />
+        <View key={i} style={[ui.sign, { backgroundColor: body }]}>
+          <Sign name={sign} size={15} color={color} />
         </View>
       );
     })}
@@ -287,17 +339,24 @@ const Signs = ({ unit: { lessons } }: { unit: AtlasUnit }) => (
 );
 
 const ui = StyleSheet.create({
-  page: { gap: 26, paddingHorizontal: 16, paddingTop: 22, paddingBottom: 30 },
-  widePage: { gap: 32, paddingHorizontal: 36, paddingTop: 30, paddingBottom: 40 },
-  numbers: { flexDirection: 'row', flexWrap: 'wrap', rowGap: 12 },
-  number: { flexGrow: 1, flexBasis: '22%', minWidth: 80 },
-  digits: { fontSize: 25, lineHeight: 32, ...display, color: c.ink },
-  wideDigits: { fontSize: 38, lineHeight: 46 },
+  title: { paddingLeft: 14, paddingRight: 68, paddingTop: 20, paddingBottom: 14, minHeight: 68 },
+  wideTitle: { paddingLeft: 26, paddingTop: 26, paddingBottom: 20 },
+  page: { gap: 16, paddingHorizontal: 14, paddingBottom: 30 },
+  widePage: { gap: 20, paddingHorizontal: 26, paddingBottom: 32 },
+  parts: { flexDirection: 'row', gap: 3, borderRadius: 16, padding: 4, backgroundColor: c.soft },
+  part: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    minHeight: 40,
+    borderRadius: 12,
+  },
+  chosen: { backgroundColor: c.main },
+  partText: { fontWeight: '800', color: c.muted, fontSize: 14 },
+  onChosen: { color: c.mainInk },
   legend: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 18, rowGap: 4 },
   entry: { flexDirection: 'row', alignItems: 'center', gap: 7 },
   square: { width: 13, height: 13, borderRadius: 4 },
-  columns: { flexDirection: 'row', gap: 14 },
-  column: { flex: 1, gap: 12 },
   card: {
     borderRadius: 20,
     borderWidth: 2,
@@ -321,15 +380,17 @@ const ui = StyleSheet.create({
   exam: { fontSize: 14, lineHeight: 19, fontWeight: '700', color: c.goldText },
   units: { gap: 4, paddingHorizontal: 12, paddingBottom: 14 },
   example: { paddingBottom: 4, fontWeight: '700' },
-  unit: { flexDirection: 'row', gap: 10, padding: 6, borderRadius: 14 },
-  order: { width: 26, textAlign: 'center', paddingTop: 2 },
-  signs: { flexDirection: 'row', gap: 6, marginTop: 6 },
+  unit: { flexDirection: 'row', alignItems: 'center', borderRadius: 14 },
+  pick: { flex: 1, flexDirection: 'row', gap: 6, paddingVertical: 10 },
+  selected: { backgroundColor: c.right },
+  info: { width: 44, height: 44, justifyContent: 'center', alignItems: 'center' },
+  order: { width: 30, textAlign: 'center', paddingTop: 2 },
+  signs: { flexDirection: 'row', gap: 4, marginTop: 6 },
   sign: {
-    width: 28,
-    height: 28,
+    width: 25,
+    height: 25,
     borderRadius: 14,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  chalk: { borderWidth: 1.5, borderStyle: 'dashed', borderColor: c.edge },
 });

@@ -15,7 +15,7 @@ import { motion, web } from '../../ui/motion';
 import { c } from '../../ui/paint';
 import { useWide } from '../../ui/Theme';
 import { useWayBack } from '../../ui/useWayBack';
-import { noRing } from '../album/WordParts';
+import { noRing } from '../Example';
 import { isIdle } from '../onstage';
 
 /** A sheet of paper over the road. On a phone it comes up from below, on a laptop it floats. */
@@ -24,6 +24,7 @@ export function Paper({
   width,
   onClose,
   onEnter = onClose,
+  header,
   foot,
   children,
 }: {
@@ -33,6 +34,8 @@ export function Paper({
   onClose: () => void;
   /** What Enter does, when nothing on the sheet has the keyboard. */
   onEnter?: () => void;
+  /** Keeps the close button clear of controls that scroll underneath it. */
+  header?: ReactNode;
   foot?: ReactNode;
   children: ReactNode;
 }) {
@@ -68,6 +71,7 @@ export function Paper({
             wide ? motion.appear : motion.rise,
           ]}
         >
+          {header}
           <ScrollView style={ui.scroll}>{children}</ScrollView>
           <View style={ui.close}>
             <Close label={lang === 'ru' ? 'Закрыть' : 'Close'} onPress={onClose} floats />

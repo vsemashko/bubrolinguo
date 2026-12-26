@@ -1,7 +1,7 @@
 import React from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { local, type Actor, type Lang } from '../../concert/schema';
+import { local, type Lang } from '../../concert/schema';
 import { s } from '../../concert/design';
 import { Key, Pill, type Glyph } from '../../ui/Key';
 import { motion, web } from '../../ui/motion';
@@ -14,30 +14,9 @@ import { themesWith } from '../themes/index';
 import { kindOf } from './paradigm';
 import type { Word } from '../vocabulary';
 
-/** Who reads single words and phrases: a voice from the radio. */
-export const READER: Actor = 'karolina';
+export { Marked, READER, noRing } from '../Example';
 /** Says a text aloud. */
 export type Say = (text: string, slow?: boolean) => void;
-/**
- * A page takes the keyboard when it opens, and needs no ring for that. This is not in a style sheet,
- * because there the ring of index.html would win.
- */
-export const noRing = web({ outlineStyle: 'none' });
-
-/** Polish text with one form in colour. The form stands between asterisks. */
-export const Marked = ({ text }: { text: string }) => (
-  <>
-    {text.split('*').map((part, i) =>
-      i % 2 ? (
-        <Span key={i} style={ui.form}>
-          {part}
-        </Span>
-      ) : (
-        part
-      )
-    )}
-  </>
-);
 
 /** All themes in which a word stands. Each of them opens. */
 export function InThemes({
@@ -187,7 +166,6 @@ const ui = StyleSheet.create({
   },
   pressed: { transform: [{ scale: 0.95 }] },
   themeName: { fontSize: 15, lineHeight: 20, fontWeight: '700', color: c.soundText },
-  form: { color: c.fresh, fontWeight: '800' },
   inside: {
     position: 'absolute',
     left: 0,

@@ -27,8 +27,9 @@ Tailscale names in the request with the one signed in here.
 - When two devices have both gone on, the browser puts it together
   ([merge.ts](src/concert/merge.ts)). It remembers the copy both had when they last met, so
   it knows what is new and what has been removed. Finished lessons, first results and
-  known words only ever grow. An open lesson goes on where it has got furthest, and closes
-  where it was finished elsewhere.
+  known words only ever grow. When two devices have different versions of the path,
+  a lesson taken for credit takes priority over a preview. Otherwise an open lesson
+  resumes at the furthest answer and closes when finished elsewhere.
 - A page that is left open keeps still until somebody touches it: otherwise it would read aloud what
   is being answered on the phone.
 - The first change of a day leaves the progress of the day before as `2026-12-27.json`, for 14 days.
@@ -40,6 +41,14 @@ Tailscale names in the request with the one signed in here.
 
 ### Lessons
 
+- [The route](src/course/course.ts) starts each topic with its first two units together.
+  Each new pair is followed by one unit from each earlier unfinished topic, newest
+  first. Up to four topics overlap. The remaining topics take turns until the
+  module is complete. Keep units in story order in each topic file. Use stable
+  lesson IDs for progress, since adding a topic can move a unit to a new position.
+- Reviews use earlier units on this path. When two exercises have the same priority,
+  a unit that has contributed fewer exercises wins. The one-week memory check still
+  covers a single completed topic.
 - Lessons are data in [topic-01](src/course/topic-01/) and [topic-02](src/course/topic-02/). A unit has six short ones, ten
   exercises in each apart from the story and radio. `npm test` checks every unit:
   counts, the mix of exercises, buildable tiles, both languages and both genders.
@@ -106,8 +115,12 @@ Tailscale names in the request with the one signed in here.
   Dedicated listening practice and radio wait for later. Opening either ends the
   listening pause. **Can't speak now** has its own 15-minute pause.
 - Words of an answer can be dragged to another place in it.
-- A typed answer may have one wrong letter in a word, unless that makes another
-  word: `włącz` is not a slip in `wyłącz`. The pairs are in `src/concert/twins.ts`.
+- In typed translations the grader allows one letter edit in a word of at least
+  four letters, up to one affected word per three words with a minimum of one.
+  The grader checks word pairs in `src/concert/twins.ts` in both directions so
+  that e.g. `spać` and `spaść` stay distinct. Omitted Polish marks are treated
+  separately. A wrong form that earns a correction in a sentence can still fail
+  a gap or single-word exercise.
 
 ### Words
 
@@ -121,10 +134,19 @@ Tailscale names in the request with the one signed in here.
   [word-forms.py](scripts/word-forms.py). After new exercises run
   [word-twins.py](scripts/word-twins.py). Both use the grammatical dictionary SGJP
   through Morfeusz 2 and say at the top how to install it. Then run prettier.
-- Every word of a unit has a living picture in `assets/words/`, drawn in code. `clear.mjs`
-  names the ones that two strangers matched with their words without a doubt, and
-  the pictures one could take for them. An exercise asks only about a clear picture,
-  and a double never stands beside it.
+- Every dictionary entry on the web has a living picture in [assets/words](../../assets/words/).
+  Unit pictures and the practice hub load with the path. The rest load with the dictionary.
+  Register a new drawing under its exact Polish headword in [themes](../../assets/words/themes/).
+  Its `draw(t, k)` returns one SVG frame on a 480 × 360 stage. Choose a readable `still` for
+  small cards and reduced motion. For a phrase or a function word, illustrate the example
+  without writing out the answer. The same picture appears in all themes that share the entry.
+  Check the picture at phone width and at the loop boundary. The browser restores the still
+  when the tab is hidden or the learner turns on reduced motion. The [picture tests](tests/word-pictures.test.ts)
+  check for repeated frames across words, missing motion and conflicting SVG identifiers.
+  On a small screen, a long name can sit below its picture. A highlighted expression can span
+  several lines inside a speech bubble.
+  Pictures illustrate prompts and dictionary entries. Learners recognise words
+  in sentences or by ear and choose text answers.
 - The **Practice hub** (Центр занятий) is beside the path and never moves it: the
   learner’s mistakes, words, dictations and dialogues by ear, phrases aloud, and
   finished stories, radio and calls. A mistake leaves the list once it is solved at
@@ -142,11 +164,13 @@ Tailscale names in the request with the one signed in here.
   [word-lesson.ts](src/course/word-lesson.ts) keeps the order of lessons already in progress.
 - Each group of up to five words has one recall card. A new word appears in writing
   before its card. **Type or speak**, **Letters** and, for expressions, **Words**
-  share a draft, a **Check** button and a memory entry. Dictation starts with the
-  microphone in the field and the transcript stays editable. Without a speech
-  service, use keyboard dictation.
-- [WordAnswer](src/concert/WordAnswer.tsx) opens an expression with the word tiles
-  from the lesson player. Up to four words lie among four false tiles, longer ones
+  share a draft and a memory entry. Dictation starts with the microphone in the
+  field. A full spoken match is checked automatically. Without a speech service,
+  use keyboard dictation and press **Check**.
+- [WordAnswer](src/concert/WordAnswer.tsx) defaults to word tiles for expressions.
+  Selecting a method saves it locally. A resumed draft keeps its own method, and a
+  single word falls back to **Type or speak** when **Words** is selected.
+  Up to four words lie among four false tiles, longer ones
   among three. [decoys.ts](src/course/decoys.ts) takes them from other forms of the
   same words, other prepositions and neighbours in the theme. Tests check that none
   is accepted, but not that none makes good Polish. So read the tiles of new phrases
@@ -163,8 +187,8 @@ Tailscale names in the request with the one signed in here.
   [themes/index.ts](src/course/themes/index.ts), and each stands in one of nine sections. A word is
   in every theme that it fits: those written for another place come from `themes/also.ts`. The page
   of a word names all its themes, and a tap opens one. What a theme brings itself, because no lesson has it, is in `themes/parts/<theme>.ts`: the words, a
-  sentence with a gap for each, and a sign until somebody draws a picture. Without a good sign the
-  word is shown in its sentence. The pages are in
+  sentence with a gap for each, and a sign for native cards. Without a good sign the native
+  card shows the word in its sentence. The pages are in
   `themes/dictionary/<theme>.ts` and the translations of all sentences in `themes/words.ts`.
   After new words run `word-forms.py themes` and `word-twins.py`. Once a unit teaches one of
   these words, take it out of the part and leave its name in the theme. The themes have no
@@ -178,13 +202,12 @@ Tailscale names in the request with the one signed in here.
   first noun changes.
 - **Slang and chats** groups 140 entries by use. Each `text-*` theme has two
   ten-card sets. Short examples show who is writing to whom. A usage note
-  explains tone or gives a neutral alternative. Themes without an illustrated
-  word borrow a cover without adding that word to the lesson.
+  explains tone or gives a neutral alternative. Each theme uses one of its own words as its cover.
 - Set `expansion` on a written shortcut to its Polish equivalent. Search finds
   that wording and the headword. Instead of asking learners to recognise a
   written code by ear, the lesson asks for the equivalent in Polish and shows
   both columns of the matching exercise as text. The recall card accepts the
-  listed chat spellings. Dictating the full phrase produces an editable
+  listed chat spellings. Dictating the full phrase submits the corresponding
   shortcut. Set `readingInText` if an example needs another reading, as
   with *pe wu* in *napisz na PW*. Keep slang that people pronounce normally
   as regular vocabulary.
@@ -228,11 +251,19 @@ Tailscale names in the request with the one signed in here.
 - Characters, their homes, the road and the word pictures are SVG drawn by code:
   `assets/mascots/`, `assets/scenery/`, `assets/words/`. The native app has fewer of
   them, because it has no SVG.
-- The road shows the whole first part of the course. What is not ready comes from
-  [plan.ts](src/course/plan.ts), the course plan as data in both languages, and is marked
-  as a building site. A topic that is ready takes the place of the planned one with the same
-  number by itself, see [atlas.ts](src/course/atlas.ts). A press on a house opens the guide
-  of its unit, and a press on the sign of a topic shows all four parts on one sheet.
+- Each module has one continuous path. [roadPage](src/course/atlas.ts) shows
+  available units in learning order. The blue sign follows the unit in view.
+  It opens the outline grouped by topic according to [plan.ts](src/course/plan.ts).
+  Unit numbers match the path and restart at one in each module. The book opens
+  the unit guide. Browsing leaves progress alone.
+- The road keeps the layout of distant units and draws their scenery as they
+  approach the screen. The current lesson and incoming call remain measurable.
+  [CourseScreen](src/course/CourseScreen.tsx) loads the [dictionary and practice
+  materials](src/course/library.ts) separately when needed. The offline copy
+  includes them. During installation, the worker requests course audio with
+  `?export` so its checksums match the build even as new recordings arrive.
+  Online lessons still use the live list. The server keeps hashed scripts from one prior export so a
+  page opened during an update can still finish loading.
 - During an exercise a character does something that fits it: reads, builds, listens,
   writes. After an answer it stays glad or sorry until the learner goes on. Which
   scene comes next is decided in [show.ts](src/mascots/show.ts).
@@ -247,6 +278,20 @@ Tailscale names in the request with the one signed in here.
 
 ### Speech and writing
 
+- **Practice hub → Speaking** selects up to five single sentences of at most six
+  words and 50 characters. Repeat each by ear, then recall it from its translation.
+  The listening round has separate task IDs so that repeating a model does not
+  count as independent recall. A listening pause skips straight to the translations.
+  Matched words are highlighted and the remaining words stay hidden until requested.
+- In fixed-answer exercises allow eight seconds for speech to start, three seconds
+  of silence for repetition or a full-length mismatch, and five for an unfinished
+  translation. The bar appears after two seconds of silence and resets on speech.
+  The local recorder measures sound. Without that meter the browser uses speech
+  events and changes in the transcript. Tap **Stop** to end a take immediately.
+- A shorter accepted answer still counts. Otherwise a take with fewer words than
+  the model is saved as an unfinished draft. **Continue speaking** appends to it,
+  **Start over** replaces it, and typing re-enables manual checking. A phrase
+  completed across recordings has no single audio clip to score for pronunciation.
 - **Speak** starts Polish dictation directly from a word bank. The microphone
   inside a field does the same. A short answer is replaced on a new take. A free
   answer grows by one sentence at a time. **Undo dictation** restores the text
@@ -375,9 +420,11 @@ for signal and abstention tests.
   ignores. The local server finds it by itself. A sentence takes about 1.5 seconds. The
   model loads when an exercise that can be spoken opens, and leaves the memory after
   fifteen idle minutes.
-- The browser's recognition can show words as they are said. A matching phrase
-  on a speaking exercise or card can finish recording early. Other phrases wait for
-  Whisper when available. Lesson answers stay editable until **Check**. Video calls
+- The browser can show words as they are said. For exercises with a fixed set
+  of answers, a full match stops recording and submits the answer immediately.
+  This includes accepted variants. Otherwise the app waits for Whisper when
+  available and applies the same check to its transcript. Free replies and
+  answers that need corrections stay editable until **Check**. Video calls
   have their own hands-free turn taking.
 - The local Whisper service discards audio after transcription. In fixed speaking
   drills and word cards, the local comparison log keeps the two transcripts when
@@ -563,7 +610,8 @@ as separate cues in one Sound take, trimmed and leveled as mono WAVs.
 
 With Whisper installed, see [Speech](#speech), it takes the dictation.
 Browser dictation is started only on request, may depend on the browser vendor's speech service
-and fills an editable text field. Keyboard input is always available. On
+and checks a matching answer automatically. Other transcripts stay editable.
+Keyboard input is always available. On
 native devices, use keyboard dictation. Native clips use the configured
 media server. The player grades words and meaning. The optional [pronunciation
 comparison](#pronunciation) is separate.

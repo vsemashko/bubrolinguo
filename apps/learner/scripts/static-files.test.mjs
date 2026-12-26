@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { gunzipSync } from 'node:zlib';
+import { gunzipSync, gzipSync } from 'node:zlib';
 import { createFiles } from './static-files.mjs';
 
 const script = 'const words = ["okienko"];'.repeat(400);
@@ -89,6 +89,45 @@ test('a new export is seen at once, and a name with a hash is loaded once', asyn
   assert.match(String(gunzipSync((await get('/', all)).body)), /Bubrolinguo 2/);
 });
 
+test('a page opened during an export can still load its hashed scripts, never old HTML', async () => {
+  const previous = join(folder, 'dist-old');
+  const scripts = join(previous, '_expo/static/js/web');
+  mkdirSync(scripts, { recursive: true });
+  const url = '/_expo/static/js/web/__common-' + 'e'.repeat(32) + '.js';
+  writeFileSync(join(previous, url), script);
+  writeFileSync(join(previous, 'gone.html'), 'old page');
+  writeFileSync(join(previous, 'app-61cdd6.js'), 'not a chunk');
+  writeFileSync(join(scripts, 'app.js'), 'not hashed');
+  writeFileSync(join(scripts, 'app-61cdd6.html'), 'old page');
+  const from = createFiles(root, {}, previous);
+  const packed = await get(url + '?again', { 'accept-encoding': 'gzip' }, from);
+  assert.equal(packed.status, 200);
+  assert.equal(String(gunzipSync(packed.body)), script);
+  assert.equal(String((await get(url, {}, from)).body), script);
+  for (const name of [
+    '/gone.html',
+    '/app-61cdd6.js',
+    '/_expo/static/js/web/app.js',
+    '/_expo/static/js/web/app-61cdd6.html',
+    '/_expo/static/..%2f..%2fapp-61cdd6.js',
+  ])
+    assert.equal((await get(name, {}, from)).status, 404, name);
+  mkdirSync(join(root, '_expo/static/js/web'), { recursive: true });
+  writeFileSync(join(root, url), 'current');
+  assert.equal(String((await get(url, {}, from)).body), 'current');
+});
+
+test('the first request reuses the gzip bytes prepared at export', async () => {
+  const url = '/_expo/static/index-' + 'b'.repeat(32) + '.js';
+  const packed = gzipSync(script, { level: 1 });
+  writeFileSync(join(root, url), script);
+  writeFileSync(join(root, url + '.gz'), packed);
+  const sent = await get(url, { 'accept-encoding': 'gzip' });
+  assert.deepEqual(sent.body, packed);
+  assert.equal(sent.head['Content-Type'], 'text/javascript');
+  assert.equal(String((await get(url)).body), script);
+});
+
 test('recordings are heard as soon as they are made, without a new export', async () => {
   const made = join(folder, 'public/course-audio');
   mkdirSync(made, { recursive: true });
@@ -99,6 +138,9 @@ test('recordings are heard as soon as they are made, without a new export', asyn
   writeFileSync(join(made, 'index.json'), '{"new":1}');
   const { status, head, body } = await get('/course-audio/index.json', {}, live);
   assert.deepEqual([status, head['Cache-Control'], String(body)], [200, 'no-cache', '{"new":1}']);
+  const snapshot = await get('/course-audio/index.json?export', {}, live);
+  assert.equal(String(snapshot.body), '{"old":1}');
+  assert.equal((await get('/course-audio/..%2findex.html?export', {}, live)).status, 403);
   assert.match(String((await get('/', {}, live)).body), /Bubrolinguo/);
   assert.equal((await get('/course-audio/..%2f..%2fsecret.json', {}, live)).status, 403);
 });

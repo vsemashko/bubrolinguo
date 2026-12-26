@@ -1,15 +1,16 @@
 import React, { useCallback, useMemo, useRef, type RefObject } from 'react';
-import { StyleSheet, View, type LayoutChangeEvent } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import { town } from '../../../../../assets/scenery/town.mjs';
 import { pool } from '../../../../../assets/scenery/land.mjs';
 import { progress, type Profile } from '../../concert/engine';
 import { actors, local, type Lesson } from '../../concert/schema';
 import { late, web } from '../../ui/motion';
 import { Aside } from './Aside';
 import { Thing, Verge, Waiting } from './Beside';
-import { Calling } from './Calling';
+import { Incoming } from './Calling';
 import { callState, finished, isWhole, type Unit } from '../course';
 import { Drawn } from './Drawn';
-import { gapUnder, Home, homeHeight } from './Home';
+import { Home, homeHeight } from './Home';
 import { flat, Land, type Reach } from './Land';
 import {
   actionOf,
@@ -32,23 +33,25 @@ import {
   type Way,
 } from './road.ts';
 import { Lane, LANE, RoadLine } from './RoadLine';
-import type { Scroller } from './scrolling';
 import { Stone } from './Stone';
-import { Valance } from './Valance';
+import { useNear } from '../onstage';
+import type { Scroller } from './scrolling';
 
 /** What the page has to find when it opens. */
 export type Places = Record<'stone' | 'home' | 'call' | 'fresh', RefObject<View | null>>;
 /** After a lesson its stone is stamped first, and then the way to the next one opens. */
 const LATE = 760;
-/** The hill of a house begins behind it. The last hill before it goes on for a while under it. */
-const HILL = 110;
+/** The hill of a house begins behind it. */
+const HILL = 86;
 const HILLTOP = 44;
-export const UNDER = HILL + HILLTOP + 40;
+const UNDER = HILL + HILLTOP + 40;
 /** One unit: a house, the road with its stones, and what stands beside it. */
 export function Stretch({
   unit,
+  scroller,
+  initial,
+  first,
   n,
-  last,
   place,
   profile,
   next,
@@ -58,21 +61,19 @@ export function Stretch({
   reach,
   wide,
   places,
-  scroller,
   ringing,
-  far,
   behind,
   now,
   reduced,
   onOpen,
   onGuide,
-  onAtlas,
-  onLayout,
 }: {
   unit: Unit;
-  /** Its number in the topic. After the last one comes no house. */
+  scroller: Scroller;
+  initial: boolean;
+  first: boolean;
+  /** Its number in the module. */
   n: number;
-  last: boolean;
   /** Its place on the whole road. */
   place: number;
   profile: Profile;
@@ -84,33 +85,35 @@ export function Stretch({
   reach: Reach;
   wide: boolean;
   places: Places;
-  scroller: Scroller;
   /** The call of this unit is the one that has just begun to ring. */
   ringing: boolean;
-  /** Nobody can see it yet. It takes its place and is drawn later. */
-  far: boolean;
   /** The learner has gone on from here, perhaps without a lesson that had to wait. */
   behind: boolean;
   now: Date;
   reduced?: boolean;
   onOpen: (l: Lesson) => void;
-  /** What the unit is about, and the whole course. */
+  /** What the unit is about. */
   onGuide: () => void;
-  onAtlas: () => void;
-  onLayout?: (e: LayoutChangeEvent) => void;
 }) {
   const { lang, completed, sessions, stats } = profile;
   const tr = (ru: string, en: string) => (lang === 'ru' ? ru : en);
   const { lessons, call, extra } = unit;
   const host = hostOf(unit);
   const current = lessons.findIndex((l) => l.id === next?.id);
+  const section = useRef<View>(null);
+  const near = useNear(section, scroller, initial || ringing);
+  // Keep the current lesson and call measurable for the return shortcut.
+  const draw = near || current >= 0 || ringing;
   const whole = isWhole(unit, profile);
   const done = finished(unit, profile).length;
   const state = whole ? 'done' : current >= 0 || done ? 'now' : 'ahead';
   const beside = !!(call || extra);
   const id = next?.id;
-  const way = useMemo(() => wayOf(unit, place, width, id), [unit, place, width, id]);
-  const spots = useMemo(() => grass(way, width, current), [way, width, current]);
+  const way = useMemo(() => wayOf(unit, place, width, id, !draw), [unit, place, width, id, draw]);
+  const spots = useMemo(
+    () => (draw ? grass(way, width, current) : []),
+    [way, width, current, draw]
+  );
   /** What stands beside the column: along the road, and along the way to the next house. */
   const [beyond, after] = useMemo(() => {
     const row = place * 4;
@@ -134,9 +137,13 @@ export function Stretch({
   const winter = isWinter(now.getMonth());
   const things = thingsFor(place, now.getMonth());
   const title = local(unit.title, lang);
-  const own = useRef<View>(null);
-  const house = current >= 0 ? places.home : own;
-  const states = lessons.map((l) => stateOf(l.id, { completed, next: next?.id }, canOpen(l)));
+  const sky = useCallback(
+    (scope: string) => town(scope, reach.width, { winter }),
+    [reach.width, winter]
+  );
+  const states = draw
+    ? lessons.map((l) => stateOf(l.id, { completed, next: next?.id }, canOpen(l)))
+    : [];
 
   function stone(l: Lesson, i: number) {
     const session = sessions[l.id];
@@ -170,7 +177,7 @@ export function Stretch({
 
   const about = callState(unit, profile);
   /** A call that was not answered goes on waiting, but it does not ring for ever. */
-  const calls = !!call && !far && (ringing || about === 'begun');
+  const calls = !!call && (ringing || about === 'begun');
   function calling(l: Lesson) {
     const [tag, action] = {
       rings: [tr('Видеозвонок', 'Video call'), tr('Ответить', 'Answer')],
@@ -181,19 +188,14 @@ export function Stretch({
     const open = () => onOpen(l);
     if (calls)
       return (
-        <View ref={places.call}>
-          <Calling
-            lesson={l}
-            rings={about !== 'begun'}
-            tag={about === 'begun' ? tag : tr('Видео', 'Video')}
-            {...{ action, lang, wide, reduced }}
-            onOpen={open}
-          />
+        <View ref={ringing ? places.call : undefined}>
+          <Incoming lesson={l} held={about === 'begun'} {...{ lang, wide, reduced, onOpen }} />
         </View>
       );
     return (
       <Aside
-        {...{ lesson: l, tag, action, lang, far }}
+        {...{ lesson: l, tag, action, lang }}
+        far={!draw}
         done={about === 'done'}
         short={about === 'later' || about === 'done'}
         onOpen={open}
@@ -202,8 +204,13 @@ export function Stretch({
   }
 
   return (
-    <View style={flat} onLayout={onLayout}>
-      {far ? null : (
+    <View style={flat} ref={section}>
+      {first && draw ? (
+        <View pointerEvents="none" style={[ui.sky, { left: -reach.left }]}>
+          <Drawn art={sky} width={reach.width} height={170} />
+        </View>
+      ) : null}
+      {draw ? (
         <Land
           {...{ reach, winter, hills }}
           column={width}
@@ -211,15 +218,12 @@ export function Stretch({
           top={HILL}
           bottom={-UNDER}
         />
-      )}
-      <Valance
-        {...{ house, scroller, title, reach, width, wide, onGuide, onAtlas }}
-        host={actors[host]}
-        number={n + 1}
-        steps={states}
-      />
-      <View ref={house} style={[ui.home, { height: homeHeight(wide) }]}>
-        {far ? null : (
+      ) : null}
+      <View
+        ref={current >= 0 ? places.home : undefined}
+        style={[ui.home, { height: homeHeight(wide) }]}
+      >
+        {draw ? (
           <Home
             host={actors[host]}
             tag={tr('Раздел ', 'Unit ') + (n + 1)}
@@ -230,7 +234,7 @@ export function Stretch({
             about={tr('О разделе', 'About it')}
             onPress={onGuide}
           />
-        )}
+        ) : null}
       </View>
       <View
         style={[
@@ -244,7 +248,7 @@ export function Stretch({
           !!fresh && late(LATE),
         ]}
       >
-        {far ? null : (
+        {draw ? (
           <View style={{ width, height: way.height }}>
             {current < 0 ? null : <Pool {...{ way, width }} now={current} />}
             <RoadLine
@@ -256,7 +260,7 @@ export function Stretch({
             {way.stands.map(bend)}
             {lessons.map(stone)}
           </View>
-        )}
+        ) : null}
       </View>
       {beside ? (
         <>
@@ -268,13 +272,16 @@ export function Stretch({
               wide && !calls && ui.pair,
             ]}
           >
-            <View style={[ui.lane, { left: lane - LANE / 2 }]}>
-              <Lane walked={behind} />
-            </View>
+            {draw ? (
+              <View style={[ui.lane, { left: lane - LANE / 2 }]}>
+                <Lane walked={behind} />
+              </View>
+            ) : null}
             {call ? calling(call) : null}
             {extra ? (
               <Aside
                 lesson={extra}
+                far={!draw}
                 tag={tr('По желанию', 'Optional')}
                 action={local(
                   actionOf(stats?.[extra.id] ? 'done' : 'now', sessions[extra.id]),
@@ -282,14 +289,18 @@ export function Stretch({
                 )}
                 done={!!stats?.[extra.id]}
                 short
-                {...{ lang, far }}
+                lang={lang}
                 onOpen={() => onOpen(extra)}
               />
             ) : null}
           </View>
-          <View style={{ height: tail[1].y + (last ? 0 : gapUnder(winter)) }}>
-            <RoadLine line={tail} width={width} walked={behind ? 1 : 0} />
-            {far ? null : <Verge {...{ width, winter }} far={after} height={tail[1].y} />}
+          <View style={{ height: tail[1].y }}>
+            {draw ? (
+              <>
+                <RoadLine line={tail} width={width} walked={behind ? 1 : 0} />
+                <Verge {...{ width, winter }} far={after} height={tail[1].y} />
+              </>
+            ) : null}
           </View>
         </>
       ) : null}
@@ -314,6 +325,7 @@ function Pool({ way, now, width }: { way: Way; now: number; width: number }) {
 }
 
 const ui = StyleSheet.create({
+  sky: { position: 'absolute', top: 0, height: 170, overflow: 'hidden', zIndex: -1 },
   home: { zIndex: 2 },
   // The browser does not draw a road that is out of sight. It goes from edge to edge of the page, so
   // that nothing beside the road is cut.

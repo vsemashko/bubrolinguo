@@ -315,6 +315,8 @@ export function WordPage({
 const Later = ({ children }: { children: ReactNode }) =>
   useDeferredValue(true, false) ? children : null;
 
+// On a small phone a fixed overlap would hide the feet of a character in a 4:3 picture.
+const overlap = 'min(28px, 5vw)';
 const ui = StyleSheet.create({
   // The album is hidden under it. While the sheet comes up, one sees it around the picture.
   open: web({ backgroundColor: 'transparent' }),
@@ -332,6 +334,11 @@ const ui = StyleSheet.create({
     paddingHorizontal: 16,
     borderTopLeftRadius: 28,
     borderTopRightRadius: 28,
+    ...web({
+      marginTop: `calc(-1 * ${overlap})`,
+      borderTopLeftRadius: overlap,
+      borderTopRightRadius: overlap,
+    }),
     backgroundColor: c.page,
     boxShadow: '0 -8px 24px rgba(16,32,24,0.14)',
   },

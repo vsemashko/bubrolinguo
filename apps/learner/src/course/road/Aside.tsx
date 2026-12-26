@@ -27,9 +27,9 @@ export function Aside({
   action,
   lang,
   done,
+  far,
   short,
   wayOn,
-  far,
   onOpen,
 }: {
   lesson: Lesson;
@@ -39,12 +39,11 @@ export function Aside({
   action: string;
   lang: Lang;
   done?: boolean;
+  far?: boolean;
   /** It can wait, so it only says its name. */
   short?: boolean;
   /** Nothing on the page is more important now, so it has the main button. */
   wayOn?: boolean;
-  /** Nobody can see it yet, so the face can come later. */
-  far?: boolean;
   onOpen: () => void;
 }) {
   const id = actors[lesson.actor];
@@ -61,11 +60,13 @@ export function Aside({
           )}
         </View>
         <View style={[ui.sign, short && ui.small, { backgroundColor: done ? c.gold : c[ground] }]}>
-          <Sign
-            name={done ? 'check' : sign}
-            size={short ? 13 : 16}
-            color={done ? c.goldInk : c[ink]}
-          />
+          {far ? null : (
+            <Sign
+              name={done ? 'check' : sign}
+              size={short ? 13 : 16}
+              color={done ? c.goldInk : c[ink]}
+            />
+          )}
         </View>
       </View>
       <View style={ui.text}>

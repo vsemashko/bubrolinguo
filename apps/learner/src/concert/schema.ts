@@ -63,8 +63,7 @@ export type Transcription = { line: number; word?: string; meaning: Label };
 /** The words to listen for, and what to say to them. call-replies.ts explains how to write them. */
 export type Reply = readonly [heard: string, say: string];
 export type Tile = Label | { image: Picture } | { audio: string };
-/** `shows` is a word of the dictionary. The answer is its living picture. */
-export type Option = Tile | { shows: string };
+export type Option = Tile;
 /** What an exercise trains. Course lessons keep the same mix as Duolingo. */
 export type Part = 'meaning' | 'tiles' | 'form' | 'context' | 'own';
 export type Task = {

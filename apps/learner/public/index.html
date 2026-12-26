@@ -35,12 +35,67 @@
       body {
         overflow: hidden;
       }
+      #startup {
+        --button: #23835b;
+        --button-ink: #fff;
+        --lip: #1a6446;
+        --track: #d5dfd5;
+        margin: auto;
+        padding: 18px;
+        text-align: center;
+        font: 700 17px Nunito, system-ui, sans-serif;
+        color: #22382d;
+      }
+      #startup img {
+        border-radius: 24px;
+      }
+      #startup-status {
+        margin: 14px 0;
+      }
+      #startup-retry {
+        padding: 12px 20px;
+        font: inherit;
+        color: var(--button-ink);
+        background: var(--button);
+        border: 0;
+        border-radius: 16px;
+        box-shadow: 0 4px var(--lip);
+        cursor: pointer;
+      }
+      #startup-retry[hidden] + div {
+        width: 144px;
+        height: 7px;
+        margin: auto;
+        background: var(--track);
+        border-radius: 8px;
+      }
+      #startup-retry[hidden] + div::before {
+        content: '';
+        display: block;
+        width: 40%;
+        height: 100%;
+        border-radius: inherit;
+        background: var(--button);
+        animation: loading 1s ease-in-out infinite alternate;
+      }
+      @keyframes loading {
+        to {
+          transform: translateX(150%);
+        }
+      }
       #root {
         display: flex;
         height: 100%;
         height: 100dvh;
       }
       @media (prefers-color-scheme: dark) {
+        #startup {
+          --button: #62cb98;
+          --button-ink: #0c1912;
+          --lip: #3e9a6e;
+          --track: #3a5045;
+          color: #f0f6f1;
+        }
         html,
         body {
           background: #121D18;
@@ -203,7 +258,51 @@
     </style>
   </head>
   <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
-    <div id="root"></div>
+    <noscript>
+      <style>#startup { display: none; }</style>
+      You need to enable JavaScript to run this app.
+    </noscript>
+    <div id="root">
+      <main id="startup" lang="ru">
+        <img src="/icon.png" alt="Bubrolinguo" width="84" height="84" />
+        <p id="startup-status" role="status">Открываем курс…</p>
+        <button id="startup-retry" type="button" hidden>Попробовать ещё раз</button>
+        <div aria-hidden="true"></div>
+      </main>
+    </div>
+    <script id="startup-script">
+      (() => {
+        const startup = document.getElementById('startup');
+        const status = document.getElementById('startup-status');
+        const retry = document.getElementById('startup-retry');
+        const en = navigator.language.startsWith('en');
+        if (en) {
+          startup.lang = 'en';
+          status.textContent = 'Opening the course…';
+          retry.textContent = 'Try again';
+        }
+        retry.onclick = () => location.reload();
+        function offer(message) {
+          removeEventListener('error', failed, true);
+          if (!startup.isConnected) return;
+          status.textContent = message;
+          retry.hidden = false;
+        }
+        const timer = setTimeout(() => {
+          offer(en ? 'This is taking longer than usual.' : 'Загрузка идёт дольше обычного.');
+        }, 10000);
+        async function failed({ target }) {
+          if (target.tagName !== 'SCRIPT' || !target.src || !startup.isConnected) return;
+          clearTimeout(timer);
+          offer(en ? 'Could not load the course.' : 'Не удалось загрузить курс.');
+          // Only a missing export warrants a fresh page. Stay here if the server is offline.
+          if (!navigator.onLine || performance.getEntriesByType('navigation')[0]?.type !== 'navigate')
+            return;
+          const response = await fetch(target.src, { method: 'HEAD', cache: 'no-store' }).catch(() => null);
+          if (response?.status === 404 && startup.isConnected) location.reload();
+        }
+        addEventListener('error', failed, true);
+      })();
+    </script>
   </body>
 </html>

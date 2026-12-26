@@ -244,6 +244,17 @@ test('the label over the current stone hides nothing', () => {
   }
 });
 
+test('offscreen units reserve the exact road height without positioning scenery', () => {
+  for (const width of widths)
+    for (const start of [-1, 1] as const)
+      for (const now of [-1, 0, 3, 5]) {
+        const options = { start, lane: true, now };
+        const near = roadWay(width, 6, options);
+        const far = roadWay(width, 6, { ...options, far: true });
+        assert.deepEqual(far, { ...near, stands: [] });
+      }
+});
+
 test('the next unit bends the other way', () => {
   const right = roadWay(358, 6, { start: 1, lane: true });
   const left = roadWay(358, 6, { start: -1, lane: true });
@@ -347,6 +358,11 @@ test('the stone behind the learner is seen as a whole or not at all', () => {
   assert.equal(open(1735), 1730, 'all of it is in sight');
   assert.equal(open(1640), 1730, 'it has gone already');
   assert.equal(open(1930), 1700, 'the one before it');
+  assert.equal(
+    opening(830, [560], 360, { before: [{ seen: 522, gone: 601 }] }),
+    601,
+    'on a short phone the current goal still fits below the lesson name'
+  );
 });
 
 test('when all is done, the page opens at the end of the road and shows its key', () => {

@@ -109,6 +109,21 @@ test('a slip that makes another real word is no slip', () => {
     assert.equal(grade(typed, [key]).ok, true, typed);
 });
 
+test('a known change of meaning is protected whichever word the exercise asks for', () => {
+  for (const [a, b] of [
+    ['Idę spać.', 'Idę spaść.'],
+    ['Włącz światło.', 'Wyłącz światło.'],
+    ['Chcę malować.', 'Chcę całować.'],
+  ]) {
+    assert(!grade(a, [b]).ok, a);
+    assert(!grade(b, [a]).ok, b);
+  }
+  assert(grade('Ide spac.', ['Idę spać.']).ok);
+  assert(!grade('Ide spasc.', ['Idę spać.']).ok);
+  assert(!grade('Wylacz swiatlo.', ['Włącz światło.']).ok);
+  assert(grade('Idę spaść.', ['Idę spać.', 'Idę spaść.']).ok);
+});
+
 test('picks the closest accepted answer to show', () => {
   assert.equal(grade('to jest plecka', ['Plecak', 'To jest plecak']).answer, 'To jest plecak');
 });

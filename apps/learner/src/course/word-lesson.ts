@@ -5,7 +5,7 @@ import { bi, type Label, type Lesson, type Task } from '../concert/schema.ts';
 import type { Topic } from './course.ts';
 import { added, isStudied, level } from './study.ts';
 import { themeById, wordsOf, type Theme } from './themes/index.ts';
-import { courseWords, type Clear, type KnownWord } from './vocabulary.ts';
+import { courseWords, type KnownWord } from './vocabulary.ts';
 
 export const WORDS = 'words';
 /**
@@ -91,7 +91,7 @@ function halves(words: KnownWord[]): KnownWord[][] {
 type Kind = keyof KnownWord['tasks'];
 type Asked = { word: KnownWord; kind: Kind; task: Task };
 /** How often each exercise comes. The sentence with a gap is the one that shows a word at work. */
-const share: Record<Kind, number> = { look: 1, meaning: 1, ear: 1, gap: 1.5, pick: 1, card: 1 };
+const share: Record<Kind, number> = { meaning: 1, ear: 1, gap: 1.5, pick: 1, card: 1 };
 /** One exercise for every word, all kinds in turn. */
 function deal(words: KnownWord[], kindsOf: (w: KnownWord) => Kind[], random: Random): Asked[] {
   const used: Partial<Record<Kind, number>> = {};
@@ -128,7 +128,7 @@ const pairsOf = (words: KnownWord[], id: string, heard: boolean): Task => ({
 });
 
 /**
- * The exercises for some words. Each word is recognised first, by its picture, in a sentence or by
+ * The exercises for some words. Each word is recognised first, in a sentence or by
  * ear, then it stands among pairs, and at last it has to be found in Polish. Only this last answer
  * counts for its memory. The second half of the words comes in while the first is being recalled.
  */
@@ -136,12 +136,9 @@ function exercisesFor(batch: KnownWord[], p: Profile, random: Random, focus?: Kn
   const quiet = (t: Task) => blocked(t, 'words', p.paused);
   const known = (w: KnownWord) => level(p, w.name) > 0;
   const recognise = (w: KnownWord, card: KnownWord): Kind[] => [
-    ...(w.tasks.look ? (['look'] as const) : []),
     'meaning',
     // See a new word in writing at least once before being asked to spell it.
-    ...((known(w) || (!w.tasks.look && w !== card)) && !quiet(w.tasks.ear)
-      ? (['ear'] as const)
-      : []),
+    ...((known(w) || w !== card) && !quiet(w.tasks.ear) ? (['ear'] as const) : []),
   ];
   const recall = (w: KnownWord, not?: Kind): Kind[] =>
     [...(w.tasks.gap ? (['gap'] as const) : []), 'pick' as const].filter((kind) => kind !== not);
@@ -223,8 +220,8 @@ function compose(
 }
 
 /** Ten of the words the learner learns. */
-export function wordLesson(topics: Topic[], p: Profile, now: number, clear?: Clear): Lesson {
-  const words = courseWords(topics, clear).filter((w) => isStudied(w, p));
+export function wordLesson(topics: Topic[], p: Profile, now: number): Lesson {
+  const words = courseWords(topics).filter((w) => isStudied(w, p));
   return compose(WORDS, bi('Слова', 'Words'), byNeed(words, p, now), p, now);
 }
 
@@ -233,10 +230,9 @@ export function lessonOf(
   topics: Topic[],
   p: Profile,
   now: number,
-  theme: Pick<Theme, 'id' | 'title' | 'words'>,
-  clear?: Clear
+  theme: Pick<Theme, 'id' | 'title' | 'words'>
 ): Lesson {
-  const own = wordsOf(theme, courseWords(topics, clear)).filter((w) => p.study?.[w.pl] !== false);
+  const own = wordsOf(theme, courseWords(topics)).filter((w) => p.study?.[w.pl] !== false);
   return compose(WORDS + '.' + theme.id, theme.title, byNeed(own, p, now), p, now);
 }
 
@@ -244,14 +240,8 @@ export function lessonOf(
  * A usual lesson with this word in it. As long as the learner has few words, its neighbours keep it
  * company.
  */
-export function lessonWith(
-  topics: Topic[],
-  p: Profile,
-  now: number,
-  pl: string,
-  clear?: Clear
-): Lesson {
-  const all = courseWords(topics, clear);
+export function lessonWith(topics: Topic[], p: Profile, now: number, pl: string): Lesson {
+  const all = courseWords(topics);
   const word = all.find((w) => w.pl === pl)!;
   const own = all.filter((w) => w.unit === word.unit && p.study?.[w.pl] !== false);
   const from = own.indexOf(word) + 1;
@@ -270,19 +260,18 @@ export function moreAfter(
   p: Profile,
   now: number,
   /** The lesson that is over. */
-  id: string,
-  clear?: Clear
+  id: string
 ): Lesson | undefined {
   const theme = id.startsWith(WORDS + '.') ? themeById(id.slice(WORDS.length + 1)) : undefined;
   if (!theme && id !== WORDS && !id.startsWith('word.')) return;
-  const all = courseWords(topics, clear);
+  const all = courseWords(topics);
   const waits = (theme ? wordsOf(theme, all) : all).some(
     (w) =>
       (theme ? p.study?.[w.pl] !== false : isStudied(w, p)) &&
       (!level(p, w.name) || dueDay(p, w.name, now) !== undefined)
   );
   if (!waits) return;
-  return theme ? lessonOf(topics, p, now, theme, clear) : wordLesson(topics, p, now, clear);
+  return theme ? lessonOf(topics, p, now, theme) : wordLesson(topics, p, now);
 }
 
 /** The words that a lesson is about. */

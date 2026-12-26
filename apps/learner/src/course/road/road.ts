@@ -63,7 +63,12 @@ const between = (min: number, v: number, max: number) => Math.max(min, Math.min(
 export function roadWay(
   width: number,
   count: number,
-  { start = 1, now = -1, lane = false }: { start?: Side; now?: number; lane?: boolean } = {}
+  {
+    start = 1,
+    now = -1,
+    lane = false,
+    far = false,
+  }: { start?: Side; now?: number; lane?: boolean; far?: boolean } = {}
 ): Way {
   const middle = width / 2;
   const large = width >= 480;
@@ -94,6 +99,8 @@ export function roadWay(
   // Beside the last stretch stand the lessons that are not on the road.
   line.push({ x: lane ? laneAt(width, last) : middle, y });
 
+  // Offscreen units need only their exact height and the end of the lane.
+  if (far) return { height: y, line, stones, stands };
   const roadAt = tracer(line);
   for (let i = 0; i < count; i += BEND) {
     const { side, y: next } = stones[i];
@@ -128,8 +135,15 @@ export function roadWay(
 }
 
 /** The road of a unit, by its place on the whole street. Every unit begins on the other side. */
-export const wayOf = ({ lessons, call, extra }: Unit, place: number, width: number, next = '') =>
+export const wayOf = (
+  { lessons, call, extra }: Unit,
+  place: number,
+  width: number,
+  next = '',
+  far = false
+) =>
   roadWay(width, lessons.length, {
+    far,
     start: place % 2 ? -1 : 1,
     now: lessons.findIndex((l) => l.id === next),
     lane: !!(call || extra),
@@ -147,29 +161,6 @@ export function lightAt({ stones, stands }: Way, now: number, width: number) {
     wide: width * 0.56,
     high: 190,
   };
-}
-
-/** From one place to the next where the road is still being built, and to its ends. */
-const PACE = 45;
-const RUN = 66;
-/** How far to the side each of them lies. */
-const CHALK = [0.8, 0.98, 1, 1, 0.98, 0.8];
-/**
- * The road of a unit that is planned. It runs along one side, with the places of its lessons drawn on
- * it, and in the `room` on the other side stands a sign.
- */
-export function sketch(width: number, side: Side) {
-  const middle = width / 2;
-  const swing = Math.min(170, middle - ROAD / 2 - 14);
-  const stones = CHALK.map(
-    (out, i): Spot => ({
-      x: middle + side * swing * out,
-      y: RUN + i * PACE,
-    })
-  );
-  const height = 2 * RUN + (CHALK.length - 1) * PACE;
-  const line = [{ x: middle, y: 0 }, ...stones, { x: middle, y: height }];
-  return { height, line, stones, room: middle + swing * CHALK[0] - ROAD / 2 - 14 };
 }
 
 /** Where the road runs straight down past the lessons beside it. */
@@ -473,7 +464,8 @@ export function opening(
   if (!cut) return Math.max(0, best);
   const { seen, gone } = cut;
   // Whoever waits has air over the head, so a few pixels more do no harm.
-  return Math.max(0, gone <= lowest + 8 && gone - best < best - seen ? gone : seen);
+  const cutsGoal = stone - seen + GOAL + 12 > height;
+  return Math.max(0, cutsGoal || (gone <= lowest + 8 && gone - best < best - seen) ? gone : seen);
 }
 
 /** When all is done: the end of the road with the last bend above it, and always its key. */

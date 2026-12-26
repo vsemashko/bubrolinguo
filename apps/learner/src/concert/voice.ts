@@ -12,6 +12,10 @@ export type Listening = {
   onTake?: (blob: Blob, words: string, signal: AbortSignal) => void;
   /** Silence between sentences before the microphone finishes a longer answer, in ms. */
   pause?: number;
+  /** Silence allowed after the transcript so far in a fixed-answer exercise. */
+  phrase?: (text: string) => number;
+  /** Show the remaining pause once, or clear the indicator with zero. */
+  countdown?: (ms: number) => void;
   /** Tells whether what has been heard is a whole answer. Then nobody has to wait for silence. */
   complete?: (text: string) => boolean;
   /** The microphone stays open after a pause, and the learner can go on. */
@@ -115,7 +119,7 @@ export function useVoice(
     speak,
     stop,
     reached,
-    listen: () => {
+    listen: (_continuing = false) => {
       stop();
       setError('mic');
     },
@@ -124,6 +128,7 @@ export function useVoice(
     speaking: activeLine !== undefined,
     listening: false,
     hearing: '',
+    countdown: 0,
     enough: stop,
     prepare: () => undefined,
     canListen: false,

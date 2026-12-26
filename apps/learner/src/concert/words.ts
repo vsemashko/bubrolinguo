@@ -13,7 +13,6 @@ export const wordKey = (text: string) =>
 
 /** Localized labels, pictures and recordings have their own presentation. */
 export function tileWord(option: Option, pair = false) {
-  if (typeof option === 'object' && 'shows' in option) return option.shows;
   if (typeof option !== 'string') return;
   const key = wordKey(option);
   if (!/\p{L}/u.test(key) || (!pair && key.includes(' '))) return;

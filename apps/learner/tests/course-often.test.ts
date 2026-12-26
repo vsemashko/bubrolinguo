@@ -48,8 +48,7 @@ test('the 3000 most used words stand in thirty groups of a hundred, the most use
 test('the cover of a group is the picture of one of its words, and no two are alike', () => {
   for (const { id, cover, words: own } of hundreds) assert(own.includes(cover), id);
   assert.equal(new Set(hundreds.map((t) => t.cover)).size, 30);
-  const drawn = hundreds.filter((t) => Object.hasOwn(pictures, t.cover));
-  assert(drawn.length >= 28, 'only ' + drawn.length + ' covers are alive');
+  for (const { cover } of hundreds) assert(Object.hasOwn(pictures, cover), cover);
 });
 
 test('a group is found by its name as a theme is, but is not one of the themes', () => {

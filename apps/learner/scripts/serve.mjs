@@ -18,9 +18,13 @@ const progress = createProgress(trial ? join(trial, 'progress') : undefined);
 const ear = createEar();
 const owner = createOwner();
 const folder = (path) => new URL(path, import.meta.url).pathname;
-const files = createFiles(folder('../dist'), {
-  '/course-audio/': folder('../public/course-audio'),
-});
+const files = createFiles(
+  folder('../dist'),
+  {
+    '/course-audio/': folder('../public/course-audio'),
+  },
+  folder('../dist-old')
+);
 http
   .createServer(async (req, res) => {
     if (req.headers['tailscale-user-login']) req.owner = await owner();

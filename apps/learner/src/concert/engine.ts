@@ -22,7 +22,14 @@ import { transcription } from './transcription.ts';
 export const lessons = [...first, ...second, ...third];
 /** Dictionary cards share the same text across input methods. Sentence banks use picks alone. */
 export type Mode = 'bank' | 'keys' | 'letters' | 'words';
-export type Input = { picks: number[]; text: string; helped: boolean; mode?: Mode };
+export type Input = {
+  picks: number[];
+  text: string;
+  helped: boolean;
+  mode?: Mode;
+  /** An interrupted recording, still waiting for the rest of the answer or an edit. */
+  partial?: true;
+};
 export type Verdict = {
   verdict: 'correct' | 'retry' | 'compare';
   feedback?: string;
@@ -104,6 +111,25 @@ export function restore(raw: string | null, lang: Lang): Profile {
     !['ru', 'en'].includes(p.lang)
   )
     throw Error('Invalid local course state');
+
+  // Saved practice includes the original questions, including retired picture choices.
+  const keep = (id: string) => !id.endsWith('.look');
+  p.mistakes = p.mistakes.filter(keep);
+  for (const [id, s] of Object.entries(p.sessions)) {
+    if (s.before) s.before.mistakes = s.before.mistakes.filter(keep);
+    if (s.lesson.tasks.every((t) => keep(t.id))) continue;
+    const current = s.queue[0];
+    s.lesson.tasks = s.lesson.tasks.filter((t) => keep(t.id));
+    s.log = s.log.filter((a) => keep(a.id));
+    s.queue = s.queue.filter(keep);
+    if (!s.queue.length) {
+      delete p.sessions[id];
+      if (p.last === id) p.last = Object.keys(p.sessions).at(-1);
+    } else if (current !== s.queue[0]) {
+      s.input = blank(s.lesson, s.queue, p);
+      delete s.result;
+    }
+  }
   return p;
 }
 
@@ -309,6 +335,7 @@ export const instant = (t: Task) =>
   !t.options.some((o) => typeof o === 'object' && 'audio' in o);
 
 export function ready(t: Task, input: Input, accepted: string[] = []) {
+  if (input.partial) return false;
   const { picks, text } = input;
   if (t.kind === 'pairs') return picks.length === t.pairs.length && picks.every((i) => i >= 0);
   const mode = modeOf(t, input);

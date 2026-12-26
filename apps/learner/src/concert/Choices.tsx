@@ -1,18 +1,9 @@
 import React, { useEffect, useRef, useState, type ReactNode } from 'react';
-import {
-  Image,
-  PanResponder,
-  Platform,
-  Pressable,
-  StyleSheet,
-  View,
-  type TextStyle,
-} from 'react-native';
+import { Image, PanResponder, Platform, Pressable, StyleSheet, View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Key, toneInk, toneLine, type Tone } from '../ui/Key';
 import { motion, web } from '../ui/motion';
 import { c } from '../ui/paint';
-import { Picture as LivingPicture } from '../ui/Picture';
 import { Text } from '../ui/Text';
 import { useRoom, useWide } from '../ui/Theme';
 import { reveal } from '../ui/reveal';
@@ -73,86 +64,17 @@ function Shortcut({ n, tone }: { n: number; tone: Tone }) {
   );
 }
 
-type Card = Pick<Props, 'lang' | 'disabled'> & {
+type TileProps = Pick<Props, 'lang' | 'disabled' | 'play' | 'showText' | 'dense'> & {
   index: number;
   tone: Tone;
   selected: boolean;
   /** The answer is in, and this option is neither right nor chosen. */
   faded?: boolean;
   onSelect: () => void;
+  option: TileOption;
+  n: number;
+  mode: 'single' | 'multi' | 'pair';
 };
-type TileProps = Card &
-  Pick<Props, 'play' | 'showText' | 'dense'> & {
-    option: TileOption;
-    n: number;
-    mode: 'single' | 'multi' | 'pair';
-  };
-
-/**
- * A picture to choose. It comes to life under the pointer. Once the answer is in, the right one
- * plays its story, and all of them tell their words.
- */
-function PictureCard({
-  word,
-  index,
-  tone,
-  selected,
-  faded,
-  disabled,
-  onSelect,
-  lang,
-}: Card & { word: string }) {
-  const wide = useWide();
-  const [near, setNear] = useState(false);
-  const told = disabled;
-  const label = (lang === 'ru' ? 'Картинка ' : 'Picture ') + (index + 1);
-  return (
-    <View
-      style={[
-        s.pictureCard,
-        wide && s.wideCard,
-        faded && s.faded,
-        tone === 'right' && motion.hop,
-        tone === 'wrong' && motion.shake,
-      ]}
-    >
-      <Key
-        tone={tone}
-        round={20}
-        accessibilityRole="radio"
-        aria-checked={selected}
-        accessibilityLabel={told ? label + ': ' + word : label}
-        disabled={disabled}
-        onHoverIn={() => setNear(true)}
-        onHoverOut={() => setNear(false)}
-        onPress={() => {
-          release();
-          onSelect();
-        }}
-        style={s.pictureBody}
-      >
-        <LivingPicture name={word} live={told ? tone === 'right' : near} style={s.living} />
-        {told || hasKeys ? (
-          <View style={hasKeys ? s.strip : s.caption}>
-            {told ? (
-              <Text
-                style={[
-                  s.captionText,
-                  motion.appear as TextStyle,
-                  tone !== 'plain' && { color: toneInk(tone) },
-                ]}
-              >
-                {word}
-              </Text>
-            ) : (
-              <Shortcut n={index + 1} tone={tone} />
-            )}
-          </View>
-        ) : null}
-      </Key>
-    </View>
-  );
-}
 
 function Tile({
   option,
@@ -627,30 +549,9 @@ export function Choices(props: Props & { right?: boolean }) {
     return selected ? 'chosen' : 'plain';
   }
   const images = options.every((o) => typeof o === 'object' && 'image' in o);
-  const living = options.flatMap((o) => (typeof o === 'object' && 'shows' in o ? o.shows : []));
-  if (living.length)
-    return (
-      <View style={s.gallery}>
-        {living.map((word, i) => {
-          const tone = toneOf(i);
-          return (
-            <PictureCard
-              key={word}
-              {...{ word, tone, lang }}
-              index={i}
-              selected={picks.includes(i)}
-              faded={disabled && tone === 'plain'}
-              disabled={disabled || !!gone?.includes(i)}
-              onSelect={() => choose(i)}
-            />
-          );
-        })}
-      </View>
-    );
   return (
     <View style={images ? s.bank : [s.grid, low && s.lowGrid]}>
       {options.map((option, i) => {
-        if (typeof option === 'object' && 'shows' in option) return null;
         const tone = toneOf(i);
         return (
           <Tile
@@ -711,31 +612,6 @@ const s = StyleSheet.create({
   pictureTile: { flexGrow: 1, flexBasis: 84 },
   imageBody: { flexDirection: 'column', paddingHorizontal: 6, gap: 6 },
   picture: { width: '100%', height: 94 },
-  gallery: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
-  pictureCard: { flexGrow: 1, flexBasis: '46%' },
-  wideCard: { flexBasis: '23%' },
-  pictureBody: { padding: 4 },
-  living: { borderRadius: 14 },
-  strip: { minHeight: 40, paddingTop: 4, alignItems: 'center', justifyContent: 'center' },
-  caption: {
-    position: 'absolute',
-    left: 8,
-    right: 8,
-    bottom: 10,
-    alignItems: 'center',
-  },
-  captionText: {
-    maxWidth: '100%',
-    paddingHorizontal: 10,
-    paddingVertical: 3,
-    borderRadius: 10,
-    overflow: 'hidden',
-    backgroundColor: c.card,
-    fontSize: 15,
-    lineHeight: 20,
-    fontWeight: '800',
-    textAlign: 'center',
-  },
   faded: { opacity: 0.6 },
   replay: { width: 48, minHeight: 48, alignItems: 'center', justifyContent: 'center' },
   label: { fontSize: 18, lineHeight: 24, fontWeight: '500', flexShrink: 1 },

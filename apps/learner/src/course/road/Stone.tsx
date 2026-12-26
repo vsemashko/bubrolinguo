@@ -54,7 +54,7 @@ export function Stone({
   const title = local(lesson.title, lang);
   const goal = local(lesson.goal, lang);
   /** On a very small phone a long word needs the whole line. */
-  const loose = at.room < 140;
+  const loose = at.room < 150;
   const seat = useRef<View>(null);
   // Paper flies when the green has come off and the gold is out.
   useEffect(() => {
@@ -93,6 +93,7 @@ export function Stone({
                 loose={loose}
                 style={[
                   s.name,
+                  loose && ui.shortTitle,
                   right && ui.right,
                   state === 'ahead' && ui.quiet,
                   hovered && { color: c.ink },
@@ -101,7 +102,10 @@ export function Stone({
                 {title}
               </Text>
               {current ? (
-                <Text loose={loose} style={[s.small, ui.quiet, right && ui.right]}>
+                <Text
+                  loose={loose}
+                  style={[s.small, loose && ui.shortGoal, ui.quiet, right && ui.right]}
+                >
                   {goal}
                 </Text>
               ) : null}
@@ -209,6 +213,8 @@ const ui = StyleSheet.create({
     }),
   },
   toRight: { alignItems: 'flex-end' },
+  shortTitle: { fontSize: 16, lineHeight: 20 },
+  shortGoal: { fontSize: 14, lineHeight: 18 },
   // A very long word breaks instead of leaving the page.
   right: { textAlign: 'right', maxWidth: '100%' },
   quiet: { color: c.trail },

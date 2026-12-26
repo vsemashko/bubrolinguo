@@ -44,6 +44,23 @@ test('who says nothing for a long time is told so', () => {
   assert.deepEqual(listen([0.002, 9000]), ['silence 8000']);
 });
 
+test('a breath uses the current transcript and renewed sound cancels the countdown', () => {
+  let length = 5000;
+  const elapsed: number[] = [];
+  const check = pauses((ms) => {
+    elapsed.push(ms);
+    return length;
+  });
+  check(0.001, 0);
+  check(0.1, 200);
+  assert.equal(check(0.001, 3500), undefined);
+  check(0.08, 3600);
+  assert.equal(elapsed.at(-1), 0);
+  length = 3000;
+  assert.equal(check(0.001, 6599), undefined);
+  assert.equal(check(0.001, 6600), 'pause');
+});
+
 type Heard = { transcript: string };
 class Recognition {
   static latest: Recognition;
@@ -75,10 +92,12 @@ function studio(t: TestContext, browser: object = { SpeechRecognition: Recogniti
   const compared: [string, string][] = [];
   const asked: ((text: string) => void)[] = [];
   let notice: Parameters<Ear['open']>[0] = () => undefined;
+  let delay: Parameters<Ear['open']>[1];
   let dropped = 0;
   const ear: Ear = {
-    open(tell) {
+    open(tell, pause) {
       notice = tell;
+      delay = pause;
       return { text: () => new Promise((done) => asked.push(done)), drop: () => dropped++ };
     },
   };
@@ -97,6 +116,10 @@ function studio(t: TestContext, browser: object = { SpeechRecognition: Recogniti
       }),
     wait: (ms: number) => t.mock.timers.tick(ms),
     notice: (event: Parameters<typeof notice>[0]) => notice(event),
+    quiet: (ms: number) => {
+      assert.equal(typeof delay, 'function');
+      return typeof delay === 'function' && delay(ms);
+    },
     asked: () => asked.length,
     async reply(text: string) {
       asked.at(-1)!(text);
@@ -131,6 +154,93 @@ test('a right answer does not wait for a second opinion', async (t) => {
   assert.deepEqual(s.answers, ['nie dam rady'], 'the second listener is only compared');
   assert.deepEqual(s.compared, [['nie dam rady', 'Nie dam rady.']]);
   assert.equal(s.dropped(), 1);
+});
+
+test('browser silence and an early end do not cut off a phrase still being recorded', async (t) => {
+  const s = studio(t);
+  s.open({ phrase: () => 5000 });
+  Recognition.latest.hear('Krawlik, Benzie.');
+  s.wait(1600);
+  Recognition.latest.onend();
+  s.wait(3000);
+  assert.equal(s.asked(), 0, 'wait for silence at the microphone');
+  assert.equal(s.dropped(), 0);
+  s.notice('pause');
+  await s.reply('Hydraulik będzie dopiero jutro.');
+  assert.deepEqual(s.answers, ['Hydraulik będzie dopiero jutro.']);
+  assert.equal(s.dropped(), 1);
+});
+
+test('a failed local recorder hands an unfinished phrase back to the browser', (t) => {
+  const s = studio(t);
+  s.open({ phrase: () => 5000 });
+  Recognition.latest.hear('Pasuje mi');
+  s.notice('refused');
+  s.wait(2500);
+  assert.deepEqual(s.answers, []);
+  s.wait(2500);
+  assert.deepEqual(s.answers, ['Pasuje mi']);
+  assert.equal(s.asked(), 0);
+});
+
+test('a local-only phrase can finish on a clean match before a long pause', async (t) => {
+  const s = studio(t, {});
+  s.open({ phrase: () => 5000, complete: (text) => text === 'Pasuje mi czwartek.' });
+  s.quiet(900);
+  await s.reply('Pasuje mi czwartek.');
+  assert.deepEqual(s.answers, ['Pasuje mi czwartek.']);
+  assert.equal(s.dropped(), 1);
+});
+
+test('eight seconds with no voice does not send an empty recording for recognition', (t) => {
+  const s = studio(t, {});
+  s.open({ phrase: () => 5000 });
+  s.notice('silence');
+  assert.equal(s.asked(), 0);
+  assert.deepEqual(s.states, ['listening', 'silent']);
+  assert.deepEqual(s.answers, []);
+});
+
+test('the last local partial survives a failed final pass but never crosses a stop', async (t) => {
+  const s = studio(t, {});
+  s.open({ phrase: () => 5000 });
+  s.quiet(1000);
+  await s.reply('Pasuje mi');
+  s.notice('pause');
+  await s.reply('');
+  assert.deepEqual(s.answers, ['Pasuje mi']);
+  s.open({ phrase: () => 5000, complete: () => true });
+  s.quiet(1000);
+  s.voice.stop();
+  await s.reply('Stale');
+  assert.deepEqual(s.answers, ['Pasuje mi']);
+});
+
+test('resuming a phrase cancels the visible timer and invalidates a delayed local transcript', async (t) => {
+  const s = studio(t, {});
+  const times: number[] = [];
+  s.open({
+    phrase: (text) => (text.split(' ').length < 3 ? 5000 : 3000),
+    complete: (text) => text === 'Pasuje mi czwartek.',
+    countdown: (ms) => times.push(ms),
+  });
+  s.quiet(900);
+  s.quiet(2000);
+  s.quiet(2100);
+  assert.deepEqual(times, [3000]);
+  s.quiet(0);
+  assert.deepEqual(times, [3000, 0]);
+  await s.reply('Pasuje mi czwartek.');
+  assert.deepEqual(s.answers, []);
+  s.quiet(950);
+  await s.reply('Pasuje mi wtorek.');
+  assert.equal(s.live.at(-1), 'Pasuje mi wtorek.');
+  assert.equal(s.quiet(2000), 3000);
+  assert.equal(times.at(-1), 1000);
+  s.voice.enough();
+  assert.equal(times.at(-1), 0);
+  await s.reply('Pasuje mi wtorek.');
+  assert.deepEqual(s.answers, ['Pasuje mi wtorek.']);
 });
 
 test('without an answer in time the words of the browser count', async (t) => {

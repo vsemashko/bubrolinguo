@@ -3,7 +3,16 @@ import assert from 'node:assert/strict';
 import { practiceSets, type Practice } from '../src/course/practice.ts';
 import { path, tasksOf } from '../src/course/course.ts';
 import { topic01 } from '../src/course/topic-01/index.ts';
-import { advance, arguable, initial, modeOf, start, type Profile } from '../src/concert/engine.ts';
+import {
+  advance,
+  arguable,
+  enter,
+  initial,
+  modeOf,
+  start,
+  type Profile,
+} from '../src/concert/engine.ts';
+import { companion } from '../src/concert/voice-profiles.ts';
 import { isHeard, PAUSE } from '../src/concert/pause.ts';
 import type { Lesson } from '../src/concert/schema.ts';
 
@@ -23,7 +32,7 @@ const sets = (p: Profile) =>
   >;
 const ids = (s: Practice) => s.lesson.tasks.map((t) => t.id);
 /** The exercise in a lesson that this one was made of. */
-const origin = (id: string) => id.replace(/^ear\./, '');
+const origin = (id: string) => id.replace(/^(ear|repeat)\./, '');
 
 test('mistakes come newest first, from stories and broadcasts too, ten at a time', () => {
   const mistakes = ['t01u1l4.02', 't01u1l1.03', 'gone', 't01u1l2.01'];
@@ -132,9 +141,42 @@ test('listening and speaking use finished lessons only and take what was met lon
 test('a set comes from many places, not from the variants of one', () => {
   const { listen, speak } = sets(after(12));
   for (const set of [listen, speak]) {
-    const places = ids(set).map((id) => origin(id).replace(/[a-z]$/, ''));
-    assert.equal(new Set(places).size, 10, set.lesson.id);
+    const places = ids(set)
+      .filter((id) => !id.startsWith('repeat.'))
+      .map((id) => origin(id).replace(/[a-z]$/, ''));
+    assert.equal(new Set(places).size, set === speak ? 5 : 10, set.lesson.id);
     assert(new Set(places.map((id) => id.split('.')[0])).size >= 4, places.join(' '));
+  }
+});
+
+test('speaking repeats short recordings before asking for the same phrases from memory', () => {
+  for (const n of [1, 6, 12, 30, all.length]) {
+    const p = after(n);
+    const { lesson } = sets(p).speak;
+    const half = lesson.tasks.length / 2;
+    assert.equal(half, 5);
+    const recall = lesson.tasks.slice(half);
+    for (const [i, t] of recall.entries()) {
+      const repeat = lesson.tasks[i];
+      assert(t.kind === 'speak' && repeat.kind === 'speak');
+      assert(t.context && typeof t.context !== 'string');
+      assert(!t.listen && !repeat.context && !repeat.about);
+      assert.equal(repeat.id, 'repeat.' + t.id);
+      assert.equal(repeat.actor, companion(t));
+      assert.equal(repeat.listen, t.answers[0]);
+      assert.deepEqual(repeat.answers, [repeat.listen]);
+      if (i) assert(lesson.tasks[i - 1].listen!.length <= repeat.listen!.length);
+      assert(t.answers[0].split(/\s+/).length <= 6, t.id);
+      assert.doesNotMatch(t.answers[0], /[.!?…]\s*\S/);
+      assert(!arguable(repeat, { picks: [], text: 'Inny tekst', helped: false }));
+    }
+    const paused = { ...p, paused: { listen: now + PAUSE } };
+    assert.deepEqual(
+      enter(paused, start(lesson, p), now).session.queue,
+      recall.map((t) => t.id)
+    );
+    const wrong = advance(p, start(lesson, p), { verdict: 'retry' }, all);
+    assert.deepEqual(sets(wrong.profile).mistakes.lesson.tasks[0], lesson.tasks[0]);
   }
 });
 

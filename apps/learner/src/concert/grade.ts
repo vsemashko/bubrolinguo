@@ -18,6 +18,19 @@ function once<T>(work: (text: string) => T) {
 }
 
 const plain = once((word) => word.replace(/ł/g, 'l').normalize('NFD').replace(/\p{M}/gu, ''));
+
+/** Either word can be the prompt. Only the learner's spelling may omit Polish marks. */
+function wordPairs() {
+  const pairs = new Set<string>();
+  for (const [word, others] of Object.entries(twins))
+    for (const other of others.split(' ')) {
+      pairs.add(word + ' ' + plain(other));
+      pairs.add(other + ' ' + plain(word));
+    }
+  return pairs;
+}
+let pairs: Set<string> | undefined;
+
 /** The words of a sentence without case and punctuation. */
 export const split = once((text): readonly string[] =>
   text
@@ -55,10 +68,9 @@ function compareWord(
   if (omitted) return 'marks';
   if (numeric || expected.length < 4 || sentence.includes(typed)) return null;
   if (a !== b && !oneSlip(a, b)) return null;
-  // Wyłącz is not a slip in włącz.
-  const among = (words?: string) => words?.split(' ').some((word) => plain(word) === a);
-  if (among(twins[expected])) return null;
-  if (among(kin[expected])) return 'form';
+  pairs ??= wordPairs();
+  if (pairs.has(expected + ' ' + a)) return null;
+  if (kin[expected]?.split(' ').some((word) => plain(word) === a)) return 'form';
   // Polish marks its forms at the end of a word, so a changed tail is a form and not a slip.
   if (a === b + b.at(-1)) return 'typo';
   let shared = 0;

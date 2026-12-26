@@ -69,8 +69,13 @@ const goesOn = (s: Session, from: Session) =>
     from.lesson.tasks.map((t) => t.id)
   ) && from.log.every(({ id }, i) => s.log[i]?.id === id);
 const further: Settle<Session | undefined> = (mine, theirs, base) => {
-  if (mine && theirs) return theirs.log.length > mine.log.length ? theirs : mine;
+  if (mine && theirs) {
+    // Two versions of the path may have unlocked this lesson at different times.
+    if (!!mine.preview !== !!theirs.preview) return mine.preview ? theirs : mine;
+    return theirs.log.length > mine.log.length ? theirs : mine;
+  }
   const left = mine ?? theirs;
+  if (base?.preview && left && !left.preview) return left;
   return left && base && goesOn(left, base) ? undefined : left;
 };
 
@@ -82,13 +87,22 @@ export function merge(base: Profile | undefined, mine: Profile, theirs: Profile)
   if (!base && isNew(mine)) return theirs;
   if (!base && isNew(theirs)) return mine;
   const from = base ?? initial(theirs.lang);
-  const sessions = rows(from.sessions, mine.sessions, theirs.sessions, further);
+  const completed = union(mine.completed, theirs.completed);
+  // A new credit ends an old attempt on the other device. A session on a device
+  // that already knew about the credit is a review and can still be resumed.
+  const pending = (p: Profile) =>
+    Object.fromEntries(
+      Object.entries(p.sessions).filter(
+        ([id]) => !completed.includes(id) || p.completed.includes(id)
+      )
+    );
+  const sessions = rows(from.sessions, pending(mine), pending(theirs), further);
   const gone = from.mistakes.filter(
     (x) => !mine.mistakes.includes(x) || !theirs.mistakes.includes(x)
   );
   const last = changed(from.last, mine.last, theirs.last);
   const known: Partial<Profile> = {
-    completed: union(mine.completed, theirs.completed),
+    completed,
     skipped: mine.skipped || theirs.skipped,
     mistakes: union(mine.mistakes, theirs.mistakes).filter((x) => !gone.includes(x)),
     drafts: rows(from.drafts, mine.drafts, theirs.drafts),

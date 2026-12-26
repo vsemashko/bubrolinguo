@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, type ReactNode } from 'react';
-import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import type { MascotId } from '../mascots/assignment';
 import { Performer } from '../mascots/Mascot';
@@ -9,8 +9,9 @@ import { Pill, type Glyph } from '../ui/Key';
 import { after, motion } from '../ui/motion';
 import { c, display } from '../ui/paint';
 import { Text } from '../ui/Text';
-import { useRoom, useWide } from '../ui/Theme';
+import { useFlat, useRoom, useWide } from '../ui/Theme';
 import { useGrowth } from '../ui/useGrowth';
+import { Scroller } from './Scroller';
 
 export type Mood = 'right' | 'wrong' | 'calm';
 const moods = {
@@ -60,6 +61,7 @@ export function Foot({
       ref={box}
       style={[
         ui.band,
+        mood && !wide && ui.shrink,
         !full && ui.denseBand,
         wide && ui.wideBand,
         low && ui.lowBand,
@@ -105,29 +107,44 @@ export function Outcome({
 }) {
   const mark = useRef<View>(null);
   const room = useRoom();
-  const { height } = useWindowDimensions();
+  const { width, height } = useWindowDimensions();
+  const panel = useFlat() ? width * 0.57 : width;
+  const narrow = panel < 400;
   const { ink, icon } = moods[mood];
   useEffect(() => {
     if (paper) burst(mark.current, paper);
   }, [paper]);
   return (
-    <ScrollView
+    <Scroller
       style={[ui.scroll, room !== 'full' && ui.lowScroll, height < 600 && ui.tightScroll]}
       contentContainerStyle={ui.outcome}
     >
-      <View ref={mark} style={[ui.mark, motion.pop, { backgroundColor: ink }]}>
-        <Ionicons accessible={false} name={icon} size={26} color={moods[mood].ground} />
-      </View>
+      {panel >= 350 ? (
+        <View
+          ref={mark}
+          style={[ui.mark, narrow && ui.smallMark, motion.pop, { backgroundColor: ink }]}
+        >
+          <Ionicons
+            accessible={false}
+            name={icon}
+            size={narrow ? 22 : 26}
+            color={moods[mood].ground}
+          />
+        </View>
+      ) : null}
       <View style={ui.words}>
         <View style={ui.line}>
-          <Text accessibilityLiveRegion="polite" style={[ui.title, { color: ink }]}>
+          <Text
+            accessibilityLiveRegion="polite"
+            style={[ui.title, narrow && ui.smallTitle, { color: ink }]}
+          >
             {title}
           </Text>
           {aside}
         </View>
         {children}
       </View>
-    </ScrollView>
+    </Scroller>
   );
 }
 
@@ -167,6 +184,8 @@ export function Friends({ of, reduced }: { of: MascotId; reduced?: boolean }) {
 
 const ui = StyleSheet.create({
   band: { minHeight: 148, justifyContent: 'flex-end', overflow: 'hidden' },
+  // When the stage needs more room, only the explanation scrolls. The key keeps its full height.
+  shrink: { flexShrink: 1 },
   denseBand: { minHeight: 82 },
   wideBand: { minHeight: 98, marginTop: 'auto', borderTopWidth: 2, borderColor: c.outline },
   lowBand: { minHeight: 84 },
@@ -175,17 +194,24 @@ const ui = StyleSheet.create({
   slimInner: { paddingTop: 2, paddingBottom: 8 },
   wideInner: { justifyContent: 'center', paddingHorizontal: 24 },
   // It slides up too far and comes back, so it goes on below the edge of the screen.
-  verdict: { paddingTop: 16, paddingBottom: 38, marginBottom: -24 },
+  verdict: { flexShrink: 1, paddingTop: 16, paddingBottom: 38, marginBottom: -24 },
   denseVerdict: { paddingTop: 10, paddingBottom: 34 },
-  content: { flexGrow: 1, width: '100%', maxWidth: 760, alignSelf: 'center', gap: 10 },
+  content: {
+    flexGrow: 1,
+    flexShrink: 1,
+    width: '100%',
+    maxWidth: 760,
+    alignSelf: 'center',
+    gap: 10,
+  },
   above: { width: '100%', maxWidth: 760, alignSelf: 'center', paddingBottom: 10 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 24 },
   inline: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   rest: { flex: 1 },
-  help: { flexGrow: 1, justifyContent: 'center' },
+  help: { flexGrow: 1, flexShrink: 1, justifyContent: 'center' },
   wideHelp: { flex: 1 },
   action: { width: 230 },
-  scroll: { maxHeight: 260, flexGrow: 0 },
+  scroll: { maxHeight: 260 },
   lowScroll: { maxHeight: 208 },
   // The main key has to stay on the screen.
   tightScroll: { maxHeight: 148 },
@@ -197,9 +223,11 @@ const ui = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  words: { flex: 1, gap: 4 },
+  smallMark: { width: 32, height: 32, marginTop: 5 },
+  words: { flex: 1, minWidth: 0, gap: 4 },
   line: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 42 },
-  title: { flex: 1, fontSize: 23, lineHeight: 28, ...display },
+  title: { flex: 1, minWidth: 0, fontSize: 23, lineHeight: 28, ...display },
+  smallTitle: { fontSize: 18, lineHeight: 23 },
   why: { minHeight: 36, borderRadius: 18, borderWidth: 2, borderColor: c.rightLine },
   friends: {
     position: 'absolute',

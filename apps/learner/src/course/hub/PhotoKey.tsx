@@ -112,8 +112,9 @@ export const Badge = ({
 const ui = StyleSheet.create({
   // The ring of the keyboard goes around the picture and its words.
   key: { borderRadius: 20 },
-  row: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  half: { flex: 1 },
+  // When the longest word and a legible thumbnail cannot share a row, put the words below.
+  row: { flexDirection: 'row', alignItems: 'center', gap: 12, ...web({ flexWrap: 'wrap' }) },
+  half: { flex: 1, ...web({ minWidth: 'min(136px, 100%)' }) },
   frame: {
     width: '100%',
     borderRadius: 20,
@@ -136,9 +137,19 @@ const ui = StyleSheet.create({
   },
   gold: { height: '100%', backgroundColor: c.goldLip },
   text: { paddingTop: LIP + 6, paddingHorizontal: 3, gap: 1 },
-  besideText: { paddingTop: 0, paddingHorizontal: 0 },
-  name: { fontSize: 17, lineHeight: 22, ...displaySmall, flexShrink: 1 },
-  large: { fontSize: 20, lineHeight: 26 },
+  besideText: {
+    paddingTop: 0,
+    paddingHorizontal: 0,
+    ...web({ minWidth: 'min-content', maxWidth: '100%' }),
+  },
+  name: {
+    fontSize: 17,
+    lineHeight: 22,
+    ...displaySmall,
+    flexShrink: 1,
+    ...web({ minWidth: 0, overflowWrap: 'anywhere' }),
+  },
+  large: { fontSize: 20, lineHeight: 26, ...web({ overflowWrap: 'break-word' }) },
   // Two lines are about equally long, so no word stands alone in the second one.
   note: {
     fontSize: 14,

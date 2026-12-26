@@ -47,6 +47,27 @@ const memory = {
   'dać radę': { step: 2, due: today + 5 },
 };
 
+test('dictionary units use the road order while theme-only shelves stay unnumbered', () => {
+  const list = album(books([topic01, topic02]), after(0), now);
+  assert.deepEqual(
+    list.slice(0, 10).map(({ unit, n }) => [n, unit.id]),
+    [
+      [1, 't01u1'],
+      [2, 't01u2'],
+      [3, 't02u1'],
+      [4, 't02u2'],
+      [5, 't01u3'],
+      [6, 't02u3'],
+      [7, 't01u4'],
+      [8, 't02u4'],
+      [9, 't01u5'],
+      [10, 't02u5'],
+    ]
+  );
+  assert(list.length > 10);
+  assert(list.slice(10).every((u) => u.n === undefined));
+});
+
 test('every word of the course is in the album, and the lessons ahead are asleep', () => {
   const none = units(after(0));
   assert.equal(none.length, topic01.units.length);

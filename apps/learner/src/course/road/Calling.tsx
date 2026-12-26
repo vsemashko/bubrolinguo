@@ -18,28 +18,25 @@ const HIGH = 148;
  * Somebody is calling. One looks into their home as through a camera, and there is a key to answer.
  * It does not ring for ever and holds nobody up: the road goes on below it.
  */
-export function Calling({
+export function Incoming({
   lesson,
-  tag,
-  action,
+  held,
   lang,
   wide,
-  rings,
   reduced,
   onOpen,
 }: {
   lesson: Lesson;
-  /** What is going on, short enough to leave the face free, and what a press does. */
-  tag: string;
-  action: string;
+  held: boolean;
   lang: Lang;
-  /** The words stand beside the picture and not under it. */
   wide: boolean;
-  /** Nobody has answered yet. */
-  rings: boolean;
   reduced?: boolean;
-  onOpen: () => void;
+  onOpen: (lesson: Lesson) => void;
 }) {
+  const ru = lang === 'ru';
+  const rings = !held;
+  const tag = held ? (ru ? 'На линии' : 'On hold') : ru ? 'Видео' : 'Video';
+  const action = held ? (ru ? 'Вернуться' : 'Go back') : ru ? 'Ответить' : 'Answer';
   const id = actors[lesson.actor];
   const picture = useRef<View>(null);
   const away = useAway(picture);
@@ -68,7 +65,7 @@ export function Calling({
         <Key
           tone="main"
           accessibilityLabel={[action, title, tag].join(' · ')}
-          onPress={onOpen}
+          onPress={() => onOpen(lesson)}
           style={ui.key}
         >
           <View style={rings && motion.trembles}>

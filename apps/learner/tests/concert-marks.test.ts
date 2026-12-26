@@ -1,9 +1,19 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { marks } from '../src/concert/marks.ts';
+import { marks, spokenWords } from '../src/concert/marks.ts';
 
 const shown = (key: { text: string; missed: boolean }[]) =>
   key.map(({ text, missed }) => (missed ? '[' + text + ']' : text)).join(' ');
+
+test('live speech shows the matched words without disclosing the rest of the model', () => {
+  const phrase = ['Nie płacz, damy radę.'];
+  assert.equal(shown(spokenWords('Nie płacz. Damy.', phrase, false)), 'Nie płacz, damy [___]');
+  assert.equal(shown(spokenWords('NIE   płacz. Damy.', phrase, true)), 'Nie płacz, damy [radę.]');
+  assert.equal(shown(spokenWords('damy damy', phrase, false)), '[___] [___] damy [___]');
+  const variants = ['Pasuje mi czwartek.', 'Czwartek mi pasuje.'];
+  assert.equal(shown(spokenWords('Czwartek mi', variants, false)), 'Czwartek mi [___]');
+  assert.equal(shown(spokenWords('Pasuje', variants, true)), 'Pasuje [mi] [czwartek.]');
+});
 
 test('what is missing is marked in the key, and what is right stays right', () => {
   const { right, key } = marks(['mi', 'czwartek'], ['Pasuje mi czwartek.']);

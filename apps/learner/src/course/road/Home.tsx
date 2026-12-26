@@ -19,8 +19,6 @@ const ROOF = 40;
 /** So much room is over it for a mast with its light, or for smoke. */
 const SKY = 84;
 export const homeHeight = (wide: boolean) => ROOF + (wide ? 188 : 162);
-/** The road ends just under the snow of the roof, because one can look through a roof far ahead. */
-export const gapUnder = (winter: boolean) => (winter ? 4 : 0);
 
 /**
  * A unit begins at the house of its host. Through the window one sees the room, and beside the host

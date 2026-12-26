@@ -1,11 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { atlas, sums, guideOf } from '../src/course/atlas.ts';
-import { path } from '../src/course/course.ts';
+import { atlas, sums, guideOf, roadPage } from '../src/course/atlas.ts';
+import { isOpen, nextLesson, path } from '../src/course/course.ts';
 import { plan, SIX, UNITS } from '../src/course/plan.ts';
 import { local, type Label } from '../src/concert/schema.ts';
 import { addressed } from '../src/course/check.ts';
-import { look, ROAD, sketch, xAt } from '../src/course/road/road.ts';
+import { look } from '../src/course/road/road.ts';
 import { topic01 } from '../src/course/topic-01/index.ts';
 import { topic02 } from '../src/course/topic-02/index.ts';
 
@@ -50,6 +50,33 @@ test('a lesson says whether it is done, comes next, is ready or is being built',
   assert.deepEqual(states.slice(0, 9), [...Array(7).fill('done'), 'now', 'ahead']);
   assert.deepEqual(new Set(states.slice(60)), new Set(['planned']));
   assert.equal(states.length, 2400);
+});
+
+test('the outline groups units by topic but labels and opens them by their place on the road', () => {
+  const completed = lessons.slice(0, 24).map((l) => l.id);
+  const next = nextLesson(topics, completed)!;
+  const [part] = atlas(topics, { completed, next: next.id }, (l) => isOpen(topics, completed, l));
+  const [meetings, home] = part.topics;
+  assert.deepEqual(
+    meetings.units.map((u) => u.unit),
+    topic01.units
+  );
+  assert.deepEqual(
+    home.units.map((u) => u.unit),
+    topic02.units
+  );
+  assert.deepEqual(
+    meetings.units.map((u) => u.n),
+    [1, 2, 5, 7, 9]
+  );
+  assert.deepEqual(
+    home.units.map((u) => u.n),
+    [3, 4, 6, 8, 10]
+  );
+  assert.equal(meetings.units[2].lessons[0].state, 'now');
+  assert.equal(home.units[1].lessons[5].state, 'done');
+  assert.equal(home.units[2].lessons[0].state, 'ahead');
+  assert.equal(new Set(part.topics.flatMap((t) => t.units.map((u) => u.n))).size, 100);
 });
 
 test('a planned lesson looks like the one in its place that is ready', () => {
@@ -111,23 +138,18 @@ test('the guide of a unit shows its expressions in a sentence, and its grammar',
   assert.deepEqual(guideOf(all[5].units[0]), { expressions: [], words: [] });
 });
 
-test('the road that is being built stays in the column and goes on where the last one ends', () => {
-  for (const width of [288, 328, 358, 398, 520, 600])
-    for (const side of [1, -1] as const) {
-      const { line, stones, height, room } = sketch(width, side);
-      assert.equal(stones.length, SIX.length);
-      assert.deepEqual(line[0], { x: width / 2, y: 0 });
-      assert.deepEqual(line.at(-1), { x: width / 2, y: height });
-      assert(height <= 360, String(height));
-      assert(room >= (width < 340 ? 170 : 220), `${width}: only ${room} px for the sign`);
-      for (let y = 0; y <= height; y += 5) {
-        const x = xAt(line, y);
-        assert(x >= ROAD / 2 && x <= width - ROAD / 2);
-        // The sign stands beside the stones, and the road does not run under it.
-        if (y > stones[0].y - 6 && y < stones[5].y + 6) {
-          const free = side > 0 ? x - ROAD / 2 : width - x - ROAD / 2;
-          assert(free >= room, `${width}: the road runs under the sign at ${y}`);
-        }
+test('the outline links every ready unit to its module and planned units stay in the guide', () => {
+  for (const topic of all) {
+    for (const unit of topic.units) {
+      const page = roadPage(topics, lessons[7], unit.id);
+      if (topic.ready) {
+        assert.equal(page.unit, unit.unit);
+        assert.equal(page.n, unit.n - 1);
+        assert.equal(page.sections[page.n].unit, unit.unit);
+      } else {
+        assert.equal(page.unit, page.current);
+        assert.equal(unit.unit, undefined);
       }
     }
+  }
 });

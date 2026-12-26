@@ -139,6 +139,81 @@ test('an answer that is complete does not wait for silence', (t) => {
   assert.deepEqual(answers, ['nie dam rady']);
 });
 
+test('a fixed prompt waits eight seconds for the first word, then offers another try', (t) => {
+  const { open, states, answers, wait } = microphone(t);
+  open({ phrase: () => 5000 });
+  wait(7999);
+  assert.deepEqual(states, ['listening']);
+  wait(1);
+  assert.deepEqual(states, ['listening', 'silent']);
+  assert.deepEqual(answers, []);
+});
+
+test('a pause indicator follows real changes, resets on speech and clears on stop', (t) => {
+  const { voice, open, answers, wait } = microphone(t);
+  const times: number[] = [];
+  const mic = open({
+    phrase: (text) => (text.split(' ').length < 3 ? 5000 : 3000),
+    countdown: (ms) => times.push(ms),
+  });
+  mic.hear('Pasuje');
+  wait(1999);
+  assert.equal(times.length, 0);
+  mic.hear('Pasuje.');
+  wait(1);
+  assert.deepEqual(times, [3000]);
+  mic.hear('Pasuje mi');
+  assert.equal(times.at(-1), 0);
+  wait(1800);
+  mic.hear('Pasuje mi piątek');
+  wait(2000);
+  assert.equal(times.at(-1), 1000);
+  wait(999);
+  assert.deepEqual(answers, []);
+  wait(1);
+  assert.deepEqual(answers, ['Pasuje mi piątek']);
+  assert.equal(times.at(-1), 0);
+  const next = open({ phrase: () => 5000, countdown: (ms) => times.push(ms) });
+  next.hear('Mam');
+  wait(2400);
+  voice.stop();
+  wait(8000);
+  assert.equal(times.at(-1), 0);
+  assert.equal(answers.length, 1);
+});
+
+test('a phrase survives a browser splitting it at a breath, with a single final answer', (t) => {
+  const { open, answers, live, wait } = microphone(t);
+  const mic = open({ phrase: () => 5000, complete: (s) => s === 'Pasuje mi czwartek' });
+  mic.hear('Pasuje mi');
+  mic.onend();
+  wait(2500);
+  assert.deepEqual(answers, []);
+  const next = Recognition.latest;
+  assert.notEqual(mic, next);
+  mic.hear('stale');
+  next.hear('czwar');
+  assert.equal(live.at(-1), 'Pasuje mi czwar');
+  next.hear('czwartek');
+  wait(6000);
+  assert.deepEqual(answers, ['Pasuje mi czwartek']);
+  assert(next.aborted);
+});
+
+test('a partial phrase stays editable after a long pause or a manual stop', (t) => {
+  const { voice, open, answers, wait } = microphone(t);
+  open({ phrase: () => 5000 }).hear('Pasuje');
+  wait(3000);
+  assert.deepEqual(answers, []);
+  wait(2000);
+  assert.deepEqual(answers, ['Pasuje']);
+  const next = open({ phrase: () => 5000 });
+  next.hear('Inna');
+  voice.enough();
+  assert.equal(Recognition.latest, next, 'an explicit stop must not reopen the mic');
+  assert.deepEqual(answers, ['Pasuje', 'Inna']);
+});
+
 test('a microphone that stays open tells at every pause what has been said, and nothing twice', (t) => {
   const { open, answers, states, wait } = microphone(t);
   const mic = open({ stays: true });

@@ -1,10 +1,11 @@
 import type { Profile } from '../concert/engine.ts';
 import { blocked } from '../concert/pause.ts';
 import { bi, type Lesson, type LessonKind, type Task } from '../concert/schema.ts';
-import { finished, isWhole, tasksOf, type Topic } from './course.ts';
+import { companion } from '../concert/voice-profiles.ts';
+import { finished, isWhole, route, tasksOf, type Topic } from './course.ts';
 import { practiceAfter } from './production.ts';
 import { START } from './variety.ts';
-import { courseWords, wordCounts, type Clear } from './vocabulary.ts';
+import { courseWords, wordCounts } from './vocabulary.ts';
 import { wordLesson } from './word-lesson.ts';
 
 const SIZE = 10;
@@ -45,23 +46,37 @@ const dictation = (t: Task): Task[] =>
       ]
     : [];
 
-/** The same translation aloud. */
-function aloud(t: Task): Task[] {
-  if (t.kind === 'speak') return [t];
-  if ((t.kind !== 'order' && t.kind !== 'type') || !t.context || typeof t.context === 'string')
-    return [];
+/** Keep a short utterance whole, together with its translation and accepted alternatives. */
+function aloud(t: Task) {
+  if (t.kind !== 'order' && t.kind !== 'type' && t.kind !== 'speak') return [];
+  if (!t.context || typeof t.context === 'string') return [];
   const { id, level, about, context, answers, hint, why } = t;
+  const [line] = answers;
+  if (line.length > 50 || line.split(/\s+/).length > 6 || /[.!?…]\s*\S/.test(line)) return [];
   const prompt = bi('Скажи вслух по-польски.', 'Say it aloud in Polish.');
-  return [{ id, level, about, context, answers, hint, why, prompt, kind: 'speak' }];
+  return [{ id, level, about, context, answers, hint, why, prompt, kind: 'speak' as const }];
 }
 
-/**
- * Lessons beside the path, made of what the learner has already met. Words are looked for in
- * pictures only where there are clear ones.
- */
-export function practiceSets(topics: Topic[], p: Profile, now: number, clear?: Clear): Practice[] {
+/** Repeating a recording is separate from recalling the expression without it. */
+function repeat(t: ReturnType<typeof aloud>[number]): Task {
+  const listen = t.answers[0];
+  return {
+    id: 'repeat.' + t.id,
+    kind: 'speak',
+    actor: companion(t),
+    level: t.level,
+    prompt: bi('Послушай и повтори.', 'Listen and repeat.'),
+    listen,
+    answers: [listen],
+    hint: t.hint,
+    why: t.why,
+  };
+}
+
+/** Lessons beside the path, made of what the learner has already met. */
+export function practiceSets(topics: Topic[], p: Profile, now: number): Practice[] {
   const seen = p.seen ?? {};
-  const units = topics.flatMap((t) => t.units);
+  const units = route(topics).sections.map(({ unit }) => unit);
   const spare = units.filter((u) => isWhole(u, p));
   const fits = (t: Task) => Math.abs((t.level ?? 2) - (p.level ?? START)) < 1.5;
   const known = [
@@ -69,7 +84,7 @@ export function practiceSets(topics: Topic[], p: Profile, now: number, clear?: C
     ...spare.flatMap((u) => [...u.reserve, ...(u.extra?.tasks ?? [])]),
   ].filter(fits);
   /** Met longest ago first. New ones come mixed, and a second one for the same place waits. */
-  function oldest(tasks: Task[]) {
+  function oldest<T extends Task>(tasks: T[]) {
     const sorted = [...new Map(tasks.map((t) => [t.id, t])).values()].sort(
       (a, b) => (seen[a.id] ?? 0) - (seen[b.id] ?? 0) || lot(a) - lot(b)
     );
@@ -78,19 +93,26 @@ export function practiceSets(topics: Topic[], p: Profile, now: number, clear?: C
     return [...lead, ...sorted.filter((t) => !lead.includes(t))];
   }
 
-  const extra = practiceAfter(
-    units.flatMap((u) => u.lessons),
-    p
-  );
-  const every = new Map(
-    units
-      .flatMap((u) => [...u.lessons.flatMap(tasksOf), ...u.reserve, ...(u.extra?.tasks ?? [])])
-      .flatMap((t) => [t, ...dictation(t)])
-      .concat(extra.flatMap((l) => l.tasks.filter((t) => t.id.startsWith('after-'))))
-      .concat(courseWords(topics, clear).flatMap((w) => Object.values(w.tasks)))
-      .map((t) => [t.id, t])
-  );
-  const saved = (id: string) => (every.has(id) ? (p.draftTask?.[id] ?? every.get(id)!) : []);
+  // Only saved mistakes or drafts need an index of all the exercises.
+  let every: Map<string, Task> | undefined;
+  function saved(id: string) {
+    if (!every) {
+      const extra = practiceAfter(
+        units.flatMap((u) => u.lessons),
+        p
+      );
+      every = new Map(
+        units
+          .flatMap((u) => [...u.lessons.flatMap(tasksOf), ...u.reserve, ...(u.extra?.tasks ?? [])])
+          .flatMap((t) => [t, ...dictation(t), ...aloud(t).map(repeat)])
+          .concat(extra.flatMap((l) => l.tasks.filter((t) => t.id.startsWith('after-'))))
+          .concat(courseWords(topics).flatMap((w) => Object.values(w.tasks)))
+          .map((t) => [t.id, t])
+      );
+    }
+    const task = every.get(id);
+    return task ? (p.draftTask?.[id] ?? task) : [];
+  }
   const missed = p.mistakes.flatMap(saved);
   const possible = missed.filter((t) => !blocked(t, 'review', p.paused));
   const wrong = (possible.length ? possible : missed).slice(0, SIZE);
@@ -123,6 +145,10 @@ export function practiceSets(topics: Topic[], p: Profile, now: number, clear?: C
     .flatMap((t, i) => [t, ...taken.slice(i, i + 1)])
     .concat(taken.slice(SIZE - taken.length));
 
+  // Choose by recency first, then start with the shortest of those phrases.
+  const phrases = oldest(known.flatMap(aloud))
+    .slice(0, SIZE / 2)
+    .sort((a, b) => a.answers[0].length - b.answers[0].length);
   const set = (
     id: string,
     kind: LessonKind,
@@ -143,14 +169,14 @@ export function practiceSets(topics: Topic[], p: Profile, now: number, clear?: C
       [...wrong, ...similar].slice(0, SIZE),
       missed.length
     ),
-    { lesson: wordLesson(topics, p, now, clear), count: wordCounts(topics, p, now).due },
+    { lesson: wordLesson(topics, p, now), count: wordCounts(topics, p, now).due },
     set('listen', 'listen', 'karolina', ['На слух', 'Listening'], listen),
     set(
       'speak',
       'speaking',
       'bociana',
       ['Вслух', 'Speaking'],
-      oldest(known.flatMap(aloud)).slice(0, SIZE)
+      [...phrases.map(repeat), ...phrases]
     ),
     ...(unchecked.length
       ? [

@@ -96,6 +96,28 @@ test('an open lesson goes on where it has got furthest', () => {
     );
 });
 
+test('devices with different paths keep a real attempt over a longer preview', () => {
+  const real = holding(after(2));
+  const preview = holding({ ...after(7), preview: true });
+  for (const [a, b] of [
+    [real, preview],
+    [preview, real],
+  ]) {
+    assert.deepEqual(merge(undefined, a, b).sessions, real.sessions);
+  }
+  const base = holding({ ...after(0), preview: true });
+  for (const [a, b] of [
+    [real, some({})],
+    [some({}), real],
+  ]) {
+    assert.deepEqual(
+      merge(base, a, b).sessions,
+      real.sessions,
+      'finishing a preview on another device'
+    );
+  }
+});
+
 test('a lesson that was finished on the other device closes here', () => {
   const base = holding(after(2));
   const done = some({ completed: [lesson.id] });
@@ -104,6 +126,26 @@ test('a lesson that was finished on the other device closes here', () => {
     assert.deepEqual(p.completed, [lesson.id]);
     assert.equal(p.last, undefined);
   }
+});
+
+test('a newly credited lesson closes attempts from an older path, but keeps later reviews', () => {
+  const base = holding({ ...after(0), preview: true });
+  const done = some({ completed: [lesson.id] });
+  for (const old of [holding(after(2)), holding({ ...after(7), preview: true })]) {
+    for (const [a, b] of [
+      [old, done],
+      [done, old],
+    ]) {
+      for (const common of [undefined, base]) {
+        const joined = merge(common, a, b);
+        assert.deepEqual(joined.completed, done.completed);
+        assert.deepEqual(joined.sessions, {});
+        assert.equal(joined.last, undefined);
+      }
+    }
+  }
+  const review = holding(after(2), { completed: [lesson.id] });
+  assert.deepEqual(merge(done, review, done).sessions, review.sessions);
 });
 
 test('practice that has been begun anew stays, although the one before it was finished elsewhere', () => {

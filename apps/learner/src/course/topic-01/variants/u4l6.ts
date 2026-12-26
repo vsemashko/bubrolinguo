@@ -230,8 +230,8 @@ export const variants: Draft[][] = [
         ],
         'pracę dostać rozmowa',
         [
-          '«То есть» – короткое слово из прошлого раздела.',
-          '“So” here is a short word from the previous unit.',
+          'Вспомни, как уточнить день встречи. С какого слова начнёшь вопрос «То есть во вторник?»',
+          'Think back to checking the day of a meeting. What short word starts “So, on Tuesday?”',
         ],
         [
           'Raczej nie – «вряд ли», а после отрицания – родительный падеж: nie dostanę tej pracy. Damy znać после собеседования значит примерно то же самое.',

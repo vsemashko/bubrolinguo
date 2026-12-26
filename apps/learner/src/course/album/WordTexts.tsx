@@ -1,5 +1,5 @@
 import React, { useState, type ReactNode } from 'react';
-import { Platform, Pressable, StyleSheet, View, type ViewStyle } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { s } from '../../concert/design';
 import { actors, local, type Actor, type Lang, type Line } from '../../concert/schema';
@@ -245,7 +245,7 @@ function Glossed({
   return (
     <>
       {gloss(before, upTo)}
-      <Span style={[ui.whole, before.length >= upTo && ui.waits]}>
+      <Span style={[ui.marked, before.length >= upTo && ui.waits]}>
         <Span style={ui.form}>{form}</Span>
         {stop}
       </Span>
@@ -423,7 +423,8 @@ const ui = StyleSheet.create({
   phrase: { fontSize: 17, lineHeight: 24, fontWeight: '700' },
   form: { color: c.fresh, fontWeight: '800' },
   waits: { opacity: 0.38 },
-  whole: Platform.select({ web: { whiteSpace: 'nowrap' }, default: {} }) as ViewStyle,
+  // The marked part can be an entire proverb, wider than the speech bubble on a phone.
+  marked: web({ overflowWrap: 'anywhere' }),
   all: {
     flexDirection: 'row',
     alignItems: 'center',

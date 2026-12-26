@@ -33,7 +33,6 @@ export function useOpening(scroller: Scroller, where: Where, mark: unknown) {
     kept = undefined;
   }, [scroller, again]);
   return {
-    again: !!again,
     show: (smooth: boolean) => show.current(smooth),
     keep: () => {
       kept = { y: boxOf(scroller)?.scrollTop ?? 0, mark };
@@ -51,22 +50,6 @@ export function useAway(target: Target) {
     return () => watch.disconnect();
   }, [target]);
   return away;
-}
-
-export function useGone(target: Target, scroller: Scroller, rest: number) {
-  const [gone, setGone] = useState(false);
-  useEffect(() => {
-    const node = dom(target);
-    if (!node) return;
-    // The page may jump over it. Everything below counts as seen, so the browser notices that too.
-    const watch = new IntersectionObserver(([{ isIntersecting }]) => setGone(!isIntersecting), {
-      root: boxOf(scroller),
-      rootMargin: `${-rest}px 0px 999999px 0px`,
-    });
-    watch.observe(node);
-    return () => watch.disconnect();
-  }, [target, scroller, rest]);
-  return gone;
 }
 
 export function useSide(target: Target, shown: unknown, scroller: Scroller) {

@@ -1,4 +1,4 @@
-import { pauses, type Ear, type Notice } from './ear.ts';
+import { pauses, type Ear, type Notice, type Pause } from './ear.ts';
 
 const post = (path: string, body?: Blob, signal?: AbortSignal) =>
   fetch('/speech' + path, {
@@ -39,7 +39,7 @@ export const wakeEar = () =>
 const OFTEN = 50;
 
 /** Without a listener this is only a local recording. No transcript is requested. */
-function open(tell?: (notice: Notice) => void, pause?: number) {
+function open(tell?: (notice: Notice) => void, pause?: Pause) {
   const chunks: Blob[] = [];
   let stream: MediaStream | undefined;
   let recorder: MediaRecorder | undefined;
@@ -120,6 +120,7 @@ function open(tell?: (notice: Notice) => void, pause?: number) {
     });
 
   return {
+    metered: typeof AudioContext !== 'undefined',
     async text(last = false) {
       if (!tell) return '';
       let body: Blob | undefined;

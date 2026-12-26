@@ -2,6 +2,7 @@ import type { Profile } from '../concert/engine.ts';
 import type { Label, Lesson, Task } from '../concert/schema.ts';
 import type { Words } from '../concert/words.ts';
 import type { Entry, Forms } from './dictionary.ts';
+import { plan } from './plan.ts';
 import type { Word } from './vocabulary.ts';
 
 export type Unit = {
@@ -37,8 +38,50 @@ export type Topic = {
   later?: (unit: string) => Promise<Record<string, Entry>>;
 };
 
-export const path = (topics: Topic[]) =>
-  topics.flatMap((t) => t.units).flatMap((unit) => unit.lessons);
+type Section = {
+  topic: Topic;
+  unit: Unit;
+  module: number;
+  /** One-based number on the module sign and in the outline. */
+  n: number;
+  /** Zero-based position along the whole course. */
+  place: number;
+};
+type Route = { sections: Section[]; lessons: Lesson[] };
+const routes = new WeakMap<Topic[], Route>();
+
+/**
+ * Each round starts a topic with two units, then revisits the preceding topics one unit each,
+ * newest first. With five units per topic, at most four topics are active. Finish the module
+ * before starting the next one. The authored topics keep their own order for the outline.
+ */
+export function route(topics: Topic[]): Route {
+  const known = routes.get(topics);
+  if (known) return known;
+  const sections: Section[] = [];
+  let start = 0;
+  for (const [i, part] of plan.entries()) {
+    if (start >= topics.length) break;
+    const group = topics.slice(start, start + part.topics.length);
+    start += part.topics.length;
+    const rounds: { topic: Topic; unit: Unit }[][] = [];
+    for (let j = group.length - 1; j >= 0; j--) {
+      const topic = group[j];
+      for (const [k, unit] of topic.units.entries()) {
+        if (!unit.lessons.length) continue; // Dictionary-only shelves.
+        const round = j + Math.max(0, k - 1);
+        (rounds[round] ??= []).push({ topic, unit });
+      }
+    }
+    for (const [n, entry] of rounds.flat().entries())
+      sections.push({ ...entry, module: i + 1, n: n + 1, place: sections.length });
+  }
+  const result = { sections, lessons: sections.flatMap(({ unit }) => unit.lessons) };
+  routes.set(topics, result);
+  return result;
+}
+
+export const path = (topics: Topic[]) => route(topics).lessons;
 
 /** Everything a lesson can ask, with the exercises it may pick next time. */
 export const tasksOf = (l: Lesson) => [
@@ -71,9 +114,9 @@ export function isOpen(topics: Topic[], completed: string[], l: Lesson, later = 
 
 /** The unit of a lesson or of a call. The path goes on after both. */
 export const unitOf = (topics: Topic[], lessonId: string) =>
-  topics
-    .flatMap((t) => t.units)
-    .find(({ lessons, call }) => [...lessons, call].some((l) => l?.id === lessonId));
+  route(topics).sections.find(
+    ({ unit }) => unit.call?.id === lessonId || unit.lessons.some((l) => l.id === lessonId)
+  )?.unit;
 
 type Done = { completed: string[] };
 export const finished = (unit: Unit, { completed }: Done) =>
@@ -81,22 +124,33 @@ export const finished = (unit: Unit, { completed }: Done) =>
 export const isWhole = (unit: Unit, p: Done) => finished(unit, p).length === unit.lessons.length;
 
 /**
- * Where the path opens: at the unit of the next lesson, or at the call just before it that rings or
- * waits on the line. Without an answer it opens at the top.
+ * Open at the next lesson or at the call from the unit just finished. Older progress can
+ * already include units between the two. A call left on hold still belongs to its own unit.
  */
 export function opensAt(
   topics: Topic[],
   p: Parameters<typeof callState>[1],
   next?: Lesson
 ): { unit: Unit; call: boolean } | undefined {
-  const units = topics.flatMap((t) => t.units);
+  const units = route(topics).sections.map(({ unit }) => unit);
   const at = next
     ? units.findIndex(({ lessons }) => lessons.some((l) => l.id === next.id))
     : units.length;
   const [before, unit]: (Unit | undefined)[] = [units[at - 1], units[at]];
   const begins = !unit || unit.lessons[0].id === next?.id;
-  if (before?.call && begins && ['rings', 'begun'].includes(callState(before, p)))
-    return { unit: before, call: true };
+  if (before && begins) {
+    // Replaying a lesson moves it to the front of completed, but its first finish stays put.
+    const time = (id: string) => p.stats?.[id]?.at ?? 0;
+    const latest = p.completed.reduce((a, b) => (time(a) < time(b) ? b : a), p.completed[0]);
+    const last = units.findIndex((u) => u.lessons.some((l) => l.id === latest));
+    let caller: Unit | undefined = before;
+    if (last >= 0 && callState(before, p) !== 'begun') {
+      if (last >= at) caller = undefined;
+      else if (units[last].lessons.at(-1)?.id === latest) caller = units[last];
+    }
+    if (caller?.call && ['rings', 'begun'].includes(callState(caller, p)))
+      return { unit: caller, call: true };
+  }
   return before && unit ? { unit, call: false } : undefined;
 }
 

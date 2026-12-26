@@ -21,13 +21,21 @@ import { Field } from './Field';
 import { focus, hasKeys, useKeys } from './keys';
 import type { Lang } from './schema';
 import { letterBoard, phraseBoard, undoLetter } from './spelling';
+import { load, save } from './store';
 import { tileRows } from './tile-rows';
 import type { useVoice } from './voice';
 
-/**
- * A word has one draft and one Check button. Typing and speaking share a field, because what was heard
- * can be edited. Dictation never submits it on the learner's behalf.
- */
+const preference = 'bubrolinguo:dictionary:answerMode';
+
+export function savedWordMode() {
+  try {
+    return load(preference);
+  } catch {
+    return null;
+  }
+}
+
+/** All input methods share one draft. Unmatched speech stays in the field for editing. */
 export function WordAnswer({
   lang,
   answer,
@@ -36,6 +44,7 @@ export function WordAnswer({
   say,
   input,
   voice,
+  hearing,
   heard,
   ready,
   onInput,
@@ -49,6 +58,7 @@ export function WordAnswer({
   say: (word: string) => void;
   input: Input;
   voice: ReturnType<typeof useVoice>;
+  hearing: string;
   heard: boolean;
   ready: boolean;
   onInput: (changes: Partial<Input>) => void;
@@ -58,7 +68,7 @@ export function WordAnswer({
   const tr = (ru: string, en: string) => (lang === 'ru' ? ru : en);
   const field = useRef<TextInput>(null);
   const [keyboardMic, setKeyboardMic] = useState(false);
-  const { listening, hearing, canListen } = voice;
+  const { listening, canListen } = voice;
   const phrase = answer.includes(' ');
   const mode = listening || keyboardMic ? 'keys' : methodOfAnswer;
   const board = mode === 'words' ? phraseBoard(answer, input, spares) : undefined;
@@ -101,7 +111,15 @@ export function WordAnswer({
         accessibilityRole="button"
         accessibilityLabel={label}
         {...({ 'aria-pressed': active } as object)}
-        onPress={onPress}
+        onPress={() => {
+          // Only a tap on a method changes the default. Dictation and keyboard shortcuts do not.
+          try {
+            save(preference, id);
+          } catch {
+            // The learner can still switch methods when device storage is unavailable.
+          }
+          onPress();
+        }}
         style={({ pressed }) => [ui.mode, motion.key, active && ui.active, pressed && ui.pressed]}
       >
         {width < (phrase ? 560 : 420)
@@ -157,13 +175,14 @@ export function WordAnswer({
           long={width < 560 && answer.length > 20}
           heard={heard && !listening}
           listening={listening}
+          countdown={voice.countdown}
           disabled={false}
           onText={(text) => {
             setKeyboardMic(false);
             onInput({ text, mode: 'keys' });
           }}
           onSubmit={onSubmit}
-          onListen={speak}
+          onListen={input.partial && !listening ? undefined : speak}
           loud
         />
       )}

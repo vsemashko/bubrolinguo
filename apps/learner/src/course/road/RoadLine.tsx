@@ -14,9 +14,8 @@ const layer = (d: string, ground: string, edge: string, more = '') =>
 /** From one mark of the quiet road to the next. */
 const MARK = 22;
 /** Nobody has walked here yet: in winter the snow is fresh. The marks come out even at the end. */
-function quiet(line: Spot[], bare?: boolean) {
+function quiet(line: Spot[]) {
   const d = outline(line);
-  if (bare) return layer(d, 'var(--freshRoad)', 'var(--freshEdge)');
   const marks = Math.round((prints(line, line.at(-1)!.y).length * STEP) / MARK);
   return (
     layer(d, 'var(--freshRoad)', 'var(--freshEdge)') +
@@ -64,22 +63,19 @@ export function RoadLine({
   line,
   width,
   walked = 0,
-  bare,
 }: {
   line: Spot[];
   width: number;
   /** The last point of the line that the learner has reached. */
   walked?: number;
-  /** Nobody has painted the marks yet. */
-  bare?: boolean;
 }) {
   const height = line.at(-1)!.y;
   const whole = walked === line.length - 1;
   const art = useCallback(
     (scope: string) =>
-      (whole ? '' : `<g fill="none">${quiet(line, bare)}</g>`) +
+      (whole ? '' : `<g fill="none">${quiet(line)}</g>`) +
       (walked ? trodden(line, walked, scope) : ''),
-    [line, walked, whole, bare]
+    [line, walked, whole]
   );
   return (
     <View style={ui.line} pointerEvents="none">

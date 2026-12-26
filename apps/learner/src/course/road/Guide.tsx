@@ -11,7 +11,7 @@ import { Key, MainKey } from '../../ui/Key';
 import { c, displaySmall } from '../../ui/paint';
 import { Span, Text } from '../../ui/Text';
 import { useWide } from '../../ui/Theme';
-import { Marked, READER } from '../album/WordParts';
+import { Marked, READER } from '../Example';
 import { guideOf, type AtlasLesson, type AtlasUnit } from '../atlas.ts';
 import { Window } from '../hub/Window';
 import { Sign } from '../Signs';

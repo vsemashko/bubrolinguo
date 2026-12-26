@@ -38,12 +38,6 @@ export type Word = {
   gap?: Gap;
 };
 type Exercise = 'meaning' | 'ear' | 'pick' | 'card';
-/**
- * The pictures one could take for the picture of this word. Nothing when it does not say by itself
- * which word it is.
- */
-export type Clear = (word: string) => readonly string[] | undefined;
-const none: Clear = () => undefined;
 export type KnownWord = Word & {
   /** What the memory calls it. */
   name: string;
@@ -51,8 +45,7 @@ export type KnownWord = Word & {
   /** The lesson that brings it. A word that is only in a theme has none. */
   lesson?: string;
   like: string[];
-  /** A word is looked for among pictures only when its own one is clear. */
-  tasks: Record<Exercise, Task> & { look?: Task; gap?: Task };
+  tasks: Record<Exercise, Task> & { gap?: Task };
 };
 
 const places = [
@@ -81,17 +74,6 @@ function others(word: Word, own: Word[], all: Word[], forms: Topic['forms']): Wo
   const first = pool[i % pool.length];
   const rest = pool.filter((a) => a !== first && !first.like?.includes(a.pl));
   return [first, rest[(i * 3 + 1) % rest.length]];
-}
-
-/** Four pictures of a unit, and only one of them can be the word. */
-function gallery(word: Word, own: Word[], clear: Clear): Word[] | undefined {
-  const doubles = clear(word.pl);
-  const pool = own.filter((a) => !close(a, word) && !doubles?.includes(a.pl));
-  if (!doubles || pool.length < 3) return;
-  const from = own.indexOf(word) % pool.length;
-  const four = [...pool.slice(from), ...pool.slice(0, from)].slice(0, 3);
-  four.splice(word.pl.length % 4, 0, word);
-  return four;
 }
 
 /** English has one word for both verbs of a pair, so a card has to say which one it wants. */
@@ -149,7 +131,6 @@ function exercises(
   unit: Unit,
   all: Word[],
   forms: Topic['forms'],
-  clear: Clear,
   decoys: Decoys
 ): KnownWord['tasks'] {
   const { pl, ru, en, also = [], example, expansion } = word;
@@ -167,23 +148,9 @@ function exercises(
   const full = expansion ? pl + ' → ' + expansion : pl;
   const why = bi(full + ' – ' + ru, full + ': ' + en);
   const seen = bi('В примере: ' + plain(example), 'In a sentence: ' + plain(example));
-  const four = gallery(word, unit.vocabulary!, clear);
   const gap = missing(word, about, id, (place + pl.length) % 3);
   return {
     ...(gap && { gap }),
-    ...(four && {
-      look: {
-        id: id + 'look',
-        kind: 'choice',
-        prompt: bi('Где здесь „' + pl + '”?', 'Which one is „' + pl + '”?'),
-        context: plain(example),
-        noGloss: [example.split('*')[1]],
-        options: four.map((w) => ({ shows: w.pl })),
-        correct: [four.indexOf(word)],
-        hint: bi('Пример рядом говорит, о чём это слово.', 'The sentence tells what it is about.'),
-        why,
-      },
-    }),
     meaning: {
       id: id + 'meaning',
       kind: 'choice',
@@ -287,7 +254,6 @@ function describe(
   unit: Unit,
   all: Word[],
   forms: Topic['forms'],
-  clear: Clear,
   like: (word: Word) => Word[],
   decoys: Decoys
 ): KnownWord[] {
@@ -298,32 +264,29 @@ function describe(
     lesson: met[word.pl],
     name: word.about ?? word.pl,
     like: like(word).flatMap((a) => [a.pl, a.ru]),
-    tasks: exercises(word, i, unit, all, forms, clear, decoys),
+    tasks: exercises(word, i, unit, all, forms, decoys),
   }));
 }
 
-const made = new WeakMap<Topic[], Map<Clear, KnownWord[]>>();
+const made = new WeakMap<Topic[], KnownWord[]>();
 /** Every word of the course with its exercises. They are always the same, so they are made once. */
-export function courseWords(topics: Topic[], clear = none): KnownWord[] {
-  const known = made.get(topics)?.get(clear);
+export function courseWords(topics: Topic[]): KnownWord[] {
+  const known = made.get(topics);
   if (known) return known;
   const all = topics.flatMap((t) => t.units).flatMap((u) => u.vocabulary ?? []);
   const forms = Object.assign({}, ...topics.map((t) => t.forms));
   const like = rivals(all);
   const decoys = decoysAmong(all, forms, like);
   const words = topics.flatMap((t) =>
-    t.units.flatMap((u) => describe(u, all, forms, clear, like, decoys))
+    t.units.flatMap((u) => describe(u, all, forms, like, decoys))
   );
-  made.set(topics, (made.get(topics) ?? new Map<Clear, KnownWord[]>()).set(clear, words));
+  made.set(topics, words);
   return words;
 }
 
 /** The words the learner learns: from finished lessons, and those they have chosen. */
-export const knownWords = (
-  topics: Topic[],
-  p: Pick<Profile, 'completed' | 'memory' | 'study'>,
-  clear = none
-) => courseWords(topics, clear).filter((w) => isStudied(w, p));
+export const knownWords = (topics: Topic[], p: Pick<Profile, 'completed' | 'memory' | 'study'>) =>
+  courseWords(topics).filter((w) => isStudied(w, p));
 
 /** Translations of the basic forms, for a tap after the answer. */
 export const lemmas = (topics: Topic[]): Words =>

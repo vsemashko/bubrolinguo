@@ -42,7 +42,8 @@ function version(name, app, caches, { sent = app, broken } = {}) {
     ...{ self, caches, crypto, URL, Uint8Array, Error, setTimeout },
     SHELL: 'bubrolinguo-app-' + name,
     FILES,
-    fetch: async (url) => {
+    fetch: async (request) => {
+      const url = typeof request === 'string' ? request : new URL(request.url).pathname;
       asked.push(url);
       line.most = Math.max(line.most, ++line.now);
       await new Promise((done) => setTimeout(done));
@@ -56,7 +57,13 @@ function version(name, app, caches, { sent = app, broken } = {}) {
     on[event]({ waitUntil: (work) => (done = work) });
     await done;
   };
-  return { asked, line, install: () => run('install'), activate: () => run('activate') };
+  function get(path, mode) {
+    const request = { url: self.location.origin + path, method: 'GET', mode };
+    let response;
+    on.fetch({ request, respondWith: (work) => (response = work) });
+    return response;
+  }
+  return { asked, line, get, install: () => run('install'), activate: () => run('activate') };
 }
 const saved = async (caches, name) =>
   Object.fromEntries(
@@ -71,12 +78,45 @@ const saved = async (caches, name) =>
 const first = { '/index.html': 'one', '/voice.m4a': 'miau', '/app-1.js': '1' };
 const second = { '/index.html': 'two', '/voice.m4a': 'miau', '/app-2.js': '2' };
 
+test('a browser denying access to cached files can still open the online course', async () => {
+  const denied = async () => {
+    throw Error('Storage unavailable');
+  };
+  const app = { ...first, '/media/one': 'clip', '/course-audio/index.json': '{}' };
+  for (const open of [denied, async () => ({ match: denied })]) {
+    const worker = version('1', app, { open });
+    for (const [path, data] of Object.entries(app)) {
+      const response = await worker.get(path, path === '/index.html' ? 'navigate' : 'cors');
+      assert.equal(await response.text(), data, path);
+    }
+  }
+});
+
 test('the first version is brought whole', async () => {
   const caches = storage();
   const one = version('1', first, caches);
   await one.install();
   assert.deepEqual(one.asked.sort(), Object.keys(first).sort());
   assert.deepEqual(await saved(caches, '1'), first);
+});
+
+test('install uses the exported audio list and online lessons can still see newer recordings', async () => {
+  const caches = storage();
+  const list = '/course-audio/index.json';
+  const clip = '/course-audio/one.m4a';
+  const app = { ...first, [list]: 'at export', [clip]: 'recording' };
+  const sent = {
+    ...first,
+    [list]: 'live',
+    [list + '?export']: 'at export',
+    [clip + '?export']: 'recording',
+  };
+  const worker = version('1', app, caches, { sent });
+  await worker.install();
+  assert.deepEqual(await saved(caches, '1'), app);
+  assert.equal(await (await worker.get(list, 'cors')).text(), 'live');
+  const offline = version('1', app, caches, { broken: list });
+  assert.equal(await (await offline.get(list, 'cors')).text(), 'at export');
 });
 
 test('several files come at the same time, but not all of them', async () => {

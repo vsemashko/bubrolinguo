@@ -1,7 +1,7 @@
 import type { Profile } from '../concert/engine.ts';
 import { dueDay } from '../concert/memory.ts';
 import { bi, type Lesson, type Part, type Task } from '../concert/schema.ts';
-import { firstTasks, path, tasksOf, type Topic, type Unit } from './course.ts';
+import { firstTasks, path, route, tasksOf, type Topic, type Unit } from './course.ts';
 
 /** Easier and harder exercises alternate, and two answers in own words never meet. */
 const order: Part[] = [
@@ -11,7 +11,7 @@ const order: Part[] = [
 export const REVIEW: Record<Part, number> = { meaning: 0, tiles: 0, form: 0, context: 0, own: 0 };
 for (const part of order) REVIEW[part]++;
 
-type Candidate = { task: Task; current: boolean; rank: number };
+type Candidate = { task: Task; unit: Unit; current: boolean; rank: number };
 function before(a: number[], b: number[]) {
   const i = a.findIndex((n, i) => n !== b[i]);
   return i >= 0 && a[i] < b[i];
@@ -30,12 +30,11 @@ export function reviewTasks(
   /** Leaves out what the learner cannot do now. */
   fits: (t: Task) => boolean = () => true
 ): Task[] {
-  const units = topics.flatMap((t) => t.units);
-  const here = topics.find((t) => t.units.some((u) => u.id === unitId));
-  const earlier = units.slice(
-    0,
-    units.findIndex((u) => u.id === unitId)
-  );
+  const { sections } = route(topics);
+  const at = sections.findIndex(({ unit }) => unit.id === unitId);
+  if (at <= 0) return [];
+  const here = sections[at].topic;
+  const earlier = sections.slice(0, at).map(({ unit }) => unit);
   const done = earlier.filter((u) => u.lessons.some((l) => p.completed.includes(l.id)));
   const seen = p.seen ?? {};
   function candidates(unit: Unit): Candidate[] {
@@ -54,13 +53,16 @@ export function reviewTasks(
       .filter(([t]) => t.part && !t.branch && t.kind !== 'talk' && fits(t))
       .map(([task, spare]) => ({
         task,
-        current: !!here?.units.includes(unit),
+        unit,
+        current: here.units.includes(unit),
         rank: rank(task, spare),
       }));
   }
-  const pool = (done.length ? done : earlier).flatMap(candidates);
+  // Break ties across units, starting with the most recent ones.
+  const pool = (done.length ? done : earlier).reverse().flatMap(candidates);
   const mixed = pool.some((c) => c.current) && pool.some((c) => !c.current);
   const picked: Task[] = [];
+  const used = new Map<Unit, number>();
   function take(fits: (c: Candidate) => boolean, current: boolean) {
     const met = picked.flatMap((t) => t.about ?? []);
     /** Compared from the first number on. An expression is due only until it has been picked. */
@@ -72,6 +74,7 @@ export function reviewTasks(
         mixed && c.current !== current ? 1 : 0,
         met.filter((name) => about.includes(name)).length,
         c.rank,
+        used.get(c.unit) ?? 0,
       ];
     }
     const best = pool
@@ -81,7 +84,10 @@ export function reviewTasks(
         (a, b) => (a && !before(b.cost, a.cost) ? a : b),
         undefined
       );
-    if (best) picked.push(best.c.task);
+    if (best) {
+      picked.push(best.c.task);
+      used.set(best.c.unit, (used.get(best.c.unit) ?? 0) + 1);
+    }
   }
   order.forEach((part, i) => {
     const missed = (c: Candidate) => part === 'tiles' && c.task.part === 'meaning' && c.rank === 0;

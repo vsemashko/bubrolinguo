@@ -1,5 +1,5 @@
 import type { Label, Lesson, LessonKind } from '../concert/schema.ts';
-import { firstTasks, type Topic, type Unit } from './course.ts';
+import { firstTasks, route, type Topic, type Unit } from './course.ts';
 import { plan, SIX, UNITS, type PlannedPart, type PlannedTopic } from './plan.ts';
 import { stateOf, type StoneState } from './road/road.ts';
 import type { Word } from './vocabulary.ts';
@@ -28,6 +28,25 @@ export type AtlasTopic = Omit<PlannedTopic, 'units'> & {
 };
 export type AtlasPart = Omit<PlannedPart, 'topics'> & { n: number; topics: AtlasTopic[] };
 
+/** One continuous path per module. The outline includes future units, the road only ready ones. */
+export function roadPage(topics: Topic[], next?: Lesson, selected?: string) {
+  const { sections: all } = route(topics);
+  const current =
+    (next && all.find(({ unit }) => unit.lessons.some((l) => l.id === next.id))) ?? all.at(-1)!;
+  const chosen = all.find(({ unit }) => unit.id === selected) ?? current;
+  const sections = all
+    .filter((entry) => entry.module === chosen.module)
+    .map((entry) => ({ ...entry, behind: !next || entry.place < current.place }));
+  return {
+    module: chosen.module,
+    sections,
+    current: current.unit,
+    unit: chosen.unit,
+    n: chosen.n - 1,
+    following: all.at(sections.at(-1)!.place + 1)?.unit,
+  };
+}
+
 /** A review is written when it opens, and has ten exercises then. */
 const REVIEW = 10;
 
@@ -45,6 +64,7 @@ export function atlas(
   });
   const six = SIX.map((l): AtlasLesson => ({ ...l, state: 'planned' }));
   const withGrammar = [{ ...six[0], kind: 'grammar' as const }, ...six.slice(1)];
+  const numbers = new Map(route(topics).sections.map(({ unit, n }) => [unit, n]));
   let place = -1;
   return plan.map((part, i) => ({
     ...part,
@@ -64,7 +84,7 @@ export function atlas(
           return {
             ...aim,
             id: unit?.id ?? id + 'u' + (k + 1),
-            n: k + 1,
+            n: unit ? numbers.get(unit)! : j * UNITS + k + 1,
             // The aim is all that is known of a planned one, so it is its name.
             title: unit?.title ?? aim?.goal,
             goal: unit?.goal,

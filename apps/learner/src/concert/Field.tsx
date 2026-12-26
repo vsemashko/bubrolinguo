@@ -2,7 +2,7 @@ import React from 'react';
 import { Platform, StyleSheet, View, type TextInput as NativeInput } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Key } from '../ui/Key';
-import { motion } from '../ui/motion';
+import { motion, web } from '../ui/motion';
 import { c } from '../ui/paint';
 import { Text, TextInput } from '../ui/Text';
 import { useRoom } from '../ui/Theme';
@@ -13,17 +13,33 @@ import type { Lang } from './schema';
 
 const tr = (lang: Lang) => (ru: string, en: string) => (lang === 'ru' ? ru : en);
 
+/** Only the bar moves. Speech detection owns the timeout, including with reduced motion. */
+function ListeningPause({ lang, ms }: { lang: Lang; ms: number }) {
+  return (
+    <View style={ui.pause}>
+      <Text style={ui.keepGoing} accessibilityLiveRegion="polite">
+        {tr(lang)('Продолжай, я слушаю…', 'Go on, I’m listening…')}
+      </Text>
+      <View style={ui.track} aria-hidden>
+        <View key={ms} style={[ui.time, motion.burn, web({ animationDuration: ms + 'ms' })]} />
+      </View>
+    </View>
+  );
+}
+
 /** The big key of an exercise for speaking. */
 export function Microphone({
   lang,
   listening,
   hearing,
+  countdown = 0,
   onPress,
 }: {
   lang: Lang;
   listening: boolean;
   /** What has been understood so far. */
   hearing: string;
+  countdown?: number;
   onPress: () => void;
 }) {
   const t = tr(lang);
@@ -44,18 +60,21 @@ export function Microphone({
         >
           <Ionicons
             accessible={false}
-            name={hearing ? 'checkmark' : listening ? 'stop' : 'mic'}
+            name={listening ? 'stop' : 'mic'}
             size={small ? 30 : 46}
             color={c.soundInk}
           />
         </Key>
       </View>
-      <Text style={hearing ? ui.hearing : s.small}>
-        {hearing === THINKING
-          ? t('Разбираю…', 'One moment…')
-          : hearing ||
-            (listening ? t('Слушаю…', 'Listening…') : t('Нажми и говори', 'Tap and speak'))}
-      </Text>
+      {countdown && !hearing ? null : (
+        <Text style={hearing ? ui.hearing : s.small}>
+          {hearing === THINKING
+            ? t('Разбираю…', 'One moment…')
+            : hearing ||
+              (listening ? t('Слушаю…', 'Listening…') : t('Нажми и говори', 'Tap and speak'))}
+        </Text>
+      )}
+      {countdown ? <ListeningPause lang={lang} ms={countdown} /> : null}
     </View>
   );
 }
@@ -68,6 +87,7 @@ export function Field({
   mark,
   heard,
   listening,
+  countdown,
   disabled,
   onText,
   onSubmit,
@@ -84,6 +104,7 @@ export function Field({
   /** The text is what the browser has heard. */
   heard: boolean;
   listening: boolean;
+  countdown?: number;
   disabled: boolean;
   onText: (text: string) => void;
   onSubmit: () => void;
@@ -153,11 +174,12 @@ export function Field({
           </Key>
         ) : null}
       </View>
+      {countdown ? <ListeningPause lang={lang} ms={countdown} /> : null}
       {heard && !mark ? (
-        <Text style={s.small}>
+        <Text style={s.small} accessibilityLiveRegion="polite">
           {t(
-            'Вот что услышано. Можно поправить или сказать ещё раз.',
-            'This is what was heard. Edit it or say it again.'
+            'Проверь текст. Можно исправить его или сказать заново.',
+            'Check the transcript. Edit it or say it again.'
           )}
         </Text>
       ) : null}
@@ -166,6 +188,10 @@ export function Field({
 }
 
 const ui = StyleSheet.create({
+  pause: { alignSelf: 'center', alignItems: 'center', gap: 5 },
+  keepGoing: { ...s.small, color: c.soundText },
+  track: { height: 4, width: 168, borderRadius: 2, overflow: 'hidden', backgroundColor: c.soft },
+  time: { flex: 1, backgroundColor: c.sound, borderRadius: 2 },
   input: {
     minHeight: 64,
     borderWidth: 2,

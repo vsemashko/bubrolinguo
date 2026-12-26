@@ -5,9 +5,11 @@ import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { collectVoices, validateVoices } from './course-voices.mjs';
+import { greeting, tickled, unheard } from '../src/concert/call/call-phrases.ts';
 import { isGuest } from '../src/concert/schema.ts';
 import { clipKey, companion } from '../src/concert/voice-profiles.ts';
 import { linesOf } from '../src/concert/tale.ts';
+import { continuation } from '../src/course/continuations.ts';
 import { tasksOf } from '../src/course/course.ts';
 import { topic01 } from '../src/course/topic-01/index.ts';
 import { topic02 } from '../src/course/topic-02/index.ts';
@@ -69,6 +71,24 @@ test('a sentence that is built is said by the one who stands beside it', () => {
   const gap = topic01.units[1].lessons[0].tasks.find((x) => /___/.test(x.context ?? ''));
   const whole = gap.context.replace(/_{2,}/, gap.options[gap.correct[0]]);
   assert(keys.has(clipKey(companion(gap), whole)));
+});
+
+test('optional lessons, follow-ups and call asides keep their own speakers within a unit', () => {
+  for (const u of topics.flatMap((t) => t.units)) {
+    const unit = new Set(
+      collectVoices(topics, new RegExp('^' + u.id + '$')).map((l) => clipKey(...l))
+    );
+    for (const l of [u.extra, ...u.lessons.map(continuation)].filter(Boolean))
+      for (const t of l.tasks)
+        for (const line of linesOf(t)) assert(unit.has(clipKey(...line)), t.id);
+    if (u.call) {
+      const { actor } = u.call;
+      for (const text of [greeting(actor), tickled(actor), unheard])
+        assert(unit.has(clipKey(actor, text)), u.call.id + ' ' + text);
+    }
+  }
+  const card = topic01.units[0].extra.tasks[0];
+  assert(keys.has(clipKey(companion(card), card.answers[0])));
 });
 
 test('the first unit comes first, and what is met first comes before the stock', () => {

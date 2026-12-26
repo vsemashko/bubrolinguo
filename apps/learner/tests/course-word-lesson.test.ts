@@ -23,18 +23,16 @@ const topics = books([topic01, topic02]);
 const all = path(topics);
 const now = Date.UTC(2027, 0, 5, 12);
 const DAY = 24 * 3600 * 1000;
-/** Every picture is clear, as most of them are. */
-const clear = () => [];
 const after = (n: number, more: Partial<Profile> = {}): Profile => ({
   ...initial('ru'),
   completed: all.slice(0, n).map((l) => l.id),
   ...more,
 });
-const words = courseWords(topics, clear);
+const words = courseWords(topics);
 const one = (pl: string) => words.find((w) => w.pl === pl)!;
-const make = (p: Profile, at = now) => wordLesson(topics, p, at, clear);
+const make = (p: Profile, at = now) => wordLesson(topics, p, at);
 const namesOf = (l: Lesson) => wordsIn(l, words).map((w) => w.pl);
-/** What an exercise asks: look, meaning, ear, pick, gap or card. */
+/** What an exercise asks: meaning, ear, pick, gap or card. */
 const what = (t: Task) => (t.kind === 'pairs' ? 'pairs' : t.id.split('.').at(-1)!);
 /** The places of a lesson in which a word is asked about. */
 const places = ({ tasks }: Lesson, w: KnownWord) =>
@@ -76,7 +74,7 @@ test('a word is recognised first, and recalled at the end: only that moves its m
   const lesson = make(known(after(30), 1));
   for (const w of wordsIn(lesson, words)) {
     const [first, pairs, last] = places(lesson, w).map((i) => lesson.tasks[i]);
-    assert(['look', 'meaning', 'ear'].includes(what(first)) && !first.about, first.id);
+    assert(['meaning', 'ear'].includes(what(first)) && !first.about, first.id);
     assert.equal(pairs.kind, 'pairs');
     assert(['pick', 'gap', 'card'].includes(what(last)), last.id);
     assert.deepEqual(last.about, [w.name]);
@@ -117,7 +115,7 @@ test('one card per half, even on the first day, after seeing the Polish spelling
         const w = one(card.shows!);
         assert.deepEqual(card.about, [w.name]);
         const first = tasks[places(lesson, w)[0]];
-        if (!p.memory?.[w.name]) assert(['look', 'meaning'].includes(what(first)), first.id);
+        if (!p.memory?.[w.name]) assert.equal(what(first), 'meaning', first.id);
       }
     }
 });
@@ -156,9 +154,9 @@ test('a short lesson recalls one word by card, once, and never repeats an exerci
   }
 });
 
-test('a new word is not asked by ear alone, but its pair is heard', () => {
+test('word lessons mix listening questions with written and spoken pairs', () => {
   const { tasks } = make(after(12));
-  assert(!tasks.some((t) => t.listen));
+  assert(tasks.some((t) => t.listen));
   const pairs = tasks.filter((t) => t.kind === 'pairs');
   assert.equal(pairs.length, 2);
   const heard = pairs.map(({ pairs: list }) => typeof list[0][0] !== 'string');
@@ -233,7 +231,7 @@ test('two words that are close in meaning never stand in the same pairs', () => 
 
 test('practising one word is a lesson of ten with this word in it', () => {
   const p = known(after(30), 2);
-  const lesson = lessonWith(topics, p, now, 'okienko', clear);
+  const lesson = lessonWith(topics, p, now, 'okienko');
   assert.equal(lesson.id, 'word.okienko');
   assert.equal(lesson.tasks.length, 22);
   const own = namesOf(lesson);
@@ -245,7 +243,7 @@ test('opening a lesson from a word puts it first and makes it the first card', (
   for (const mood of moods)
     for (const pl of ['okienko', 'w', 'umówić się, że']) {
       const p = known(after(30, mood), 2);
-      const { tasks } = lessonWith(topics, p, now, pl, clear);
+      const { tasks } = lessonWith(topics, p, now, pl);
       assert.equal(tasks.find((t) => t.kind === 'flash')?.id, one(pl).tasks.card.id, pl);
       assert(Object.values(one(pl).tasks).includes(tasks[0]), pl);
       assert.equal(tasks.filter((t) => t.id === one(pl).tasks.card.id).length, 1, pl);
@@ -254,7 +252,7 @@ test('opening a lesson from a word puts it first and makes it the first card', (
 
 test('a word that is still asleep brings its neighbours, and wakes up', () => {
   const p = after(0);
-  const lesson = lessonWith(topics, p, now, 'kaucja', clear);
+  const lesson = lessonWith(topics, p, now, 'kaucja');
   const own = wordsIn(lesson, words);
   assert.equal(own.length, SIZE);
   assert(own.every((w) => w.unit === one('kaucja').unit));
@@ -270,7 +268,7 @@ test('a word that is still asleep brings its neighbours, and wakes up', () => {
 
 test('a lesson about a theme has only its words, and leaves out those taken off', () => {
   const health = themes.find((t) => t.id === 'health')!;
-  const lesson = lessonOf(topics, after(0), now, health, clear);
+  const lesson = lessonOf(topics, after(0), now, health);
   assert.equal(lesson.id, 'words.health');
   const own = namesOf(lesson);
   assert.equal(own.length, SIZE);
@@ -278,15 +276,15 @@ test('a lesson about a theme has only its words, and leaves out those taken off'
   const less = study(study(after(0), health.words.map(one), true), [one('lek')], false);
   const off = { ...less, study: { ...less.study, lek: false } };
   for (const mood of moods)
-    assert(!namesOf(lessonOf(topics, { ...off, ...mood }, now, health, clear)).includes('lek'));
+    assert(!namesOf(lessonOf(topics, { ...off, ...mood }, now, health)).includes('lek'));
 });
 
 test('what was left halfway goes on, whatever would be in a new lesson', () => {
   const p = known(after(30), 2);
   const health = themes.find((t) => t.id === 'health')!;
   for (const open of [
-    (x: Profile, at: number) => lessonWith(topics, x, at, 'okienko', clear),
-    (x: Profile, at: number) => lessonOf(topics, x, at, health, clear),
+    (x: Profile, at: number) => lessonWith(topics, x, at, 'okienko'),
+    (x: Profile, at: number) => lessonOf(topics, x, at, health),
   ]) {
     const lesson = open(p, now);
     const later = { ...p, seen: { x: 9 }, sessions: { [lesson.id]: start(lesson, p) } };
@@ -308,7 +306,7 @@ test('ten words are known the next day, and wait for their time', () => {
 
 test('after a lesson there is more of the same, as long as something is new or due', () => {
   const health = themes.find((t) => t.id === 'health')!;
-  const id = (p: Profile, from: string) => moreAfter(topics, p, now, from, clear)?.id;
+  const id = (p: Profile, from: string) => moreAfter(topics, p, now, from)?.id;
   assert.equal(id(after(12), 'words'), 'words');
   assert.equal(id(after(12), 'word.okienko'), 'words');
   assert.equal(id(after(12), 'words.health'), 'words.health');

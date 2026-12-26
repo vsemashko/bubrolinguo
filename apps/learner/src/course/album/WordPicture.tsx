@@ -29,8 +29,8 @@ const sizeOf = (word: string) => {
 const Drawing = memo(Picture);
 
 /**
- * A word that nobody has drawn yet: its sign in the light of a lamp, or the word itself on the
- * stage, among its neighbours. It is as large as the stage allows, on a card as well as on a page.
+ * The native fallback shows a sign or the word in its sentence. It is as large as the stage
+ * allows, on a card as well as on a page.
  */
 function Sign({ name, live }: { name: string; live: boolean }) {
   const { ground, ink } =
@@ -58,7 +58,7 @@ function Sign({ name, live }: { name: string; live: boolean }) {
   );
 }
 
-/** The picture of a word. Until somebody has drawn it, its sign stands on the stage. */
+/** The picture of a word, or its sign when SVG is unavailable. */
 export function WordPicture({
   name,
   live = false,
@@ -68,7 +68,7 @@ export function WordPicture({
   name: string;
   /** Tells its story, again and again, with a rest in between. */
   live?: boolean;
-  /** It is night there: the light is off, and the moon shines on what is behind. */
+  /** A word waiting for its first lesson is still and slightly muted. */
   asleep?: boolean;
   style?: StyleProp<ViewStyle>;
 }) {
@@ -107,9 +107,9 @@ const ui = StyleSheet.create({
     height: '100%',
     borderRadius: 0,
     opacity: 0.5,
-    ...web({ filter: 'saturate(0.5)' }),
+    ...web({ opacity: 0.9, filter: 'saturate(0.88)' }),
   },
-  dim: { opacity: 0.32 },
+  dim: { opacity: 0.32, ...web({ opacity: 0.8 }) },
   scene: {
     paddingHorizontal: 14,
     fontSize: 18,

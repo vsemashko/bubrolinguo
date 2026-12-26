@@ -47,7 +47,7 @@ export function Search({
         autoCapitalize="none"
         returnKeyType="search"
         maxLength={60}
-        style={ui.input}
+        style={[ui.input, !text && ui.empty]}
       />
       <View style={ui.lens} pointerEvents="none">
         <Ionicons accessible={false} name="search" size={21} color={c.muted} />
@@ -202,6 +202,8 @@ const ui = StyleSheet.create({
     fontWeight: '600',
     backgroundColor: c.card,
   },
+  // The clear button only occupies space once typing has begun.
+  empty: web({ paddingRight: 12 }),
   lens: { position: 'absolute', left: 15, top: 0, bottom: 0, justifyContent: 'center' },
   clear: {
     position: 'absolute',

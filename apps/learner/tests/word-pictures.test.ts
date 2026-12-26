@@ -1,36 +1,28 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { clear } from '../../../assets/words/clear.mjs';
 import { pictures } from '../../../assets/words/index.mjs';
 import { kit } from '../../../assets/words/kit.mjs';
 import { topic01 } from '../src/course/topic-01/index.ts';
 import { topic02 } from '../src/course/topic-02/index.ts';
+import { loadWordPictures, pictures as web } from '../src/ui/illustrations.web.ts';
 
 const units = [topic01, topic02].flatMap((t) => t.units).map((u) => u.vocabulary!.map((w) => w.pl));
 const words = units.flat();
 
-test('every word of the course has a picture of its own', () => {
+test('the path starts with the units and the full album keeps their pictures', async () => {
   assert.equal(new Set(words).size, words.length);
+  const initial = web;
   assert.deepEqual(
-    words.filter((w) => !Object.hasOwn(pictures, w)),
-    []
+    Object.keys(initial)
+      .filter((w) => !w.startsWith('practice.'))
+      .sort(),
+    [...words].sort()
   );
-});
-
-test('a picture that is asked about knows which others one could take for it', () => {
-  const named = Object.entries(clear);
-  assert(named.length > words.length * 0.8, 'most of the pictures need no words');
-  for (const [word, doubles] of named) {
-    const unit = units.find((u) => u.includes(word));
-    assert(unit, word + ' is not in the course');
-    assert(!doubles.includes(word));
-    assert.deepEqual(
-      doubles.filter((w) => !unit.includes(w)),
-      [],
-      word
-    );
-    assert(unit.length - doubles.length > 3, word + ' has nothing to stand beside');
-  }
+  await loadWordPictures();
+  assert.equal(web, pictures);
+  for (const name of Object.keys(initial)) assert.equal(web[name], initial[name], name);
+  assert(Object.hasOwn(web, 'owoc'));
+  assert(Object.hasOwn(web, 'wyślij pinezkę'));
 });
 
 /** How many numbers a command of a path takes. A browser draws nothing after a wrong one. */
@@ -48,12 +40,18 @@ const wellFormed = (d: string) =>
   });
 
 test('a picture can be drawn at every moment', () => {
+  const stills = new Set<string>();
   const found = Object.entries(pictures).flatMap(([name, { ms, still, draw }]) => {
     const k = kit('scope');
     const first = draw(still, k);
     const frames = [first, ...[0, 0.2, 0.4, 0.6, 0.8, 0.99].map((t) => draw(t, k))];
+    const original = !stills.has(first);
+    stills.add(first);
     return Object.entries({
       'takes 3 to 6.5 seconds': ms >= 3000 && ms <= 6500,
+      'has a still inside the loop': still >= 0 && still < 1,
+      'has its own still': original,
+      'moves during the loop': frames.some((frame) => frame !== first),
       'has numbers only': !/NaN|undefined|Infinity/.test(frames.join('')),
       'has whole paths': frames.every((f) =>
         [...f.matchAll(/ d="([^"]*)"/g)].every(([, d]) => wellFormed(d))
@@ -61,9 +59,10 @@ test('a picture can be drawn at every moment', () => {
       'is light enough to move': Math.max(...frames.map((f) => f.length)) < 45_000,
       // The app draws the still and all that follows with one kit.
       'looks the same when it is drawn again': draw(still, k) === first,
-      'keeps its paints apart from other pictures': [...first.matchAll(/ id="([^"]*)"/g)].every(
-        ([, id]) => id.startsWith('scope')
-      ),
+      'has unique paint and clip IDs in its scope': frames.every((frame) => {
+        const ids = [...frame.matchAll(/ id="([^"]*)"/g)].map(([, id]) => id);
+        return new Set(ids).size === ids.length && ids.every((id) => id.startsWith('scope'));
+      }),
     }).flatMap(([rule, kept]) => (kept ? [] : [name + ': ' + rule]));
   });
   assert.deepEqual(found, []);

@@ -6,6 +6,7 @@ import { bi, type Lesson, type Task } from '../src/concert/schema.ts';
 import { callState, isWhole, opensAt, path, unitOf, type Unit } from '../src/course/course.ts';
 import { problems, wordProblems } from '../src/course/check.ts';
 import { topic01 } from '../src/course/topic-01/index.ts';
+import { topic02 } from '../src/course/topic-02/index.ts';
 
 const lines = [
   'No nareszcie! Kiedy masz czas w tym tygodniu?',
@@ -123,6 +124,52 @@ test('the path opens at a call that has just begun to ring or waits on the line'
   assert(opensAt([topic], waits, lessons[6])?.call, 'it was left in the middle');
   assert.deepEqual(at(lessons.length), [last.id, true], 'nothing follows the last one');
   assert.equal(at(lessons.length, [last.call!.id]), undefined);
+});
+
+test('a topic switch keeps the call from the unit just finished on the road', () => {
+  const topics = [topic01, topic02];
+  const [a1, a2, a3] = topic01.units;
+  const [b1, b2, b3] = topic02.units;
+  const after = (units: Unit[]) => ({
+    ...initial('ru'),
+    completed: units.flatMap((u) => u.lessons.map((l) => l.id)).reverse(),
+  });
+  const first = opensAt(topics, after([a1, a2]), b1.lessons[0]);
+  assert(first?.call && first.unit === a2);
+  const second = opensAt(topics, after([a1, a2, b1, b2]), a3.lessons[0]);
+  assert(second?.call && second.unit === b2);
+  // An older path has already credited all of Meetings, including the intervening unit.
+  const legacy = after([...topic01.units, b1, b2]);
+  const skipped = opensAt(topics, legacy, b3.lessons[0]);
+  assert(skipped?.call && skipped.unit === b2);
+  const answered = { ...legacy, stats: { [b2.call!.id]: { at: 1, ms: 1, wrong: [] } } };
+  assert.equal(opensAt(topics, answered, b3.lessons[0])?.call, false);
+  const replay = {
+    ...legacy,
+    completed: ['t01u1l6', ...legacy.completed.filter((id) => id !== 't01u1l6')],
+    stats: { t01u1l6: { at: 1, ms: 1, wrong: [] }, t02u2l6: { at: 2, ms: 1, wrong: [] } },
+  };
+  assert.equal(
+    opensAt(topics, replay, b3.lessons[0])?.unit.id,
+    b2.id,
+    'replaying an old unit does not move its call'
+  );
+});
+
+test('moving an unfinished topic ahead of old progress does not ring an old call', () => {
+  const topics = [topic01, topic02];
+  const meetings = path([topic01]);
+  const firstAtHome = topic02.units[0].lessons[0];
+  for (let count = 13; count <= meetings.length; count++) {
+    const completed = meetings
+      .slice(0, count)
+      .map((l) => l.id)
+      .reverse();
+    const p = { ...initial('ru'), completed };
+    const at = opensAt(topics, p, firstAtHome);
+    assert.equal(at?.unit.id, 't02u1', 'completed ' + count);
+    assert.equal(at?.call, false);
+  }
 });
 
 test('without the tutor a caller still hears what was said', () => {

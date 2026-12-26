@@ -12,7 +12,11 @@ const now = Date.UTC(2027, 0, 5, 12);
 
 /** Everything before the unit is done, in order. */
 function progress(topics: Topic[], unitId: string, mistakes: string[] = []) {
-  const before = path(topics).filter((l) => l.id < unitId);
+  const course = path(topics);
+  const before = course.slice(
+    0,
+    course.findIndex((l) => l.id.startsWith(unitId + 'l'))
+  );
   const ids = before.flatMap((l) => l.tasks.map((t) => t.id));
   return {
     completed: before.map((l) => l.id),
@@ -77,6 +81,27 @@ test('four exercises come from this topic and six from earlier ones', () => {
   const tasks = ids(reviewTasks([t01, t02], 't02u3', progress([t01, t02], 't02u3'), now));
   assert.equal(tasks.length, 10);
   assert.equal(tasks.filter((id) => id.startsWith('t02')).length, 4);
+});
+
+test('returning to meetings reviews home vocabulary too, without drawing on unvisited units', () => {
+  const topics = [t01, t02];
+  const p = progress(topics, 't01u3', ['t02u1l1.01', 't02u3l1.01']);
+  const practice = ids(reviewTasks(topics, 't01u3', p, now));
+  assert.equal(practice.length, 10);
+  assert(practice.includes('t02u1l1.01'));
+  assert(practice.every((id) => /^t0[12]u[12]/.test(id)));
+  const atHome = ids(reviewTasks(topics, 't02u1', initial('ru'), now));
+  assert(atHome.length === 10 && atHome.every((id) => /^t01u[12]/.test(id)));
+});
+
+test('equally useful new sentences cover several units of both topics', () => {
+  const topics = [t01, t02];
+  const p = progress(topics, 't01u3');
+  const practice = reviewTasks(topics, 't01u3', p, now);
+  const count = (id: string) => practice.filter((t) => t.id.startsWith(id)).length;
+  assert.deepEqual(parts(practice), REVIEW);
+  assert.equal(count('t01'), 4);
+  for (const id of ['t01u1', 't01u2', 't02u1', 't02u2']) assert(count(id) >= 1, id);
 });
 
 test('the first unit of a topic reviews only earlier topics, the very first has nothing to review', () => {

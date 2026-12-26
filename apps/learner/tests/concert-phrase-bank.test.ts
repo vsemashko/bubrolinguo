@@ -14,7 +14,7 @@ import {
 } from '../src/concert/engine.ts';
 import { dictate } from '../src/concert/dictation.ts';
 import type { Lesson, Task } from '../src/concert/schema.ts';
-import { phraseBoard } from '../src/concert/spelling.ts';
+import { cardInput, phraseBoard } from '../src/concert/spelling.ts';
 import { books } from '../src/course/themes/index.ts';
 import { topic01 } from '../src/course/topic-01/index.ts';
 import { topic02 } from '../src/course/topic-02/index.ts';
@@ -44,6 +44,25 @@ test('the first answer method is whole words only for dictionary expressions', (
   assert.equal(modeOf(card('pączek'), blank), 'keys');
   assert.equal(modeOf({ ...t, shows: undefined }, blank), 'keys', 'no tiles in one-week recall');
   assert.equal(modeOf(card('pączek'), { ...blank, mode: 'words' }), 'keys');
+});
+
+test('only a new card takes the last chosen method, and a single word cannot offer tiles', () => {
+  const phrase = card('dać radę');
+  const word = card('pączek');
+  for (const mode of ['keys', 'letters', 'words']) {
+    assert.equal(modeOf(phrase, cardInput(blank, 'dać radę', mode)), mode);
+    assert.equal(modeOf(word, cardInput(blank, 'pączek', mode)), mode === 'words' ? 'keys' : mode);
+    assert.equal(cardInput(blank, undefined, mode), blank);
+  }
+  for (const mode of [null, 'bank', 'invalid'])
+    assert.equal(cardInput(blank, 'dać radę', mode), blank);
+  for (const draft of [
+    { ...blank, text: 'dać' },
+    { ...blank, mode: 'keys' as const },
+  ])
+    assert.equal(cardInput(draft, 'dać radę', 'letters'), draft);
+  const started = cardInput(blank, 'dać radę', 'letters');
+  assert.equal(ready(phrase, { ...started, text: 'd' }), false);
 });
 
 test('each dictionary expression takes one tap per word, including repeats, accents and punctuation', () => {

@@ -94,8 +94,8 @@ test('the concert has nine three-lesson units with all 101 authored prompts and 
         assert(t.correct.length && t.correct.every((i) => t.options[i]));
         for (const opt of t.options) {
           if (typeof opt === 'object' && 'audio' in opt) assert(opt.audio.trim());
-          else if (typeof opt === 'object' && 'image' in opt) assert(opt.image);
-          else if (typeof opt === 'object' && 'shows' in opt) assert(opt.shows);
+          else if (typeof opt === 'object' && 'image' in opt)
+            assert.fail(t.id + ' asks for a picture');
           else checkLabel(opt);
         }
       }

@@ -1,13 +1,15 @@
+import { agree, counted } from '../labels.ts';
+export { agree, counted, cardId } from '../labels.ts';
 import type { Profile } from '../../concert/engine.ts';
 import { dayOf, dueDay, STEPS } from '../../concert/memory.ts';
 import { actors, bi, type Actor, type Label, type Lesson } from '../../concert/schema.ts';
 import { canSay, isActor, linesOf } from '../../concert/tale.ts';
-import type { Topic, Unit } from '../course.ts';
+import { route, type Topic, type Unit } from '../course.ts';
 import { formsIn, lookup, type Forms } from '../dictionary.ts';
 import { isStudied, level } from '../study.ts';
 import { hundreds, wordsOf, type Theme } from '../themes/index.ts';
 import { often } from '../themes/often.ts';
-import { courseWords, type Clear, type KnownWord } from '../vocabulary.ts';
+import { courseWords, type KnownWord } from '../vocabulary.ts';
 import { wordsIn } from '../word-lesson.ts';
 
 /** Where the learner is with a word. It sleeps until a lesson or the learner wakes it. */
@@ -22,12 +24,9 @@ export type AlbumUnit = { unit: Unit; n?: number; words: AlbumWord[] };
 export const filters = ['all', 'fresh', 'due', 'known'] as const;
 export type Filter = (typeof filters)[number];
 export const LEVELS = STEPS.length;
-/** What a card is called on the page, so that the one in the middle can be found. */
-export const cardId = (name: string) => 'card-' + name;
-
 /** Every word of the course, unit by unit, and what the learner knows about it. */
-export function album(topics: Topic[], p: Profile, now: number, clear?: Clear): AlbumUnit[] {
-  const words = courseWords(topics, clear).map((w): AlbumWord => {
+export function album(topics: Topic[], p: Profile, now: number): AlbumUnit[] {
+  const words = courseWords(topics).map((w): AlbumWord => {
     const known = level(p, w.name);
     const stage = !isStudied(w, p)
       ? 'asleep'
@@ -38,13 +37,13 @@ export function album(topics: Topic[], p: Profile, now: number, clear?: Clear): 
           : 'due';
     return { ...w, level: known, stage };
   });
-  return topics
+  const sections = route(topics).sections.map(({ unit, n }) => ({ unit, n }));
+  const themes = topics
     .flatMap((t) => t.units)
-    .map((unit, i) => ({
-      unit,
-      ...(unit.lessons.length && { n: i + 1 }),
-      words: words.filter((w) => w.unit === unit),
-    }))
+    .filter((u) => !u.lessons.length)
+    .map((unit) => ({ unit }));
+  return [...sections, ...themes]
+    .map((s) => ({ ...s, words: words.filter((w) => w.unit === s.unit) }))
     .filter((u) => u.words.length);
 }
 
@@ -153,16 +152,6 @@ export function search(units: AlbumUnit[], forms: Record<string, Forms>) {
       .map(({ word, form }) => ({ ...word, form }));
   };
 }
-
-/** The Russian noun follows the number: 1 слово, 2 слова, 5 слов. */
-export function agree(n: number, one: string, few: string, many: string) {
-  const [last, two] = [n % 10, n % 100];
-  if (two > 10 && two < 20) return many;
-  return last === 1 ? one : last > 1 && last < 5 ? few : many;
-}
-/** With a space that never ends a line. */
-export const counted = (n: number, one: string, few: string, many: string) =>
-  n + '\u00a0' + agree(n, one, few, many);
 
 /** How well a word is known, from 0 to 5. */
 export const strengths: Label[] = [
