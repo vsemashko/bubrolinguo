@@ -139,3 +139,22 @@ test('an all-listening practice session is still put off, as is radio', () => {
     assert.deepEqual(out.profile.completed, []);
   }
 });
+
+test('a unit review also keeps its recorded questions when listening is paused', () => {
+  const first = topic01.units[0].lessons[4];
+  const questions = heard(first);
+  assert.equal(questions.length, 2);
+  const all = [topic01, topic02].flatMap((t) => t.units).flatMap((u) => u.reserve);
+  const extra = all.filter((t) => t.part === 'context');
+  assert(extra.length > 0);
+  for (const t of [...questions, ...extra]) {
+    assert(needs(t, 'review', 'listen'), t.id);
+    const lesson = { ...first, tasks: [t] };
+    const s = start(lesson, p);
+    const out = pause(p, s, 'listen', now, course);
+    assert(!out.leave, t.id);
+    assert.deepEqual(out.session.queue, [t.id]);
+    assert.equal(heard(out.session.lesson).length, 0);
+    assert.deepEqual(words(currentTask(out.session)), words(t));
+  }
+});

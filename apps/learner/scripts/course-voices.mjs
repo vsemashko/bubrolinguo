@@ -2,7 +2,7 @@
 // this list names, and this file checks what has come out.
 //   node --experimental-strip-types scripts/course-voices.mjs           what is ready
 //   … --missing [t01u1]    lines without a recording, one JSON per line, in the order of the course
-//   … --missing-listening [t01u1]    just the two listening places of each ordinary lesson
+//   … --missing-listening [t01u1]    listening questions from ordinary lessons and reviews
 //   … --prune              forget recordings of lines that nobody says any more
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';

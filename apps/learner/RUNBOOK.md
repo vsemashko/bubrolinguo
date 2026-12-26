@@ -60,6 +60,7 @@ Tailscale names in the request with the one signed in here.
   much as four right ones. Reviews take from the same stock.
 - The review in a unit is put together when it opens: mistakes first, then the
   expressions that are due, then new sentences and whatever was met longest ago.
+  Comprehension questions written for reviews also switch to reading in place.
   An expression comes back after 1, 3, 7, 16 and 35 days, and the day after a mistake.
 - The second lesson of a unit is a story, in `stories.ts` of the topic. A narrator
   tells it, and everybody in the scene, four at most, stands on the stage above the
@@ -254,8 +255,8 @@ Tailscale names in the request with the one signed in here.
 - `node --experimental-strip-types scripts/course-voices.mjs` counts what is ready,
   `--missing t01u1` lists the lines of a unit for the generator, and `--prune` forgets
   the recordings of lines that nobody says any more. Use `--missing-listening`
-  to record just the two listening questions in ordinary lessons and all their
-  variants. Add a unit ID to limit the list. A unit takes about 45 minutes, and
+  to record the listening questions in ordinary lessons, all their variants
+  and the review questions. Add a unit ID to limit the list. A unit takes about 45 minutes, and
   it can be stopped at any time. In `apps/learner`:
 
   ```bash

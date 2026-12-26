@@ -5,9 +5,9 @@ import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { collectVoices, validateVoices } from './course-voices.mjs';
-import { clipKey, companion, taskActor } from '../src/concert/voice-profiles.ts';
+import { clipKey, companion } from '../src/concert/voice-profiles.ts';
 import { linesOf } from '../src/concert/tale.ts';
-import { path, tasksOf } from '../src/course/course.ts';
+import { tasksOf } from '../src/course/course.ts';
 import { topic01 } from '../src/course/topic-01/index.ts';
 import { topic02 } from '../src/course/topic-02/index.ts';
 
@@ -17,9 +17,10 @@ const keys = new Set(all.map((line) => clipKey(...line)));
 
 test('the listening pack contains exactly the selected scenes and their variants', () => {
   const wanted = new Set();
-  for (const l of path(topics)) {
-    for (const t of tasksOf(l).filter((t) => t.byEar)) {
-      if (t.listen) wanted.add(clipKey(taskActor(t, l), t.listen));
+  for (const u of topics.flatMap((t) => t.units)) {
+    for (const t of [...u.lessons.flatMap(tasksOf), ...u.reserve]) {
+      if (!t.byEar) continue;
+      if (t.listen) wanted.add(clipKey(t.actor, t.listen));
       for (const line of t.lines ?? []) wanted.add(clipKey(...line));
     }
   }

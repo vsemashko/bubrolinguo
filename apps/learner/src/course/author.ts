@@ -379,14 +379,23 @@ export type Debut = {
   glossary?: Lesson['glossary'];
 };
 
-/** All variants at the same place have the same listening or reading mode. */
-function present(t: Task, i: number, places?: number[]): Task {
-  if (!places) return t;
-  if (!places.includes(i + 1)) return t.listen ? readInstead(t) : t;
+/** A listening question needs a complete scene the learner can also read. */
+function byEar(t: Task): Task {
+  if (t.kind !== 'choice' || t.fill) return t;
   if (t.lines || t.listen) return { ...t, byEar: true };
   if (typeof t.context !== 'string') return t;
   return { ...t, byEar: true, listen: t.context, actor: companion(t), context: undefined };
 }
+
+/** All variants at the same place have the same listening or reading mode. */
+function present(t: Task, i: number, places?: number[]): Task {
+  if (!places) return t;
+  if (places.includes(i + 1)) return byEar(t);
+  return t.listen ? readInstead(t) : t;
+}
+
+/** The fixed review and the reserve each have their own comprehension questions. */
+const reviewQuestion = (t: Task) => (t.part === 'context' ? byEar(t) : t);
 
 /**
  * Give a lesson its first performance, and every place of its later rounds more exercises to pick
@@ -401,6 +410,7 @@ export const vary = (
 ): Unit =>
   unit({
     ...u,
+    reserve: u.reserve.map(reviewQuestion),
     lessons: u.lessons.map((l) => {
       const { title, goal, tasks, glossary: own, listening } = debuts[l.id] ?? {};
       const again = (t: Task, i: number) => present(t, i, listening?.again);
@@ -425,7 +435,7 @@ export const vary = (
             return present(t, i, listening?.first);
           }),
         }),
-        tasks: l.tasks.map(again),
+        tasks: l.tasks.map(l.kind === 'review' && !tasks ? reviewQuestion : again),
         ...(glossary && { glossary }),
         ...(variants && { variants }),
       };

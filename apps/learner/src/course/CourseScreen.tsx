@@ -55,7 +55,8 @@ function fill(l: Lesson, p: Profile): Lesson {
   if (!unit || l.id !== unit.lessons[4]?.id) return l;
   if (saved) return saved.lesson;
   const now = Date.now();
-  const fits = (t: Task) => !blocked(t, l.kind, p.paused);
+  // A question with a written alternative can still be the most urgent mistake.
+  const fits = (t: Task) => !!t.byEar || !blocked(t, l.kind, p.paused);
   const tasks = l.tasks.length ? l.tasks : reviewTasks(topics, unit.id, p, now, fits);
   return { ...l, tasks: withTransfer(tasks, transfer(topics, p, now), p) };
 }
